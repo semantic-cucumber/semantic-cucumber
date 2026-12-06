@@ -208,8 +208,10 @@ Use the steps in the walkthrough above to migrate a first scenario. Tag it `@sem
   first cost.
 - **One `When` per scenario.** When two steps of a scenario each play a use case, the scenario is left out of the
   case, route and dependency measures.
-- **The suite has more test code, not less.** External APIs, use cases and phrases of the domain are declared. That
-  code is what makes the measure possible.
+- **The first domain adds code, the migrated suite is shorter.** The first domain declares the external APIs, the use
+  cases and the views of the databases that the next ones reuse. Once the suite is migrated, it is shorter than before.
+  On demo-shop, the steps go from 1,000 to 690 lines, and the support code each service copied is gone
+  ([the comparison](https://semantic-cucumber.dev/blog/what-it-changes-in-your-test-code)).
 
 The site walks through it: [branching a suite](https://semantic-cucumber.dev/docs/adopt/branching-a-suite),
 [migrating scenarios](https://semantic-cucumber.dev/docs/adopt/migrating-scenarios), and the
