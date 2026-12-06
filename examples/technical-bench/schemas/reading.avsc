@@ -1,0 +1,9 @@
+{
+  "type": "record",
+  "name": "Reading",
+  "namespace": "bench",
+  "fields": [
+    { "name": "sensor", "type": "string" },
+    { "name": "celsius", "type": "double" }
+  ]
+}

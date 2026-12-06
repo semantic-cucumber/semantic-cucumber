@@ -1,0 +1,404 @@
+{
+ "blind": false,
+ "details": [
+  {
+   "actor": "customer",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Change the price of a product",
+       "glyph": "🔒",
+       "mark": "forbidden"
+      },
+      {
+       "action": "Review a product",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 2,
+     "label": "Catalog"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Customer"
+    }
+   }
+  },
+  {
+   "actor": "merchandiser",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Change the price of a product",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Create a product",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Put a product on sale",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Review a product",
+       "glyph": "🔒",
+       "mark": "forbidden"
+      },
+      {
+       "action": "Withdraw a product from sale",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 5,
+     "label": "Catalog"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Merchandiser"
+    }
+   }
+  },
+  {
+   "actor": "visitor",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Browse a category",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Read a product",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Read the reviews of a product",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Review a product",
+       "glyph": "🔑",
+       "mark": "unauthenticated"
+      }
+     ],
+     "count": 4,
+     "label": "Catalog"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Visitor"
+    }
+   }
+  }
+ ],
+ "grids": [
+  {
+   "actors": [
+    {
+     "actor": "customer",
+     "name": "Customer"
+    },
+    {
+     "actor": "merchandiser",
+     "name": "Merchandiser"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Catalog",
+     "rows": [
+      {
+       "action": "Change the price of a product",
+       "cells": [
+        {
+         "glyph": "🔒",
+         "mark": "forbidden",
+         "title": [
+          "customer",
+          {
+           "key": "grant.forbidden"
+          }
+         ],
+         "tone": "refused"
+        },
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "merchandiser",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Create a product",
+       "cells": [
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "customer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        },
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "merchandiser",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Put a product on sale",
+       "cells": [
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "customer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        },
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "merchandiser",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Review a product",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "🔒",
+         "mark": "forbidden",
+         "title": [
+          "merchandiser",
+          {
+           "key": "grant.forbidden"
+          }
+         ],
+         "tone": "refused"
+        }
+       ]
+      },
+      {
+       "action": "Withdraw a product from sale",
+       "cells": [
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "customer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        },
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "merchandiser",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.human"
+   },
+   "kind": "human"
+  },
+  {
+   "actors": [
+    {
+     "actor": "visitor",
+     "name": "Visitor"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Catalog",
+     "rows": [
+      {
+       "action": "Browse a category",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Read a product",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Read the reviews of a product",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Review a product",
+       "cells": [
+        {
+         "glyph": "🔑",
+         "mark": "unauthenticated",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.unauthenticated"
+          }
+         ],
+         "tone": "refused"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.anonymous"
+   },
+   "kind": "anonymous"
+  }
+ ],
+ "segments": [
+  {
+   "cards": [
+    {
+     "actor": "merchandiser",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 5
+      }
+     },
+     "name": "Merchandiser",
+     "nature": {
+      "key": "actorKind.human"
+     }
+    },
+    {
+     "actor": "visitor",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 4
+      }
+     },
+     "name": "Visitor",
+     "nature": {
+      "key": "actorKind.anonymous"
+     }
+    },
+    {
+     "actor": "customer",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 2
+      }
+     },
+     "name": "Customer",
+     "nature": {
+      "key": "actorKind.human"
+     }
+    }
+   ],
+   "icon": "person",
+   "label": {
+    "key": "explore.segment.people"
+   },
+   "segment": "human"
+  }
+ ]
+}

@@ -1,0 +1,748 @@
+{
+ "list": {
+  "count": {
+   "key": "systems.found",
+   "params": {
+    "count": 2
+   }
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "badges": [],
+      "family": "database",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 20
+         }
+        },
+        "value": 20,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 17
+         }
+        },
+        "value": 17,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 10
+         }
+        },
+        "value": 10,
+        "zero": false
+       }
+      ],
+      "name": "db:customers",
+      "nature": {
+       "key": "family.database"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 1
+     }
+    },
+    "title": {
+     "key": "systems.group.data"
+    }
+   },
+   {
+    "cards": [
+     {
+      "badges": [],
+      "family": "event",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       }
+      ],
+      "name": "bus:customers",
+      "nature": {
+       "key": "family.event"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 1
+     }
+    },
+    "title": {
+     "key": "systems.group.messages"
+    }
+   }
+  ],
+  "natures": [
+   {
+    "label": {
+     "key": "explore.facet.all"
+    },
+    "value": ""
+   },
+   {
+    "label": {
+     "key": "family.database"
+    },
+    "value": "database"
+   },
+   {
+    "label": {
+     "key": "family.event"
+    },
+    "value": "event"
+   }
+  ]
+ },
+ "sheets": {
+  "bus:customers": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.event"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
+     "zero": false
+    }
+   ],
+   "links": [],
+   "scenarios": [
+    {
+     "key": "accounts/sign-up.feature:8|A visitor creates an account",
+     "name": "A visitor creates an account",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/sign-up.feature:14|An e-mail already used is refused",
+     "name": "An e-mail already used is refused",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 2
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "accounts/sign-up.feature:8|A visitor creates an account",
+           "name": "A visitor creates an account"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "Event"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.messages"
+     }
+    }
+   ],
+   "title": "bus:customers"
+  },
+  "db:customers": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.database"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 20
+      }
+     },
+     "value": 20,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 17
+      }
+     },
+     "value": 17,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 10
+      }
+     },
+     "value": 10,
+     "zero": false
+    }
+   ],
+   "links": [],
+   "scenarios": [
+    {
+     "key": "accounts/account-details.feature:11|A customer reads the account details",
+     "name": "A customer reads the account details",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/account-details.feature:16|A customer who is not signed in cannot read the account details",
+     "name": "A customer who is not signed in cannot read the account details",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/account-details.feature:21|The first delivery address becomes the default one",
+     "name": "The first delivery address becomes the default one",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/account-details.feature:26|An address with an invalid postal code is refused",
+     "name": "An address with an invalid postal code is refused",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/account-details.feature:31|A customer chooses another default address",
+     "name": "A customer chooses another default address",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/delete-account.feature:12|A customer deletes the account",
+     "name": "A customer deletes the account",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/delete-account.feature:18|A visitor cannot delete an account",
+     "name": "A visitor cannot delete an account",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/delivery-address.feature:11|A service allowed to read addresses gets the default address",
+     "name": "A service allowed to read addresses gets the default address",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/delivery-address.feature:18|A customer without a default address has none to give",
+     "name": "A customer without a default address has none to give",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/delivery-address.feature:23|A service not allowed to read addresses is refused",
+     "name": "A service not allowed to read addresses is refused",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/sign-in.feature:11|A customer signs in with the right password",
+     "name": "A customer signs in with the right password",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/sign-in.feature:16|A wrong password is refused",
+     "name": "A wrong password is refused",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/sign-in.feature:20|A locked account refuses even the right password",
+     "name": "A locked account refuses even the right password",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/sign-in.feature:26|A deleted account cannot sign in",
+     "name": "A deleted account cannot sign in",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/sign-up.feature:8|A visitor creates an account",
+     "name": "A visitor creates an account",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/sign-up.feature:14|An e-mail already used is refused",
+     "name": "An e-mail already used is refused",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/sign-up.feature:22|An e-mail that is not one is refused",
+     "name": "An e-mail that is not one is refused",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/sign-up.feature:27|A password that is too short is refused",
+     "name": "A password that is too short is refused",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/support-access.feature:12|Support reads the account of a customer",
+     "name": "Support reads the account of a customer",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "accounts/support-access.feature:18|A customer cannot read the account of another customer",
+     "name": "A customer cannot read the account of another customer",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 20
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "accounts/account-details.feature:31|A customer chooses another default address",
+           "name": "A customer chooses another default address"
+          },
+          {
+           "key": "accounts/delete-account.feature:12|A customer deletes the account",
+           "name": "A customer deletes the account"
+          },
+          {
+           "key": "accounts/delete-account.feature:18|A visitor cannot delete an account",
+           "name": "A visitor cannot delete an account"
+          },
+          {
+           "key": "accounts/delivery-address.feature:11|A service allowed to read addresses gets the default address",
+           "name": "A service allowed to read addresses gets the default address"
+          },
+          {
+           "key": "accounts/delivery-address.feature:23|A service not allowed to read addresses is refused",
+           "name": "A service not allowed to read addresses is refused"
+          }
+         ],
+         "summary": {
+          "key": "systems.preparedBy",
+          "params": {
+           "count": 5
+          }
+         }
+        },
+        {
+         "scenarios": [
+          {
+           "key": "accounts/account-details.feature:21|The first delivery address becomes the default one",
+           "name": "The first delivery address becomes the default one"
+          },
+          {
+           "key": "accounts/account-details.feature:31|A customer chooses another default address",
+           "name": "A customer chooses another default address"
+          },
+          {
+           "key": "accounts/delete-account.feature:12|A customer deletes the account",
+           "name": "A customer deletes the account"
+          }
+         ],
+         "summary": {
+          "key": "systems.verifiedBy",
+          "params": {
+           "count": 3
+          }
+         }
+        }
+       ],
+       "name": "addresses"
+      },
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "accounts/account-details.feature:11|A customer reads the account details",
+           "name": "A customer reads the account details"
+          },
+          {
+           "key": "accounts/account-details.feature:16|A customer who is not signed in cannot read the account details",
+           "name": "A customer who is not signed in cannot read the account details"
+          },
+          {
+           "key": "accounts/account-details.feature:21|The first delivery address becomes the default one",
+           "name": "The first delivery address becomes the default one"
+          },
+          {
+           "key": "accounts/account-details.feature:26|An address with an invalid postal code is refused",
+           "name": "An address with an invalid postal code is refused"
+          },
+          {
+           "key": "accounts/account-details.feature:31|A customer chooses another default address",
+           "name": "A customer chooses another default address"
+          },
+          {
+           "key": "accounts/delete-account.feature:12|A customer deletes the account",
+           "name": "A customer deletes the account"
+          },
+          {
+           "key": "accounts/delete-account.feature:18|A visitor cannot delete an account",
+           "name": "A visitor cannot delete an account"
+          },
+          {
+           "key": "accounts/delivery-address.feature:11|A service allowed to read addresses gets the default address",
+           "name": "A service allowed to read addresses gets the default address"
+          },
+          {
+           "key": "accounts/delivery-address.feature:18|A customer without a default address has none to give",
+           "name": "A customer without a default address has none to give"
+          },
+          {
+           "key": "accounts/delivery-address.feature:23|A service not allowed to read addresses is refused",
+           "name": "A service not allowed to read addresses is refused"
+          },
+          {
+           "key": "accounts/sign-in.feature:11|A customer signs in with the right password",
+           "name": "A customer signs in with the right password"
+          },
+          {
+           "key": "accounts/sign-in.feature:16|A wrong password is refused",
+           "name": "A wrong password is refused"
+          },
+          {
+           "key": "accounts/sign-in.feature:20|A locked account refuses even the right password",
+           "name": "A locked account refuses even the right password"
+          },
+          {
+           "key": "accounts/sign-in.feature:26|A deleted account cannot sign in",
+           "name": "A deleted account cannot sign in"
+          },
+          {
+           "key": "accounts/sign-up.feature:14|An e-mail already used is refused",
+           "name": "An e-mail already used is refused"
+          },
+          {
+           "key": "accounts/support-access.feature:12|Support reads the account of a customer",
+           "name": "Support reads the account of a customer"
+          },
+          {
+           "key": "accounts/support-access.feature:18|A customer cannot read the account of another customer",
+           "name": "A customer cannot read the account of another customer"
+          }
+         ],
+         "summary": {
+          "key": "systems.preparedBy",
+          "params": {
+           "count": 17
+          }
+         }
+        },
+        {
+         "scenarios": [
+          {
+           "key": "accounts/delete-account.feature:12|A customer deletes the account",
+           "name": "A customer deletes the account"
+          },
+          {
+           "key": "accounts/sign-up.feature:8|A visitor creates an account",
+           "name": "A visitor creates an account"
+          }
+         ],
+         "summary": {
+          "key": "systems.verifiedBy",
+          "params": {
+           "count": 2
+          }
+         }
+        }
+       ],
+       "name": "customers"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.tables"
+     }
+    }
+   ],
+   "title": "db:customers"
+  }
+ }
+}

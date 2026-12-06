@@ -1,0 +1,110 @@
+[
+ {
+  "id": "rabbit-sent",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator raises the alert \"a-1\"",
+  "step": "Then the alert \"a-1\" goes out",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "benchAlerts"
+   ],
+   [
+    "part",
+    "topics.alerts"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/rabbit-sent.steps.ts"
+   ]
+  ]
+ },
+ {
+  "id": "push-sent",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator pings \"p-1\" live",
+  "step": "Then \"p-1\" is heard live",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "liveChannel"
+   ],
+   [
+    "part",
+    "messages.ping"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/push-sent.steps.ts"
+   ]
+  ]
+ },
+ {
+  "id": "mail-sent",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator greets \"Ada\" at \"ada@bench.test\"",
+  "step": "Then \"ada@bench.test\" receives a greeting for \"Ada\"",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "outbox"
+   ],
+   [
+    "part",
+    "greeting"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/mail-sent.steps.ts"
+   ]
+  ]
+ }
+]

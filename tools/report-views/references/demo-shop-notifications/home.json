@@ -1,0 +1,640 @@
+{
+ "blind": null,
+ "details": {
+  "executions": null,
+  "features": {
+   "label": {
+    "key": "home.more.features",
+    "params": {
+     "count": 4
+    }
+   },
+   "value": "4"
+  },
+  "nominal": {
+   "hint": [
+    {
+     "key": "home.more.nominalTotal",
+     "params": {
+      "total": 17
+     }
+    }
+   ],
+   "label": {
+    "key": "home.more.nominal",
+    "params": {
+     "count": 10,
+     "percent": 58.8
+    }
+   },
+   "nominalScenarios": 10,
+   "totalScenarios": 17
+  },
+  "passed": null,
+  "quality": {
+   "percent": 99.4
+  },
+  "scenarios": {
+   "label": {
+    "key": "home.more.scenarios",
+    "params": {
+     "count": 17
+    }
+   },
+   "value": "17"
+  },
+  "useCases": {
+   "label": {
+    "key": "home.more.actions",
+    "params": {
+     "count": 10
+    }
+   },
+   "value": "10"
+  }
+ },
+ "domains": {
+  "flat": false,
+  "orphans": [],
+  "rows": [
+   {
+    "cases": {
+     "percent": 64.7,
+     "text": {
+      "key": "home.domain.cases",
+      "params": {
+       "covered": 11,
+       "total": 17
+      }
+     },
+     "tier": "mid"
+    },
+    "domain": "notification",
+    "matrix": {
+     "state": "tables",
+     "tables": [
+      {
+       "columns": [
+        {
+         "key": "case.nominal"
+        },
+        {
+         "key": "case.unauthenticated"
+        },
+        {
+         "key": "case.forbidden"
+        },
+        {
+         "key": "case.notFound"
+        }
+       ],
+       "head": {
+        "key": "home.matrix.useCase"
+       },
+       "rows": [
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Ask to hear when a product is back in stock"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "state": "covered"
+          }
+         ],
+         "name": "Take a stock alert back"
+        }
+       ]
+      },
+      {
+       "columns": [
+        {
+         "key": "case.nominal"
+        },
+        {
+         "key": "case.inputDown"
+        }
+       ],
+       "head": {
+        "key": "home.matrix.useCaseByEvent"
+       },
+       "rows": [
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          }
+         ],
+         "name": "Confirm the deletion of an account"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          }
+         ],
+         "name": "Mail the customer that the order is confirmed"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          }
+         ],
+         "name": "Mail the customer that the parcel left"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          }
+         ],
+         "name": "Tell the customer the order awaits stock"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "hint": null,
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Tell the customer the parcel left"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "hint": null,
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Tell the customer the parcel was delivered"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          }
+         ],
+         "name": "Tell those waiting that a product is back in stock"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          }
+         ],
+         "name": "Welcome a new customer"
+        }
+       ]
+      }
+     ]
+    },
+    "routes": {
+     "choices": [
+      "notifications"
+     ],
+     "hint": [
+      {
+       "key": "home.domain.noTag"
+      },
+      {
+       "key": "home.domain.suggestedTags",
+       "params": {
+        "tags": "notifications"
+       }
+      },
+      {
+       "key": "home.domain.declareTags"
+      },
+      "\"domainTags\": { \"notification\": [\"notifications\"] }"
+     ],
+     "state": "noTag"
+    }
+   }
+  ]
+ },
+ "explanations": {
+  "cases": {
+   "definition": [
+    {
+     "key": "home.exp.cases",
+     "params": {
+      "detail": {
+       "key": "home.exp.casesDetail",
+       "params": {
+        "covered": 11,
+        "total": 17
+       }
+      }
+     }
+    },
+    {
+     "key": "home.exp.casesEvents"
+    },
+    {
+     "key": "home.exp.casesProven"
+    }
+   ],
+   "reading": {
+    "key": "home.plane.readCases"
+   }
+  },
+  "plane": {
+   "outside": [
+    {
+     "domains": [
+      "notification"
+     ],
+     "reason": "withoutRoute"
+    }
+   ],
+   "points": [],
+   "project": {
+    "breadth": 100,
+    "cases": {
+     "covered": 11,
+     "total": 17
+    },
+    "depth": 64.7,
+    "detail": {
+     "cases": {
+      "key": "home.stat.casesFraction",
+      "params": {
+       "covered": 11,
+       "total": 17
+      }
+     },
+     "routes": {
+      "key": "home.stat.routesFraction",
+      "params": {
+       "covered": 2,
+       "total": 2
+      }
+     }
+    },
+    "routes": {
+     "covered": 2,
+     "total": 2
+    }
+   },
+   "routesOutsideDomains": {
+    "key": "home.plane.routesOutsideDomains",
+    "params": {
+     "count": 2
+    }
+   }
+  },
+  "quality": {
+   "byDomain": [
+    {
+     "domain": "notification",
+     "percent": 99.4,
+     "tier": "high"
+    }
+   ],
+   "definition": [
+    {
+     "key": "home.exp.quality"
+    }
+   ]
+  },
+  "routes": {
+   "definition": [
+    {
+     "key": "home.exp.routes",
+     "params": {
+      "detail": {
+       "key": "home.exp.routesDetail",
+       "params": {
+        "covered": 2,
+        "total": 2
+       }
+      }
+     }
+    }
+   ],
+   "reading": {
+    "key": "home.plane.readRoutes"
+   }
+  },
+  "semantic": {
+   "definition": {
+    "key": "home.exp.complete"
+   },
+   "toMigrate": null
+  }
+ },
+ "header": {
+  "gauges": [
+   {
+    "fraction": {
+     "key": "home.stat.casesFraction",
+     "params": {
+      "covered": 11,
+      "total": 17
+     }
+    },
+    "gap": [],
+    "kind": "cases",
+    "percent": 64.7,
+    "tier": "mid"
+   },
+   {
+    "fraction": {
+     "key": "home.stat.routesFraction",
+     "params": {
+      "covered": 2,
+      "total": 2
+     }
+    },
+    "gap": [],
+    "kind": "routes",
+    "percent": 100,
+    "tier": "high"
+   },
+   {
+    "barPercent": 100,
+    "incomplete": {
+     "key": "home.stat.incomplete",
+     "params": {
+      "count": 0
+     }
+    },
+    "kind": "semantic",
+    "semantic": 17,
+    "tier": "high",
+    "total": 17
+   },
+   {
+    "kind": "lastRun",
+    "run": {
+     "failing": false,
+     "opens": null,
+     "passed": 17,
+     "statuses": [
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.passed",
+        "params": {
+         "count": 17
+        }
+       }
+      },
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.failed",
+        "params": {
+         "count": 0
+        }
+       }
+      }
+     ],
+     "total": 17
+    }
+   }
+  ],
+  "stacksBanner": null,
+  "title": {
+   "project": "@demo-shop/notifications",
+   "scope": [
+    {
+     "key": "home.stack",
+     "params": {
+      "stack": "kafka"
+     }
+    }
+   ]
+  }
+ },
+ "migration": null,
+ "questions": [
+  {
+   "detail": {
+    "key": "question.failing",
+    "params": {
+     "system": "mail:outbox"
+    }
+   },
+   "kind": {
+    "key": "question.dependency"
+   },
+   "wording": [
+    {
+     "key": "question.dependency.mail",
+     "params": {
+      "action": "Confirm the deletion of an account",
+      "system": "mail:outbox"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "question.failing",
+    "params": {
+     "system": "mail:outbox"
+    }
+   },
+   "kind": {
+    "key": "question.dependency"
+   },
+   "wording": [
+    {
+     "key": "question.dependency.mail",
+     "params": {
+      "action": "Mail the customer that the order is confirmed",
+      "system": "mail:outbox"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "question.failing",
+    "params": {
+     "system": "mail:outbox"
+    }
+   },
+   "kind": {
+    "key": "question.dependency"
+   },
+   "wording": [
+    {
+     "key": "question.dependency.mail",
+     "params": {
+      "action": "Mail the customer that the parcel left",
+      "system": "mail:outbox"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "question.failing",
+    "params": {
+     "system": "mail:outbox"
+    }
+   },
+   "kind": {
+    "key": "question.dependency"
+   },
+   "wording": [
+    {
+     "key": "question.dependency.mail",
+     "params": {
+      "action": "Tell the customer the order awaits stock",
+      "system": "mail:outbox"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "question.failing",
+    "params": {
+     "system": "mail:outbox"
+    }
+   },
+   "kind": {
+    "key": "question.dependency"
+   },
+   "wording": [
+    {
+     "key": "question.dependency.mail",
+     "params": {
+      "action": "Tell those waiting that a product is back in stock",
+      "system": "mail:outbox"
+     }
+    }
+   ]
+  }
+ ],
+ "stackMatrix": null,
+ "tracks": {
+  "count": {
+   "key": "cta.count",
+   "params": {
+    "count": 2
+   }
+  },
+  "folded": [],
+  "more": null,
+  "none": null,
+  "shown": [
+   {
+    "defect": false,
+    "kind": "cases",
+    "n": 6,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.cases.sentence",
+     "params": {
+      "count": 6
+     }
+    },
+    "sheet": "cases",
+    "unit": {
+     "key": "guide.cases.unit",
+     "params": {
+      "count": 6
+     }
+    },
+    "verb": {
+     "key": "cta.cases.verb"
+    }
+   },
+   {
+    "defect": false,
+    "kind": "shallow",
+    "n": 4,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.shallow.sentence",
+     "params": {
+      "count": 4
+     }
+    },
+    "sheet": "shallow",
+    "unit": {
+     "key": "guide.shallow.unit",
+     "params": {
+      "count": 4
+     }
+    },
+    "verb": {
+     "key": "cta.shallow.verb"
+    }
+   }
+  ]
+ },
+ "uncovered": {
+  "misnamedKeys": [],
+  "state": "none"
+ },
+ "ways": null
+}

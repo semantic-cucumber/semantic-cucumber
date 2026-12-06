@@ -1,0 +1,8 @@
+{
+  "request": { "method": "GET", "urlPath": "/products/mug-blue" },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": { "sku": "mug-blue", "price": 1290 }
+  }
+}

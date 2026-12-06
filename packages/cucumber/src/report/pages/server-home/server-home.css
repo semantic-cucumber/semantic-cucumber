@@ -1,0 +1,37 @@
+
+  .desk-lede { font-size: 1rem; line-height: 1.55; max-width: 640px; }
+  .moves:first-of-type { margin-top: 2.4rem; }
+  .moves { margin-bottom: 2.6rem; }
+  .moves-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: .5rem; margin-bottom: 1rem; }
+  .moves-head h2 { font: 400 1.5rem/1.2 var(--serif); margin: 0; }
+  .moves-head span { font-size: .78rem; color: var(--muted); }
+  .pts { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .75rem; }
+  .pt { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.1rem .8rem; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--green); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
+  a.pt:hover { border-color: var(--green); transform: translateY(-2px); }
+  .pt.down { border-top-color: var(--warn); }
+  a.pt.down:hover { border-color: var(--warn); }
+  .pt.stale, .pt.quiet { border-top-color: var(--muted); }
+  a.pt.stale:hover, a.pt.quiet:hover { border-color: var(--muted); }
+  .pt-head { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+  .pt-head .mark { width: 1.9rem; height: 1.9rem; font-size: .72rem; flex: none; }
+  .pt-title { display: flex; flex-direction: column; min-width: 0; }
+  .pt-name { font-weight: 600; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pt-app { font-size: .66rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pt-figure { font: 400 2.1rem/1.1 var(--figures); margin-top: .35rem; }
+  .pt-figure small { font: .8rem var(--sans); color: var(--muted); margin-left: .35rem; }
+  .pt-say { font-size: .85rem; line-height: 1.45; }
+  .pt-say b { color: var(--green); font-weight: 600; }
+  .pt.down .pt-say b { color: var(--warn); }
+  .pt.stale .pt-say b { color: var(--muted); }
+  .pt .spark { height: 34px; margin-top: .3rem; }
+  .pt.down .spark-line { stroke: var(--warn); }
+  .pt.down .spark-area { fill: color-mix(in srgb, var(--warn) 10%, transparent); }
+  .pt.down .spark circle { fill: var(--warn); }
+  .pt-fails { display: flex; flex-direction: column; gap: .1rem; font-size: .76rem; color: var(--muted); margin-top: .3rem; min-height: 34px; }
+  .pt-fails span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pt-fails span:not(.more)::before { content: "✕ "; color: var(--warn); }
+  .pt-stale { font-size: .76rem; color: var(--muted); margin-top: .3rem; min-height: 34px; }
+  .pt-go { margin-top: auto; padding-top: .6rem; border-top: 1px solid var(--line); font: 600 .78rem var(--sans); color: var(--green); display: flex; justify-content: space-between; }
+  .pt.down .pt-go { color: var(--warn); }
+  .pt.stale .pt-go, .pt.quiet .pt-go { color: var(--muted); }
+  .moves-rest { font-size: .85rem; color: var(--muted); }

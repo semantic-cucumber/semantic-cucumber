@@ -1,0 +1,38 @@
+[
+ {
+  "id": "mail-sent",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator greets \"Ada\" at \"ada@bench.test\" late",
+  "step": "Then \"ada@bench.test\" receives a greeting for \"Ada\"",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "outbox"
+   ],
+   [
+    "part",
+    "greeting"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/mail-sent.steps.ts"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,32 @@
+{
+ "gauges": [
+  {
+   "covered": 2,
+   "key": "cases",
+   "percent": 100,
+   "total": 2
+  },
+  {
+   "key": "quality",
+   "percent": 95
+  },
+  {
+   "covered": 2,
+   "key": "semantic",
+   "percent": 100,
+   "total": 2
+  }
+ ],
+ "run": {
+  "at": {},
+  "executions": 2,
+  "failing": [],
+  "failingByStatus": [],
+  "failingTheRun": 0,
+  "passed": 2,
+  "total": 2,
+  "variants": 0
+ },
+ "scenarios": 2,
+ "scenariosWithOneAct": 2
+}

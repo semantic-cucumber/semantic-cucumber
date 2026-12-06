@@ -1,0 +1,4142 @@
+{
+  "project": "@demo-shop/customers",
+  "corpus": {
+    "features": 6,
+    "scenarios": 20,
+    "actions": 8,
+    "scenariosWithoutModel": 0,
+    "inheritedScenarios": 0,
+    "unnamedActions": 0,
+    "useCases": 8
+  },
+  "systems": [
+    {
+      "name": "bus:customers",
+      "family": "event",
+      "observed": true
+    }
+  ],
+  "actions": [
+    {
+      "name": "Add a delivery address",
+      "constant": "addAddress",
+      "domain": "accounts",
+      "branches": [
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "201",
+            "400"
+          ],
+          "scenarios": 2,
+          "played": [
+            {
+              "feature": "features/accounts/account-details.feature",
+              "scenario": "The first delivery address becomes the default one",
+              "key": "accounts/account-details.feature:21|The first delivery address becomes the default one"
+            },
+            {
+              "feature": "features/accounts/account-details.feature",
+              "scenario": "An address with an invalid postal code is refused",
+              "key": "accounts/account-details.feature:26|An address with an invalid postal code is refused"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "customer",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [],
+      "effects": [],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "201"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "badRequest",
+          "expected": false,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "400"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "customersDb"
+          ]
+        }
+      ],
+      "access": "authenticated",
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/customers/me/addresses"
+        }
+      ]
+    },
+    {
+      "name": "Choose the default address",
+      "constant": "chooseDefaultAddress",
+      "domain": "accounts",
+      "branches": [
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "200"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/accounts/account-details.feature",
+              "scenario": "A customer chooses another default address",
+              "key": "accounts/account-details.feature:31|A customer chooses another default address"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "customer",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [],
+      "effects": [],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "200"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "customersDb"
+          ]
+        }
+      ],
+      "access": "authenticated",
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/customers/me/addresses/:id/default"
+        }
+      ]
+    },
+    {
+      "name": "Create an account",
+      "constant": "signUp",
+      "domain": "accounts",
+      "branches": [
+        {
+          "actor": "visitor",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "201",
+            "400",
+            "409"
+          ],
+          "scenarios": 4,
+          "played": [
+            {
+              "feature": "features/accounts/sign-up.feature",
+              "scenario": "A visitor creates an account",
+              "key": "accounts/sign-up.feature:8|A visitor creates an account"
+            },
+            {
+              "feature": "features/accounts/sign-up.feature",
+              "scenario": "An e-mail already used is refused",
+              "key": "accounts/sign-up.feature:14|An e-mail already used is refused"
+            },
+            {
+              "feature": "features/accounts/sign-up.feature",
+              "scenario": "An e-mail that is not one is refused",
+              "key": "accounts/sign-up.feature:22|An e-mail that is not one is refused"
+            },
+            {
+              "feature": "features/accounts/sign-up.feature",
+              "scenario": "A password that is too short is refused",
+              "key": "accounts/sign-up.feature:27|A password that is too short is refused"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "visitor",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "bus:customers",
+          "label": "Event",
+          "family": "event",
+          "icon": "📨",
+          "generic": true
+        }
+      ],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "201"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "badRequest",
+          "expected": false,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "400"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 2
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "conflict",
+          "expected": false,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "409"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "bus:customers",
+          "family": "event",
+          "failureTested": false,
+          "ops": [
+            "customerEvents"
+          ],
+          "role": "written"
+        },
+        {
+          "system": "db:customers",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "customersDb"
+          ]
+        }
+      ],
+      "access": "public",
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/customers"
+        }
+      ]
+    },
+    {
+      "name": "Delete my account",
+      "constant": "deleteAccount",
+      "domain": "accounts",
+      "branches": [
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "204"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/accounts/delete-account.feature",
+              "scenario": "A customer deletes the account",
+              "key": "accounts/delete-account.feature:12|A customer deletes the account"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "visitor",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "401"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/accounts/delete-account.feature",
+              "scenario": "A visitor cannot delete an account",
+              "key": "accounts/delete-account.feature:18|A visitor cannot delete an account"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "customer",
+          "grant": "allowed",
+          "reason": null
+        },
+        {
+          "actor": "visitor",
+          "grant": "refused",
+          "reason": "auth"
+        }
+      ],
+      "contexts": [],
+      "effects": [],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "204"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "401"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "customersDb"
+          ]
+        }
+      ],
+      "access": "authenticated",
+      "routes": [
+        {
+          "method": "DELETE",
+          "path": "/customers/me"
+        }
+      ]
+    },
+    {
+      "name": "Read a customer's account",
+      "constant": "readCustomer",
+      "domain": "accounts",
+      "branches": [
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "403"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/accounts/support-access.feature",
+              "scenario": "A customer cannot read the account of another customer",
+              "key": "accounts/support-access.feature:18|A customer cannot read the account of another customer"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "support agent",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "200"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/accounts/support-access.feature",
+              "scenario": "Support reads the account of a customer",
+              "key": "accounts/support-access.feature:12|Support reads the account of a customer"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "customer",
+          "grant": "refused",
+          "reason": null
+        },
+        {
+          "actor": "support agent",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [],
+      "effects": [],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "200"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "403"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "customersDb"
+          ]
+        }
+      ],
+      "access": "authenticated",
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/customers/:id"
+        }
+      ]
+    },
+    {
+      "name": "Read a customer's default address",
+      "constant": "readDefaultAddress",
+      "domain": "accounts",
+      "branches": [
+        {
+          "actor": "internal service",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "403"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/accounts/delivery-address.feature",
+              "scenario": "A service not allowed to read addresses is refused",
+              "key": "accounts/delivery-address.feature:23|A service not allowed to read addresses is refused"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "internal service",
+          "facts": [],
+          "roles": [
+            "read-addresses"
+          ],
+          "rolesExplicit": true,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "200",
+            "404"
+          ],
+          "scenarios": 2,
+          "played": [
+            {
+              "feature": "features/accounts/delivery-address.feature",
+              "scenario": "A service allowed to read addresses gets the default address",
+              "key": "accounts/delivery-address.feature:11|A service allowed to read addresses gets the default address"
+            },
+            {
+              "feature": "features/accounts/delivery-address.feature",
+              "scenario": "A customer without a default address has none to give",
+              "key": "accounts/delivery-address.feature:18|A customer without a default address has none to give"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "internal service",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [
+        {
+          "actor": "internal service",
+          "roles": [
+            "read-addresses"
+          ],
+          "scope": [],
+          "rolesExplicit": true,
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            {
+              "code": "200",
+              "grant": "allowed",
+              "reason": null
+            },
+            {
+              "code": "404",
+              "grant": "inconclusive",
+              "reason": null
+            }
+          ],
+          "scenarios": 2
+        }
+      ],
+      "effects": [],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "200"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "403"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "404"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "customersDb"
+          ]
+        }
+      ],
+      "access": "authenticated",
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/delivery-addresses/:email"
+        }
+      ]
+    },
+    {
+      "name": "Read my account",
+      "constant": "readOwnAccount",
+      "domain": "accounts",
+      "branches": [
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "200"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/accounts/account-details.feature",
+              "scenario": "A customer reads the account details",
+              "key": "accounts/account-details.feature:11|A customer reads the account details"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "401"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/accounts/account-details.feature",
+              "scenario": "A customer who is not signed in cannot read the account details",
+              "key": "accounts/account-details.feature:16|A customer who is not signed in cannot read the account details"
+            }
+          ],
+          "authentications": [
+            "no credentials"
+          ]
+        }
+      ],
+      "rights": [
+        {
+          "actor": "customer",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [],
+      "effects": [],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "200"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "401"
+          ],
+          "facts": [],
+          "authentications": [
+            "no credentials"
+          ],
+          "scenarios": 1
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "customersDb"
+          ]
+        }
+      ],
+      "access": "authenticated",
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/customers/me"
+        }
+      ]
+    },
+    {
+      "name": "Sign in",
+      "constant": "signIn",
+      "domain": "accounts",
+      "branches": [
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "200",
+            "401",
+            "429"
+          ],
+          "scenarios": 4,
+          "played": [
+            {
+              "feature": "features/accounts/sign-in.feature",
+              "scenario": "A customer signs in with the right password",
+              "key": "accounts/sign-in.feature:11|A customer signs in with the right password"
+            },
+            {
+              "feature": "features/accounts/sign-in.feature",
+              "scenario": "A wrong password is refused",
+              "key": "accounts/sign-in.feature:16|A wrong password is refused"
+            },
+            {
+              "feature": "features/accounts/sign-in.feature",
+              "scenario": "A locked account refuses even the right password",
+              "key": "accounts/sign-in.feature:20|A locked account refuses even the right password"
+            },
+            {
+              "feature": "features/accounts/sign-in.feature",
+              "scenario": "A deleted account cannot sign in",
+              "key": "accounts/sign-in.feature:26|A deleted account cannot sign in"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "customer",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [],
+      "effects": [],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "200"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "credentialsRefused",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "401"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 2
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "tooManyRequests",
+          "expected": false,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "429"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "customersDb"
+          ]
+        }
+      ],
+      "access": "login",
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/sessions"
+        }
+      ]
+    }
+  ],
+  "rawRequests": [],
+  "events": [],
+  "emittedEvents": [
+    "CustomerDeleted",
+    "CustomerRegistered"
+  ],
+  "synthesis": {
+    "score": {
+      "coveredCases": 14,
+      "totalCases": 28,
+      "percent": 50,
+      "actions": 8,
+      "events": 0,
+      "complete": 1,
+      "actionCases": {
+        "covered": 14,
+        "total": 28
+      },
+      "eventCases": {
+        "covered": 0,
+        "total": 0
+      },
+      "writtenCases": 14,
+      "notPlayedCases": 0,
+      "failedCases": 0
+    },
+    "onlyNominal": 1,
+    "domains": [
+      {
+        "domain": "accounts",
+        "actions": 8,
+        "events": 0,
+        "coveredCases": 14,
+        "totalCases": 28,
+        "percent": 50
+      }
+    ],
+    "questions": [
+      {
+        "action": "Add a delivery address",
+        "kind": "case",
+        "caseKind": "forbidden"
+      },
+      {
+        "action": "Choose the default address",
+        "kind": "case",
+        "caseKind": "forbidden"
+      },
+      {
+        "action": "Read a customer's account",
+        "kind": "case",
+        "caseKind": "notFound"
+      },
+      {
+        "action": "Read a customer's default address",
+        "kind": "case",
+        "caseKind": "unauthenticated"
+      }
+    ],
+    "nominal": {
+      "percent": 40,
+      "nominalScenarios": 8,
+      "totalScenarios": 20,
+      "dense": []
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "A customer reads the account details",
+      "key": "accounts/account-details.feature:11|A customer reads the account details",
+      "label": "A customer reads the account details",
+      "feature": "features/accounts/account-details.feature",
+      "domain": "accounts",
+      "line": 11,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Read my account"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Alice reads the account details",
+          "role": "action",
+          "semantic": true,
+          "line": 12,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Alice receives 200",
+          "role": "outcome",
+          "semantic": true,
+          "line": 13,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "Alice is shown the name \"Alice\"",
+          "role": "outcome",
+          "semantic": true,
+          "line": 14,
+          "keyword": "And",
+          "operation": "Result"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "A customer who is not signed in cannot read the account details",
+      "key": "accounts/account-details.feature:16|A customer who is not signed in cannot read the account details",
+      "label": "A customer who is not signed in cannot read the account details",
+      "feature": "features/accounts/account-details.feature",
+      "domain": "accounts",
+      "line": 16,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Read my account"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "401"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Alice is not signed in",
+          "role": "context",
+          "semantic": true,
+          "line": 17,
+          "keyword": "Given",
+          "operation": "ActorSignedOut"
+        },
+        {
+          "text": "Alice reads the account details",
+          "role": "action",
+          "semantic": true,
+          "line": 18,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Alice receives 401",
+          "role": "outcome",
+          "semantic": true,
+          "line": 19,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "unauthenticated"
+      ]
+    },
+    {
+      "scenario": "The first delivery address becomes the default one",
+      "key": "accounts/account-details.feature:21|The first delivery address becomes the default one",
+      "label": "The first delivery address becomes the default one",
+      "feature": "features/accounts/account-details.feature",
+      "domain": "accounts",
+      "line": 21,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Add a delivery address"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "201"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "label": "addresses.created",
+          "key": "db:customers.addresses.created"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Alice adds the delivery address \"1 rue de la Paix\", \"75002\" \"Paris\"",
+          "role": "action",
+          "semantic": true,
+          "line": 22,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Alice receives 201",
+          "role": "outcome",
+          "semantic": true,
+          "line": 23,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the address \"1 rue de la Paix\" in \"Paris\" is recorded as the default one of Alice",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:customers.addresses.created",
+              "family": "database"
+            }
+          ],
+          "line": 24,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "An address with an invalid postal code is refused",
+      "key": "accounts/account-details.feature:26|An address with an invalid postal code is refused",
+      "label": "An address with an invalid postal code is refused",
+      "feature": "features/accounts/account-details.feature",
+      "domain": "accounts",
+      "line": 26,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Add a delivery address"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "400"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "label": "no address is recorded"
+        }
+      ],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Alice adds the delivery address \"1 rue de la Paix\", \"7500\" \"Paris\"",
+          "role": "action",
+          "semantic": true,
+          "line": 27,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Alice receives 400",
+          "role": "outcome",
+          "semantic": true,
+          "line": 28,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "no address is recorded",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:customers",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 29,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "malformed"
+      ]
+    },
+    {
+      "scenario": "A customer chooses another default address",
+      "key": "accounts/account-details.feature:31|A customer chooses another default address",
+      "label": "A customer chooses another default address",
+      "feature": "features/accounts/account-details.feature",
+      "domain": "accounts",
+      "line": 31,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Choose the default address"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "label": "addresses.updated",
+          "key": "db:customers.addresses.updated"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 7,
+      "steps": 7,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Alice has the default address \"a-home\" in \"Paris\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 32,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "Alice has another address \"a-work\" in \"Lyon\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 33,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Alice makes \"a-work\" the default address",
+          "role": "action",
+          "semantic": true,
+          "line": 34,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Alice receives 200",
+          "role": "outcome",
+          "semantic": true,
+          "line": 35,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the default address of Alice moves from \"a-home\" to \"a-work\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:customers.addresses.updated",
+              "family": "database"
+            }
+          ],
+          "line": 36,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "A customer deletes the account",
+      "key": "accounts/delete-account.feature:12|A customer deletes the account",
+      "label": "A customer deletes the account",
+      "feature": "features/accounts/delete-account.feature",
+      "domain": "accounts",
+      "line": 12,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Delete my account"
+      ],
+      "events": [],
+      "emittedEvents": [
+        "CustomerDeleted"
+      ],
+      "outcomes": [
+        "204"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "label": "addresses.removed",
+          "key": "db:customers.addresses.removed"
+        },
+        {
+          "system": "db:customers",
+          "family": "database",
+          "label": "customers.updated",
+          "key": "db:customers.customers.updated"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 7,
+      "steps": 7,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Alice has the default address \"a-home\" in \"Paris\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 10,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Alice deletes the account",
+          "role": "action",
+          "semantic": true,
+          "line": 13,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Alice receives 204",
+          "role": "outcome",
+          "semantic": true,
+          "line": 14,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the account of Alice is anonymized",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:customers.customers.updated",
+              "family": "database"
+            }
+          ],
+          "line": 15,
+          "keyword": "And",
+          "operation": "Fact"
+        },
+        {
+          "text": "the addresses of Alice are removed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:customers.addresses.removed",
+              "family": "database"
+            }
+          ],
+          "line": 16,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "A visitor cannot delete an account",
+      "key": "accounts/delete-account.feature:18|A visitor cannot delete an account",
+      "label": "A visitor cannot delete an account",
+      "feature": "features/accounts/delete-account.feature",
+      "domain": "accounts",
+      "line": 18,
+      "actors": [
+        "customer",
+        "visitor"
+      ],
+      "actions": [
+        "Delete my account"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "401"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "label": "no account is changed"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Alice has the default address \"a-home\" in \"Paris\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 10,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "the visitor deletes the account",
+          "role": "action",
+          "semantic": true,
+          "line": 19,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the visitor receives 401",
+          "role": "outcome",
+          "semantic": true,
+          "line": 20,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "no account is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:customers",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 21,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "unauthenticated"
+      ]
+    },
+    {
+      "scenario": "A service allowed to read addresses gets the default address",
+      "key": "accounts/delivery-address.feature:11|A service allowed to read addresses gets the default address",
+      "label": "A service allowed to read addresses gets the default address",
+      "feature": "features/accounts/delivery-address.feature",
+      "domain": "accounts",
+      "line": 11,
+      "actors": [
+        "customer",
+        "internal service"
+      ],
+      "roles": [
+        "read-addresses"
+      ],
+      "actions": [
+        "Read a customer's default address"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 7,
+      "steps": 7,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Alice has the default address \"a-home\" in \"Paris\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 12,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "an internal service is allowed to read addresses",
+          "role": "context",
+          "semantic": true,
+          "line": 13,
+          "keyword": "And",
+          "operation": "ActorHasRoles"
+        },
+        {
+          "text": "the internal service reads the default address of Alice",
+          "role": "action",
+          "semantic": true,
+          "line": 14,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the internal service receives 200",
+          "role": "outcome",
+          "semantic": true,
+          "line": 15,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the internal service is given an address in \"Paris\"",
+          "role": "outcome",
+          "semantic": true,
+          "line": 16,
+          "keyword": "And",
+          "operation": "Result"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "A customer without a default address has none to give",
+      "key": "accounts/delivery-address.feature:18|A customer without a default address has none to give",
+      "label": "A customer without a default address has none to give",
+      "feature": "features/accounts/delivery-address.feature",
+      "domain": "accounts",
+      "line": 18,
+      "actors": [
+        "customer",
+        "internal service"
+      ],
+      "roles": [
+        "read-addresses"
+      ],
+      "actions": [
+        "Read a customer's default address"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "404"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "an internal service is allowed to read addresses",
+          "role": "context",
+          "semantic": true,
+          "line": 19,
+          "keyword": "Given",
+          "operation": "ActorHasRoles"
+        },
+        {
+          "text": "the internal service reads the default address of Alice",
+          "role": "action",
+          "semantic": true,
+          "line": 20,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the internal service receives 404",
+          "role": "outcome",
+          "semantic": true,
+          "line": 21,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "notFound"
+      ]
+    },
+    {
+      "scenario": "A service not allowed to read addresses is refused",
+      "key": "accounts/delivery-address.feature:23|A service not allowed to read addresses is refused",
+      "label": "A service not allowed to read addresses is refused",
+      "feature": "features/accounts/delivery-address.feature",
+      "domain": "accounts",
+      "line": 23,
+      "actors": [
+        "customer",
+        "internal service"
+      ],
+      "actions": [
+        "Read a customer's default address"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "403"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Alice has the default address \"a-home\" in \"Paris\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 24,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "an internal service reads the default address of Alice",
+          "role": "action",
+          "semantic": true,
+          "line": 25,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the internal service receives 403",
+          "role": "outcome",
+          "semantic": true,
+          "line": 26,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "forbidden"
+      ]
+    },
+    {
+      "scenario": "A customer signs in with the right password",
+      "key": "accounts/sign-in.feature:11|A customer signs in with the right password",
+      "label": "A customer signs in with the right password",
+      "feature": "features/accounts/sign-in.feature",
+      "domain": "accounts",
+      "line": 11,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Sign in"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Alice signs in with the password \"correct horse\"",
+          "role": "action",
+          "semantic": true,
+          "line": 12,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Alice receives 200",
+          "role": "outcome",
+          "semantic": true,
+          "line": 13,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "Alice is given a token",
+          "role": "outcome",
+          "semantic": true,
+          "line": 14,
+          "keyword": "And",
+          "operation": "Result"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "A wrong password is refused",
+      "key": "accounts/sign-in.feature:16|A wrong password is refused",
+      "label": "A wrong password is refused",
+      "feature": "features/accounts/sign-in.feature",
+      "domain": "accounts",
+      "line": 16,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Sign in"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "401"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 4,
+      "steps": 4,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Alice signs in with the password \"wrong horse\"",
+          "role": "action",
+          "semantic": true,
+          "line": 17,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Alice receives 401",
+          "role": "outcome",
+          "semantic": true,
+          "line": 18,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "credentialsRefused"
+      ]
+    },
+    {
+      "scenario": "A locked account refuses even the right password",
+      "key": "accounts/sign-in.feature:20|A locked account refuses even the right password",
+      "label": "A locked account refuses even the right password",
+      "feature": "features/accounts/sign-in.feature",
+      "domain": "accounts",
+      "line": 20,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Sign in"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "429"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "label": "no account is changed"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Alice failed to sign in five times in a row",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 21,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "Alice signs in with the password \"correct horse\"",
+          "role": "action",
+          "semantic": true,
+          "line": 22,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Alice receives 429",
+          "role": "outcome",
+          "semantic": true,
+          "line": 23,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "no account is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:customers",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 24,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "tooManyRequests"
+      ]
+    },
+    {
+      "scenario": "A deleted account cannot sign in",
+      "key": "accounts/sign-in.feature:26|A deleted account cannot sign in",
+      "label": "A deleted account cannot sign in",
+      "feature": "features/accounts/sign-in.feature",
+      "domain": "accounts",
+      "line": 26,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Sign in"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "401"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Bob is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 27,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "the account of Bob was deleted",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 28,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Bob signs in with the password \"correct horse\"",
+          "role": "action",
+          "semantic": true,
+          "line": 29,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Bob receives 401",
+          "role": "outcome",
+          "semantic": true,
+          "line": 30,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "credentialsRefused"
+      ]
+    },
+    {
+      "scenario": "A visitor creates an account",
+      "key": "accounts/sign-up.feature:8|A visitor creates an account",
+      "label": "A visitor creates an account",
+      "feature": "features/accounts/sign-up.feature",
+      "domain": "accounts",
+      "line": 8,
+      "actors": [
+        "visitor"
+      ],
+      "actions": [
+        "Create an account"
+      ],
+      "events": [],
+      "emittedEvents": [
+        "CustomerRegistered"
+      ],
+      "outcomes": [
+        "201"
+      ],
+      "inputs": [],
+      "failures": [],
+      "effects": [
+        {
+          "system": "bus:customers",
+          "family": "event",
+          "label": "Event"
+        }
+      ],
+      "stateChanges": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "label": "customers.created",
+          "key": "db:customers.customers.created"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 4,
+      "steps": 4,
+      "gherkin": [
+        {
+          "text": "a visitor signs up as \"carol@demo-shop.test\" named \"Carol\" with the password \"correct horse\"",
+          "role": "action",
+          "semantic": true,
+          "line": 9,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the visitor receives 201",
+          "role": "outcome",
+          "semantic": true,
+          "line": 10,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "an account is created for \"carol@demo-shop.test\" named \"Carol\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:customers.customers.created",
+              "family": "database"
+            }
+          ],
+          "line": 11,
+          "keyword": "And",
+          "operation": "Fact"
+        },
+        {
+          "text": "customers announces that \"carol@demo-shop.test\" registered",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "bus:customers",
+              "family": "event"
+            }
+          ],
+          "line": 12,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "An e-mail already used is refused",
+      "key": "accounts/sign-up.feature:14|An e-mail already used is refused",
+      "label": "An e-mail already used is refused",
+      "feature": "features/accounts/sign-up.feature",
+      "domain": "accounts",
+      "line": 14,
+      "actors": [
+        "customer",
+        "visitor"
+      ],
+      "actions": [
+        "Create an account"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "409"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "bus:customers",
+          "family": "event",
+          "label": "customers announces nothing"
+        },
+        {
+          "system": "db:customers",
+          "family": "database",
+          "label": "no account is created"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 15,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 16,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "a visitor signs up as \"alice@demo-shop.test\" named \"Alice\" with the password \"another one\"",
+          "role": "action",
+          "semantic": true,
+          "line": 17,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the visitor receives 409",
+          "role": "outcome",
+          "semantic": true,
+          "line": 18,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "no account is created",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:customers",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 19,
+          "keyword": "And",
+          "operation": "Fact"
+        },
+        {
+          "text": "customers announces nothing",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "bus:customers",
+              "family": "event",
+              "absent": true
+            }
+          ],
+          "line": 20,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "conflict"
+      ]
+    },
+    {
+      "scenario": "An e-mail that is not one is refused",
+      "key": "accounts/sign-up.feature:22|An e-mail that is not one is refused",
+      "label": "An e-mail that is not one is refused",
+      "feature": "features/accounts/sign-up.feature",
+      "domain": "accounts",
+      "line": 22,
+      "actors": [
+        "visitor"
+      ],
+      "actions": [
+        "Create an account"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "400"
+      ],
+      "inputs": [],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "label": "no account is created"
+        }
+      ],
+      "semanticSteps": 3,
+      "steps": 3,
+      "gherkin": [
+        {
+          "text": "a visitor signs up as \"carol\" named \"Carol\" with the password \"correct horse\"",
+          "role": "action",
+          "semantic": true,
+          "line": 23,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the visitor receives 400",
+          "role": "outcome",
+          "semantic": true,
+          "line": 24,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "no account is created",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:customers",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 25,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "malformed"
+      ]
+    },
+    {
+      "scenario": "A password that is too short is refused",
+      "key": "accounts/sign-up.feature:27|A password that is too short is refused",
+      "label": "A password that is too short is refused",
+      "feature": "features/accounts/sign-up.feature",
+      "domain": "accounts",
+      "line": 27,
+      "actors": [
+        "visitor"
+      ],
+      "actions": [
+        "Create an account"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "400"
+      ],
+      "inputs": [],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "label": "no account is created"
+        }
+      ],
+      "semanticSteps": 3,
+      "steps": 3,
+      "gherkin": [
+        {
+          "text": "a visitor signs up as \"carol@demo-shop.test\" named \"Carol\" with the password \"short\"",
+          "role": "action",
+          "semantic": true,
+          "line": 28,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the visitor receives 400",
+          "role": "outcome",
+          "semantic": true,
+          "line": 29,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "no account is created",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:customers",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 30,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "malformed"
+      ]
+    },
+    {
+      "scenario": "Support reads the account of a customer",
+      "key": "accounts/support-access.feature:12|Support reads the account of a customer",
+      "label": "Support reads the account of a customer",
+      "feature": "features/accounts/support-access.feature",
+      "domain": "accounts",
+      "line": 12,
+      "actors": [
+        "customer",
+        "support agent"
+      ],
+      "actions": [
+        "Read a customer's account"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 8,
+      "steps": 8,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 7,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 8,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Bob is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 9,
+          "keyword": "And",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Bob has an account with the password \"another one\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 10,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Sam is a support agent",
+          "role": "context",
+          "semantic": true,
+          "line": 13,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Sam reads the account of Alice",
+          "role": "action",
+          "semantic": true,
+          "line": 14,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Sam receives 200",
+          "role": "outcome",
+          "semantic": true,
+          "line": 15,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "Sam is shown the e-mail \"alice@demo-shop.test\"",
+          "role": "outcome",
+          "semantic": true,
+          "line": 16,
+          "keyword": "And",
+          "operation": "Result"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "A customer cannot read the account of another customer",
+      "key": "accounts/support-access.feature:18|A customer cannot read the account of another customer",
+      "label": "A customer cannot read the account of another customer",
+      "feature": "features/accounts/support-access.feature",
+      "domain": "accounts",
+      "line": 18,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Read a customer's account"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "403"
+      ],
+      "inputs": [
+        {
+          "system": "db:customers",
+          "family": "database",
+          "ops": [
+            "customersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 7,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice has an account with the password \"correct horse\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 8,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Bob is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 9,
+          "keyword": "And",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Bob has an account with the password \"another one\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customersDb",
+              "family": "database"
+            }
+          ],
+          "line": 10,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Bob reads the account of Alice",
+          "role": "action",
+          "semantic": true,
+          "line": 19,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Bob receives 403",
+          "role": "outcome",
+          "semantic": true,
+          "line": 20,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "forbidden"
+      ]
+    }
+  ],
+  "actorKinds": {
+    "customer": "human",
+    "support agent": "human",
+    "visitor": "anonymous",
+    "internal service": "service"
+  },
+  "http": {
+    "total": 8,
+    "covered": 8,
+    "written": 8,
+    "percent": 100,
+    "excluded": 0,
+    "untested": [],
+    "routes": [
+      {
+        "method": "POST",
+        "path": "/customers",
+        "tag": "customers"
+      },
+      {
+        "method": "POST",
+        "path": "/sessions",
+        "tag": "customers"
+      },
+      {
+        "method": "GET",
+        "path": "/customers/me",
+        "tag": "customers"
+      },
+      {
+        "method": "DELETE",
+        "path": "/customers/me",
+        "tag": "customers"
+      },
+      {
+        "method": "POST",
+        "path": "/customers/me/addresses",
+        "tag": "customers"
+      },
+      {
+        "method": "POST",
+        "path": "/customers/me/addresses/{addressId}/default",
+        "tag": "customers"
+      },
+      {
+        "method": "GET",
+        "path": "/delivery-addresses/{email}",
+        "tag": "customers"
+      },
+      {
+        "method": "GET",
+        "path": "/customers/{customerId}",
+        "tag": "customers"
+      }
+    ],
+    "orphans": [],
+    "actionsWithoutRoute": 0,
+    "calls": {
+      "called": [],
+      "neverCalled": []
+    }
+  },
+  "domainCoverage": {
+    "perDomain": [],
+    "untestedApi": [],
+    "untestedInTestedDomains": [],
+    "unclaimedTags": [
+      "customers"
+    ],
+    "suggestions": [
+      {
+        "domain": "accounts",
+        "tags": [
+          "customers"
+        ]
+      }
+    ]
+  },
+  "quality": {
+    "percent": 100,
+    "scenarios": 20,
+    "withoutModel": 0,
+    "byDomain": [
+      {
+        "domain": "accounts",
+        "percent": 100,
+        "scenarios": 20
+      }
+    ]
+  },
+  "apis": [],
+  "execution": {
+    "summary": {
+      "passed": 20,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 0,
+      "other": 0,
+      "total": 20,
+      "variants": 0,
+      "durationMs": 1099.159547,
+      "endedAt": 1793057929101,
+      "scenarios": {
+        "passed": 20,
+        "failed": 0,
+        "other": 0,
+        "total": 20
+      }
+    },
+    "byScenario": {
+      "accounts/account-details.feature:11|A customer reads the account details": {
+        "status": "passed",
+        "durationMs": 168.325556,
+        "traceId": "2847b762db40354631b75652faa9a57e",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$HCo6aFNWWhbXgfD0hlVMhQ$ebBE2qn4IK7-kVJvFFJmouCHy8DW2Kr0kF_nMoWnpCc\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/customers/me",
+            "response": "{\"status\":200,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"addresses\":[]}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "GET",
+            "path": "/customers/me"
+          }
+        ]
+      },
+      "accounts/account-details.feature:16|A customer who is not signed in cannot read the account details": {
+        "status": "passed",
+        "durationMs": 44.340177000000004,
+        "traceId": "52fa7b063cb00c08d7104eebf14e4dc8",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$p6spbDYCqnVLeXzKUsIbjg$gAV6pHdOSoBtNI8oUTuU68BGkgMLypQ0AlkDf9hmV0c\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/customers/me",
+            "response": "{\"status\":401,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"A signed-in customer is required.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "GET",
+            "path": "/customers/me"
+          }
+        ]
+      },
+      "accounts/account-details.feature:21|The first delivery address becomes the default one": {
+        "status": "passed",
+        "durationMs": 55.611177000000005,
+        "traceId": "6bc6267173577168aa14a676333c1571",
+        "outboundCalls": [],
+        "observedEffects": [
+          {
+            "system": "db:customers.addresses.created",
+            "systemKey": "db:customers.addresses.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"3ec99048-6d1f-430d-bfab-8c3ee0ec6606\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$IYKzQlrOzI-LegozAqc4JQ$gn6AAc190MUqni-R9bfHuBBBn1_NzATA4JSd5gTUU6k\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/customers/me/addresses",
+            "request": "{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Paris\"}",
+            "response": "{\"status\":201,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"id\":\"3ec99048-6d1f-430d-bfab-8c3ee0ec6606\",\"preference\":\"DEFAULT\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/customers/me/addresses"
+          }
+        ]
+      },
+      "accounts/account-details.feature:26|An address with an invalid postal code is refused": {
+        "status": "passed",
+        "durationMs": 47.18530499999999,
+        "traceId": "b0aca63f06aff1d267722cba648168b1",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$UD1_H0U1Np7BLcoWmiZWKw$l00ZSi5AsNOdcO1QMxwjWrVJDeztuvmLQhB7U5iHT5U\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/customers/me/addresses",
+            "request": "{\"line\":\"1 rue de la Paix\",\"postalCode\":\"7500\",\"city\":\"Paris\"}",
+            "response": "{\"status\":400,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"postalCode must be five digits.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/customers/me/addresses"
+          }
+        ]
+      },
+      "accounts/account-details.feature:31|A customer chooses another default address": {
+        "status": "passed",
+        "durationMs": 51.339498,
+        "traceId": "0339fd259b1e1559646a948dbc226b51",
+        "outboundCalls": [],
+        "observedEffects": [
+          {
+            "system": "db:customers.addresses.updated",
+            "systemKey": "db:customers.addresses.updated",
+            "change": {
+              "kind": "entries",
+              "count": 2
+            },
+            "samples": [
+              "{\"before\":{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"},\"after\":{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"OTHER\"}}",
+              "{\"before\":{\"id\":\"a-work\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Lyon\",\"preference\":\"OTHER\"},\"after\":{\"id\":\"a-work\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Lyon\",\"preference\":\"DEFAULT\"}}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$9mtcj_k7Bi_GGOn34CAN5w$5eARB1tPlK1-orfoF7rND_-HXjNUC6kLyd5SAa_O5gs\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          },
+          {
+            "system": "db:customers.addresses / db:customers.addresses.created",
+            "systemKey": "db:customers.addresses",
+            "change": {
+              "kind": "entries",
+              "count": 2
+            },
+            "samples": [
+              "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}",
+              "{\"id\":\"a-work\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Lyon\",\"preference\":\"OTHER\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/customers/me/addresses/a-work/default",
+            "response": "{\"status\":200,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"id\":\"a-work\",\"preference\":\"DEFAULT\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/customers/me/addresses/a-work/default"
+          }
+        ]
+      },
+      "accounts/delete-account.feature:12|A customer deletes the account": {
+        "status": "passed",
+        "durationMs": 64.308077,
+        "traceId": "47a6aa56a65f7a588917f9f8a4a5e499",
+        "silentEffects": [
+          {
+            "system": "bus:customers",
+            "systemKey": "bus:customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"type\":\"CustomerDeleted\",\"payload\":{\"customerId\":\"c-alice\",\"email\":\"alice@demo-shop.test\"}}"
+            ]
+          }
+        ],
+        "outboundCalls": [],
+        "observedEffects": [
+          {
+            "system": "db:customers.customers.updated",
+            "systemKey": "db:customers.customers.updated",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"before\":{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$rwA4c2NnbOrb3U4CqnMuNw$M6GhxU25WIdJaxbmL5dLcAW2HtffrdrggDHDJ8YbCNc\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null},\"after\":{\"id\":\"c-alice\",\"email\":\"deleted-c-alice@anonymized.invalid\",\"name\":\"Deleted customer\",\"password_hash\":\"\",\"status\":\"DELETED\",\"failed_logins\":0,\"locked_until\":null}}"
+            ]
+          },
+          {
+            "system": "db:customers.addresses.removed",
+            "systemKey": "db:customers.addresses.removed",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$rwA4c2NnbOrb3U4CqnMuNw$M6GhxU25WIdJaxbmL5dLcAW2HtffrdrggDHDJ8YbCNc\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          },
+          {
+            "system": "db:customers.addresses / db:customers.addresses.created",
+            "systemKey": "db:customers.addresses",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "DELETE",
+            "path": "/customers/me",
+            "response": "{\"status\":204,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "DELETE",
+            "path": "/customers/me"
+          }
+        ]
+      },
+      "accounts/delete-account.feature:18|A visitor cannot delete an account": {
+        "status": "passed",
+        "durationMs": 43.438134,
+        "traceId": "f3e69537429ee416518c208e99e365ab",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$wwFqhJbaJP2HH7Zw1jXeBA$u2wjLGvp91FSVbLQ8BkrscoM_XPlYMqkimTEDea9oeI\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          },
+          {
+            "system": "db:customers.addresses / db:customers.addresses.created",
+            "systemKey": "db:customers.addresses",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "DELETE",
+            "path": "/customers/me",
+            "response": "{\"status\":401,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"A signed-in customer is required.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "DELETE",
+            "path": "/customers/me"
+          }
+        ]
+      },
+      "accounts/delivery-address.feature:11|A service allowed to read addresses gets the default address": {
+        "status": "passed",
+        "durationMs": 44.572614,
+        "traceId": "fa2ba2f337c9b008c5b572b41d2f3a20",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$c8doOgebXwyZs0BQT5Ridg$8hkwN_GbiPLwxDWhN7cq3cA0kdRfT-y3y2N_Lnkdldc\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          },
+          {
+            "system": "db:customers.addresses / db:customers.addresses.created",
+            "systemKey": "db:customers.addresses",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/delivery-addresses/alice%40demo-shop.test",
+            "response": "{\"status\":200,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"id\":\"a-home\",\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "GET",
+            "path": "/delivery-addresses/alice%40demo-shop.test"
+          }
+        ]
+      },
+      "accounts/delivery-address.feature:18|A customer without a default address has none to give": {
+        "status": "passed",
+        "durationMs": 44.54488500000001,
+        "traceId": "957dff2529e7b37106238e732138f00f",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$KUX0ZRvuVfvfBdIyuaFu_w$U_q1ADXNHA-VX6VeKKoR1MEvlDFWqadzQLpmz7wlDT4\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/delivery-addresses/alice%40demo-shop.test",
+            "response": "{\"status\":404,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"No default address for alice@demo-shop.test.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "GET",
+            "path": "/delivery-addresses/alice%40demo-shop.test"
+          }
+        ]
+      },
+      "accounts/delivery-address.feature:23|A service not allowed to read addresses is refused": {
+        "status": "passed",
+        "durationMs": 43.879889999999996,
+        "traceId": "0323dd145892195bf43003ee06f34b5d",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$-HeklNLy87E5Xa5HdD9gzg$zuapCDVVBy-jfK5Ru1o2utcUvq88OJBeREA_Mq0bBgg\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          },
+          {
+            "system": "db:customers.addresses / db:customers.addresses.created",
+            "systemKey": "db:customers.addresses",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/delivery-addresses/alice%40demo-shop.test",
+            "response": "{\"status\":403,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"The read-addresses right is required.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "GET",
+            "path": "/delivery-addresses/alice%40demo-shop.test"
+          }
+        ]
+      },
+      "accounts/sign-in.feature:11|A customer signs in with the right password": {
+        "status": "passed",
+        "durationMs": 75.09013499999998,
+        "traceId": "2cec16107eebc0e5fdbd9546a1ebfc5e",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$SVbwavIgjq-vsVTdatSdhg$AfP7k4nZRTFIP-wjokSzCsQKQEkQW8Ensub6VC5RAhg\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/sessions",
+            "request": "{\"email\":\"alice@demo-shop.test\",\"password\":\"<redacted>\"}",
+            "response": "{\"status\":200,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"token\":\"<redacted>\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/sessions"
+          }
+        ]
+      },
+      "accounts/sign-in.feature:16|A wrong password is refused": {
+        "status": "passed",
+        "durationMs": 74.409434,
+        "traceId": "eb44776f45598216c331160122bac2b0",
+        "silentEffects": [
+          {
+            "system": "db:customers.customers",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "contentChanged"
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$Iw9lK9_K3bfG5wMOcYNlDw$Z6Us3Dg35DR6eykRPziDRpQUzvMGiZY-1vC6Mq8DqDw\",\"status\":\"ACTIVE\",\"failed_logins\":1,\"locked_until\":null}"
+            ]
+          }
+        ],
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$Iw9lK9_K3bfG5wMOcYNlDw$Z6Us3Dg35DR6eykRPziDRpQUzvMGiZY-1vC6Mq8DqDw\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/sessions",
+            "request": "{\"email\":\"alice@demo-shop.test\",\"password\":\"<redacted>\"}",
+            "response": "{\"status\":401,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"Wrong e-mail or password.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/sessions"
+          }
+        ]
+      },
+      "accounts/sign-in.feature:20|A locked account refuses even the right password": {
+        "status": "passed",
+        "durationMs": 44.350758,
+        "traceId": "be8aad0c89708854369576dc88661a36",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$8XXFogxv9Vg-mWY5PQpC1A$DWzKfL4XrdxdF8nLNUiQV6jGmWXZPhdna91F1KkiKps\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":1793058828772}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/sessions",
+            "request": "{\"email\":\"alice@demo-shop.test\",\"password\":\"<redacted>\"}",
+            "response": "{\"status\":429,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"Too many failed attempts: try again later.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/sessions"
+          }
+        ]
+      },
+      "accounts/sign-in.feature:26|A deleted account cannot sign in": {
+        "status": "passed",
+        "durationMs": 42.502378,
+        "traceId": "1da3da0570de505a136b39ce83f440de",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 2
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$aTGRmD7tdk7oyBb8vWWJ6g$4La63kvpdJ5bSz0ThTcBFAx8y2BYUwLLy3wQtCL15ZE\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}",
+              "{\"id\":\"c-bob\",\"email\":\"deleted-c-bob@anonymized.invalid\",\"name\":\"Deleted customer\",\"password_hash\":\"\",\"status\":\"DELETED\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/sessions",
+            "request": "{\"email\":\"bob@demo-shop.test\",\"password\":\"<redacted>\"}",
+            "response": "{\"status\":401,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"Wrong e-mail or password.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/sessions"
+          }
+        ]
+      },
+      "accounts/sign-up.feature:8|A visitor creates an account": {
+        "status": "passed",
+        "durationMs": 50.328974,
+        "traceId": "00963aa1b251a629ec110193fc0dbb90",
+        "outboundCalls": [],
+        "observedEffects": [
+          {
+            "system": "db:customers.customers.created",
+            "systemKey": "db:customers.customers.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"be5e301a-66bf-4b5e-8b06-0c6b35db17f3\",\"email\":\"carol@demo-shop.test\",\"name\":\"Carol\",\"password_hash\":\"scrypt$hiFn5Pe10dOnxlsiJGZ4FQ$m9KseRpenBl-BgFHshVbnD2uhEpNl84BcZ7JzrHnSG4\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          },
+          {
+            "system": "bus:customers",
+            "systemKey": "bus:customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"type\":\"CustomerRegistered\",\"payload\":{\"customerId\":\"be5e301a-66bf-4b5e-8b06-0c6b35db17f3\",\"email\":\"carol@demo-shop.test\",\"name\":\"Carol\"}}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/customers",
+            "request": "{\"email\":\"carol@demo-shop.test\",\"name\":\"Carol\",\"password\":\"<redacted>\"}",
+            "response": "{\"status\":201,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"id\":\"be5e301a-66bf-4b5e-8b06-0c6b35db17f3\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/customers"
+          }
+        ]
+      },
+      "accounts/sign-up.feature:14|An e-mail already used is refused": {
+        "status": "passed",
+        "durationMs": 42.144088999999994,
+        "traceId": "91eb678ea3b773d01414ae4e06f46579",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$Fqka-uOP0ykLjYfLkiucWA$IAQ9dpxoRmfHaE1lX8VrCO56hD26p-ajfOH9r4yDrak\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/customers",
+            "request": "{\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password\":\"<redacted>\"}",
+            "response": "{\"status\":409,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"An account already uses this e-mail.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/customers"
+          }
+        ]
+      },
+      "accounts/sign-up.feature:22|An e-mail that is not one is refused": {
+        "status": "passed",
+        "durationMs": 8.277599,
+        "traceId": "99cf472c241f0835899d2eb57a1c13d3",
+        "outboundCalls": [],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/customers",
+            "request": "{\"email\":\"carol\",\"name\":\"Carol\",\"password\":\"<redacted>\"}",
+            "response": "{\"status\":400,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"email must be an e-mail address.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/customers"
+          }
+        ]
+      },
+      "accounts/sign-up.feature:27|A password that is too short is refused": {
+        "status": "passed",
+        "durationMs": 6.869525,
+        "traceId": "eca63dafb2de054d23c3eb87a371c972",
+        "outboundCalls": [],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/customers",
+            "request": "{\"email\":\"carol@demo-shop.test\",\"name\":\"Carol\",\"password\":\"<redacted>\"}",
+            "response": "{\"status\":400,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:48 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"password must hold at least 8 characters.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/customers"
+          }
+        ]
+      },
+      "accounts/support-access.feature:12|Support reads the account of a customer": {
+        "status": "passed",
+        "durationMs": 75.33345900000002,
+        "traceId": "67e4db654e6d96a6dcc7f38956d802f7",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 2
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$l6qLUchXiTiC5sG-LiJ4qw$Il8ekOJ6EZrGqyVDzAfz9WHozdmL2S2Wxw95-kQ-hYQ\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}",
+              "{\"id\":\"c-bob\",\"email\":\"bob@demo-shop.test\",\"name\":\"Bob\",\"password_hash\":\"scrypt$QOFIu_7hmZnZF0FN_jNGig$TmRYWTKx1lk-YNfEV8X-M-Z2sBYWsdhLNunbKi9Am80\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/customers/c-alice",
+            "response": "{\"status\":200,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:49 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"addresses\":[]}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "GET",
+            "path": "/customers/c-alice"
+          }
+        ]
+      },
+      "accounts/support-access.feature:18|A customer cannot read the account of another customer": {
+        "status": "passed",
+        "durationMs": 72.30788299999999,
+        "traceId": "0d2075f4c5e94a462239a084da917a9a",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:customers.customers / db:customers.customers.created",
+            "systemKey": "db:customers.customers",
+            "change": {
+              "kind": "entries",
+              "count": 2
+            },
+            "samples": [
+              "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"scrypt$8UL7agpAdrcjgoW8TCLhjQ$UtDkAbpJkeLCmaHHNmQUM0H8ypbBDlwjkUh2UHl6rwI\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}",
+              "{\"id\":\"c-bob\",\"email\":\"bob@demo-shop.test\",\"name\":\"Bob\",\"password_hash\":\"scrypt$zRI3Rmrist3lbhcf2hwmbQ$X_73T49NAHI08bx-2umNReRNBazm61Qo-hrqCoe-A28\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/customers/c-alice",
+            "response": "{\"status\":403,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:38:49 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"Not allowed on this account.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "GET",
+            "path": "/customers/c-alice"
+          }
+        ]
+      }
+    },
+    "stacks": [
+      "mysql + kafka"
+    ]
+  },
+  "incompleteness": {
+    "measuredWithRun": true,
+    "total": 20,
+    "complete": 18,
+    "semantic": 20,
+    "counts": {
+      "noUseCase": 0,
+      "classicGiven": 0,
+      "classicThen": 0,
+      "undefinedStep": 0,
+      "unattributedEffect": 0,
+      "unassertedEffect": 2,
+      "uncalledMock": 0,
+      "missedOutage": 0
+    },
+    "scenarios": [
+      {
+        "key": "accounts/delete-account.feature:12|A customer deletes the account",
+        "problems": [
+          {
+            "kind": "unassertedEffect",
+            "line": 13,
+            "detail": "bus:customers"
+          }
+        ]
+      },
+      {
+        "key": "accounts/sign-in.feature:16|A wrong password is refused",
+        "problems": [
+          {
+            "kind": "unassertedEffect",
+            "line": 17,
+            "detail": "db:customers.customers"
+          }
+        ]
+      }
+    ]
+  },
+  "ways": [],
+  "scopeFindings": [],
+  "git": null,
+  "featureDomains": {
+    "flat": false,
+    "names": [
+      "accounts"
+    ],
+    "orphans": []
+  },
+  "ambiguousWrites": 0,
+  "pages": [],
+  "actionCoverage": null
+}

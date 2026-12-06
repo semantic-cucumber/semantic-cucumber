@@ -1,0 +1,538 @@
+{
+ "closed": {
+  "domains": [
+   {
+    "count": 3,
+    "node": "d|bus",
+    "open": false,
+    "title": "Bus",
+    "useCases": null
+   },
+   {
+    "count": 19,
+    "node": "d|http",
+    "open": false,
+    "title": "Http",
+    "useCases": null
+   },
+   {
+    "count": 2,
+    "node": "d|push",
+    "open": false,
+    "title": "Push",
+    "useCases": null
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Client",
+      "value": "client"
+     },
+     {
+      "label": "Newcomer",
+      "value": "newcomer"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ },
+ "unfolded": {
+  "domains": [
+   {
+    "count": 3,
+    "node": "d|bus",
+    "open": true,
+    "title": "Bus",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Apply a calibration to a sensor, received in Avro",
+      "node": "u|bus|Apply a calibration to a sensor, received in Avro",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "bus/an-avro-event-keeps-its-order.feature:8|Two calibrations of one sensor are applied in their order, from one partition, under their key",
+        "name": "Two calibrations of one sensor are applied in their order, from one partition, …",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Record a temperature reading, published in Avro",
+      "node": "u|bus|Record a temperature reading, published in Avro",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "bus/across-topics.feature:9|A reading is found on the bus without naming its topic",
+        "name": "A reading is found on the bus without naming its topic",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "bus/avro.feature:9|An Avro message reaches the decode byte for byte, with its key and headers",
+        "name": "An Avro message reaches the decode byte for byte, with its key and headers",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 19,
+    "node": "d|http",
+    "open": true,
+    "title": "Http",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Ask each external API for its token",
+      "node": "u|http|Ask each external API for its token",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/shared-route.feature:6|Each external API answers the token call sent under its own mount point",
+        "name": "Each external API answers the token call sent under its own mount point",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Ask the carrier for its token",
+      "node": "u|http|Ask the carrier for its token",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/several-mock-servers.feature:22|Only the carrier answers",
+        "name": "Only the carrier answers",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Ask the carrier for its token, if it hands any",
+      "node": "u|http|Ask the carrier for its token, if it hands any",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/call-no-stub-answers.feature:6|The carrier is asked for a token no step prepared",
+        "name": "The carrier is asked for a token no step prepared",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Ask the three external APIs for their tokens",
+      "node": "u|http|Ask the three external APIs for their tokens",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/several-mock-servers.feature:6|The three external APIs answer, two under one mock server and one on its own",
+        "name": "The three external APIs answer, two under one mock server and one on its own",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "http/several-mock-servers.feature:14|They answer again, each mock server having already received a call",
+        "name": "They answer again, each mock server having already received a call",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Download an invoice as PDF",
+      "node": "u|http|Download an invoice as PDF",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/responses.feature:16|A PDF is read as bytes, its binary line intact",
+        "name": "A PDF is read as bytes, its binary line intact",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Export the orders as CSV",
+      "node": "u|http|Export the orders as CSV",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/responses.feature:11|A CSV is read as text",
+        "name": "A CSV is read as text",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Import a CSV sent as text",
+      "node": "u|http|Import a CSV sent as text",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/request-bodies.feature:6|A text body sent with its Content-Type arrives as is",
+        "name": "A text body sent with its Content-Type arrives as is",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Post a notice to the catalog",
+      "node": "u|http|Post a notice to the catalog",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/reloaded-mappings.feature:10|A notice is posted, after the suite reloaded its mappings",
+        "name": "A notice is posted, after the suite reloaded its mappings",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "http/reloaded-mappings.feature:16|The next scenario still reads the reloaded stub",
+        "name": "The next scenario still reads the reloaded stub",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Read the opening hours",
+      "node": "u|http|Read the opening hours",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/unguarded-route.feature:7|A newcomer with no credentials reads the reserved opening hours",
+        "name": "A newcomer with no credentials reads the reserved opening hours",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Read the preferences, set as cookies",
+      "node": "u|http|Read the preferences, set as cookies",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/responses.feature:6|Every Set-Cookie of a response is kept",
+        "name": "Every Set-Cookie of a response is kept",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Read what the service received, with a header of the call",
+      "node": "u|http|Read what the service received, with a header of the call",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/query-and-headers.feature:15|A header of the call reaches the service beside the actor's",
+        "name": "A header of the call reaches the service beside the actor's",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 5,
+      "label": "Read what the service received, with a query of the call",
+      "node": "u|http|Read what the service received, with a query of the call",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/a-way-failing-on-purpose.feature:7|The echo of a query read by one of its ways",
+        "name": "The echo of a query read by one of its ways",
+        "status": null
+       },
+       {
+        "current": false,
+        "key": "http/query-and-headers.feature:9|The actor's API key and the call's query both reach the service",
+        "name": "The actor's API key and the call's query both reach the service",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "http/written-in-french.feature:10|La clé d'API de l'acteur et la query de l'appel arrivent au service",
+        "name": "La clé d'API de l'acteur et la query de l'appel arrivent au service",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "http/written-in-french.feature:22|La page 3 arrive au service",
+        "name": "La page 3 arrive au service",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "http/written-in-french.feature:23|La page 4 arrive au service",
+        "name": "La page 4 arrive au service",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Upload a file as multipart",
+      "node": "u|http|Upload a file as multipart",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/request-bodies.feature:11|A multipart upload arrives with its file and its fields",
+        "name": "A multipart upload arrives with its file and its fields",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 2,
+    "node": "d|push",
+    "open": true,
+    "title": "Push",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Raise an alert, pushed on the live channel",
+      "node": "u|push|Raise an alert, pushed on the live channel",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "push/live-channel.feature:10|A pushed alert is read from the channel",
+        "name": "A pushed alert is read from the channel",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": true,
+      "count": 1,
+      "label": {
+       "key": "incomplete.kind.severalActs"
+      },
+      "node": "g|push|severalActs",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "push/live-channel.feature:17|A channel the service ends is never read as a silence",
+        "name": "A channel the service ends is never read as a silence",
+        "status": null
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Client",
+      "value": "client"
+     },
+     {
+      "label": "Newcomer",
+      "value": "newcomer"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ }
+}

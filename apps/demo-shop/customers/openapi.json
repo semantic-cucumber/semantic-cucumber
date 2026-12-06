@@ -1,0 +1,237 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "demo-shop customers",
+    "version": "1.0.0"
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/customers": {
+      "post": {
+        "summary": "Create an account",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Malformed request"
+          },
+          "409": {
+            "description": "E-mail already used"
+          }
+        },
+        "security": [],
+        "tags": [
+          "customers"
+        ]
+      }
+    },
+    "/sessions": {
+      "post": {
+        "summary": "Sign in",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token"
+          },
+          "400": {
+            "description": "Malformed request"
+          },
+          "401": {
+            "description": "Wrong e-mail or password"
+          },
+          "429": {
+            "description": "Too many attempts"
+          }
+        },
+        "security": [],
+        "tags": [
+          "customers"
+        ]
+      }
+    },
+    "/customers/me": {
+      "get": {
+        "summary": "Read my profile",
+        "responses": {
+          "200": {
+            "description": "Profile"
+          },
+          "401": {
+            "description": "Not signed in"
+          }
+        },
+        "tags": [
+          "customers"
+        ]
+      },
+      "delete": {
+        "summary": "Close my account",
+        "responses": {
+          "204": {
+            "description": "Closed"
+          },
+          "401": {
+            "description": "Not signed in"
+          }
+        },
+        "tags": [
+          "customers"
+        ]
+      }
+    },
+    "/customers/me/addresses": {
+      "post": {
+        "summary": "Add an address",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Malformed request"
+          },
+          "401": {
+            "description": "Not signed in"
+          }
+        },
+        "tags": [
+          "customers"
+        ]
+      }
+    },
+    "/customers/me/addresses/{addressId}/default": {
+      "post": {
+        "summary": "Choose the default address",
+        "parameters": [
+          {
+            "name": "addressId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Chosen"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "404": {
+            "description": "No such address"
+          }
+        },
+        "tags": [
+          "customers"
+        ]
+      }
+    },
+    "/delivery-addresses/{email}": {
+      "get": {
+        "summary": "Read a customer's default address",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Address"
+          },
+          "401": {
+            "description": "No service token"
+          },
+          "403": {
+            "description": "Not allowed"
+          },
+          "404": {
+            "description": "No default address"
+          }
+        },
+        "tags": [
+          "customers"
+        ]
+      }
+    },
+    "/customers/{customerId}": {
+      "get": {
+        "summary": "Read a customer's account",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Account"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Not allowed"
+          },
+          "404": {
+            "description": "No such customer"
+          }
+        },
+        "tags": [
+          "customers"
+        ]
+      }
+    }
+  }
+}

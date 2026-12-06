@@ -1,0 +1,25 @@
+{
+  "application": "demo-shop",
+  "httpRoutes": "openapi.json",
+  "env": {
+    "up": "docker compose -f ../docker-compose.yml up -d --build --wait notifications",
+    "down": "docker compose -f ../docker-compose.yml down --volumes"
+  },
+  "stacks": {
+    "kafka": {
+      "vars": {
+        "COMPOSE_PROFILES": ["kafka"],
+        "SHOP_BROKER_URL": "kafka://kafka:9092",
+        "BROKER_URL": "kafka://localhost:9095"
+      }
+    },
+    "rabbit": {
+      "vars": {
+        "COMPOSE_PROFILES": ["rabbitmq"],
+        "SHOP_BROKER_URL": "amqp://shop:shop@rabbitmq:5672",
+        "BROKER_URL": "amqp://shop:shop@localhost:5673"
+      }
+    }
+  },
+  "defaultStack": "kafka"
+}

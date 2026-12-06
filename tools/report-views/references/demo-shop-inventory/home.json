@@ -1,0 +1,482 @@
+{
+ "blind": {
+  "folded": [],
+  "head": {
+   "key": "blind.head",
+   "params": {
+    "count": 1
+   }
+  },
+  "more": null,
+  "shown": [
+   {
+    "effect": {
+     "key": "blind.externalApis.effect"
+    },
+    "fix": {
+     "key": "blind.externalApis.fix"
+    },
+    "source": "externalApis",
+    "what": {
+     "key": "blind.externalApis.what"
+    }
+   }
+  ]
+ },
+ "details": {
+  "executions": null,
+  "features": {
+   "label": {
+    "key": "home.more.features",
+    "params": {
+     "count": 5
+    }
+   },
+   "value": "5"
+  },
+  "nominal": {
+   "hint": [
+    {
+     "key": "home.more.nominalTotal",
+     "params": {
+      "total": 15
+     }
+    }
+   ],
+   "label": {
+    "key": "home.more.nominal",
+    "params": {
+     "count": 7,
+     "percent": 46.7
+    }
+   },
+   "nominalScenarios": 7,
+   "totalScenarios": 15
+  },
+  "passed": null,
+  "quality": {
+   "percent": 100
+  },
+  "scenarios": {
+   "label": {
+    "key": "home.more.scenarios",
+    "params": {
+     "count": 15
+    }
+   },
+   "value": "15"
+  },
+  "useCases": {
+   "label": {
+    "key": "home.more.actions",
+    "params": {
+     "count": 4
+    }
+   },
+   "value": "4"
+  }
+ },
+ "domains": {
+  "flat": false,
+  "orphans": [],
+  "rows": [
+   {
+    "cases": {
+     "percent": 90.9,
+     "text": {
+      "key": "home.domain.cases",
+      "params": {
+       "covered": 10,
+       "total": 11
+      }
+     },
+     "tier": "high"
+    },
+    "domain": "stock",
+    "matrix": {
+     "state": "tables",
+     "tables": [
+      {
+       "columns": [
+        {
+         "key": "case.nominal"
+        },
+        {
+         "key": "case.unauthenticated"
+        },
+        {
+         "key": "case.forbidden"
+        },
+        {
+         "key": "case.notFound"
+        }
+       ],
+       "head": {
+        "key": "home.matrix.useCase"
+       },
+       "rows": [
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Read the stock of products"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Release the stock of an order"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Reserve the stock of an order"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "state": "covered"
+          }
+         ],
+         "name": "Restock a product"
+        }
+       ]
+      }
+     ]
+    },
+    "routes": {
+     "choices": [
+      "inventory"
+     ],
+     "hint": [
+      {
+       "key": "home.domain.noTag"
+      },
+      {
+       "key": "home.domain.suggestedTags",
+       "params": {
+        "tags": "inventory"
+       }
+      },
+      {
+       "key": "home.domain.declareTags"
+      },
+      "\"domainTags\": { \"stock\": [\"inventory\"] }"
+     ],
+     "state": "noTag"
+    }
+   }
+  ]
+ },
+ "explanations": {
+  "cases": {
+   "definition": [
+    {
+     "key": "home.exp.cases",
+     "params": {
+      "detail": {
+       "key": "home.exp.casesDetail",
+       "params": {
+        "covered": 10,
+        "total": 11
+       }
+      }
+     }
+    },
+    {
+     "key": "home.exp.casesProven"
+    }
+   ],
+   "reading": {
+    "key": "home.plane.readCases"
+   }
+  },
+  "plane": {
+   "outside": [
+    {
+     "domains": [
+      "stock"
+     ],
+     "reason": "withoutRoute"
+    }
+   ],
+   "points": [],
+   "project": {
+    "breadth": 100,
+    "cases": {
+     "covered": 10,
+     "total": 11
+    },
+    "depth": 90.9,
+    "detail": {
+     "cases": {
+      "key": "home.stat.casesFraction",
+      "params": {
+       "covered": 10,
+       "total": 11
+      }
+     },
+     "routes": {
+      "key": "home.stat.routesFraction",
+      "params": {
+       "covered": 4,
+       "total": 4
+      }
+     }
+    },
+    "routes": {
+     "covered": 4,
+     "total": 4
+    }
+   },
+   "routesOutsideDomains": {
+    "key": "home.plane.routesOutsideDomains",
+    "params": {
+     "count": 4
+    }
+   }
+  },
+  "quality": {
+   "byDomain": [
+    {
+     "domain": "stock",
+     "percent": 100,
+     "tier": "high"
+    }
+   ],
+   "definition": [
+    {
+     "key": "home.exp.quality"
+    }
+   ]
+  },
+  "routes": {
+   "definition": [
+    {
+     "key": "home.exp.routes",
+     "params": {
+      "detail": {
+       "key": "home.exp.routesDetail",
+       "params": {
+        "covered": 4,
+        "total": 4
+       }
+      }
+     }
+    }
+   ],
+   "reading": {
+    "key": "home.plane.readRoutes"
+   }
+  },
+  "semantic": {
+   "definition": {
+    "key": "home.exp.complete"
+   },
+   "toMigrate": null
+  }
+ },
+ "header": {
+  "gauges": [
+   {
+    "fraction": {
+     "key": "home.stat.casesFraction",
+     "params": {
+      "covered": 10,
+      "total": 11
+     }
+    },
+    "gap": [],
+    "kind": "cases",
+    "percent": 90.9,
+    "tier": "high"
+   },
+   {
+    "fraction": {
+     "key": "home.stat.routesFraction",
+     "params": {
+      "covered": 4,
+      "total": 4
+     }
+    },
+    "gap": [],
+    "kind": "routes",
+    "percent": 100,
+    "tier": "high"
+   },
+   {
+    "barPercent": 100,
+    "incomplete": {
+     "key": "home.stat.incomplete",
+     "params": {
+      "count": 0
+     }
+    },
+    "kind": "semantic",
+    "semantic": 15,
+    "tier": "high",
+    "total": 15
+   },
+   {
+    "kind": "lastRun",
+    "run": {
+     "failing": false,
+     "opens": null,
+     "passed": 15,
+     "statuses": [
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.passed",
+        "params": {
+         "count": 15
+        }
+       }
+      },
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.failed",
+        "params": {
+         "count": 0
+        }
+       }
+      }
+     ],
+     "total": 15
+    }
+   }
+  ],
+  "stacksBanner": null,
+  "title": {
+   "project": "@demo-shop/inventory",
+   "scope": [
+    {
+     "key": "home.stack",
+     "params": {
+      "stack": "mysql + kafka"
+     }
+    }
+   ]
+  }
+ },
+ "migration": null,
+ "questions": [
+  {
+   "detail": {
+    "key": "case.unauthenticated"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.unauthenticated",
+     "params": {
+      "action": "Restock a product"
+     }
+    }
+   ]
+  }
+ ],
+ "stackMatrix": null,
+ "tracks": {
+  "count": {
+   "key": "cta.count",
+   "params": {
+    "count": 1
+   }
+  },
+  "folded": [],
+  "more": null,
+  "none": null,
+  "shown": [
+   {
+    "defect": false,
+    "kind": "cases",
+    "n": 1,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.cases.sentence",
+     "params": {
+      "count": 1
+     }
+    },
+    "sheet": "cases",
+    "unit": {
+     "key": "guide.cases.unit",
+     "params": {
+      "count": 1
+     }
+    },
+    "verb": {
+     "key": "cta.cases.verb"
+    }
+   }
+  ]
+ },
+ "uncovered": {
+  "misnamedKeys": [],
+  "state": "none"
+ },
+ "ways": null
+}

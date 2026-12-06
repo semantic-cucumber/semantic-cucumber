@@ -1,0 +1,957 @@
+{
+ "blind": null,
+ "details": {
+  "executions": {
+   "label": {
+    "key": "home.more.runs",
+    "params": {
+     "variants": 9
+    }
+   },
+   "value": "124"
+  },
+  "features": {
+   "label": {
+    "key": "home.more.features",
+    "params": {
+     "count": 30
+    }
+   },
+   "value": "30"
+  },
+  "nominal": {
+   "hint": [
+    {
+     "key": "home.more.nominalTotal",
+     "params": {
+      "total": 39
+     }
+    },
+    {
+     "key": "home.more.nominalUnattached",
+     "params": {
+      "count": 76
+     }
+    }
+   ],
+   "label": {
+    "key": "home.more.nominal",
+    "params": {
+     "count": 31,
+     "percent": 79.5
+    }
+   },
+   "nominalScenarios": 31,
+   "totalScenarios": 39
+  },
+  "passed": null,
+  "quality": {
+   "percent": 72.9
+  },
+  "scenarios": {
+   "label": {
+    "key": "home.more.scenarios",
+    "params": {
+     "count": 115
+    }
+   },
+   "value": "115"
+  },
+  "useCases": {
+   "label": {
+    "key": "home.more.actions",
+    "params": {
+     "count": 22
+    }
+   },
+   "value": "22"
+  }
+ },
+ "domains": {
+  "flat": false,
+  "orphans": [],
+  "rows": [
+   {
+    "cases": {
+     "percent": 31.3,
+     "text": {
+      "key": "home.domain.cases",
+      "params": {
+       "covered": 5,
+       "total": 16
+      }
+     },
+     "tier": "low"
+    },
+    "domain": "catalog-management",
+    "matrix": {
+     "state": "tables",
+     "tables": []
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": {
+     "percent": 42.9,
+     "text": {
+      "key": "home.domain.cases",
+      "params": {
+       "covered": 6,
+       "total": 14
+      }
+     },
+     "tier": "low"
+    },
+    "domain": "account",
+    "matrix": {
+     "state": "tables",
+     "tables": []
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": {
+     "percent": 50,
+     "text": {
+      "key": "home.domain.cases",
+      "params": {
+       "covered": 5,
+       "total": 10
+      }
+     },
+     "tier": "mid"
+    },
+    "domain": "cart",
+    "matrix": {
+     "state": "tables",
+     "tables": []
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": {
+     "percent": 63.6,
+     "text": {
+      "key": "home.domain.cases",
+      "params": {
+       "covered": 7,
+       "total": 11
+      }
+     },
+     "tier": "mid"
+    },
+    "domain": "orders",
+    "matrix": {
+     "state": "tables",
+     "tables": [
+      {
+       "columns": [
+        {
+         "key": "case.nominal"
+        }
+       ],
+       "head": {
+        "key": "home.matrix.useCaseByEvent"
+       },
+       "rows": [
+        {
+         "cells": [
+          {
+           "state": "covered"
+          }
+         ],
+         "name": "Show the customer the parcel left"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          }
+         ],
+         "name": "Show the customer the parcel was delivered"
+        }
+       ]
+      }
+     ]
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": {
+     "percent": 71.4,
+     "text": {
+      "key": "home.domain.cases",
+      "params": {
+       "covered": 5,
+       "total": 7
+      }
+     },
+     "tier": "mid"
+    },
+    "domain": "catalog",
+    "matrix": {
+     "state": "tables",
+     "tables": []
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "access",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      },
+      {
+       "key": "home.matrix.playsElsewhere",
+       "params": {
+        "count": 1,
+        "features": "features/access/",
+        "semantics": "semantics/domains/catalog-management/"
+       }
+      }
+     ],
+     "remedies": [
+      {
+       "link": {
+        "kind": "domainRule",
+        "label": {
+         "key": "home.domainRule.show"
+        }
+       },
+       "text": {
+        "key": "home.matrix.moveRemedy",
+        "params": {
+         "features": "features/catalog-management/",
+         "semantics": "semantics/domains/access/"
+        }
+       }
+      }
+     ],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "home",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      }
+     ],
+     "remedies": [],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   }
+  ]
+ },
+ "explanations": {
+  "cases": {
+   "definition": [
+    {
+     "key": "home.exp.cases",
+     "params": {
+      "detail": {
+       "key": "home.exp.casesDetail",
+       "params": {
+        "covered": 28,
+        "total": 58
+       }
+      }
+     }
+    },
+    {
+     "key": "home.exp.casesEvents"
+    },
+    {
+     "key": "home.exp.casesProven"
+    }
+   ],
+   "reading": null
+  },
+  "plane": null,
+  "quality": {
+   "byDomain": [
+    {
+     "domain": "access",
+     "percent": 54.5,
+     "tier": "mid"
+    },
+    {
+     "domain": "home",
+     "percent": 57.3,
+     "tier": "mid"
+    },
+    {
+     "domain": "account",
+     "percent": 72.5,
+     "tier": "mid"
+    },
+    {
+     "domain": "catalog",
+     "percent": 72.6,
+     "tier": "mid"
+    },
+    {
+     "domain": "orders",
+     "percent": 81.3,
+     "tier": "high"
+    },
+    {
+     "domain": "cart",
+     "percent": 83.9,
+     "tier": "high"
+    },
+    {
+     "domain": "catalog-management",
+     "percent": 100,
+     "tier": "high"
+    }
+   ],
+   "definition": [
+    {
+     "key": "home.exp.quality"
+    }
+   ]
+  },
+  "routes": null,
+  "semantic": {
+   "definition": {
+    "key": "home.exp.complete"
+   },
+   "toMigrate": null
+  }
+ },
+ "header": {
+  "gauges": [
+   {
+    "fraction": {
+     "key": "home.stat.casesFraction",
+     "params": {
+      "covered": 28,
+      "total": 58
+     }
+    },
+    "gap": [],
+    "kind": "cases",
+    "percent": 48.3,
+    "tier": "low"
+   },
+   {
+    "barPercent": 100,
+    "incomplete": {
+     "key": "home.stat.incomplete",
+     "params": {
+      "count": 0
+     }
+    },
+    "kind": "semantic",
+    "semantic": 115,
+    "tier": "high",
+    "total": 115
+   },
+   {
+    "kind": "lastRun",
+    "run": {
+     "failing": false,
+     "opens": null,
+     "passed": 115,
+     "statuses": [
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.passed",
+        "params": {
+         "count": 115
+        }
+       }
+      },
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.failed",
+        "params": {
+         "count": 0
+        }
+       }
+      }
+     ],
+     "total": 115
+    }
+   }
+  ],
+  "stacksBanner": null,
+  "title": {
+   "project": "@demo-shop/storefront",
+   "scope": []
+  }
+ },
+ "migration": null,
+ "questions": [
+  {
+   "detail": {
+    "key": "question.failing",
+    "params": {
+     "system": "catalog"
+    }
+   },
+   "kind": {
+    "key": "question.dependency"
+   },
+   "wording": [
+    {
+     "key": "question.dependency.other",
+     "params": {
+      "action": "Add a product to the cart",
+      "system": "catalog"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "question.failing",
+    "params": {
+     "system": "customers"
+    }
+   },
+   "kind": {
+    "key": "question.dependency"
+   },
+   "wording": [
+    {
+     "key": "question.dependency.other",
+     "params": {
+      "action": "Add an address",
+      "system": "customers"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "question.failing",
+    "params": {
+     "system": "catalog"
+    }
+   },
+   "kind": {
+    "key": "question.dependency"
+   },
+   "wording": [
+    {
+     "key": "question.dependency.other",
+     "params": {
+      "action": "Ask to be told when a product is back",
+      "system": "catalog"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "question.failing",
+    "params": {
+     "system": "inventory"
+    }
+   },
+   "kind": {
+    "key": "question.dependency"
+   },
+   "wording": [
+    {
+     "key": "question.dependency.other",
+     "params": {
+      "action": "Ask to be told when a product is back",
+      "system": "inventory"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "question.failing",
+    "params": {
+     "system": "catalog"
+    }
+   },
+   "kind": {
+    "key": "question.dependency"
+   },
+   "wording": [
+    {
+     "key": "question.dependency.other",
+     "params": {
+      "action": "Cancel a stock alert",
+      "system": "catalog"
+     }
+    }
+   ]
+  }
+ ],
+ "stackMatrix": null,
+ "tracks": {
+  "count": {
+   "key": "cta.count",
+   "params": {
+    "count": 2
+   }
+  },
+  "folded": [],
+  "more": null,
+  "none": null,
+  "shown": [
+   {
+    "defect": false,
+    "kind": "cases",
+    "n": 30,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.cases.sentence",
+     "params": {
+      "count": 30
+     }
+    },
+    "sheet": "cases",
+    "unit": {
+     "key": "guide.cases.unit",
+     "params": {
+      "count": 30
+     }
+    },
+    "verb": {
+     "key": "cta.cases.verb"
+    }
+   },
+   {
+    "defect": false,
+    "kind": "holes",
+    "n": 4,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.holes.sentence",
+     "params": {
+      "count": 4
+     }
+    },
+    "sheet": "holes",
+    "unit": {
+     "key": "guide.holes.unit",
+     "params": {
+      "count": 4
+     }
+    },
+    "verb": {
+     "key": "cta.holes.verb"
+    }
+   }
+  ]
+ },
+ "uncovered": null,
+ "ways": {
+  "cards": [
+   {
+    "failing": false,
+    "step": "The ‹customer› takes {name:string} off sale",
+    "ways": [
+     {
+      "byDefault": {
+       "key": "ways.byDefault"
+      },
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 2
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "by dragging it to Withdrawn",
+      "runs": []
+     },
+     {
+      "byDefault": null,
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 1
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "by unticking On sale",
+      "runs": [
+       {
+        "key": "access/access-control.feature:23|A customer may not take a product off sale",
+        "name": "A customer may not take a product off sale",
+        "status": "passed",
+        "way": "by unticking On sale"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "failing": false,
+    "step": "The ‹customer› opens their cart",
+    "ways": [
+     {
+      "byDefault": {
+       "key": "ways.byDefault"
+      },
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 16
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "the address",
+      "runs": []
+     },
+     {
+      "byDefault": null,
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 1
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "the Cart tab",
+      "runs": [
+       {
+        "key": "access/session-state.feature:10|A signed-in customer opens their cart",
+        "name": "A signed-in customer opens their cart",
+        "status": "passed",
+        "way": "the Cart tab"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "failing": false,
+    "step": "The ‹actor› opens their account",
+    "ways": [
+     {
+      "byDefault": {
+       "key": "ways.byDefault"
+      },
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 3
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "the address",
+      "runs": []
+     },
+     {
+      "byDefault": null,
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 1
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "the account menu",
+      "runs": [
+       {
+        "key": "account/addresses.feature:13|The account lists the addresses",
+        "name": "The account lists the addresses",
+        "status": "passed",
+        "way": "the account menu"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "failing": false,
+    "step": "A ‹visitor› signs in as {email:string} with the password {password:string}",
+    "ways": [
+     {
+      "byDefault": {
+       "key": "ways.byDefault"
+      },
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 2
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "the button",
+      "runs": []
+     },
+     {
+      "byDefault": null,
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 1
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "the Enter key",
+      "runs": [
+       {
+        "key": "account/sign-in.feature:6|A visitor signs in and lands on the catalog",
+        "name": "A visitor signs in and lands on the catalog",
+        "status": "passed",
+        "way": "the Enter key"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "failing": false,
+    "step": "The ‹customer› sets {name:string} aside for later",
+    "ways": [
+     {
+      "byDefault": {
+       "key": "ways.byDefault"
+      },
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 1
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "by dragging",
+      "runs": []
+     },
+     {
+      "byDefault": null,
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 1
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "by its button",
+      "runs": [
+       {
+        "key": "cart/later.feature:10|A line set aside for later leaves the total",
+        "name": "A line set aside for later leaves the total",
+        "status": "passed",
+        "way": "by its button"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "failing": false,
+    "step": "The ‹customer› puts {name:string} back in their cart",
+    "ways": [
+     {
+      "byDefault": {
+       "key": "ways.byDefault"
+      },
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 1
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "by dragging",
+      "runs": []
+     },
+     {
+      "byDefault": null,
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 1
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "by its button",
+      "runs": [
+       {
+        "key": "cart/later.feature:21|A line put back counts in the total again",
+        "name": "A line put back counts in the total again",
+        "status": "passed",
+        "way": "by its button"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "failing": false,
+    "step": "A/the ‹actor› opens the catalog",
+    "ways": [
+     {
+      "byDefault": {
+       "key": "ways.byDefault"
+      },
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 9
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "the address",
+      "runs": []
+     },
+     {
+      "byDefault": null,
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 1
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "the Catalog tab",
+      "runs": [
+       {
+        "key": "catalog/browse.feature:6|The catalog lists the products on sale in the first category",
+        "name": "The catalog lists the products on sale in the first category",
+        "status": "passed",
+        "way": "the Catalog tab"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "failing": false,
+    "step": "The ‹customer› opens their orders",
+    "ways": [
+     {
+      "byDefault": {
+       "key": "ways.byDefault"
+      },
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 1
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "the address",
+      "runs": []
+     },
+     {
+      "byDefault": null,
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 1
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "the Orders tab",
+      "runs": [
+       {
+        "key": "orders/history.feature:13|The history lists the customer's orders",
+        "name": "The history lists the customer's orders",
+        "status": "passed",
+        "way": "the Orders tab"
+       }
+      ]
+     },
+     {
+      "byDefault": null,
+      "count": {
+       "key": "ways.scenarios",
+       "params": {
+        "count": 1
+       }
+      },
+      "countFails": false,
+      "dot": "passed",
+      "name": "the account menu",
+      "runs": [
+       {
+        "key": "orders/history.feature:13|The history lists the customer's orders",
+        "name": "The history lists the customer's orders",
+        "status": "passed",
+        "way": "the account menu"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "intro": [
+   {
+    "key": "ways.intro"
+   },
+   {
+    "key": "ways.runsSummary",
+    "params": {
+     "runs": 124,
+     "scenarios": 115,
+     "variants": 9
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+.event-sheet__use-cases { margin:.6rem 0 1.2rem; }
+.event-sheet__scenario-pick { display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; margin:0 0 1rem; padding-top:1rem; border-top:1px solid var(--line); }
+.event-sheet__scenario-pick label { font-size:.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+.event-sheet__scenario-pick select { font:inherit; font-size:.88rem; color:var(--ink); background:var(--paper); border:1px solid var(--line); padding:.35rem .5rem; flex:1; min-width:0; max-width:100%; }
+.catalog-card.event-card--never-received { background:var(--panel); color:var(--muted); }
+.event-checklist { list-style:none; margin:auto 0 0; padding:.75rem 0 0; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:.3rem; font-size:.88rem; }
+.event-checklist__item { display:flex; align-items:center; gap:.55rem; }
+.event-checklist__dot { flex:none; width:8px; height:8px; border-radius:50%; background:var(--line); }
+.event-checklist__item--covered .event-checklist__dot { background:var(--green); }
+/* Georgia's old-style 0 reads as an o at this size: small counts stay in the text face. */
+.event-checklist__count { margin-left:auto; font-size:.82rem; font-variant-numeric:tabular-nums; color:var(--muted); }

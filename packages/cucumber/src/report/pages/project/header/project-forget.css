@@ -1,0 +1,8 @@
+
+  .desk-head #forgetProject { margin-left: auto; }
+  .desk-head .history-open + #forgetProject { margin-left: .5rem; }
+  .forget-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 0 0 1.2rem; padding: .8rem 1rem; border: 1px solid var(--line); background: var(--panel); }
+  .forget-confirm[hidden] { display: none; }
+  .forget-confirm p { flex: 1 1 22rem; margin: 0; }
+  .forget-confirm button { border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 600 .8rem var(--sans); padding: .45rem .8rem; cursor: pointer; }
+  .forget-confirm .forget-yes { border-color: var(--ink); background: var(--ink); color: var(--panel); }

@@ -1,0 +1,1 @@
+../../../../../../apps/demo-shop/orders/test/integration/semantics/auth-secret.ts

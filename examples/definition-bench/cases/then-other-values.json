@@ -1,0 +1,368 @@
+[
+ {
+  "id": "created-keyed",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator creates the item \"i-1\" named \"Lamp\"",
+  "step": "Then the item \"i-1\" called \"Lamp\" is recorded",
+  "answers": [
+   [
+    "operation",
+    "createdIn"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "benchDb"
+   ],
+   [
+    "part",
+    "tables.items"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/created-keyed.steps.ts"
+   ]
+  ],
+  "playedAs": {
+   "step": "Then the item \"i-2\" called \"Chair\" is recorded",
+   "act": "When the operator creates the item \"i-2\" named \"Chair\""
+  }
+ },
+ {
+  "id": "created-keyless",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator writes \"opened\" in the journal",
+  "step": "Then the journal now reads \"opened\"",
+  "answers": [
+   [
+    "operation",
+    "createdIn"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "benchDb"
+   ],
+   [
+    "part",
+    "tables.journal"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/created-keyless.steps.ts"
+   ]
+  ],
+  "playedAs": {
+   "step": "Then the journal now reads \"closed\"",
+   "act": "When the operator writes \"closed\" in the journal"
+  }
+ },
+ {
+  "id": "updated",
+  "actor": "Given Olga is an operator",
+  "given": [
+   "Given the item \"i-1\" named \"Lamp\" exists"
+  ],
+  "act": "When the operator renames the item \"i-1\" to \"Desk lamp\"",
+  "step": "Then the item \"i-1\" now bears the name \"Desk lamp\"",
+  "answers": [
+   [
+    "operation",
+    "updatedIn"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "benchDb"
+   ],
+   [
+    "part",
+    "tables.items"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/updated.steps.ts"
+   ]
+  ],
+  "playedAs": {
+   "given": [
+    "Given the item \"i-2\" named \"Chair\" exists"
+   ],
+   "step": "Then the item \"i-2\" now bears the name \"Office chair\"",
+   "act": "When the operator renames the item \"i-2\" to \"Office chair\""
+  }
+ },
+ {
+  "id": "removed",
+  "actor": "Given Olga is an operator",
+  "given": [
+   "Given the item \"i-1\" named \"Lamp\" exists"
+  ],
+  "act": "When the operator deletes the item \"i-1\"",
+  "step": "Then the item \"i-1\" is gone",
+  "answers": [
+   [
+    "operation",
+    "removedFrom"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "benchDb"
+   ],
+   [
+    "part",
+    "tables.items"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/removed.steps.ts"
+   ]
+  ],
+  "playedAs": {
+   "given": [
+    "Given the item \"i-2\" named \"Chair\" exists"
+   ],
+   "step": "Then the item \"i-2\" is gone",
+   "act": "When the operator deletes the item \"i-2\""
+  }
+ },
+ {
+  "id": "holds",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator creates the item \"i-1\" named \"Lamp\"",
+  "step": "Then the items now include \"i-1\" called \"Lamp\"",
+  "answers": [
+   [
+    "operation",
+    "holdsIn"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "benchDb"
+   ],
+   [
+    "part",
+    "tables.items"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/holds.steps.ts"
+   ]
+  ],
+  "playedAs": {
+   "step": "Then the items now include \"i-2\" called \"Chair\"",
+   "act": "When the operator creates the item \"i-2\" named \"Chair\""
+  }
+ },
+ {
+  "id": "holds-not",
+  "actor": "Given Olga is an operator",
+  "given": [
+   "Given the item \"i-1\" named \"Lamp\" exists"
+  ],
+  "act": "When the operator deletes the item \"i-1\"",
+  "step": "Then the items no longer include \"i-1\"",
+  "answers": [
+   [
+    "operation",
+    "holdsIn"
+   ],
+   [
+    "occurrence",
+    "absent"
+   ],
+   [
+    "system",
+    "benchDb"
+   ],
+   [
+    "part",
+    "tables.items"
+   ],
+   [
+    "budget",
+    "immediately"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/holds-not.steps.ts"
+   ]
+  ],
+  "playedAs": {
+   "given": [
+    "Given the item \"i-2\" named \"Chair\" exists"
+   ],
+   "step": "Then the items no longer include \"i-2\"",
+   "act": "When the operator deletes the item \"i-2\""
+  }
+ },
+ {
+  "id": "sent",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator announces the item \"i-1\"",
+  "step": "Then \"i-1\" is broadcast",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "benchEvents"
+   ],
+   [
+    "part",
+    "topics.announcements"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/sent.steps.ts"
+   ]
+  ],
+  "playedAs": {
+   "step": "Then \"i-2\" is broadcast",
+   "act": "When the operator announces the item \"i-2\""
+  }
+ },
+ {
+  "id": "requested",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator asks for a quote of the item \"i-1\"",
+  "step": "Then a quote of \"i-1\" is asked from pricing",
+  "answers": [
+   [
+    "operation",
+    "requested"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "pricing"
+   ],
+   [
+    "part",
+    "requestQuote"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/requested.steps.ts"
+   ]
+  ],
+  "playedAs": {
+   "step": "Then a quote of \"i-2\" is asked from pricing",
+   "act": "When the operator asks for a quote of the item \"i-2\""
+  }
+ },
+ {
+  "id": "result",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator creates the item \"i-1\" named \"Lamp\"",
+  "step": "Then the operator gets back the item \"i-1\" called \"Lamp\"",
+  "answers": [
+   [
+    "operation",
+    "Result"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/result.steps.ts"
+   ]
+  ],
+  "playedAs": {
+   "step": "Then the operator gets back the item \"i-2\" called \"Chair\"",
+   "act": "When the operator creates the item \"i-2\" named \"Chair\""
+  }
+ }
+]

@@ -1,0 +1,1080 @@
+{
+ "list": {
+  "count": {
+   "key": "systems.found",
+   "params": {
+    "count": 4
+   }
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "badges": [],
+      "family": "database",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 13
+         }
+        },
+        "value": 13,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 10
+         }
+        },
+        "value": 10,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 11
+         }
+        },
+        "value": 11,
+        "zero": false
+       }
+      ],
+      "name": "db:shipments",
+      "nature": {
+       "key": "family.database"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 1
+     }
+    },
+    "title": {
+     "key": "systems.group.data"
+    }
+   },
+   {
+    "cards": [
+     {
+      "badges": [
+       {
+        "kind": "met",
+        "text": {
+         "key": "systems.failure.simulated"
+        }
+       }
+      ],
+      "family": "partner",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 4
+         }
+        },
+        "value": 4,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 4
+         }
+        },
+        "value": 4,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       }
+      ],
+      "name": "customers:delivery addresses",
+      "nature": {
+       "key": "family.partner"
+      }
+     },
+     {
+      "badges": [
+       {
+        "kind": "never",
+        "text": {
+         "key": "systems.failure.never"
+        }
+       }
+      ],
+      "family": "partner",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 1
+         }
+        },
+        "value": 1,
+        "zero": false
+       }
+      ],
+      "name": "carrier:labels",
+      "nature": {
+       "key": "family.partner"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 2
+     }
+    },
+    "title": {
+     "key": "systems.group.partners"
+    }
+   },
+   {
+    "cards": [
+     {
+      "badges": [],
+      "family": "event",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       }
+      ],
+      "name": "bus:shipping",
+      "nature": {
+       "key": "family.event"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 1
+     }
+    },
+    "title": {
+     "key": "systems.group.messages"
+    }
+   }
+  ],
+  "natures": [
+   {
+    "label": {
+     "key": "explore.facet.all"
+    },
+    "value": ""
+   },
+   {
+    "label": {
+     "key": "family.database"
+    },
+    "value": "database"
+   },
+   {
+    "label": {
+     "key": "family.event"
+    },
+    "value": "event"
+   },
+   {
+    "label": {
+     "key": "family.partner"
+    },
+    "value": "partner"
+   }
+  ]
+ },
+ "sheets": {
+  "bus:shipping": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.event"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
+     "zero": false
+    }
+   ],
+   "links": [
+    {
+     "see": "events",
+     "text": {
+      "key": "systems.seeEvents"
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "key": "shipping/delivery.feature:10|The carrier reports a parcel delivered",
+     "name": "The carrier reports a parcel delivered",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/hand-over.feature:11|The warehouse hands a parcel over",
+     "name": "The warehouse hands a parcel over",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 2
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "shipping/delivery.feature:10|The carrier reports a parcel delivered",
+           "name": "The carrier reports a parcel delivered"
+          },
+          {
+           "key": "shipping/hand-over.feature:11|The warehouse hands a parcel over",
+           "name": "The warehouse hands a parcel over"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 2
+          }
+         }
+        }
+       ],
+       "name": "Event"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.messages"
+     }
+    }
+   ],
+   "title": "bus:shipping"
+  },
+  "carrier:labels": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.partner"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": 1,
+     "zero": false
+    }
+   ],
+   "links": [
+    {
+     "see": "apis",
+     "text": {
+      "key": "systems.seeApis"
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "key": "shipping/hand-over.feature:11|The warehouse hands a parcel over",
+     "name": "The warehouse hands a parcel over",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/hand-over.feature:25|The carrier does not deliver to the city of the shipment",
+     "name": "The carrier does not deliver to the city of the shipment",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 2
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "shipping/hand-over.feature:11|The warehouse hands a parcel over",
+           "name": "The warehouse hands a parcel over"
+          },
+          {
+           "key": "shipping/hand-over.feature:25|The carrier does not deliver to the city of the shipment",
+           "name": "The carrier does not deliver to the city of the shipment"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 2
+          }
+         }
+        }
+       ],
+       "name": "Create a parcel label"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.reads"
+     }
+    },
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "shipping/hand-over.feature:11|The warehouse hands a parcel over",
+           "name": "The warehouse hands a parcel over"
+          },
+          {
+           "key": "shipping/hand-over.feature:25|The carrier does not deliver to the city of the shipment",
+           "name": "The carrier does not deliver to the city of the shipment"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 2
+          }
+         }
+        }
+       ],
+       "name": "Create a parcel label"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.writes"
+     }
+    }
+   ],
+   "title": "carrier:labels"
+  },
+  "customers:delivery addresses": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.partner"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 4
+      }
+     },
+     "value": 4,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 4
+      }
+     },
+     "value": 4,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    }
+   ],
+   "links": [
+    {
+     "see": "apis",
+     "text": {
+      "key": "systems.seeApis"
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "key": "shipping/prepare-shipment.feature:9|A confirmed order gets a shipment to prepare",
+     "name": "A confirmed order gets a shipment to prepare",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/prepare-shipment.feature:15|A confirmation delivered twice ships the order once",
+     "name": "A confirmation delivered twice ships the order once",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/prepare-shipment.feature:21|A customer without address gets a shipment missing one",
+     "name": "A customer without address gets a shipment missing one",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/prepare-shipment.feature:26|When the address cannot be read, the shipment awaits it",
+     "name": "When the address cannot be read, the shipment awaits it",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "failure",
+       "text": {
+        "key": "systems.role.failure"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 4
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "shipping/prepare-shipment.feature:9|A confirmed order gets a shipment to prepare",
+           "name": "A confirmed order gets a shipment to prepare"
+          },
+          {
+           "key": "shipping/prepare-shipment.feature:15|A confirmation delivered twice ships the order once",
+           "name": "A confirmation delivered twice ships the order once"
+          },
+          {
+           "key": "shipping/prepare-shipment.feature:21|A customer without address gets a shipment missing one",
+           "name": "A customer without address gets a shipment missing one"
+          },
+          {
+           "key": "shipping/prepare-shipment.feature:26|When the address cannot be read, the shipment awaits it",
+           "name": "When the address cannot be read, the shipment awaits it"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 4
+          }
+         }
+        }
+       ],
+       "name": "Read the delivery address of a customer"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.reads"
+     }
+    }
+   ],
+   "title": "customers:delivery addresses"
+  },
+  "db:shipments": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.database"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 13
+      }
+     },
+     "value": 13,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 10
+      }
+     },
+     "value": 10,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 11
+      }
+     },
+     "value": 11,
+     "zero": false
+    }
+   ],
+   "links": [],
+   "scenarios": [
+    {
+     "key": "shipping/cancelled-order.feature:8|An order cancelled before the hand-over is not shipped",
+     "name": "An order cancelled before the hand-over is not shipped",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/cancelled-order.feature:14|An order cancelled after the hand-over keeps its shipment",
+     "name": "An order cancelled after the hand-over keeps its shipment",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/delivery.feature:10|The carrier reports a parcel delivered",
+     "name": "The carrier reports a parcel delivered",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/delivery.feature:16|A call without the carrier's token changes nothing",
+     "name": "A call without the carrier's token changes nothing",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/hand-over.feature:11|The warehouse hands a parcel over",
+     "name": "The warehouse hands a parcel over",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/hand-over.feature:19|A customer cannot hand a parcel over",
+     "name": "A customer cannot hand a parcel over",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/hand-over.feature:25|The carrier does not deliver to the city of the shipment",
+     "name": "The carrier does not deliver to the city of the shipment",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/prepare-shipment.feature:9|A confirmed order gets a shipment to prepare",
+     "name": "A confirmed order gets a shipment to prepare",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/prepare-shipment.feature:15|A confirmation delivered twice ships the order once",
+     "name": "A confirmation delivered twice ships the order once",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/prepare-shipment.feature:21|A customer without address gets a shipment missing one",
+     "name": "A customer without address gets a shipment missing one",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/prepare-shipment.feature:26|When the address cannot be read, the shipment awaits it",
+     "name": "When the address cannot be read, the shipment awaits it",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/track-parcel.feature:9|A customer tracks the parcel of their order",
+     "name": "A customer tracks the parcel of their order",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shipping/track-parcel.feature:15|A customer cannot track the parcel of someone else",
+     "name": "A customer cannot track the parcel of someone else",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 13
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "shipping/cancelled-order.feature:8|An order cancelled before the hand-over is not shipped",
+           "name": "An order cancelled before the hand-over is not shipped"
+          },
+          {
+           "key": "shipping/hand-over.feature:11|The warehouse hands a parcel over",
+           "name": "The warehouse hands a parcel over"
+          },
+          {
+           "key": "shipping/hand-over.feature:19|A customer cannot hand a parcel over",
+           "name": "A customer cannot hand a parcel over"
+          },
+          {
+           "key": "shipping/hand-over.feature:25|The carrier does not deliver to the city of the shipment",
+           "name": "The carrier does not deliver to the city of the shipment"
+          },
+          {
+           "key": "shipping/prepare-shipment.feature:15|A confirmation delivered twice ships the order once",
+           "name": "A confirmation delivered twice ships the order once"
+          }
+         ],
+         "summary": {
+          "key": "systems.preparedBy",
+          "params": {
+           "count": 5
+          }
+         }
+        },
+        {
+         "scenarios": [
+          {
+           "key": "shipping/prepare-shipment.feature:9|A confirmed order gets a shipment to prepare",
+           "name": "A confirmed order gets a shipment to prepare"
+          }
+         ],
+         "summary": {
+          "key": "systems.verifiedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "awaitingLabel"
+      },
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "shipping/cancelled-order.feature:8|An order cancelled before the hand-over is not shipped",
+           "name": "An order cancelled before the hand-over is not shipped"
+          },
+          {
+           "key": "shipping/cancelled-order.feature:14|An order cancelled after the hand-over keeps its shipment",
+           "name": "An order cancelled after the hand-over keeps its shipment"
+          },
+          {
+           "key": "shipping/delivery.feature:10|The carrier reports a parcel delivered",
+           "name": "The carrier reports a parcel delivered"
+          },
+          {
+           "key": "shipping/delivery.feature:16|A call without the carrier's token changes nothing",
+           "name": "A call without the carrier's token changes nothing"
+          },
+          {
+           "key": "shipping/hand-over.feature:11|The warehouse hands a parcel over",
+           "name": "The warehouse hands a parcel over"
+          },
+          {
+           "key": "shipping/hand-over.feature:19|A customer cannot hand a parcel over",
+           "name": "A customer cannot hand a parcel over"
+          },
+          {
+           "key": "shipping/hand-over.feature:25|The carrier does not deliver to the city of the shipment",
+           "name": "The carrier does not deliver to the city of the shipment"
+          },
+          {
+           "key": "shipping/prepare-shipment.feature:15|A confirmation delivered twice ships the order once",
+           "name": "A confirmation delivered twice ships the order once"
+          },
+          {
+           "key": "shipping/track-parcel.feature:9|A customer tracks the parcel of their order",
+           "name": "A customer tracks the parcel of their order"
+          },
+          {
+           "key": "shipping/track-parcel.feature:15|A customer cannot track the parcel of someone else",
+           "name": "A customer cannot track the parcel of someone else"
+          }
+         ],
+         "summary": {
+          "key": "systems.preparedBy",
+          "params": {
+           "count": 10
+          }
+         }
+        },
+        {
+         "scenarios": [
+          {
+           "key": "shipping/cancelled-order.feature:8|An order cancelled before the hand-over is not shipped",
+           "name": "An order cancelled before the hand-over is not shipped"
+          },
+          {
+           "key": "shipping/delivery.feature:10|The carrier reports a parcel delivered",
+           "name": "The carrier reports a parcel delivered"
+          },
+          {
+           "key": "shipping/hand-over.feature:11|The warehouse hands a parcel over",
+           "name": "The warehouse hands a parcel over"
+          },
+          {
+           "key": "shipping/prepare-shipment.feature:9|A confirmed order gets a shipment to prepare",
+           "name": "A confirmed order gets a shipment to prepare"
+          },
+          {
+           "key": "shipping/prepare-shipment.feature:21|A customer without address gets a shipment missing one",
+           "name": "A customer without address gets a shipment missing one"
+          },
+          {
+           "key": "shipping/prepare-shipment.feature:26|When the address cannot be read, the shipment awaits it",
+           "name": "When the address cannot be read, the shipment awaits it"
+          }
+         ],
+         "summary": {
+          "key": "systems.verifiedBy",
+          "params": {
+           "count": 6
+          }
+         }
+        }
+       ],
+       "name": "shipments"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.tables"
+     }
+    }
+   ],
+   "title": "db:shipments"
+  }
+ }
+}

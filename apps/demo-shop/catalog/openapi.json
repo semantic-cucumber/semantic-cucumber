@@ -1,0 +1,304 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "demo-shop catalog",
+    "version": "1.0.0"
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/products": {
+      "post": {
+        "summary": "Record a product",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Malformed request"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Not allowed"
+          },
+          "409": {
+            "description": "SKU taken"
+          }
+        },
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/products/{sku}": {
+      "get": {
+        "summary": "Read a product on sale",
+        "parameters": [
+          {
+            "name": "sku",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product, with its photos (image, images) and description when it has them"
+          },
+          "404": {
+            "description": "Not on sale"
+          }
+        },
+        "security": [],
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/categories/{category}/products": {
+      "get": {
+        "summary": "List the products on sale in a category",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Products"
+          }
+        },
+        "security": [],
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/products/{sku}/price": {
+      "put": {
+        "summary": "Reprice a product",
+        "parameters": [
+          {
+            "name": "sku",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Repriced"
+          },
+          "400": {
+            "description": "Malformed request"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Not allowed"
+          },
+          "404": {
+            "description": "No such product"
+          }
+        },
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/products/{sku}/publish": {
+      "post": {
+        "summary": "Publish a product",
+        "parameters": [
+          {
+            "name": "sku",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Not allowed"
+          },
+          "404": {
+            "description": "No such product"
+          }
+        },
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/products/{sku}/withdraw": {
+      "post": {
+        "summary": "Withdraw a product",
+        "parameters": [
+          {
+            "name": "sku",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Withdrawn"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Not allowed"
+          },
+          "404": {
+            "description": "No such product"
+          }
+        },
+        "tags": [
+          "catalog"
+        ]
+      }
+    },
+    "/products/{sku}/reviews": {
+      "get": {
+        "summary": "Read the reviews of a product",
+        "parameters": [
+          {
+            "name": "sku",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "How many reviews give each rating, and the latest reviews"
+          },
+          "404": {
+            "description": "Not on sale"
+          }
+        },
+        "security": [],
+        "tags": [
+          "catalog"
+        ]
+      },
+      "post": {
+        "summary": "Review a product",
+        "parameters": [
+          {
+            "name": "sku",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "rating"
+                ],
+                "properties": {
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "comment": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The review, under the customer's first name"
+          },
+          "400": {
+            "description": "Malformed review"
+          },
+          "401": {
+            "description": "Not signed in, or a customer customers no longer knows"
+          },
+          "403": {
+            "description": "Not a customer"
+          },
+          "404": {
+            "description": "Not on sale"
+          },
+          "503": {
+            "description": "customers is unavailable"
+          }
+        },
+        "tags": [
+          "catalog"
+        ]
+      }
+    }
+  }
+}

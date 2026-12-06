@@ -1,0 +1,971 @@
+{
+ "list": {
+  "count": {
+   "key": "systems.found",
+   "params": {
+    "count": 4
+   }
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "badges": [],
+      "family": "cache",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 5
+         }
+        },
+        "value": 5,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 5
+         }
+        },
+        "value": 5,
+        "zero": false
+       }
+      ],
+      "name": "cache:stock-alerts",
+      "nature": {
+       "key": "family.cache"
+      }
+     },
+     {
+      "badges": [],
+      "family": "cache",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 1
+         }
+        },
+        "value": 1,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 1
+         }
+        },
+        "value": 1,
+        "zero": false
+       }
+      ],
+      "name": "cache:notified",
+      "nature": {
+       "key": "family.cache"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 2
+     }
+    },
+    "title": {
+     "key": "systems.group.data"
+    }
+   },
+   {
+    "cards": [
+     {
+      "badges": [
+       {
+        "kind": "never",
+        "text": {
+         "key": "systems.failure.never"
+        }
+       }
+      ],
+      "family": "mail",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 9
+         }
+        },
+        "value": 9,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 9
+         }
+        },
+        "value": 9,
+        "zero": false
+       }
+      ],
+      "name": "mail:outbox",
+      "nature": {
+       "key": "family.mail"
+      }
+     },
+     {
+      "badges": [],
+      "family": "push",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 4
+         }
+        },
+        "value": 4,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 4
+         }
+        },
+        "value": 4,
+        "zero": false
+       }
+      ],
+      "name": "push:live",
+      "nature": {
+       "key": "family.push"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 2
+     }
+    },
+    "title": {
+     "key": "systems.group.messages"
+    }
+   }
+  ],
+  "natures": [
+   {
+    "label": {
+     "key": "explore.facet.all"
+    },
+    "value": ""
+   },
+   {
+    "label": {
+     "key": "family.cache"
+    },
+    "value": "cache"
+   },
+   {
+    "label": {
+     "key": "family.mail"
+    },
+    "value": "mail"
+   },
+   {
+    "label": {
+     "key": "family.push"
+    },
+    "value": "push"
+   }
+  ]
+ },
+ "sheets": {
+  "cache:notified": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.cache"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": 1,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": 1,
+     "zero": false
+    }
+   ],
+   "links": [],
+   "scenarios": [
+    {
+     "key": "notification/notify-customer.feature:10|A confirmed order is mailed to the customer",
+     "name": "A confirmed order is mailed to the customer",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/notify-customer.feature:41|An announcement delivered again is not mailed twice",
+     "name": "An announcement delivered again is not mailed twice",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 2
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "notification/notify-customer.feature:41|An announcement delivered again is not mailed twice",
+           "name": "An announcement delivered again is not mailed twice"
+          }
+         ],
+         "summary": {
+          "key": "systems.preparedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        },
+        {
+         "scenarios": [
+          {
+           "key": "notification/notify-customer.feature:10|A confirmed order is mailed to the customer",
+           "name": "A confirmed order is mailed to the customer"
+          }
+         ],
+         "summary": {
+          "key": "systems.verifiedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "notified"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.keys"
+     }
+    }
+   ],
+   "title": "cache:notified"
+  },
+  "cache:stock-alerts": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.cache"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 5
+      }
+     },
+     "value": 5,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 5
+      }
+     },
+     "value": 5,
+     "zero": false
+    }
+   ],
+   "links": [],
+   "scenarios": [
+    {
+     "key": "notification/stock-alerts.feature:8|A visitor asks to hear when a product is back",
+     "name": "A visitor asks to hear when a product is back",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/stock-alerts.feature:13|An alert without a real e-mail address is refused",
+     "name": "An alert without a real e-mail address is refused",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/stock-alerts.feature:18|A visitor takes an alert back",
+     "name": "A visitor takes an alert back",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/stock-alerts.feature:24|An alert nobody holds cannot be taken back",
+     "name": "An alert nobody holds cannot be taken back",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/stock-alerts.feature:30|Everyone waiting for a product is mailed when it is back",
+     "name": "Everyone waiting for a product is mailed when it is back",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 5
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "notification/stock-alerts.feature:18|A visitor takes an alert back",
+           "name": "A visitor takes an alert back"
+          },
+          {
+           "key": "notification/stock-alerts.feature:30|Everyone waiting for a product is mailed when it is back",
+           "name": "Everyone waiting for a product is mailed when it is back"
+          }
+         ],
+         "summary": {
+          "key": "systems.preparedBy",
+          "params": {
+           "count": 2
+          }
+         }
+        },
+        {
+         "scenarios": [
+          {
+           "key": "notification/stock-alerts.feature:8|A visitor asks to hear when a product is back",
+           "name": "A visitor asks to hear when a product is back"
+          },
+          {
+           "key": "notification/stock-alerts.feature:18|A visitor takes an alert back",
+           "name": "A visitor takes an alert back"
+          },
+          {
+           "key": "notification/stock-alerts.feature:30|Everyone waiting for a product is mailed when it is back",
+           "name": "Everyone waiting for a product is mailed when it is back"
+          }
+         ],
+         "summary": {
+          "key": "systems.verifiedBy",
+          "params": {
+           "count": 3
+          }
+         }
+        }
+       ],
+       "name": "alerts"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.keys"
+     }
+    }
+   ],
+   "title": "cache:stock-alerts"
+  },
+  "mail:outbox": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.mail"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 9
+      }
+     },
+     "value": 9,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 9
+      }
+     },
+     "value": 9,
+     "zero": false
+    }
+   ],
+   "links": [
+    {
+     "see": "apis",
+     "text": {
+      "key": "systems.seeApis"
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "key": "notification/account-mails.feature:8|A new customer is welcomed",
+     "name": "A new customer is welcomed",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/account-mails.feature:16|A deleted account is told its deletion",
+     "name": "A deleted account is told its deletion",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/notify-customer.feature:10|A confirmed order is mailed to the customer",
+     "name": "A confirmed order is mailed to the customer",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/notify-customer.feature:19|A stock shortage tells the customer the order awaits stock",
+     "name": "A stock shortage tells the customer the order awaits stock",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/notify-customer.feature:27|A parcel handed over to the carrier is mailed with its tracking number",
+     "name": "A parcel handed over to the carrier is mailed with its tracking number",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/notify-customer.feature:34|A confirmation without customer is ignored",
+     "name": "A confirmation without customer is ignored",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/notify-customer.feature:41|An announcement delivered again is not mailed twice",
+     "name": "An announcement delivered again is not mailed twice",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/stock-alerts.feature:30|Everyone waiting for a product is mailed when it is back",
+     "name": "Everyone waiting for a product is mailed when it is back",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/stock-alerts.feature:40|A product nobody waits for mails nobody",
+     "name": "A product nobody waits for mails nobody",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 9
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "notification/account-mails.feature:8|A new customer is welcomed",
+           "name": "A new customer is welcomed"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "Send a welcome mail"
+      },
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "notification/account-mails.feature:16|A deleted account is told its deletion",
+           "name": "A deleted account is told its deletion"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "Send an account-deleted mail"
+      },
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "notification/notify-customer.feature:10|A confirmed order is mailed to the customer",
+           "name": "A confirmed order is mailed to the customer"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "Send an order-confirmed mail"
+      },
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "notification/notify-customer.feature:19|A stock shortage tells the customer the order awaits stock",
+           "name": "A stock shortage tells the customer the order awaits stock"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "Send an order-awaiting-stock mail"
+      },
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "notification/notify-customer.feature:27|A parcel handed over to the carrier is mailed with its tracking number",
+           "name": "A parcel handed over to the carrier is mailed with its tracking number"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "Send an order-shipped mail"
+      },
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "notification/stock-alerts.feature:30|Everyone waiting for a product is mailed when it is back",
+           "name": "Everyone waiting for a product is mailed when it is back"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "Send a back-in-stock mail"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.messages"
+     }
+    }
+   ],
+   "title": "mail:outbox"
+  },
+  "push:live": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.push"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 4
+      }
+     },
+     "value": 4,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 4
+      }
+     },
+     "value": 4,
+     "zero": false
+    }
+   ],
+   "links": [],
+   "scenarios": [
+    {
+     "key": "notification/live-tracking.feature:9|A parcel handed over to the carrier is told live to its customer",
+     "name": "A parcel handed over to the carrier is told live to its customer",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/live-tracking.feature:17|A delivered parcel is told live to its customer",
+     "name": "A delivered parcel is told live to its customer",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/live-tracking.feature:24|Another customer's parcel is not told on Grace's channel",
+     "name": "Another customer's parcel is not told on Grace's channel",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "notification/live-tracking.feature:31|A parcel the customer muted is no longer told on her channel",
+     "name": "A parcel the customer muted is no longer told on her channel",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 4
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "notification/live-tracking.feature:9|A parcel handed over to the carrier is told live to its customer",
+           "name": "A parcel handed over to the carrier is told live to its customer"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "orderShipped"
+      },
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "notification/live-tracking.feature:17|A delivered parcel is told live to its customer",
+           "name": "A delivered parcel is told live to its customer"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "orderDelivered"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.messages"
+     }
+    }
+   ],
+   "title": "push:live"
+  }
+ }
+}

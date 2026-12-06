@@ -1,0 +1,92 @@
+{
+ "blind": false,
+ "details": [
+  {
+   "actor": "customer",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Place an order",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 1,
+     "label": {
+      "key": "events.noDomain"
+     }
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Customer"
+    }
+   }
+  }
+ ],
+ "grids": [
+  {
+   "actors": [
+    {
+     "actor": "customer",
+     "name": "Customer"
+    }
+   ],
+   "domains": [
+    {
+     "label": {
+      "key": "events.noDomain"
+     },
+     "rows": [
+      {
+       "action": "Place an order",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.human"
+   },
+   "kind": "human"
+  }
+ ],
+ "segments": [
+  {
+   "cards": [
+    {
+     "actor": "customer",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 1
+      }
+     },
+     "name": "Customer",
+     "nature": {
+      "key": "actorKind.human"
+     }
+    }
+   ],
+   "icon": "person",
+   "label": {
+    "key": "explore.segment.people"
+   },
+   "segment": "human"
+  }
+ ]
+}

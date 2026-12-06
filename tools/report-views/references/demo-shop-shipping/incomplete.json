@@ -1,0 +1,733 @@
+{
+ "all": {
+  "all": 3,
+  "explanation": {
+   "key": "incomplete.explain.all"
+  },
+  "families": [
+   {
+    "count": 3,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
+     {
+      "count": 2,
+      "kind": "uncalledMock",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "groups": [
+   {
+    "densityPercent": 4.9,
+    "domain": "shipping",
+    "problems": 3,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "carrier:labels:cancelLabel",
+        "dimmed": false,
+        "kind": "uncalledMock",
+        "line": 10,
+        "payloads": [],
+        "peekable": true,
+        "text": {
+         "key": "incomplete.posedBy",
+         "params": {
+          "detail": "carrier:labels:cancelLabel",
+          "step": "the carrier accepts to cancel the label \"TRK-1\""
+         }
+        }
+       }
+      ],
+      "feature": "features/shipping/cancelled-order.feature",
+      "key": "shipping/cancelled-order.feature:8|An order cancelled before the hand-over is not shipped",
+      "line": 8,
+      "name": "An order cancelled before the hand-over is not shipped",
+      "problems": [
+       {
+        "detail": "carrier:labels:cancelLabel",
+        "dimmed": false,
+        "kind": "uncalledMock",
+        "line": 10,
+        "payloads": [],
+        "peekable": true,
+        "text": {
+         "key": "incomplete.posedBy",
+         "params": {
+          "detail": "carrier:labels:cancelLabel",
+          "step": "the carrier accepts to cancel the label \"TRK-1\""
+         }
+        }
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "carrier:labels → createLabel",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 28,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-2\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Ajaccio\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"95\"},\"body\":{\"reference\":\"o-2\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Ajaccio\"}}}"
+          ],
+          "system": "carrier:labels → createLabel",
+          "systemKey": "carrier:labels",
+          "systemName": "carrier:labels:createLabel"
+         }
+        ],
+        "peekable": true,
+        "text": "carrier:labels → createLabel"
+       }
+      ],
+      "feature": "features/shipping/hand-over.feature",
+      "key": "shipping/hand-over.feature:25|The carrier does not deliver to the city of the shipment",
+      "line": 25,
+      "name": "The carrier does not deliver to the city of the shipment",
+      "problems": [
+       {
+        "detail": "carrier:labels → createLabel",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 28,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-2\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Ajaccio\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"95\"},\"body\":{\"reference\":\"o-2\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Ajaccio\"}}}"
+          ],
+          "system": "carrier:labels → createLabel",
+          "systemKey": "carrier:labels",
+          "systemName": "carrier:labels:createLabel"
+         }
+        ],
+        "peekable": true,
+        "text": "carrier:labels → createLabel"
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "customers:delivery addresses:readDeliveryAddress",
+        "dimmed": false,
+        "kind": "uncalledMock",
+        "line": 16,
+        "payloads": [],
+        "peekable": true,
+        "text": {
+         "key": "incomplete.posedBy",
+         "params": {
+          "detail": "customers:delivery addresses:readDeliveryAddress",
+          "step": "customers delivers \"alice@demo-shop.test\" in \"Paris\""
+         }
+        }
+       }
+      ],
+      "feature": "features/shipping/prepare-shipment.feature",
+      "key": "shipping/prepare-shipment.feature:15|A confirmation delivered twice ships the order once",
+      "line": 15,
+      "name": "A confirmation delivered twice ships the order once",
+      "problems": [
+       {
+        "detail": "customers:delivery addresses:readDeliveryAddress",
+        "dimmed": false,
+        "kind": "uncalledMock",
+        "line": 16,
+        "payloads": [],
+        "peekable": true,
+        "text": {
+         "key": "incomplete.posedBy",
+         "params": {
+          "detail": "customers:delivery addresses:readDeliveryAddress",
+          "step": "customers delivers \"alice@demo-shop.test\" in \"Paris\""
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "scenarios": 3
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 13
+   }
+  }
+ },
+ "classicGiven": {
+  "all": 3,
+  "exampleKind": "classicGiven",
+  "explanation": {
+   "key": "incomplete.explain.classicGiven"
+  },
+  "families": [
+   {
+    "count": 3,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
+     {
+      "count": 2,
+      "kind": "uncalledMock",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicGiven"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 13
+   }
+  }
+ },
+ "classicThen": {
+  "all": 3,
+  "exampleKind": "classicThen",
+  "explanation": {
+   "key": "incomplete.explain.classicThen"
+  },
+  "families": [
+   {
+    "count": 3,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
+     {
+      "count": 2,
+      "kind": "uncalledMock",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicThen"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 13
+   }
+  }
+ },
+ "missedOutage": {
+  "all": 3,
+  "exampleKind": "missedOutage",
+  "explanation": {
+   "key": "incomplete.explain.missedOutage"
+  },
+  "families": [
+   {
+    "count": 3,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
+     {
+      "count": 2,
+      "kind": "uncalledMock",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "missedOutage"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 13
+   }
+  }
+ },
+ "noUseCase": {
+  "all": 3,
+  "exampleKind": "noUseCase",
+  "explanation": {
+   "key": "incomplete.explain.noUseCase"
+  },
+  "families": [
+   {
+    "count": 3,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
+     {
+      "count": 2,
+      "kind": "uncalledMock",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "noUseCase"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 13
+   }
+  }
+ },
+ "severalActs": {
+  "all": 3,
+  "exampleKind": "severalActs",
+  "explanation": {
+   "key": "incomplete.explain.severalActs"
+  },
+  "families": [
+   {
+    "count": 3,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
+     {
+      "count": 2,
+      "kind": "uncalledMock",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "severalActs"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 13
+   }
+  }
+ },
+ "unassertedEffect": {
+  "all": 3,
+  "exampleKind": "unassertedEffect",
+  "explanation": {
+   "key": "incomplete.explain.unassertedEffect"
+  },
+  "families": [
+   {
+    "count": 3,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
+     {
+      "count": 2,
+      "kind": "uncalledMock",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unassertedEffect"
+  ],
+  "groups": [
+   {
+    "densityPercent": 1.6,
+    "domain": "shipping",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "carrier:labels → createLabel",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 28,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-2\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Ajaccio\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"95\"},\"body\":{\"reference\":\"o-2\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Ajaccio\"}}}"
+          ],
+          "system": "carrier:labels → createLabel",
+          "systemKey": "carrier:labels",
+          "systemName": "carrier:labels:createLabel"
+         }
+        ],
+        "peekable": true,
+        "text": "carrier:labels → createLabel"
+       }
+      ],
+      "feature": "features/shipping/hand-over.feature",
+      "key": "shipping/hand-over.feature:25|The carrier does not deliver to the city of the shipment",
+      "line": 25,
+      "name": "The carrier does not deliver to the city of the shipment",
+      "problems": [
+       {
+        "detail": "carrier:labels → createLabel",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 28,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-2\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Ajaccio\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"95\"},\"body\":{\"reference\":\"o-2\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Ajaccio\"}}}"
+          ],
+          "system": "carrier:labels → createLabel",
+          "systemKey": "carrier:labels",
+          "systemName": "carrier:labels:createLabel"
+         }
+        ],
+        "peekable": true,
+        "text": "carrier:labels → createLabel"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 13
+   }
+  }
+ },
+ "uncalledMock": {
+  "all": 3,
+  "exampleKind": "uncalledMock",
+  "explanation": {
+   "key": "incomplete.explain.uncalledMock"
+  },
+  "families": [
+   {
+    "count": 3,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
+     {
+      "count": 2,
+      "kind": "uncalledMock",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "uncalledMock"
+  ],
+  "groups": [
+   {
+    "densityPercent": 3.3,
+    "domain": "shipping",
+    "problems": 2,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "carrier:labels:cancelLabel",
+        "dimmed": false,
+        "kind": "uncalledMock",
+        "line": 10,
+        "payloads": [],
+        "peekable": true,
+        "text": {
+         "key": "incomplete.posedBy",
+         "params": {
+          "detail": "carrier:labels:cancelLabel",
+          "step": "the carrier accepts to cancel the label \"TRK-1\""
+         }
+        }
+       }
+      ],
+      "feature": "features/shipping/cancelled-order.feature",
+      "key": "shipping/cancelled-order.feature:8|An order cancelled before the hand-over is not shipped",
+      "line": 8,
+      "name": "An order cancelled before the hand-over is not shipped",
+      "problems": [
+       {
+        "detail": "carrier:labels:cancelLabel",
+        "dimmed": false,
+        "kind": "uncalledMock",
+        "line": 10,
+        "payloads": [],
+        "peekable": true,
+        "text": {
+         "key": "incomplete.posedBy",
+         "params": {
+          "detail": "carrier:labels:cancelLabel",
+          "step": "the carrier accepts to cancel the label \"TRK-1\""
+         }
+        }
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "customers:delivery addresses:readDeliveryAddress",
+        "dimmed": false,
+        "kind": "uncalledMock",
+        "line": 16,
+        "payloads": [],
+        "peekable": true,
+        "text": {
+         "key": "incomplete.posedBy",
+         "params": {
+          "detail": "customers:delivery addresses:readDeliveryAddress",
+          "step": "customers delivers \"alice@demo-shop.test\" in \"Paris\""
+         }
+        }
+       }
+      ],
+      "feature": "features/shipping/prepare-shipment.feature",
+      "key": "shipping/prepare-shipment.feature:15|A confirmation delivered twice ships the order once",
+      "line": 15,
+      "name": "A confirmation delivered twice ships the order once",
+      "problems": [
+       {
+        "detail": "customers:delivery addresses:readDeliveryAddress",
+        "dimmed": false,
+        "kind": "uncalledMock",
+        "line": 16,
+        "payloads": [],
+        "peekable": true,
+        "text": {
+         "key": "incomplete.posedBy",
+         "params": {
+          "detail": "customers:delivery addresses:readDeliveryAddress",
+          "step": "customers delivers \"alice@demo-shop.test\" in \"Paris\""
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "scenarios": 2
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 13
+   }
+  }
+ },
+ "undefinedStep": {
+  "all": 3,
+  "exampleKind": "undefinedStep",
+  "explanation": {
+   "key": "incomplete.explain.undefinedStep"
+  },
+  "families": [
+   {
+    "count": 3,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
+     {
+      "count": 2,
+      "kind": "uncalledMock",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "undefinedStep"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 13
+   }
+  }
+ },
+ "unmockedQuery": {
+  "all": 3,
+  "exampleKind": "unmockedQuery",
+  "explanation": {
+   "key": "incomplete.explain.unmockedQuery"
+  },
+  "families": [
+   {
+    "count": 3,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
+     {
+      "count": 2,
+      "kind": "uncalledMock",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unmockedQuery"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 13
+   }
+  }
+ }
+}

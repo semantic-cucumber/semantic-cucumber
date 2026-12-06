@@ -1,0 +1,14 @@
+{
+  "name": "@examples/setup-orders-in-process",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Montage C (129 · 0): orders starts inside the test process, its dependencies started by Testcontainers on random ports.",
+  "scripts": {
+    "ti:run": "tsx ../../../apps/demo-shop/shared/src/stack-lock-cli.ts run setup-orders-in-process -- npx semantic-cucumber run"
+  },
+  "devDependencies": {
+    "@testcontainers/kafka": "12.2.0",
+    "testcontainers": "12.2.0"
+  }
+}

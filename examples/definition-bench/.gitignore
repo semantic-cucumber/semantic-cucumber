@@ -1,0 +1,4 @@
+reports/
+# What a passage writes: the definitions the assistant generated and the scenarios that play them.
+test/integration/features/passage/
+test/integration/steps/passage/

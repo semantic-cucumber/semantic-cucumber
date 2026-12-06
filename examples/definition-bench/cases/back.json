@@ -1,0 +1,83 @@
+[
+  {
+    "id": "created-keyed",
+    "actor": "Given Olga is an operator",
+    "act": "When the operator creates the item \"i-1\" named \"Lamp\"",
+    "step": "Then the item \"i-1\" called \"Lamp\" is recorded",
+    "answers": [["operation", "createdIn"], ["occurrence", "present"], ["system", "benchDb"], ["part", "tables.items"], ["more1", "done"], ["file", "new"], ["fileName", "passage/created-keyed.steps.ts"]]
+  },
+  {
+    "id": "created-keyless",
+    "actor": "Given Olga is an operator",
+    "act": "When the operator writes \"opened\" in the journal",
+    "step": "Then the journal now reads \"opened\"",
+    "answers": [["operation", "createdIn"], ["occurrence", "present"], ["system", "benchDb"], ["part", "tables.journal"], ["more1", "done"], ["file", "new"], ["fileName", "passage/created-keyless.steps.ts"]]
+  },
+  {
+    "id": "updated",
+    "actor": "Given Olga is an operator",
+    "given": ["Given the item \"i-1\" named \"Lamp\" exists"],
+    "act": "When the operator renames the item \"i-1\" to \"Desk lamp\"",
+    "step": "Then the item \"i-1\" now bears the name \"Desk lamp\"",
+    "answers": [["operation", "updatedIn"], ["occurrence", "present"], ["system", "benchDb"], ["part", "tables.items"], ["more1", "done"], ["file", "new"], ["fileName", "passage/updated.steps.ts"]]
+  },
+  {
+    "id": "removed",
+    "actor": "Given Olga is an operator",
+    "given": ["Given the item \"i-1\" named \"Lamp\" exists"],
+    "act": "When the operator deletes the item \"i-1\"",
+    "step": "Then the item \"i-1\" is gone",
+    "answers": [["operation", "removedFrom"], ["occurrence", "present"], ["system", "benchDb"], ["part", "tables.items"], ["more1", "done"], ["file", "new"], ["fileName", "passage/removed.steps.ts"]]
+  },
+  {
+    "id": "not-created",
+    "actor": "Given Olga is an operator",
+    "act": "When the operator creates the item \"i-1\" named \"Lamp\"",
+    "step": "Then no item is recorded",
+    "checksAbsence": true,
+    "answers": [["operation", "createdIn"], ["occurrence", "absent"], ["system", "benchDb"], ["part", "tables.items"], ["budget", "immediately"], ["more1", "done"], ["file", "new"], ["fileName", "passage/not-created.steps.ts"]]
+  },
+  {
+    "id": "holds",
+    "actor": "Given Olga is an operator",
+    "act": "When the operator creates the item \"i-1\" named \"Lamp\"",
+    "step": "Then the items now include \"i-1\" called \"Lamp\"",
+    "answers": [["operation", "holdsIn"], ["occurrence", "present"], ["system", "benchDb"], ["part", "tables.items"], ["more1", "done"], ["file", "new"], ["fileName", "passage/holds.steps.ts"]]
+  },
+  {
+    "id": "holds-not",
+    "actor": "Given Olga is an operator",
+    "given": ["Given the item \"i-1\" named \"Lamp\" exists"],
+    "act": "When the operator deletes the item \"i-1\"",
+    "step": "Then the items no longer include \"i-1\"",
+    "answers": [["operation", "holdsIn"], ["occurrence", "absent"], ["system", "benchDb"], ["part", "tables.items"], ["budget", "immediately"], ["more1", "done"], ["file", "new"], ["fileName", "passage/holds-not.steps.ts"]]
+  },
+  {
+    "id": "sent",
+    "actor": "Given Olga is an operator",
+    "act": "When the operator announces the item \"i-1\"",
+    "step": "Then \"i-1\" is broadcast",
+    "answers": [["operation", "sent"], ["occurrence", "present"], ["system", "benchEvents"], ["part", "topics.announcements"], ["more1", "done"], ["file", "new"], ["fileName", "passage/sent.steps.ts"]]
+  },
+  {
+    "id": "requested",
+    "actor": "Given Olga is an operator",
+    "act": "When the operator asks for a quote of the item \"i-1\"",
+    "step": "Then a quote of \"i-1\" is asked from pricing",
+    "answers": [["operation", "requested"], ["occurrence", "present"], ["system", "pricing"], ["part", "requestQuote"], ["more1", "done"], ["file", "new"], ["fileName", "passage/requested.steps.ts"]]
+  },
+  {
+    "id": "status",
+    "actor": "Given Olga is an operator",
+    "act": "When the operator creates the item \"i-1\" named \"Lamp\"",
+    "step": "Then the operator is answered 201",
+    "answers": [["operation", "HttpStatus"], ["file", "new"], ["fileName", "passage/status.steps.ts"]]
+  },
+  {
+    "id": "result",
+    "actor": "Given Olga is an operator",
+    "act": "When the operator creates the item \"i-1\" named \"Lamp\"",
+    "step": "Then the operator gets back the item \"i-1\" called \"Lamp\"",
+    "answers": [["operation", "Result"], ["file", "new"], ["fileName", "passage/result.steps.ts"]]
+  }
+]

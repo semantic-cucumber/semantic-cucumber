@@ -1,0 +1,12 @@
+[
+ {"id": "when-existing", "actor": "Given Olga is an operator", "step": "When the operator adds the item \"i-3\" named \"Vase\"", "probe": "Then the shelf holds the item \"i-3\" named \"Vase\"", "otherwise": "Then the shelf holds the item \"i-3\" named \"Pot\"",
+  "answers": [["operation", "ActorPerforms"], ["action", "createItem"], ["file", "new"], ["fileName", "passage/when-existing.steps.ts"]]},
+ {"id": "when-existing-path", "actor": "Given Olga is an operator", "given": ["Given the item \"i-1\" named \"Lamp\" exists"], "step": "When the operator retitles the item \"i-1\" as \"Desk lamp\"", "probe": "Then the shelf holds the item \"i-1\" named \"Desk lamp\"", "otherwise": "Then the shelf holds the item \"i-1\" named \"Shade\"",
+  "answers": [["operation", "ActorPerforms"], ["action", "renameItem"], ["file", "new"], ["fileName", "passage/when-existing-path.steps.ts"]]},
+ {"id": "when-new", "actor": "Given Olga is an operator", "step": "When the operator shelves the item \"i-4\" named \"Bowl\"", "probe": "Then the shelf holds the item \"i-4\" named \"Bowl\"", "otherwise": "Then the shelf holds the item \"i-4\" named \"Cup\"",
+  "answers": [["operation", "ActorPerforms"], ["action", "new"], ["file", "new"], ["fileName", "passage/when-new.steps.ts"]],
+  "useCaseAnswers": [["intent", "Shelve an item"], ["name", "shelveItem"], ["file", "test/integration/semantics/domains/effects/use-cases.ts"], ["route", "PUT /shelf/:id"], ["access", "public"]]},
+ {"id": "when-new-taken-route", "actor": "Given Olga is an operator", "step": "When the operator registers the item \"i-5\" named \"Jug\"", "probe": "Then the shelf holds the item \"i-5\" named \"Jug\"", "otherwise": "Then the shelf holds the item \"i-5\" named \"Mug\"",
+  "answers": [["operation", "ActorPerforms"], ["action", "new"], ["file", "new"], ["fileName", "passage/when-new-taken-route.steps.ts"]],
+  "useCaseAnswers": [["intent", "Register an item"], ["name", "registerItem"], ["file", "test/integration/semantics/domains/effects/use-cases.ts"], ["route", "POST /items"], ["access", "public"]]}
+]

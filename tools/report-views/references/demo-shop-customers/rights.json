@@ -1,0 +1,468 @@
+{
+ "blind": false,
+ "details": [
+  {
+   "actor": "customer",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Add a delivery address",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Choose the default address",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Delete my account",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Read a customer's account",
+       "glyph": "🔒",
+       "mark": "forbidden"
+      },
+      {
+       "action": "Read my account",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Sign in",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 6,
+     "label": "Accounts"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Customer"
+    }
+   }
+  },
+  {
+   "actor": "internal service",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Read a customer's default address",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 1,
+     "label": "Accounts"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Internal service"
+    }
+   }
+  },
+  {
+   "actor": "support agent",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Read a customer's account",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 1,
+     "label": "Accounts"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Support agent"
+    }
+   }
+  },
+  {
+   "actor": "visitor",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Create an account",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Delete my account",
+       "glyph": "🔑",
+       "mark": "unauthenticated"
+      }
+     ],
+     "count": 2,
+     "label": "Accounts"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Visitor"
+    }
+   }
+  }
+ ],
+ "grids": [
+  {
+   "actors": [
+    {
+     "actor": "customer",
+     "name": "Customer"
+    },
+    {
+     "actor": "support agent",
+     "name": "Support agent"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Accounts",
+     "rows": [
+      {
+       "action": "Add a delivery address",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "support agent",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Choose the default address",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "support agent",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Delete my account",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "support agent",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Read a customer's account",
+       "cells": [
+        {
+         "glyph": "🔒",
+         "mark": "forbidden",
+         "title": [
+          "customer",
+          {
+           "key": "grant.forbidden"
+          }
+         ],
+         "tone": "refused"
+        },
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "support agent",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Read my account",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "support agent",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Sign in",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "support agent",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.human"
+   },
+   "kind": "human"
+  },
+  {
+   "actors": [
+    {
+     "actor": "visitor",
+     "name": "Visitor"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Accounts",
+     "rows": [
+      {
+       "action": "Create an account",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Delete my account",
+       "cells": [
+        {
+         "glyph": "🔑",
+         "mark": "unauthenticated",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.unauthenticated"
+          }
+         ],
+         "tone": "refused"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.anonymous"
+   },
+   "kind": "anonymous"
+  },
+  {
+   "actors": [
+    {
+     "actor": "internal service",
+     "name": "Internal service"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Accounts",
+     "rows": [
+      {
+       "action": "Read a customer's default address",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "internal service",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.service"
+   },
+   "kind": "service"
+  }
+ ],
+ "segments": [
+  {
+   "cards": [
+    {
+     "actor": "customer",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 6
+      }
+     },
+     "name": "Customer",
+     "nature": {
+      "key": "actorKind.human"
+     }
+    },
+    {
+     "actor": "visitor",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 2
+      }
+     },
+     "name": "Visitor",
+     "nature": {
+      "key": "actorKind.anonymous"
+     }
+    },
+    {
+     "actor": "support agent",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 1
+      }
+     },
+     "name": "Support agent",
+     "nature": {
+      "key": "actorKind.human"
+     }
+    }
+   ],
+   "icon": "person",
+   "label": {
+    "key": "explore.segment.people"
+   },
+   "segment": "human"
+  },
+  {
+   "cards": [
+    {
+     "actor": "internal service",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 1
+      }
+     },
+     "name": "Internal service",
+     "nature": {
+      "key": "actorKind.service"
+     }
+    }
+   ],
+   "icon": "machine",
+   "label": {
+    "key": "rights.segment.system"
+   },
+   "segment": "system"
+  }
+ ]
+}

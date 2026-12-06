@@ -1,0 +1,38 @@
+{
+ "gauges": [
+  {
+   "covered": 0,
+   "key": "rights",
+   "percent": 0,
+   "total": 15
+  },
+  {
+   "covered": 5,
+   "key": "cases",
+   "percent": 83.3,
+   "total": 6
+  },
+  {
+   "key": "quality",
+   "percent": 61.4
+  },
+  {
+   "covered": 22,
+   "key": "semantic",
+   "percent": 95.7,
+   "total": 23
+  }
+ ],
+ "run": {
+  "at": {},
+  "executions": 23,
+  "failing": [],
+  "failingByStatus": [],
+  "failingTheRun": 0,
+  "passed": 23,
+  "total": 23,
+  "variants": 0
+ },
+ "scenarios": 23,
+ "scenariosWithOneAct": 22
+}

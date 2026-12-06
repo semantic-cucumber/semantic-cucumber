@@ -1,0 +1,22 @@
+.hole-scenarios { display:flex; flex-direction:column; gap:.9rem; }
+.holes-list__block { border-bottom:1px solid var(--line); padding:1.4rem 0 1rem; }
+.holes-list__head { display:flex; justify-content:space-between; align-items:flex-start; gap:1.5rem; }
+.holes-list__action { font:400 1.35rem/1.3 var(--serif); margin:0; overflow-wrap:anywhere; }
+.holes-list__go { margin-top:.35rem; border:0; background:none; padding:0; font:inherit; font-size:.82rem; font-weight:700; color:var(--green); cursor:pointer; }
+.holes-list__go:hover { text-decoration:underline; }
+.holes-list__count { flex:none; text-align:right; }
+.holes-list__count b { display:block; font:400 2.2rem/1 var(--figures); color:var(--ink); }
+.holes-list__count span { font-size:.75rem; color:var(--muted); }
+.holes-list__gaps { list-style:none; margin:.9rem 0 0; padding:0; }
+.holes-list__gap { display:flex; align-items:center; gap:.6rem; padding:.55rem 0; border-top:1px solid var(--line); }
+.holes-list__gap svg { width:16px; height:16px; flex:none; fill:none; stroke:var(--muted); stroke-width:1.4; }
+.holes-list__gap.uc-card-cl:hover { background:var(--action); }
+.holes-list__system { font-family:var(--mono); font-size:.8rem; flex:1; overflow-wrap:anywhere; }
+.hole-scenarios__card { border:1px solid var(--line); background:var(--panel); padding:.8rem 1rem; }
+.hole-scenarios__card.hole-scenarios__card--producing { border-color:var(--warn); }
+.hole-scenarios__head { display:flex; align-items:center; gap:.6rem; margin-bottom:.5rem; flex-wrap:wrap; }
+.hole-scenarios__effects { display:flex; align-items:center; gap:.6rem; flex:1; }
+.hole-scenarios__effect { display:inline-flex; align-items:center; gap:.15rem; }
+.hole-scenarios__effect svg { width:18px; height:18px; fill:none; stroke-width:1.5; stroke:var(--green); }
+.hole-scenarios__effect-count { font-size:.62rem; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; }
+.hole-scenarios__no-effect { font-size:.78rem; color:var(--muted); }

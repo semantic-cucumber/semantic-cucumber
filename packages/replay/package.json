@@ -1,0 +1,67 @@
+{
+  "name": "@semantic-cucumber/replay",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/semantic-cucumber/semantic-cucumber.git",
+    "directory": "packages/replay"
+  },
+  "homepage": "https://semantic-cucumber.dev",
+  "bugs": {
+    "url": "https://github.com/semantic-cucumber/semantic-cucumber/issues"
+  },
+  "description": "Replay capture of a front scenario (evolution 028): DOM keyframes and their assets, independent of the browser automation tool.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./snapshot-restore": {
+      "import": {
+        "types": "./dist/snapshot-restore.d.ts",
+        "default": "./dist/snapshot-restore.js"
+      },
+      "require": {
+        "types": "./dist/snapshot-restore.d.cts",
+        "default": "./dist/snapshot-restore.cjs"
+      }
+    }
+  },
+  "module": "./dist/index.js",
+  "files": [
+    "dist",
+    "THIRD-PARTY-NOTICES",
+    "!dist/**/*.map"
+  ],
+  "scripts": {
+    "build": "tsup"
+  },
+  "peerDependencies": {
+    "@semantic-cucumber/system": "0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@semantic-cucumber/system": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@semantic-cucumber/system": "*",
+    "rrweb-snapshot": "2.1.6"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

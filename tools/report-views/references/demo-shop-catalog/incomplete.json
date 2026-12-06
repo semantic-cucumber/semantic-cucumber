@@ -1,0 +1,510 @@
+{
+ "all": {
+  "all": 1,
+  "explanation": {
+   "key": "incomplete.explain.all"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "groups": [
+   {
+    "densityPercent": 1,
+    "domain": "catalog",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "db:catalog.priceHistory",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 30,
+        "payloads": [
+         {
+          "change": {
+           "delta": 1,
+           "kind": "countChange"
+          },
+          "samples": [
+           "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"price\":1490,\"previousPrice\":1290,\"changedAt\":<epoch>}"
+          ],
+          "system": "db:catalog.priceHistory",
+          "systemKey": "db:catalog.priceHistory"
+         }
+        ],
+        "peekable": true,
+        "text": "db:catalog.priceHistory"
+       }
+      ],
+      "feature": "features/catalog/manage-products.feature",
+      "key": "catalog/manage-products.feature:28|A merchandiser changes a price",
+      "line": 28,
+      "name": "A merchandiser changes a price",
+      "problems": [
+       {
+        "detail": "db:catalog.priceHistory",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 30,
+        "payloads": [
+         {
+          "change": {
+           "delta": 1,
+           "kind": "countChange"
+          },
+          "samples": [
+           "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"price\":1490,\"previousPrice\":1290,\"changedAt\":<epoch>}"
+          ],
+          "system": "db:catalog.priceHistory",
+          "systemKey": "db:catalog.priceHistory"
+         }
+        ],
+        "peekable": true,
+        "text": "db:catalog.priceHistory"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 19
+   }
+  }
+ },
+ "classicGiven": {
+  "all": 1,
+  "exampleKind": "classicGiven",
+  "explanation": {
+   "key": "incomplete.explain.classicGiven"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicGiven"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 19
+   }
+  }
+ },
+ "classicThen": {
+  "all": 1,
+  "exampleKind": "classicThen",
+  "explanation": {
+   "key": "incomplete.explain.classicThen"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicThen"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 19
+   }
+  }
+ },
+ "missedOutage": {
+  "all": 1,
+  "exampleKind": "missedOutage",
+  "explanation": {
+   "key": "incomplete.explain.missedOutage"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "missedOutage"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 19
+   }
+  }
+ },
+ "noUseCase": {
+  "all": 1,
+  "exampleKind": "noUseCase",
+  "explanation": {
+   "key": "incomplete.explain.noUseCase"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "noUseCase"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 19
+   }
+  }
+ },
+ "severalActs": {
+  "all": 1,
+  "exampleKind": "severalActs",
+  "explanation": {
+   "key": "incomplete.explain.severalActs"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "severalActs"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 19
+   }
+  }
+ },
+ "unassertedEffect": {
+  "all": 1,
+  "exampleKind": "unassertedEffect",
+  "explanation": {
+   "key": "incomplete.explain.unassertedEffect"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unassertedEffect"
+  ],
+  "groups": [
+   {
+    "densityPercent": 1,
+    "domain": "catalog",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "db:catalog.priceHistory",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 30,
+        "payloads": [
+         {
+          "change": {
+           "delta": 1,
+           "kind": "countChange"
+          },
+          "samples": [
+           "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"price\":1490,\"previousPrice\":1290,\"changedAt\":<epoch>}"
+          ],
+          "system": "db:catalog.priceHistory",
+          "systemKey": "db:catalog.priceHistory"
+         }
+        ],
+        "peekable": true,
+        "text": "db:catalog.priceHistory"
+       }
+      ],
+      "feature": "features/catalog/manage-products.feature",
+      "key": "catalog/manage-products.feature:28|A merchandiser changes a price",
+      "line": 28,
+      "name": "A merchandiser changes a price",
+      "problems": [
+       {
+        "detail": "db:catalog.priceHistory",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 30,
+        "payloads": [
+         {
+          "change": {
+           "delta": 1,
+           "kind": "countChange"
+          },
+          "samples": [
+           "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"price\":1490,\"previousPrice\":1290,\"changedAt\":<epoch>}"
+          ],
+          "system": "db:catalog.priceHistory",
+          "systemKey": "db:catalog.priceHistory"
+         }
+        ],
+        "peekable": true,
+        "text": "db:catalog.priceHistory"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 19
+   }
+  }
+ },
+ "uncalledMock": {
+  "all": 1,
+  "exampleKind": "uncalledMock",
+  "explanation": {
+   "key": "incomplete.explain.uncalledMock"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "uncalledMock"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 19
+   }
+  }
+ },
+ "undefinedStep": {
+  "all": 1,
+  "exampleKind": "undefinedStep",
+  "explanation": {
+   "key": "incomplete.explain.undefinedStep"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "undefinedStep"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 19
+   }
+  }
+ },
+ "unmockedQuery": {
+  "all": 1,
+  "exampleKind": "unmockedQuery",
+  "explanation": {
+   "key": "incomplete.explain.unmockedQuery"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unmockedQuery"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 19
+   }
+  }
+ }
+}

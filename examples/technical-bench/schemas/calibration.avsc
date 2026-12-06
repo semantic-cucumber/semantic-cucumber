@@ -1,0 +1,9 @@
+{
+  "type": "record",
+  "name": "Calibration",
+  "namespace": "bench",
+  "fields": [
+    { "name": "sensor", "type": "string" },
+    { "name": "offset", "type": "double" }
+  ]
+}

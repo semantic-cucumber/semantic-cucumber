@@ -1,0 +1,39 @@
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import { defineConfig, type Plugin } from 'vitest/config';
+import { reportClientBundleVitePlugin } from './packages/cucumber/build/report-client-text';
+import { rrwebBundleVitePlugin } from './packages/replay/build/rrweb-bundle-text';
+
+// The comparisons load a library from before the template left, whose page is an .html import: read
+// as text, as its build did, rather than as a page.
+const htmlAsText = (): Plugin => ({
+  name: 'html-as-text',
+  enforce: 'pre',
+  load(id) {
+    if (id.endsWith('.html')) return `export default ${JSON.stringify(fs.readFileSync(id, 'utf8'))};`;
+  },
+});
+
+// The same contract for the report's stylesheet, which Vite would otherwise take for the page's CSS, emptied under
+// Vitest: resolved under a name no CSS plugin claims, then read as text.
+const CSS_AS_TEXT = '\0css-as-text:';
+const cssAsText = (): Plugin => ({
+  name: 'css-as-text',
+  enforce: 'pre',
+  resolveId(id, importer) {
+    if (id.endsWith('.css') && importer?.includes('/packages/cucumber/')) return `${CSS_AS_TEXT}${path.resolve(path.dirname(importer), id)}-text`;
+  },
+  load(id) {
+    if (id.startsWith(CSS_AS_TEXT)) return `export default ${JSON.stringify(fs.readFileSync(id.slice(CSS_AS_TEXT.length, -'-text'.length), 'utf8'))};`;
+  },
+});
+
+export default defineConfig({
+  plugins: [htmlAsText(), cssAsText(), rrwebBundleVitePlugin, reportClientBundleVitePlugin],
+  test: {
+    // A test that plays the CLI must never write into the developer's own registry of projects, nor read their
+    // own settings: a preferred language would change every message a test expects.
+    env: { SEMANTIC_CUCUMBER_NO_REGISTRY: '1', SEMANTIC_CUCUMBER_CONFIG_FILE: '/nonexistent/semantic-cucumber-tests/config.json' },
+    include: ['packages/*/test/**/*.test.ts', 'tools/**/*.test.ts', 'apps/demo-shop/*/test/unit/**/*.test.ts', 'examples/*/test/integration/semantics/systems/engines/**/*.test.ts'],
+  },
+});

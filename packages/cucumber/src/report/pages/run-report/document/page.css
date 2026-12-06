@@ -1,0 +1,76 @@
+dialog.sheet.uc-dlg-wide, dialog.sheet#detail { width:min(760px,100vw); }
+dialog.sheet.inc-box-dlg, dialog.sheet#eventDlg { width:min(1240px,100vw); }
+dialog.sheet.inc-example-dlg { width:min(980px,100vw); }
+.inc-example-dlg .inc-example { min-width:0; }
+.inc-box-dlg .uc-dlg-head .sheet-title { flex:1; }
+.inc-box-dlg #usecaseBox, #eventDlg #usecaseBox { width:auto; margin-left:0; padding:0; max-height:none; }
+.explore-tabs { align-items:flex-end; gap:1rem; flex-wrap:wrap; }
+.uc-pick[hidden] { display:none; }
+.scn-layout:not([hidden]) { display:flex; gap:2rem; align-items:flex-start; flex-wrap:wrap; }
+.scn-layout > .scn-filters-row { flex:1 0 100%; }
+.scn-filters-row .scn-filters { margin-bottom:0; }
+.scn-tree-panel { flex:0 0 380px; max-width:380px; min-width:0; position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow:auto; font-size:.88rem; }
+.scn-main { flex:999 1 600px; min-width:0; }
+.scn-layout #usecaseBox { width:auto; margin-left:0; padding:0; }
+.rpt-brand { display:flex; align-items:center; gap:.6rem; margin:.8rem 0; align-self:center; }
+a.rpt-brand { text-decoration:none; color:inherit; }
+a.rpt-brand[href]:hover .rpt-brand-word b { color:var(--brand); }
+.rpt-brand-mark { width:30px; height:30px; flex:none; display:block; }
+.rpt-brand-word { display:flex; flex-direction:column; line-height:1.1; }
+.rpt-brand-word b { font-size:.95rem; font-weight:600; letter-spacing:-.01em; color:var(--ink); white-space:nowrap; }
+.rpt-brand-word small { display:none; }
+/* Centred on the logo, not on the bottom line where the tabs sit: a taller logo would push it down. */
+.rpt-title { order:2; position:relative; display:flex; flex-direction:column; margin:0; line-height:1.2; align-self:center; }
+/* The gear sits at the far right of the header, level with the tabs; its menu holds the user's settings. */
+.rpt-settings { order:3; position:relative; margin:0; align-self:center; }
+@media (max-width:720px) { .rpt-brand-word { display:none; } .rpt-title { margin-left:auto; } }
+.box-fit { display:flex; justify-content:flex-end; align-items:center; gap:.5rem; margin:0 0 .4rem; }
+.box-fit[hidden] { display:none; }
+.box-fit button { border:1px solid var(--line); border-radius:4px; background:var(--card); padding:.25rem .6rem; font:inherit; font-size:.78rem; color:var(--ink); cursor:pointer; }
+.box-fit button:hover { border-color:var(--brand); }
+.box-fit .box-more { margin-right:auto; border-color:var(--brand); color:var(--brand); font-weight:600; }
+.uc-ways { justify-content:center; margin:0 0 1rem; }
+.fe-dlg .uc-dlg-head { gap:.6rem; }
+.fe-dlg .uc-dlg-h { flex:1; }
+.fe-dlg .fp-el-shot.fe-zoom { height:min(58vh, 680px); }
+.uc-dlg.fp-zoom-dlg { max-width:none; width:min(1240px, calc(100vw - 3rem)); }
+.switchbar { display:flex; justify-content:center; margin:.6rem 0 1.1rem; }
+.switchbar .actor-seg { margin:0; }
+.uc-dlg { border:1px solid var(--line); border-radius:.7rem; padding:1.2rem 1.3rem; max-width:520px; background:var(--card); color:var(--ink); box-shadow:0 12px 40px rgba(0,0,0,.2); }
+.uc-dlg::backdrop { background:rgba(20,30,25,.35); }
+.uc-dlg-wide { max-width:760px; width:calc(100vw - 3rem); }
+/* Explorer's views read as tabs under the header's, not as a choice among options. */
+.explore-tabs { justify-content:flex-start; border-bottom:1px solid var(--line); margin:0 0 1.6rem; }
+.explore-tabs .actor-seg { gap:1.5rem; border:0; margin:0 0 -1px; flex-wrap:wrap; }
+.explore-tabs .actor-seg button { padding:.75rem 0 .65rem; border:0; border-bottom:2px solid transparent; font-size:.92rem; }
+.explore-tabs .actor-seg button.on { background:none; color:var(--ink); border-bottom-color:var(--green); }
+.explore-tabs .actor-seg button svg { display:none; }
+/* The pickers read as a sentence, the header says the scenario, the steps point at what they touch. */
+.uc-pick { display:flex; gap:1.75rem; flex-wrap:wrap; margin:.4rem 0 0; padding-bottom:1.1rem; border-bottom:1px solid var(--line); }
+.scn-head { display:flex; justify-content:space-between; gap:1.5rem; align-items:flex-start; padding:1.6rem 0 1.4rem; border-bottom:1px solid var(--line); }
+.scn-head[hidden] { display:none; }
+.scn-head .eyebrow { margin:0 0 .4rem; }
+.uc-viewswitch { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; margin:1.6rem 0 .6rem; }
+.uc-viewswitch .actor-seg { margin:0; }
+/* Explorer's views: a thin bar right under the report's, sticking with it, across the whole width. */
+/* Background and line drawn past the bar's box without widening the page: a shadow and an outset image never scroll. */
+.explore-tabs { position:sticky; top:var(--topbar-height, 0px); z-index:20; margin:-1.4rem 0 1.6rem; background:var(--card); box-shadow:0 0 0 100vmax var(--card); clip-path:inset(0 -100vmax); border-bottom:1px solid var(--line); border-image:linear-gradient(var(--line), var(--line)) 0 0 1 0 / 0 0 1px 0 / 0 100vmax; }
+.explore-tabs .actor-seg button { padding:.5rem 0 .45rem; font-size:.84rem; }
+.explore-tabs .actor-seg button.on { color:var(--green); }
+.uc-script { margin-top:1.6rem; border-top:1px solid var(--line); padding-top:1.4rem; }
+.uc-script[hidden] { display:none; }
+.uc-script .scn-section-h { margin-bottom:.6rem; }
+@media (max-width:720px) { .scn-head { flex-direction:column; } #exploreScenario .uc-pick > *, #exploreScenario .uc-field { width:100%; min-width:0; } }
+/* Enlarged on a click, the capture fills the screen: inside its dialog it would be held to 520px. */
+.uc-lightbox { border:none; background:transparent; padding:0; max-width:96vw; max-height:96vh; overflow:visible; }
+.uc-lightbox::backdrop { background:rgba(20,30,25,.75); }
+.uc-lightbox img { display:block; max-width:96vw; max-height:96vh; border-radius:.4rem; box-shadow:0 12px 50px rgba(0,0,0,.5); cursor:zoom-out; }
+/* The holes are a page of their own over the summary: a way back at the top, then a view like the others. */
+.holes-overlay { width:100vw; max-width:100vw; height:100vh; max-height:100vh; margin:0; border:none; padding:0; background:var(--paper); overflow-y:auto; }
+.holes-overlay::backdrop { background:color-mix(in srgb, var(--ink) 40%, transparent); }
+.holes-overlay[open] { animation:holesIn .35s ease; }
+.holes-ov-inner { max-width:960px; margin:0 auto; padding:0 1rem 3rem; }
+.holes-ov-bar { position:sticky; top:0; z-index:2; background:var(--paper); padding:1rem 0 .8rem; margin-bottom:1.6rem; border-bottom:1px solid var(--line); }
+.holes-ov-back { border:0; background:none; padding:0; font:inherit; font-size:.85rem; font-weight:700; color:var(--green); cursor:pointer; }
+.holes-ov-back:hover { text-decoration:underline; }
+@keyframes holesIn { from { opacity:0; } to { opacity:1; } }

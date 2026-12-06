@@ -1,0 +1,2210 @@
+{
+ "list": {
+  "count": {
+   "key": "systems.found",
+   "params": {
+    "count": 6
+   }
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "badges": [],
+      "family": "database",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 30
+         }
+        },
+        "value": 30,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 19
+         }
+        },
+        "value": 19,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 27
+         }
+        },
+        "value": 27,
+        "zero": false
+       }
+      ],
+      "name": "db:orders",
+      "nature": {
+       "key": "family.database"
+      }
+     },
+     {
+      "badges": [],
+      "family": "database",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 18
+         }
+        },
+        "value": 18,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 18
+         }
+        },
+        "value": 18,
+        "zero": false
+       }
+      ],
+      "name": "db:audit",
+      "nature": {
+       "key": "family.database"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 2
+     }
+    },
+    "title": {
+     "key": "systems.group.data"
+    }
+   },
+   {
+    "cards": [
+     {
+      "badges": [
+       {
+        "kind": "met",
+        "text": {
+         "key": "systems.failure.simulated"
+        }
+       }
+      ],
+      "family": "partner",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 16
+         }
+        },
+        "value": 16,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 5
+         }
+        },
+        "value": 5,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 16
+         }
+        },
+        "value": 16,
+        "zero": false
+       }
+      ],
+      "name": "inventory:reservations",
+      "nature": {
+       "key": "family.partner"
+      }
+     },
+     {
+      "badges": [
+       {
+        "kind": "met",
+        "text": {
+         "key": "systems.failure.simulated"
+        }
+       }
+      ],
+      "family": "partner",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 6
+         }
+        },
+        "value": 6,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 6
+         }
+        },
+        "value": 6,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       }
+      ],
+      "name": "catalog:products",
+      "nature": {
+       "key": "family.partner"
+      }
+     },
+     {
+      "badges": [
+       {
+        "kind": "met",
+        "text": {
+         "key": "systems.failure.simulated"
+        }
+       }
+      ],
+      "family": "partner",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       }
+      ],
+      "name": "payments:refunds",
+      "nature": {
+       "key": "family.partner"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 3
+     }
+    },
+    "title": {
+     "key": "systems.group.partners"
+    }
+   },
+   {
+    "cards": [
+     {
+      "badges": [],
+      "family": "event",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 3
+         }
+        },
+        "value": 3,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 3
+         }
+        },
+        "value": 3,
+        "zero": false
+       }
+      ],
+      "name": "bus:orders",
+      "nature": {
+       "key": "family.event"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 1
+     }
+    },
+    "title": {
+     "key": "systems.group.messages"
+    }
+   }
+  ],
+  "natures": [
+   {
+    "label": {
+     "key": "explore.facet.all"
+    },
+    "value": ""
+   },
+   {
+    "label": {
+     "key": "family.database"
+    },
+    "value": "database"
+   },
+   {
+    "label": {
+     "key": "family.event"
+    },
+    "value": "event"
+   },
+   {
+    "label": {
+     "key": "family.partner"
+    },
+    "value": "partner"
+   }
+  ]
+ },
+ "sheets": {
+  "bus:orders": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.event"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": 3,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": 3,
+     "zero": false
+    }
+   ],
+   "links": [],
+   "scenarios": [
+    {
+     "key": "ordering/cancel-order.feature:12|The customer cancels their order, its stock goes back to inventory",
+     "name": "The customer cancels their order, its stock goes back to inventory",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:21|Support cancels the order of a customer",
+     "name": "Support cancels the order of a customer",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:31|An order awaiting stock is cancelled without asking inventory",
+     "name": "An order awaiting stock is cancelled without asking inventory",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 3
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "ordering/cancel-order.feature:12|The customer cancels their order, its stock goes back to inventory",
+           "name": "The customer cancels their order, its stock goes back to inventory"
+          },
+          {
+           "key": "ordering/cancel-order.feature:21|Support cancels the order of a customer",
+           "name": "Support cancels the order of a customer"
+          },
+          {
+           "key": "ordering/cancel-order.feature:31|An order awaiting stock is cancelled without asking inventory",
+           "name": "An order awaiting stock is cancelled without asking inventory"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 3
+          }
+         }
+        }
+       ],
+       "name": "Event"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.messages"
+     }
+    }
+   ],
+   "title": "bus:orders"
+  },
+  "catalog:products": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.partner"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 6
+      }
+     },
+     "value": 6,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 6
+      }
+     },
+     "value": 6,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    }
+   ],
+   "links": [
+    {
+     "see": "apis",
+     "text": {
+      "key": "systems.seeApis"
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "key": "ordering/place-order.feature:14|The stock is reserved, the order is confirmed",
+     "name": "The stock is reserved, the order is confirmed",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:25|A gift wrapped order is recorded as such",
+     "name": "A gift wrapped order is recorded as such",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:35|The stock is short, the order awaits it",
+     "name": "The stock is short, the order awaits it",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:46|Inventory is unavailable, the order stays placed",
+     "name": "Inventory is unavailable, the order stays placed",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:57|A product the catalogue no longer sells cannot be ordered",
+     "name": "A product the catalogue no longer sells cannot be ordered",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:64|Nothing is recorded while the catalogue is unavailable",
+     "name": "Nothing is recorded while the catalogue is unavailable",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "failure",
+       "text": {
+        "key": "systems.role.failure"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 6
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "ordering/place-order.feature:14|The stock is reserved, the order is confirmed",
+           "name": "The stock is reserved, the order is confirmed"
+          },
+          {
+           "key": "ordering/place-order.feature:25|A gift wrapped order is recorded as such",
+           "name": "A gift wrapped order is recorded as such"
+          },
+          {
+           "key": "ordering/place-order.feature:35|The stock is short, the order awaits it",
+           "name": "The stock is short, the order awaits it"
+          },
+          {
+           "key": "ordering/place-order.feature:46|Inventory is unavailable, the order stays placed",
+           "name": "Inventory is unavailable, the order stays placed"
+          },
+          {
+           "key": "ordering/place-order.feature:57|A product the catalogue no longer sells cannot be ordered",
+           "name": "A product the catalogue no longer sells cannot be ordered"
+          },
+          {
+           "key": "ordering/place-order.feature:64|Nothing is recorded while the catalogue is unavailable",
+           "name": "Nothing is recorded while the catalogue is unavailable"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 6
+          }
+         }
+        }
+       ],
+       "name": "Read a product"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.reads"
+     }
+    }
+   ],
+   "title": "catalog:products"
+  },
+  "db:audit": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.database"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 18
+      }
+     },
+     "value": 18,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 18
+      }
+     },
+     "value": 18,
+     "zero": false
+    }
+   ],
+   "links": [],
+   "scenarios": [
+    {
+     "key": "ordering/cancel-order.feature:12|The customer cancels their order, its stock goes back to inventory",
+     "name": "The customer cancels their order, its stock goes back to inventory",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:21|Support cancels the order of a customer",
+     "name": "Support cancels the order of a customer",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:39|Inventory cannot release the stock, the order stays confirmed",
+     "name": "Inventory cannot release the stock, the order stays confirmed",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:46|A visitor cannot cancel an order",
+     "name": "A visitor cannot cancel an order",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:51|A customer cannot cancel the order of another customer",
+     "name": "A customer cannot cancel the order of another customer",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:57|An order that does not exist cannot be cancelled",
+     "name": "An order that does not exist cannot be cancelled",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/hide-order.feature:16|Hiding the order of another customer changes nothing",
+     "name": "Hiding the order of another customer changes nothing",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/hide-order.feature:22|A visitor cannot hide an order",
+     "name": "A visitor cannot hide an order",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:14|The stock is reserved, the order is confirmed",
+     "name": "The stock is reserved, the order is confirmed",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:25|A gift wrapped order is recorded as such",
+     "name": "A gift wrapped order is recorded as such",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:35|The stock is short, the order awaits it",
+     "name": "The stock is short, the order awaits it",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:46|Inventory is unavailable, the order stays placed",
+     "name": "Inventory is unavailable, the order stays placed",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/refund-order.feature:11|Support refunds a cancelled order",
+     "name": "Support refunds a cancelled order",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/refund-order.feature:18|A refund the payment provider cannot make leaves the order cancelled",
+     "name": "A refund the payment provider cannot make leaves the order cancelled",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/refund-order.feature:26|Support cannot refund an order still confirmed",
+     "name": "Support cannot refund an order still confirmed",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/refund-order.feature:32|A customer cannot refund their own order",
+     "name": "A customer cannot refund their own order",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/refund-order.feature:38|An order that does not exist cannot be refunded",
+     "name": "An order that does not exist cannot be refunded",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/refund-order.feature:43|A visitor cannot refund an order",
+     "name": "A visitor cannot refund an order",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 18
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "ordering/cancel-order.feature:12|The customer cancels their order, its stock goes back to inventory",
+           "name": "The customer cancels their order, its stock goes back to inventory"
+          },
+          {
+           "key": "ordering/cancel-order.feature:21|Support cancels the order of a customer",
+           "name": "Support cancels the order of a customer"
+          },
+          {
+           "key": "ordering/place-order.feature:14|The stock is reserved, the order is confirmed",
+           "name": "The stock is reserved, the order is confirmed"
+          },
+          {
+           "key": "ordering/place-order.feature:25|A gift wrapped order is recorded as such",
+           "name": "A gift wrapped order is recorded as such"
+          },
+          {
+           "key": "ordering/place-order.feature:35|The stock is short, the order awaits it",
+           "name": "The stock is short, the order awaits it"
+          },
+          {
+           "key": "ordering/place-order.feature:46|Inventory is unavailable, the order stays placed",
+           "name": "Inventory is unavailable, the order stays placed"
+          },
+          {
+           "key": "ordering/refund-order.feature:11|Support refunds a cancelled order",
+           "name": "Support refunds a cancelled order"
+          }
+         ],
+         "summary": {
+          "key": "systems.verifiedBy",
+          "params": {
+           "count": 7
+          }
+         }
+        }
+       ],
+       "name": "events"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.tables"
+     }
+    }
+   ],
+   "title": "db:audit"
+  },
+  "db:orders": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.database"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 30
+      }
+     },
+     "value": 30,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 19
+      }
+     },
+     "value": 19,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 27
+      }
+     },
+     "value": 27,
+     "zero": false
+    }
+   ],
+   "links": [],
+   "scenarios": [
+    {
+     "key": "ordering/cancel-order.feature:12|The customer cancels their order, its stock goes back to inventory",
+     "name": "The customer cancels their order, its stock goes back to inventory",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:21|Support cancels the order of a customer",
+     "name": "Support cancels the order of a customer",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:31|An order awaiting stock is cancelled without asking inventory",
+     "name": "An order awaiting stock is cancelled without asking inventory",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:39|Inventory cannot release the stock, the order stays confirmed",
+     "name": "Inventory cannot release the stock, the order stays confirmed",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:46|A visitor cannot cancel an order",
+     "name": "A visitor cannot cancel an order",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:51|A customer cannot cancel the order of another customer",
+     "name": "A customer cannot cancel the order of another customer",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:57|An order that does not exist cannot be cancelled",
+     "name": "An order that does not exist cannot be cancelled",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/hide-order.feature:10|The customer hides their order",
+     "name": "The customer hides their order",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/hide-order.feature:16|Hiding the order of another customer changes nothing",
+     "name": "Hiding the order of another customer changes nothing",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/hide-order.feature:22|A visitor cannot hide an order",
+     "name": "A visitor cannot hide an order",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/list-orders.feature:10|The customer reads their orders, the latest first",
+     "name": "The customer reads their orders, the latest first",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/list-orders.feature:19|An order the customer hid leaves the history",
+     "name": "An order the customer hid leaves the history",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/list-orders.feature:28|The orders of another customer are not listed",
+     "name": "The orders of another customer are not listed",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:14|The stock is reserved, the order is confirmed",
+     "name": "The stock is reserved, the order is confirmed",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:25|A gift wrapped order is recorded as such",
+     "name": "A gift wrapped order is recorded as such",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:35|The stock is short, the order awaits it",
+     "name": "The stock is short, the order awaits it",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:46|Inventory is unavailable, the order stays placed",
+     "name": "Inventory is unavailable, the order stays placed",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:57|A product the catalogue no longer sells cannot be ordered",
+     "name": "A product the catalogue no longer sells cannot be ordered",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:64|Nothing is recorded while the catalogue is unavailable",
+     "name": "Nothing is recorded while the catalogue is unavailable",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:71|An invalid order is refused",
+     "name": "An invalid order is refused",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:77|A customer who is not signed in cannot order",
+     "name": "A customer who is not signed in cannot order",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:84|Support cannot place an order",
+     "name": "Support cannot place an order",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:91|A visitor cannot place an order",
+     "name": "A visitor cannot place an order",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:97|An order sent again under the same idempotency key is not placed twice",
+     "name": "An order sent again under the same idempotency key is not placed twice",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/refund-order.feature:11|Support refunds a cancelled order",
+     "name": "Support refunds a cancelled order",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/refund-order.feature:18|A refund the payment provider cannot make leaves the order cancelled",
+     "name": "A refund the payment provider cannot make leaves the order cancelled",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/refund-order.feature:26|Support cannot refund an order still confirmed",
+     "name": "Support cannot refund an order still confirmed",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/refund-order.feature:32|A customer cannot refund their own order",
+     "name": "A customer cannot refund their own order",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/refund-order.feature:38|An order that does not exist cannot be refunded",
+     "name": "An order that does not exist cannot be refunded",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/refund-order.feature:43|A visitor cannot refund an order",
+     "name": "A visitor cannot refund an order",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 30
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "ordering/cancel-order.feature:12|The customer cancels their order, its stock goes back to inventory",
+           "name": "The customer cancels their order, its stock goes back to inventory"
+          },
+          {
+           "key": "ordering/cancel-order.feature:21|Support cancels the order of a customer",
+           "name": "Support cancels the order of a customer"
+          },
+          {
+           "key": "ordering/cancel-order.feature:31|An order awaiting stock is cancelled without asking inventory",
+           "name": "An order awaiting stock is cancelled without asking inventory"
+          },
+          {
+           "key": "ordering/cancel-order.feature:39|Inventory cannot release the stock, the order stays confirmed",
+           "name": "Inventory cannot release the stock, the order stays confirmed"
+          },
+          {
+           "key": "ordering/cancel-order.feature:46|A visitor cannot cancel an order",
+           "name": "A visitor cannot cancel an order"
+          },
+          {
+           "key": "ordering/cancel-order.feature:51|A customer cannot cancel the order of another customer",
+           "name": "A customer cannot cancel the order of another customer"
+          },
+          {
+           "key": "ordering/cancel-order.feature:57|An order that does not exist cannot be cancelled",
+           "name": "An order that does not exist cannot be cancelled"
+          },
+          {
+           "key": "ordering/hide-order.feature:10|The customer hides their order",
+           "name": "The customer hides their order"
+          },
+          {
+           "key": "ordering/hide-order.feature:16|Hiding the order of another customer changes nothing",
+           "name": "Hiding the order of another customer changes nothing"
+          },
+          {
+           "key": "ordering/hide-order.feature:22|A visitor cannot hide an order",
+           "name": "A visitor cannot hide an order"
+          },
+          {
+           "key": "ordering/list-orders.feature:10|The customer reads their orders, the latest first",
+           "name": "The customer reads their orders, the latest first"
+          },
+          {
+           "key": "ordering/list-orders.feature:19|An order the customer hid leaves the history",
+           "name": "An order the customer hid leaves the history"
+          },
+          {
+           "key": "ordering/list-orders.feature:28|The orders of another customer are not listed",
+           "name": "The orders of another customer are not listed"
+          },
+          {
+           "key": "ordering/place-order.feature:97|An order sent again under the same idempotency key is not placed twice",
+           "name": "An order sent again under the same idempotency key is not placed twice"
+          },
+          {
+           "key": "ordering/refund-order.feature:11|Support refunds a cancelled order",
+           "name": "Support refunds a cancelled order"
+          },
+          {
+           "key": "ordering/refund-order.feature:18|A refund the payment provider cannot make leaves the order cancelled",
+           "name": "A refund the payment provider cannot make leaves the order cancelled"
+          },
+          {
+           "key": "ordering/refund-order.feature:26|Support cannot refund an order still confirmed",
+           "name": "Support cannot refund an order still confirmed"
+          },
+          {
+           "key": "ordering/refund-order.feature:32|A customer cannot refund their own order",
+           "name": "A customer cannot refund their own order"
+          },
+          {
+           "key": "ordering/refund-order.feature:43|A visitor cannot refund an order",
+           "name": "A visitor cannot refund an order"
+          }
+         ],
+         "summary": {
+          "key": "systems.preparedBy",
+          "params": {
+           "count": 19
+          }
+         }
+        },
+        {
+         "scenarios": [
+          {
+           "key": "ordering/cancel-order.feature:12|The customer cancels their order, its stock goes back to inventory",
+           "name": "The customer cancels their order, its stock goes back to inventory"
+          },
+          {
+           "key": "ordering/cancel-order.feature:21|Support cancels the order of a customer",
+           "name": "Support cancels the order of a customer"
+          },
+          {
+           "key": "ordering/cancel-order.feature:31|An order awaiting stock is cancelled without asking inventory",
+           "name": "An order awaiting stock is cancelled without asking inventory"
+          },
+          {
+           "key": "ordering/hide-order.feature:10|The customer hides their order",
+           "name": "The customer hides their order"
+          },
+          {
+           "key": "ordering/place-order.feature:14|The stock is reserved, the order is confirmed",
+           "name": "The stock is reserved, the order is confirmed"
+          },
+          {
+           "key": "ordering/place-order.feature:25|A gift wrapped order is recorded as such",
+           "name": "A gift wrapped order is recorded as such"
+          },
+          {
+           "key": "ordering/place-order.feature:35|The stock is short, the order awaits it",
+           "name": "The stock is short, the order awaits it"
+          },
+          {
+           "key": "ordering/place-order.feature:46|Inventory is unavailable, the order stays placed",
+           "name": "Inventory is unavailable, the order stays placed"
+          },
+          {
+           "key": "ordering/refund-order.feature:11|Support refunds a cancelled order",
+           "name": "Support refunds a cancelled order"
+          }
+         ],
+         "summary": {
+          "key": "systems.verifiedBy",
+          "params": {
+           "count": 9
+          }
+         }
+        }
+       ],
+       "name": "orders"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.tables"
+     }
+    }
+   ],
+   "title": "db:orders"
+  },
+  "inventory:reservations": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.partner"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 16
+      }
+     },
+     "value": 16,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 5
+      }
+     },
+     "value": 5,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 16
+      }
+     },
+     "value": 16,
+     "zero": false
+    }
+   ],
+   "links": [
+    {
+     "see": "apis",
+     "text": {
+      "key": "systems.seeApis"
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "key": "ordering/cancel-order.feature:12|The customer cancels their order, its stock goes back to inventory",
+     "name": "The customer cancels their order, its stock goes back to inventory",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:21|Support cancels the order of a customer",
+     "name": "Support cancels the order of a customer",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:31|An order awaiting stock is cancelled without asking inventory",
+     "name": "An order awaiting stock is cancelled without asking inventory",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:39|Inventory cannot release the stock, the order stays confirmed",
+     "name": "Inventory cannot release the stock, the order stays confirmed",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      },
+      {
+       "role": "failure",
+       "text": {
+        "key": "systems.role.failure"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/cancel-order.feature:57|An order that does not exist cannot be cancelled",
+     "name": "An order that does not exist cannot be cancelled",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:14|The stock is reserved, the order is confirmed",
+     "name": "The stock is reserved, the order is confirmed",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:25|A gift wrapped order is recorded as such",
+     "name": "A gift wrapped order is recorded as such",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:35|The stock is short, the order awaits it",
+     "name": "The stock is short, the order awaits it",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:46|Inventory is unavailable, the order stays placed",
+     "name": "Inventory is unavailable, the order stays placed",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      },
+      {
+       "role": "failure",
+       "text": {
+        "key": "systems.role.failure"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:57|A product the catalogue no longer sells cannot be ordered",
+     "name": "A product the catalogue no longer sells cannot be ordered",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:64|Nothing is recorded while the catalogue is unavailable",
+     "name": "Nothing is recorded while the catalogue is unavailable",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:71|An invalid order is refused",
+     "name": "An invalid order is refused",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:77|A customer who is not signed in cannot order",
+     "name": "A customer who is not signed in cannot order",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:84|Support cannot place an order",
+     "name": "Support cannot place an order",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:91|A visitor cannot place an order",
+     "name": "A visitor cannot place an order",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/place-order.feature:97|An order sent again under the same idempotency key is not placed twice",
+     "name": "An order sent again under the same idempotency key is not placed twice",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 16
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "ordering/cancel-order.feature:39|Inventory cannot release the stock, the order stays confirmed",
+           "name": "Inventory cannot release the stock, the order stays confirmed"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "Release the stock of an order"
+      },
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "ordering/place-order.feature:14|The stock is reserved, the order is confirmed",
+           "name": "The stock is reserved, the order is confirmed"
+          },
+          {
+           "key": "ordering/place-order.feature:25|A gift wrapped order is recorded as such",
+           "name": "A gift wrapped order is recorded as such"
+          },
+          {
+           "key": "ordering/place-order.feature:35|The stock is short, the order awaits it",
+           "name": "The stock is short, the order awaits it"
+          },
+          {
+           "key": "ordering/place-order.feature:46|Inventory is unavailable, the order stays placed",
+           "name": "Inventory is unavailable, the order stays placed"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 4
+          }
+         }
+        }
+       ],
+       "name": "Reserve the stock of an order"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.reads"
+     }
+    },
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "ordering/cancel-order.feature:12|The customer cancels their order, its stock goes back to inventory",
+           "name": "The customer cancels their order, its stock goes back to inventory"
+          },
+          {
+           "key": "ordering/cancel-order.feature:21|Support cancels the order of a customer",
+           "name": "Support cancels the order of a customer"
+          },
+          {
+           "key": "ordering/cancel-order.feature:39|Inventory cannot release the stock, the order stays confirmed",
+           "name": "Inventory cannot release the stock, the order stays confirmed"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 3
+          }
+         }
+        }
+       ],
+       "name": "Release the stock of an order"
+      },
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "ordering/place-order.feature:14|The stock is reserved, the order is confirmed",
+           "name": "The stock is reserved, the order is confirmed"
+          },
+          {
+           "key": "ordering/place-order.feature:25|A gift wrapped order is recorded as such",
+           "name": "A gift wrapped order is recorded as such"
+          },
+          {
+           "key": "ordering/place-order.feature:35|The stock is short, the order awaits it",
+           "name": "The stock is short, the order awaits it"
+          },
+          {
+           "key": "ordering/place-order.feature:46|Inventory is unavailable, the order stays placed",
+           "name": "Inventory is unavailable, the order stays placed"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 4
+          }
+         }
+        }
+       ],
+       "name": "Reserve the stock of an order"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.writes"
+     }
+    }
+   ],
+   "title": "inventory:reservations"
+  },
+  "payments:refunds": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.partner"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
+     "zero": false
+    }
+   ],
+   "links": [
+    {
+     "see": "apis",
+     "text": {
+      "key": "systems.seeApis"
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "key": "ordering/refund-order.feature:11|Support refunds a cancelled order",
+     "name": "Support refunds a cancelled order",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "ordering/refund-order.feature:18|A refund the payment provider cannot make leaves the order cancelled",
+     "name": "A refund the payment provider cannot make leaves the order cancelled",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      },
+      {
+       "role": "failure",
+       "text": {
+        "key": "systems.role.failure"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 2
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "ordering/refund-order.feature:11|Support refunds a cancelled order",
+           "name": "Support refunds a cancelled order"
+          },
+          {
+           "key": "ordering/refund-order.feature:18|A refund the payment provider cannot make leaves the order cancelled",
+           "name": "A refund the payment provider cannot make leaves the order cancelled"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 2
+          }
+         }
+        }
+       ],
+       "name": "Refund the payment of an order"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.reads"
+     }
+    },
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "ordering/refund-order.feature:11|Support refunds a cancelled order",
+           "name": "Support refunds a cancelled order"
+          },
+          {
+           "key": "ordering/refund-order.feature:18|A refund the payment provider cannot make leaves the order cancelled",
+           "name": "A refund the payment provider cannot make leaves the order cancelled"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 2
+          }
+         }
+        }
+       ],
+       "name": "Refund the payment of an order"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.writes"
+     }
+    }
+   ],
+   "title": "payments:refunds"
+  }
+ }
+}

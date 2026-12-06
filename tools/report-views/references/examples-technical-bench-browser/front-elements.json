@@ -1,0 +1,1536 @@
+{
+ "read": {
+  "found": [
+   {
+    "css": ".toasts .toast",
+    "element": {
+     "description": "What the page says after a save",
+     "key": "toasts",
+     "route": "/notes",
+     "used": 3
+    },
+    "family": "read",
+    "locator": ".toasts .toast",
+    "region": true,
+    "scenarios": [
+     "journal/reload.feature:6|A toast shown after a save that reloads the page is seen",
+     "journal/reload.feature:11|A gesture waits for a button the page shows late",
+     "session/sign-in-before-the-act.feature:7|What the use case's page showed before the save is gone after it"
+    ],
+    "type": "TOASTER"
+   },
+   {
+    "css": "[data-testid=\"archive-dialog\"]",
+    "element": {
+     "description": "The archiving to confirm",
+     "key": "archiveDialog",
+     "route": "/order-list",
+     "used": 0
+    },
+    "family": "read",
+    "locator": "[data-testid=\"archive-dialog\"]",
+    "region": true,
+    "scenarios": [],
+    "type": "DIALOG"
+   },
+   {
+    "element": {
+     "description": "The cancellation to confirm",
+     "key": "cancelDialog",
+     "route": "/dialogs",
+     "used": 0
+    },
+    "family": "read",
+    "locator": "",
+    "region": true,
+    "scenarios": [],
+    "type": "DIALOG"
+   },
+   {
+    "css": "li.order",
+    "element": {
+     "description": "The orders",
+     "key": "orders",
+     "route": "/order-list",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "li.order",
+    "region": true,
+    "scenarios": [
+     "containers/declared-containers.feature:6|The order list shows its order"
+    ],
+    "type": "LIST"
+   },
+   {
+    "css": "[data-testid=\"identity\"]",
+    "element": {
+     "description": "The name the service reads from the token",
+     "key": "identity",
+     "route": "/app",
+     "used": 3
+    },
+    "family": "read",
+    "locator": "[data-testid=\"identity\"]",
+    "region": true,
+    "scenarios": [
+     "session/act-on-the-signed-in-page.feature:6|The first gesture after the sign-in is a click on the page it left",
+     "session/actor-switch.feature:6|Two members signed in through the page take turns in one browser",
+     "session/actor-switch.feature:16|The next scenario starts signed out of the one before"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"geolocation\"]",
+    "element": {
+     "description": "Whether the page may locate the user",
+     "key": "geolocation",
+     "route": "/conditions",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"geolocation\"]",
+    "region": true,
+    "scenarios": [
+     "conditions/conditions.feature:6|The page reads the conditions the scenario states",
+     "conditions/conditions.feature:18|The next scenario finds the browser as it was"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"network\"]",
+    "element": {
+     "description": "Whether the page has a network",
+     "key": "network",
+     "route": "/conditions",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"network\"]",
+    "region": true,
+    "scenarios": [
+     "conditions/conditions.feature:6|The page reads the conditions the scenario states",
+     "conditions/conditions.feature:18|The next scenario finds the browser as it was"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"width\"]",
+    "element": {
+     "description": "The width of the screen",
+     "key": "width",
+     "route": "/conditions",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"width\"]",
+    "region": true,
+    "scenarios": [
+     "conditions/conditions.feature:6|The page reads the conditions the scenario states",
+     "conditions/conditions.feature:18|The next scenario finds the browser as it was"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": ".archived li",
+    "element": {
+     "description": "An archived note",
+     "key": "archived",
+     "route": "/archive",
+     "used": 1
+    },
+    "family": "read",
+    "locator": ".archived li",
+    "region": true,
+    "scenarios": [
+     "session/newcomer-without-credentials.feature:7|A newcomer with no credentials reads the reserved archive"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"draft\"]",
+    "element": {
+     "description": "The draft found in the tab",
+     "key": "draft",
+     "route": "/kept",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"draft\"]",
+    "region": true,
+    "scenarios": [
+     "storage/kept.feature:6|The page finds what the browser kept for it"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"notes\"]",
+    "element": {
+     "description": "The notes found in the database",
+     "key": "notes",
+     "route": "/kept",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"notes\"]",
+    "region": true,
+    "scenarios": [
+     "storage/kept.feature:6|The page finds what the browser kept for it"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"now\"]",
+    "element": {
+     "description": "The instant the page reads as now",
+     "key": "now",
+     "route": "/conditions",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"now\"]",
+    "region": true,
+    "scenarios": [
+     "conditions/conditions.feature:6|The page reads the conditions the scenario states"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"outcome\"]",
+    "element": {
+     "description": "What became of the order",
+     "key": "outcome",
+     "route": "/dialogs",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"outcome\"]",
+    "region": true,
+    "scenarios": [
+     "dialogs/confirm-by-test-id.feature:6|An order is cancelled through the confirm button of its dialog"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"price\"]",
+    "element": {
+     "description": "The price shown",
+     "key": "price",
+     "route": "/price",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"price\"]",
+    "region": true,
+    "scenarios": [
+     "calls/one-route-two-moments.feature:6|The price read while the page loads is read again by a refresh"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"stamped\"]",
+    "element": {
+     "description": "What the page says once stamped",
+     "key": "stamped",
+     "route": "/late",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"stamped\"]",
+    "region": true,
+    "scenarios": [
+     "arrival/late-page.feature:11|The note of a page still loading is told apart from what the gesture left unverified"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"thanks\"]",
+    "element": {
+     "description": "The thanks of the shop, on a screen no page declares",
+     "key": "thanks",
+     "route": "*",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"thanks\"]",
+    "region": true,
+    "scenarios": [
+     "frame/shared-actions.feature:6|A visitor leaves an e-mail and subscribes to the newsletter"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"theme\"]",
+    "element": {
+     "description": "The theme found in a cookie",
+     "key": "theme",
+     "route": "/kept",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"theme\"]",
+    "region": true,
+    "scenarios": [
+     "storage/kept.feature:6|The page finds what the browser kept for it"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"board-title\"]",
+    "element": {
+     "description": "The title of the board",
+     "key": "title",
+     "route": "/board",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"board-title\"]",
+    "region": true,
+    "scenarios": [
+     "unnamed/unnamed-buttons.feature:7|A member makes a text bold and goes to the next photos"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": ".unsaved",
+    "element": {
+     "description": "The notice of notes not saved yet",
+     "key": "unsaved",
+     "route": "/notes",
+     "used": 1
+    },
+    "family": "read",
+    "locator": ".unsaved",
+    "region": true,
+    "scenarios": [
+     "session/sign-in-before-the-act.feature:7|What the use case's page showed before the save is gone after it"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"photo-width\"]",
+    "element": {
+     "description": "The width of the photo the browser decoded",
+     "key": "width",
+     "route": "/photos",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"photo-width\"]",
+    "region": true,
+    "scenarios": [
+     "files/served-file.feature:6|The page shows the photo the mock served"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"photo\"]",
+    "element": {
+     "description": "The photo shown",
+     "key": "photo",
+     "route": "/photos",
+     "used": 0
+    },
+    "family": "read",
+    "locator": "[data-testid=\"photo\"]",
+    "region": true,
+    "scenarios": [],
+    "type": "ELEMENT"
+   }
+  ],
+  "screen": {
+   "body": {
+    "groups": [
+     {
+      "cards": [
+       {
+        "index": 0,
+        "key": "toasts",
+        "layout": false,
+        "name": "What the page says after a save",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Notes saved by a classic form",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 3
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 1,
+      "icon": "🔔",
+      "label": {
+       "key": "front.elementType.TOASTER"
+      },
+      "type": "TOASTER"
+     },
+     {
+      "cards": [
+       {
+        "index": 1,
+        "key": "archiveDialog",
+        "layout": false,
+        "name": "The archiving to confirm",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The orders to cancel or to archive",
+        "use": {
+         "key": "front.element.neverRead"
+        },
+        "used": false
+       },
+       {
+        "index": 2,
+        "key": "cancelDialog",
+        "layout": false,
+        "name": "The cancellation to confirm",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Two dialogs to confirm",
+        "use": {
+         "key": "front.element.neverRead"
+        },
+        "used": false
+       }
+      ],
+      "count": 2,
+      "icon": "▭",
+      "label": {
+       "key": "front.elementType.DIALOG"
+      },
+      "type": "DIALOG"
+     },
+     {
+      "cards": [
+       {
+        "index": 3,
+        "key": "orders",
+        "layout": false,
+        "name": "The orders",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The orders to cancel or to archive",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 1,
+      "icon": "☰",
+      "label": {
+       "key": "front.elementType.LIST"
+      },
+      "type": "LIST"
+     },
+     {
+      "cards": [
+       {
+        "index": 4,
+        "key": "identity",
+        "layout": false,
+        "name": "The name the service reads from the token",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Who is signed in",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 3
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 5,
+        "key": "geolocation",
+        "layout": false,
+        "name": "Whether the page may locate the user",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "What the page reads of its browser",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 6,
+        "key": "network",
+        "layout": false,
+        "name": "Whether the page has a network",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "What the page reads of its browser",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 7,
+        "key": "width",
+        "layout": false,
+        "name": "The width of the screen",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "What the page reads of its browser",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 8,
+        "key": "archived",
+        "layout": false,
+        "name": "An archived note",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The archived notes",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 9,
+        "key": "draft",
+        "layout": false,
+        "name": "The draft found in the tab",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "What the browser kept",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 10,
+        "key": "notes",
+        "layout": false,
+        "name": "The notes found in the database",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "What the browser kept",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 11,
+        "key": "now",
+        "layout": false,
+        "name": "The instant the page reads as now",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "What the page reads of its browser",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 12,
+        "key": "outcome",
+        "layout": false,
+        "name": "What became of the order",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Two dialogs to confirm",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 13,
+        "key": "price",
+        "layout": false,
+        "name": "The price shown",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The price of the day",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 14,
+        "key": "stamped",
+        "layout": false,
+        "name": "What the page says once stamped",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A page that writes after it loaded",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 15,
+        "key": "thanks",
+        "layout": true,
+        "name": "The thanks of the shop, on a screen no page declares",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 16,
+        "key": "theme",
+        "layout": false,
+        "name": "The theme found in a cookie",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "What the browser kept",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 17,
+        "key": "title",
+        "layout": false,
+        "name": "The title of the board",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The board",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 18,
+        "key": "unsaved",
+        "layout": false,
+        "name": "The notice of notes not saved yet",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Notes saved by a classic form",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 19,
+        "key": "width",
+        "layout": false,
+        "name": "The width of the photo the browser decoded",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The photo of the day",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 20,
+        "key": "photo",
+        "layout": false,
+        "name": "The photo shown",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The photo of the day",
+        "use": {
+         "key": "front.element.neverRead"
+        },
+        "used": false
+       }
+      ],
+      "count": 17,
+      "icon": "▢",
+      "label": {
+       "key": "front.elementType.ELEMENT"
+      },
+      "type": "ELEMENT"
+     }
+    ],
+    "kind": "declared",
+    "sub": {
+     "key": "front.catalog.readSub"
+    }
+   },
+   "families": [
+    {
+     "count": 21,
+     "label": {
+      "key": "front.catalog.family.read"
+     },
+     "name": "read",
+     "on": true
+    },
+    {
+     "count": 21,
+     "label": {
+      "key": "front.catalog.family.touch"
+     },
+     "name": "touch",
+     "on": false
+    },
+    {
+     "count": 0,
+     "label": {
+      "key": "front.catalog.family.undeclared"
+     },
+     "name": "undeclared",
+     "on": false
+    }
+   ],
+   "lede": {
+    "as": "dots",
+    "list": [
+     {
+      "key": "front.catalog.declared",
+      "params": {
+       "count": 42
+      }
+     },
+     {
+      "key": "front.elements.shared",
+      "params": {
+       "count": 4
+      }
+     }
+    ]
+   },
+   "searchCount": null,
+   "title": {
+    "key": "tab.elements"
+   }
+  },
+  "stacked": []
+ },
+ "touch": {
+  "found": [
+   {
+    "css": "header nav",
+    "element": {
+     "description": "The menu of the shop",
+     "key": "menu",
+     "route": "*",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "header nav",
+    "region": true,
+    "scenarios": [],
+    "type": "TABS"
+   },
+   {
+    "css": "[data-testid=\"account\"]",
+    "element": {
+     "description": "The menu of the account",
+     "key": "account",
+     "route": "*",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "[data-testid=\"account\"]",
+    "region": true,
+    "scenarios": [],
+    "type": "MENU"
+   },
+   {
+    "element": {
+     "key": "adminTools",
+     "route": "/app",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Admin tools')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "check",
+     "route": "/postcode",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Check')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "keep",
+     "route": "/kept",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Keep my work')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "openMenu",
+     "route": "*",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Menu')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "orders.cancel",
+     "route": "/order-list",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "'Cancel'",
+    "region": false,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "refresh",
+     "route": "/price",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Refresh')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "save",
+     "route": "/notes",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Save')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "signIn",
+     "route": "/app",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Sign in')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "stamp",
+     "route": "/late",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Stamp the page')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "unsubscribe",
+     "route": "/newsletter",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Unsubscribe')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "whoAmI",
+     "route": "/app",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Who am I')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "subscribe",
+     "route": "/newsletter",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.link('Subscribe')",
+    "region": true,
+    "scenarios": [],
+    "type": "link"
+   },
+   {
+    "element": {
+     "key": "toTheNewsletter",
+     "route": "/front-desk",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.link('Read the newsletter')",
+    "region": true,
+    "scenarios": [],
+    "type": "link"
+   },
+   {
+    "element": {
+     "description": "The postcode typed, and why it is refused",
+     "key": "postcode",
+     "route": "/postcode",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.textbox('Postcode', { error: UI.by.testId('postcode-error'), description: 'The postcode typed, and why it is refused' })",
+    "region": true,
+    "scenarios": [
+     "fields/unlinked-error.feature:6|A postcode refused is read with the message the page declares"
+    ],
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "email",
+     "route": "/front-desk",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.by.label('E-mail')",
+    "region": false,
+    "scenarios": [],
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "name",
+     "route": "/app",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.by.label('Name')",
+    "region": false,
+    "scenarios": [],
+    "type": "field"
+   },
+   {
+    "css": ".toolbar .icon-bold",
+    "element": {
+     "key": "bold",
+     "route": "/board",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.by.css('.toolbar .icon-bold')",
+    "region": false,
+    "scenarios": [],
+    "type": "untyped"
+   },
+   {
+    "css": ".arrows .next",
+    "element": {
+     "key": "next",
+     "route": "/board",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.by.css('.arrows .next')",
+    "region": false,
+    "scenarios": [],
+    "type": "untyped"
+   },
+   {
+    "css": "a.privacy",
+    "element": {
+     "key": "privacy",
+     "route": "/newsletter",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.by.css('a.privacy')",
+    "region": false,
+    "scenarios": [],
+    "type": "untyped"
+   }
+  ],
+  "screen": {
+   "body": {
+    "groups": [
+     {
+      "cards": [
+       {
+        "index": 0,
+        "key": "menu",
+        "layout": true,
+        "name": "The menu of the shop",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       }
+      ],
+      "count": 1,
+      "icon": "⇆",
+      "label": {
+       "key": "front.elementType.TABS"
+      },
+      "type": "TABS"
+     },
+     {
+      "cards": [
+       {
+        "index": 1,
+        "key": "account",
+        "layout": true,
+        "name": "The menu of the account",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       }
+      ],
+      "count": 1,
+      "icon": "≡",
+      "label": {
+       "key": "front.elementType.MENU"
+      },
+      "type": "MENU"
+     },
+     {
+      "cards": [
+       {
+        "index": 2,
+        "key": "adminTools",
+        "layout": false,
+        "name": "adminTools",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Who is signed in",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 3,
+        "key": "check",
+        "layout": false,
+        "name": "check",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Checking a postcode",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 4,
+        "key": "keep",
+        "layout": false,
+        "name": "keep",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "What the browser kept",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 5,
+        "key": "openMenu",
+        "layout": true,
+        "name": "openMenu",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 6,
+        "key": "orders.cancel",
+        "layout": false,
+        "name": "orders.cancel",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The orders to cancel or to archive",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 7,
+        "key": "refresh",
+        "layout": false,
+        "name": "refresh",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The price of the day",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 8,
+        "key": "save",
+        "layout": false,
+        "name": "save",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Notes saved by a classic form",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 9,
+        "key": "signIn",
+        "layout": false,
+        "name": "signIn",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Who is signed in",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 10,
+        "key": "stamp",
+        "layout": false,
+        "name": "stamp",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A page that writes after it loaded",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 11,
+        "key": "unsubscribe",
+        "layout": false,
+        "name": "unsubscribe",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The newsletter",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 12,
+        "key": "whoAmI",
+        "layout": false,
+        "name": "whoAmI",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Who is signed in",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       }
+      ],
+      "count": 11,
+      "icon": "👆",
+      "label": {
+       "key": "front.elementType.button"
+      },
+      "type": "button"
+     },
+     {
+      "cards": [
+       {
+        "index": 13,
+        "key": "subscribe",
+        "layout": false,
+        "name": "subscribe",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The newsletter",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 14,
+        "key": "toTheNewsletter",
+        "layout": false,
+        "name": "toTheNewsletter",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The front desk",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       }
+      ],
+      "count": 2,
+      "icon": "🔗",
+      "label": {
+       "key": "front.elementType.link"
+      },
+      "type": "link"
+     },
+     {
+      "cards": [
+       {
+        "index": 15,
+        "key": "postcode",
+        "layout": false,
+        "name": "The postcode typed, and why it is refused",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Checking a postcode",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 16,
+        "key": "email",
+        "layout": false,
+        "name": "email",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The front desk",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 17,
+        "key": "name",
+        "layout": false,
+        "name": "name",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Who is signed in",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       }
+      ],
+      "count": 3,
+      "icon": "✎",
+      "label": {
+       "key": "front.elementType.field"
+      },
+      "type": "field"
+     },
+     {
+      "cards": [
+       {
+        "index": 18,
+        "key": "bold",
+        "layout": false,
+        "name": "bold",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The board",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 19,
+        "key": "next",
+        "layout": false,
+        "name": "next",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The board",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 20,
+        "key": "privacy",
+        "layout": false,
+        "name": "privacy",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The newsletter",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       }
+      ],
+      "count": 3,
+      "icon": "?",
+      "label": {
+       "key": "front.elementType.untyped"
+      },
+      "type": "untyped"
+     }
+    ],
+    "kind": "declared",
+    "sub": {
+     "key": "front.catalog.touchSub"
+    }
+   },
+   "families": [
+    {
+     "count": 21,
+     "label": {
+      "key": "front.catalog.family.read"
+     },
+     "name": "read",
+     "on": false
+    },
+    {
+     "count": 21,
+     "label": {
+      "key": "front.catalog.family.touch"
+     },
+     "name": "touch",
+     "on": true
+    },
+    {
+     "count": 0,
+     "label": {
+      "key": "front.catalog.family.undeclared"
+     },
+     "name": "undeclared",
+     "on": false
+    }
+   ],
+   "lede": {
+    "as": "dots",
+    "list": [
+     {
+      "key": "front.catalog.declared",
+      "params": {
+       "count": 42
+      }
+     },
+     {
+      "key": "front.elements.shared",
+      "params": {
+       "count": 4
+      }
+     }
+    ]
+   },
+   "searchCount": null,
+   "title": {
+    "key": "tab.elements"
+   }
+  },
+  "stacked": []
+ },
+ "undeclared": {
+  "found": [],
+  "screen": {
+   "body": {
+    "kind": "empty",
+    "text": {
+     "key": "front.catalog.empty.undeclared"
+    }
+   },
+   "families": [
+    {
+     "count": 21,
+     "label": {
+      "key": "front.catalog.family.read"
+     },
+     "name": "read",
+     "on": false
+    },
+    {
+     "count": 21,
+     "label": {
+      "key": "front.catalog.family.touch"
+     },
+     "name": "touch",
+     "on": false
+    },
+    {
+     "count": 0,
+     "label": {
+      "key": "front.catalog.family.undeclared"
+     },
+     "name": "undeclared",
+     "on": true
+    }
+   ],
+   "lede": {
+    "as": "dots",
+    "list": [
+     {
+      "key": "front.catalog.declared",
+      "params": {
+       "count": 42
+      }
+     },
+     {
+      "key": "front.elements.shared",
+      "params": {
+       "count": 4
+      }
+     }
+    ]
+   },
+   "searchCount": null,
+   "title": {
+    "key": "tab.elements"
+   }
+  },
+  "stacked": []
+ }
+}

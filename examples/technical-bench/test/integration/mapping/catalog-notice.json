@@ -1,0 +1,5 @@
+{
+  "name": "catalog-notice",
+  "request": { "method": "POST", "urlPath": "/catalog/notices" },
+  "response": { "status": 202, "headers": { "Content-Type": "application/json" }, "jsonBody": {} }
+}

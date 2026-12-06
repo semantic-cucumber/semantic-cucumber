@@ -1,0 +1,853 @@
+{
+ "all": {
+  "all": 3,
+  "explanation": {
+   "key": "incomplete.explain.all"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 1,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "groups": [
+   {
+    "densityPercent": 33.3,
+    "domain": "arrival",
+    "problems": 2,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 9,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": {
+         "key": "incomplete.readAsState",
+         "params": {
+          "detail": "storage:tab.stamp",
+          "step": "the tab now keeps the stamp \"stamped\"",
+          "verb": "changedIn"
+         }
+        }
+       }
+      ],
+      "feature": "features/arrival/late-page.feature",
+      "key": "arrival/late-page.feature:6|The note of a page still loading is not an effect of the gesture",
+      "line": 6,
+      "name": "The note of a page still loading is not an effect of the gesture",
+      "problems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 9,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": {
+         "key": "incomplete.readAsState",
+         "params": {
+          "detail": "storage:tab.stamp",
+          "step": "the tab now keeps the stamp \"stamped\"",
+          "verb": "changedIn"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 13,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:tab.stamp"
+       }
+      ],
+      "feature": "features/arrival/late-page.feature",
+      "key": "arrival/late-page.feature:11|The note of a page still loading is told apart from what the gesture left unverified",
+      "line": 11,
+      "name": "The note of a page still loading is told apart from what the gesture left unver…",
+      "problems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 13,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:tab.stamp"
+       }
+      ]
+     }
+    ],
+    "scenarios": 2
+   },
+   {
+    "densityPercent": 25,
+    "domain": "acts",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "dimmed": false,
+        "kind": "severalActs",
+        "line": 9,
+        "payloads": [],
+        "peekable": true,
+        "text": "Ada saves her notes on a slow page"
+       }
+      ],
+      "feature": "features/acts/several-acts.feature",
+      "key": "acts/several-acts.feature:6|Saving the notes through the use case, then again by hand, plays two acts",
+      "line": 6,
+      "name": "Saving the notes through the use case, then again by hand, plays two acts",
+      "problems": [
+       {
+        "dimmed": false,
+        "kind": "severalActs",
+        "line": 9,
+        "payloads": [],
+        "peekable": true,
+        "text": "Ada saves her notes on a slow page"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 23
+   }
+  }
+ },
+ "classicGiven": {
+  "all": 3,
+  "exampleKind": "classicGiven",
+  "explanation": {
+   "key": "incomplete.explain.classicGiven"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 1,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicGiven"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 23
+   }
+  }
+ },
+ "classicThen": {
+  "all": 3,
+  "exampleKind": "classicThen",
+  "explanation": {
+   "key": "incomplete.explain.classicThen"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 1,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicThen"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 23
+   }
+  }
+ },
+ "missedOutage": {
+  "all": 3,
+  "exampleKind": "missedOutage",
+  "explanation": {
+   "key": "incomplete.explain.missedOutage"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 1,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "missedOutage"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 23
+   }
+  }
+ },
+ "noUseCase": {
+  "all": 3,
+  "exampleKind": "noUseCase",
+  "explanation": {
+   "key": "incomplete.explain.noUseCase"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 1,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "noUseCase"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 23
+   }
+  }
+ },
+ "severalActs": {
+  "all": 3,
+  "exampleKind": "severalActs",
+  "explanation": {
+   "key": "incomplete.explain.severalActs"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 1,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "severalActs"
+  ],
+  "groups": [
+   {
+    "densityPercent": 25,
+    "domain": "acts",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "dimmed": false,
+        "kind": "severalActs",
+        "line": 9,
+        "payloads": [],
+        "peekable": true,
+        "text": "Ada saves her notes on a slow page"
+       }
+      ],
+      "feature": "features/acts/several-acts.feature",
+      "key": "acts/several-acts.feature:6|Saving the notes through the use case, then again by hand, plays two acts",
+      "line": 6,
+      "name": "Saving the notes through the use case, then again by hand, plays two acts",
+      "problems": [
+       {
+        "dimmed": false,
+        "kind": "severalActs",
+        "line": 9,
+        "payloads": [],
+        "peekable": true,
+        "text": "Ada saves her notes on a slow page"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 23
+   }
+  }
+ },
+ "unassertedEffect": {
+  "all": 3,
+  "exampleKind": "unassertedEffect",
+  "explanation": {
+   "key": "incomplete.explain.unassertedEffect"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 1,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unassertedEffect"
+  ],
+  "groups": [
+   {
+    "densityPercent": 33.3,
+    "domain": "arrival",
+    "problems": 2,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 9,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": {
+         "key": "incomplete.readAsState",
+         "params": {
+          "detail": "storage:tab.stamp",
+          "step": "the tab now keeps the stamp \"stamped\"",
+          "verb": "changedIn"
+         }
+        }
+       }
+      ],
+      "feature": "features/arrival/late-page.feature",
+      "key": "arrival/late-page.feature:6|The note of a page still loading is not an effect of the gesture",
+      "line": 6,
+      "name": "The note of a page still loading is not an effect of the gesture",
+      "problems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 9,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": {
+         "key": "incomplete.readAsState",
+         "params": {
+          "detail": "storage:tab.stamp",
+          "step": "the tab now keeps the stamp \"stamped\"",
+          "verb": "changedIn"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 13,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:tab.stamp"
+       }
+      ],
+      "feature": "features/arrival/late-page.feature",
+      "key": "arrival/late-page.feature:11|The note of a page still loading is told apart from what the gesture left unverified",
+      "line": 11,
+      "name": "The note of a page still loading is told apart from what the gesture left unver…",
+      "problems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 13,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:tab.stamp"
+       }
+      ]
+     }
+    ],
+    "scenarios": 2
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 23
+   }
+  }
+ },
+ "uncalledMock": {
+  "all": 3,
+  "exampleKind": "uncalledMock",
+  "explanation": {
+   "key": "incomplete.explain.uncalledMock"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 1,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "uncalledMock"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 23
+   }
+  }
+ },
+ "undefinedStep": {
+  "all": 3,
+  "exampleKind": "undefinedStep",
+  "explanation": {
+   "key": "incomplete.explain.undefinedStep"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 1,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "undefinedStep"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 23
+   }
+  }
+ },
+ "unmockedQuery": {
+  "all": 3,
+  "exampleKind": "unmockedQuery",
+  "explanation": {
+   "key": "incomplete.explain.unmockedQuery"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 1,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unmockedQuery"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 23
+   }
+  }
+ }
+}

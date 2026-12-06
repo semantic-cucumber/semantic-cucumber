@@ -1,0 +1,106 @@
+{
+  "name": "@semantic-cucumber/cucumber",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/semantic-cucumber/semantic-cucumber.git",
+    "directory": "packages/cucumber"
+  },
+  "homepage": "https://semantic-cucumber.dev",
+  "bugs": {
+    "url": "https://github.com/semantic-cucumber/semantic-cucumber/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./execution-report": {
+      "import": {
+        "types": "./dist/report/execution-report.d.ts",
+        "default": "./dist/report/execution-report.js"
+      },
+      "require": {
+        "types": "./dist/report/execution-report.d.cts",
+        "default": "./dist/report/execution-report.cjs"
+      }
+    },
+    "./run-summary": {
+      "import": {
+        "types": "./dist/report/run-summary-formatter.d.ts",
+        "default": "./dist/report/run-summary-formatter.js"
+      },
+      "require": {
+        "types": "./dist/report/run-summary-formatter.d.cts",
+        "default": "./dist/report/run-summary-formatter.cjs"
+      }
+    },
+    "./lsp-protocol": {
+      "import": {
+        "types": "./dist/lsp/protocol.d.ts",
+        "default": "./dist/lsp/protocol.js"
+      },
+      "require": {
+        "types": "./dist/lsp/protocol.d.cts",
+        "default": "./dist/lsp/protocol.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "bin",
+    "docs",
+    "THIRD-PARTY-NOTICES",
+    "!dist/**/*.map"
+  ],
+  "bin": {
+    "semantic-cucumber": "./bin/semantic-cucumber.js"
+  },
+  "peerDependencies": {
+    "@cucumber/cucumber": ">=10",
+    "@semantic-cucumber/system": "0.1.0",
+    "typescript": ">=5.4"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.0.0",
+    "@semantic-cucumber/sequence-format": "*",
+    "@semantic-cucumber/replay": "*",
+    "@semantic-cucumber/system": "*",
+    "esbuild": "0.23.0",
+    "preact": "10.24.3",
+    "preact-render-to-string": "6.5.11",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-protocol": "^3.17.5",
+    "vscode-languageserver-textdocument": "^1.0.12",
+    "yaml": "^2.9.0"
+  },
+  "module": "./dist/index.js",
+  "scripts": {
+    "build": "tsup"
+  },
+  "dependencies": {
+    "@cucumber/cucumber-expressions": "^20.1.0",
+    "@cucumber/gherkin": "^42.0.1",
+    "@cucumber/messages": "^34.2.1",
+    "@cucumber/tag-expressions": "^6.1.2",
+    "@inquirer/core": "^12.0.3",
+    "@inquirer/prompts": "^8.7.2",
+    "elkjs": "0.12.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

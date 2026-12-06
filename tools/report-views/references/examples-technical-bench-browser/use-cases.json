@@ -1,0 +1,682 @@
+{
+ "list": {
+  "actors": {
+   "byEvent": null,
+   "groups": [
+    {
+     "actors": [
+      {
+       "actor": "member",
+       "checked": false,
+       "count": 4,
+       "name": "Member"
+      },
+      {
+       "actor": "newcomer",
+       "checked": false,
+       "count": 1,
+       "name": "Newcomer"
+      }
+     ],
+     "check": "none",
+     "label": {
+      "key": "explore.segment.people"
+     },
+     "segment": "human"
+    }
+   ],
+   "label": {
+    "key": "explore.facet.all"
+   }
+  },
+  "apis": {
+   "label": {
+    "key": "explore.facet.allFeminine"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.allFeminine"
+     },
+     "on": true,
+     "value": ""
+    }
+   ]
+  },
+  "count": {
+   "key": "explore.actionsFound",
+   "params": {
+    "count": 5
+   }
+  },
+  "domains": {
+   "label": {
+    "key": "explore.facet.all"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.all"
+     },
+     "on": true,
+     "value": ""
+    },
+    {
+     "label": {
+      "key": "events.noDomain"
+     },
+     "on": false,
+     "value": "—"
+    }
+   ]
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "member"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Check a postcode",
+      "outcomes": [],
+      "sub": "checkAPostcode"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "newcomer"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Read the archived notes",
+      "outcomes": [],
+      "sub": "readTheArchive"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "member"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Refresh the price",
+      "outcomes": [],
+      "sub": "refreshThePrice"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "member"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Save the notes",
+      "outcomes": [],
+      "sub": "saveNotes"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "member"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Stamp the page",
+      "outcomes": [],
+      "sub": "stampThePage"
+     }
+    ],
+    "count": {
+     "key": "common.actions",
+     "params": {
+      "count": 5
+     }
+    },
+    "title": {
+     "key": "events.noDomain"
+    }
+   }
+  ],
+  "withoutUseCase": null
+ },
+ "sheets": {
+  "Check a postcode · —": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    }
+   ],
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": {
+      "key": "events.noDomain"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Check a postcode",
+   "played": [
+    {
+     "key": "fields/unlinked-error.feature:6|A postcode refused is read with the message the page declares",
+     "scenario": "A postcode refused is read with the message the page declares"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "member",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/postcode"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Read the archived notes · —": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": {
+      "key": "events.noDomain"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    }
+   ],
+   "genericNote": null,
+   "name": "Read the archived notes",
+   "played": [
+    {
+     "key": "session/newcomer-without-credentials.feature:7|A newcomer with no credentials reads the reserved archive",
+     "scenario": "A newcomer with no credentials reads the reserved archive"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "newcomer",
+     "glyph": "–",
+     "mark": "unknown",
+     "said": {
+      "key": "grant.unknown"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/archive"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Refresh the price · —": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    }
+   ],
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": {
+      "key": "events.noDomain"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Refresh the price",
+   "played": [
+    {
+     "key": "calls/one-route-two-moments.feature:6|The price read while the page loads is read again by a refresh",
+     "scenario": "The price read while the page loads is read again by a refresh"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "member",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/price"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": {
+    "groups": [
+     {
+      "label": {
+       "key": "unverified.afterOpening"
+      },
+      "routes": [
+       "GET /api/price"
+      ]
+     },
+     {
+      "label": {
+       "key": "unverified.duringLoading"
+      },
+      "routes": [
+       "GET /api/price"
+      ]
+     }
+    ],
+    "title": {
+     "key": "unverified.title",
+     "params": {
+      "count": 1
+     }
+    },
+    "why": {
+     "key": "unverified.why"
+    }
+   }
+  },
+  "Save the notes · —": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    }
+   ],
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": {
+      "key": "events.noDomain"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Save the notes",
+   "played": [
+    {
+     "key": "session/sign-in-before-the-act.feature:7|What the use case's page showed before the save is gone after it",
+     "scenario": "What the use case's page showed before the save is gone after it"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "member",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/notes"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Stamp the page · —": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "2",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    }
+   ],
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": {
+      "key": "events.noDomain"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Stamp the page",
+   "played": [
+    {
+     "key": "arrival/late-page.feature:6|The note of a page still loading is not an effect of the gesture",
+     "scenario": "The note of a page still loading is not an effect of the gesture"
+    },
+    {
+     "key": "arrival/late-page.feature:11|The note of a page still loading is told apart from what the gesture left unverified",
+     "scenario": "The note of a page still loading is told apart from what the gesture left unverified"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "member",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/late"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": {
+    "groups": [
+     {
+      "label": {
+       "key": "unverified.afterOpening"
+      },
+      "routes": [
+       "GET /late/seen",
+       "POST /late/stamp"
+      ]
+     }
+    ],
+    "title": {
+     "key": "unverified.title",
+     "params": {
+      "count": 2
+     }
+    },
+    "why": {
+     "key": "unverified.why"
+    }
+   }
+  }
+ }
+}

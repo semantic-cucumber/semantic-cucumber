@@ -1,0 +1,14 @@
+{
+  "name": "shop",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@cucumber/cucumber": "11.3.0",
+    "@semantic-cucumber/cucumber": "*",
+    "@semantic-cucumber/system": "*",
+    "@types/node": "^22.10.0",
+    "mysql2": "^3.11.0",
+    "tsx": "^4.23.13",
+    "typescript": "5.5.4"
+  }
+}

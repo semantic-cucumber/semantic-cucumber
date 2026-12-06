@@ -1,0 +1,4299 @@
+{
+  "project": "@demo-shop/orders",
+  "corpus": {
+    "features": 4,
+    "scenarios": 23,
+    "actions": 4,
+    "scenariosWithoutModel": 0,
+    "inheritedScenarios": 0,
+    "unnamedActions": 0
+  },
+  "systems": [
+    {
+      "name": "inventory:reservations",
+      "family": "partner",
+      "observed": true
+    },
+    {
+      "name": "payments:refunds",
+      "family": "partner",
+      "observed": true
+    }
+  ],
+  "actions": [
+    {
+      "name": "Cancel an order",
+      "constant": "cancelOrder",
+      "domain": "ordering",
+      "branches": [
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "200",
+            "403",
+            "404",
+            "502"
+          ],
+          "scenarios": 5,
+          "played": [
+            {
+              "feature": "features/ordering/cancel-order.feature",
+              "scenario": "The customer cancels their order, its stock goes back to inventory",
+              "key": "cancel-order.feature:12|The customer cancels their order, its stock goes back to inventory"
+            },
+            {
+              "feature": "features/ordering/cancel-order.feature",
+              "scenario": "An order awaiting stock is cancelled without asking inventory",
+              "key": "cancel-order.feature:29|An order awaiting stock is cancelled without asking inventory"
+            },
+            {
+              "feature": "features/ordering/cancel-order.feature",
+              "scenario": "Inventory cannot release the stock, the order stays confirmed",
+              "key": "cancel-order.feature:36|Inventory cannot release the stock, the order stays confirmed"
+            },
+            {
+              "feature": "features/ordering/cancel-order.feature",
+              "scenario": "A customer cannot cancel the order of another customer",
+              "key": "cancel-order.feature:48|A customer cannot cancel the order of another customer"
+            },
+            {
+              "feature": "features/ordering/cancel-order.feature",
+              "scenario": "An order that does not exist cannot be cancelled",
+              "key": "cancel-order.feature:54|An order that does not exist cannot be cancelled"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "support agent",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "200"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/ordering/cancel-order.feature",
+              "scenario": "Support cancels the order of a customer",
+              "key": "cancel-order.feature:20|Support cancels the order of a customer"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "visitor",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "401"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/ordering/cancel-order.feature",
+              "scenario": "A visitor cannot cancel an order",
+              "key": "cancel-order.feature:43|A visitor cannot cancel an order"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "customer",
+          "grant": "allowed",
+          "reason": null
+        },
+        {
+          "actor": "support agent",
+          "grant": "allowed",
+          "reason": null
+        },
+        {
+          "actor": "visitor",
+          "grant": "refused",
+          "reason": "auth"
+        }
+      ],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "inventory:reservations",
+          "label": "Release the stock of an order",
+          "operation": "releaseStock",
+          "family": "partner",
+          "icon": "↗",
+          "generic": false
+        }
+      ],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "200"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 3
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "401"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "403"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "404"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "serverError",
+          "expected": false,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "502"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "ordersDb"
+          ]
+        },
+        {
+          "system": "inventory:reservations",
+          "family": "partner",
+          "failureTested": true,
+          "ops": [
+            "inventory.releaseStock"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hide an order from the history",
+      "constant": "hideOrder",
+      "domain": "ordering",
+      "branches": [
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": true,
+          "scopeKind": null,
+          "scopeRelation": "inScope",
+          "outcomes": [
+            "204"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/ordering/hide-order.feature",
+              "scenario": "The customer hides their order",
+              "key": "hide-order.feature:10|The customer hides their order"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": true,
+          "scopeKind": null,
+          "scopeRelation": "outOfScope",
+          "outcomes": [
+            "204"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/ordering/hide-order.feature",
+              "scenario": "Hiding the order of another customer changes nothing",
+              "key": "hide-order.feature:16|Hiding the order of another customer changes nothing"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "visitor",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": true,
+          "scopeKind": null,
+          "outcomes": [
+            "401"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/ordering/hide-order.feature",
+              "scenario": "A visitor cannot hide an order",
+              "key": "hide-order.feature:22|A visitor cannot hide an order"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "customer",
+          "grant": "allowed",
+          "reason": null
+        },
+        {
+          "actor": "visitor",
+          "grant": "refused",
+          "reason": "auth"
+        }
+      ],
+      "contexts": [
+        {
+          "actor": "customer",
+          "roles": [],
+          "scope": [],
+          "rolesExplicit": false,
+          "scopeExplicit": true,
+          "scopeKind": null,
+          "scopeRelation": "inScope",
+          "outcomes": [
+            {
+              "code": "204",
+              "grant": "allowed",
+              "reason": null
+            }
+          ],
+          "scenarios": 1
+        },
+        {
+          "actor": "customer",
+          "roles": [],
+          "scope": [],
+          "rolesExplicit": false,
+          "scopeExplicit": true,
+          "scopeKind": null,
+          "scopeRelation": "outOfScope",
+          "outcomes": [
+            {
+              "code": "204",
+              "grant": "neutralised",
+              "reason": null
+            }
+          ],
+          "scenarios": 1
+        }
+      ],
+      "effects": [],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "204"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "401"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "204"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "ordersDb"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Place an order",
+      "constant": "placeOrder",
+      "domain": "ordering",
+      "branches": [
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "201",
+            "400",
+            "503"
+          ],
+          "scenarios": 4,
+          "played": [
+            {
+              "feature": "features/ordering/place-order.feature",
+              "scenario": "The stock is reserved, the order is confirmed",
+              "key": "place-order.feature:11|The stock is reserved, the order is confirmed"
+            },
+            {
+              "feature": "features/ordering/place-order.feature",
+              "scenario": "The stock is short, the order awaits it",
+              "key": "place-order.feature:19|The stock is short, the order awaits it"
+            },
+            {
+              "feature": "features/ordering/place-order.feature",
+              "scenario": "Inventory is unavailable, the order stays placed",
+              "key": "place-order.feature:29|Inventory is unavailable, the order stays placed"
+            },
+            {
+              "feature": "features/ordering/place-order.feature",
+              "scenario": "An invalid order is refused",
+              "key": "place-order.feature:39|An invalid order is refused"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "401"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/ordering/place-order.feature",
+              "scenario": "A customer who is not signed in cannot order",
+              "key": "place-order.feature:45|A customer who is not signed in cannot order"
+            }
+          ],
+          "authentications": [
+            "no credentials"
+          ]
+        },
+        {
+          "actor": "support agent",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "403"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/ordering/place-order.feature",
+              "scenario": "Support cannot place an order",
+              "key": "place-order.feature:52|Support cannot place an order"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "visitor",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "401"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/ordering/place-order.feature",
+              "scenario": "A visitor cannot place an order",
+              "key": "place-order.feature:59|A visitor cannot place an order"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "customer",
+          "grant": "allowed",
+          "reason": null
+        },
+        {
+          "actor": "support agent",
+          "grant": "refused",
+          "reason": null
+        },
+        {
+          "actor": "visitor",
+          "grant": "refused",
+          "reason": "auth"
+        }
+      ],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "inventory:reservations",
+          "label": "Reserve the stock of an order",
+          "operation": "reserveStock",
+          "family": "partner",
+          "icon": "↗",
+          "generic": false
+        }
+      ],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "201"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 2
+        },
+        {
+          "kind": "badRequest",
+          "expected": false,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "400"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "401"
+          ],
+          "facts": [],
+          "authentications": [
+            "no credentials"
+          ],
+          "scenarios": 2
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "403"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "serverError",
+          "expected": false,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "503"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "inventory:reservations",
+          "family": "partner",
+          "failureTested": true,
+          "ops": [
+            "inventory.reserveStock"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Refund an order",
+      "constant": "refundOrder",
+      "domain": "ordering",
+      "branches": [
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "403"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/ordering/refund-order.feature",
+              "scenario": "A customer cannot refund their own order",
+              "key": "refund-order.feature:33|A customer cannot refund their own order"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "support agent",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "200",
+            "404",
+            "409",
+            "502"
+          ],
+          "scenarios": 4,
+          "played": [
+            {
+              "feature": "features/ordering/refund-order.feature",
+              "scenario": "Support refunds a cancelled order",
+              "key": "refund-order.feature:11|Support refunds a cancelled order"
+            },
+            {
+              "feature": "features/ordering/refund-order.feature",
+              "scenario": "A refund the payment provider cannot make leaves the order cancelled",
+              "key": "refund-order.feature:19|A refund the payment provider cannot make leaves the order cancelled"
+            },
+            {
+              "feature": "features/ordering/refund-order.feature",
+              "scenario": "Support cannot refund an order still confirmed",
+              "key": "refund-order.feature:27|Support cannot refund an order still confirmed"
+            },
+            {
+              "feature": "features/ordering/refund-order.feature",
+              "scenario": "An order that does not exist cannot be refunded",
+              "key": "refund-order.feature:39|An order that does not exist cannot be refunded"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "visitor",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "401"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/ordering/refund-order.feature",
+              "scenario": "A visitor cannot refund an order",
+              "key": "refund-order.feature:44|A visitor cannot refund an order"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "customer",
+          "grant": "refused",
+          "reason": null
+        },
+        {
+          "actor": "support agent",
+          "grant": "allowed",
+          "reason": null
+        },
+        {
+          "actor": "visitor",
+          "grant": "refused",
+          "reason": "auth"
+        }
+      ],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "payments:refunds",
+          "label": "Refund the payment of an order",
+          "operation": "refundPayment",
+          "family": "partner",
+          "icon": "↗",
+          "generic": false
+        }
+      ],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "200"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "401"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "403"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "404"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "conflict",
+          "expected": false,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "409"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "serverError",
+          "expected": false,
+          "covered": true,
+          "applies": true,
+          "outcomes": [
+            "502"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "ordersDb"
+          ]
+        },
+        {
+          "system": "payments:refunds",
+          "family": "partner",
+          "failureTested": true,
+          "ops": [
+            "payments.refundPayment"
+          ]
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "emittedEvents": [],
+  "synthesis": {
+    "score": {
+      "coveredCases": 14,
+      "totalCases": 18,
+      "percent": 78,
+      "actions": 4,
+      "complete": 1
+    },
+    "levels": [
+      {
+        "level": 0,
+        "actions": 0
+      },
+      {
+        "level": 1,
+        "actions": 0
+      },
+      {
+        "level": 2,
+        "actions": 0
+      },
+      {
+        "level": 3,
+        "actions": 2
+      },
+      {
+        "level": 4,
+        "actions": 2
+      },
+      {
+        "level": 5,
+        "actions": 0
+      }
+    ],
+    "domains": [
+      {
+        "domain": "ordering",
+        "actions": 4,
+        "events": 0,
+        "coveredCases": 14,
+        "totalCases": 18,
+        "percent": 78
+      }
+    ],
+    "questions": [
+      {
+        "action": "Cancel an order",
+        "kind": "dependency",
+        "system": "db:orders",
+        "family": "database"
+      },
+      {
+        "action": "Hide an order from the history",
+        "kind": "dependency",
+        "system": "db:orders",
+        "family": "database"
+      },
+      {
+        "action": "Refund an order",
+        "kind": "dependency",
+        "system": "db:orders",
+        "family": "database"
+      },
+      {
+        "action": "Hide an order from the history",
+        "kind": "case",
+        "caseKind": "notFound"
+      }
+    ],
+    "nominal": {
+      "percent": 30,
+      "nominalScenarios": 7,
+      "totalScenarios": 23,
+      "dense": [
+        {
+          "action": "Cancel an order",
+          "kind": "nominal",
+          "depth": 3,
+          "covered": 4,
+          "scenarios": [
+            {
+              "scenario": "The customer cancels their order, its stock goes back to inventory",
+              "feature": "features/ordering/cancel-order.feature"
+            },
+            {
+              "scenario": "Support cancels the order of a customer",
+              "feature": "features/ordering/cancel-order.feature"
+            },
+            {
+              "scenario": "An order awaiting stock is cancelled without asking inventory",
+              "feature": "features/ordering/cancel-order.feature"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "The customer cancels their order, its stock goes back to inventory",
+      "key": "cancel-order.feature:12|The customer cancels their order, its stock goes back to inventory",
+      "label": "The customer cancels their order, its stock goes back to inventory",
+      "feature": "features/ordering/cancel-order.feature",
+      "domain": "ordering",
+      "line": 12,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Cancel an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "ops": [
+            "ordersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "effects": [
+        {
+          "system": "inventory:reservations",
+          "family": "partner",
+          "label": "Release the stock of an order",
+          "op": "releaseStock"
+        }
+      ],
+      "stateChanges": [
+        {
+          "system": "db:audit",
+          "family": "database",
+          "label": "events.created",
+          "key": "db:audit.events.created"
+        },
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "orders.updated",
+          "key": "db:orders.orders.updated"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 8,
+      "steps": 8,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Alice has an order \"o-1\" that is \"CONFIRMED\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "inventory can release the stock",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory:reservations:releaseStock",
+              "family": "partner"
+            }
+          ]
+        },
+        {
+          "text": "Alice cancels the order \"o-1\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "Alice receives 200",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "inventory is asked to release 1 \"mug-blue\" of the order \"o-1\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory:reservations:releaseStock",
+              "family": "partner"
+            }
+          ]
+        },
+        {
+          "text": "the order \"o-1\" is now \"CANCELLED\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders.orders.updated",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "the audit trail records the order as \"CANCELLED\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:audit.events.created",
+              "family": "database"
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "Support cancels the order of a customer",
+      "key": "cancel-order.feature:20|Support cancels the order of a customer",
+      "label": "Support cancels the order of a customer",
+      "feature": "features/ordering/cancel-order.feature",
+      "domain": "ordering",
+      "line": 20,
+      "actors": [
+        "customer",
+        "support agent"
+      ],
+      "actions": [
+        "Cancel an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "ops": [
+            "ordersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "effects": [
+        {
+          "system": "inventory:reservations",
+          "family": "partner",
+          "label": "Release the stock of an order",
+          "op": "releaseStock"
+        }
+      ],
+      "stateChanges": [
+        {
+          "system": "db:audit",
+          "family": "database",
+          "label": "events.created",
+          "key": "db:audit.events.created"
+        },
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "orders.updated",
+          "key": "db:orders.orders.updated"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 9,
+      "steps": 9,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Alice has an order \"o-1\" that is \"CONFIRMED\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "Sam is a support agent",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "inventory can release the stock",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory:reservations:releaseStock",
+              "family": "partner"
+            }
+          ]
+        },
+        {
+          "text": "Sam cancels the order \"o-1\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "Sam receives 200",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "inventory is asked to release 1 \"mug-blue\" of the order \"o-1\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory:reservations:releaseStock",
+              "family": "partner"
+            }
+          ]
+        },
+        {
+          "text": "the order \"o-1\" is now \"CANCELLED\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders.orders.updated",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "the audit trail records the order as \"CANCELLED\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:audit.events.created",
+              "family": "database"
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "An order awaiting stock is cancelled without asking inventory",
+      "key": "cancel-order.feature:29|An order awaiting stock is cancelled without asking inventory",
+      "label": "An order awaiting stock is cancelled without asking inventory",
+      "feature": "features/ordering/cancel-order.feature",
+      "domain": "ordering",
+      "line": 29,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Cancel an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "ops": [
+            "ordersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "effects": [],
+      "stateChanges": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "orders.updated",
+          "key": "db:orders.orders.updated"
+        }
+      ],
+      "absences": [
+        {
+          "system": "inventory",
+          "family": "partner",
+          "label": "inventory is never called"
+        }
+      ],
+      "semanticSteps": 7,
+      "steps": 7,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Alice has an order \"o-1\" that is \"CONFIRMED\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "Alice has an order \"o-2\" that is \"AWAITING_STOCK\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "Alice cancels the order \"o-2\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "Alice receives 200",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "the order \"o-2\" is now \"CANCELLED\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders.orders.updated",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "inventory is never called",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory",
+              "family": "partner",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "Inventory cannot release the stock, the order stays confirmed",
+      "key": "cancel-order.feature:36|Inventory cannot release the stock, the order stays confirmed",
+      "label": "Inventory cannot release the stock, the order stays confirmed",
+      "feature": "features/ordering/cancel-order.feature",
+      "domain": "ordering",
+      "line": 36,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Cancel an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "502"
+      ],
+      "inputs": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "ops": [
+            "ordersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "effects": [
+        {
+          "system": "inventory:reservations",
+          "family": "partner",
+          "label": "Release the stock of an order",
+          "op": "releaseStock"
+        }
+      ],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "no order is changed"
+        }
+      ],
+      "semanticSteps": 7,
+      "steps": 7,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Alice has an order \"o-1\" that is \"CONFIRMED\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "inventory cannot release the stock",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory:reservations:releaseStock",
+              "family": "partner"
+            }
+          ]
+        },
+        {
+          "text": "Alice cancels the order \"o-1\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "Alice receives 502",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "inventory is asked to release 1 \"mug-blue\" of the order \"o-1\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory:reservations:releaseStock",
+              "family": "partner"
+            }
+          ]
+        },
+        {
+          "text": "no order is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders",
+              "family": "database",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "serverError"
+      ]
+    },
+    {
+      "scenario": "A visitor cannot cancel an order",
+      "key": "cancel-order.feature:43|A visitor cannot cancel an order",
+      "label": "A visitor cannot cancel an order",
+      "feature": "features/ordering/cancel-order.feature",
+      "domain": "ordering",
+      "line": 43,
+      "actors": [
+        "customer",
+        "visitor"
+      ],
+      "actions": [
+        "Cancel an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "401"
+      ],
+      "inputs": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "ops": [
+            "ordersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "no order is changed"
+        }
+      ],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Alice has an order \"o-1\" that is \"CONFIRMED\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "the visitor cancels the order \"o-1\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "the visitor receives 401",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "no order is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders",
+              "family": "database",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "unauthenticated"
+      ]
+    },
+    {
+      "scenario": "A customer cannot cancel the order of another customer",
+      "key": "cancel-order.feature:48|A customer cannot cancel the order of another customer",
+      "label": "A customer cannot cancel the order of another customer",
+      "feature": "features/ordering/cancel-order.feature",
+      "domain": "ordering",
+      "line": 48,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Cancel an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "403"
+      ],
+      "inputs": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "ops": [
+            "ordersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "no order is changed"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Alice has an order \"o-1\" that is \"CONFIRMED\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "Bob is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Bob cancels the order \"o-1\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "Bob receives 403",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "no order is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders",
+              "family": "database",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "forbidden"
+      ]
+    },
+    {
+      "scenario": "An order that does not exist cannot be cancelled",
+      "key": "cancel-order.feature:54|An order that does not exist cannot be cancelled",
+      "label": "An order that does not exist cannot be cancelled",
+      "feature": "features/ordering/cancel-order.feature",
+      "domain": "ordering",
+      "line": 54,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Cancel an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "404"
+      ],
+      "inputs": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "ops": [
+            "ordersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "no order is changed"
+        },
+        {
+          "system": "inventory",
+          "family": "partner",
+          "label": "inventory is never called"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Alice has an order \"o-1\" that is \"CONFIRMED\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "Alice cancels the order \"o-404\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "Alice receives 404",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "no order is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders",
+              "family": "database",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "text": "inventory is never called",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory",
+              "family": "partner",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "notFound"
+      ]
+    },
+    {
+      "scenario": "The customer hides their order",
+      "key": "hide-order.feature:10|The customer hides their order",
+      "label": "The customer hides their order",
+      "feature": "features/ordering/hide-order.feature",
+      "domain": "ordering",
+      "line": 10,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Hide an order from the history"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "204"
+      ],
+      "inputs": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "ops": [
+            "ordersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "effects": [],
+      "stateChanges": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "orders.updated",
+          "key": "db:orders.orders.updated"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "an order \"o-1\" placed by \"Alice\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "Alice hides the order \"o-1\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "Alice receives 204",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "the order \"o-1\" is now hidden",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders.orders.updated",
+              "family": "database"
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ],
+      "scope": {
+        "relation": "inScope",
+        "reading": "nominal"
+      }
+    },
+    {
+      "scenario": "Hiding the order of another customer changes nothing",
+      "key": "hide-order.feature:16|Hiding the order of another customer changes nothing",
+      "label": "Hiding the order of another customer changes nothing",
+      "feature": "features/ordering/hide-order.feature",
+      "domain": "ordering",
+      "line": 16,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Hide an order from the history"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "204"
+      ],
+      "inputs": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "ops": [
+            "ordersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "no order is changed"
+        }
+      ],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "an order \"o-2\" placed by \"Bob\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "Alice hides the order \"o-2\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "Alice receives 204",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "no order is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders",
+              "family": "database",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "forbidden"
+      ],
+      "scope": {
+        "relation": "outOfScope",
+        "reading": "isolated"
+      }
+    },
+    {
+      "scenario": "A visitor cannot hide an order",
+      "key": "hide-order.feature:22|A visitor cannot hide an order",
+      "label": "A visitor cannot hide an order",
+      "feature": "features/ordering/hide-order.feature",
+      "domain": "ordering",
+      "line": 22,
+      "actors": [
+        "customer",
+        "visitor"
+      ],
+      "actions": [
+        "Hide an order from the history"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "401"
+      ],
+      "inputs": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "ops": [
+            "ordersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "no order is changed"
+        }
+      ],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "an order \"o-3\" placed by \"Alice\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "the visitor hides the order \"o-3\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "the visitor receives 401",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "no order is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders",
+              "family": "database",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "unauthenticated"
+      ],
+      "scope": {
+        "relation": "unjudged"
+      }
+    },
+    {
+      "scenario": "The stock is reserved, the order is confirmed",
+      "key": "place-order.feature:11|The stock is reserved, the order is confirmed",
+      "label": "The stock is reserved, the order is confirmed",
+      "feature": "features/ordering/place-order.feature",
+      "domain": "ordering",
+      "line": 11,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Place an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "201"
+      ],
+      "inputs": [],
+      "effects": [
+        {
+          "system": "inventory:reservations",
+          "family": "partner",
+          "label": "Reserve the stock of an order",
+          "op": "reserveStock"
+        }
+      ],
+      "stateChanges": [
+        {
+          "system": "db:audit",
+          "family": "database",
+          "label": "events.created",
+          "key": "db:audit.events.created"
+        },
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "orders.created",
+          "key": "db:orders.orders.created"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 7,
+      "steps": 7,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "inventory can reserve the stock",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory:reservations:reserveStock",
+              "family": "partner"
+            }
+          ]
+        },
+        {
+          "text": "Alice orders 2 units of \"mug-blue\"",
+          "role": "action",
+          "semantic": true,
+          "ways": {
+            "step": "(the ){actor} orders {quantity:int} unit(s) of {sku:string}",
+            "ways": [
+              "the current route",
+              "the legacy route"
+            ]
+          }
+        },
+        {
+          "text": "Alice receives 201",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "an order of 2 \"mug-blue\" is recorded for Alice as \"CONFIRMED\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders.orders.created",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "the audit trail records the order as \"CONFIRMED\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:audit.events.created",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "inventory is asked to reserve 2 \"mug-blue\" for Alice",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory:reservations:reserveStock",
+              "family": "partner"
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "The stock is short, the order awaits it",
+      "key": "place-order.feature:19|The stock is short, the order awaits it",
+      "label": "The stock is short, the order awaits it",
+      "feature": "features/ordering/place-order.feature",
+      "domain": "ordering",
+      "line": 19,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Place an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "201"
+      ],
+      "inputs": [],
+      "effects": [
+        {
+          "system": "inventory:reservations",
+          "family": "partner",
+          "label": "Reserve the stock of an order",
+          "op": "reserveStock"
+        }
+      ],
+      "stateChanges": [
+        {
+          "system": "db:audit",
+          "family": "database",
+          "label": "events.created",
+          "key": "db:audit.events.created"
+        },
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "orders.created",
+          "key": "db:orders.orders.created"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 7,
+      "steps": 7,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "inventory is out of stock",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory:reservations:reserveStock",
+              "family": "partner"
+            }
+          ]
+        },
+        {
+          "text": "Alice orders 3 units of \"mug-red\"",
+          "role": "action",
+          "semantic": true,
+          "ways": {
+            "step": "(the ){actor} orders {quantity:int} unit(s) of {sku:string}",
+            "ways": [
+              "the current route",
+              "the legacy route"
+            ]
+          }
+        },
+        {
+          "text": "Alice receives 201",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "the following order is recorded:",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders.orders.created",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "the audit trail records the order as \"AWAITING_STOCK\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:audit.events.created",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "inventory is asked to reserve 3 \"mug-red\" for Alice",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory:reservations:reserveStock",
+              "family": "partner"
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "Inventory is unavailable, the order stays placed",
+      "key": "place-order.feature:29|Inventory is unavailable, the order stays placed",
+      "label": "Inventory is unavailable, the order stays placed",
+      "feature": "features/ordering/place-order.feature",
+      "domain": "ordering",
+      "line": 29,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Place an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "503"
+      ],
+      "inputs": [],
+      "effects": [
+        {
+          "system": "inventory:reservations",
+          "family": "partner",
+          "label": "Reserve the stock of an order",
+          "op": "reserveStock"
+        }
+      ],
+      "stateChanges": [
+        {
+          "system": "db:audit",
+          "family": "database",
+          "label": "events.created",
+          "key": "db:audit.events.created"
+        },
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "orders.created",
+          "key": "db:orders.orders.created"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 7,
+      "steps": 7,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "inventory is unavailable",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory:reservations:reserveStock",
+              "family": "partner"
+            }
+          ]
+        },
+        {
+          "text": "Alice orders 1 unit of \"mug-blue\"",
+          "role": "action",
+          "semantic": true,
+          "ways": {
+            "step": "(the ){actor} orders {quantity:int} unit(s) of {sku:string}",
+            "ways": [
+              "the current route",
+              "the legacy route"
+            ]
+          }
+        },
+        {
+          "text": "Alice receives 503",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "the following order is recorded:",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders.orders.created",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "the audit trail records the order as \"PLACED\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:audit.events.created",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "inventory is asked to reserve 1 \"mug-blue\" for Alice",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory:reservations:reserveStock",
+              "family": "partner"
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "serverError"
+      ]
+    },
+    {
+      "scenario": "An invalid order is refused",
+      "key": "place-order.feature:39|An invalid order is refused",
+      "label": "An invalid order is refused",
+      "feature": "features/ordering/place-order.feature",
+      "domain": "ordering",
+      "line": 39,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Place an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "400"
+      ],
+      "inputs": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "no order is recorded"
+        },
+        {
+          "system": "inventory",
+          "family": "partner",
+          "label": "inventory is never called"
+        }
+      ],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Alice orders 0 units of \"mug-blue\"",
+          "role": "action",
+          "semantic": true,
+          "ways": {
+            "step": "(the ){actor} orders {quantity:int} unit(s) of {sku:string}",
+            "ways": [
+              "the current route",
+              "the legacy route"
+            ]
+          }
+        },
+        {
+          "text": "Alice receives 400",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "no order is recorded",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders",
+              "family": "database",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "text": "inventory is never called",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory",
+              "family": "partner",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "malformed"
+      ]
+    },
+    {
+      "scenario": "A customer who is not signed in cannot order",
+      "key": "place-order.feature:45|A customer who is not signed in cannot order",
+      "label": "A customer who is not signed in cannot order",
+      "feature": "features/ordering/place-order.feature",
+      "domain": "ordering",
+      "line": 45,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Place an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "401"
+      ],
+      "inputs": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "no order is recorded"
+        },
+        {
+          "system": "inventory",
+          "family": "partner",
+          "label": "inventory is never called"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Alice is not signed in",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Alice orders 1 unit of \"mug-blue\"",
+          "role": "action",
+          "semantic": true,
+          "ways": {
+            "step": "(the ){actor} orders {quantity:int} unit(s) of {sku:string}",
+            "ways": [
+              "the current route",
+              "the legacy route"
+            ]
+          }
+        },
+        {
+          "text": "Alice receives 401",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "no order is recorded",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders",
+              "family": "database",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "text": "inventory is never called",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory",
+              "family": "partner",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "unauthenticated"
+      ]
+    },
+    {
+      "scenario": "Support cannot place an order",
+      "key": "place-order.feature:52|Support cannot place an order",
+      "label": "Support cannot place an order",
+      "feature": "features/ordering/place-order.feature",
+      "domain": "ordering",
+      "line": 52,
+      "actors": [
+        "customer",
+        "support agent"
+      ],
+      "actions": [
+        "Place an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "403"
+      ],
+      "inputs": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "no order is recorded"
+        },
+        {
+          "system": "inventory",
+          "family": "partner",
+          "label": "inventory is never called"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Sam is a support agent",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Sam orders 1 unit of \"mug-blue\"",
+          "role": "action",
+          "semantic": true,
+          "ways": {
+            "step": "(the ){actor} orders {quantity:int} unit(s) of {sku:string}",
+            "ways": [
+              "the current route",
+              "the legacy route"
+            ]
+          }
+        },
+        {
+          "text": "Sam receives 403",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "no order is recorded",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders",
+              "family": "database",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "text": "inventory is never called",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory",
+              "family": "partner",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "forbidden"
+      ]
+    },
+    {
+      "scenario": "A visitor cannot place an order",
+      "key": "place-order.feature:59|A visitor cannot place an order",
+      "label": "A visitor cannot place an order",
+      "feature": "features/ordering/place-order.feature",
+      "domain": "ordering",
+      "line": 59,
+      "actors": [
+        "customer",
+        "visitor"
+      ],
+      "actions": [
+        "Place an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "401"
+      ],
+      "inputs": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "no order is recorded"
+        },
+        {
+          "system": "inventory",
+          "family": "partner",
+          "label": "inventory is never called"
+        }
+      ],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "the visitor orders 1 unit of \"mug-blue\"",
+          "role": "action",
+          "semantic": true,
+          "ways": {
+            "step": "(the ){actor} orders {quantity:int} unit(s) of {sku:string}",
+            "ways": [
+              "the current route",
+              "the legacy route"
+            ]
+          }
+        },
+        {
+          "text": "the visitor receives 401",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "no order is recorded",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders",
+              "family": "database",
+              "absent": true
+            }
+          ]
+        },
+        {
+          "text": "inventory is never called",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory",
+              "family": "partner",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "unauthenticated"
+      ]
+    },
+    {
+      "scenario": "Support refunds a cancelled order",
+      "key": "refund-order.feature:11|Support refunds a cancelled order",
+      "label": "Support refunds a cancelled order",
+      "feature": "features/ordering/refund-order.feature",
+      "domain": "ordering",
+      "line": 11,
+      "actors": [
+        "customer",
+        "support agent"
+      ],
+      "actions": [
+        "Refund an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "ops": [
+            "ordersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "effects": [
+        {
+          "system": "payments:refunds",
+          "family": "partner",
+          "label": "Refund the payment of an order",
+          "op": "refundPayment"
+        }
+      ],
+      "stateChanges": [
+        {
+          "system": "db:audit",
+          "family": "database",
+          "label": "events.created",
+          "key": "db:audit.events.created"
+        },
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "orders.updated",
+          "key": "db:orders.orders.updated"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 8,
+      "steps": 8,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Sam is a support agent",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Alice paid the order \"o-2\", since cancelled",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "payments:refunds:refundPayment",
+              "family": "partner"
+            },
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "Sam refunds the order \"o-2\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "Sam receives 200",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "the payment provider is asked to refund the order \"o-2\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "payments:refunds:refundPayment",
+              "family": "partner"
+            }
+          ]
+        },
+        {
+          "text": "the order \"o-2\" is now \"REFUNDED\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders.orders.updated",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "the audit trail records the order as \"REFUNDED\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:audit.events.created",
+              "family": "database"
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "A refund the payment provider cannot make leaves the order cancelled",
+      "key": "refund-order.feature:19|A refund the payment provider cannot make leaves the order cancelled",
+      "label": "A refund the payment provider cannot make leaves the order cancelled",
+      "feature": "features/ordering/refund-order.feature",
+      "domain": "ordering",
+      "line": 19,
+      "actors": [
+        "customer",
+        "support agent"
+      ],
+      "actions": [
+        "Refund an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "502"
+      ],
+      "inputs": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "ops": [
+            "ordersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "effects": [
+        {
+          "system": "payments:refunds",
+          "family": "partner",
+          "label": "Refund the payment of an order",
+          "op": "refundPayment"
+        }
+      ],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "no order is changed"
+        }
+      ],
+      "semanticSteps": 8,
+      "steps": 8,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Sam is a support agent",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Alice has an order \"o-5\" that is \"CANCELLED\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "the payment provider is unavailable",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "payments:refunds:refundPayment",
+              "family": "partner"
+            }
+          ]
+        },
+        {
+          "text": "Sam refunds the order \"o-5\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "Sam receives 502",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "the payment provider is asked to refund the order \"o-5\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "payments:refunds:refundPayment",
+              "family": "partner"
+            }
+          ]
+        },
+        {
+          "text": "no order is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders",
+              "family": "database",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "serverError"
+      ]
+    },
+    {
+      "scenario": "Support cannot refund an order still confirmed",
+      "key": "refund-order.feature:27|Support cannot refund an order still confirmed",
+      "label": "Support cannot refund an order still confirmed",
+      "feature": "features/ordering/refund-order.feature",
+      "domain": "ordering",
+      "line": 27,
+      "actors": [
+        "customer",
+        "support agent"
+      ],
+      "actions": [
+        "Refund an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "409"
+      ],
+      "inputs": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "ops": [
+            "ordersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "no order is changed"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Sam is a support agent",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Alice has an order \"o-3\" that is \"CONFIRMED\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "Sam refunds the order \"o-3\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "Sam receives 409",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "no order is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders",
+              "family": "database",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "conflict"
+      ]
+    },
+    {
+      "scenario": "A customer cannot refund their own order",
+      "key": "refund-order.feature:33|A customer cannot refund their own order",
+      "label": "A customer cannot refund their own order",
+      "feature": "features/ordering/refund-order.feature",
+      "domain": "ordering",
+      "line": 33,
+      "actors": [
+        "customer",
+        "support agent"
+      ],
+      "actions": [
+        "Refund an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "403"
+      ],
+      "inputs": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "ops": [
+            "ordersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "no order is changed"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Sam is a support agent",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Alice has an order \"o-4\" that is \"CANCELLED\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "Alice refunds the order \"o-4\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "Alice receives 403",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "no order is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders",
+              "family": "database",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "forbidden"
+      ]
+    },
+    {
+      "scenario": "An order that does not exist cannot be refunded",
+      "key": "refund-order.feature:39|An order that does not exist cannot be refunded",
+      "label": "An order that does not exist cannot be refunded",
+      "feature": "features/ordering/refund-order.feature",
+      "domain": "ordering",
+      "line": 39,
+      "actors": [
+        "customer",
+        "support agent"
+      ],
+      "actions": [
+        "Refund an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "404"
+      ],
+      "inputs": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "no order is changed"
+        }
+      ],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Sam is a support agent",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Sam refunds the order \"o-404\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "Sam receives 404",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "no order is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders",
+              "family": "database",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "notFound"
+      ]
+    },
+    {
+      "scenario": "A visitor cannot refund an order",
+      "key": "refund-order.feature:44|A visitor cannot refund an order",
+      "label": "A visitor cannot refund an order",
+      "feature": "features/ordering/refund-order.feature",
+      "domain": "ordering",
+      "line": 44,
+      "actors": [
+        "customer",
+        "support agent",
+        "visitor"
+      ],
+      "actions": [
+        "Refund an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "401"
+      ],
+      "inputs": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "ops": [
+            "ordersDb"
+          ],
+          "failing": false
+        }
+      ],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:orders",
+          "family": "database",
+          "label": "no order is changed"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Sam is a support agent",
+          "role": "context",
+          "semantic": true
+        },
+        {
+          "text": "Alice has an order \"o-6\" that is \"CANCELLED\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "ordersDb",
+              "family": "database"
+            }
+          ]
+        },
+        {
+          "text": "the visitor refunds the order \"o-6\"",
+          "role": "action",
+          "semantic": true
+        },
+        {
+          "text": "the visitor receives 401",
+          "role": "outcome",
+          "semantic": true
+        },
+        {
+          "text": "no order is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:orders",
+              "family": "database",
+              "absent": true
+            }
+          ]
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "unauthenticated"
+      ]
+    }
+  ],
+  "actorKinds": {
+    "customer": "human",
+    "support agent": "human",
+    "visitor": "anonymous"
+  },
+  "http": {
+    "total": 0,
+    "covered": 0,
+    "percent": 0,
+    "excluded": 0,
+    "untested": [],
+    "orphans": [
+      {
+        "method": "POST",
+        "path": "/orders"
+      },
+      {
+        "method": "POST",
+        "path": "/api/orders"
+      },
+      {
+        "method": "POST",
+        "path": "/orders/:id/cancel"
+      },
+      {
+        "method": "POST",
+        "path": "/orders/:id/hide"
+      },
+      {
+        "method": "POST",
+        "path": "/orders/:id/refund"
+      }
+    ],
+    "actionsWithoutRoute": 0,
+    "calls": {
+      "called": [],
+      "neverCalled": []
+    }
+  },
+  "domainCoverage": {
+    "perDomain": [],
+    "untestedApi": [],
+    "untestedInTestedDomains": [],
+    "cleanTags": 0,
+    "ambiguousTags": []
+  },
+  "quality": {
+    "percent": 100,
+    "scenarios": 23,
+    "withoutModel": 0,
+    "byDomain": [
+      {
+        "domain": "ordering",
+        "percent": 100,
+        "scenarios": 23
+      }
+    ]
+  },
+  "apis": [
+    {
+      "system": "inventory:reservations",
+      "backend": "inventory",
+      "view": "reservations",
+      "variable": "inventory",
+      "family": "partner",
+      "endpoints": [
+        {
+          "key": "inventory:reservations:releaseStock",
+          "operation": "releaseStock",
+          "description": "Release the stock of an order",
+          "kind": "command",
+          "method": "POST",
+          "path": "/releases"
+        },
+        {
+          "key": "inventory:reservations:reserveStock",
+          "operation": "reserveStock",
+          "description": "Reserve the stock of an order",
+          "kind": "command",
+          "method": "POST",
+          "path": "/reservations"
+        }
+      ]
+    },
+    {
+      "system": "payments:refunds",
+      "backend": "payments",
+      "view": "refunds",
+      "variable": "payments",
+      "family": "partner",
+      "endpoints": [
+        {
+          "key": "payments:refunds:refundPayment",
+          "operation": "refundPayment",
+          "description": "Refund the payment of an order",
+          "kind": "command",
+          "method": "POST",
+          "path": "/refunds"
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "summary": {
+      "passed": 24,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 0,
+      "other": 0,
+      "total": 24,
+      "variants": 1,
+      "durationMs": 8009.315505999998
+    },
+    "byScenario": {
+      "cancel-order.feature:12|The customer cancels their order, its stock goes back to inventory": {
+        "status": "passed",
+        "durationMs": 912.7031500000002,
+        "traceId": "6570280b24eb1c5ffb509dc89bedd772",
+        "observedEffects": [
+          {
+            "system": "inventory:reservations:releaseStock",
+            "systemKey": "inventory:reservations",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/releases\",\"method\":\"POST\",\"body\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseStatus\":200,\"responseBody\":\"{}\"}"
+            ]
+          },
+          {
+            "system": "db:orders.orders.updated",
+            "systemKey": "db:orders.orders.updated",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"before\":{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"},\"after\":{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CANCELLED\",\"visibility\":\"SHOWN\"}}"
+            ]
+          },
+          {
+            "system": "db:audit.events.created",
+            "systemKey": "db:audit.events.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"order_id\":\"o-1\",\"event\":\"CANCELLED\"}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:orders.orders / db:orders.orders.created",
+            "systemKey": "db:orders.orders",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-1/cancel",
+            "response": "{\"status\":200,\"body\":{\"id\":\"o-1\",\"status\":\"CANCELLED\"}}"
+          }
+        ]
+      },
+      "cancel-order.feature:20|Support cancels the order of a customer": {
+        "status": "passed",
+        "durationMs": 490.5782720000001,
+        "traceId": "f736f5df045a4f61b503941b57726728",
+        "observedEffects": [
+          {
+            "system": "inventory:reservations:releaseStock",
+            "systemKey": "inventory:reservations",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/releases\",\"method\":\"POST\",\"body\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseStatus\":200,\"responseBody\":\"{}\"}"
+            ]
+          },
+          {
+            "system": "db:orders.orders.updated",
+            "systemKey": "db:orders.orders.updated",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"before\":{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"},\"after\":{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CANCELLED\",\"visibility\":\"SHOWN\"}}"
+            ]
+          },
+          {
+            "system": "db:audit.events.created",
+            "systemKey": "db:audit.events.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"order_id\":\"o-1\",\"event\":\"CANCELLED\"}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:orders.orders / db:orders.orders.created",
+            "systemKey": "db:orders.orders",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-1/cancel",
+            "response": "{\"status\":200,\"body\":{\"id\":\"o-1\",\"status\":\"CANCELLED\"}}"
+          }
+        ]
+      },
+      "cancel-order.feature:29|An order awaiting stock is cancelled without asking inventory": {
+        "status": "passed",
+        "durationMs": 355.00096299999996,
+        "traceId": "f3134b89624a43bf1d2d212ed5fc2872",
+        "silentEffects": [
+          {
+            "system": "db:audit.events",
+            "systemKey": "db:audit.events",
+            "change": {
+              "kind": "countChange",
+              "delta": 1
+            },
+            "samples": [
+              "{\"order_id\":\"o-2\",\"event\":\"CANCELLED\"}"
+            ]
+          }
+        ],
+        "observedEffects": [
+          {
+            "system": "db:orders.orders.updated",
+            "systemKey": "db:orders.orders.updated",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"before\":{\"id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"AWAITING_STOCK\",\"visibility\":\"SHOWN\"},\"after\":{\"id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CANCELLED\",\"visibility\":\"SHOWN\"}}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:orders.orders / db:orders.orders.created",
+            "systemKey": "db:orders.orders",
+            "change": {
+              "kind": "entries",
+              "count": 2
+            },
+            "samples": [
+              "{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"}",
+              "{\"id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"AWAITING_STOCK\",\"visibility\":\"SHOWN\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-2/cancel",
+            "response": "{\"status\":200,\"body\":{\"id\":\"o-2\",\"status\":\"CANCELLED\"}}"
+          }
+        ]
+      },
+      "cancel-order.feature:36|Inventory cannot release the stock, the order stays confirmed": {
+        "status": "passed",
+        "durationMs": 357.46503599999994,
+        "traceId": "1b2070950d39f3485f05e4a383862c4c",
+        "observedEffects": [
+          {
+            "system": "inventory:reservations:releaseStock",
+            "systemKey": "inventory:reservations",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/releases\",\"method\":\"POST\",\"body\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseStatus\":503,\"responseBody\":\"{}\"}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:orders.orders / db:orders.orders.created",
+            "systemKey": "db:orders.orders",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-1/cancel",
+            "response": "{\"status\":502,\"body\":{\"id\":\"o-1\",\"status\":\"CONFIRMED\",\"error\":\"inventory refused to release the stock: HTTP 503\"}}"
+          }
+        ]
+      },
+      "cancel-order.feature:43|A visitor cannot cancel an order": {
+        "status": "passed",
+        "durationMs": 244.87253699999997,
+        "traceId": "60400cf9e9b4dbb4d9766fe978ade5c5",
+        "seededStates": [
+          {
+            "system": "db:orders.orders / db:orders.orders.created",
+            "systemKey": "db:orders.orders",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-1/cancel",
+            "response": "{\"status\":401,\"body\":{\"error\":\"Signing in is required.\"}}"
+          }
+        ]
+      },
+      "cancel-order.feature:48|A customer cannot cancel the order of another customer": {
+        "status": "passed",
+        "durationMs": 203.756246,
+        "traceId": "20c4b687fe468efcbc5ee5b6c756f555",
+        "seededStates": [
+          {
+            "system": "db:orders.orders / db:orders.orders.created",
+            "systemKey": "db:orders.orders",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-1/cancel",
+            "response": "{\"status\":403,\"body\":{\"error\":\"Not allowed on this order.\"}}"
+          }
+        ]
+      },
+      "cancel-order.feature:54|An order that does not exist cannot be cancelled": {
+        "status": "passed",
+        "durationMs": 299.47682399999997,
+        "traceId": "2edf90061365b7de15f39ed4a7cb59c0",
+        "seededStates": [
+          {
+            "system": "db:orders.orders / db:orders.orders.created",
+            "systemKey": "db:orders.orders",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-404/cancel",
+            "response": "{\"status\":404,\"body\":{\"error\":\"No order o-404.\"}}"
+          }
+        ]
+      },
+      "hide-order.feature:10|The customer hides their order": {
+        "status": "passed",
+        "durationMs": 122.365323,
+        "traceId": "d1b93d35f669947dc127e285db50c4d8",
+        "observedEffects": [
+          {
+            "system": "db:orders.orders.updated",
+            "systemKey": "db:orders.orders.updated",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"before\":{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"},\"after\":{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CONFIRMED\",\"visibility\":\"HIDDEN\"}}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:orders.orders / db:orders.orders.created",
+            "systemKey": "db:orders.orders",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-1/hide",
+            "response": "{\"status\":204}"
+          }
+        ]
+      },
+      "hide-order.feature:16|Hiding the order of another customer changes nothing": {
+        "status": "passed",
+        "durationMs": 157.420722,
+        "traceId": "b66d7b2fcf2a3697d8962f54ca59833f",
+        "seededStates": [
+          {
+            "system": "db:orders.orders / db:orders.orders.created",
+            "systemKey": "db:orders.orders",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-2/hide",
+            "response": "{\"status\":204}"
+          }
+        ]
+      },
+      "hide-order.feature:22|A visitor cannot hide an order": {
+        "status": "passed",
+        "durationMs": 206.855897,
+        "traceId": "fb912affc73bb07b0e906c455f644bfe",
+        "seededStates": [
+          {
+            "system": "db:orders.orders / db:orders.orders.created",
+            "systemKey": "db:orders.orders",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"o-3\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-3/hide",
+            "response": "{\"status\":401,\"body\":{\"error\":\"Signing in is required.\"}}"
+          }
+        ]
+      },
+      "place-order.feature:11|The stock is reserved, the order is confirmed": {
+        "status": "passed",
+        "durationMs": 376.873792,
+        "traceId": "9e17a0ba5a3a732b89aa09f2ada0a4c2",
+        "observedEffects": [
+          {
+            "system": "db:orders.orders.created",
+            "systemKey": "db:orders.orders.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"74b33c32-0079-46e0-894f-ee4120c397c2\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"}"
+            ]
+          },
+          {
+            "system": "db:audit.events.created",
+            "systemKey": "db:audit.events.created",
+            "change": {
+              "kind": "entries",
+              "count": 2
+            },
+            "samples": [
+              "{\"order_id\":\"74b33c32-0079-46e0-894f-ee4120c397c2\",\"event\":\"PLACED\"}",
+              "{\"order_id\":\"74b33c32-0079-46e0-894f-ee4120c397c2\",\"event\":\"CONFIRMED\"}"
+            ]
+          },
+          {
+            "system": "inventory:reservations:reserveStock",
+            "systemKey": "inventory:reservations",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/reservations\",\"method\":\"POST\",\"body\":\"{\\\"orderId\\\":\\\"74b33c32-0079-46e0-894f-ee4120c397c2\\\",\\\"customer\\\":\\\"alice@demo-shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"responseStatus\":200,\"responseBody\":\"{\\\"outcome\\\":\\\"RESERVED\\\"}\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders",
+            "request": "{\"sku\":\"mug-blue\",\"quantity\":2}",
+            "response": "{\"status\":201,\"body\":{\"id\":\"74b33c32-0079-46e0-894f-ee4120c397c2\",\"status\":\"CONFIRMED\"}}"
+          }
+        ]
+      },
+      "place-order.feature:19|The stock is short, the order awaits it": {
+        "status": "passed",
+        "durationMs": 449.22238699999997,
+        "traceId": "120f1347bc57c6033b86ddbcb05e6b5e",
+        "observedEffects": [
+          {
+            "system": "db:orders.orders.created",
+            "systemKey": "db:orders.orders.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"3ce5084d-4ed1-40fc-b229-3242308bdfe6\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-red\",\"quantity\":3,\"status\":\"AWAITING_STOCK\",\"visibility\":\"SHOWN\"}"
+            ]
+          },
+          {
+            "system": "db:audit.events.created",
+            "systemKey": "db:audit.events.created",
+            "change": {
+              "kind": "entries",
+              "count": 2
+            },
+            "samples": [
+              "{\"order_id\":\"3ce5084d-4ed1-40fc-b229-3242308bdfe6\",\"event\":\"PLACED\"}",
+              "{\"order_id\":\"3ce5084d-4ed1-40fc-b229-3242308bdfe6\",\"event\":\"AWAITING_STOCK\"}"
+            ]
+          },
+          {
+            "system": "inventory:reservations:reserveStock",
+            "systemKey": "inventory:reservations",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/reservations\",\"method\":\"POST\",\"body\":\"{\\\"orderId\\\":\\\"3ce5084d-4ed1-40fc-b229-3242308bdfe6\\\",\\\"customer\\\":\\\"alice@demo-shop.test\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"quantity\\\":3}\",\"responseStatus\":200,\"responseBody\":\"{\\\"outcome\\\":\\\"SHORTAGE\\\"}\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders",
+            "request": "{\"sku\":\"mug-red\",\"quantity\":3}",
+            "response": "{\"status\":201,\"body\":{\"id\":\"3ce5084d-4ed1-40fc-b229-3242308bdfe6\",\"status\":\"AWAITING_STOCK\"}}"
+          }
+        ]
+      },
+      "place-order.feature:29|Inventory is unavailable, the order stays placed": {
+        "status": "passed",
+        "durationMs": 441.21891400000004,
+        "traceId": "23b0de72065c586720c91f8f6b1dee7c",
+        "observedEffects": [
+          {
+            "system": "db:orders.orders.created",
+            "systemKey": "db:orders.orders.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"3fc161d5-836b-46d5-98e3-8e040ba8cf29\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"PLACED\",\"visibility\":\"SHOWN\"}"
+            ]
+          },
+          {
+            "system": "db:audit.events.created",
+            "systemKey": "db:audit.events.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"order_id\":\"3fc161d5-836b-46d5-98e3-8e040ba8cf29\",\"event\":\"PLACED\"}"
+            ]
+          },
+          {
+            "system": "inventory:reservations:reserveStock",
+            "systemKey": "inventory:reservations",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/reservations\",\"method\":\"POST\",\"body\":\"{\\\"orderId\\\":\\\"3fc161d5-836b-46d5-98e3-8e040ba8cf29\\\",\\\"customer\\\":\\\"alice@demo-shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseStatus\":503,\"responseBody\":\"{}\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders",
+            "request": "{\"sku\":\"mug-blue\",\"quantity\":1}",
+            "response": "{\"status\":503,\"body\":{\"id\":\"3fc161d5-836b-46d5-98e3-8e040ba8cf29\",\"status\":\"PLACED\",\"error\":\"inventory could not reserve the stock of order 3fc161d5-836b-46d5-98e3-8e040ba8cf29\"}}"
+          }
+        ]
+      },
+      "place-order.feature:39|An invalid order is refused": {
+        "status": "passed",
+        "durationMs": 349.055832,
+        "traceId": "0685249ced6b4a8950dd43fb6ee8828b",
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders",
+            "request": "{\"sku\":\"mug-blue\",\"quantity\":0}",
+            "response": "{\"status\":400,\"body\":{\"error\":\"quantity must be a positive integer.\"}}"
+          }
+        ]
+      },
+      "place-order.feature:45|A customer who is not signed in cannot order": {
+        "status": "passed",
+        "durationMs": 282.75915699999996,
+        "traceId": "9a727743d7c95de69bf5abae5bbfc4be",
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders",
+            "request": "{\"sku\":\"mug-blue\",\"quantity\":1}",
+            "response": "{\"status\":401,\"body\":{\"error\":\"A signed-in customer is required.\"}}"
+          }
+        ]
+      },
+      "place-order.feature:52|Support cannot place an order": {
+        "status": "passed",
+        "durationMs": 237.826948,
+        "traceId": "fac4e60bad3632da16d8160112796dd0",
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders",
+            "request": "{\"sku\":\"mug-blue\",\"quantity\":1}",
+            "response": "{\"status\":403,\"body\":{\"error\":\"Only a customer places an order.\"}}"
+          }
+        ]
+      },
+      "place-order.feature:59|A visitor cannot place an order": {
+        "status": "passed",
+        "durationMs": 280.531272,
+        "traceId": "d79d81bea583622ada83a3d1033198a4",
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders",
+            "request": "{\"sku\":\"mug-blue\",\"quantity\":1}",
+            "response": "{\"status\":401,\"body\":{\"error\":\"A signed-in customer is required.\"}}"
+          }
+        ]
+      },
+      "refund-order.feature:11|Support refunds a cancelled order": {
+        "status": "passed",
+        "durationMs": 647.2283209999999,
+        "traceId": "05f9d0fd84f9eac36ad8c08a7f0fd550",
+        "observedEffects": [
+          {
+            "system": "payments:refunds:refundPayment",
+            "systemKey": "payments:refunds",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/refunds\",\"method\":\"POST\",\"body\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"responseStatus\":200,\"responseBody\":\"{\\\"orderId\\\":\\\"o-2\\\"}\"}"
+            ]
+          },
+          {
+            "system": "db:orders.orders.updated",
+            "systemKey": "db:orders.orders.updated",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"before\":{\"id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CANCELLED\",\"visibility\":\"SHOWN\"},\"after\":{\"id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"REFUNDED\",\"visibility\":\"SHOWN\"}}"
+            ]
+          },
+          {
+            "system": "db:audit.events.created",
+            "systemKey": "db:audit.events.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"order_id\":\"o-2\",\"event\":\"REFUNDED\"}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:orders.orders / db:orders.orders.created",
+            "systemKey": "db:orders.orders",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CANCELLED\",\"visibility\":\"SHOWN\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-2/refund",
+            "response": "{\"status\":200,\"body\":{\"id\":\"o-2\",\"status\":\"REFUNDED\"}}"
+          }
+        ]
+      },
+      "refund-order.feature:19|A refund the payment provider cannot make leaves the order cancelled": {
+        "status": "passed",
+        "durationMs": 337.330848,
+        "traceId": "d21722320e1ca1419c97e7004909ad11",
+        "observedEffects": [
+          {
+            "system": "payments:refunds:refundPayment",
+            "systemKey": "payments:refunds",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/refunds\",\"method\":\"POST\",\"body\":\"{\\\"orderId\\\":\\\"o-5\\\"}\",\"responseStatus\":503,\"responseBody\":\"{}\"}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:orders.orders / db:orders.orders.created",
+            "systemKey": "db:orders.orders",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"o-5\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CANCELLED\",\"visibility\":\"SHOWN\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-5/refund",
+            "response": "{\"status\":502,\"body\":{\"id\":\"o-5\",\"status\":\"CANCELLED\",\"error\":\"the payment provider refused the refund: HTTP 503\"}}"
+          }
+        ]
+      },
+      "refund-order.feature:27|Support cannot refund an order still confirmed": {
+        "status": "passed",
+        "durationMs": 245.39956000000004,
+        "traceId": "56740094b767b2551396a505ca80ea65",
+        "seededStates": [
+          {
+            "system": "db:orders.orders / db:orders.orders.created",
+            "systemKey": "db:orders.orders",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"o-3\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-3/refund",
+            "response": "{\"status\":409,\"body\":{\"error\":\"The order is CONFIRMED.\"}}"
+          }
+        ]
+      },
+      "refund-order.feature:33|A customer cannot refund their own order": {
+        "status": "passed",
+        "durationMs": 201.129335,
+        "traceId": "fa71fd8ab4475517e6d7ec0c8b6fa485",
+        "seededStates": [
+          {
+            "system": "db:orders.orders / db:orders.orders.created",
+            "systemKey": "db:orders.orders",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"o-4\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CANCELLED\",\"visibility\":\"SHOWN\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-4/refund",
+            "response": "{\"status\":403,\"body\":{\"error\":\"Not allowed on this order.\"}}"
+          }
+        ]
+      },
+      "refund-order.feature:39|An order that does not exist cannot be refunded": {
+        "status": "passed",
+        "durationMs": 198.473419,
+        "traceId": "75bd4e51abb302f27790d9a225984414",
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-404/refund",
+            "response": "{\"status\":404,\"body\":{\"error\":\"No order o-404.\"}}"
+          }
+        ]
+      },
+      "refund-order.feature:44|A visitor cannot refund an order": {
+        "status": "passed",
+        "durationMs": 200.22311599999998,
+        "traceId": "d90477b6112c1e97122f7dcf4adfc705",
+        "seededStates": [
+          {
+            "system": "db:orders.orders / db:orders.orders.created",
+            "systemKey": "db:orders.orders",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"o-6\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1,\"status\":\"CANCELLED\",\"visibility\":\"SHOWN\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders/o-6/refund",
+            "response": "{\"status\":401,\"body\":{\"error\":\"Signing in is required.\"}}"
+          }
+        ]
+      },
+      "place-order.feature:11|The stock is reserved, the order is confirmed · via the legacy route": {
+        "status": "passed",
+        "durationMs": 411.54763500000007,
+        "traceId": "3e3e2dc559b5e8a21954db8cb8e48f27",
+        "observedEffects": [
+          {
+            "system": "db:orders.orders.created",
+            "systemKey": "db:orders.orders.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"c7cbec0f-8fa4-4238-b27b-a94d27c4180f\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2,\"status\":\"CONFIRMED\",\"visibility\":\"SHOWN\"}"
+            ]
+          },
+          {
+            "system": "db:audit.events.created",
+            "systemKey": "db:audit.events.created",
+            "change": {
+              "kind": "entries",
+              "count": 2
+            },
+            "samples": [
+              "{\"order_id\":\"c7cbec0f-8fa4-4238-b27b-a94d27c4180f\",\"event\":\"PLACED\"}",
+              "{\"order_id\":\"c7cbec0f-8fa4-4238-b27b-a94d27c4180f\",\"event\":\"CONFIRMED\"}"
+            ]
+          },
+          {
+            "system": "inventory:reservations:reserveStock",
+            "systemKey": "inventory:reservations",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/reservations\",\"method\":\"POST\",\"body\":\"{\\\"orderId\\\":\\\"c7cbec0f-8fa4-4238-b27b-a94d27c4180f\\\",\\\"customer\\\":\\\"alice@demo-shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"responseStatus\":200,\"responseBody\":\"{\\\"outcome\\\":\\\"RESERVED\\\"}\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/api/orders",
+            "request": "{\"sku\":\"mug-blue\",\"quantity\":2}",
+            "response": "{\"status\":201,\"body\":{\"id\":\"c7cbec0f-8fa4-4238-b27b-a94d27c4180f\",\"status\":\"CONFIRMED\"}}"
+          }
+        ]
+      }
+    },
+    "stacks": [
+      "mysql"
+    ],
+    "variants": {
+      "place-order.feature:11|The stock is reserved, the order is confirmed": [
+        {
+          "way": "the legacy route",
+          "key": "place-order.feature:11|The stock is reserved, the order is confirmed · via the legacy route",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "ways": [
+    {
+      "step": "(the ){actor} orders {quantity:int} unit(s) of {sku:string}",
+      "ways": [
+        {
+          "way": "the current route",
+          "isDefault": true,
+          "runs": [
+            {
+              "scenario": "The stock is reserved, the order is confirmed",
+              "scenarioKey": "place-order.feature:11|The stock is reserved, the order is confirmed",
+              "key": "place-order.feature:11|The stock is reserved, the order is confirmed",
+              "status": "passed"
+            },
+            {
+              "scenario": "The stock is short, the order awaits it",
+              "scenarioKey": "place-order.feature:19|The stock is short, the order awaits it",
+              "key": "place-order.feature:19|The stock is short, the order awaits it",
+              "status": "passed"
+            },
+            {
+              "scenario": "Inventory is unavailable, the order stays placed",
+              "scenarioKey": "place-order.feature:29|Inventory is unavailable, the order stays placed",
+              "key": "place-order.feature:29|Inventory is unavailable, the order stays placed",
+              "status": "passed"
+            },
+            {
+              "scenario": "An invalid order is refused",
+              "scenarioKey": "place-order.feature:39|An invalid order is refused",
+              "key": "place-order.feature:39|An invalid order is refused",
+              "status": "passed"
+            },
+            {
+              "scenario": "A customer who is not signed in cannot order",
+              "scenarioKey": "place-order.feature:45|A customer who is not signed in cannot order",
+              "key": "place-order.feature:45|A customer who is not signed in cannot order",
+              "status": "passed"
+            },
+            {
+              "scenario": "Support cannot place an order",
+              "scenarioKey": "place-order.feature:52|Support cannot place an order",
+              "key": "place-order.feature:52|Support cannot place an order",
+              "status": "passed"
+            },
+            {
+              "scenario": "A visitor cannot place an order",
+              "scenarioKey": "place-order.feature:59|A visitor cannot place an order",
+              "key": "place-order.feature:59|A visitor cannot place an order",
+              "status": "passed"
+            }
+          ]
+        },
+        {
+          "way": "the legacy route",
+          "isDefault": false,
+          "runs": [
+            {
+              "scenario": "The stock is reserved, the order is confirmed",
+              "scenarioKey": "place-order.feature:11|The stock is reserved, the order is confirmed",
+              "key": "place-order.feature:11|The stock is reserved, the order is confirmed · via the legacy route",
+              "status": "passed"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scopeFindings": [],
+  "git": null,
+  "ambiguousWrites": 0,
+  "pages": [],
+  "actionCoverage": null
+}

@@ -1,0 +1,687 @@
+{
+ "closed": {
+  "domains": [
+   {
+    "count": 1,
+    "node": "d|acts",
+    "open": false,
+    "title": "Acts",
+    "useCases": null
+   },
+   {
+    "count": 2,
+    "node": "d|arrival",
+    "open": false,
+    "title": "Arrival",
+    "useCases": null
+   },
+   {
+    "count": 1,
+    "node": "d|calls",
+    "open": false,
+    "title": "Calls",
+    "useCases": null
+   },
+   {
+    "count": 2,
+    "node": "d|conditions",
+    "open": false,
+    "title": "Conditions",
+    "useCases": null
+   },
+   {
+    "count": 1,
+    "node": "d|containers",
+    "open": false,
+    "title": "Containers",
+    "useCases": null
+   },
+   {
+    "count": 1,
+    "node": "d|dialogs",
+    "open": false,
+    "title": "Dialogs",
+    "useCases": null
+   },
+   {
+    "count": 1,
+    "node": "d|fields",
+    "open": false,
+    "title": "Fields",
+    "useCases": null
+   },
+   {
+    "count": 1,
+    "node": "d|files",
+    "open": false,
+    "title": "Files",
+    "useCases": null
+   },
+   {
+    "count": 1,
+    "node": "d|frame",
+    "open": false,
+    "title": "Frame",
+    "useCases": null
+   },
+   {
+    "count": 2,
+    "node": "d|journal",
+    "open": false,
+    "title": "Journal",
+    "useCases": null
+   },
+   {
+    "count": 7,
+    "node": "d|session",
+    "open": false,
+    "title": "Session",
+    "useCases": null
+   },
+   {
+    "count": 2,
+    "node": "d|storage",
+    "open": false,
+    "title": "Storage",
+    "useCases": null
+   },
+   {
+    "count": 1,
+    "node": "d|unnamed",
+    "open": false,
+    "title": "Unnamed",
+    "useCases": null
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Member",
+      "value": "member"
+     },
+     {
+      "label": "Newcomer",
+      "value": "newcomer"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ },
+ "unfolded": {
+  "domains": [
+   {
+    "count": 1,
+    "node": "d|acts",
+    "open": true,
+    "title": "Acts",
+    "useCases": [
+     {
+      "apart": true,
+      "count": 1,
+      "label": {
+       "key": "incomplete.kind.severalActs"
+      },
+      "node": "g|acts|severalActs",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "acts/several-acts.feature:6|Saving the notes through the use case, then again by hand, plays two acts",
+        "name": "Saving the notes through the use case, then again by hand, plays two acts",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 2,
+    "node": "d|arrival",
+    "open": true,
+    "title": "Arrival",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Stamp the page",
+      "node": "u|arrival|Stamp the page",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "arrival/late-page.feature:6|The note of a page still loading is not an effect of the gesture",
+        "name": "The note of a page still loading is not an effect of the gesture",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "arrival/late-page.feature:11|The note of a page still loading is told apart from what the gesture left unverified",
+        "name": "The note of a page still loading is told apart from what the gesture left unver…",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "node": "d|calls",
+    "open": true,
+    "title": "Calls",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Refresh the price",
+      "node": "u|calls|Refresh the price",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "calls/one-route-two-moments.feature:6|The price read while the page loads is read again by a refresh",
+        "name": "The price read while the page loads is read again by a refresh",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 2,
+    "node": "d|conditions",
+    "open": true,
+    "title": "Conditions",
+    "useCases": [
+     {
+      "apart": true,
+      "count": 2,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|conditions|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "conditions/conditions.feature:6|The page reads the conditions the scenario states",
+        "name": "The page reads the conditions the scenario states",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "conditions/conditions.feature:18|The next scenario finds the browser as it was",
+        "name": "The next scenario finds the browser as it was",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "node": "d|containers",
+    "open": true,
+    "title": "Containers",
+    "useCases": [
+     {
+      "apart": true,
+      "count": 1,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|containers|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "containers/declared-containers.feature:6|The order list shows its order",
+        "name": "The order list shows its order",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "node": "d|dialogs",
+    "open": true,
+    "title": "Dialogs",
+    "useCases": [
+     {
+      "apart": true,
+      "count": 1,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|dialogs|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "dialogs/confirm-by-test-id.feature:6|An order is cancelled through the confirm button of its dialog",
+        "name": "An order is cancelled through the confirm button of its dialog",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "node": "d|fields",
+    "open": true,
+    "title": "Fields",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Check a postcode",
+      "node": "u|fields|Check a postcode",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "fields/unlinked-error.feature:6|A postcode refused is read with the message the page declares",
+        "name": "A postcode refused is read with the message the page declares",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "node": "d|files",
+    "open": true,
+    "title": "Files",
+    "useCases": [
+     {
+      "apart": true,
+      "count": 1,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|files|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "files/served-file.feature:6|The page shows the photo the mock served",
+        "name": "The page shows the photo the mock served",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "node": "d|frame",
+    "open": true,
+    "title": "Frame",
+    "useCases": [
+     {
+      "apart": true,
+      "count": 1,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|frame|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "frame/shared-actions.feature:6|A visitor leaves an e-mail and subscribes to the newsletter",
+        "name": "A visitor leaves an e-mail and subscribes to the newsletter",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 2,
+    "node": "d|journal",
+    "open": true,
+    "title": "Journal",
+    "useCases": [
+     {
+      "apart": true,
+      "count": 2,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|journal|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "journal/reload.feature:6|A toast shown after a save that reloads the page is seen",
+        "name": "A toast shown after a save that reloads the page is seen",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "journal/reload.feature:11|A gesture waits for a button the page shows late",
+        "name": "A gesture waits for a button the page shows late",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 7,
+    "node": "d|session",
+    "open": true,
+    "title": "Session",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Read the archived notes",
+      "node": "u|session|Read the archived notes",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "session/newcomer-without-credentials.feature:7|A newcomer with no credentials reads the reserved archive",
+        "name": "A newcomer with no credentials reads the reserved archive",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Save the notes",
+      "node": "u|session|Save the notes",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "session/sign-in-before-the-act.feature:7|What the use case's page showed before the save is gone after it",
+        "name": "What the use case's page showed before the save is gone after it",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": true,
+      "count": 5,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|session|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "session/act-on-the-signed-in-page.feature:6|The first gesture after the sign-in is a click on the page it left",
+        "name": "The first gesture after the sign-in is a click on the page it left",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "session/actor-switch.feature:6|Two members signed in through the page take turns in one browser",
+        "name": "Two members signed in through the page take turns in one browser",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "session/actor-switch.feature:16|The next scenario starts signed out of the one before",
+        "name": "The next scenario starts signed out of the one before",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "session/refused-on-the-signed-in-page.feature:6|A member is refused the admin tools on the page the sign-in left",
+        "name": "A member is refused the admin tools on the page the sign-in left",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "session/refused-on-the-signed-in-page.feature:11|A member who opened the page of the session is refused the admin tools on it",
+        "name": "A member who opened the page of the session is refused the admin tools on it",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 2,
+    "node": "d|storage",
+    "open": true,
+    "title": "Storage",
+    "useCases": [
+     {
+      "apart": true,
+      "count": 2,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|storage|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "storage/kept.feature:6|The page finds what the browser kept for it",
+        "name": "The page finds what the browser kept for it",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "storage/kept.feature:16|What the page keeps is read back from the browser",
+        "name": "What the page keeps is read back from the browser",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 1,
+    "node": "d|unnamed",
+    "open": true,
+    "title": "Unnamed",
+    "useCases": [
+     {
+      "apart": true,
+      "count": 1,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|unnamed|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "unnamed/unnamed-buttons.feature:7|A member makes a text bold and goes to the next photos",
+        "name": "A member makes a text bold and goes to the next photos",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Member",
+      "value": "member"
+     },
+     {
+      "label": "Newcomer",
+      "value": "newcomer"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "command": {
+  "detail": {
+   "empty": {
+    "key": "apis.noEndpoint"
+   }
+  },
+  "list": {
+   "empty": {
+    "key": "apis.noWriteEndpoint"
+   }
+  }
+ },
+ "query": {
+  "detail": {
+   "chosen": "customers:profiles:readProfile",
+   "description": "Read the profile of the signed-in customer",
+   "items": [
+    {
+     "choices": [
+      {
+       "index": 1,
+       "title": "the customer's account no longer exists"
+      },
+      {
+       "index": 2,
+       "title": "customers is unavailable"
+      }
+     ],
+     "compare": {
+      "key": "apis.compareWith"
+     },
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "A customer reviews a product"
+      }
+     },
+     "response": {
+      "samples": {
+       "items": [
+        {
+         "body": null,
+         "kind": "request",
+         "method": "GET",
+         "response": "{\n  \"name\": \"Alice Martin\"\n}",
+         "status": {
+          "code": 200,
+          "tone": "ok"
+         },
+         "url": "/customers/me"
+        }
+       ],
+       "kind": "samples"
+      }
+     },
+     "sample": "{\"url\":\"/customers/me\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:profiles:readProfile-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"name\\\":\\\"Alice Martin\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"},\"responseBody\":{\"name\":\"Alice Martin\"}}",
+     "title": "customers knows the customer as \"Alice Martin\""
+    },
+    {
+     "choices": [
+      {
+       "index": 0,
+       "title": "customers knows the customer as \"Alice Martin\""
+      },
+      {
+       "index": 2,
+       "title": "customers is unavailable"
+      }
+     ],
+     "compare": {
+      "key": "apis.compareWith"
+     },
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "A customer whose account no longer exists cannot review"
+      }
+     },
+     "response": {
+      "samples": {
+       "items": [
+        {
+         "body": null,
+         "kind": "request",
+         "method": "GET",
+         "response": null,
+         "status": {
+          "code": 401,
+          "tone": "caution"
+         },
+         "url": "/customers/me"
+        }
+       ],
+       "kind": "samples"
+      }
+     },
+     "sample": "{\"url\":\"/customers/me\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:profiles:readProfile-scenario\"},\"responseStatus\":401,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}",
+     "title": "the customer's account no longer exists"
+    },
+    {
+     "choices": [
+      {
+       "index": 0,
+       "title": "customers knows the customer as \"Alice Martin\""
+      },
+      {
+       "index": 1,
+       "title": "the customer's account no longer exists"
+      }
+     ],
+     "compare": {
+      "key": "apis.compareWith"
+     },
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "No review is recorded while customers is unavailable"
+      }
+     },
+     "response": {
+      "samples": {
+       "items": [
+        {
+         "body": null,
+         "kind": "request",
+         "method": "GET",
+         "response": null,
+         "status": {
+          "code": 503,
+          "tone": "caution"
+         },
+         "url": "/customers/me"
+        }
+       ],
+       "kind": "samples"
+      }
+     },
+     "sample": "{\"url\":\"/customers/me\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:profiles:readProfile-scenario\"},\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}",
+     "title": "customers is unavailable"
+    }
+   ],
+   "nature": {
+    "key": "apis.inputQuery"
+   },
+   "noMock": null,
+   "operation": "readProfile",
+   "route": {
+    "method": "GET",
+    "path": "/customers/me"
+   }
+  },
+  "list": {
+   "nodes": [
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 3
+            }
+           }
+          ]
+         },
+         "key": "customers:profiles:readProfile",
+         "operation": "readProfile",
+         "route": {
+          "method": "GET",
+          "path": "/customers/me"
+         }
+        }
+       ],
+       "view": "profiles"
+      }
+     ],
+     "title": "customers",
+     "underBackend": true
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,12 @@
+.fail-group { margin-top: 1.4rem; }
+.fail-domain { font-size: .78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 .4rem; }
+.fail-row { border-top: 1px solid var(--line); padding: .9rem 0; }
+.fail-group .fail-row:last-child { border-bottom: 1px solid var(--line); }
+.fail-name { font-weight: 600; }
+.fail-place { font: .78rem var(--mono); color: var(--muted); }
+.fail-step { font-size: .88rem; margin-top: .35rem; color: var(--danger); }
+.fail-step::before { content: '✗ '; }
+.fail-status { font-size: .8rem; color: var(--danger); margin-top: .2rem; }
+.fail-message { font: .8rem/1.45 var(--mono); color: var(--danger); margin-top: .2rem; white-space: pre-wrap; }
+.fail-open { display: inline-block; margin-top: .55rem; font-size: .8rem; border: 1px solid var(--ink); padding: .2rem .6rem; color: var(--ink); text-decoration: none; }
+.fail-open:hover { background: var(--panel); }

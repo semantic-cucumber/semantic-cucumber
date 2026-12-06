@@ -1,0 +1,28 @@
+{
+  "name": "@demo-shop/notifications",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Service notifications du banc back multi-ms (\u00e9vol 034).",
+  "scripts": {
+    "start": "node src/main.ts",
+    "ti": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config cucumber.mjs --exit",
+    "ti:dry": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config cucumber.mjs --dry-run",
+    "ti:run": "semantic-cucumber run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "ti:classic": "tsx ../shared/src/stack-lock-cli.ts run notifications-classic -- bash test/classic/run-with-stack.sh",
+    "ti:classic:dry": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config test/classic/cucumber.mjs --dry-run"
+  },
+  "dependencies": {
+    "amqplib": "^2.2.0",
+    "kafkajs": "^2.2.4",
+    "redis": "^5.12.1",
+    "socket.io": "4.8.3",
+    "ws": "8.21.3"
+  },
+  "devDependencies": {
+    "@confluentinc/kafka-javascript": "1.10.0",
+    "@cucumber/cucumber": "11.3.0",
+    "socket.io-client": "4.8.3"
+  }
+}

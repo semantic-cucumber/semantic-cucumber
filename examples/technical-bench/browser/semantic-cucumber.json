@@ -1,0 +1,7 @@
+{
+  "application": "technical-bench",
+  "env": {
+    "up": "docker compose -f ../docker-compose.yml up -d --build --wait bench",
+    "down": "docker compose -f ../docker-compose.yml down --volumes"
+  }
+}

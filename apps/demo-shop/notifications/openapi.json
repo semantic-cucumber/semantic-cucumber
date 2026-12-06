@@ -1,0 +1,80 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "demo-shop notifications",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/stock-alerts": {
+      "post": {
+        "summary": "Ask to hear when a product is back in stock",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "sku",
+                  "email"
+                ],
+                "properties": {
+                  "sku": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "categoryDeals": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The alert, by its id"
+          },
+          "400": {
+            "description": "Malformed alert"
+          }
+        },
+        "security": [],
+        "tags": [
+          "notifications"
+        ]
+      }
+    },
+    "/stock-alerts/{alertId}": {
+      "delete": {
+        "summary": "Take a stock alert back",
+        "parameters": [
+          {
+            "name": "alertId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Taken back"
+          },
+          "404": {
+            "description": "No such alert"
+          }
+        },
+        "security": [],
+        "tags": [
+          "notifications"
+        ]
+      }
+    }
+  }
+}

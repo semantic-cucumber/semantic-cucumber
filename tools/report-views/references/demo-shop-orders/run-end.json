@@ -1,0 +1,34 @@
+{
+ "en": [
+  "Coverage",
+  "  Cases proven: 18 of 21 expected (85.7%), over 5 use cases.",
+  "  Written: 20. 2 were written through a way this run did not play.",
+  "    Place an order   unauthenticated (401), forbidden (403), by “legacy”",
+  "  1 case missing in 1 use case:",
+  "    Hide an order from the history   1 missing: resource not found (404)",
+  "  1 scenario left an effect that no effect phrase checks (for example .createdIn or .updatedIn): An order awaiting stock is cancelled without asking inventory",
+  "     → semantic-cucumber check details these findings, with the system, the stub or the operation concerned.",
+  "",
+  "Report",
+  "  Model: reports/demo-shop-orders.model.json",
+  "",
+  "✔ 32 scenarios passed (33 executions)",
+  "Your report: file:///project/reports/semantic-report.html"
+ ],
+ "fr": [
+  "Couverture",
+  "  Cas prouvés : 18 sur 21 attendus (85,7 %), sur 5 use cases.",
+  "  Écrits : 20. 2 ont été écrits par une façon que ce run n'a pas jouée.",
+  "    Place an order   non authentifié (401), interdit (403), par « legacy »",
+  "  1 cas manquant dans 1 use case :",
+  "    Hide an order from the history   1 manquant : ressource introuvable (404)",
+  "  1 scénario a laissé un effet qu'aucune phrase d'effet (par exemple .createdIn ou .updatedIn) ne vérifie : An order awaiting stock is cancelled without asking inventory",
+  "     → semantic-cucumber check détaille ces signalements, avec le système, le mock ou l'opération concernés.",
+  "",
+  "Rapport",
+  "  Modèle : reports/demo-shop-orders.model.json",
+  "",
+  "✔ 32 scénarios passés (33 exécutions)",
+  "Votre rapport : file:///project/reports/semantic-report.html"
+ ]
+}

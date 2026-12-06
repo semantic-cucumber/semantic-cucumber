@@ -1,0 +1,1925 @@
+{
+ "list": {
+  "actors": {
+   "byEvent": null,
+   "groups": [
+    {
+     "actors": [
+      {
+       "actor": "customer",
+       "checked": false,
+       "count": 6,
+       "name": "Customer"
+      },
+      {
+       "actor": "support agent",
+       "checked": false,
+       "count": 1,
+       "name": "Support agent"
+      },
+      {
+       "actor": "visitor",
+       "checked": false,
+       "count": 2,
+       "name": "Visitor"
+      }
+     ],
+     "check": "none",
+     "label": {
+      "key": "explore.segment.people"
+     },
+     "segment": "human"
+    },
+    {
+     "actors": [
+      {
+       "actor": "internal service",
+       "checked": false,
+       "count": 1,
+       "name": "Internal service"
+      }
+     ],
+     "check": "none",
+     "label": {
+      "key": "explore.segment.systems"
+     },
+     "segment": "system"
+    }
+   ],
+   "label": {
+    "key": "explore.facet.all"
+   }
+  },
+  "apis": {
+   "label": {
+    "key": "explore.facet.allFeminine"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.allFeminine"
+     },
+     "on": true,
+     "value": ""
+    }
+   ]
+  },
+  "count": {
+   "key": "explore.actionsFound",
+   "params": {
+    "count": 8
+   }
+  },
+  "domains": {
+   "label": {
+    "key": "explore.facet.all"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.all"
+     },
+     "on": true,
+     "value": ""
+    },
+    {
+     "label": "Accounts",
+     "on": false,
+     "value": "accounts"
+    }
+   ]
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Add a delivery address",
+      "outcomes": [
+       {
+        "code": "201",
+        "tone": "ok"
+       },
+       {
+        "code": "400",
+        "tone": "caution"
+       }
+      ],
+      "sub": "addAddress"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Choose the default address",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "chooseDefaultAddress"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "visitor"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": true,
+        "text": {
+         "key": "family.event"
+        },
+        "title": {
+         "key": "family.event"
+        },
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 4
+        }
+       },
+       "value": 4
+      },
+      "name": "Create an account",
+      "outcomes": [
+       {
+        "code": "201",
+        "tone": "ok"
+       },
+       {
+        "code": "400",
+        "tone": "caution"
+       },
+       {
+        "code": "409",
+        "tone": "caution"
+       }
+      ],
+      "sub": "signUp"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer",
+         "visitor"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Delete my account",
+      "outcomes": [
+       {
+        "code": "204",
+        "tone": "ok"
+       },
+       {
+        "code": "401",
+        "tone": "caution"
+       }
+      ],
+      "sub": "deleteAccount"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer",
+         "support agent"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Read a customer's account",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       },
+       {
+        "code": "403",
+        "tone": "caution"
+       }
+      ],
+      "sub": "readCustomer"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "internal service"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 3
+        }
+       },
+       "value": 3
+      },
+      "name": "Read a customer's default address",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       },
+       {
+        "code": "403",
+        "tone": "caution"
+       },
+       {
+        "code": "404",
+        "tone": "caution"
+       }
+      ],
+      "sub": "readDefaultAddress"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Read my account",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       },
+       {
+        "code": "401",
+        "tone": "caution"
+       }
+      ],
+      "sub": "readOwnAccount"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 4
+        }
+       },
+       "value": 4
+      },
+      "name": "Sign in",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       },
+       {
+        "code": "401",
+        "tone": "caution"
+       },
+       {
+        "code": "429",
+        "tone": "caution"
+       }
+      ],
+      "sub": "signIn"
+     }
+    ],
+    "count": {
+     "key": "common.actions",
+     "params": {
+      "count": 8
+     }
+    },
+    "title": "Accounts"
+   }
+  ],
+  "withoutUseCase": null
+ },
+ "sheets": {
+  "Add a delivery address · accounts": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "201",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.badRequest"
+     },
+     "outcomes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "customersDb"
+       ]
+      },
+      "role": null,
+      "system": "db:customers"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Accounts"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "1 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "addAddress"
+   },
+   "name": "Add a delivery address",
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Choose the default address · accounts": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "customersDb"
+       ]
+      },
+      "role": null,
+      "system": "db:customers"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Accounts"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 4"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "chooseDefaultAddress"
+   },
+   "name": "Choose the default address",
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Create an account · accounts": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "201",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.badRequest"
+     },
+     "outcomes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "2",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.conflict"
+     },
+     "outcomes": [
+      {
+       "code": "409",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "customerEvents"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "bus:customers"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "customersDb"
+       ]
+      },
+      "role": null,
+      "system": "db:customers"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [
+    {
+     "family": "event",
+     "generic": true,
+     "label": {
+      "key": "family.event"
+     },
+     "nature": {
+      "key": "family.event"
+     },
+     "system": "bus:customers"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Accounts"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 4
+      }
+     },
+     "value": "4"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 3
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 0
+         }
+        }
+       ]
+      }
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": {
+    "key": "action.genericNote"
+   },
+   "meta": {
+    "constant": "signUp"
+   },
+   "name": "Create an account",
+   "rights": [
+    {
+     "actor": "visitor",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Delete my account · accounts": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "204",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "customersDb"
+       ]
+      },
+      "role": null,
+      "system": "db:customers"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Accounts"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 2
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 0
+         }
+        }
+       ]
+      }
+     },
+     "value": "2 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "deleteAccount"
+   },
+   "name": "Delete my account",
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    },
+    {
+     "actor": "visitor",
+     "glyph": "🔑",
+     "mark": "unauthenticated",
+     "said": {
+      "key": "grant.unauthenticated"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Read a customer's account · accounts": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "customersDb"
+       ]
+      },
+      "role": null,
+      "system": "db:customers"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Accounts"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "2 / 4"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "readCustomer"
+   },
+   "name": "Read a customer's account",
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "🔒",
+     "mark": "forbidden",
+     "said": {
+      "key": "grant.forbidden"
+     }
+    },
+    {
+     "actor": "support agent",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Read a customer's default address · accounts": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [
+      {
+       "code": "404",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    }
+   ],
+   "contexts": [
+    {
+     "actor": "internal service",
+     "empty": null,
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok",
+       "verdict": {
+        "text": {
+         "key": "context.covers"
+        },
+        "tone": "ok"
+       }
+      },
+      {
+       "code": "404",
+       "tone": "caution",
+       "verdict": {
+        "hint": {
+         "key": "context.inconclusiveHint"
+        },
+        "text": {
+         "key": "grant.inconclusive"
+        },
+        "tone": "unk"
+       }
+      }
+     ],
+     "relation": null,
+     "roles": [
+      "read-addresses"
+     ],
+     "scopes": []
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "customersDb"
+       ]
+      },
+      "role": null,
+      "system": "db:customers"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Accounts"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": "3"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "3 / 4"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "readDefaultAddress"
+   },
+   "name": "Read a customer's default address",
+   "rights": [
+    {
+     "actor": "internal service",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Read my account · accounts": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [
+      "no credentials"
+     ],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "customersDb"
+       ]
+      },
+      "role": null,
+      "system": "db:customers"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Accounts"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 2
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 0
+         }
+        }
+       ]
+      }
+     },
+     "value": "2 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "readOwnAccount"
+   },
+   "name": "Read my account",
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Sign in · accounts": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.credentialsRefused"
+     },
+     "outcomes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "2",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.tooManyRequests"
+     },
+     "outcomes": [
+      {
+       "code": "429",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "customersDb"
+       ]
+      },
+      "role": null,
+      "system": "db:customers"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Accounts"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 4
+      }
+     },
+     "value": "4"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 3
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 2
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 0
+         }
+        }
+       ]
+      }
+     },
+     "value": "2 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "signIn"
+   },
+   "name": "Sign in",
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  }
+ }
+}

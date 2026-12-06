@@ -1,0 +1,13 @@
+export { BrowserReplay, type BrowserReplayOptions } from './browser-replay';
+export type { GestureAbout } from './keyframe-capturer';
+export type { PageScripting } from './page-scripting';
+export type { FetchAsset, FetchedAsset } from './asset-refetcher';
+export { assetUrlsOf, mapAssetUrls, mapCssUrls, stylesheetUrlsOf, type MapAssetUrl } from './asset-urls';
+export { CONCEALED_VALUE, rrwebBundle } from './page-agent';
+export { MAX_INTERACTIVES, MAX_NAME_LENGTH } from './action-inventory';
+export { ELEMENT_BOX_SOURCE } from './element-box';
+export { DISABLED_SOURCE } from './disablement';
+export { ACCESSIBLE_TEXT_SOURCE } from './accessible-text';
+export { FILLS_PASSWORD_SOURCE, IS_PASSWORD_SOURCE } from './password-field';
+export { SharedNodeTable, restoreKeyframe, restoreSnapshot, type SharedNode, type SharedSnapshot } from './snapshot-sharing';
+export { STYLESHEET_REFERENCE, extractStylesheets, stylesheetReferencesOf, type StoreStylesheet } from './stylesheet-extraction';

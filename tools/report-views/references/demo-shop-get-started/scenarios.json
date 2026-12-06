@@ -1,0 +1,742 @@
+{
+ "features/place-order.feature:3|A signed-out customer cannot order": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Place an order",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /orders"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Place an order"
+     },
+     "sub": {
+      "route": "POST /orders"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [
+     {
+      "code": "401",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      },
+      {
+       "actor": false,
+       "text": " is not signed in"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      },
+      {
+       "actor": false,
+       "text": " orders 2 units of \"mug-blue\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      },
+      {
+       "actor": false,
+       "text": " receives 401"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "features/place-order.feature:8|A signed-in customer orders, and the stock is reserved": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Place an order",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /orders"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "201",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": "Read a product",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/products/mug-blue\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:readProduct-scenario-sku=mug-blue\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"price\\\":1290}\",\"responseBody\":{\"sku\":\"mug-blue\",\"price\":1290}}"
+        ],
+        "system": "catalog:readProduct",
+        "systemKey": "catalog"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.partner"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": "Reserve the stock of an order",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/reservations\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"<uuid>\\\",\\\"customer\\\":\\\"customer@shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reserveStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"outcome\\\":\\\"RESERVED\\\"}\",\"body\":{\"orderId\":\"<uuid>\",\"customer\":\"customer@shop.test\",\"sku\":\"mug-blue\",\"quantity\":2},\"responseBody\":{\"outcome\":\"RESERVED\"}}"
+        ],
+        "system": "inventory:reserveStock",
+        "systemKey": "inventory"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "inventory",
+      "title": "inventory",
+      "type": {
+       "key": "systemType.partner"
+      }
+     },
+     {
+      "family": "database",
+      "key": "db:shop.orders.created",
+      "kind": "tile",
+      "label": "orders.created",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"<uuid>\",\"customer\":\"customer@shop.test\",\"sku\":\"mug-blue\",\"quantity\":2,\"status\":\"CONFIRMED\",\"unit_price\":1290,\"visibility\":\"SHOWN\",\"packaging\":\"PLAIN\",\"idempotency_key\":null,\"placed_at\":{}}"
+        ],
+        "system": "db:shop.orders.created",
+        "systemKey": "db:shop.orders.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shop",
+      "title": "shop",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [
+     {
+      "label": "200",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/reservations\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"<uuid>\\\",\\\"customer\\\":\\\"customer@shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reserveStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"outcome\\\":\\\"RESERVED\\\"}\",\"body\":{\"orderId\":\"<uuid>\",\"customer\":\"customer@shop.test\",\"sku\":\"mug-blue\",\"quantity\":2},\"responseBody\":{\"outcome\":\"RESERVED\"}}"
+        ],
+        "system": "inventory:reserveStock",
+        "systemKey": "inventory"
+       }
+      ],
+      "system": "inventory",
+      "title": {
+       "key": "box.return.title"
+      },
+      "tone": "ok"
+     }
+    ],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Place an order"
+     },
+     "sub": {
+      "route": "POST /orders"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "partner",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "Read a product"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/products/mug-blue\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:readProduct-scenario-sku=mug-blue\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"price\\\":1290}\",\"responseBody\":{\"sku\":\"mug-blue\",\"price\":1290}}"
+        ],
+        "system": "catalog:readProduct",
+        "systemKey": "catalog"
+       }
+      ],
+      "state": "plain",
+      "system": "catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "201",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "partner",
+      "heading": {
+       "sub": "",
+       "title": "inventory"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Reserve the stock of an order"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/reservations\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"<uuid>\\\",\\\"customer\\\":\\\"customer@shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reserveStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"outcome\\\":\\\"RESERVED\\\"}\",\"body\":{\"orderId\":\"<uuid>\",\"customer\":\"customer@shop.test\",\"sku\":\"mug-blue\",\"quantity\":2},\"responseBody\":{\"outcome\":\"RESERVED\"}}"
+        ],
+        "system": "inventory:reserveStock",
+        "systemKey": "inventory"
+       }
+      ],
+      "state": "plain",
+      "system": "inventory"
+     },
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shop"
+      },
+      "key": "db:shop.orders.created",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "orders.created"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"<uuid>\",\"customer\":\"customer@shop.test\",\"sku\":\"mug-blue\",\"quantity\":2,\"status\":\"CONFIRMED\",\"unit_price\":1290,\"visibility\":\"SHOWN\",\"packaging\":\"PLAIN\",\"idempotency_key\":null,\"placed_at\":{}}"
+        ],
+        "system": "db:shop.orders.created",
+        "systemKey": "db:shop.orders.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shop"
+     }
+    ],
+    "returns": [
+     {
+      "down": false,
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/reservations\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"<uuid>\\\",\\\"customer\\\":\\\"customer@shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reserveStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"outcome\\\":\\\"RESERVED\\\"}\",\"body\":{\"orderId\":\"<uuid>\",\"customer\":\"customer@shop.test\",\"sku\":\"mug-blue\",\"quantity\":2},\"responseBody\":{\"outcome\":\"RESERVED\"}}"
+        ],
+        "system": "inventory:reserveStock",
+        "systemKey": "inventory"
+       }
+      ],
+      "status": 200,
+      "system": "inventory"
+     }
+    ],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalog sells \"mug-blue\" at 12.90"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalog:readProduct",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/products/mug-blue\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:readProduct-scenario-sku=mug-blue\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"price\\\":1290}\",\"responseBody\":{\"sku\":\"mug-blue\",\"price\":1290}}"
+         ],
+         "system": "catalog:readProduct",
+         "systemKey": "catalog"
+        }
+       ],
+       "sub": "readProduct",
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory can reserve the stock"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "inventory:reserveStock",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/reservations\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"<uuid>\\\",\\\"customer\\\":\\\"customer@shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reserveStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"outcome\\\":\\\"RESERVED\\\"}\",\"body\":{\"orderId\":\"<uuid>\",\"customer\":\"customer@shop.test\",\"sku\":\"mug-blue\",\"quantity\":2},\"responseBody\":{\"outcome\":\"RESERVED\"}}"
+         ],
+         "system": "inventory:reserveStock",
+         "systemKey": "inventory"
+        }
+       ],
+       "sub": "reserveStock",
+       "title": "inventory"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      },
+      {
+       "actor": false,
+       "text": " orders 2 units of \"mug-blue\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      },
+      {
+       "actor": false,
+       "text": " receives 201"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an order of 2 \"mug-blue\" is recorded as \"CONFIRMED\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:shop.orders.created",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"id\":\"<uuid>\",\"customer\":\"customer@shop.test\",\"sku\":\"mug-blue\",\"quantity\":2,\"status\":\"CONFIRMED\",\"unit_price\":1290,\"visibility\":\"SHOWN\",\"packaging\":\"PLAIN\",\"idempotency_key\":null,\"placed_at\":{}}"
+         ],
+         "system": "db:shop.orders.created",
+         "systemKey": "db:shop.orders.created"
+        }
+       ],
+       "sub": "orders.created",
+       "title": "shop"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory is asked to reserve 2 \"mug-blue\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "inventory:reserveStock",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/reservations\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"<uuid>\\\",\\\"customer\\\":\\\"customer@shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reserveStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"outcome\\\":\\\"RESERVED\\\"}\",\"body\":{\"orderId\":\"<uuid>\",\"customer\":\"customer@shop.test\",\"sku\":\"mug-blue\",\"quantity\":2},\"responseBody\":{\"outcome\":\"RESERVED\"}}"
+         ],
+         "system": "inventory:reserveStock",
+         "systemKey": "inventory"
+        }
+       ],
+       "sub": "reserveStock",
+       "title": "inventory"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ }
+}

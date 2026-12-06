@@ -1,0 +1,407 @@
+{
+ "closed": {
+  "domains": [
+   {
+    "count": 20,
+    "node": "d|accounts",
+    "open": false,
+    "title": "Accounts",
+    "useCases": null
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Customer",
+      "value": "customer"
+     },
+     {
+      "label": "Internal service",
+      "value": "internal service"
+     },
+     {
+      "label": "Support agent",
+      "value": "support agent"
+     },
+     {
+      "label": "Visitor",
+      "value": "visitor"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ },
+ "unfolded": {
+  "domains": [
+   {
+    "count": 20,
+    "node": "d|accounts",
+    "open": true,
+    "title": "Accounts",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Add a delivery address",
+      "node": "u|accounts|Add a delivery address",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "accounts/account-details.feature:21|The first delivery address becomes the default one",
+        "name": "The first delivery address becomes the default one",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "accounts/account-details.feature:26|An address with an invalid postal code is refused",
+        "name": "An address with an invalid postal code is refused",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Choose the default address",
+      "node": "u|accounts|Choose the default address",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "accounts/account-details.feature:31|A customer chooses another default address",
+        "name": "A customer chooses another default address",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 4,
+      "label": "Create an account",
+      "node": "u|accounts|Create an account",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "accounts/sign-up.feature:8|A visitor creates an account",
+        "name": "A visitor creates an account",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "accounts/sign-up.feature:14|An e-mail already used is refused",
+        "name": "An e-mail already used is refused",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "accounts/sign-up.feature:22|An e-mail that is not one is refused",
+        "name": "An e-mail that is not one is refused",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "accounts/sign-up.feature:27|A password that is too short is refused",
+        "name": "A password that is too short is refused",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Delete my account",
+      "node": "u|accounts|Delete my account",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "accounts/delete-account.feature:12|A customer deletes the account",
+        "name": "A customer deletes the account",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "accounts/delete-account.feature:18|A visitor cannot delete an account",
+        "name": "A visitor cannot delete an account",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Read a customer's account",
+      "node": "u|accounts|Read a customer's account",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "accounts/support-access.feature:12|Support reads the account of a customer",
+        "name": "Support reads the account of a customer",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "accounts/support-access.feature:18|A customer cannot read the account of another customer",
+        "name": "A customer cannot read the account of another customer",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 3,
+      "label": "Read a customer's default address",
+      "node": "u|accounts|Read a customer's default address",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "accounts/delivery-address.feature:11|A service allowed to read addresses gets the default address",
+        "name": "A service allowed to read addresses gets the default address",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "accounts/delivery-address.feature:18|A customer without a default address has none to give",
+        "name": "A customer without a default address has none to give",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "accounts/delivery-address.feature:23|A service not allowed to read addresses is refused",
+        "name": "A service not allowed to read addresses is refused",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Read my account",
+      "node": "u|accounts|Read my account",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "accounts/account-details.feature:11|A customer reads the account details",
+        "name": "A customer reads the account details",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "accounts/account-details.feature:16|A customer who is not signed in cannot read the account details",
+        "name": "A customer who is not signed in cannot read the account details",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 4,
+      "label": "Sign in",
+      "node": "u|accounts|Sign in",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "accounts/sign-in.feature:11|A customer signs in with the right password",
+        "name": "A customer signs in with the right password",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "accounts/sign-in.feature:16|A wrong password is refused",
+        "name": "A wrong password is refused",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "accounts/sign-in.feature:20|A locked account refuses even the right password",
+        "name": "A locked account refuses even the right password",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "accounts/sign-in.feature:26|A deleted account cannot sign in",
+        "name": "A deleted account cannot sign in",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Customer",
+      "value": "customer"
+     },
+     {
+      "label": "Internal service",
+      "value": "internal service"
+     },
+     {
+      "label": "Support agent",
+      "value": "support agent"
+     },
+     {
+      "label": "Visitor",
+      "value": "visitor"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ }
+}

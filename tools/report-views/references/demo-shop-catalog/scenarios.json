@@ -1,0 +1,6885 @@
+{
+ "catalog/browse.feature:11|A visitor browses a category": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Browse a category",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /categories/mugs/products"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 3,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-old\",\"name\":\"mug old\",\"category\":\"mugs\",\"price\":750,\"status\":\"WITHDRAWN\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Browse a category"
+     },
+     "sub": {
+      "route": "GET /categories/mugs/products"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 3,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-old\",\"name\":\"mug old\",\"category\":\"mugs\",\"price\":750,\"status\":\"WITHDRAWN\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-green\" as a draft at 9.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-old\" withdrawn at 7.50 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " browses the \"mugs\" category"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " is shown only \"mug-blue\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/browse.feature:16|A visitor reads a product on sale": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /products/mug-blue"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 3,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-old\",\"name\":\"mug old\",\"category\":\"mugs\",\"price\":750,\"status\":\"WITHDRAWN\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read a product"
+     },
+     "sub": {
+      "route": "GET /products/mug-blue"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 3,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-old\",\"name\":\"mug old\",\"category\":\"mugs\",\"price\":750,\"status\":\"WITHDRAWN\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-green\" as a draft at 9.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-old\" withdrawn at 7.50 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " reads the product \"mug-blue\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " is shown the price 12.90"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/browse.feature:21|A withdrawn product is not shown": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /products/mug-old"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "404",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 3,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-old\",\"name\":\"mug old\",\"category\":\"mugs\",\"price\":750,\"status\":\"WITHDRAWN\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read a product"
+     },
+     "sub": {
+      "route": "GET /products/mug-old"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 3,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-old\",\"name\":\"mug old\",\"category\":\"mugs\",\"price\":750,\"status\":\"WITHDRAWN\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "404",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-green\" as a draft at 9.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-old\" withdrawn at 7.50 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " reads the product \"mug-old\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 404"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/browse.feature:25|A visitor sees the photos and the description of a product": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /products/lamp-desk"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 4,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-old\",\"name\":\"mug old\",\"category\":\"mugs\",\"price\":750,\"status\":\"WITHDRAWN\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"lamp-desk\",\"name\":\"lamp desk\",\"category\":\"lamps\",\"price\":3900,\"status\":\"ON_SALE\",\"images\":[\"/lamp-1.webp\",\"/lamp-2.webp\"],\"description\":\"A warm light\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read a product"
+     },
+     "sub": {
+      "route": "GET /products/lamp-desk"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 4,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-old\",\"name\":\"mug old\",\"category\":\"mugs\",\"price\":750,\"status\":\"WITHDRAWN\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"lamp-desk\",\"name\":\"lamp desk\",\"category\":\"lamps\",\"price\":3900,\"status\":\"ON_SALE\",\"images\":[\"/lamp-1.webp\",\"/lamp-2.webp\"],\"description\":\"A warm light\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-green\" as a draft at 9.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-old\" withdrawn at 7.50 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"lamp-desk\" on sale at 39.00 in \"lamps\", with the photos \"/lamp-1.webp, /lamp-2.webp\" and the description \"A warm light\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " reads the product \"lamp-desk\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " is shown the photos \"/lamp-1.webp, /lamp-2.webp\", the first as the main one"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " is shown the description \"A warm light\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/manage-products.feature:11|A merchandiser creates a product": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Create a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /products"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "201",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "database",
+      "key": "db:catalog.products.created",
+      "kind": "tile",
+      "label": "products.created",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"Green mug\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"}"
+        ],
+        "system": "db:catalog.products.created",
+        "systemKey": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Merchandiser"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Create a product"
+     },
+     "sub": {
+      "route": "POST /products"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [
+     {
+      "code": "201",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "key": "db:catalog.products.created",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "products.created"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"Green mug\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"}"
+        ],
+        "system": "db:catalog.products.created",
+        "systemKey": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "merchandiser"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia is a "
+      },
+      {
+       "actor": true,
+       "text": "merchandiser"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia creates the product \"mug-green\" named \"Green mug\" in \"mugs\" at 9.90"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia receives 201"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the product \"mug-green\" is recorded as a draft at 9.90"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:catalog.products.created",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"Green mug\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"}"
+         ],
+         "system": "db:catalog.products.created",
+         "systemKey": "db:catalog.products.created"
+        }
+       ],
+       "sub": "products.created",
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/manage-products.feature:16|A SKU already used is refused": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Create a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /products"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "409",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no product is changed",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Merchandiser"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Create a product"
+     },
+     "sub": {
+      "route": "POST /products"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "409",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no product is changed",
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "merchandiser"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia is a "
+      },
+      {
+       "actor": true,
+       "text": "merchandiser"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia creates the product \"mug-blue\" named \"Another mug\" in \"mugs\" at 9.90"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia receives 409"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no product is changed"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:catalog",
+       "payloads": [],
+       "sub": null,
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/manage-products.feature:22|A merchandiser puts a draft on sale": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Put a product on sale",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /products/mug-green/publish"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "database",
+      "key": "db:catalog.products.updated",
+      "kind": "tile",
+      "label": "products.updated",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"},\"after\":{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"ON_SALE\"}}"
+        ],
+        "system": "db:catalog.products.updated",
+        "systemKey": "db:catalog.products.updated"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Merchandiser"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Put a product on sale"
+     },
+     "sub": {
+      "route": "POST /products/mug-green/publish"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "key": "db:catalog.products.updated",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "products.updated"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"},\"after\":{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"ON_SALE\"}}"
+        ],
+        "system": "db:catalog.products.updated",
+        "systemKey": "db:catalog.products.updated"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "merchandiser"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia is a "
+      },
+      {
+       "actor": true,
+       "text": "merchandiser"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-green\" as a draft at 9.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia puts \"mug-green\" on sale"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the product \"mug-green\" goes from \"DRAFT\" to \"ON_SALE\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:catalog.products.updated",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"before\":{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"DRAFT\"},\"after\":{\"_id\":\"<object id>\",\"sku\":\"mug-green\",\"name\":\"mug green\",\"category\":\"mugs\",\"price\":990,\"status\":\"ON_SALE\"}}"
+         ],
+         "system": "db:catalog.products.updated",
+         "systemKey": "db:catalog.products.updated"
+        }
+       ],
+       "sub": "products.updated",
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/manage-products.feature:28|A merchandiser changes a price": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Change the price of a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "PUT /products/mug-blue/price"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "event",
+      "kind": "tile",
+      "label": {
+       "key": "family.event"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"PriceChanged\",\"payload\":{\"sku\":\"mug-blue\",\"price\":1490,\"previousPrice\":1290}}"
+        ],
+        "system": "bus:catalog",
+        "systemKey": "bus:catalog"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "bus:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.event"
+      }
+     },
+     {
+      "family": "database",
+      "key": "db:catalog.products.updated",
+      "kind": "tile",
+      "label": "products.updated",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"},\"after\":{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1490,\"status\":\"ON_SALE\"}}"
+        ],
+        "system": "db:catalog.products.updated",
+        "systemKey": "db:catalog.products.updated"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     },
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": {
+       "key": "box.observedNotAsserted"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"price\":1490,\"previousPrice\":1290,\"changedAt\":<epoch>}"
+        ],
+        "system": "db:catalog.priceHistory",
+        "systemKey": "db:catalog.priceHistory"
+       }
+      ],
+      "state": "unasserted",
+      "sub": "priceHistory",
+      "system": "db:catalog.priceHistory",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Merchandiser"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Change the price of a product"
+     },
+     "sub": {
+      "route": "PUT /products/mug-blue/price"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Event"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"PriceChanged\",\"payload\":{\"sku\":\"mug-blue\",\"price\":1490,\"previousPrice\":1290}}"
+        ],
+        "system": "bus:catalog",
+        "systemKey": "bus:catalog"
+       }
+      ],
+      "state": "plain",
+      "system": "bus:catalog"
+     },
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "key": "db:catalog.products.updated",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "products.updated"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"},\"after\":{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1490,\"status\":\"ON_SALE\"}}"
+        ],
+        "system": "db:catalog.products.updated",
+        "systemKey": "db:catalog.products.updated"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     },
+     {
+      "family": "database",
+      "heading": {
+       "sub": "priceHistory",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.observedNotAsserted"
+      },
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"price\":1490,\"previousPrice\":1290,\"changedAt\":<epoch>}"
+        ],
+        "system": "db:catalog.priceHistory",
+        "systemKey": "db:catalog.priceHistory"
+       }
+      ],
+      "state": "unasserted",
+      "system": "db:catalog.priceHistory"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "merchandiser"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia is a "
+      },
+      {
+       "actor": true,
+       "text": "merchandiser"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia changes the price of \"mug-blue\" to 14.90"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the price of \"mug-blue\" goes from 12.90 to 14.90"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:catalog.products.updated",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"before\":{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"},\"after\":{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1490,\"status\":\"ON_SALE\"}}"
+         ],
+         "system": "db:catalog.products.updated",
+         "systemKey": "db:catalog.products.updated"
+        }
+       ],
+       "sub": "products.updated",
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "catalog announces that the price of \"mug-blue\" is now 14.90"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "bus:catalog",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"type\":\"PriceChanged\",\"payload\":{\"sku\":\"mug-blue\",\"price\":1490,\"previousPrice\":1290}}"
+         ],
+         "system": "bus:catalog",
+         "systemKey": "bus:catalog"
+        }
+       ],
+       "sub": null,
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/manage-products.feature:35|A price of zero is refused": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Change the price of a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "PUT /products/mug-blue/price"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no product is changed",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Merchandiser"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Change the price of a product"
+     },
+     "sub": {
+      "route": "PUT /products/mug-blue/price"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "400",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no product is changed",
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "merchandiser"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia is a "
+      },
+      {
+       "actor": true,
+       "text": "merchandiser"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia changes the price of \"mug-blue\" to 0"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia receives 400"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no product is changed"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:catalog",
+       "payloads": [],
+       "sub": null,
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/manage-products.feature:41|A customer cannot change a price": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Change the price of a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "PUT /products/mug-blue/price"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no product is changed",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Change the price of a product"
+     },
+     "sub": {
+      "route": "PUT /products/mug-blue/price"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "403",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no product is changed",
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia is a "
+      },
+      {
+       "actor": true,
+       "text": "merchandiser"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice changes the price of \"mug-blue\" to 1.00"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 403"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no product is changed"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:catalog",
+       "payloads": [],
+       "sub": null,
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/manage-products.feature:48|A merchandiser withdraws a product": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Withdraw a product from sale",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /products/mug-blue/withdraw"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "event",
+      "kind": "tile",
+      "label": {
+       "key": "family.event"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"ProductWithdrawn\",\"payload\":{\"sku\":\"mug-blue\"}}"
+        ],
+        "system": "bus:catalog",
+        "systemKey": "bus:catalog"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "bus:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.event"
+      }
+     },
+     {
+      "family": "database",
+      "key": "db:catalog.products.updated",
+      "kind": "tile",
+      "label": "products.updated",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"},\"after\":{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"WITHDRAWN\"}}"
+        ],
+        "system": "db:catalog.products.updated",
+        "systemKey": "db:catalog.products.updated"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Merchandiser"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Withdraw a product from sale"
+     },
+     "sub": {
+      "route": "POST /products/mug-blue/withdraw"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Event"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"ProductWithdrawn\",\"payload\":{\"sku\":\"mug-blue\"}}"
+        ],
+        "system": "bus:catalog",
+        "systemKey": "bus:catalog"
+       }
+      ],
+      "state": "plain",
+      "system": "bus:catalog"
+     },
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "key": "db:catalog.products.updated",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "products.updated"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"},\"after\":{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"WITHDRAWN\"}}"
+        ],
+        "system": "db:catalog.products.updated",
+        "systemKey": "db:catalog.products.updated"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "merchandiser"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia is a "
+      },
+      {
+       "actor": true,
+       "text": "merchandiser"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia withdraws \"mug-blue\" from sale"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the product \"mug-blue\" goes from \"ON_SALE\" to \"WITHDRAWN\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:catalog.products.updated",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"before\":{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"},\"after\":{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"WITHDRAWN\"}}"
+         ],
+         "system": "db:catalog.products.updated",
+         "systemKey": "db:catalog.products.updated"
+        }
+       ],
+       "sub": "products.updated",
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "catalog announces that \"mug-blue\" is withdrawn"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "bus:catalog",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"type\":\"ProductWithdrawn\",\"payload\":{\"sku\":\"mug-blue\"}}"
+         ],
+         "system": "bus:catalog",
+         "systemKey": "bus:catalog"
+        }
+       ],
+       "sub": null,
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/reviews.feature:10|A customer reviews a product": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Review a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /products/mug-blue/reviews"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "201",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     },
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": "Read the profile of the signed-in customer",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/customers/me\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:profiles:readProfile-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"name\\\":\\\"Alice Martin\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"},\"responseBody\":{\"name\":\"Alice Martin\"}}"
+        ],
+        "system": "customers:profiles:readProfile",
+        "systemKey": "customers:profiles"
+       }
+      ],
+      "state": "plain",
+      "sub": "profiles",
+      "system": "customers:profiles",
+      "title": "Customers",
+      "type": {
+       "key": "systemType.partner"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "database",
+      "key": "db:catalog.reviews.created",
+      "kind": "tile",
+      "label": "reviews.created",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"customer\":\"alice@demo-shop.test\",\"author\":\"Alice\",\"rating\":4,\"comment\":\"Sturdy\",\"postedAt\":\"2026-11-25\"}"
+        ],
+        "system": "db:catalog.reviews.created",
+        "systemKey": "db:catalog.reviews.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Review a product"
+     },
+     "sub": {
+      "route": "POST /products/mug-blue/reviews"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     },
+     {
+      "family": "partner",
+      "heading": {
+       "backend": "customers",
+       "sub": "profiles"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "Read the profile of the signed-in customer"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/customers/me\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:profiles:readProfile-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"name\\\":\\\"Alice Martin\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"},\"responseBody\":{\"name\":\"Alice Martin\"}}"
+        ],
+        "system": "customers:profiles:readProfile",
+        "systemKey": "customers:profiles"
+       }
+      ],
+      "state": "plain",
+      "system": "customers:profiles"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "201",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "key": "db:catalog.reviews.created",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "reviews.created"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"customer\":\"alice@demo-shop.test\",\"author\":\"Alice\",\"rating\":4,\"comment\":\"Sturdy\",\"postedAt\":\"2026-11-25\"}"
+        ],
+        "system": "db:catalog.reviews.created",
+        "systemKey": "db:catalog.reviews.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": true,
+       "text": "customer"
+      },
+      {
+       "actor": false,
+       "text": "s knows the "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      },
+      {
+       "actor": false,
+       "text": " as \"Alice Martin\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customers:profiles:readProfile",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/customers/me\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:profiles:readProfile-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"name\\\":\\\"Alice Martin\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"},\"responseBody\":{\"name\":\"Alice Martin\"}}"
+         ],
+         "system": "customers:profiles:readProfile",
+         "systemKey": "customers:profiles"
+        }
+       ],
+       "sub": "profiles",
+       "title": "Customers"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice rates \"mug-blue\" 4 stars, saying \"Sturdy\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 201"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a review of \"mug-blue\" by \"Alice\" giving 4 stars is recorded"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:catalog.reviews.created",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"customer\":\"alice@demo-shop.test\",\"author\":\"Alice\",\"rating\":4,\"comment\":\"Sturdy\",\"postedAt\":\"2026-11-25\"}"
+         ],
+         "system": "db:catalog.reviews.created",
+         "systemKey": "db:catalog.reviews.created"
+        }
+       ],
+       "sub": "reviews.created",
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/reviews.feature:17|A visitor reads the reviews of a product": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read the reviews of a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /products/mug-blue/reviews"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       },
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"customer\":\"carol@demo-shop.test\",\"author\":\"Carol\",\"rating\":4,\"comment\":\"Good handle\",\"postedAt\":\"2026-10-03\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"customer\":\"bob@demo-shop.test\",\"author\":\"Bob\",\"rating\":5,\"comment\":\"Lovely\",\"postedAt\":\"2026-10-01\"}"
+        ],
+        "system": "db:catalog.reviews / db:catalog.reviews.created",
+        "systemKey": "db:catalog.reviews",
+        "systemName": "db:catalog.reviews.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read the reviews of a product"
+     },
+     "sub": {
+      "route": "GET /products/mug-blue/reviews"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       },
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"customer\":\"carol@demo-shop.test\",\"author\":\"Carol\",\"rating\":4,\"comment\":\"Good handle\",\"postedAt\":\"2026-10-03\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"customer\":\"bob@demo-shop.test\",\"author\":\"Bob\",\"rating\":5,\"comment\":\"Lovely\",\"postedAt\":\"2026-10-01\"}"
+        ],
+        "system": "db:catalog.reviews / db:catalog.reviews.created",
+        "systemKey": "db:catalog.reviews",
+        "systemName": "db:catalog.reviews.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "\"mug-blue\" has these reviews:"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " reads the reviews of \"mug-blue\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " is shown 1 rating of 5 stars"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " is shown the review of \"Carol\" first"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/reviews.feature:27|The reviews of a product not on sale are not shown": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read the reviews of a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /products/mug-old/reviews"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "404",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-old\",\"name\":\"mug old\",\"category\":\"mugs\",\"price\":750,\"status\":\"WITHDRAWN\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read the reviews of a product"
+     },
+     "sub": {
+      "route": "GET /products/mug-old/reviews"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}",
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-old\",\"name\":\"mug old\",\"category\":\"mugs\",\"price\":750,\"status\":\"WITHDRAWN\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "404",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-old\" withdrawn at 7.50 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " reads the reviews of \"mug-old\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 404"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/reviews.feature:32|A visitor cannot review a product": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Review a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /products/mug-blue/reviews"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no review is recorded",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Review a product"
+     },
+     "sub": {
+      "route": "POST /products/mug-blue/reviews"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "401",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no review is recorded",
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " rates \"mug-blue\" 4 stars, saying \"Sturdy\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 401"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no review is recorded"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:catalog",
+       "payloads": [],
+       "sub": null,
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/reviews.feature:37|A merchandiser cannot review a product": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Review a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /products/mug-blue/reviews"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no review is recorded",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Merchandiser"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Review a product"
+     },
+     "sub": {
+      "route": "POST /products/mug-blue/reviews"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "403",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no review is recorded",
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "merchandiser"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia is a "
+      },
+      {
+       "actor": true,
+       "text": "merchandiser"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia rates \"mug-blue\" 5 stars, saying \"Best seller\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Mia receives 403"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no review is recorded"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:catalog",
+       "payloads": [],
+       "sub": null,
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/reviews.feature:43|A rating outside one to five stars is refused": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Review a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /products/mug-blue/reviews"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no review is recorded",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Review a product"
+     },
+     "sub": {
+      "route": "POST /products/mug-blue/reviews"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "400",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no review is recorded",
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice rates \"mug-blue\" 6 stars, saying \"Wow\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 400"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no review is recorded"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:catalog",
+       "payloads": [],
+       "sub": null,
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/reviews.feature:49|A customer whose account no longer exists cannot review": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Review a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /products/mug-blue/reviews"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     },
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": "Read the profile of the signed-in customer",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/customers/me\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:profiles:readProfile-scenario\"},\"responseStatus\":401,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}"
+        ],
+        "system": "customers:profiles:readProfile",
+        "systemKey": "customers:profiles"
+       }
+      ],
+      "state": "plain",
+      "sub": "profiles",
+      "system": "customers:profiles",
+      "title": "Customers",
+      "type": {
+       "key": "systemType.partner"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no review is recorded",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Review a product"
+     },
+     "sub": {
+      "route": "POST /products/mug-blue/reviews"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     },
+     {
+      "family": "partner",
+      "heading": {
+       "backend": "customers",
+       "sub": "profiles"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "Read the profile of the signed-in customer"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/customers/me\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:profiles:readProfile-scenario\"},\"responseStatus\":401,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}"
+        ],
+        "system": "customers:profiles:readProfile",
+        "systemKey": "customers:profiles"
+       }
+      ],
+      "state": "plain",
+      "system": "customers:profiles"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "401",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no review is recorded",
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      },
+      {
+       "actor": false,
+       "text": "'s account no longer exists"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customers:profiles:readProfile",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/customers/me\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:profiles:readProfile-scenario\"},\"responseStatus\":401,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}"
+         ],
+         "system": "customers:profiles:readProfile",
+         "systemKey": "customers:profiles"
+        }
+       ],
+       "sub": "profiles",
+       "title": "Customers"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice rates \"mug-blue\" 4 stars, saying \"Sturdy\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 401"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no review is recorded"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:catalog",
+       "payloads": [],
+       "sub": null,
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "catalog/reviews.feature:56|No review is recorded while customers is unavailable": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Review a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /products/mug-blue/reviews"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "503",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "catalogDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog",
+      "type": {
+       "key": "systemType.base"
+      }
+     },
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": {
+       "key": "box.down"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/customers/me\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:profiles:readProfile-scenario\"},\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}"
+        ],
+        "system": "customers:profiles:readProfile",
+        "systemKey": "customers:profiles"
+       }
+      ],
+      "state": "down",
+      "sub": "profiles",
+      "system": "customers:profiles",
+      "title": "Customers",
+      "type": {
+       "key": "systemType.partner"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no review is recorded",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Review a product"
+     },
+     "sub": {
+      "route": "POST /products/mug-blue/reviews"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "catalogDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"name\":\"mug blue\",\"category\":\"mugs\",\"price\":1290,\"status\":\"ON_SALE\"}"
+        ],
+        "system": "db:catalog.products / db:catalog.products.created",
+        "systemKey": "db:catalog.products",
+        "systemName": "db:catalog.products.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:catalog"
+     },
+     {
+      "family": "partner",
+      "heading": {
+       "backend": "customers",
+       "sub": "profiles"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.down"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/customers/me\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:profiles:readProfile-scenario\"},\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}"
+        ],
+        "system": "customers:profiles:readProfile",
+        "systemKey": "customers:profiles"
+       }
+      ],
+      "state": "down",
+      "system": "customers:profiles"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "503",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no review is recorded",
+      "system": "db:catalog"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalogue holds \"mug-blue\" on sale at 12.90 in \"mugs\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalogDb",
+       "payloads": [],
+       "sub": null,
+       "title": "catalogDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": true,
+       "text": "customer"
+      },
+      {
+       "actor": false,
+       "text": "s is unavailable"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customers:profiles:readProfile",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/customers/me\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:profiles:readProfile-scenario\"},\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}"
+         ],
+         "system": "customers:profiles:readProfile",
+         "systemKey": "customers:profiles"
+        }
+       ],
+       "sub": "profiles",
+       "title": "Customers"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice rates \"mug-blue\" 4 stars, saying \"Sturdy\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 503"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no review is recorded"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:catalog",
+       "payloads": [],
+       "sub": null,
+       "title": "catalog"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ }
+}

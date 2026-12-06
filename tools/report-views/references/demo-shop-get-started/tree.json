@@ -1,0 +1,122 @@
+{
+ "closed": {
+  "domains": [
+   {
+    "count": 2,
+    "node": "d|get-started",
+    "open": false,
+    "title": "Get started",
+    "useCases": null
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Customer",
+      "value": "customer"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ },
+ "unfolded": {
+  "domains": [
+   {
+    "count": 2,
+    "node": "d|get-started",
+    "open": true,
+    "title": "Get started",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Place an order",
+      "node": "u|get-started|Place an order",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "features/place-order.feature:3|A signed-out customer cannot order",
+        "name": "A signed-out customer cannot order",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "features/place-order.feature:8|A signed-in customer orders, and the stock is reserved",
+        "name": "A signed-in customer orders, and the stock is reserved",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Customer",
+      "value": "customer"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ }
+}

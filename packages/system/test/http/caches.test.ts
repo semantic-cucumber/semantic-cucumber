@@ -1,0 +1,73 @@
+import { describe, expect, it } from 'vitest';
+import { forgetCaches } from '../../src/http/caches';
+import type { HttpClient } from '../../src/http/http-client';
+import { WiremockDriver } from '../../src/http/wiremock.driver';
+
+function fakeWiremock() {
+  const posted: string[] = [];
+  const updated: string[] = [];
+  const deleted: string[] = [];
+
+  const client: HttpClient = {
+    async getJson<T>(): Promise<T> {
+      return { mappings: [] } as T;
+    },
+    async postJson<T>(path: string): Promise<T> {
+      posted.push(path);
+      return { id: `posé-${posted.length}` } as T;
+    },
+    async putJson<T>(path: string): Promise<T> {
+      updated.push(path);
+      return undefined as T;
+    },
+    async deleteJson<T>(path: string): Promise<T> {
+      deleted.push(path);
+      return undefined as T;
+    },
+    async putText(): Promise<void> {},
+  };
+
+  return { driver: new WiremockDriver(client), posted, updated, deleted };
+}
+
+const stub = {
+  name: 'orders:readOrder-scenario',
+  match: { method: 'GET', path: '/orders/:orderId' },
+  response: { status: 200 },
+};
+
+describe('what the library remembers for itself', () => {
+  // The project wipes its dynamic mappings between scenarios: a remembered id then points to nothing, and it is the
+  // library's job to forget it, not the project's.
+  it('forgets itself without the project asking', async () => {
+    const { driver, posted, updated } = fakeWiremock();
+
+    await driver.stub(stub);
+    await forgetCaches();
+    await driver.stub(stub);
+
+    expect(posted).toHaveLength(2);
+    expect(updated).toHaveLength(0);
+  });
+
+  // The library owns the lifecycle of the stubs it sets: it removes them from the server by id between scenarios,
+  // so the project no longer writes a blunt `deleteDynamicMappings()`.
+  it('deletes the stubs it set from the server', async () => {
+    const { driver, deleted } = fakeWiremock();
+
+    await driver.stub(stub);
+    await forgetCaches();
+
+    expect(deleted).toEqual(['/__admin/mappings/posé-1']);
+  });
+
+  // Re-fetching the background ids every scenario would cost a full mapping list per stub: deliberately narrower
+  // than `forget()`.
+  it('leaves the background ids alone', async () => {
+    const { driver } = fakeWiremock();
+
+    await expect(driver.recorded('inventory-reserve-stock')).rejects.toThrowError(
+      /No mock named/,
+    );
+  });
+});

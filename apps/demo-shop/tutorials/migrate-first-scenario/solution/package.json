@@ -1,0 +1,18 @@
+{
+  "name": "shop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:integration": "NODE_OPTIONS='--import tsx' cucumber-js --format @semantic-cucumber/cucumber/execution-report:reports/.semantic-report.stream --format-options \"{\\\"root\\\":\\\"test/integration\\\",\\\"run\\\":\\\"reports/semantic-exec.json\\\",\\\"out\\\":\\\"reports/semantic-report.html\\\"}\"",
+    "test:integration:semantic": "npm run test:integration -- --tags @semantic --format-options \"{\\\"run\\\":\\\"reports/semantic/semantic-exec.json\\\",\\\"out\\\":\\\"reports/semantic/semantic-report.html\\\"}\""
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "11.3.0",
+    "@semantic-cucumber/cucumber": "*",
+    "@semantic-cucumber/system": "*",
+    "@types/node": "^22.10.0",
+    "mysql2": "^3.11.0",
+    "tsx": "^4.23.13",
+    "typescript": "5.5.4"
+  }
+}

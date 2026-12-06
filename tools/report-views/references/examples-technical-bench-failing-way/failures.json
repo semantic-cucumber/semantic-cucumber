@@ -1,0 +1,30 @@
+{
+ "groups": [
+  {
+   "domain": "Http",
+   "rows": [
+    {
+     "href": "#tab=explorer&explore=scenario&scenario=http%2Fa-way-failing-on-purpose.feature%3A7&way=a+lost+query%2C+failing+on+purpose",
+     "message": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'0' !== '2'\n\n    + expected - actual\n\n    -0\n    +2",
+     "name": "The echo of a query read by one of its ways (via a lost query, failing on purpose)",
+     "open": {
+      "key": "failures.open"
+     },
+     "place": "features/http/a-way-failing-on-purpose.feature:7",
+     "status": null,
+     "step": "the service received from Ada the query parameter \"page\" set to \"2\""
+    }
+   ]
+  }
+ ],
+ "lede": {
+  "key": "failures.lede"
+ },
+ "title": {
+  "key": "failures.title",
+  "params": {
+   "count": 1,
+   "total": 1
+  }
+ }
+}

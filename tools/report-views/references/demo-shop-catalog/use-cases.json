@@ -1,0 +1,1893 @@
+{
+ "list": {
+  "actors": {
+   "byEvent": null,
+   "groups": [
+    {
+     "actors": [
+      {
+       "actor": "customer",
+       "checked": false,
+       "count": 2,
+       "name": "Customer"
+      },
+      {
+       "actor": "merchandiser",
+       "checked": false,
+       "count": 5,
+       "name": "Merchandiser"
+      },
+      {
+       "actor": "visitor",
+       "checked": false,
+       "count": 4,
+       "name": "Visitor"
+      }
+     ],
+     "check": "none",
+     "label": {
+      "key": "explore.segment.people"
+     },
+     "segment": "human"
+    }
+   ],
+   "label": {
+    "key": "explore.facet.all"
+   }
+  },
+  "apis": {
+   "label": {
+    "key": "explore.facet.allFeminine"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.allFeminine"
+     },
+     "on": true,
+     "value": ""
+    },
+    {
+     "label": "customers:profiles",
+     "on": false,
+     "value": "customers:profiles"
+    }
+   ]
+  },
+  "count": {
+   "key": "explore.actionsFound",
+   "params": {
+    "count": 8
+   }
+  },
+  "domains": {
+   "label": {
+    "key": "explore.facet.all"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.all"
+     },
+     "on": true,
+     "value": ""
+    },
+    {
+     "label": "Catalog",
+     "on": false,
+     "value": "catalog"
+    }
+   ]
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "visitor"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Browse a category",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "browseCategory"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer",
+         "merchandiser"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": true,
+        "text": {
+         "key": "family.event"
+        },
+        "title": {
+         "key": "family.event"
+        },
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 3
+        }
+       },
+       "value": 3
+      },
+      "name": "Change the price of a product",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       },
+       {
+        "code": "400",
+        "tone": "caution"
+       },
+       {
+        "code": "403",
+        "tone": "caution"
+       }
+      ],
+      "sub": "changePrice"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "merchandiser"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Create a product",
+      "outcomes": [
+       {
+        "code": "201",
+        "tone": "ok"
+       },
+       {
+        "code": "409",
+        "tone": "caution"
+       }
+      ],
+      "sub": "createProduct"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "merchandiser"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Put a product on sale",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "putOnSale"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "visitor"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 3
+        }
+       },
+       "value": 3
+      },
+      "name": "Read a product",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       },
+       {
+        "code": "404",
+        "tone": "caution"
+       }
+      ],
+      "sub": "readProduct"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "visitor"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Read the reviews of a product",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       },
+       {
+        "code": "404",
+        "tone": "caution"
+       }
+      ],
+      "sub": "readReviews"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer",
+         "merchandiser",
+         "visitor"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 6
+        }
+       },
+       "value": 6
+      },
+      "name": "Review a product",
+      "outcomes": [
+       {
+        "code": "201",
+        "tone": "ok"
+       },
+       {
+        "code": "400",
+        "tone": "caution"
+       },
+       {
+        "code": "401",
+        "tone": "caution"
+       },
+       {
+        "code": "403",
+        "tone": "caution"
+       },
+       {
+        "code": "503",
+        "tone": "caution"
+       }
+      ],
+      "sub": "reviewProduct"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "merchandiser"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": true,
+        "text": {
+         "key": "family.event"
+        },
+        "title": {
+         "key": "family.event"
+        },
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Withdraw a product from sale",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "withdrawProduct"
+     }
+    ],
+    "count": {
+     "key": "common.actions",
+     "params": {
+      "count": 8
+     }
+    },
+    "title": "Catalog"
+   }
+  ],
+  "withoutUseCase": null
+ },
+ "sheets": {
+  "Browse a category · catalog": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalogDb"
+       ]
+      },
+      "role": null,
+      "system": "db:catalog"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Catalog"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "1 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "browseCategory"
+   },
+   "name": "Browse a category",
+   "rights": [
+    {
+     "actor": "visitor",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Change the price of a product · catalog": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.badRequest"
+     },
+     "outcomes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalogEvents"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "bus:catalog"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalogDb"
+       ]
+      },
+      "role": null,
+      "system": "db:catalog"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [
+    {
+     "family": "event",
+     "generic": true,
+     "label": {
+      "key": "family.event"
+     },
+     "nature": {
+      "key": "family.event"
+     },
+     "system": "bus:catalog"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Catalog"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": "3"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "2 / 4"
+    }
+   ],
+   "genericNote": {
+    "key": "action.genericNote"
+   },
+   "meta": {
+    "constant": "changePrice"
+   },
+   "name": "Change the price of a product",
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "🔒",
+     "mark": "forbidden",
+     "said": {
+      "key": "grant.forbidden"
+     }
+    },
+    {
+     "actor": "merchandiser",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Create a product · catalog": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "201",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.conflict"
+     },
+     "outcomes": [
+      {
+       "code": "409",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalogDb"
+       ]
+      },
+      "role": null,
+      "system": "db:catalog"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Catalog"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 1
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 2
+         }
+        }
+       ]
+      }
+     },
+     "value": "1 / 3"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "createProduct"
+   },
+   "name": "Create a product",
+   "rights": [
+    {
+     "actor": "merchandiser",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Put a product on sale · catalog": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalogDb"
+       ]
+      },
+      "role": null,
+      "system": "db:catalog"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Catalog"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 4"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "putOnSale"
+   },
+   "name": "Put a product on sale",
+   "rights": [
+    {
+     "actor": "merchandiser",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Read a product · catalog": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "2",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [
+      {
+       "code": "404",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalogDb"
+       ]
+      },
+      "role": null,
+      "system": "db:catalog"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Catalog"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": "3"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 2
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 0
+         }
+        }
+       ]
+      }
+     },
+     "value": "2 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "readProduct"
+   },
+   "name": "Read a product",
+   "rights": [
+    {
+     "actor": "visitor",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Read the reviews of a product · catalog": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [
+      {
+       "code": "404",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalogDb"
+       ]
+      },
+      "role": null,
+      "system": "db:catalog"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Catalog"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 2
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 0
+         }
+        }
+       ]
+      }
+     },
+     "value": "2 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "readReviews"
+   },
+   "name": "Read the reviews of a product",
+   "rights": [
+    {
+     "actor": "visitor",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Review a product · catalog": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "201",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "2",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.badRequest"
+     },
+     "outcomes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.serverError"
+     },
+     "outcomes": [
+      {
+       "code": "503",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.failureTested"
+       },
+       "tone": "ok"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "customers.readProfile"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "customers:profiles"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalogDb"
+       ]
+      },
+      "role": null,
+      "system": "db:catalog"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 1,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Catalog"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 6
+      }
+     },
+     "value": "6"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "3 / 4"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "reviewProduct"
+   },
+   "name": "Review a product",
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    },
+    {
+     "actor": "merchandiser",
+     "glyph": "🔒",
+     "mark": "forbidden",
+     "said": {
+      "key": "grant.forbidden"
+     }
+    },
+    {
+     "actor": "visitor",
+     "glyph": "🔑",
+     "mark": "unauthenticated",
+     "said": {
+      "key": "grant.unauthenticated"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Withdraw a product from sale · catalog": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalogEvents"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "bus:catalog"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalogDb"
+       ]
+      },
+      "role": null,
+      "system": "db:catalog"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [
+    {
+     "family": "event",
+     "generic": true,
+     "label": {
+      "key": "family.event"
+     },
+     "nature": {
+      "key": "family.event"
+     },
+     "system": "bus:catalog"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Catalog"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 4"
+    }
+   ],
+   "genericNote": {
+    "key": "action.genericNote"
+   },
+   "meta": {
+    "constant": "withdrawProduct"
+   },
+   "name": "Withdraw a product from sale",
+   "rights": [
+    {
+     "actor": "merchandiser",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  }
+ }
+}

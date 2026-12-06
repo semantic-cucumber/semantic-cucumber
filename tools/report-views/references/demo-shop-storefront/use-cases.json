@@ -1,0 +1,4203 @@
+{
+ "list": {
+  "actors": {
+   "byEvent": {
+    "checked": false,
+    "count": 2,
+    "label": {
+     "key": "explore.facet.triggeredByEvent"
+    }
+   },
+   "groups": [
+    {
+     "actors": [
+      {
+       "actor": "customer",
+       "checked": false,
+       "count": 18,
+       "name": "Customer"
+      },
+      {
+       "actor": "visitor",
+       "checked": false,
+       "count": 4,
+       "name": "Visitor"
+      }
+     ],
+     "check": "none",
+     "label": {
+      "key": "explore.segment.people"
+     },
+     "segment": "human"
+    }
+   ],
+   "label": {
+    "key": "explore.facet.all"
+   }
+  },
+  "apis": {
+   "label": {
+    "key": "explore.facet.allFeminine"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.allFeminine"
+     },
+     "on": true,
+     "value": ""
+    },
+    {
+     "label": "catalog",
+     "on": false,
+     "value": "catalog"
+    },
+    {
+     "label": "customers",
+     "on": false,
+     "value": "customers"
+    },
+    {
+     "label": "inventory",
+     "on": false,
+     "value": "inventory"
+    },
+    {
+     "label": "notifications",
+     "on": false,
+     "value": "notifications"
+    },
+    {
+     "label": "orders",
+     "on": false,
+     "value": "orders"
+    },
+    {
+     "label": "shipping",
+     "on": false,
+     "value": "shipping"
+    }
+   ]
+  },
+  "count": {
+   "key": "explore.actionsFound",
+   "params": {
+    "count": 22
+   }
+  },
+  "domains": {
+   "label": {
+    "key": "explore.facet.all"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.all"
+     },
+     "on": true,
+     "value": ""
+    },
+    {
+     "label": "Account",
+     "on": false,
+     "value": "account"
+    },
+    {
+     "label": "Cart",
+     "on": false,
+     "value": "cart"
+    },
+    {
+     "label": "Catalog",
+     "on": false,
+     "value": "catalog"
+    },
+    {
+     "label": "Catalog management",
+     "on": false,
+     "value": "catalog-management"
+    },
+    {
+     "label": "Orders",
+     "on": false,
+     "value": "orders"
+    }
+   ]
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "customers",
+        "title": "Add an address",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Add an address",
+      "outcomes": [],
+      "sub": "addAddress"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "customers",
+        "title": "Close my account",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Close the account",
+      "outcomes": [],
+      "sub": "closeAccount"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "customers",
+        "title": "Choose the default address",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Make an address the default",
+      "outcomes": [],
+      "sub": "makeDefaultAddress"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "visitor"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "customers",
+        "title": "Sign in",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Sign in",
+      "outcomes": [],
+      "sub": "signIn"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Sign out",
+      "outcomes": [],
+      "sub": "signOut"
+     }
+    ],
+    "count": {
+     "key": "common.actions",
+     "params": {
+      "count": 5
+     }
+    },
+    "title": "Account"
+   },
+   {
+    "cards": [
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer",
+         "visitor"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 3
+        }
+       },
+       "value": 3
+      },
+      "name": "Add a product to the cart",
+      "outcomes": [],
+      "sub": "addToCart"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Increase the quantity of a line",
+      "outcomes": [],
+      "sub": "increaseQuantity"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Put a line set aside back in the cart",
+      "outcomes": [],
+      "sub": "putBackInCart"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Remove a line from the cart",
+      "outcomes": [],
+      "sub": "removeFromCart"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Set a line aside for later",
+      "outcomes": [],
+      "sub": "setAsideForLater"
+     }
+    ],
+    "count": {
+     "key": "common.actions",
+     "params": {
+      "count": 5
+     }
+    },
+    "title": "Cart"
+   },
+   {
+    "cards": [
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer",
+         "visitor"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "notifications",
+        "title": "Ask to be told when a product is back in stock",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 4
+        }
+       },
+       "value": 4
+      },
+      "name": "Ask to be told when a product is back",
+      "outcomes": [],
+      "sub": "askToBeToldWhenBack"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "visitor"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "notifications",
+        "title": {
+         "as": "dots",
+         "list": [
+          "Ask to be told when a product is back in stock",
+          "Cancel a back-in-stock alert"
+         ]
+        },
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Cancel a stock alert",
+      "outcomes": [],
+      "sub": "cancelStockAlert"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "catalog",
+        "title": "Review a product",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 4
+        }
+       },
+       "value": 4
+      },
+      "name": "Post a review of a product",
+      "outcomes": [],
+      "sub": "postReview"
+     }
+    ],
+    "count": {
+     "key": "common.actions",
+     "params": {
+      "count": 3
+     }
+    },
+    "title": "Catalog"
+   },
+   {
+    "cards": [
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "catalog",
+        "title": "Reprice a product",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Change the price of a product",
+      "outcomes": [],
+      "sub": "changePrice"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "catalog",
+        "title": {
+         "as": "dots",
+         "list": [
+          "Publish a product",
+          "Record a product"
+         ]
+        },
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Put a new product on sale",
+      "outcomes": [],
+      "sub": "putNewProductOnSale"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "catalog",
+        "title": "Record a product",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Record a new product as a draft",
+      "outcomes": [],
+      "sub": "createProduct"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "catalog",
+        "title": "Withdraw a product",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Take a product off sale",
+      "outcomes": [],
+      "sub": "takeOffSale"
+     }
+    ],
+    "count": {
+     "key": "common.actions",
+     "params": {
+      "count": 4
+     }
+    },
+    "title": "Catalog management"
+   },
+   {
+    "cards": [
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "orders",
+        "title": "Cancel an order",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 3
+        }
+       },
+       "value": 3
+      },
+      "name": "Cancel an order",
+      "outcomes": [],
+      "sub": "cancelOrder"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Hide an order from the history",
+      "outcomes": [],
+      "sub": "hideOrder"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "orders",
+        "title": "Place an order",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 6
+        }
+       },
+       "value": 6
+      },
+      "name": "Place the order in the cart",
+      "outcomes": [],
+      "sub": "placeOrder"
+     },
+     {
+      "actors": null,
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Show the customer the parcel left",
+      "outcomes": [],
+      "sub": "showParcelLeft"
+     },
+     {
+      "actors": null,
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Show the customer the parcel was delivered",
+      "outcomes": [],
+      "sub": "showParcelDelivered"
+     }
+    ],
+    "count": {
+     "key": "common.actions",
+     "params": {
+      "count": 5
+     }
+    },
+    "title": "Orders"
+   }
+  ],
+  "withoutUseCase": null
+ },
+ "sheets": {
+  "Add a product to the cart · cart": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "3",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.outage"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalog.productBySku",
+        "catalog.productsInCategory"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "catalog"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Cart"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": "3"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Add a product to the cart",
+   "played": [
+    {
+     "key": "cart/cart.feature:9|A product added from the catalog is kept in the browser",
+     "scenario": "A product added from the catalog is kept in the browser"
+    },
+    {
+     "key": "catalog/photos.feature:29|The cart keeps the photo of what was put in",
+     "scenario": "The cart keeps the photo of what was put in"
+    },
+    {
+     "key": "catalog/product.feature:27|Adding a product shows a toast that then goes away",
+     "scenario": "Adding a product shows a toast that then goes away"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    },
+    {
+     "actor": "visitor",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/products",
+       "/products/:sku"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Add an address · account": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.outage"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "customers.addAddress",
+        "customers.myProfile"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "customers"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Add an address",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "customers"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Account"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 3"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Add an address",
+   "played": [
+    {
+     "key": "account/addresses.feature:20|Adding an address, validated with Enter",
+     "scenario": "Adding an address, validated with Enter"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/account"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Ask to be told when a product is back · catalog": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "3",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.outage"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalog.productBySku"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "catalog"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "inventory.stockLevels"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "inventory"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.failureTested"
+       },
+       "tone": "ok"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "notifications.createStockAlert"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "notifications"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.partlyTested"
+      },
+      "tone": "amb"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 1,
+       "total": 3
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Ask to be told when a product is back in stock",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "notifications"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Catalog"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 4
+      }
+     },
+     "value": "4"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "2 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "1 / 3"
+    }
+   ],
+   "genericNote": null,
+   "name": "Ask to be told when a product is back",
+   "played": [
+    {
+     "key": "catalog/stock.feature:30|A visitor leaves their e-mail to be told",
+     "scenario": "A visitor leaves their e-mail to be told"
+    },
+    {
+     "key": "catalog/stock.feature:38|A signed-in customer finds their e-mail already there, and may ask for the deals too",
+     "scenario": "A signed-in customer finds their e-mail already there, and may ask for the deals too"
+    },
+    {
+     "key": "catalog/stock.feature:58|An address that is not one is refused before anything is sent",
+     "scenario": "An address that is not one is refused before anything is sent"
+    },
+    {
+     "key": "catalog/stock.feature:65|An alert that cannot be set says so, and can be set again",
+     "scenario": "An alert that cannot be set says so, and can be set again"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    },
+    {
+     "actor": "visitor",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/products/:sku"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Cancel a stock alert · catalog": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.outage"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalog.productBySku"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "catalog"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "inventory.stockLevels"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "inventory"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "notifications.cancelStockAlert",
+        "notifications.createStockAlert"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "notifications"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 3
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Ask to be told when a product is back in stock",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "notifications"
+    },
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Cancel a back-in-stock alert",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "notifications"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Catalog"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 3"
+    }
+   ],
+   "genericNote": null,
+   "name": "Cancel a stock alert",
+   "played": [
+    {
+     "key": "catalog/stock.feature:48|Cancelling the alert offers to set it again",
+     "scenario": "Cancelling the alert offers to set it again"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "visitor",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/products/:sku"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Cancel an order · orders": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.outage"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.businessRefusal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.failureTested"
+       },
+       "tone": "ok"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "orders.cancelOrder",
+        "orders.orderById"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "orders"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "shipping.shipmentOfOrder"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "shipping"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.partlyTested"
+      },
+      "tone": "amb"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 1,
+       "total": 2
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Cancel an order",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "orders"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Orders"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": "3"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "2 / 3"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "1 / 2"
+    }
+   ],
+   "genericNote": null,
+   "name": "Cancel an order",
+   "played": [
+    {
+     "key": "orders/cancel.feature:16|A confirmed cancellation cancels the order",
+     "scenario": "A confirmed cancellation cancels the order"
+    },
+    {
+     "key": "orders/cancel.feature:23|An order that can no longer be cancelled is refused",
+     "scenario": "An order that can no longer be cancelled is refused"
+    },
+    {
+     "key": "orders/cancel.feature:31|A cancellation that fails leaves the order as it was",
+     "scenario": "A cancellation that fails leaves the order as it was"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/orders/:orderId"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Change the price of a product · catalog-management": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.outage"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalog.productsInCategory",
+        "catalog.repriceProduct"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "catalog"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Reprice a product",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "catalog"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Catalog management"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 4"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Change the price of a product",
+   "played": [
+    {
+     "key": "catalog-management/board.feature:35|Changing a price replaces the one shown",
+     "scenario": "Changing a price replaces the one shown"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/admin"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Close the account · account": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.outage"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "customers.closeAccount"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "customers"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Close my account",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "customers"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Account"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 3"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Close the account",
+   "played": [
+    {
+     "key": "account/close-account.feature:11|A confirmed closing deletes the account and signs out",
+     "scenario": "A confirmed closing deletes the account and signs out"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/account"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Hide an order from the history · orders": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.outage"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "orders.hideOrder",
+        "orders.myOrders"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "orders"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Orders"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 3"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Hide an order from the history",
+   "played": [
+    {
+     "key": "orders/history.feature:20|Hiding an order removes it from the history",
+     "scenario": "Hiding an order removes it from the history"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/orders"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Increase the quantity of a line · cart": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "shopStorage"
+       ]
+      },
+      "role": null,
+      "system": "storage:shop"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Cart"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    }
+   ],
+   "genericNote": null,
+   "name": "Increase the quantity of a line",
+   "played": [
+    {
+     "key": "cart/cart.feature:23|Increasing a quantity updates the totals",
+     "scenario": "Increasing a quantity updates the totals"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/cart"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Make an address the default · account": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.outage"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "customers.makeDefaultAddress",
+        "customers.myProfile"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "customers"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Choose the default address",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "customers"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Account"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 3"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Make an address the default",
+   "played": [
+    {
+     "key": "account/addresses.feature:30|Another address becomes the default",
+     "scenario": "Another address becomes the default"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/account"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Place the order in the cart · orders": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "4",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.outage"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.businessRefusal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "customers.myProfile"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "customers"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.failureTested"
+       },
+       "tone": "ok"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "orders.orderById",
+        "orders.placeOrder"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "orders"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "shipping.shipmentOfOrder"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "shipping"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "shopStorage"
+       ]
+      },
+      "role": null,
+      "system": "storage:shop"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.partlyTested"
+      },
+      "tone": "amb"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 1,
+       "total": 3
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Place an order",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "orders"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Orders"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 6
+      }
+     },
+     "value": "6"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "2 / 3"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "1 / 3"
+    }
+   ],
+   "genericNote": null,
+   "name": "Place the order in the cart",
+   "played": [
+    {
+     "key": "cart/gift.feature:28|Each order placed says it is to be gift-wrapped",
+     "scenario": "Each order placed says it is to be gift-wrapped"
+    },
+    {
+     "key": "cart/gift.feature:37|An order without gift wrapping says nothing of it",
+     "scenario": "An order without gift wrapping says nothing of it"
+    },
+    {
+     "key": "cart/later.feature:36|Only the cart leaves with the order",
+     "scenario": "Only the cart leaves with the order"
+    },
+    {
+     "key": "orders/checkout.feature:17|Placing the order sends it to orders and opens it",
+     "scenario": "Placing the order sends it to orders and opens it"
+    },
+    {
+     "key": "orders/checkout.feature:29|A product no longer sold is refused, and the order stays to place",
+     "scenario": "A product no longer sold is refused, and the order stays to place"
+    },
+    {
+     "key": "orders/checkout.feature:38|An order that cannot be placed asks to try again",
+     "scenario": "An order that cannot be placed asks to try again"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/cart"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Post a review of a product · catalog": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "3",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.outage"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.failureTested"
+       },
+       "tone": "ok"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalog.postReview",
+        "catalog.productBySku",
+        "catalog.productReviews"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "catalog"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "shopDatabase"
+       ]
+      },
+      "role": null,
+      "system": "storage:shop-db"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 1,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Review a product",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "catalog"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Catalog"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 4
+      }
+     },
+     "value": "4"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "2 / 3"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Post a review of a product",
+   "played": [
+    {
+     "key": "catalog/review-drafts.feature:22|A review posted is no longer kept as started",
+     "scenario": "A review posted is no longer kept as started"
+    },
+    {
+     "key": "catalog/reviews.feature:31|A customer rates a product and comments on it",
+     "scenario": "A customer rates a product and comments on it"
+    },
+    {
+     "key": "catalog/reviews.feature:54|A rating alone is a review: the comment is optional",
+     "scenario": "A rating alone is a review: the comment is optional"
+    },
+    {
+     "key": "catalog/reviews.feature:64|A review that cannot be posted keeps what was written",
+     "scenario": "A review that cannot be posted keeps what was written"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/products/:sku"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Put a line set aside back in the cart · cart": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "shopStorage"
+       ]
+      },
+      "role": null,
+      "system": "storage:shop"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Cart"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    }
+   ],
+   "genericNote": null,
+   "name": "Put a line set aside back in the cart",
+   "played": [
+    {
+     "key": "cart/later.feature:21|A line put back counts in the total again",
+     "scenario": "A line put back counts in the total again"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/cart"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Put a new product on sale · catalog-management": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.outage"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalog.createProduct",
+        "catalog.productsInCategory",
+        "catalog.publishProduct"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "catalog"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Publish a product",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "catalog"
+    },
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Record a product",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "catalog"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Catalog management"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 4"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Put a new product on sale",
+   "played": [
+    {
+     "key": "catalog-management/board.feature:26|Ticking On sale publishes a draft",
+     "scenario": "Ticking On sale publishes a draft"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/admin"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Record a new product as a draft · catalog-management": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.outage"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalog.createProduct",
+        "catalog.productsInCategory"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "catalog"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Record a product",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "catalog"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Catalog management"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 4"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Record a new product as a draft",
+   "played": [
+    {
+     "key": "catalog-management/board.feature:12|A new product is recorded as a draft",
+     "scenario": "A new product is recorded as a draft"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/admin"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Remove a line from the cart · cart": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "shopStorage"
+       ]
+      },
+      "role": null,
+      "system": "storage:shop"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Cart"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    }
+   ],
+   "genericNote": null,
+   "name": "Remove a line from the cart",
+   "played": [
+    {
+     "key": "cart/cart.feature:30|Removing the last line empties the cart",
+     "scenario": "Removing the last line empties the cart"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/cart"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Set a line aside for later · cart": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "shopStorage"
+       ]
+      },
+      "role": null,
+      "system": "storage:shop"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Cart"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    }
+   ],
+   "genericNote": null,
+   "name": "Set a line aside for later",
+   "played": [
+    {
+     "key": "cart/later.feature:10|A line set aside for later leaves the total",
+     "scenario": "A line set aside for later leaves the total"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/cart"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Show the customer the parcel left · orders": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    }
+   ],
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Orders"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Show the customer the parcel left",
+   "played": [
+    {
+     "key": "orders/tracking.feature:43|The parcel ships while the customer watches the order",
+     "scenario": "The parcel ships while the customer watches the order"
+    }
+   ],
+   "rights": [],
+   "startsOn": null,
+   "undeclared": null,
+   "unverified": null
+  },
+  "Show the customer the parcel was delivered · orders": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    }
+   ],
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Orders"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Show the customer the parcel was delivered",
+   "played": [
+    {
+     "key": "orders/tracking.feature:54|News of the parcel reaches the customer on another tab",
+     "scenario": "News of the parcel reaches the customer on another tab"
+    }
+   ],
+   "rights": [],
+   "startsOn": null,
+   "undeclared": null,
+   "unverified": null
+  },
+  "Sign in · account": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.credentialsRefused"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.outage"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "customers.signIn"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "customers"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Sign in",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "customers"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Account"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "2 / 3"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Sign in",
+   "played": [
+    {
+     "key": "account/sign-in.feature:6|A visitor signs in and lands on the catalog",
+     "scenario": "A visitor signs in and lands on the catalog"
+    },
+    {
+     "key": "account/sign-in.feature:15|A wrong password is refused",
+     "scenario": "A wrong password is refused"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "visitor",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/login"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Sign out · account": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Account"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    }
+   ],
+   "genericNote": null,
+   "name": "Sign out",
+   "played": [
+    {
+     "key": "account/session.feature:10|Signing out ends the session",
+     "scenario": "Signing out ends the session"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/account"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  },
+  "Take a product off sale · catalog-management": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.outage"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalog.productsInCategory",
+        "catalog.withdrawProduct"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "catalog"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Withdraw a product",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "catalog"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Catalog management"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "2 / 4"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "name": "Take a product off sale",
+   "played": [
+    {
+     "key": "access/access-control.feature:23|A customer may not take a product off sale",
+     "scenario": "A customer may not take a product off sale"
+    },
+    {
+     "key": "catalog-management/board.feature:19|A product taken off sale is withdrawn",
+     "scenario": "A product taken off sale is withdrawn"
+    }
+   ],
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "startsOn": {
+    "key": "front.useCase.startsOn",
+    "params": {
+     "pages": {
+      "as": "comma",
+      "list": [
+       "/admin"
+      ]
+     }
+    }
+   },
+   "undeclared": null,
+   "unverified": null
+  }
+ }
+}

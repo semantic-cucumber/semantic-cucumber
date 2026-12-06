@@ -1,0 +1,39 @@
+{
+ "gauges": [
+  {
+   "covered": 1,
+   "key": "cases",
+   "percent": 3.2,
+   "total": 31
+  },
+  {
+   "key": "quality",
+   "percent": 92
+  },
+  {
+   "covered": 19,
+   "key": "semantic",
+   "percent": 86.4,
+   "total": 22
+  }
+ ],
+ "run": {
+  "at": {},
+  "executions": 2,
+  "failing": [
+   "The echo of a query read by one of its ways (via a lost query, failing on purpose)"
+  ],
+  "failingByStatus": [
+   {
+    "count": 1,
+    "status": "failed"
+   }
+  ],
+  "failingTheRun": 1,
+  "passed": 0,
+  "total": 1,
+  "variants": 1
+ },
+ "scenarios": 22,
+ "scenariosWithOneAct": 21
+}

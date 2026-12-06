@@ -1,0 +1,40 @@
+{
+  "application": "demo-shop",
+  "httpRoutes": "openapi.json",
+  "env": {
+    "up": "docker compose -f ../docker-compose.yml up -d --build --wait customers",
+    "down": "docker compose -f ../docker-compose.yml down --volumes"
+  },
+  "stacks": {
+    "mysql": {
+      "vars": {
+        "COMPOSE_PROFILES": ["mysql"],
+        "SHOP_DATABASE_URL": "mysql://root:root@mysql:3306/shop",
+        "DATABASE_URL": "mysql://root:root@localhost:3307/shop"
+      }
+    },
+    "postgres": {
+      "vars": {
+        "COMPOSE_PROFILES": ["postgres"],
+        "SHOP_DATABASE_URL": "postgres://shop:shop@postgres:5432/shop",
+        "DATABASE_URL": "postgres://shop:shop@localhost:5433/shop"
+      }
+    },
+    "kafka": {
+      "vars": {
+        "COMPOSE_PROFILES": ["kafka"],
+        "SHOP_BROKER_URL": "kafka://kafka:9092",
+        "BROKER_URL": "kafka://localhost:9095"
+      }
+    },
+    "rabbit": {
+      "vars": {
+        "COMPOSE_PROFILES": ["rabbitmq"],
+        "SHOP_BROKER_URL": "amqp://shop:shop@rabbitmq:5672",
+        "BROKER_URL": "amqp://shop:shop@localhost:5673"
+      }
+    }
+  },
+  "defaultStack": ["mysql", "kafka"],
+  "matrix": [["mysql", "kafka"], ["postgres", "rabbit"]]
+}

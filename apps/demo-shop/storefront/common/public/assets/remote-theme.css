@@ -1,0 +1,14 @@
+/*
+ * Served from ANOTHER origin on purpose (index.html swaps localhost <-> 127.0.0.1): the offline report of
+ * 028 §5.1 must meet a stylesheet the page cannot read (CORS), so a missing asset shows in the replay
+ * instead of passing by construction.
+ */
+@font-face {
+  font-family: 'Nunito Sans';
+  font-weight: 800;
+  src: url('fonts/nunito-sans-bold.woff2') format('woff2');
+}
+
+h1, h2, .brand {
+  letter-spacing: -0.01em;
+}

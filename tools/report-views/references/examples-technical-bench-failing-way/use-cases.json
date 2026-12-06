@@ -1,0 +1,3594 @@
+{
+ "list": {
+  "actors": {
+   "byEvent": {
+    "checked": false,
+    "count": 1,
+    "label": {
+     "key": "explore.facet.triggeredByEvent"
+    }
+   },
+   "groups": [
+    {
+     "actors": [
+      {
+       "actor": "client",
+       "checked": false,
+       "count": 13,
+       "name": "Client"
+      },
+      {
+       "actor": "newcomer",
+       "checked": false,
+       "count": 1,
+       "name": "Newcomer"
+      }
+     ],
+     "check": "none",
+     "label": {
+      "key": "explore.segment.people"
+     },
+     "segment": "human"
+    }
+   ],
+   "label": {
+    "key": "explore.facet.all"
+   }
+  },
+  "apis": {
+   "label": {
+    "key": "explore.facet.allFeminine"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.allFeminine"
+     },
+     "on": true,
+     "value": ""
+    },
+    {
+     "label": "carrier:tokens",
+     "on": false,
+     "value": "carrier:tokens"
+    },
+    {
+     "label": "catalog:tokens",
+     "on": false,
+     "value": "catalog:tokens"
+    },
+    {
+     "label": "payments:tokens",
+     "on": false,
+     "value": "payments:tokens"
+    }
+   ]
+  },
+  "count": {
+   "key": "explore.actionsFound",
+   "params": {
+    "count": 16
+   }
+  },
+  "domains": {
+   "label": {
+    "key": "explore.facet.all"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.all"
+     },
+     "on": true,
+     "value": ""
+    },
+    {
+     "label": "Bus",
+     "on": false,
+     "value": "bus"
+    },
+    {
+     "label": "Http",
+     "on": false,
+     "value": "http"
+    },
+    {
+     "label": "Push",
+     "on": false,
+     "value": "push"
+    }
+   ]
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "actors": null,
+      "badges": [
+       {
+        "generic": true,
+        "text": {
+         "key": "family.event"
+        },
+        "title": {
+         "key": "family.event"
+        },
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Apply a calibration to a sensor, received in Avro",
+      "outcomes": [],
+      "sub": "calibrateSensor"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": true,
+        "text": {
+         "key": "family.event"
+        },
+        "title": {
+         "key": "family.event"
+        },
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Record a temperature reading, published in Avro",
+      "outcomes": [
+       {
+        "code": "202",
+        "tone": "ok"
+       }
+      ],
+      "sub": "recordReading"
+     }
+    ],
+    "count": {
+     "key": "common.actions",
+     "params": {
+      "count": 2
+     }
+    },
+    "title": "Bus"
+   },
+   {
+    "cards": [
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Ask each external API for its token",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "askForTokens"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Ask the carrier for its token",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "askForCarrierToken"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Ask the three external APIs for their tokens",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "askForAllTokens"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Download an invoice as PDF",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "downloadInvoice"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Export the orders as CSV",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "exportOrders"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Import a CSV sent as text",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "importCsv"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "catalog:tokens",
+        "title": "Post a notice",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Post a notice to the catalog",
+      "outcomes": [
+       {
+        "code": "202",
+        "tone": "ok"
+       }
+      ],
+      "sub": "postNotice"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "newcomer"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Read the opening hours",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "readOpeningHours"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Read the preferences, set as cookies",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "readPreferences"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Read what the service received, with a header of the call",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "readEchoWithHeader"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 5
+        }
+       },
+       "value": 5
+      },
+      "name": "Read what the service received, with a query of the call",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "readEchoWithQuery"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Upload a file as multipart",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "uploadFile"
+     }
+    ],
+    "count": {
+     "key": "common.actions",
+     "params": {
+      "count": 12
+     }
+    },
+    "title": "Http"
+   },
+   {
+    "cards": [
+     {
+      "actors": null,
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 0
+        }
+       },
+       "value": 0
+      },
+      "name": "Have the service cut its live channel",
+      "outcomes": [],
+      "sub": "cutLiveChannel"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": {
+         "key": "family.push"
+        },
+        "title": "alert",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Raise an alert, pushed on the live channel",
+      "outcomes": [
+       {
+        "code": "202",
+        "tone": "ok"
+       }
+      ],
+      "sub": "raiseAlert"
+     }
+    ],
+    "count": {
+     "key": "common.actions",
+     "params": {
+      "count": 2
+     }
+    },
+    "title": "Push"
+   }
+  ],
+  "withoutUseCase": null
+ },
+ "sheets": {
+  "Apply a calibration to a sensor, received in Avro · bus": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "readingEvents"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "bus:readings"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [
+    {
+     "family": "event",
+     "generic": true,
+     "label": {
+      "key": "family.event"
+     },
+     "nature": {
+      "key": "family.event"
+     },
+     "system": "bus:readings"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Bus"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": {
+    "key": "action.genericNote"
+   },
+   "meta": {
+    "constant": "calibrateSensor"
+   },
+   "name": "Apply a calibration to a sensor, received in Avro",
+   "rights": [],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Ask each external API for its token · http": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalog.getToken"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "catalog:tokens"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "payments.getToken"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "payments:tokens"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 2
+      }
+     }
+    }
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Http"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 0
+         }
+        },
+        {
+         "key": "action.figure.unproven",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "0 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "askForTokens"
+   },
+   "name": "Ask each external API for its token",
+   "rights": [
+    {
+     "actor": "client",
+     "faded": true,
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "rights.unproven.notPlayed",
+      "params": {
+       "grant": {
+        "key": "grant.allowed"
+       }
+      }
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Ask the carrier for its token · http": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "carrier.getToken"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "carrier:tokens"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Http"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 0
+         }
+        },
+        {
+         "key": "action.figure.unproven",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "0 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "askForCarrierToken"
+   },
+   "name": "Ask the carrier for its token",
+   "rights": [
+    {
+     "actor": "client",
+     "faded": true,
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "rights.unproven.notPlayed",
+      "params": {
+       "grant": {
+        "key": "grant.allowed"
+       }
+      }
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Ask the three external APIs for their tokens · http": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "2",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "carrier.getToken"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "carrier:tokens"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalog.getToken"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "catalog:tokens"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "payments.getToken"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "payments:tokens"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 3
+      }
+     }
+    }
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Http"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 0
+         }
+        },
+        {
+         "key": "action.figure.unproven",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "0 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 3"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "askForAllTokens"
+   },
+   "name": "Ask the three external APIs for their tokens",
+   "rights": [
+    {
+     "actor": "client",
+     "faded": true,
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "rights.unproven.notPlayed",
+      "params": {
+       "grant": {
+        "key": "grant.allowed"
+       }
+      }
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Download an invoice as PDF · http": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Http"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 0
+         }
+        },
+        {
+         "key": "action.figure.unproven",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "0 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "downloadInvoice"
+   },
+   "name": "Download an invoice as PDF",
+   "rights": [
+    {
+     "actor": "client",
+     "faded": true,
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "rights.unproven.notPlayed",
+      "params": {
+       "grant": {
+        "key": "grant.allowed"
+       }
+      }
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Export the orders as CSV · http": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Http"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 0
+         }
+        },
+        {
+         "key": "action.figure.unproven",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "0 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "exportOrders"
+   },
+   "name": "Export the orders as CSV",
+   "rights": [
+    {
+     "actor": "client",
+     "faded": true,
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "rights.unproven.notPlayed",
+      "params": {
+       "grant": {
+        "key": "grant.allowed"
+       }
+      }
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Have the service cut its live channel · push": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Push"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": "0"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 0
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 2
+         }
+        }
+       ]
+      }
+     },
+     "value": "0 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "cutLiveChannel"
+   },
+   "name": "Have the service cut its live channel",
+   "rights": [],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Import a CSV sent as text · http": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Http"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 0
+         }
+        },
+        {
+         "key": "action.figure.unproven",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "0 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "importCsv"
+   },
+   "name": "Import a CSV sent as text",
+   "rights": [
+    {
+     "actor": "client",
+     "faded": true,
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "rights.unproven.notPlayed",
+      "params": {
+       "grant": {
+        "key": "grant.allowed"
+       }
+      }
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Post a notice to the catalog · http": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "202",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "2",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalog.postNotice"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "catalog:tokens"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Post a notice",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "catalog:tokens"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Http"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 0
+         }
+        },
+        {
+         "key": "action.figure.unproven",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "0 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "postNotice"
+   },
+   "name": "Post a notice to the catalog",
+   "rights": [
+    {
+     "actor": "client",
+     "faded": true,
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "rights.unproven.notPlayed",
+      "params": {
+       "grant": {
+        "key": "grant.allowed"
+       }
+      }
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Raise an alert, pushed on the live channel · push": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "202",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "liveChannel"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "push:live"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [
+    {
+     "family": "push",
+     "generic": false,
+     "label": "alert",
+     "nature": {
+      "key": "family.push"
+     },
+     "system": "push:live"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Push"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 0
+         }
+        },
+        {
+         "key": "action.figure.unproven",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "0 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "raiseAlert"
+   },
+   "name": "Raise an alert, pushed on the live channel",
+   "rights": [
+    {
+     "actor": "client",
+     "faded": true,
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "rights.unproven.notPlayed",
+      "params": {
+       "grant": {
+        "key": "grant.allowed"
+       }
+      }
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Read the opening hours · http": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Http"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 0
+         }
+        },
+        {
+         "key": "action.figure.unproven",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "0 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "readOpeningHours"
+   },
+   "name": "Read the opening hours",
+   "rights": [
+    {
+     "actor": "newcomer",
+     "faded": true,
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "rights.unproven.notPlayed",
+      "params": {
+       "grant": {
+        "key": "grant.allowed"
+       }
+      }
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Read the preferences, set as cookies · http": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Http"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 0
+         }
+        },
+        {
+         "key": "action.figure.unproven",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "0 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "readPreferences"
+   },
+   "name": "Read the preferences, set as cookies",
+   "rights": [
+    {
+     "actor": "client",
+     "faded": true,
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "rights.unproven.notPlayed",
+      "params": {
+       "grant": {
+        "key": "grant.allowed"
+       }
+      }
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Read what the service received, with a header of the call · http": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Http"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 0
+         }
+        },
+        {
+         "key": "action.figure.unproven",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "0 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "readEchoWithHeader"
+   },
+   "name": "Read what the service received, with a header of the call",
+   "rights": [
+    {
+     "actor": "client",
+     "faded": true,
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "rights.unproven.notPlayed",
+      "params": {
+       "grant": {
+        "key": "grant.allowed"
+       }
+      }
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Read what the service received, with a query of the call · http": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "3",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.undetermined"
+     },
+     "outcomes": [],
+     "scenarios": "2",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Http"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 5
+      }
+     },
+     "value": "5"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "1 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "readEchoWithQuery"
+   },
+   "name": "Read what the service received, with a query of the call",
+   "rights": [
+    {
+     "actor": "client",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Record a temperature reading, published in Avro · bus": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "202",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "readingEvents"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "bus:readings"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [
+    {
+     "family": "event",
+     "generic": true,
+     "label": {
+      "key": "family.event"
+     },
+     "nature": {
+      "key": "family.event"
+     },
+     "system": "bus:readings"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Bus"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 0
+         }
+        },
+        {
+         "key": "action.figure.unproven",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "0 / 2"
+    }
+   ],
+   "genericNote": {
+    "key": "action.genericNote"
+   },
+   "meta": {
+    "constant": "recordReading"
+   },
+   "name": "Record a temperature reading, published in Avro",
+   "rights": [
+    {
+     "actor": "client",
+     "faded": true,
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "rights.unproven.notPlayed",
+      "params": {
+       "grant": {
+        "key": "grant.allowed"
+       }
+      }
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Upload a file as multipart · http": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Http"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 0
+         }
+        },
+        {
+         "key": "action.figure.unproven",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "0 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "uploadFile"
+   },
+   "name": "Upload a file as multipart",
+   "rights": [
+    {
+     "actor": "client",
+     "faded": true,
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "rights.unproven.notPlayed",
+      "params": {
+       "grant": {
+        "key": "grant.allowed"
+       }
+      }
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  }
+ }
+}

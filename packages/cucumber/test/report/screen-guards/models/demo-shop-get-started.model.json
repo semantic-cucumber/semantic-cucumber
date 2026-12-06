@@ -1,0 +1,633 @@
+{
+  "project": "@demo-shop/get-started",
+  "corpus": {
+    "features": 1,
+    "scenarios": 2,
+    "actions": 1,
+    "scenariosWithoutModel": 0,
+    "inheritedScenarios": 0,
+    "unnamedActions": 0,
+    "useCases": 1
+  },
+  "systems": [
+    {
+      "name": "inventory",
+      "family": "partner",
+      "observed": true
+    }
+  ],
+  "actions": [
+    {
+      "name": "Place an order",
+      "constant": "placeOrder",
+      "domain": "—",
+      "branches": [
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "201"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/place-order.feature",
+              "scenario": "A signed-in customer orders, and the stock is reserved",
+              "key": "features/place-order.feature:8|A signed-in customer orders, and the stock is reserved"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "401"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/place-order.feature",
+              "scenario": "A signed-out customer cannot order",
+              "key": "features/place-order.feature:3|A signed-out customer cannot order"
+            }
+          ],
+          "authentications": [
+            "no credentials"
+          ]
+        }
+      ],
+      "rights": [
+        {
+          "actor": "customer",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "inventory",
+          "label": "Reserve the stock of an order",
+          "operation": "reserveStock",
+          "family": "partner",
+          "icon": "↗",
+          "generic": false
+        }
+      ],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "201"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "401"
+          ],
+          "facts": [],
+          "authentications": [
+            "no credentials"
+          ],
+          "scenarios": 1
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "catalog",
+          "family": "partner",
+          "failureTested": false,
+          "ops": [
+            "catalog.readProduct"
+          ],
+          "role": "read"
+        },
+        {
+          "system": "inventory",
+          "family": "partner",
+          "failureTested": false,
+          "ops": [
+            "inventory.reserveStock"
+          ],
+          "role": "read-written"
+        }
+      ],
+      "access": "authenticated",
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/orders"
+        }
+      ]
+    }
+  ],
+  "events": [],
+  "emittedEvents": [],
+  "synthesis": {
+    "score": {
+      "coveredCases": 2,
+      "totalCases": 4,
+      "percent": 50,
+      "actions": 1,
+      "events": 0,
+      "complete": 0,
+      "actionCases": {
+        "covered": 2,
+        "total": 4
+      },
+      "eventCases": {
+        "covered": 0,
+        "total": 0
+      },
+      "writtenCases": 2,
+      "notPlayedCases": 0,
+      "failedCases": 0
+    },
+    "levels": [
+      {
+        "level": 0,
+        "actions": 0
+      },
+      {
+        "level": 1,
+        "actions": 0
+      },
+      {
+        "level": 2,
+        "actions": 1
+      },
+      {
+        "level": 3,
+        "actions": 0
+      },
+      {
+        "level": 4,
+        "actions": 0
+      },
+      {
+        "level": 5,
+        "actions": 0
+      }
+    ],
+    "domains": [
+      {
+        "domain": "—",
+        "actions": 1,
+        "events": 0,
+        "coveredCases": 2,
+        "totalCases": 4,
+        "percent": 50
+      }
+    ],
+    "questions": [
+      {
+        "action": "Place an order",
+        "kind": "dependency",
+        "system": "catalog",
+        "family": "partner"
+      },
+      {
+        "action": "Place an order",
+        "kind": "dependency",
+        "system": "inventory",
+        "family": "partner"
+      },
+      {
+        "action": "Place an order",
+        "kind": "case",
+        "caseKind": "forbidden"
+      }
+    ],
+    "nominal": {
+      "percent": 50,
+      "nominalScenarios": 1,
+      "totalScenarios": 2,
+      "dense": []
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "A signed-out customer cannot order",
+      "key": "features/place-order.feature:3|A signed-out customer cannot order",
+      "label": "A signed-out customer cannot order",
+      "feature": "features/place-order.feature",
+      "domain": "get-started",
+      "line": 3,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Place an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "401"
+      ],
+      "inputs": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 3,
+      "steps": 3,
+      "gherkin": [
+        {
+          "text": "the customer is not signed in",
+          "role": "context",
+          "semantic": true,
+          "line": 4,
+          "operation": "ActorSignedOut"
+        },
+        {
+          "text": "the customer orders 2 units of \"mug-blue\"",
+          "role": "action",
+          "semantic": true,
+          "line": 5,
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the customer receives 401",
+          "role": "outcome",
+          "semantic": true,
+          "line": 6,
+          "operation": "HttpStatus"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "unauthenticated"
+      ]
+    },
+    {
+      "scenario": "A signed-in customer orders, and the stock is reserved",
+      "key": "features/place-order.feature:8|A signed-in customer orders, and the stock is reserved",
+      "label": "A signed-in customer orders, and the stock is reserved",
+      "feature": "features/place-order.feature",
+      "domain": "get-started",
+      "line": 8,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Place an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "201"
+      ],
+      "inputs": [
+        {
+          "system": "catalog",
+          "family": "partner",
+          "ops": [
+            "Read a product"
+          ],
+          "failing": false,
+          "kinds": {
+            "Read a product": "query"
+          }
+        },
+        {
+          "system": "inventory",
+          "family": "partner",
+          "ops": [
+            "Reserve the stock of an order"
+          ],
+          "failing": false,
+          "kinds": {
+            "Reserve the stock of an order": "command"
+          }
+        }
+      ],
+      "effects": [
+        {
+          "system": "inventory",
+          "family": "partner",
+          "label": "Reserve the stock of an order",
+          "op": "reserveStock"
+        }
+      ],
+      "stateChanges": [
+        {
+          "system": "db:shop",
+          "family": "database",
+          "label": "orders.created",
+          "key": "db:shop.orders.created"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "the catalog sells \"mug-blue\" at 12.90",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "catalog:readProduct",
+              "family": "partner"
+            }
+          ],
+          "line": 9,
+          "operation": "State"
+        },
+        {
+          "text": "inventory can reserve the stock",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory:reserveStock",
+              "family": "partner"
+            }
+          ],
+          "line": 10,
+          "operation": "State"
+        },
+        {
+          "text": "the customer orders 2 units of \"mug-blue\"",
+          "role": "action",
+          "semantic": true,
+          "line": 11,
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the customer receives 201",
+          "role": "outcome",
+          "semantic": true,
+          "line": 12,
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "an order of 2 \"mug-blue\" is recorded as \"CONFIRMED\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:shop.orders.created",
+              "family": "database"
+            }
+          ],
+          "line": 13,
+          "operation": "Fact"
+        },
+        {
+          "text": "inventory is asked to reserve 2 \"mug-blue\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "inventory:reserveStock",
+              "family": "partner"
+            }
+          ],
+          "line": 14,
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    }
+  ],
+  "actorKinds": {
+    "customer": "human"
+  },
+  "http": null,
+  "domainCoverage": null,
+  "quality": {
+    "percent": 95,
+    "scenarios": 2,
+    "withoutModel": 0,
+    "byDomain": [
+      {
+        "domain": "get-started",
+        "percent": 95,
+        "scenarios": 2
+      }
+    ]
+  },
+  "apis": [
+    {
+      "system": "catalog",
+      "view": "catalog",
+      "variable": "catalog",
+      "family": "partner",
+      "endpoints": [
+        {
+          "key": "catalog:readProduct",
+          "operation": "readProduct",
+          "description": "Read a product",
+          "kind": "query",
+          "method": "GET",
+          "path": "/products/:sku"
+        }
+      ]
+    },
+    {
+      "system": "inventory",
+      "view": "inventory",
+      "variable": "inventory",
+      "family": "partner",
+      "endpoints": [
+        {
+          "key": "inventory:reserveStock",
+          "operation": "reserveStock",
+          "description": "Reserve the stock of an order",
+          "kind": "command",
+          "method": "POST",
+          "path": "/reservations"
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "summary": {
+      "passed": 2,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 0,
+      "other": 0,
+      "total": 2,
+      "variants": 0,
+      "durationMs": 269.882709,
+      "endedAt": 1792592772431,
+      "scenarios": {
+        "passed": 2,
+        "failed": 0,
+        "other": 0,
+        "total": 2
+      }
+    },
+    "byScenario": {
+      "features/place-order.feature:3|A signed-out customer cannot order": {
+        "status": "passed",
+        "durationMs": 116.426948,
+        "traceId": "a518a26f04156415e4bea5d8673e3d4c",
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders",
+            "request": "{\"sku\":\"mug-blue\",\"quantity\":2}",
+            "response": "{\"status\":401,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Wed, 21 Oct 2026 14:26:12 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"A signed-in customer is required.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/orders"
+          }
+        ]
+      },
+      "features/place-order.feature:8|A signed-in customer orders, and the stock is reserved": {
+        "status": "passed",
+        "durationMs": 153.45576099999997,
+        "traceId": "bb04e97b1e97059a532be6e38f5e2306",
+        "observedEffects": [
+          {
+            "system": "db:shop.orders.created",
+            "systemKey": "db:shop.orders.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"35526205-11c9-4880-b360-4fba78aa2aeb\",\"customer\":\"customer@shop.test\",\"sku\":\"mug-blue\",\"quantity\":2,\"status\":\"CONFIRMED\",\"unit_price\":1290,\"visibility\":\"SHOWN\",\"packaging\":\"PLAIN\",\"idempotency_key\":null,\"placed_at\":{}}"
+            ]
+          },
+          {
+            "system": "inventory:reserveStock",
+            "systemKey": "inventory",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/reservations\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"35526205-11c9-4880-b360-4fba78aa2aeb\\\",\\\"customer\\\":\\\"customer@shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"80ef8554-0442-467c-b537-f861a64a834d\",\"name\":\"inventory:reserveStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"outcome\\\":\\\"RESERVED\\\"}\",\"body\":{\"orderId\":\"35526205-11c9-4880-b360-4fba78aa2aeb\",\"customer\":\"customer@shop.test\",\"sku\":\"mug-blue\",\"quantity\":2},\"responseBody\":{\"outcome\":\"RESERVED\"}}"
+            ]
+          }
+        ],
+        "consumedQueries": [
+          {
+            "system": "catalog:readProduct",
+            "systemKey": "catalog",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/products/mug-blue\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"1cbfa028-ef19-4893-8c84-6b70b67753fe\",\"name\":\"catalog:readProduct-scenario-sku=mug-blue\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"price\\\":1290}\",\"responseBody\":{\"sku\":\"mug-blue\",\"price\":1290}}"
+            ]
+          },
+          {
+            "system": "inventory:reserveStock",
+            "systemKey": "inventory",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/reservations\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"35526205-11c9-4880-b360-4fba78aa2aeb\\\",\\\"customer\\\":\\\"customer@shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"80ef8554-0442-467c-b537-f861a64a834d\",\"name\":\"inventory:reserveStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"outcome\\\":\\\"RESERVED\\\"}\",\"body\":{\"orderId\":\"35526205-11c9-4880-b360-4fba78aa2aeb\",\"customer\":\"customer@shop.test\",\"sku\":\"mug-blue\",\"quantity\":2},\"responseBody\":{\"outcome\":\"RESERVED\"}}"
+            ],
+            "kind": "command"
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/orders",
+            "request": "{\"sku\":\"mug-blue\",\"quantity\":2}",
+            "response": "{\"status\":201,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Wed, 21 Oct 2026 14:26:12 GMT\",\"keep-alive\":\"timeout=5\",\"location\":\"/orders/35526205-11c9-4880-b360-4fba78aa2aeb\",\"transfer-encoding\":\"chunked\"},\"body\":{\"id\":\"35526205-11c9-4880-b360-4fba78aa2aeb\",\"status\":\"CONFIRMED\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/orders"
+          }
+        ]
+      }
+    }
+  },
+  "incompleteness": {
+    "measuredWithRun": true,
+    "total": 2,
+    "complete": 2,
+    "semantic": 2,
+    "counts": {
+      "noUseCase": 0,
+      "classicGiven": 0,
+      "classicThen": 0,
+      "undefinedStep": 0,
+      "unattributedEffect": 0,
+      "unassertedEffect": 0,
+      "uncalledMock": 0
+    },
+    "scenarios": []
+  },
+  "ways": [],
+  "scopeFindings": [],
+  "git": null,
+  "featureDomains": {
+    "flat": true,
+    "names": [
+      "get-started"
+    ],
+    "orphans": []
+  },
+  "ambiguousWrites": 0,
+  "pages": [],
+  "actionCoverage": null
+}

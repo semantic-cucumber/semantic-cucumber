@@ -1,0 +1,267 @@
+{
+ "blind": false,
+ "details": [
+  {
+   "actor": "member",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Check a postcode",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Refresh the price",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Save the notes",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Stamp the page",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 4,
+     "label": {
+      "key": "events.noDomain"
+     }
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Member"
+    }
+   }
+  },
+  {
+   "actor": "newcomer",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Read the archived notes",
+       "glyph": "–",
+       "mark": "unknown"
+      }
+     ],
+     "count": 1,
+     "label": {
+      "key": "events.noDomain"
+     }
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Newcomer"
+    }
+   }
+  }
+ ],
+ "grids": [
+  {
+   "actors": [
+    {
+     "actor": "member",
+     "name": "Member"
+    },
+    {
+     "actor": "newcomer",
+     "name": "Newcomer"
+    }
+   ],
+   "domains": [
+    {
+     "label": {
+      "key": "events.noDomain"
+     },
+     "rows": [
+      {
+       "action": "Check a postcode",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "member",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Read the archived notes",
+       "cells": [
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "member",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Refresh the price",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "member",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Save the notes",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "member",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Stamp the page",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "member",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.human"
+   },
+   "kind": "human"
+  }
+ ],
+ "segments": [
+  {
+   "cards": [
+    {
+     "actor": "member",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 4
+      }
+     },
+     "name": "Member",
+     "nature": {
+      "key": "actorKind.human"
+     }
+    },
+    {
+     "actor": "newcomer",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 1
+      }
+     },
+     "name": "Newcomer",
+     "nature": {
+      "key": "actorKind.human"
+     }
+    }
+   ],
+   "icon": "person",
+   "label": {
+    "key": "explore.segment.people"
+   },
+   "segment": "human"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "list": {
+  "count": {
+   "key": "events.found",
+   "params": {
+    "count": 0
+   }
+  },
+  "empty": {
+   "key": "events.noMatch"
+  },
+  "groups": []
+ },
+ "sheets": {}
+}

@@ -1,0 +1,1274 @@
+{
+ "list": {
+  "actors": {
+   "byEvent": null,
+   "groups": [
+    {
+     "actors": [
+      {
+       "actor": "visitor",
+       "checked": false,
+       "count": 1,
+       "name": "Visitor"
+      },
+      {
+       "actor": "warehouse operator",
+       "checked": false,
+       "count": 1,
+       "name": "Warehouse operator"
+      }
+     ],
+     "check": "none",
+     "label": {
+      "key": "explore.segment.people"
+     },
+     "segment": "human"
+    },
+    {
+     "actors": [
+      {
+       "actor": "internal service",
+       "checked": false,
+       "count": 3,
+       "name": "Internal service"
+      }
+     ],
+     "check": "none",
+     "label": {
+      "key": "explore.segment.systems"
+     },
+     "segment": "system"
+    }
+   ],
+   "label": {
+    "key": "explore.facet.all"
+   }
+  },
+  "apis": {
+   "label": {
+    "key": "explore.facet.allFeminine"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.allFeminine"
+     },
+     "on": true,
+     "value": ""
+    }
+   ]
+  },
+  "count": {
+   "key": "explore.actionsFound",
+   "params": {
+    "count": 4
+   }
+  },
+  "domains": {
+   "label": {
+    "key": "explore.facet.all"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.all"
+     },
+     "on": true,
+     "value": ""
+    },
+    {
+     "label": "Stock",
+     "on": false,
+     "value": "stock"
+    }
+   ]
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "visitor"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Read the stock of products",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "readStock"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "internal service"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 4
+        }
+       },
+       "value": 4
+      },
+      "name": "Release the stock of an order",
+      "outcomes": [
+       {
+        "code": "204",
+        "tone": "ok"
+       },
+       {
+        "code": "400",
+        "tone": "caution"
+       },
+       {
+        "code": "401",
+        "tone": "caution"
+       },
+       {
+        "code": "403",
+        "tone": "caution"
+       }
+      ],
+      "sub": "releaseStock"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "internal service"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": true,
+        "text": {
+         "key": "family.event"
+        },
+        "title": {
+         "key": "family.event"
+        },
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 5
+        }
+       },
+       "value": 5
+      },
+      "name": "Reserve the stock of an order",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       },
+       {
+        "code": "400",
+        "tone": "caution"
+       },
+       {
+        "code": "401",
+        "tone": "caution"
+       },
+       {
+        "code": "403",
+        "tone": "caution"
+       },
+       {
+        "code": "RESERVED",
+        "tone": "neutral"
+       },
+       {
+        "code": "SHORTAGE",
+        "tone": "neutral"
+       }
+      ],
+      "sub": "reserveStock"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "internal service",
+         "warehouse operator"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": true,
+        "text": {
+         "key": "family.event"
+        },
+        "title": {
+         "key": "family.event"
+        },
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 5
+        }
+       },
+       "value": 5
+      },
+      "name": "Restock a product",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       },
+       {
+        "code": "403",
+        "tone": "caution"
+       },
+       {
+        "code": "404",
+        "tone": "caution"
+       }
+      ],
+      "sub": "restock"
+     }
+    ],
+    "count": {
+     "key": "common.actions",
+     "params": {
+      "count": 4
+     }
+    },
+    "title": "Stock"
+   }
+  ],
+  "withoutUseCase": null
+ },
+ "sheets": {
+  "Read the stock of products · stock": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "stockDb"
+       ]
+      },
+      "role": null,
+      "system": "db:stock"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Stock"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 3
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 0
+         }
+        }
+       ]
+      }
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "readStock"
+   },
+   "name": "Read the stock of products",
+   "rights": [
+    {
+     "actor": "visitor",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Release the stock of an order · stock": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "204",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [
+      "no credentials"
+     ],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.badRequest"
+     },
+     "outcomes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": [
+    {
+     "actor": "internal service",
+     "empty": null,
+     "outcomes": [
+      {
+       "code": "204",
+       "tone": "ok",
+       "verdict": {
+        "text": {
+         "key": "context.covers"
+        },
+        "tone": "ok"
+       }
+      },
+      {
+       "code": "400",
+       "tone": "caution",
+       "verdict": {
+        "hint": {
+         "key": "context.inconclusiveHint"
+        },
+        "text": {
+         "key": "grant.inconclusive"
+        },
+        "tone": "unk"
+       }
+      },
+      {
+       "code": "401",
+       "tone": "caution",
+       "verdict": {
+        "text": {
+         "key": "grant.unauthenticated"
+        },
+        "tone": "unk"
+       }
+      }
+     ],
+     "relation": null,
+     "roles": [
+      "reserve"
+     ],
+     "scopes": []
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "stockDb"
+       ]
+      },
+      "role": null,
+      "system": "db:stock"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Stock"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 4
+      }
+     },
+     "value": "4"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 1
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 3
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 0
+         }
+        }
+       ]
+      }
+     },
+     "value": "3 / 3"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "releaseStock"
+   },
+   "name": "Release the stock of an order",
+   "rights": [
+    {
+     "actor": "internal service",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Reserve the stock of an order · stock": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "2",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [
+      "no credentials"
+     ],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.badRequest"
+     },
+     "outcomes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.undetermined"
+     },
+     "outcomes": [
+      {
+       "code": "RESERVED",
+       "tone": "neutral"
+      },
+      {
+       "code": "SHORTAGE",
+       "tone": "neutral"
+      }
+     ],
+     "scenarios": "2",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": [
+    {
+     "actor": "internal service",
+     "empty": null,
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok",
+       "verdict": {
+        "text": {
+         "key": "context.covers"
+        },
+        "tone": "ok"
+       }
+      },
+      {
+       "code": "400",
+       "tone": "caution",
+       "verdict": {
+        "hint": {
+         "key": "context.inconclusiveHint"
+        },
+        "text": {
+         "key": "grant.inconclusive"
+        },
+        "tone": "unk"
+       }
+      },
+      {
+       "code": "401",
+       "tone": "caution",
+       "verdict": {
+        "text": {
+         "key": "grant.unauthenticated"
+        },
+        "tone": "unk"
+       }
+      },
+      {
+       "code": "RESERVED",
+       "tone": "neutral",
+       "verdict": {
+        "hint": {
+         "key": "context.inconclusiveHint"
+        },
+        "text": {
+         "key": "grant.inconclusive"
+        },
+        "tone": "unk"
+       }
+      },
+      {
+       "code": "SHORTAGE",
+       "tone": "neutral",
+       "verdict": {
+        "hint": {
+         "key": "context.inconclusiveHint"
+        },
+        "text": {
+         "key": "grant.inconclusive"
+        },
+        "tone": "unk"
+       }
+      }
+     ],
+     "relation": null,
+     "roles": [
+      "reserve"
+     ],
+     "scopes": []
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "stockEvents"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "bus:inventory"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "stockDb"
+       ]
+      },
+      "role": null,
+      "system": "db:stock"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [
+    {
+     "family": "event",
+     "generic": true,
+     "label": {
+      "key": "family.event"
+     },
+     "nature": {
+      "key": "family.event"
+     },
+     "system": "bus:inventory"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Stock"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 5
+      }
+     },
+     "value": "5"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 1
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 3
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 0
+         }
+        }
+       ]
+      }
+     },
+     "value": "3 / 3"
+    }
+   ],
+   "genericNote": {
+    "key": "action.genericNote"
+   },
+   "meta": {
+    "constant": "reserveStock"
+   },
+   "name": "Reserve the stock of an order",
+   "rights": [
+    {
+     "actor": "internal service",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Restock a product · stock": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "3",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [
+      {
+       "code": "404",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    }
+   ],
+   "contexts": [
+    {
+     "actor": "internal service",
+     "empty": null,
+     "outcomes": [
+      {
+       "code": "403",
+       "tone": "caution",
+       "verdict": {
+        "text": {
+         "key": "context.role"
+        },
+        "tone": "role"
+       }
+      }
+     ],
+     "relation": null,
+     "roles": [
+      "reserve"
+     ],
+     "scopes": []
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "stockEvents"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "bus:inventory"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "stockDb"
+       ]
+      },
+      "role": null,
+      "system": "db:stock"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [
+    {
+     "family": "event",
+     "generic": true,
+     "label": {
+      "key": "family.event"
+     },
+     "nature": {
+      "key": "family.event"
+     },
+     "system": "bus:inventory"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Stock"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 5
+      }
+     },
+     "value": "5"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "3 / 4"
+    }
+   ],
+   "genericNote": {
+    "key": "action.genericNote"
+   },
+   "meta": {
+    "constant": "restock"
+   },
+   "name": "Restock a product",
+   "rights": [
+    {
+     "actor": "internal service",
+     "glyph": "🔒",
+     "mark": "forbidden",
+     "said": {
+      "key": "grant.withCause",
+      "params": {
+       "cause": {
+        "key": "rights.cause.role"
+       },
+       "grant": {
+        "key": "grant.forbidden"
+       }
+      }
+     }
+    },
+    {
+     "actor": "warehouse operator",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  }
+ }
+}

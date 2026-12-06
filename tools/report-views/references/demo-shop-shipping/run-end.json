@@ -1,0 +1,42 @@
+{
+ "en": [
+  "Coverage",
+  "  Cases proven: 8 of 12 expected (66.7%), over 5 use cases and 2 events.",
+  "  4 cases missing in 2 use cases:",
+  "    Hand a parcel over to the carrier   2 missing: unauthenticated (401), resource not found (404)",
+  "    Track the parcel of an order        2 missing: unauthenticated (401), resource not found (404)",
+  "  1 scenario left an effect that no effect phrase checks (for example .createdIn or .updatedIn): The carrier does not deliver to the city of the shipment",
+  "     This count covers the 7 scenarios judged, out of 13. Scenarios triggered by an event are not judged on their effects.",
+  "  2 scenarios set up a stub the service never called, from its setup to the end of the scenario: An order cancelled before the hand-over is not shipped, A confirmation delivered twice ships the order once",
+  "     → semantic-cucumber check details these findings, with the system, the stub or the operation concerned.",
+  "",
+  "Never tested with a dependency down",
+  "  Hand a parcel over to the carrier   carrier:labels (read and written)",
+  "",
+  "Report",
+  "  Model: reports/demo-shop-shipping.model.json",
+  "",
+  "✔ 13 scenarios passed",
+  "Your report: file:///project/reports/semantic-report.html"
+ ],
+ "fr": [
+  "Couverture",
+  "  Cas prouvés : 8 sur 12 attendus (66,7 %), sur 5 use cases et 2 événements.",
+  "  4 cas manquants dans 2 use cases :",
+  "    Hand a parcel over to the carrier   2 manquants : non authentifié (401), ressource introuvable (404)",
+  "    Track the parcel of an order        2 manquants : non authentifié (401), ressource introuvable (404)",
+  "  1 scénario a laissé un effet qu'aucune phrase d'effet (par exemple .createdIn ou .updatedIn) ne vérifie : The carrier does not deliver to the city of the shipment",
+  "     Ce compte porte sur les 7 scénarios jugés, sur 13. Les scénarios déclenchés par un événement ne sont pas jugés sur leurs effets.",
+  "  2 scénarios ont posé un mock que le service n'a jamais appelé, de sa pose à la fin du scénario : An order cancelled before the hand-over is not shipped, A confirmation delivered twice ships the order once",
+  "     → semantic-cucumber check détaille ces signalements, avec le système, le mock ou l'opération concernés.",
+  "",
+  "Jamais testés avec une dépendance en panne",
+  "  Hand a parcel over to the carrier   carrier:labels (lue et écrite)",
+  "",
+  "Rapport",
+  "  Modèle : reports/demo-shop-shipping.model.json",
+  "",
+  "✔ 13 scénarios passés",
+  "Votre rapport : file:///project/reports/semantic-report.html"
+ ]
+}

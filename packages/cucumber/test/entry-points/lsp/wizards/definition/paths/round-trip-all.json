@@ -1,0 +1,5346 @@
+[
+ {
+  "project": "orders",
+  "file": "steps/actor.steps.ts",
+  "line": 3,
+  "pattern": "{actorName} is a {actorType}",
+  "writing": {
+   "family": "ActorIs",
+   "traits": [
+    "type of the suite"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/actor.steps.ts",
+  "line": 5,
+  "pattern": "{actor} is not signed in",
+  "writing": {
+   "family": "ActorSignedOut",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 14,
+  "pattern": "the catalog sells {sku:string} at {price:float}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 18,
+  "pattern": "the catalog no longer sells {sku:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 20,
+  "pattern": "the catalog is unavailable",
+  "writing": {
+   "family": "State · applyIn ExternalAPI",
+   "traits": []
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 22,
+  "pattern": "inventory can reserve the stock",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": []
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 26,
+  "pattern": "inventory is out of stock",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": []
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 30,
+  "pattern": "{customer} has an order {orderId:string} that is {status:string}",
+  "writing": {
+   "family": "State · applyIn SqlDatabase",
+   "traits": [
+    "{type of actor}",
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 42,
+  "pattern": "{customer} placed these orders:",
+  "writing": {
+   "family": "State · applyIn SqlDatabase",
+   "traits": [
+    "{type of actor}",
+    "names a table",
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 46,
+  "pattern": "{customer} placed the order {orderId:string} under the idempotency key {key:string}",
+  "writing": {
+   "family": "State · applyIn SqlDatabase",
+   "traits": [
+    "{type of actor}",
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 58,
+  "pattern": "inventory is unavailable",
+  "writing": {
+   "family": "State · applyIn ExternalAPI",
+   "traits": []
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 60,
+  "pattern": "inventory can release the stock",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": []
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 62,
+  "pattern": "inventory cannot release the stock",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": []
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 66,
+  "pattern": "{customer} paid the order {orderId:string}, since cancelled",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation · applyIn SqlDatabase",
+   "traits": [
+    "{type of actor}",
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 73,
+  "pattern": "an order {orderId:resource} placed by {owner:scope}",
+  "writing": {
+   "family": "ResourceInScope · applyIn SqlDatabase",
+   "traits": [
+    "resource or scope",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 77,
+  "pattern": "the payment provider is unavailable",
+  "writing": {
+   "family": "State · applyIn ExternalAPI",
+   "traits": []
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 79,
+  "pattern": "(the ){actor} orders {quantity:int} unit(s) of {sku:string}",
+  "writing": {
+   "family": "ActorPerforms · performs by",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "number",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 82,
+  "pattern": "(the ){actor} orders {quantity:int} unit(s) of {sku:string}, gift wrapped",
+  "writing": {
+   "family": "ActorPerforms · performs by",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "number",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 86,
+  "pattern": "(the ){actor} orders {quantity:int} unit(s) of {sku:string} again, under the idempotency key {key:string}",
+  "writing": {
+   "family": "ActorPerforms · performs by",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "number",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 90,
+  "pattern": "(the ){actor} lists their orders",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 92,
+  "pattern": "(the ){actor} cancels the order {orderId:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 96,
+  "pattern": "(the ){actor} hides the order {orderId:resource}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "resource or scope",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 100,
+  "pattern": "(the ){actor} refunds the order {orderId:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 104,
+  "pattern": "(the ){actor} receives {int}",
+  "writing": {
+   "family": "HttpStatus",
+   "traits": [
+    "{actor}",
+    "number",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 107,
+  "pattern": "{actor} is shown the orders {orderIds:string}",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 111,
+  "pattern": "{actor} is given the address of the order placed",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 115,
+  "pattern": "{actor} is answered the order {orderId:string}",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 119,
+  "pattern": "{actor} is shown no order",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 122,
+  "pattern": "an order of {quantity:int} {sku:string} is recorded for {customer} as {status:string}",
+  "writing": {
+   "family": "Fact · createdIn SqlDatabase",
+   "traits": [
+    "{type of actor}",
+    "quoted value",
+    "number",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 129,
+  "pattern": "the following order is recorded:",
+  "writing": {
+   "family": "Fact · createdIn SqlDatabase",
+   "traits": [
+    "names a table",
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 131,
+  "pattern": "the order is recorded gift wrapped",
+  "writing": {
+   "family": "Fact · createdIn SqlDatabase",
+   "traits": [
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 135,
+  "pattern": "the order is recorded at {price:float} per unit",
+  "writing": {
+   "family": "Fact · createdIn SqlDatabase",
+   "traits": [
+    "number",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 141,
+  "pattern": "no order is recorded",
+  "writing": {
+   "family": "Fact · unchangedIn SqlDatabase",
+   "traits": [
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 143,
+  "pattern": "the order {orderId:string} is now {status:string}",
+  "writing": {
+   "family": "Fact · updatedIn SqlDatabase",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 150,
+  "pattern": "no order is changed",
+  "writing": {
+   "family": "Fact · unchangedIn SqlDatabase",
+   "traits": [
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 154,
+  "pattern": "the order {orderId:string} is now hidden",
+  "writing": {
+   "family": "Fact · updatedIn SqlDatabase",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 162,
+  "pattern": "the audit trail records the order as {event:string}",
+  "writing": {
+   "family": "Fact · createdIn SqlDatabase",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 168,
+  "pattern": "inventory is asked to reserve {quantity:int} {sku:string} for {customer}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "{type of actor}",
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 175,
+  "pattern": "inventory is asked to release {quantity:int} {sku:string} of the order {orderId:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 181,
+  "pattern": "inventory is never called",
+  "writing": {
+   "family": "Fact · notRequested ExternalAPI",
+   "traits": []
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 183,
+  "pattern": "the payment provider is asked to refund the order {orderId:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 188,
+  "pattern": "the order {orderId:string} is refunded",
+  "writing": {
+   "family": "Fact · requested ExternalAPI · updatedIn SqlDatabase",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/ordering.steps.ts",
+  "line": 193,
+  "pattern": "orders announces that the order {orderId:string} is cancelled",
+  "writing": {
+   "family": "Fact · sent MessageBus",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/actor.steps.ts",
+  "line": 3,
+  "pattern": "{actorName} is a {actorType}",
+  "writing": {
+   "family": "ActorIs",
+   "traits": [
+    "type of the suite"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 9,
+  "pattern": "the warehouse holds {units:int} unit(s) of {sku}",
+  "writing": {
+   "family": "State · applyIn SqlDatabase",
+   "traits": [
+    "number",
+    "type of the suite",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 13,
+  "pattern": "the warehouse holds no unit of {sku}, expected back on {day:string}",
+  "writing": {
+   "family": "State · applyIn SqlDatabase",
+   "traits": [
+    "quoted value",
+    "type of the suite"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 17,
+  "pattern": "(an )(the ){actor} is allowed to reserve stock",
+  "writing": {
+   "family": "ActorHasRoles",
+   "traits": [
+    "{actor}",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 19,
+  "pattern": "(an )(the ){actor} presents no credentials",
+  "writing": {
+   "family": "ActorSignedOut",
+   "traits": [
+    "{actor}",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 21,
+  "pattern": "(an )(the ){actor} reserves {quantity:int} {sku} for the order {orderId:string} of {customer:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "number",
+    "type of the suite",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 26,
+  "pattern": "(an )(the ){actor} releases {quantity:int} {sku} of the order {orderId:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "number",
+    "type of the suite",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 30,
+  "pattern": "(the ){actor} reads the stock of {skus:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 32,
+  "pattern": "(the ){actor} takes delivery of {quantity:int} {sku}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "number",
+    "type of the suite",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 34,
+  "pattern": "(the ){actor} announces {sku} back on {day:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "type of the suite",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 36,
+  "pattern": "(an )(the ){actor} receives {int}",
+  "writing": {
+   "family": "HttpStatus",
+   "traits": [
+    "{actor}",
+    "number",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 38,
+  "pattern": "(the ){actor} is shown {units:int} unit(s) of {sku}",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "number",
+    "type of the suite",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 42,
+  "pattern": "(the ){actor} is shown {sku} expected back on {day:string}",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "type of the suite",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 46,
+  "pattern": "(the ){actor} is shown nothing of {sku}",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "type of the suite",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 50,
+  "pattern": "the next delivery of {sku} is expected on {day:string}",
+  "writing": {
+   "family": "Fact · updatedIn SqlDatabase",
+   "traits": [
+    "quoted value",
+    "type of the suite"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 56,
+  "pattern": "the stock of {sku} rises from {from:int} to {to:int}, no delivery expected any more",
+  "writing": {
+   "family": "Fact · updatedIn SqlDatabase",
+   "traits": [
+    "number",
+    "type of the suite",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 63,
+  "pattern": "inventory announces that {sku} is back in stock with {available:int} unit(s)",
+  "writing": {
+   "family": "Fact · sent MessageBus",
+   "traits": [
+    "number",
+    "type of the suite",
+    "optional or alternative text",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 70,
+  "pattern": "(an )(the ){actor} is told the stock is {outcome:string}",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 74,
+  "pattern": "the stock of {sku} drops from {from:int} to {to:int}",
+  "writing": {
+   "family": "Fact · updatedIn SqlDatabase",
+   "traits": [
+    "number",
+    "type of the suite",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 81,
+  "pattern": "the stock of {sku} rises from {from:int} to {to:int}",
+  "writing": {
+   "family": "Fact · updatedIn SqlDatabase",
+   "traits": [
+    "number",
+    "type of the suite",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 88,
+  "pattern": "the stock is untouched",
+  "writing": {
+   "family": "Fact · unchangedIn SqlDatabase",
+   "traits": [
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 92,
+  "pattern": "inventory announces that the order {orderId:string} is confirmed",
+  "writing": {
+   "family": "Fact · sent MessageBus",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 100,
+  "pattern": "inventory announces a shortage for the order {orderId:string}: {requested:int} requested, {available:int} available",
+  "writing": {
+   "family": "Fact · sent MessageBus",
+   "traits": [
+    "quoted value",
+    "number",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "inventory",
+  "file": "steps/stock.steps.ts",
+  "line": 108,
+  "pattern": "inventory announces nothing",
+  "writing": {
+   "family": "Fact · notSent MessageBus",
+   "traits": [
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/actor.steps.ts",
+  "line": 3,
+  "pattern": "{actorName} is a {actorType}",
+  "writing": {
+   "family": "ActorIs",
+   "traits": [
+    "type of the suite"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/actor.steps.ts",
+  "line": 5,
+  "pattern": "{actor} is not signed in",
+  "writing": {
+   "family": "ActorSignedOut",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 13,
+  "pattern": "customers delivers {email:string} in {city:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 17,
+  "pattern": "customers knows no address for {email:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 21,
+  "pattern": "customers is unavailable",
+  "writing": {
+   "family": "State · applyIn ExternalAPI",
+   "traits": []
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 23,
+  "pattern": "a shipment {shipmentId:string} of the order {orderId:string} for {customer:string} is {status:string} in {city:string}",
+  "writing": {
+   "family": "State · applyIn SqlDatabase",
+   "traits": [
+    "actor in clear",
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 29,
+  "pattern": "a shipment {shipmentId:string} of the order {orderId:string} for {customer:string} is {status:string} in {city:string} with {trackingNumber:string}",
+  "writing": {
+   "family": "State · applyIn SqlDatabase",
+   "traits": [
+    "actor in clear",
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 37,
+  "pattern": "the parcel of the order {orderId:resource} of {owner:scope} left with {trackingNumber:string}",
+  "writing": {
+   "family": "ResourceInScope · applyIn SqlDatabase",
+   "traits": [
+    "quoted value",
+    "resource or scope"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 43,
+  "pattern": "the carrier labels the parcel {trackingNumber:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "actor in clear",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 48,
+  "pattern": "the carrier does not deliver to {city:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "actor in clear",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 50,
+  "pattern": "the carrier accepts to cancel the label {trackingNumber:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "actor in clear",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 54,
+  "pattern": "(the ){actor} presents no token",
+  "writing": {
+   "family": "ActorSignedOut",
+   "traits": [
+    "{actor}",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 56,
+  "pattern": "inventory announces that the order {orderId:string} of {customer:string} is confirmed",
+  "writing": {
+   "family": "EventReceived · deliver",
+   "traits": [
+    "actor in clear",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 61,
+  "pattern": "orders announces that the order {orderId:string} of {customer:string} is cancelled",
+  "writing": {
+   "family": "EventReceived · deliver",
+   "traits": [
+    "actor in clear",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 66,
+  "pattern": "(the ){actor} hands the shipment {shipmentId:string} over",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 68,
+  "pattern": "(the ){actor} reports the parcel {trackingNumber:string} delivered",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 72,
+  "pattern": "(the ){actor} tracks the parcel of the order {orderId:resource}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "resource or scope",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 74,
+  "pattern": "(the ){actor} receives {int}",
+  "writing": {
+   "family": "HttpStatus",
+   "traits": [
+    "{actor}",
+    "number",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 76,
+  "pattern": "(the ){actor} is shown the tracking number {trackingNumber:string}",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 81,
+  "pattern": "a shipment of the order {orderId:string} is created {status:string} to {city:string}",
+  "writing": {
+   "family": "Fact · createdIn SqlDatabase",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 88,
+  "pattern": "a shipment of the order {orderId:string} is created {status:string}",
+  "writing": {
+   "family": "Fact · createdIn SqlDatabase",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 95,
+  "pattern": "the shipment of the order {orderId:string} awaits its label",
+  "writing": {
+   "family": "Fact · createdIn SqlDatabase",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 102,
+  "pattern": "no shipment is created",
+  "writing": {
+   "family": "Fact · notCreatedIn SqlDatabase",
+   "traits": [
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 104,
+  "pattern": "no shipment is changed",
+  "writing": {
+   "family": "Fact · unchangedIn SqlDatabase",
+   "traits": [
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 106,
+  "pattern": "no shipment is changed for a while",
+  "writing": {
+   "family": "Fact · unchangedIn SqlDatabase",
+   "traits": [
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 108,
+  "pattern": "the shipment {shipmentId:string} goes from {from:string} to {to:string}",
+  "writing": {
+   "family": "Fact · updatedIn SqlDatabase",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 116,
+  "pattern": "the shipment {shipmentId:string} goes from {from:string} to {to:string} with the tracking number {trackingNumber:string}",
+  "writing": {
+   "family": "Fact · updatedIn SqlDatabase",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 126,
+  "pattern": "the carrier is asked for a label for the order {reference:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "actor in clear",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 130,
+  "pattern": "shipping announces that the order {orderId:string} is shipped with {trackingNumber:string}",
+  "writing": {
+   "family": "Fact · sent MessageBus",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 137,
+  "pattern": "shipping announces that the order {orderId:string} is delivered",
+  "writing": {
+   "family": "Fact · sent MessageBus",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 19,
+  "pattern": "{customer} has an account with the password {password:string}",
+  "writing": {
+   "family": "State · applyIn SqlDatabase",
+   "traits": [
+    "{type of actor}",
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 23,
+  "pattern": "the account of {customer} was deleted",
+  "writing": {
+   "family": "State · applyIn SqlDatabase",
+   "traits": [
+    "{type of actor}",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 27,
+  "pattern": "{customer} failed to sign in five times in a row",
+  "writing": {
+   "family": "State · applyIn SqlDatabase",
+   "traits": [
+    "{type of actor}",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 31,
+  "pattern": "{customer} has the default address {addressId:string} in {city:string}",
+  "writing": {
+   "family": "State · applyIn SqlDatabase",
+   "traits": [
+    "{type of actor}",
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 35,
+  "pattern": "{customer} has another address {addressId:string} in {city:string}",
+  "writing": {
+   "family": "State · applyIn SqlDatabase",
+   "traits": [
+    "{type of actor}",
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 39,
+  "pattern": "(an )(the ){actor} is allowed to read addresses",
+  "writing": {
+   "family": "ActorHasRoles",
+   "traits": [
+    "{actor}",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 41,
+  "pattern": "(a )(the ){actor} signs up as {email:string} named {name:string} with the password {password:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 45,
+  "pattern": "{customer} signs in with the password {password:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 49,
+  "pattern": "(the ){actor} reads the account details",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 51,
+  "pattern": "(the ){actor} adds the delivery address {line:string}, {postalCode:string} {city:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 55,
+  "pattern": "(the ){actor} makes {addressId:string} the default address",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 59,
+  "pattern": "(the ){actor} deletes the account",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 61,
+  "pattern": "(the ){actor} reads the account of {customer}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "{type of actor}",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 65,
+  "pattern": "(an )(the ){actor} reads the default address of {customer}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "{type of actor}",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 69,
+  "pattern": "(the ){actor} receives {int}",
+  "writing": {
+   "family": "HttpStatus",
+   "traits": [
+    "{actor}",
+    "number",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 71,
+  "pattern": "{customer} is given a token",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 78,
+  "pattern": "{actor} is shown the name {name:string}",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 82,
+  "pattern": "{actor} is shown the e-mail {email:string}",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 86,
+  "pattern": "(the ){actor} is given an address in {city:string}",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 90,
+  "pattern": "an account is created for {email:string} named {name:string}",
+  "writing": {
+   "family": "Fact · createdIn SqlDatabase",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 96,
+  "pattern": "no account is created",
+  "writing": {
+   "family": "Fact · notCreatedIn SqlDatabase",
+   "traits": []
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 98,
+  "pattern": "no account is changed",
+  "writing": {
+   "family": "Fact · unchangedIn SqlDatabase",
+   "traits": []
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 100,
+  "pattern": "the account of {customer} is anonymized",
+  "writing": {
+   "family": "Fact · updatedIn SqlDatabase",
+   "traits": [
+    "{type of actor}",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 110,
+  "pattern": "the address {line:string} in {city:string} is recorded as the default one of {customer}",
+  "writing": {
+   "family": "Fact · createdIn SqlDatabase",
+   "traits": [
+    "{type of actor}",
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 117,
+  "pattern": "no address is recorded",
+  "writing": {
+   "family": "Fact · notCreatedIn SqlDatabase",
+   "traits": []
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 119,
+  "pattern": "the default address of {customer} moves from {from:string} to {to:string}",
+  "writing": {
+   "family": "Fact · updatedIn SqlDatabase",
+   "traits": [
+    "{type of actor}",
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 128,
+  "pattern": "the addresses of {customer} are removed",
+  "writing": {
+   "family": "Fact · removedFrom SqlDatabase",
+   "traits": [
+    "{type of actor}",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 135,
+  "pattern": "customers announces that {email:string} registered",
+  "writing": {
+   "family": "Fact · sent MessageBus",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/accounts.steps.ts",
+  "line": 142,
+  "pattern": "customers announces nothing",
+  "writing": {
+   "family": "Fact · notSent MessageBus",
+   "traits": [
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/actor.steps.ts",
+  "line": 3,
+  "pattern": "{actorName} is a {actorType}",
+  "writing": {
+   "family": "ActorIs",
+   "traits": [
+    "type of the suite"
+   ]
+  }
+ },
+ {
+  "project": "customers",
+  "file": "steps/actor.steps.ts",
+  "line": 5,
+  "pattern": "{actor} is not signed in",
+  "writing": {
+   "family": "ActorSignedOut",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/actor.steps.ts",
+  "line": 3,
+  "pattern": "{actorName} is a {actorType}",
+  "writing": {
+   "family": "ActorIs",
+   "traits": [
+    "type of the suite"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/actor.steps.ts",
+  "line": 5,
+  "pattern": "{actor} is not signed in",
+  "writing": {
+   "family": "ActorSignedOut",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 8,
+  "pattern": "the catalogue holds {sku:string} on sale at {price:float} in {category:string}",
+  "writing": {
+   "family": "State · applyIn DocumentDatabase",
+   "traits": [
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 12,
+  "pattern": "the catalogue holds {sku:string} as a draft at {price:float} in {category:string}",
+  "writing": {
+   "family": "State · applyIn DocumentDatabase",
+   "traits": [
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 16,
+  "pattern": "the catalogue holds {sku:string} withdrawn at {price:float} in {category:string}",
+  "writing": {
+   "family": "State · applyIn DocumentDatabase",
+   "traits": [
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 20,
+  "pattern": "the catalogue holds {sku:string} on sale at {price:float} in {category:string}, with the photos {images:string} and the description {description:string}",
+  "writing": {
+   "family": "State · applyIn DocumentDatabase",
+   "traits": [
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 26,
+  "pattern": "{sku:string} has these reviews:",
+  "writing": {
+   "family": "State · applyIn DocumentDatabase",
+   "traits": [
+    "quoted value",
+    "names a table",
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 32,
+  "pattern": "customers knows the customer as {name:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "actor in clear",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 34,
+  "pattern": "the customer's account no longer exists",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "actor in clear"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 36,
+  "pattern": "customers is unavailable",
+  "writing": {
+   "family": "State · applyIn ExternalAPI",
+   "traits": []
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 38,
+  "pattern": "(the ){actor} browses the {category:string} category",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 40,
+  "pattern": "(the ){actor} reads the product {sku:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 42,
+  "pattern": "(the ){actor} reads the reviews of {sku:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 44,
+  "pattern": "(the ){actor} rates {sku:string} {rating:int} stars, saying {comment:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "number",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 48,
+  "pattern": "(the ){actor} creates the product {sku:string} named {name:string} in {category:string} at {price:float}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "number",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 52,
+  "pattern": "(the ){actor} puts {sku:string} on sale",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 54,
+  "pattern": "(the ){actor} changes the price of {sku:string} to {price:float}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "number",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 58,
+  "pattern": "(the ){actor} withdraws {sku:string} from sale",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 60,
+  "pattern": "(the ){actor} receives {int}",
+  "writing": {
+   "family": "HttpStatus",
+   "traits": [
+    "{actor}",
+    "number",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 62,
+  "pattern": "(the ){actor} is shown only {sku:string}",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 66,
+  "pattern": "(the ){actor} is shown the price {price:float}",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "number",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 70,
+  "pattern": "(the ){actor} is shown the photos {images:string}, the first as the main one",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 75,
+  "pattern": "(the ){actor} is shown the description {description:string}",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 79,
+  "pattern": "(the ){actor} is shown {count:int} rating(s) of {stars:int} stars",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "number",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 83,
+  "pattern": "(the ){actor} is shown the review of {author:string} first",
+  "writing": {
+   "family": "Result",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 88,
+  "pattern": "a review of {sku:string} by {author:string} giving {rating:int} stars is recorded",
+  "writing": {
+   "family": "Fact · createdIn DocumentDatabase",
+   "traits": [
+    "quoted value",
+    "number",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 94,
+  "pattern": "no review is recorded",
+  "writing": {
+   "family": "Fact · unchangedIn DocumentDatabase",
+   "traits": [
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 96,
+  "pattern": "the product {sku:string} is recorded as a draft at {price:float}",
+  "writing": {
+   "family": "Fact · createdIn DocumentDatabase",
+   "traits": [
+    "quoted value",
+    "number",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 102,
+  "pattern": "no product is changed",
+  "writing": {
+   "family": "Fact · unchangedIn DocumentDatabase",
+   "traits": [
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 104,
+  "pattern": "the product {sku:string} goes from {from:string} to {to:string}",
+  "writing": {
+   "family": "Fact · updatedIn DocumentDatabase",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 111,
+  "pattern": "the price of {sku:string} goes from {from:float} to {to:float}",
+  "writing": {
+   "family": "Fact · updatedIn DocumentDatabase",
+   "traits": [
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 119,
+  "pattern": "catalog announces that the price of {sku:string} is now {price:float}",
+  "writing": {
+   "family": "Fact · sent MessageBus",
+   "traits": [
+    "quoted value",
+    "number",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "catalog",
+  "file": "steps/catalog.steps.ts",
+  "line": 126,
+  "pattern": "catalog announces that {sku:string} is withdrawn",
+  "writing": {
+   "family": "Fact · sent MessageBus",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/live-tracking.steps.ts",
+  "line": 7,
+  "pattern": "Grace muted the live news of the order {orderId:string}",
+  "writing": {
+   "family": "State · applyIn PushChannel",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/live-tracking.steps.ts",
+  "line": 9,
+  "pattern": "shipping announces that an order is delivered:",
+  "writing": {
+   "family": "EventReceived · deliver",
+   "traits": [
+    "doc string"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/live-tracking.steps.ts",
+  "line": 14,
+  "pattern": "Grace hears live that the order {orderId:string} left with {trackingNumber:string}",
+  "writing": {
+   "family": "Fact · sent PushChannel",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/live-tracking.steps.ts",
+  "line": 21,
+  "pattern": "Grace hears live that the order {orderId:string} was delivered",
+  "writing": {
+   "family": "Fact · sent PushChannel",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/live-tracking.steps.ts",
+  "line": 29,
+  "pattern": "Grace hears nothing live about the order {orderId:string}",
+  "writing": {
+   "family": "Fact · notSent PushChannel",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/notification.steps.ts",
+  "line": 11,
+  "pattern": "the confirmation of the order {orderId:string} was already mailed to {customer:string}",
+  "writing": {
+   "family": "State · applyIn Cache",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/notification.steps.ts",
+  "line": 17,
+  "pattern": "inventory announces that an order is confirmed:",
+  "writing": {
+   "family": "EventReceived · deliver",
+   "traits": [
+    "doc string"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/notification.steps.ts",
+  "line": 21,
+  "pattern": "inventory announces a stock shortage:",
+  "writing": {
+   "family": "EventReceived · deliver",
+   "traits": [
+    "doc string"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/notification.steps.ts",
+  "line": 26,
+  "pattern": "an order confirmation mail for the order {orderId:string} is sent to {to:string}",
+  "writing": {
+   "family": "Fact · sent Mailbox",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/notification.steps.ts",
+  "line": 33,
+  "pattern": "an awaiting-stock mail for the order {orderId:string} is sent to {to:string}",
+  "writing": {
+   "family": "Fact · sent Mailbox",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/notification.steps.ts",
+  "line": 42,
+  "pattern": "no mail is sent about the order {orderId:string}",
+  "writing": {
+   "family": "Fact · notSent Mailbox",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/notification.steps.ts",
+  "line": 46,
+  "pattern": "the confirmation of the order {orderId:string} is remembered as mailed to {customer:string}",
+  "writing": {
+   "family": "Fact · createdIn Cache",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/notification.steps.ts",
+  "line": 54,
+  "pattern": "customers announces that a customer registered:",
+  "writing": {
+   "family": "EventReceived · deliver",
+   "traits": [
+    "doc string"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/notification.steps.ts",
+  "line": 58,
+  "pattern": "customers announces that an account was deleted:",
+  "writing": {
+   "family": "EventReceived · deliver",
+   "traits": [
+    "doc string"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/notification.steps.ts",
+  "line": 62,
+  "pattern": "a welcome mail is sent to {to:string}",
+  "writing": {
+   "family": "Fact · sent Mailbox",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/notification.steps.ts",
+  "line": 69,
+  "pattern": "a mail confirming the deletion is sent to {to:string}",
+  "writing": {
+   "family": "Fact · sent Mailbox",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/notification.steps.ts",
+  "line": 76,
+  "pattern": "shipping announces that an order is shipped:",
+  "writing": {
+   "family": "EventReceived · deliver",
+   "traits": [
+    "doc string"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/notification.steps.ts",
+  "line": 80,
+  "pattern": "a mail telling the parcel of the order {orderId:string} left is sent to {to:string} with {trackingNumber:string}",
+  "writing": {
+   "family": "Fact · sent Mailbox",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/stock-alerts.steps.ts",
+  "line": 11,
+  "pattern": "{email:string} waits for {sku:string} under the alert {alertId:string}",
+  "writing": {
+   "family": "State · applyIn Cache",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/stock-alerts.steps.ts",
+  "line": 15,
+  "pattern": "(the ){actor} asks to be told when {sku:string} is back, at {email:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/stock-alerts.steps.ts",
+  "line": 19,
+  "pattern": "(the ){actor} takes back the alert {alertId:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/stock-alerts.steps.ts",
+  "line": 21,
+  "pattern": "inventory announces that a product is back in stock:",
+  "writing": {
+   "family": "EventReceived · deliver",
+   "traits": [
+    "doc string"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/stock-alerts.steps.ts",
+  "line": 25,
+  "pattern": "(the ){actor} receives {int}",
+  "writing": {
+   "family": "HttpStatus",
+   "traits": [
+    "{actor}",
+    "number",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/stock-alerts.steps.ts",
+  "line": 27,
+  "pattern": "an alert on {sku:string} for {email:string} is recorded",
+  "writing": {
+   "family": "Fact · createdIn Cache",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/stock-alerts.steps.ts",
+  "line": 33,
+  "pattern": "no alert is recorded",
+  "writing": {
+   "family": "Fact · unchangedIn Cache",
+   "traits": [
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/stock-alerts.steps.ts",
+  "line": 36,
+  "pattern": "the alert {alertId:string} is forgotten",
+  "writing": {
+   "family": "Fact · removedFrom Cache",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/stock-alerts.steps.ts",
+  "line": 43,
+  "pattern": "a back-in-stock mail for {sku:string} is sent to {to:string}",
+  "writing": {
+   "family": "Fact · sent Mailbox",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/stock-alerts.steps.ts",
+  "line": 48,
+  "pattern": "no back-in-stock mail is sent",
+  "writing": {
+   "family": "Fact · notSent Mailbox",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/access.steps.ts",
+  "line": 7,
+  "pattern": "a {actor} asks for {address:string}",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/access.steps.ts",
+  "line": 8,
+  "pattern": "a {actor} opens an unknown page",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/access.steps.ts",
+  "line": 11,
+  "pattern": "the {customer} opens catalog management",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/access.steps.ts",
+  "line": 13,
+  "pattern": "the {actor} chooses to sign in to continue",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/access.steps.ts",
+  "line": 15,
+  "pattern": "the visitor/customer lands on {string}",
+  "writing": {
+   "family": "Fact · holdsIn not a system",
+   "traits": [
+    "actor in clear",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/access.steps.ts",
+  "line": 18,
+  "pattern": "the visitor/customer must sign in first",
+  "writing": {
+   "family": "Result · holdsIn not a system",
+   "traits": [
+    "actor in clear",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/access.steps.ts",
+  "line": 19,
+  "pattern": "the page is not found",
+  "writing": {
+   "family": "Fact · holdsIn not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/access.steps.ts",
+  "line": 22,
+  "pattern": "the customer is refused catalog management",
+  "writing": {
+   "family": "Result · holdsIn not a system",
+   "traits": [
+    "actor in clear"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/access.steps.ts",
+  "line": 24,
+  "pattern": "a sign-in required notice is shown",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/access.steps.ts",
+  "line": 27,
+  "pattern": "an access denied notice is shown",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/access.steps.ts",
+  "line": 30,
+  "pattern": "a not found notice is shown",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/access.steps.ts",
+  "line": 33,
+  "pattern": "the catalog management panel is shown",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/account.steps.ts",
+  "line": 7,
+  "pattern": "customers knows the addresses of the customer:",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "actor in clear",
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/account.steps.ts",
+  "line": 15,
+  "pattern": "customers accepts a new address as {addressId:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/account.steps.ts",
+  "line": 18,
+  "pattern": "customers accepts {addressId:string} as the default address",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/account.steps.ts",
+  "line": 21,
+  "pattern": "customers accepts to close the account",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/account.steps.ts",
+  "line": 23,
+  "pattern": "the {customer} adds the address {line:string}, {postalCode:string} {city:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/account.steps.ts",
+  "line": 26,
+  "pattern": "the {customer} makes {address:string} their default address",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/account.steps.ts",
+  "line": 27,
+  "pattern": "the {customer} starts closing their account",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/account.steps.ts",
+  "line": 28,
+  "pattern": "the {customer} closes their account",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/account.steps.ts",
+  "line": 30,
+  "pattern": "the account lists:",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/account.steps.ts",
+  "line": 31,
+  "pattern": "the address dialog is closed",
+  "writing": {
+   "family": "Fact · notShown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/account.steps.ts",
+  "line": 32,
+  "pattern": "closing the account is to confirm",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/account.steps.ts",
+  "line": 36,
+  "pattern": "customers received the address {line:string}, {postalCode:string} {city:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/account.steps.ts",
+  "line": 42,
+  "pattern": "customers received {addressId:string} as the default address",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/account.steps.ts",
+  "line": 45,
+  "pattern": "customers received the closing of the account",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/actors.steps.ts",
+  "line": 3,
+  "pattern": "{actorName} is a {actorType}",
+  "writing": {
+   "family": "ActorIs",
+   "traits": [
+    "type of the suite"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/actors.steps.ts",
+  "line": 6,
+  "pattern": "the {actor} is signed in",
+  "writing": {
+   "family": "ActorSignedIn",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/actors.steps.ts",
+  "line": 8,
+  "pattern": "the {actor} is signed in as a merchandiser",
+  "writing": {
+   "family": "ActorHasRoles",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/actors.steps.ts",
+  "line": 10,
+  "pattern": "the {actor} is signed out",
+  "writing": {
+   "family": "ActorSignedOut",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/actors.steps.ts",
+  "line": 12,
+  "pattern": "the {customer}'s session has expired",
+  "writing": {
+   "family": "ActorHasInvalidCredentials",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 13,
+  "pattern": "the customer has previously put {quantity:int} {name:string} at {price:string} in their cart",
+  "writing": {
+   "family": "State · applyIn BrowserStorage",
+   "traits": [
+    "actor in clear",
+    "quoted value",
+    "number",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 16,
+  "pattern": "the customer has previously put in their cart:",
+  "writing": {
+   "family": "State · applyIn BrowserStorage",
+   "traits": [
+    "actor in clear",
+    "names a table",
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 19,
+  "pattern": "the customer has previously set aside {quantity:int} {name:string} at {price:string} for later",
+  "writing": {
+   "family": "State · applyIn BrowserStorage",
+   "traits": [
+    "actor in clear",
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 23,
+  "pattern": "the {customer} increases the quantity of {name:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 24,
+  "pattern": "the {customer} removes {name:string} from their cart",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 26,
+  "pattern": "the {customer} sets {name:string} aside for later",
+  "writing": {
+   "family": "ActorPerforms · performs by",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 28,
+  "pattern": "the {customer} puts {name:string} back in their cart",
+  "writing": {
+   "family": "ActorPerforms · performs by",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 30,
+  "pattern": "the {customer} chooses gift wrapping",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 31,
+  "pattern": "the {customer} no longer wants gift wrapping",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 33,
+  "pattern": "the cart holds {quantity:string} {name:string} for {total:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 36,
+  "pattern": "the cart shows {name:string} with the photo {photo:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 39,
+  "pattern": "the cart totals {amount:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 40,
+  "pattern": "the cart is empty",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 41,
+  "pattern": "{name:string} is no longer in the cart",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 46,
+  "pattern": "the browser keeps {quantity:int} {sku:string} in the cart",
+  "writing": {
+   "family": "Fact · changedIn BrowserStorage",
+   "traits": [
+    "quoted value",
+    "number",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 49,
+  "pattern": "the browser keeps {sku:string} in the cart with the photo {photo:string}",
+  "writing": {
+   "family": "Fact · changedIn BrowserStorage",
+   "traits": [
+    "quoted value",
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 52,
+  "pattern": "the browser keeps an empty cart",
+  "writing": {
+   "family": "Fact · changedIn BrowserStorage",
+   "traits": [
+    "names a table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 54,
+  "pattern": "{name:string} is set aside for later",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 55,
+  "pattern": "nothing is set aside for later",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 56,
+  "pattern": "the browser keeps {quantity:int} {sku:string} for later",
+  "writing": {
+   "family": "Fact · changedIn BrowserStorage",
+   "traits": [
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 60,
+  "pattern": "the browser still keeps {quantity:int} {sku:string} for later",
+  "writing": {
+   "family": "Fact · holdsIn BrowserStorage",
+   "traits": [
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 63,
+  "pattern": "gift wrapping costs {cost:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 64,
+  "pattern": "gift wrapping costs nothing",
+  "writing": {
+   "family": "Fact · notShown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 65,
+  "pattern": "gift wrapping is ticked",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 66,
+  "pattern": "gift wrapping is unticked",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 68,
+  "pattern": "orders received a gift-wrapped order for {quantity:int} {sku:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/cart.steps.ts",
+  "line": 71,
+  "pattern": "orders received no gift wrapping",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog-management.steps.ts",
+  "line": 9,
+  "pattern": "catalog records {sku:string} named {name:string} at {price:string} as a draft",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog-management.steps.ts",
+  "line": 12,
+  "pattern": "catalog publishes {sku:string} named {name:string} at {price:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog-management.steps.ts",
+  "line": 15,
+  "pattern": "catalog withdraws {sku:string} named {name:string} at {price:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog-management.steps.ts",
+  "line": 18,
+  "pattern": "catalog reprices {sku:string} named {name:string} at {price:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog-management.steps.ts",
+  "line": 22,
+  "pattern": "the {customer} creates {sku:string} named {name:string} at {price:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog-management.steps.ts",
+  "line": 25,
+  "pattern": "the {customer} puts a new product {sku:string} named {name:string} at {price:string} on sale",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog-management.steps.ts",
+  "line": 28,
+  "pattern": "the {customer} takes {name:string} off sale",
+  "writing": {
+   "family": "ActorPerforms · performs by",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog-management.steps.ts",
+  "line": 30,
+  "pattern": "the {customer} changes the price of {name:string} to {price:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog-management.steps.ts",
+  "line": 32,
+  "pattern": "the board shows {name:string} {state:string} at {price:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog-management.steps.ts",
+  "line": 36,
+  "pattern": "catalog received the product {sku:string} named {name:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog-management.steps.ts",
+  "line": 39,
+  "pattern": "catalog was asked to publish {sku:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog-management.steps.ts",
+  "line": 40,
+  "pattern": "catalog was asked to withdraw {sku:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog-management.steps.ts",
+  "line": 41,
+  "pattern": "catalog was asked to reprice {sku:string} at {price:int} cents",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 15,
+  "pattern": "catalog sells in {category:string}:",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value",
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 18,
+  "pattern": "catalog cannot list {category:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 21,
+  "pattern": "catalog sells {sku:string} named {name:string} at {price:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 24,
+  "pattern": "catalog sells {sku:string} named {name:string} at {price:string} with the photo {photo:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 27,
+  "pattern": "catalog no longer sells {sku:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 31,
+  "pattern": "a/the {actor} opens the catalog",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 33,
+  "pattern": "the {actor} chooses the category {label:string}",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 34,
+  "pattern": "the {actor} retries loading the catalog",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 35,
+  "pattern": "the {actor} searches for {term:string}",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 36,
+  "pattern": "the {actor} clears the search",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 37,
+  "pattern": "the {actor} picks the suggestion {name:string}",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 38,
+  "pattern": "the {actor} adds {name:string} to their cart from the catalog",
+  "writing": {
+   "family": "ActorPerforms · performs by",
+   "traits": [
+    "{actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 40,
+  "pattern": "a/the {actor} opens the product {sku:string}",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 41,
+  "pattern": "the {actor} hovers the price details",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 42,
+  "pattern": "a/the {actor} adds {sku:string} to their cart from its page",
+  "writing": {
+   "family": "ActorPerforms · performs by",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 44,
+  "pattern": "the catalog lists:",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 45,
+  "pattern": "the catalog lists {name:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 46,
+  "pattern": "the catalog shows the photos:",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 47,
+  "pattern": "the catalog shows {name:string} without a photo",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 50,
+  "pattern": "the product sheet shows the photo {photo:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 51,
+  "pattern": "the catalog failed to load",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 53,
+  "pattern": "the suggestions are:",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 56,
+  "pattern": "no suggestion is shown",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 58,
+  "pattern": "the product sheet shows {name:string} at {price:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 61,
+  "pattern": "a hint reads {text:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 64,
+  "pattern": "catalog was asked for the products of {category:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 67,
+  "pattern": "catalog was asked for the product {sku:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 71,
+  "pattern": "catalog sells {sku:string} named {name:string} at {price:string} with the photos:",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value",
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 75,
+  "pattern": "catalog sells {sku:string} named {name:string} at {price:string}, described as {description:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 79,
+  "pattern": "the {actor} looks at photo {index:int}",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 81,
+  "pattern": "the gallery offers {count:int} photos",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 82,
+  "pattern": "the gallery has no thumbnail",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 83,
+  "pattern": "the product sheet reads {text:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 84,
+  "pattern": "the page suggests:",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 85,
+  "pattern": "the page suggests nothing",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 86,
+  "pattern": "the thumbnail of photo {index:int} is the one marked as shown",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 92,
+  "pattern": "the {actor} clicks the photo of {sku:string}",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/catalog.steps.ts",
+  "line": 93,
+  "pattern": "the visitor lands on a product page",
+  "writing": {
+   "family": "Fact · holdsIn not a system",
+   "traits": [
+    "actor in clear"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/delivery-offer.steps.ts",
+  "line": 5,
+  "pattern": "the delivery offer was closed on a previous visit",
+  "writing": {
+   "family": "State · applyIn BrowserStorage",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/delivery-offer.steps.ts",
+  "line": 7,
+  "pattern": "the {actor} closes the delivery offer",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/delivery-offer.steps.ts",
+  "line": 9,
+  "pattern": "the delivery offer is shown",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/delivery-offer.steps.ts",
+  "line": 10,
+  "pattern": "the delivery offer is not shown",
+  "writing": {
+   "family": "Fact · notShown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/delivery-offer.steps.ts",
+  "line": 11,
+  "pattern": "the browser remembers the delivery offer was closed",
+  "writing": {
+   "family": "Fact · changedIn BrowserStorage",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/delivery-promise.steps.ts",
+  "line": 5,
+  "pattern": "it is {time:string} for the customer",
+  "writing": {
+   "family": "BrowserIs",
+   "traits": [
+    "actor in clear",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/delivery-promise.steps.ts",
+  "line": 7,
+  "pattern": "the product page promises {promise:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/navigation.steps.ts",
+  "line": 7,
+  "pattern": "a {actor} opens the home page",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/navigation.steps.ts",
+  "line": 8,
+  "pattern": "the {actor} chooses to sign in",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/navigation.steps.ts",
+  "line": 9,
+  "pattern": "the {actor} chooses to browse the catalog",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/navigation.steps.ts",
+  "line": 11,
+  "pattern": "the {customer} opens their cart",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/navigation.steps.ts",
+  "line": 15,
+  "pattern": "the {customer} follows a link to their cart",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/navigation.steps.ts",
+  "line": 17,
+  "pattern": "the home page presents the shop",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/navigation.steps.ts",
+  "line": 21,
+  "pattern": "the cart is shown",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/navigation.steps.ts",
+  "line": 24,
+  "pattern": "the {customer} goes to the {tab:string} tab",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/offline.steps.ts",
+  "line": 4,
+  "pattern": "the customer has no network",
+  "writing": {
+   "family": "BrowserIs",
+   "traits": [
+    "actor in clear"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/offline.steps.ts",
+  "line": 6,
+  "pattern": "the cart says checking out waits for the network",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/offline.steps.ts",
+  "line": 9,
+  "pattern": "the cart says nothing of the network",
+  "writing": {
+   "family": "Fact · notShown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/offline.steps.ts",
+  "line": 10,
+  "pattern": "checking out is not offered",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/offline.steps.ts",
+  "line": 11,
+  "pattern": "checking out is offered",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 23,
+  "pattern": "customers knows the customer's default address {address:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "actor in clear",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 27,
+  "pattern": "orders accepts the order as {orderId:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 30,
+  "pattern": "orders refuses the order: the product is no longer sold",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 33,
+  "pattern": "orders is unavailable",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 35,
+  "pattern": "orders shows {orderId:string}: {quantity:int} {sku:string} at {price:string}, {status:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 41,
+  "pattern": "orders lists the orders:",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 44,
+  "pattern": "orders accepts the cancellation of {orderId:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 47,
+  "pattern": "orders refuses the cancellation of {orderId:string}: it has shipped",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 50,
+  "pattern": "orders cannot cancel {orderId:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 53,
+  "pattern": "orders accepts to hide {orderId:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 55,
+  "pattern": "shipping has no parcel for {orderId:string} yet",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 58,
+  "pattern": "shipping shows the parcel of {orderId:string} {status:string} with tracking {tracking:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 65,
+  "pattern": "the {customer} checks out",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 66,
+  "pattern": "the {customer} places the order",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 67,
+  "pattern": "the {customer} places the order gift-wrapped",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 68,
+  "pattern": "the {actor} presses {key:string}",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 70,
+  "pattern": "the {customer} opens their orders",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 73,
+  "pattern": "the {customer} opens the order {orderId:string}",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 74,
+  "pattern": "the {customer} stops following the parcel",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 75,
+  "pattern": "the {customer} starts cancelling the order",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 76,
+  "pattern": "the {customer} cancels the order {orderId:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 77,
+  "pattern": "the {customer} hides {orderId:string} from their history",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 80,
+  "pattern": "the parcel of {orderId:string} ships with tracking {tracking:string}",
+  "writing": {
+   "family": "EventReceived · deliver",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 83,
+  "pattern": "the parcel of {orderId:string} is delivered",
+  "writing": {
+   "family": "EventReceived · deliver",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 85,
+  "pattern": "orders received an order for {quantity:int} {sku:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 88,
+  "pattern": "orders received the cancellation of {orderId:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 90,
+  "pattern": "the order dialog shows {text:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 91,
+  "pattern": "the order dialog is shown",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 92,
+  "pattern": "the order dialog is closed",
+  "writing": {
+   "family": "Fact · disappears not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 94,
+  "pattern": "the order shows the status {status:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 95,
+  "pattern": "the delivery shows {status:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 96,
+  "pattern": "the delivery shows {status:string} with tracking {tracking:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 99,
+  "pattern": "the page asks notifications to stop telling about {orderId:string}",
+  "writing": {
+   "family": "Fact · sent PushChannel",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 102,
+  "pattern": "the page asks notifications to stop telling about no order",
+  "writing": {
+   "family": "Fact · notSent PushChannel",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 103,
+  "pattern": "the order says {text:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 104,
+  "pattern": "the tracking of the order reads {text:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 105,
+  "pattern": "the cancellation is refused",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 106,
+  "pattern": "the order is refused",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 107,
+  "pattern": "a cancellation to confirm is shown",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 109,
+  "pattern": "the history lists:",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 110,
+  "pattern": "{orderId:string} is no longer in the history",
+  "writing": {
+   "family": "Fact · disappears not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 114,
+  "pattern": "the order shows {name:string} with the photo {photo:string}, {amount:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/orders.steps.ts",
+  "line": 117,
+  "pattern": "the order shows {name:string} without a photo, {amount:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/phone.steps.ts",
+  "line": 4,
+  "pattern": "the visitor browses on a phone",
+  "writing": {
+   "family": "BrowserIs",
+   "traits": [
+    "actor in clear"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/phone.steps.ts",
+  "line": 6,
+  "pattern": "the {actor} opens the menu",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/phone.steps.ts",
+  "line": 8,
+  "pattern": "the tabs are folded behind the Menu button",
+  "writing": {
+   "family": "Fact · notShown not a system · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/phone.steps.ts",
+  "line": 11,
+  "pattern": "the tabs are shown, without a Menu button",
+  "writing": {
+   "family": "Fact · notShown not a system · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/phone.steps.ts",
+  "line": 14,
+  "pattern": "the menu offers the {tab:string} tab",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/recently-viewed.steps.ts",
+  "line": 7,
+  "pattern": "the visitor viewed {name:string} earlier in this tab",
+  "writing": {
+   "family": "State · applyIn BrowserStorage",
+   "traits": [
+    "actor in clear",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/recently-viewed.steps.ts",
+  "line": 11,
+  "pattern": "the home page recalls {name:string} among the recently viewed",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/recently-viewed.steps.ts",
+  "line": 14,
+  "pattern": "the home page recalls nothing recently viewed",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/recently-viewed.steps.ts",
+  "line": 15,
+  "pattern": "the tab remembers {sku:string} was viewed",
+  "writing": {
+   "family": "Fact · changedIn BrowserStorage",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/review-drafts.steps.ts",
+  "line": 4,
+  "pattern": "the customer started a review of {sku:string} saying {comment:string}",
+  "writing": {
+   "family": "State · applyIn BrowserDatabase",
+   "traits": [
+    "actor in clear",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/review-drafts.steps.ts",
+  "line": 8,
+  "pattern": "the browser keeps the review of {sku:string} started as {comment:string}",
+  "writing": {
+   "family": "Fact · changedIn BrowserDatabase",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/review-drafts.steps.ts",
+  "line": 11,
+  "pattern": "the browser keeps no review of {sku:string} started",
+  "writing": {
+   "family": "Fact · changedIn BrowserDatabase",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 9,
+  "pattern": "catalog has these reviews of {sku:string}:",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value",
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 14,
+  "pattern": "catalog has no review of {sku:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 17,
+  "pattern": "catalog publishes the review of {sku:string} by {author:string}: {rating:int} stars, {comment:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 22,
+  "pattern": "catalog cannot publish a review",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 24,
+  "pattern": "the {customer} gives it {rating:int} stars",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 25,
+  "pattern": "the {customer} comments {comment:string}",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 26,
+  "pattern": "the {customer} posts a review of {sku:string}: {rating:int} stars, {comment:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}",
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 29,
+  "pattern": "the {customer} posts a review of {sku:string}: {rating:int} stars, no comment",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}",
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 33,
+  "pattern": "the product is rated {average:string} from {count:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 36,
+  "pattern": "the ratings are shared as:",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 37,
+  "pattern": "the first review is by {author:string}, {rating:string}: {comment:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 40,
+  "pattern": "the product has no review yet",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 41,
+  "pattern": "signing in is asked before rating",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 42,
+  "pattern": "the review cannot be posted yet",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 43,
+  "pattern": "the review can be posted",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 44,
+  "pattern": "the rating given is {rating:int} stars",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 45,
+  "pattern": "the comment {comment:string} is still there",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/reviews.steps.ts",
+  "line": 49,
+  "pattern": "catalog received a review of {sku:string}: {rating:int} stars, {comment:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value",
+    "number"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 10,
+  "pattern": "customers accepts the password of {email:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 13,
+  "pattern": "customers refuses the password",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 16,
+  "pattern": "a {visitor} signs in as {email:string} with the password {password:string}",
+  "writing": {
+   "family": "ActorPerforms · performs by",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 21,
+  "pattern": "(the ){actor} opens their account",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{actor}",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 23,
+  "pattern": "the {customer} signs out",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 25,
+  "pattern": "customers received a sign-in for {email:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 27,
+  "pattern": "a session cookie is set",
+  "writing": {
+   "family": "Fact · holdsIn not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 28,
+  "pattern": "no session cookie is set",
+  "writing": {
+   "family": "Fact · holdsIn not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 30,
+  "pattern": "the header shows {email:string} signed in",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 33,
+  "pattern": "the account shows {email:string} signed in",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 36,
+  "pattern": "the sign-in is refused",
+  "writing": {
+   "family": "Result · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 37,
+  "pattern": "a sign-in error reads {text:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 39,
+  "pattern": "the {customer} opens their account menu",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 40,
+  "pattern": "the {customer} chooses {entry:string} in their account menu",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 41,
+  "pattern": "the {customer} clicks elsewhere on the page",
+  "writing": {
+   "family": "ActorPerforms · acts on the screen",
+   "traits": [
+    "{type of actor}"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 43,
+  "pattern": "the account menu offers:",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "data table"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 46,
+  "pattern": "the account menu is open",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/session.steps.ts",
+  "line": 47,
+  "pattern": "the account menu is closed",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 8,
+  "pattern": "inventory has no {sku:string} left",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 11,
+  "pattern": "inventory has no {sku:string} left, expected back on {date:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 14,
+  "pattern": "inventory cannot tell the stock",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 16,
+  "pattern": "notifications accepts the alert as {alertId:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 19,
+  "pattern": "notifications cannot take the alert",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 22,
+  "pattern": "notifications accepts to cancel {alertId:string}",
+  "writing": {
+   "family": "State · applyIn ExternalAPI operation",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 26,
+  "pattern": "a/the {actor} asks to be told at {email:string} when {sku:string} is back",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 29,
+  "pattern": "the {customer} asks to be told when {sku:string} is back, with the deals of its category",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{type of actor}",
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 32,
+  "pattern": "a/the {actor} cancels the alert they set at {email:string} for {sku:string}",
+  "writing": {
+   "family": "ActorPerforms · performs",
+   "traits": [
+    "{actor}",
+    "quoted value",
+    "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 36,
+  "pattern": "the catalog shows {name:string} {stock:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 39,
+  "pattern": "the product sheet says {text:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 40,
+  "pattern": "the product cannot be added to the cart",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 41,
+  "pattern": "the product can be added to the cart",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 42,
+  "pattern": "the alert is set for {email:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 43,
+  "pattern": "the alert can be set again",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 46,
+  "pattern": "the alert is refused: {text:string}",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 48,
+  "pattern": "notifications received an alert for {sku:string} to {email:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 51,
+  "pattern": "notifications received the cancellation of {alertId:string}",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 55,
+  "pattern": "notifications was asked for the deals of the category too",
+  "writing": {
+   "family": "Fact · requested ExternalAPI",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/stock.steps.ts",
+  "line": 59,
+  "pattern": "notifications received no alert",
+  "writing": {
+   "family": "Fact · notRequested ExternalAPI",
+   "traits": []
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/toaster.steps.ts",
+  "line": 5,
+  "pattern": "a success toast reads {text:string}",
+  "writing": {
+   "family": "Fact · appears not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/toaster.steps.ts",
+  "line": 8,
+  "pattern": "an info toast reads {text:string}",
+  "writing": {
+   "family": "Fact · appears not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/toaster.steps.ts",
+  "line": 11,
+  "pattern": "an error toast reads {text:string}",
+  "writing": {
+   "family": "Fact · appears not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/toaster.steps.ts",
+  "line": 16,
+  "pattern": "the toast {text:string} is still shown",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": [
+    "quoted value"
+   ]
+  }
+ },
+ {
+  "project": "storefront",
+  "file": "steps/toaster.steps.ts",
+  "line": 19,
+  "pattern": "no toast is shown anymore",
+  "writing": {
+   "family": "Fact · shown not a system",
+   "traits": []
+  }
+ }
+]

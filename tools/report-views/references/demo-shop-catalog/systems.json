@@ -1,0 +1,962 @@
+{
+ "list": {
+  "count": {
+   "key": "systems.found",
+   "params": {
+    "count": 3
+   }
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "badges": [],
+      "family": "database",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 19
+         }
+        },
+        "value": 19,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 18
+         }
+        },
+        "value": 18,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 13
+         }
+        },
+        "value": 13,
+        "zero": false
+       }
+      ],
+      "name": "db:catalog",
+      "nature": {
+       "key": "family.database"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 1
+     }
+    },
+    "title": {
+     "key": "systems.group.data"
+    }
+   },
+   {
+    "cards": [
+     {
+      "badges": [
+       {
+        "kind": "met",
+        "text": {
+         "key": "systems.failure.simulated"
+        }
+       }
+      ],
+      "family": "partner",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 3
+         }
+        },
+        "value": 3,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 3
+         }
+        },
+        "value": 3,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       }
+      ],
+      "name": "customers:profiles",
+      "nature": {
+       "key": "family.partner"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 1
+     }
+    },
+    "title": {
+     "key": "systems.group.partners"
+    }
+   },
+   {
+    "cards": [
+     {
+      "badges": [],
+      "family": "event",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       }
+      ],
+      "name": "bus:catalog",
+      "nature": {
+       "key": "family.event"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 1
+     }
+    },
+    "title": {
+     "key": "systems.group.messages"
+    }
+   }
+  ],
+  "natures": [
+   {
+    "label": {
+     "key": "explore.facet.all"
+    },
+    "value": ""
+   },
+   {
+    "label": {
+     "key": "family.database"
+    },
+    "value": "database"
+   },
+   {
+    "label": {
+     "key": "family.event"
+    },
+    "value": "event"
+   },
+   {
+    "label": {
+     "key": "family.partner"
+    },
+    "value": "partner"
+   }
+  ]
+ },
+ "sheets": {
+  "bus:catalog": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.event"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
+     "zero": false
+    }
+   ],
+   "links": [],
+   "scenarios": [
+    {
+     "key": "catalog/manage-products.feature:28|A merchandiser changes a price",
+     "name": "A merchandiser changes a price",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/manage-products.feature:48|A merchandiser withdraws a product",
+     "name": "A merchandiser withdraws a product",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 2
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "catalog/manage-products.feature:28|A merchandiser changes a price",
+           "name": "A merchandiser changes a price"
+          },
+          {
+           "key": "catalog/manage-products.feature:48|A merchandiser withdraws a product",
+           "name": "A merchandiser withdraws a product"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 2
+          }
+         }
+        }
+       ],
+       "name": "Event"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.messages"
+     }
+    }
+   ],
+   "title": "bus:catalog"
+  },
+  "customers:profiles": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.partner"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": 3,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": 3,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    }
+   ],
+   "links": [
+    {
+     "see": "apis",
+     "text": {
+      "key": "systems.seeApis"
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "key": "catalog/reviews.feature:10|A customer reviews a product",
+     "name": "A customer reviews a product",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/reviews.feature:49|A customer whose account no longer exists cannot review",
+     "name": "A customer whose account no longer exists cannot review",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/reviews.feature:56|No review is recorded while customers is unavailable",
+     "name": "No review is recorded while customers is unavailable",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "failure",
+       "text": {
+        "key": "systems.role.failure"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 3
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "catalog/reviews.feature:10|A customer reviews a product",
+           "name": "A customer reviews a product"
+          },
+          {
+           "key": "catalog/reviews.feature:49|A customer whose account no longer exists cannot review",
+           "name": "A customer whose account no longer exists cannot review"
+          },
+          {
+           "key": "catalog/reviews.feature:56|No review is recorded while customers is unavailable",
+           "name": "No review is recorded while customers is unavailable"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 3
+          }
+         }
+        }
+       ],
+       "name": "Read the profile of the signed-in customer"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.reads"
+     }
+    }
+   ],
+   "title": "customers:profiles"
+  },
+  "db:catalog": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.database"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 19
+      }
+     },
+     "value": 19,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 18
+      }
+     },
+     "value": 18,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 13
+      }
+     },
+     "value": 13,
+     "zero": false
+    }
+   ],
+   "links": [],
+   "scenarios": [
+    {
+     "key": "catalog/browse.feature:11|A visitor browses a category",
+     "name": "A visitor browses a category",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/browse.feature:16|A visitor reads a product on sale",
+     "name": "A visitor reads a product on sale",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/browse.feature:21|A withdrawn product is not shown",
+     "name": "A withdrawn product is not shown",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/browse.feature:25|A visitor sees the photos and the description of a product",
+     "name": "A visitor sees the photos and the description of a product",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/manage-products.feature:11|A merchandiser creates a product",
+     "name": "A merchandiser creates a product",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/manage-products.feature:16|A SKU already used is refused",
+     "name": "A SKU already used is refused",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/manage-products.feature:22|A merchandiser puts a draft on sale",
+     "name": "A merchandiser puts a draft on sale",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/manage-products.feature:28|A merchandiser changes a price",
+     "name": "A merchandiser changes a price",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/manage-products.feature:35|A price of zero is refused",
+     "name": "A price of zero is refused",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/manage-products.feature:41|A customer cannot change a price",
+     "name": "A customer cannot change a price",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/manage-products.feature:48|A merchandiser withdraws a product",
+     "name": "A merchandiser withdraws a product",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/reviews.feature:10|A customer reviews a product",
+     "name": "A customer reviews a product",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/reviews.feature:17|A visitor reads the reviews of a product",
+     "name": "A visitor reads the reviews of a product",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/reviews.feature:27|The reviews of a product not on sale are not shown",
+     "name": "The reviews of a product not on sale are not shown",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/reviews.feature:32|A visitor cannot review a product",
+     "name": "A visitor cannot review a product",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/reviews.feature:37|A merchandiser cannot review a product",
+     "name": "A merchandiser cannot review a product",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/reviews.feature:43|A rating outside one to five stars is refused",
+     "name": "A rating outside one to five stars is refused",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/reviews.feature:49|A customer whose account no longer exists cannot review",
+     "name": "A customer whose account no longer exists cannot review",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "catalog/reviews.feature:56|No review is recorded while customers is unavailable",
+     "name": "No review is recorded while customers is unavailable",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 19
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "catalog/browse.feature:11|A visitor browses a category",
+           "name": "A visitor browses a category"
+          },
+          {
+           "key": "catalog/browse.feature:16|A visitor reads a product on sale",
+           "name": "A visitor reads a product on sale"
+          },
+          {
+           "key": "catalog/browse.feature:21|A withdrawn product is not shown",
+           "name": "A withdrawn product is not shown"
+          },
+          {
+           "key": "catalog/browse.feature:25|A visitor sees the photos and the description of a product",
+           "name": "A visitor sees the photos and the description of a product"
+          },
+          {
+           "key": "catalog/manage-products.feature:16|A SKU already used is refused",
+           "name": "A SKU already used is refused"
+          },
+          {
+           "key": "catalog/manage-products.feature:22|A merchandiser puts a draft on sale",
+           "name": "A merchandiser puts a draft on sale"
+          },
+          {
+           "key": "catalog/manage-products.feature:28|A merchandiser changes a price",
+           "name": "A merchandiser changes a price"
+          },
+          {
+           "key": "catalog/manage-products.feature:35|A price of zero is refused",
+           "name": "A price of zero is refused"
+          },
+          {
+           "key": "catalog/manage-products.feature:41|A customer cannot change a price",
+           "name": "A customer cannot change a price"
+          },
+          {
+           "key": "catalog/manage-products.feature:48|A merchandiser withdraws a product",
+           "name": "A merchandiser withdraws a product"
+          },
+          {
+           "key": "catalog/reviews.feature:10|A customer reviews a product",
+           "name": "A customer reviews a product"
+          },
+          {
+           "key": "catalog/reviews.feature:17|A visitor reads the reviews of a product",
+           "name": "A visitor reads the reviews of a product"
+          },
+          {
+           "key": "catalog/reviews.feature:27|The reviews of a product not on sale are not shown",
+           "name": "The reviews of a product not on sale are not shown"
+          },
+          {
+           "key": "catalog/reviews.feature:32|A visitor cannot review a product",
+           "name": "A visitor cannot review a product"
+          },
+          {
+           "key": "catalog/reviews.feature:37|A merchandiser cannot review a product",
+           "name": "A merchandiser cannot review a product"
+          },
+          {
+           "key": "catalog/reviews.feature:43|A rating outside one to five stars is refused",
+           "name": "A rating outside one to five stars is refused"
+          },
+          {
+           "key": "catalog/reviews.feature:49|A customer whose account no longer exists cannot review",
+           "name": "A customer whose account no longer exists cannot review"
+          },
+          {
+           "key": "catalog/reviews.feature:56|No review is recorded while customers is unavailable",
+           "name": "No review is recorded while customers is unavailable"
+          }
+         ],
+         "summary": {
+          "key": "systems.preparedBy",
+          "params": {
+           "count": 18
+          }
+         }
+        },
+        {
+         "scenarios": [
+          {
+           "key": "catalog/manage-products.feature:11|A merchandiser creates a product",
+           "name": "A merchandiser creates a product"
+          },
+          {
+           "key": "catalog/manage-products.feature:22|A merchandiser puts a draft on sale",
+           "name": "A merchandiser puts a draft on sale"
+          },
+          {
+           "key": "catalog/manage-products.feature:28|A merchandiser changes a price",
+           "name": "A merchandiser changes a price"
+          },
+          {
+           "key": "catalog/manage-products.feature:48|A merchandiser withdraws a product",
+           "name": "A merchandiser withdraws a product"
+          }
+         ],
+         "summary": {
+          "key": "systems.verifiedBy",
+          "params": {
+           "count": 4
+          }
+         }
+        }
+       ],
+       "name": "products"
+      },
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "catalog/reviews.feature:17|A visitor reads the reviews of a product",
+           "name": "A visitor reads the reviews of a product"
+          }
+         ],
+         "summary": {
+          "key": "systems.preparedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        },
+        {
+         "scenarios": [
+          {
+           "key": "catalog/reviews.feature:10|A customer reviews a product",
+           "name": "A customer reviews a product"
+          }
+         ],
+         "summary": {
+          "key": "systems.verifiedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "reviews"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.tables"
+     }
+    }
+   ],
+   "title": "db:catalog"
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@demo-shop/get-started",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The README's get started, followed to the letter against the orders service (docs/evolutions/058).",
+  "scripts": {
+    "ti": "APP_BASE_URL=http://localhost:3001 DATABASE_URL=mysql://root:root@localhost:3307/shop MOCK_BASE_URL=http://localhost:9091 semantic-cucumber run --no-serve",
+    "ti:dry": "NODE_OPTIONS=\"--import tsx\" cucumber-js features --import 'semantics/**/*.ts' --import 'steps/**/*.ts' --dry-run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

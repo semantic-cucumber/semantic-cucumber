@@ -1,0 +1,91 @@
+
+  .map-wrap { border: 1px solid var(--line); background: var(--panel); padding: 1rem; margin-top: 1rem; overflow-x: auto; }
+  .map { width: 100%; height: auto; display: block; }
+  .map .node rect { fill: var(--bg); stroke: var(--ink); stroke-width: 1.2; }
+  .map .node-name { fill: var(--ink); font: 600 12.5px var(--sans); }
+  .map .node-sub { fill: var(--muted); font: 10.5px var(--sans); }
+  .map .node.grey rect { stroke: var(--line); stroke-dasharray: 4 3; }
+  .map .node.grey .node-name { fill: var(--muted); }
+  .map .node.partial rect { stroke-dasharray: 2 2; }
+  .map .node-front rect, .map .node-front path { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+  .map .node.partial .node-sub { fill: var(--warn); }
+  .map .node.partner rect { fill: var(--soft); stroke: var(--muted); stroke-dasharray: 5 3; }
+  .map .node.partner .node-name { fill: var(--muted); }
+  .map-legend i.partner { width: 14px; height: 10px; border: 1px dashed var(--muted); background: var(--soft); }
+  .map .edge { cursor: pointer; outline: none; }
+  .map .edge path { fill: none; stroke: var(--green); stroke-width: 1.6; }
+  .map .edge path.hit { stroke: transparent; stroke-width: 14; }
+  .map .edge text { fill: var(--ink); font: 600 10.5px var(--mono); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+  .map .edge:hover path:not(.hit), .map .edge:focus-visible path:not(.hit) { stroke-width: 3; }
+  .map .arrow { fill: var(--green); }
+  .map .edge.loose path:not(.hit) { stroke: var(--warn); stroke-dasharray: 5 4; }
+  .map .arrow-loose { fill: var(--warn); }
+  .map .edge.loose text { fill: var(--warn); }
+  .map .nowhere rect { fill: var(--bg); stroke: var(--warn); stroke-dasharray: 3 3; }
+  .map .nowhere text { fill: var(--warn); font: italic 600 10.5px var(--sans); }
+  .map .trunk { cursor: pointer; outline: none; }
+  .map .trunk path.hit { fill: none; stroke: transparent; stroke-width: 14; }
+  .map .trunk text { fill: var(--ink); font: 600 10.5px var(--mono); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+  .map .incoming { cursor: pointer; outline: none; }
+  .map .incoming path { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 2 3; }
+  .map .incoming path.hit { stroke: transparent; stroke-width: 14; stroke-dasharray: none; }
+  .map .incoming text { fill: var(--muted); font: 600 10.5px var(--mono); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+  .map .incoming:hover path:not(.hit), .map .incoming:focus-visible path:not(.hit) { stroke-width: 2.8; }
+  .map .arrow-incoming { fill: var(--muted); }
+  .map .uncalled { cursor: pointer; outline: none; }
+  .map .uncalled path { fill: none; stroke: var(--http); stroke-width: 1.6; stroke-dasharray: 2 3; }
+  .map .uncalled path.hit { stroke: transparent; stroke-width: 14; stroke-dasharray: none; }
+  .map .uncalled text { fill: var(--http); font: 600 10.5px var(--mono); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+  .map .uncalled:hover path:not(.hit), .map .uncalled:focus-visible path:not(.hit) { stroke-width: 2.8; }
+  .map .arrow-uncalled { fill: var(--http); }
+  .map-legend i.uncalled { border-top: 2px dotted var(--http); }
+  .map-legend i.never-called { border-top: 2px solid var(--muted); }
+  .map-legend i.unmeasured-call { border-top: 2px dashed var(--http); }
+  .map .source rect { fill: var(--bg); stroke: var(--muted); stroke-dasharray: 3 3; }
+  .map .source text { fill: var(--muted); font: italic 600 10.5px var(--sans); }
+  .map-legend i.incoming { border-top: 2px dotted var(--muted); }
+  .map-legend { display: flex; gap: 1.4rem; flex-wrap: wrap; font-size: .76rem; color: var(--muted); margin-top: .6rem; }
+  .map-legend i { display: inline-block; width: 22px; height: 0; border-top: 2px solid var(--green); vertical-align: middle; margin-right: .4rem; }
+  .map-legend i.loose { border-top: 2px dashed var(--warn); }
+  .map-legend i.grey { width: 14px; height: 10px; border: 1px dashed var(--muted); }
+  .map .call { cursor: pointer; outline: none; }
+  :root { --http: #2f5f8f; }
+  .map .call path { fill: none; stroke: var(--http); stroke-width: 1.6; }
+  .map .call path.hit { stroke: transparent; stroke-width: 14; }
+  .map .call text { fill: var(--http); font: 600 10.5px var(--mono); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+  .map .call:hover path:not(.hit), .map .call:focus-visible path:not(.hit) { stroke-width: 2.8; }
+  .map .arrow-link { fill: var(--http); }
+  .map .call.suspect path:not(.hit) { stroke: var(--caution); }
+  .map .call.suspect text { fill: var(--caution); }
+  .map .arrow-suspect { fill: var(--caution); }
+  .map .call.outside path:not(.hit) { stroke: var(--http); stroke-dasharray: 2 3; }
+  .map .call.outside text { fill: var(--http); }
+  .map .arrow-outside { fill: var(--http); }
+  .map .routes text { fill: var(--http); font: 600 10.5px var(--mono); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+  .map .routes:is(.suspect, .ambiguous) text { fill: var(--caution); }
+  .map :is(.route, .routes-more) { cursor: pointer; outline: none; }
+  .map .route.beyond { display: none; }
+  .map .routes .route.never text { fill: var(--muted); }
+  .map :is(.route, .routes-more):hover text, .map :is(.route, .routes-more):focus-visible text { text-decoration: underline; }
+  .map .routes-more text { font-style: italic; }
+  .map .call-out { fill: var(--http); font: italic 600 10.5px var(--sans); }
+  .map .api rect { fill: var(--bg); stroke: var(--http); stroke-dasharray: 3 3; }
+  .map-legend i.call { border-top: 2px solid var(--http); }
+  .map-legend i.suspect { border-top: 1.5px solid var(--caution); }
+  .map-legend i.outside { border-top: 2px dotted var(--http); }
+  .map-legend i.ambiguous { border-top: 2px dashed var(--caution); }
+  .map .call.ambiguous path:not(.hit) { stroke: var(--caution); stroke-dasharray: 5 3; }
+  .map .call.ambiguous text { fill: var(--caution); }
+  .map .arrow-ambiguous { fill: var(--caution); }
+  .map .api.ambiguous rect { stroke: var(--caution); }
+  .map .api.ambiguous .call-out { fill: var(--caution); font-style: normal; }
+  .map-flags { margin-top: .9rem; border-left: 3px solid var(--caution); padding-left: .8rem; }
+  .map-flags h3 { margin: 0 0 .3rem; font: 600 .85rem var(--sans); color: var(--caution); }
+  .map-flags ul, .call-routes { margin: 0; padding-left: 1.1rem; font-size: .84rem; }
+  .call-routes li { font-family: var(--mono); font-size: .8rem; }
+  .call-flow-title { margin: .4rem 0 0; font: 600 .82rem var(--sans); color: var(--http); }
+  .call-flow { margin: 0; padding-left: 0; list-style: none; font: .8rem var(--mono); display: grid; gap: .15rem; }
+  .call-flow li::before { content: attr(data-step); display: inline-block; min-width: 1.4rem; font-weight: 600; }
+  .call-flow li.dim { opacity: .45; }
+  .call-flow li.lit { font-weight: 600; color: var(--http); }
+  .map-empty { color: var(--muted); font-size: .9rem; }

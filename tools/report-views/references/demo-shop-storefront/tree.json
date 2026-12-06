@@ -1,0 +1,1745 @@
+{
+ "closed": {
+  "domains": [
+   {
+    "count": 11,
+    "node": "d|access",
+    "open": false,
+    "title": "Access",
+    "useCases": null
+   },
+   {
+    "count": 15,
+    "node": "d|account",
+    "open": false,
+    "title": "Account",
+    "useCases": null
+   },
+   {
+    "count": 14,
+    "node": "d|cart",
+    "open": false,
+    "title": "Cart",
+    "useCases": null
+   },
+   {
+    "count": 41,
+    "node": "d|catalog",
+    "open": false,
+    "title": "Catalog",
+    "useCases": null
+   },
+   {
+    "count": 4,
+    "node": "d|catalog-management",
+    "open": false,
+    "title": "Catalog management",
+    "useCases": null
+   },
+   {
+    "count": 12,
+    "node": "d|home",
+    "open": false,
+    "title": "Home",
+    "useCases": null
+   },
+   {
+    "count": 18,
+    "node": "d|orders",
+    "open": false,
+    "title": "Orders",
+    "useCases": null
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Customer",
+      "value": "customer"
+     },
+     {
+      "label": "Visitor",
+      "value": "visitor"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ },
+ "unfolded": {
+  "domains": [
+   {
+    "count": 11,
+    "node": "d|access",
+    "open": true,
+    "title": "Access",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Take a product off sale",
+      "node": "u|access|Take a product off sale",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "access/access-control.feature:23|A customer may not take a product off sale",
+        "name": "A customer may not take a product off sale",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": true,
+      "count": 10,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|access|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in",
+        "name": "A visitor is asked to sign in before reaching a cart, then led to signing in",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "access/access-control.feature:14|A merchandiser opens catalog management",
+        "name": "A merchandiser opens catalog management",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "access/access-control.feature:29|An unknown address shows a not found page",
+        "name": "An unknown address shows a not found page",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "access/anonymous-access.feature:12|A visitor asking for the cart must sign in first",
+        "name": "A visitor asking for the cart must sign in first",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "access/anonymous-access.feature:13|A visitor asking for an order must sign in first",
+        "name": "A visitor asking for an order must sign in first",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "access/anonymous-access.feature:14|A visitor asking for the account must sign in first",
+        "name": "A visitor asking for the account must sign in first",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "access/anonymous-access.feature:15|A visitor asking for catalog management must sign in first",
+        "name": "A visitor asking for catalog management must sign in first",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "access/session-state.feature:10|A signed-in customer opens their cart",
+        "name": "A signed-in customer opens their cart",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "access/session-state.feature:15|A signed-out customer must sign in again",
+        "name": "A signed-out customer must sign in again",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "access/session-state.feature:21|An expired session is no session",
+        "name": "An expired session is no session",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 15,
+    "node": "d|account",
+    "open": true,
+    "title": "Account",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Add an address",
+      "node": "u|account|Add an address",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "account/addresses.feature:20|Adding an address, validated with Enter",
+        "name": "Adding an address, validated with Enter",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Close the account",
+      "node": "u|account|Close the account",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "account/close-account.feature:11|A confirmed closing deletes the account and signs out",
+        "name": "A confirmed closing deletes the account and signs out",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Make an address the default",
+      "node": "u|account|Make an address the default",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "account/addresses.feature:30|Another address becomes the default",
+        "name": "Another address becomes the default",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Sign in",
+      "node": "u|account|Sign in",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "account/sign-in.feature:6|A visitor signs in and lands on the catalog",
+        "name": "A visitor signs in and lands on the catalog",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "account/sign-in.feature:15|A wrong password is refused",
+        "name": "A wrong password is refused",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Sign out",
+      "node": "u|account|Sign out",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "account/session.feature:10|Signing out ends the session",
+        "name": "Signing out ends the session",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": true,
+      "count": 9,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|account|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "account/account-menu.feature:7|The account menu offers the customer's pages and signing out",
+        "name": "The account menu offers the customer's pages and signing out",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "account/account-menu.feature:18|A merchandiser's account menu leads to catalog management too",
+        "name": "A merchandiser's account menu leads to catalog management too",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu",
+        "name": "Choosing an entry opens its page and closes the menu",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "account/account-menu.feature:39|Signing out from the account menu ends the session",
+        "name": "Signing out from the account menu ends the session",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "account/account-menu.feature:47|Escape closes the account menu",
+        "name": "Escape closes the account menu",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "account/account-menu.feature:54|A click elsewhere closes the account menu",
+        "name": "A click elsewhere closes the account menu",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "account/addresses.feature:13|The account lists the addresses",
+        "name": "The account lists the addresses",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "account/close-account.feature:5|Closing the account asks for confirmation first",
+        "name": "Closing the account asks for confirmation first",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "account/session.feature:5|A returning customer is already signed in",
+        "name": "A returning customer is already signed in",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 14,
+    "node": "d|cart",
+    "open": true,
+    "title": "Cart",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Add a product to the cart",
+      "node": "u|cart|Add a product to the cart",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "cart/cart.feature:9|A product added from the catalog is kept in the browser",
+        "name": "A product added from the catalog is kept in the browser",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Increase the quantity of a line",
+      "node": "u|cart|Increase the quantity of a line",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "cart/cart.feature:23|Increasing a quantity updates the totals",
+        "name": "Increasing a quantity updates the totals",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 3,
+      "label": "Place the order in the cart",
+      "node": "u|cart|Place the order in the cart",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "cart/gift.feature:28|Each order placed says it is to be gift-wrapped",
+        "name": "Each order placed says it is to be gift-wrapped",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "cart/gift.feature:37|An order without gift wrapping says nothing of it",
+        "name": "An order without gift wrapping says nothing of it",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "cart/later.feature:36|Only the cart leaves with the order",
+        "name": "Only the cart leaves with the order",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Put a line set aside back in the cart",
+      "node": "u|cart|Put a line set aside back in the cart",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "cart/later.feature:21|A line put back counts in the total again",
+        "name": "A line put back counts in the total again",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Remove a line from the cart",
+      "node": "u|cart|Remove a line from the cart",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "cart/cart.feature:30|Removing the last line empties the cart",
+        "name": "Removing the last line empties the cart",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Set a line aside for later",
+      "node": "u|cart|Set a line aside for later",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "cart/later.feature:10|A line set aside for later leaves the total",
+        "name": "A line set aside for later leaves the total",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": true,
+      "count": 6,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|cart|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "cart/cart.feature:17|A returning customer finds their cart",
+        "name": "A returning customer finds their cart",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "cart/gift.feature:13|Ticking gift wrapping adds its cost per parcel",
+        "name": "Ticking gift wrapping adds its cost per parcel",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "cart/gift.feature:20|Unticking it takes the cost off again",
+        "name": "Unticking it takes the cost off again",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "cart/later.feature:30|What was set aside is still there when the customer comes back",
+        "name": "What was set aside is still there when the customer comes back",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "cart/offline.feature:6|Without network, the cart is kept and checking out waits",
+        "name": "Without network, the cart is kept and checking out waits",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "cart/offline.feature:15|With the network, the cart offers to check out",
+        "name": "With the network, the cart offers to check out",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 41,
+    "node": "d|catalog",
+    "open": true,
+    "title": "Catalog",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Add a product to the cart",
+      "node": "u|catalog|Add a product to the cart",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "catalog/photos.feature:29|The cart keeps the photo of what was put in",
+        "name": "The cart keeps the photo of what was put in",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/product.feature:27|Adding a product shows a toast that then goes away",
+        "name": "Adding a product shows a toast that then goes away",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 4,
+      "label": "Ask to be told when a product is back",
+      "node": "u|catalog|Ask to be told when a product is back",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "catalog/stock.feature:30|A visitor leaves their e-mail to be told",
+        "name": "A visitor leaves their e-mail to be told",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/stock.feature:38|A signed-in customer finds their e-mail already there, and may ask for the deals too",
+        "name": "A signed-in customer finds their e-mail already there, and may ask for the deal…",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/stock.feature:58|An address that is not one is refused before anything is sent",
+        "name": "An address that is not one is refused before anything is sent",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/stock.feature:65|An alert that cannot be set says so, and can be set again",
+        "name": "An alert that cannot be set says so, and can be set again",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Cancel a stock alert",
+      "node": "u|catalog|Cancel a stock alert",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "catalog/stock.feature:48|Cancelling the alert offers to set it again",
+        "name": "Cancelling the alert offers to set it again",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 4,
+      "label": "Post a review of a product",
+      "node": "u|catalog|Post a review of a product",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "catalog/review-drafts.feature:22|A review posted is no longer kept as started",
+        "name": "A review posted is no longer kept as started",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/reviews.feature:31|A customer rates a product and comments on it",
+        "name": "A customer rates a product and comments on it",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/reviews.feature:54|A rating alone is a review: the comment is optional",
+        "name": "A rating alone is a review: the comment is optional",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/reviews.feature:64|A review that cannot be posted keeps what was written",
+        "name": "A review that cannot be posted keeps what was written",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": true,
+      "count": 30,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|catalog|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "catalog/browse.feature:6|The catalog lists the products on sale in the first category",
+        "name": "The catalog lists the products on sale in the first category",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/browse.feature:17|Choosing a category lists its products",
+        "name": "Choosing a category lists its products",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/browse.feature:29|The catalog fails to load, says so, then loads when tried again",
+        "name": "The catalog fails to load, says so, then loads when tried again",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/browse.feature:40|Clicking a product's photo opens its page",
+        "name": "Clicking a product's photo opens its page",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/delivery-promise.feature:6|Before 2 p.m., the page counts the time left for a delivery tomorrow",
+        "name": "Before 2 p.m., the page counts the time left for a delivery tomorrow",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/delivery-promise.feature:12|From 2 p.m., the page promises a delivery in two days",
+        "name": "From 2 p.m., the page promises a delivery in two days",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/photos.feature:6|Each product of the catalog shows its photo, or the drawing when it has none",
+        "name": "Each product of the catalog shows its photo, or the drawing when it has none",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/photos.feature:17|A photo that cannot be loaded leaves the drawing",
+        "name": "A photo that cannot be loaded leaves the drawing",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/photos.feature:24|The product page shows the photo",
+        "name": "The product page shows the photo",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/photos.feature:36|The cart shows the photo of each line it keeps",
+        "name": "The cart shows the photo of each line it keeps",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/product-page.feature:6|A product with several photos shows each as a thumbnail, the first one large",
+        "name": "A product with several photos shows each as a thumbnail, the first one large",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/product-page.feature:16|Choosing a thumbnail shows its photo large",
+        "name": "Choosing a thumbnail shows its photo large",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/product-page.feature:26|A product with a single photo has no thumbnail",
+        "name": "A product with a single photo has no thumbnail",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/product-page.feature:32|The product page says what the product is",
+        "name": "The product page says what the product is",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/product-page.feature:37|The product page suggests other products of its category",
+        "name": "The product page suggests other products of its category",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/product-page.feature:51|Nothing is suggested when the product is alone in its category",
+        "name": "Nothing is suggested when the product is alone in its category",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/product-page.feature:60|Clicking the photo of a suggestion opens its page",
+        "name": "Clicking the photo of a suggestion opens its page",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/product.feature:6|Opening a product's address shows it",
+        "name": "Opening a product's address shows it",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/product.feature:12|A product no longer on sale leads back to the catalog",
+        "name": "A product no longer on sale leads back to the catalog",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/product.feature:21|Hovering the price details tells what the price includes",
+        "name": "Hovering the price details tells what the price includes",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/review-drafts.feature:6|The browser keeps a comment as it is written",
+        "name": "The browser keeps a comment as it is written",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/review-drafts.feature:14|A customer comes back to the review they started",
+        "name": "A customer comes back to the review they started",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/reviews.feature:6|The product page shows the average, the shares and the latest reviews",
+        "name": "The product page shows the average, the shares and the latest reviews",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/reviews.feature:24|A visitor reads the reviews, and is asked to sign in to rate",
+        "name": "A visitor reads the reviews, and is asked to sign in to rate",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/reviews.feature:44|A review cannot be posted before a rating is chosen",
+        "name": "A review cannot be posted before a rating is chosen",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product",
+        "name": "Typing narrows the suggestions, and picking one opens the product",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/search.feature:27|Clearing the search closes the suggestions",
+        "name": "Clearing the search closes the suggestions",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/stock.feature:7|The catalog marks what is out of stock",
+        "name": "The catalog marks what is out of stock",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/stock.feature:17|A product out of stock says when it is back, and cannot be added",
+        "name": "A product out of stock says when it is back, and cannot be added",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "catalog/stock.feature:24|When inventory cannot tell, the product stays on sale",
+        "name": "When inventory cannot tell, the product stays on sale",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 4,
+    "node": "d|catalog-management",
+    "open": true,
+    "title": "Catalog management",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Change the price of a product",
+      "node": "u|catalog-management|Change the price of a product",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "catalog-management/board.feature:35|Changing a price replaces the one shown",
+        "name": "Changing a price replaces the one shown",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Put a new product on sale",
+      "node": "u|catalog-management|Put a new product on sale",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "catalog-management/board.feature:26|Ticking On sale publishes a draft",
+        "name": "Ticking On sale publishes a draft",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Record a new product as a draft",
+      "node": "u|catalog-management|Record a new product as a draft",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "catalog-management/board.feature:12|A new product is recorded as a draft",
+        "name": "A new product is recorded as a draft",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Take a product off sale",
+      "node": "u|catalog-management|Take a product off sale",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "catalog-management/board.feature:19|A product taken off sale is withdrawn",
+        "name": "A product taken off sale is withdrawn",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 12,
+    "node": "d|home",
+    "open": true,
+    "title": "Home",
+    "useCases": [
+     {
+      "apart": true,
+      "count": 12,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|home|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "home/delivery-offer.feature:6|The delivery offer greets a first visit",
+        "name": "The delivery offer greets a first visit",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "home/delivery-offer.feature:10|A visitor closes the delivery offer, and the browser remembers it",
+        "name": "A visitor closes the delivery offer, and the browser remembers it",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "home/delivery-offer.feature:16|A visitor who closed the delivery offer does not see it again",
+        "name": "A visitor who closed the delivery offer does not see it again",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "home/home.feature:6|A visitor discovers the shop",
+        "name": "A visitor discovers the shop",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "home/home.feature:10|A visitor goes to sign in from the home page",
+        "name": "A visitor goes to sign in from the home page",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "home/home.feature:15|A visitor goes to the catalog from the home page",
+        "name": "A visitor goes to the catalog from the home page",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "home/phone.feature:6|On a phone, the tabs fold behind a Menu button",
+        "name": "On a phone, the tabs fold behind a Menu button",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "home/phone.feature:11|On a phone, the menu opens on the tabs",
+        "name": "On a phone, the menu opens on the tabs",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "home/phone.feature:18|On a computer, the tabs are shown as they are",
+        "name": "On a computer, the tabs are shown as they are",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "home/recently-viewed.feature:6|A product a visitor opens is remembered for the rest of the visit",
+        "name": "A product a visitor opens is remembered for the rest of the visit",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "home/recently-viewed.feature:11|The home page recalls what the visitor viewed during the visit",
+        "name": "The home page recalls what the visitor viewed during the visit",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "home/recently-viewed.feature:16|A first visit recalls nothing",
+        "name": "A first visit recalls nothing",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 18,
+    "node": "d|orders",
+    "open": true,
+    "title": "Orders",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 3,
+      "label": "Cancel an order",
+      "node": "u|orders|Cancel an order",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "orders/cancel.feature:16|A confirmed cancellation cancels the order",
+        "name": "A confirmed cancellation cancels the order",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "orders/cancel.feature:23|An order that can no longer be cancelled is refused",
+        "name": "An order that can no longer be cancelled is refused",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "orders/cancel.feature:31|A cancellation that fails leaves the order as it was",
+        "name": "A cancellation that fails leaves the order as it was",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Hide an order from the history",
+      "node": "u|orders|Hide an order from the history",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "orders/history.feature:20|Hiding an order removes it from the history",
+        "name": "Hiding an order removes it from the history",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 3,
+      "label": "Place the order in the cart",
+      "node": "u|orders|Place the order in the cart",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "orders/checkout.feature:17|Placing the order sends it to orders and opens it",
+        "name": "Placing the order sends it to orders and opens it",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "orders/checkout.feature:29|A product no longer sold is refused, and the order stays to place",
+        "name": "A product no longer sold is refused, and the order stays to place",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "orders/checkout.feature:38|An order that cannot be placed asks to try again",
+        "name": "An order that cannot be placed asks to try again",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Show the customer the parcel left",
+      "node": "u|orders|Show the customer the parcel left",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "orders/tracking.feature:43|The parcel ships while the customer watches the order",
+        "name": "The parcel ships while the customer watches the order",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Show the customer the parcel was delivered",
+      "node": "u|orders|Show the customer the parcel was delivered",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "orders/tracking.feature:54|News of the parcel reaches the customer on another tab",
+        "name": "News of the parcel reaches the customer on another tab",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": true,
+      "count": 9,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|orders|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "orders/cancel.feature:11|Cancelling asks for confirmation first",
+        "name": "Cancelling asks for confirmation first",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "orders/checkout.feature:12|The order dialog says where the parcel goes",
+        "name": "The order dialog says where the parcel goes",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "orders/checkout.feature:45|Escape closes the order dialog",
+        "name": "Escape closes the order dialog",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "orders/history.feature:13|The history lists the customer's orders",
+        "name": "The history lists the customer's orders",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "orders/tracking.feature:10|An order shows its status and its parcel",
+        "name": "An order shows its status and its parcel",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "orders/tracking.feature:16|An order shows the product bought, with its photo",
+        "name": "An order shows the product bought, with its photo",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "orders/tracking.feature:23|A product no longer on sale is shown by its reference",
+        "name": "A product no longer on sale is shown by its reference",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "orders/tracking.feature:30|The customer stops following the parcel of an order",
+        "name": "The customer stops following the parcel of an order",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "orders/tracking.feature:37|Opening an order keeps its parcel followed",
+        "name": "Opening an order keeps its parcel followed",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Customer",
+      "value": "customer"
+     },
+     {
+      "label": "Visitor",
+      "value": "visitor"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ }
+}

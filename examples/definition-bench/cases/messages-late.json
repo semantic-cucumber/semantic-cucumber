@@ -1,0 +1,260 @@
+[
+ {
+  "id": "rabbit-not-sent-late-immediately",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator raises the alert \"a-1\" late",
+  "step": "Then no alert ever goes out",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "absent"
+   ],
+   [
+    "system",
+    "benchAlerts"
+   ],
+   [
+    "part",
+    "topics.alerts"
+   ],
+   [
+    "budget",
+    "immediately"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/rabbit-not-sent-late-immediately.steps.ts"
+   ]
+  ],
+  "checksAbsence": true
+ },
+ {
+  "id": "rabbit-not-sent-late-throughout",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator raises the alert \"a-1\" late",
+  "step": "Then no alert ever goes out",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "absent"
+   ],
+   [
+    "system",
+    "benchAlerts"
+   ],
+   [
+    "part",
+    "topics.alerts"
+   ],
+   [
+    "budget",
+    "throughout"
+   ],
+   [
+    "duration",
+    "3s"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/rabbit-not-sent-late-throughout.steps.ts"
+   ]
+  ],
+  "checksAbsence": true
+ },
+ {
+  "id": "push-not-sent-late-immediately",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator pings \"p-1\" live late",
+  "step": "Then nothing is ever heard live",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "absent"
+   ],
+   [
+    "system",
+    "liveChannel"
+   ],
+   [
+    "part",
+    "messages.ping"
+   ],
+   [
+    "budget",
+    "immediately"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/push-not-sent-late-immediately.steps.ts"
+   ]
+  ],
+  "checksAbsence": true
+ },
+ {
+  "id": "push-not-sent-late-throughout",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator pings \"p-1\" live late",
+  "step": "Then nothing is ever heard live",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "absent"
+   ],
+   [
+    "system",
+    "liveChannel"
+   ],
+   [
+    "part",
+    "messages.ping"
+   ],
+   [
+    "budget",
+    "throughout"
+   ],
+   [
+    "duration",
+    "3s"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/push-not-sent-late-throughout.steps.ts"
+   ]
+  ],
+  "checksAbsence": true
+ },
+ {
+  "id": "mail-not-sent-late-immediately",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator greets \"Ada\" at \"ada@bench.test\" late",
+  "step": "Then no greeting is ever mailed",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "absent"
+   ],
+   [
+    "system",
+    "outbox"
+   ],
+   [
+    "part",
+    "greeting"
+   ],
+   [
+    "budget",
+    "immediately"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/mail-not-sent-late-immediately.steps.ts"
+   ]
+  ],
+  "checksAbsence": true
+ },
+ {
+  "id": "mail-not-sent-late-throughout",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator greets \"Ada\" at \"ada@bench.test\" late",
+  "step": "Then no greeting is ever mailed",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "absent"
+   ],
+   [
+    "system",
+    "outbox"
+   ],
+   [
+    "part",
+    "greeting"
+   ],
+   [
+    "budget",
+    "throughout"
+   ],
+   [
+    "duration",
+    "3s"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/mail-not-sent-late-throughout.steps.ts"
+   ]
+  ],
+  "checksAbsence": true
+ }
+]

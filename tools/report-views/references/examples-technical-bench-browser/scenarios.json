@@ -1,0 +1,7280 @@
+{
+ "acts/several-acts.feature:6|Saving the notes through the use case, then again by hand, plays two acts": {
+  "box": {
+   "severalActs": {
+    "acts": [
+     "Ada saves her notes through the page",
+     "Ada saves her notes on a slow page"
+    ],
+    "example": {
+     "bad": {
+      "key": "incomplete.example.severalActs.bad"
+     },
+     "ok": {
+      "key": "incomplete.example.severalActs.ok"
+     }
+    },
+    "remedy": {
+     "key": "incomplete.explain.severalActs"
+    },
+    "title": {
+     "key": "box.severalActs.title",
+     "params": {
+      "count": 2
+     }
+    },
+    "views": [
+     "sequence"
+    ],
+    "why": {
+     "key": "box.severalActs.why"
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada saves her notes through the page"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada saves her notes on a slow page"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a toast reads \"Saved\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/notes::toasts",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "What the page says after a save",
+         "samples": [
+          "{\"text\":\"Saved\"}"
+         ],
+         "system": "dom:/notes::toasts",
+         "systemKey": "dom:/notes::toasts"
+        }
+       ],
+       "sub": null,
+       "title": "toasts"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "arrival/late-page.feature:11|The note of a page still loading is told apart from what the gesture left unverified": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Stamp the page",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/late::stamped",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "What the page says once stamped",
+        "samples": [
+         "{\"text\":\"Stamped\"}"
+        ],
+        "step": 2,
+        "system": "dom:/late::stamped",
+        "systemKey": "dom:/late::stamped"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/late::stamped",
+      "title": "stamped",
+      "type": {
+       "key": "systemType.ui"
+      }
+     },
+     {
+      "family": "storage",
+      "kind": "tile",
+      "label": {
+       "key": "box.observedNotAsserted"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "kind": "keptNow"
+        },
+        "samples": [
+         "stamped"
+        ],
+        "system": "storage:tab.stamp",
+        "systemKey": "storage:tab.stamp"
+       }
+      ],
+      "state": "unasserted",
+      "sub": "stamp",
+      "system": "storage:tab.stamp",
+      "title": "storage:tab",
+      "type": {
+       "key": "systemType.storage"
+      }
+     },
+     {
+      "family": "storage",
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "kind": "keptNow"
+        },
+        "samples": [
+         "late page"
+        ],
+        "system": "storage:tab.seen",
+        "systemKey": "storage:tab.seen"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": "seen",
+      "system": "storage:tab.seen",
+      "title": "storage:tab",
+      "type": {
+       "key": "systemType.storage"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": {
+     "groups": [
+      {
+       "calls": [
+        {
+         "label": null,
+         "line": "GET /late/seen",
+         "payloads": null,
+         "times": {
+          "key": "box.undeclaredCalls.times",
+          "params": {
+           "count": 1
+          }
+         }
+        },
+        {
+         "label": null,
+         "line": "POST /late/stamp",
+         "payloads": null,
+         "times": {
+          "key": "box.undeclaredCalls.times",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "label": {
+        "key": "unverified.afterOpening"
+       }
+      }
+     ],
+     "title": {
+      "key": "unverified.title",
+      "params": {
+       "count": 2
+      }
+     },
+     "why": {
+      "key": "unverified.why"
+     }
+    }
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Stamp the page"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "stamped"
+      },
+      "key": "dom:/late::stamped",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "stamped"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "What the page says once stamped",
+        "samples": [
+         "{\"text\":\"Stamped\"}"
+        ],
+        "step": 2,
+        "system": "dom:/late::stamped",
+        "systemKey": "dom:/late::stamped"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/late::stamped"
+     },
+     {
+      "family": "storage",
+      "heading": {
+       "sub": "stamp",
+       "title": "storage:tab"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.observedNotAsserted"
+      },
+      "payloads": [
+       {
+        "change": {
+         "kind": "keptNow"
+        },
+        "samples": [
+         "stamped"
+        ],
+        "system": "storage:tab.stamp",
+        "systemKey": "storage:tab.stamp"
+       }
+      ],
+      "state": "unasserted",
+      "system": "storage:tab.stamp"
+     },
+     {
+      "family": "storage",
+      "heading": {
+       "sub": "seen",
+       "title": "storage:tab"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "payloads": [
+       {
+        "change": {
+         "kind": "keptNow"
+        },
+        "samples": [
+         "late page"
+        ],
+        "system": "storage:tab.seen",
+        "systemKey": "storage:tab.seen"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "storage:tab.seen"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada stamps the late page"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page says it is stamped"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/late::stamped",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "What the page says once stamped",
+         "samples": [
+          "{\"text\":\"Stamped\"}"
+         ],
+         "step": 2,
+         "system": "dom:/late::stamped",
+         "systemKey": "dom:/late::stamped"
+        }
+       ],
+       "sub": null,
+       "title": "stamped"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "arrival/late-page.feature:6|The note of a page still loading is not an effect of the gesture": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Stamp the page",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "storage",
+      "kind": "tile",
+      "label": {
+       "key": "box.observedNotAsserted"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "kind": "keptNow"
+        },
+        "samples": [
+         "stamped"
+        ],
+        "system": "storage:tab.stamp",
+        "systemKey": "storage:tab.stamp"
+       }
+      ],
+      "state": "unasserted",
+      "sub": "stamp",
+      "system": "storage:tab.stamp",
+      "title": "storage:tab",
+      "type": {
+       "key": "systemType.storage"
+      }
+     },
+     {
+      "family": "storage",
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "kind": "keptNow"
+        },
+        "samples": [
+         "late page"
+        ],
+        "system": "storage:tab.seen",
+        "systemKey": "storage:tab.seen"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": "seen",
+      "system": "storage:tab.seen",
+      "title": "storage:tab",
+      "type": {
+       "key": "systemType.storage"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": {
+     "groups": [
+      {
+       "calls": [
+        {
+         "label": null,
+         "line": "GET /late/seen",
+         "payloads": null,
+         "times": {
+          "key": "box.undeclaredCalls.times",
+          "params": {
+           "count": 1
+          }
+         }
+        },
+        {
+         "label": null,
+         "line": "POST /late/stamp",
+         "payloads": null,
+         "times": {
+          "key": "box.undeclaredCalls.times",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "label": {
+        "key": "unverified.afterOpening"
+       }
+      }
+     ],
+     "title": {
+      "key": "unverified.title",
+      "params": {
+       "count": 2
+      }
+     },
+     "why": {
+      "key": "unverified.why"
+     }
+    }
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Stamp the page"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "storage",
+      "heading": {
+       "sub": "stamp",
+       "title": "storage:tab"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.observedNotAsserted"
+      },
+      "payloads": [
+       {
+        "change": {
+         "kind": "keptNow"
+        },
+        "samples": [
+         "stamped"
+        ],
+        "system": "storage:tab.stamp",
+        "systemKey": "storage:tab.stamp"
+       }
+      ],
+      "state": "unasserted",
+      "system": "storage:tab.stamp"
+     },
+     {
+      "family": "storage",
+      "heading": {
+       "sub": "seen",
+       "title": "storage:tab"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "payloads": [
+       {
+        "change": {
+         "kind": "keptNow"
+        },
+        "samples": [
+         "late page"
+        ],
+        "system": "storage:tab.seen",
+        "systemKey": "storage:tab.seen"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "storage:tab.seen"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada stamps the late page"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the tab now keeps the stamp \"stamped\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "storage:tab",
+       "payloads": [],
+       "sub": "tab",
+       "title": "storage"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "calls/one-route-two-moments.feature:6|The price read while the page loads is read again by a refresh": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Refresh the price",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/price::price",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The price shown",
+        "samples": [
+         "{\"text\":\"refreshed 12.90\"}"
+        ],
+        "step": 2,
+        "system": "dom:/price::price",
+        "systemKey": "dom:/price::price"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/price::price",
+      "title": "price",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": {
+     "groups": [
+      {
+       "calls": [
+        {
+         "label": null,
+         "line": "GET /api/price",
+         "payloads": null,
+         "times": {
+          "key": "box.undeclaredCalls.times",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "label": {
+        "key": "unverified.afterOpening"
+       }
+      },
+      {
+       "calls": [
+        {
+         "label": null,
+         "line": "GET /api/price",
+         "payloads": null,
+         "times": {
+          "key": "box.undeclaredCalls.times",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "label": {
+        "key": "unverified.duringLoading"
+       }
+      }
+     ],
+     "title": {
+      "key": "unverified.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "unverified.why"
+     }
+    }
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Refresh the price"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "price"
+      },
+      "key": "dom:/price::price",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "price"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The price shown",
+        "samples": [
+         "{\"text\":\"refreshed 12.90\"}"
+        ],
+        "step": 2,
+        "system": "dom:/price::price",
+        "systemKey": "dom:/price::price"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/price::price"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada refreshes the price"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page shows the price \"refreshed 12.90\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/price::price",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The price shown",
+         "samples": [
+          "{\"text\":\"refreshed 12.90\"}"
+         ],
+         "step": 2,
+         "system": "dom:/price::price",
+         "systemKey": "dom:/price::price"
+        }
+       ],
+       "sub": null,
+       "title": "price"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "conditions/conditions.feature:18|The next scenario finds the browser as it was": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "The next scenario finds the browser as it was",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/conditions::geolocation",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "Whether the page may locate the user",
+        "samples": [
+         "{\"text\":\"prompt\"}"
+        ],
+        "step": 4,
+        "system": "dom:/conditions::geolocation",
+        "systemKey": "dom:/conditions::geolocation"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/conditions::geolocation",
+      "title": "geolocation",
+      "type": {
+       "key": "systemType.ui"
+      }
+     },
+     {
+      "family": "ui",
+      "key": "dom:/conditions::network",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "Whether the page has a network",
+        "samples": [
+         "{\"text\":\"online\"}"
+        ],
+        "step": 2,
+        "system": "dom:/conditions::network",
+        "systemKey": "dom:/conditions::network"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/conditions::network",
+      "title": "network",
+      "type": {
+       "key": "systemType.ui"
+      }
+     },
+     {
+      "family": "ui",
+      "key": "dom:/conditions::width",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The width of the screen",
+        "samples": [
+         "{\"text\":\"1280\"}"
+        ],
+        "step": 3,
+        "system": "dom:/conditions::width",
+        "systemKey": "dom:/conditions::width"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/conditions::width",
+      "title": "width",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "The next scenario finds the browser as it was"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "geolocation"
+      },
+      "key": "dom:/conditions::geolocation",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "geolocation"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "Whether the page may locate the user",
+        "samples": [
+         "{\"text\":\"prompt\"}"
+        ],
+        "step": 4,
+        "system": "dom:/conditions::geolocation",
+        "systemKey": "dom:/conditions::geolocation"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/conditions::geolocation"
+     },
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "network"
+      },
+      "key": "dom:/conditions::network",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "network"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "Whether the page has a network",
+        "samples": [
+         "{\"text\":\"online\"}"
+        ],
+        "step": 2,
+        "system": "dom:/conditions::network",
+        "systemKey": "dom:/conditions::network"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/conditions::network"
+     },
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "width"
+      },
+      "key": "dom:/conditions::width",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "width"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The width of the screen",
+        "samples": [
+         "{\"text\":\"1280\"}"
+        ],
+        "step": 3,
+        "system": "dom:/conditions::width",
+        "systemKey": "dom:/conditions::width"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/conditions::width"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada opens the conditions page"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page says it is \"online\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/conditions::network",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "Whether the page has a network",
+         "samples": [
+          "{\"text\":\"online\"}"
+         ],
+         "step": 2,
+         "system": "dom:/conditions::network",
+         "systemKey": "dom:/conditions::network"
+        }
+       ],
+       "sub": null,
+       "title": "network"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page is 1280 wide"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/conditions::width",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The width of the screen",
+         "samples": [
+          "{\"text\":\"1280\"}"
+         ],
+         "step": 3,
+         "system": "dom:/conditions::width",
+         "systemKey": "dom:/conditions::width"
+        }
+       ],
+       "sub": null,
+       "title": "width"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "locating the user is \"prompt\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/conditions::geolocation",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "Whether the page may locate the user",
+         "samples": [
+          "{\"text\":\"prompt\"}"
+         ],
+         "step": 4,
+         "system": "dom:/conditions::geolocation",
+         "systemKey": "dom:/conditions::geolocation"
+        }
+       ],
+       "sub": null,
+       "title": "geolocation"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "conditions/conditions.feature:6|The page reads the conditions the scenario states": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "The page reads the conditions the scenario states",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/conditions::geolocation",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "Whether the page may locate the user",
+        "samples": [
+         "{\"text\":\"granted\"}"
+        ],
+        "step": 9,
+        "system": "dom:/conditions::geolocation",
+        "systemKey": "dom:/conditions::geolocation"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/conditions::geolocation",
+      "title": "geolocation",
+      "type": {
+       "key": "systemType.ui"
+      }
+     },
+     {
+      "family": "ui",
+      "key": "dom:/conditions::network",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "Whether the page has a network",
+        "samples": [
+         "{\"text\":\"offline\"}"
+        ],
+        "step": 7,
+        "system": "dom:/conditions::network",
+        "systemKey": "dom:/conditions::network"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/conditions::network",
+      "title": "network",
+      "type": {
+       "key": "systemType.ui"
+      }
+     },
+     {
+      "family": "ui",
+      "key": "dom:/conditions::now",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The instant the page reads as now",
+        "samples": [
+         "{\"text\":\"<time>\"}"
+        ],
+        "step": 6,
+        "system": "dom:/conditions::now",
+        "systemKey": "dom:/conditions::now"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/conditions::now",
+      "title": "now",
+      "type": {
+       "key": "systemType.ui"
+      }
+     },
+     {
+      "family": "ui",
+      "key": "dom:/conditions::width",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The width of the screen",
+        "samples": [
+         "{\"text\":\"390\"}"
+        ],
+        "step": 8,
+        "system": "dom:/conditions::width",
+        "systemKey": "dom:/conditions::width"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/conditions::width",
+      "title": "width",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "The page reads the conditions the scenario states"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "geolocation"
+      },
+      "key": "dom:/conditions::geolocation",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "geolocation"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "Whether the page may locate the user",
+        "samples": [
+         "{\"text\":\"granted\"}"
+        ],
+        "step": 9,
+        "system": "dom:/conditions::geolocation",
+        "systemKey": "dom:/conditions::geolocation"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/conditions::geolocation"
+     },
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "network"
+      },
+      "key": "dom:/conditions::network",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "network"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "Whether the page has a network",
+        "samples": [
+         "{\"text\":\"offline\"}"
+        ],
+        "step": 7,
+        "system": "dom:/conditions::network",
+        "systemKey": "dom:/conditions::network"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/conditions::network"
+     },
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "now"
+      },
+      "key": "dom:/conditions::now",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "now"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The instant the page reads as now",
+        "samples": [
+         "{\"text\":\"<time>\"}"
+        ],
+        "step": 6,
+        "system": "dom:/conditions::now",
+        "systemKey": "dom:/conditions::now"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/conditions::now"
+     },
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "width"
+      },
+      "key": "dom:/conditions::width",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "width"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The width of the screen",
+        "samples": [
+         "{\"text\":\"390\"}"
+        ],
+        "step": 8,
+        "system": "dom:/conditions::width",
+        "systemKey": "dom:/conditions::width"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/conditions::width"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "it is \"<time>\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the browser is offline"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the screen is 390 by 844"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page may locate the user"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada opens the conditions page"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page reads \"<time>\" as now"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/conditions::now",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The instant the page reads as now",
+         "samples": [
+          "{\"text\":\"<time>\"}"
+         ],
+         "step": 6,
+         "system": "dom:/conditions::now",
+         "systemKey": "dom:/conditions::now"
+        }
+       ],
+       "sub": null,
+       "title": "now"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page says it is \"offline\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/conditions::network",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "Whether the page has a network",
+         "samples": [
+          "{\"text\":\"offline\"}"
+         ],
+         "step": 7,
+         "system": "dom:/conditions::network",
+         "systemKey": "dom:/conditions::network"
+        }
+       ],
+       "sub": null,
+       "title": "network"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page is 390 wide"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/conditions::width",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The width of the screen",
+         "samples": [
+          "{\"text\":\"390\"}"
+         ],
+         "step": 8,
+         "system": "dom:/conditions::width",
+         "systemKey": "dom:/conditions::width"
+        }
+       ],
+       "sub": null,
+       "title": "width"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "locating the user is \"granted\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/conditions::geolocation",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "Whether the page may locate the user",
+         "samples": [
+          "{\"text\":\"granted\"}"
+         ],
+         "step": 9,
+         "system": "dom:/conditions::geolocation",
+         "systemKey": "dom:/conditions::geolocation"
+        }
+       ],
+       "sub": null,
+       "title": "geolocation"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "containers/declared-containers.feature:6|The order list shows its order": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "The order list shows its order",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/order-list::orders",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The orders",
+        "samples": [
+         "{\"number\":\"O-1001\"}"
+        ],
+        "step": 2,
+        "system": "dom:/order-list::orders",
+        "systemKey": "dom:/order-list::orders"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/order-list::orders",
+      "title": "orders",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "The order list shows its order"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
+      "key": "dom:/order-list::orders",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "orders"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The orders",
+        "samples": [
+         "{\"number\":\"O-1001\"}"
+        ],
+        "step": 2,
+        "system": "dom:/order-list::orders",
+        "systemKey": "dom:/order-list::orders"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/order-list::orders"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada opens the order list"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the order list shows the order \"O-1001\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/order-list::orders",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The orders",
+         "samples": [
+          "{\"number\":\"O-1001\"}"
+         ],
+         "step": 2,
+         "system": "dom:/order-list::orders",
+         "systemKey": "dom:/order-list::orders"
+        }
+       ],
+       "sub": null,
+       "title": "orders"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "dialogs/confirm-by-test-id.feature:6|An order is cancelled through the confirm button of its dialog": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "An order is cancelled through the confirm button of its dialog",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/dialogs::outcome",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "What became of the order",
+        "samples": [
+         "{\"text\":\"Order cancelled\"}"
+        ],
+        "step": 2,
+        "system": "dom:/dialogs::outcome",
+        "systemKey": "dom:/dialogs::outcome"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/dialogs::outcome",
+      "title": "outcome",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "An order is cancelled through the confirm button of its dialog"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "outcome"
+      },
+      "key": "dom:/dialogs::outcome",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "outcome"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "What became of the order",
+        "samples": [
+         "{\"text\":\"Order cancelled\"}"
+        ],
+        "step": 2,
+        "system": "dom:/dialogs::outcome",
+        "systemKey": "dom:/dialogs::outcome"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/dialogs::outcome"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada cancels the order in its dialog"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page says the order is cancelled"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/dialogs::outcome",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "What became of the order",
+         "samples": [
+          "{\"text\":\"Order cancelled\"}"
+         ],
+         "step": 2,
+         "system": "dom:/dialogs::outcome",
+         "systemKey": "dom:/dialogs::outcome"
+        }
+       ],
+       "sub": null,
+       "title": "outcome"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "fields/unlinked-error.feature:6|A postcode refused is read with the message the page declares": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Check a postcode",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/postcode::postcode",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The postcode typed, and why it is refused",
+        "samples": [
+         "{\"value\":\"ABC\",\"invalid\":true,\"error\":\"Enter a five-digit postcode\",\"enabled\":true}"
+        ],
+        "step": 2,
+        "system": "dom:/postcode::postcode",
+        "systemKey": "dom:/postcode::postcode"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/postcode::postcode",
+      "title": "postcode",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Check a postcode"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "postcode"
+      },
+      "key": "dom:/postcode::postcode",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "postcode"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The postcode typed, and why it is refused",
+        "samples": [
+         "{\"value\":\"ABC\",\"invalid\":true,\"error\":\"Enter a five-digit postcode\",\"enabled\":true}"
+        ],
+        "step": 2,
+        "system": "dom:/postcode::postcode",
+        "systemKey": "dom:/postcode::postcode"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/postcode::postcode"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada checks the postcode \"ABC\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the postcode is refused: \"Enter a five-digit postcode\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/postcode::postcode",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The postcode typed, and why it is refused",
+         "samples": [
+          "{\"value\":\"ABC\",\"invalid\":true,\"error\":\"Enter a five-digit postcode\",\"enabled\":true}"
+         ],
+         "step": 2,
+         "system": "dom:/postcode::postcode",
+         "systemKey": "dom:/postcode::postcode"
+        }
+       ],
+       "sub": null,
+       "title": "postcode"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "files/served-file.feature:6|The page shows the photo the mock served": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "The page shows the photo the mock served",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": "Read a photo",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":200,\"responseFile\":{\"name\":\"fixtures/lighthouse.png\",\"contentType\":\"image/png\",\"size\":73},\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\",\"sec-ch-ua\":\"\\\"Chromium\\\";v=\\\"158\\\", \\\"Not.A/Brand\\\";v=\\\"24\\\", \\\"HeadlessChrome\\\";v=\\\"158\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"Linux\\\"\"}}"
+        ],
+        "system": "photos:photo",
+        "systemKey": "photos"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "photos",
+      "title": "photos",
+      "type": {
+       "key": "systemType.partner"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/photos::width",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The width of the photo the browser decoded",
+        "samples": [
+         "{\"text\":\"3\"}"
+        ],
+        "step": 3,
+        "system": "dom:/photos::width",
+        "systemKey": "dom:/photos::width"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/photos::width",
+      "title": "width",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "The page shows the photo the mock served"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "partner",
+      "heading": {
+       "sub": "",
+       "title": "photos"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "Read a photo"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":200,\"responseFile\":{\"name\":\"fixtures/lighthouse.png\",\"contentType\":\"image/png\",\"size\":73},\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\",\"sec-ch-ua\":\"\\\"Chromium\\\";v=\\\"158\\\", \\\"Not.A/Brand\\\";v=\\\"24\\\", \\\"HeadlessChrome\\\";v=\\\"158\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"Linux\\\"\"}}"
+        ],
+        "system": "photos:photo",
+        "systemKey": "photos"
+       }
+      ],
+      "state": "plain",
+      "system": "photos"
+     }
+    ],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "width"
+      },
+      "key": "dom:/photos::width",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "width"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The width of the photo the browser decoded",
+        "samples": [
+         "{\"text\":\"3\"}"
+        ],
+        "step": 3,
+        "system": "dom:/photos::width",
+        "systemKey": "dom:/photos::width"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/photos::width"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the photo API serves the photo \"7\" from \"fixtures/lighthouse.png\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "photos:photo",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":200,\"responseFile\":{\"name\":\"fixtures/lighthouse.png\",\"contentType\":\"image/png\",\"size\":73},\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\",\"sec-ch-ua\":\"\\\"Chromium\\\";v=\\\"158\\\", \\\"Not.A/Brand\\\";v=\\\"24\\\", \\\"HeadlessChrome\\\";v=\\\"158\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"Linux\\\"\"}}"
+         ],
+         "system": "photos:photo",
+         "systemKey": "photos"
+        }
+       ],
+       "sub": "photo",
+       "title": "photos"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada opens the photo page"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page shows a photo 3 pixels wide"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/photos::width",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The width of the photo the browser decoded",
+         "samples": [
+          "{\"text\":\"3\"}"
+         ],
+         "step": 3,
+         "system": "dom:/photos::width",
+         "systemKey": "dom:/photos::width"
+        }
+       ],
+       "sub": null,
+       "title": "width"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "frame/shared-actions.feature:6|A visitor leaves an e-mail and subscribes to the newsletter": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "A visitor leaves an e-mail and subscribes to the newsletter",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:layout::thanks",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The thanks of the shop, on a screen no page declares",
+        "samples": [
+         "{\"text\":\"Thank you\"}"
+        ],
+        "step": 2,
+        "system": "dom:layout::thanks",
+        "systemKey": "dom:layout::thanks"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:layout::thanks",
+      "title": "thanks",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "A visitor leaves an e-mail and subscribes to the newsletter"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "thanks"
+      },
+      "key": "dom:layout::thanks",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "thanks"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The thanks of the shop, on a screen no page declares",
+        "samples": [
+         "{\"text\":\"Thank you\"}"
+        ],
+        "step": 2,
+        "system": "dom:layout::thanks",
+        "systemKey": "dom:layout::thanks"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:layout::thanks"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada leaves an e-mail and subscribes to the newsletter"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the shop thanks the subscriber"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:layout::thanks",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The thanks of the shop, on a screen no page declares",
+         "samples": [
+          "{\"text\":\"Thank you\"}"
+         ],
+         "step": 2,
+         "system": "dom:layout::thanks",
+         "systemKey": "dom:layout::thanks"
+        }
+       ],
+       "sub": null,
+       "title": "thanks"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "journal/reload.feature:11|A gesture waits for a button the page shows late": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "A gesture waits for a button the page shows late",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/notes::toasts",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "What the page says after a save",
+        "samples": [
+         "{\"text\":\"Saved\"}"
+        ],
+        "system": "dom:/notes::toasts",
+        "systemKey": "dom:/notes::toasts"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/notes::toasts",
+      "title": "toasts",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "A gesture waits for a button the page shows late"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "toasts"
+      },
+      "key": "dom:/notes::toasts",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "toasts"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "What the page says after a save",
+        "samples": [
+         "{\"text\":\"Saved\"}"
+        ],
+        "system": "dom:/notes::toasts",
+        "systemKey": "dom:/notes::toasts"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/notes::toasts"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada saves her notes on a slow page"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a toast reads \"Saved\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/notes::toasts",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "What the page says after a save",
+         "samples": [
+          "{\"text\":\"Saved\"}"
+         ],
+         "system": "dom:/notes::toasts",
+         "systemKey": "dom:/notes::toasts"
+        }
+       ],
+       "sub": null,
+       "title": "toasts"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "journal/reload.feature:6|A toast shown after a save that reloads the page is seen": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "A toast shown after a save that reloads the page is seen",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/notes::toasts",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "What the page says after a save",
+        "samples": [
+         "{\"text\":\"Saved\"}"
+        ],
+        "system": "dom:/notes::toasts",
+        "systemKey": "dom:/notes::toasts"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/notes::toasts",
+      "title": "toasts",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "A toast shown after a save that reloads the page is seen"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "toasts"
+      },
+      "key": "dom:/notes::toasts",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "toasts"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "What the page says after a save",
+        "samples": [
+         "{\"text\":\"Saved\"}"
+        ],
+        "system": "dom:/notes::toasts",
+        "systemKey": "dom:/notes::toasts"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/notes::toasts"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada saves her notes"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a toast reads \"Saved\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/notes::toasts",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "What the page says after a save",
+         "samples": [
+          "{\"text\":\"Saved\"}"
+         ],
+         "system": "dom:/notes::toasts",
+         "systemKey": "dom:/notes::toasts"
+        }
+       ],
+       "sub": null,
+       "title": "toasts"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "session/act-on-the-signed-in-page.feature:6|The first gesture after the sign-in is a click on the page it left": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "The first gesture after the sign-in is a click on the page it left",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/app::identity",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The name the service reads from the token",
+        "samples": [
+         "{\"text\":\"Ada\"}"
+        ],
+        "step": 2,
+        "system": "dom:/app::identity",
+        "systemKey": "dom:/app::identity"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/app::identity",
+      "title": "identity",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": {
+     "groups": [
+      {
+       "calls": [
+        {
+         "label": null,
+         "line": "GET /whoami",
+         "payloads": null,
+         "times": {
+          "key": "box.undeclaredCalls.times",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "label": {
+        "key": "unverified.afterOpening"
+       }
+      }
+     ],
+     "title": {
+      "key": "unverified.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "unverified.why"
+     }
+    }
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "The first gesture after the sign-in is a click on the page it left"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "identity"
+      },
+      "key": "dom:/app::identity",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "identity"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The name the service reads from the token",
+        "samples": [
+         "{\"text\":\"Ada\"}"
+        ],
+        "step": 2,
+        "system": "dom:/app::identity",
+        "systemKey": "dom:/app::identity"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/app::identity"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada asks who is signed in on the page she is on"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page says \"Ada\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/app::identity",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The name the service reads from the token",
+         "samples": [
+          "{\"text\":\"Ada\"}"
+         ],
+         "step": 2,
+         "system": "dom:/app::identity",
+         "systemKey": "dom:/app::identity"
+        }
+       ],
+       "sub": null,
+       "title": "identity"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "session/actor-switch.feature:16|The next scenario starts signed out of the one before": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "The next scenario starts signed out of the one before",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/app::identity",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The name the service reads from the token",
+        "samples": [
+         "{\"text\":\"nobody\"}"
+        ],
+        "step": 3,
+        "system": "dom:/app::identity",
+        "systemKey": "dom:/app::identity"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/app::identity",
+      "title": "identity",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": {
+     "groups": [
+      {
+       "calls": [
+        {
+         "label": null,
+         "line": "GET /whoami",
+         "payloads": null,
+         "times": {
+          "key": "box.undeclaredCalls.times",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "label": {
+        "key": "unverified.afterOpening"
+       }
+      }
+     ],
+     "title": {
+      "key": "unverified.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "unverified.why"
+     }
+    }
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "The next scenario starts signed out of the one before"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "identity"
+      },
+      "key": "dom:/app::identity",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "identity"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The name the service reads from the token",
+        "samples": [
+         "{\"text\":\"nobody\"}"
+        ],
+        "step": 3,
+        "system": "dom:/app::identity",
+        "systemKey": "dom:/app::identity"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/app::identity"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob is signed out"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob asks the page who is signed in"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page says \"nobody\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/app::identity",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The name the service reads from the token",
+         "samples": [
+          "{\"text\":\"nobody\"}"
+         ],
+         "step": 3,
+         "system": "dom:/app::identity",
+         "systemKey": "dom:/app::identity"
+        }
+       ],
+       "sub": null,
+       "title": "identity"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "session/actor-switch.feature:6|Two members signed in through the page take turns in one browser": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "Two members signed in through the page take turns in one browser",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/app::identity",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The name the service reads from the token",
+        "samples": [
+         "{\"text\":\"Ada\"}"
+        ],
+        "step": 3,
+        "system": "dom:/app::identity",
+        "systemKey": "dom:/app::identity"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The name the service reads from the token",
+        "samples": [
+         "{\"text\":\"Bob\"}"
+        ],
+        "step": 5,
+        "system": "dom:/app::identity",
+        "systemKey": "dom:/app::identity"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The name the service reads from the token",
+        "samples": [
+         "{\"text\":\"Ada\"}"
+        ],
+        "step": 7,
+        "system": "dom:/app::identity",
+        "systemKey": "dom:/app::identity"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/app::identity",
+      "title": "identity",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": {
+     "groups": [
+      {
+       "calls": [
+        {
+         "label": null,
+         "line": "GET /whoami",
+         "payloads": null,
+         "times": {
+          "key": "box.undeclaredCalls.times",
+          "params": {
+           "count": 3
+          }
+         }
+        }
+       ],
+       "label": {
+        "key": "unverified.afterOpening"
+       }
+      }
+     ],
+     "title": {
+      "key": "unverified.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "unverified.why"
+     }
+    }
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "Two members signed in through the page take turns in one browser"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "identity"
+      },
+      "key": "dom:/app::identity",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "identity"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The name the service reads from the token",
+        "samples": [
+         "{\"text\":\"Ada\"}"
+        ],
+        "step": 3,
+        "system": "dom:/app::identity",
+        "systemKey": "dom:/app::identity"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The name the service reads from the token",
+        "samples": [
+         "{\"text\":\"Bob\"}"
+        ],
+        "step": 5,
+        "system": "dom:/app::identity",
+        "systemKey": "dom:/app::identity"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The name the service reads from the token",
+        "samples": [
+         "{\"text\":\"Ada\"}"
+        ],
+        "step": 7,
+        "system": "dom:/app::identity",
+        "systemKey": "dom:/app::identity"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/app::identity"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada asks the page who is signed in"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page says \"Ada\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/app::identity",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The name the service reads from the token",
+         "samples": [
+          "{\"text\":\"Ada\"}"
+         ],
+         "step": 3,
+         "system": "dom:/app::identity",
+         "systemKey": "dom:/app::identity"
+        }
+       ],
+       "sub": null,
+       "title": "identity"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob asks the page who is signed in"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page says \"Bob\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/app::identity",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The name the service reads from the token",
+         "samples": [
+          "{\"text\":\"Bob\"}"
+         ],
+         "step": 5,
+         "system": "dom:/app::identity",
+         "systemKey": "dom:/app::identity"
+        }
+       ],
+       "sub": null,
+       "title": "identity"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada asks the page who is signed in"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page says \"Ada\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/app::identity",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The name the service reads from the token",
+         "samples": [
+          "{\"text\":\"Ada\"}"
+         ],
+         "step": 7,
+         "system": "dom:/app::identity",
+         "systemKey": "dom:/app::identity"
+        }
+       ],
+       "sub": null,
+       "title": "identity"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "session/newcomer-without-credentials.feature:7|A newcomer with no credentials reads the reserved archive": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read the archived notes",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/archive::archived",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "description": "An archived note",
+        "samples": [
+         "{\"text\":\"First note\"}",
+         "{\"text\":\"Second note\"}"
+        ],
+        "step": 2,
+        "system": "dom:/archive::archived",
+        "systemKey": "dom:/archive::archived"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/archive::archived",
+      "title": "archived",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Newcomer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read the archived notes"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "archived"
+      },
+      "key": "dom:/archive::archived",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "archived"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "description": "An archived note",
+        "samples": [
+         "{\"text\":\"First note\"}",
+         "{\"text\":\"Second note\"}"
+        ],
+        "step": 2,
+        "system": "dom:/archive::archived",
+        "systemKey": "dom:/archive::archived"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/archive::archived"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "newcomer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Nina is a "
+      },
+      {
+       "actor": true,
+       "text": "newcomer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Nina reads the archived notes"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the archive lists \"First note\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/archive::archived",
+       "payloads": [
+        {
+         "change": {
+          "count": 2,
+          "kind": "entries"
+         },
+         "description": "An archived note",
+         "samples": [
+          "{\"text\":\"First note\"}",
+          "{\"text\":\"Second note\"}"
+         ],
+         "step": 2,
+         "system": "dom:/archive::archived",
+         "systemKey": "dom:/archive::archived"
+        }
+       ],
+       "sub": null,
+       "title": "archived"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "session/refused-on-the-signed-in-page.feature:11|A member who opened the page of the session is refused the admin tools on it": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "A member who opened the page of the session is refused the admin tools on it",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": {
+     "groups": [
+      {
+       "calls": [
+        {
+         "label": null,
+         "line": "GET /whoami",
+         "payloads": null,
+         "times": {
+          "key": "box.undeclaredCalls.times",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "label": {
+        "key": "unverified.afterOpening"
+       }
+      }
+     ],
+     "title": {
+      "key": "unverified.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "unverified.why"
+     }
+    }
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "A member who opened the page of the session is refused the admin tools on it"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada opens the page of the session, asks who is signed in, then for the admin tools"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the admin tools are refused"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "session/refused-on-the-signed-in-page.feature:6|A member is refused the admin tools on the page the sign-in left": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "A member is refused the admin tools on the page the sign-in left",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": {
+     "groups": [
+      {
+       "calls": [
+        {
+         "label": null,
+         "line": "GET /whoami",
+         "payloads": null,
+         "times": {
+          "key": "box.undeclaredCalls.times",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "label": {
+        "key": "unverified.afterOpening"
+       }
+      }
+     ],
+     "title": {
+      "key": "unverified.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "unverified.why"
+     }
+    }
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "A member is refused the admin tools on the page the sign-in left"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada asks who is signed in, then for the admin tools, on the page she is on"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the admin tools are refused"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "session/sign-in-before-the-act.feature:7|What the use case's page showed before the save is gone after it": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Save the notes",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/notes::toasts",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "What the page says after a save",
+        "samples": [
+         "{\"text\":\"Saved\"}"
+        ],
+        "system": "dom:/notes::toasts",
+        "systemKey": "dom:/notes::toasts"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/notes::toasts",
+      "title": "toasts",
+      "type": {
+       "key": "systemType.ui"
+      }
+     },
+     {
+      "family": "ui",
+      "key": "dom:/notes::unsaved",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "created": 0,
+         "kind": "state",
+         "removed": 1,
+         "updated": 0
+        },
+        "description": "The notice of notes not saved yet",
+        "samples": [
+         "{\"text\":\"Notes not saved yet\"}"
+        ],
+        "system": "dom:/notes::unsaved",
+        "systemKey": "dom:/notes::unsaved"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/notes::unsaved",
+      "title": "unsaved",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Save the notes"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "toasts"
+      },
+      "key": "dom:/notes::toasts",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "toasts"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "What the page says after a save",
+        "samples": [
+         "{\"text\":\"Saved\"}"
+        ],
+        "system": "dom:/notes::toasts",
+        "systemKey": "dom:/notes::toasts"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/notes::toasts"
+     },
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "unsaved"
+      },
+      "key": "dom:/notes::unsaved",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "unsaved"
+      },
+      "payloads": [
+       {
+        "change": {
+         "created": 0,
+         "kind": "state",
+         "removed": 1,
+         "updated": 0
+        },
+        "description": "The notice of notes not saved yet",
+        "samples": [
+         "{\"text\":\"Notes not saved yet\"}"
+        ],
+        "system": "dom:/notes::unsaved",
+        "systemKey": "dom:/notes::unsaved"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/notes::unsaved"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada saves her notes through the page"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the notes are no longer said unsaved"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/notes::unsaved",
+       "payloads": [
+        {
+         "change": {
+          "created": 0,
+          "kind": "state",
+          "removed": 1,
+          "updated": 0
+         },
+         "description": "The notice of notes not saved yet",
+         "samples": [
+          "{\"text\":\"Notes not saved yet\"}"
+         ],
+         "system": "dom:/notes::unsaved",
+         "systemKey": "dom:/notes::unsaved"
+        }
+       ],
+       "sub": null,
+       "title": "unsaved"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a toast reads \"Saved\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/notes::toasts",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "What the page says after a save",
+         "samples": [
+          "{\"text\":\"Saved\"}"
+         ],
+         "system": "dom:/notes::toasts",
+         "systemKey": "dom:/notes::toasts"
+        }
+       ],
+       "sub": null,
+       "title": "toasts"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "storage/kept.feature:16|What the page keeps is read back from the browser": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "What the page keeps is read back from the browser",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "storage",
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "kind": "keptNow"
+        },
+        "samples": [
+         "kept draft"
+        ],
+        "system": "storage:tab.draft",
+        "systemKey": "storage:tab.draft"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": "draft",
+      "system": "storage:tab.draft",
+      "title": "storage:tab",
+      "type": {
+       "key": "systemType.storage"
+      }
+     },
+     {
+      "family": "storage",
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "kind": "keptNow"
+        },
+        "samples": [
+         "dark"
+        ],
+        "system": "storage:cookies.theme",
+        "systemKey": "storage:cookies.theme"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": "theme",
+      "system": "storage:cookies.theme",
+      "title": "storage:cookies",
+      "type": {
+       "key": "systemType.storage"
+      }
+     },
+     {
+      "family": "storage",
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "keptNow"
+        },
+        "samples": [
+         "{\"id\":\"kept\",\"text\":\"kept note\"}"
+        ],
+        "system": "storage:bench-db.notes",
+        "systemKey": "storage:bench-db.notes"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": "notes",
+      "system": "storage:bench-db.notes",
+      "title": "storage:bench-db",
+      "type": {
+       "key": "systemType.storage"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "What the page keeps is read back from the browser"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "storage",
+      "heading": {
+       "sub": "draft",
+       "title": "storage:tab"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "payloads": [
+       {
+        "change": {
+         "kind": "keptNow"
+        },
+        "samples": [
+         "kept draft"
+        ],
+        "system": "storage:tab.draft",
+        "systemKey": "storage:tab.draft"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "storage:tab.draft"
+     },
+     {
+      "family": "storage",
+      "heading": {
+       "sub": "theme",
+       "title": "storage:cookies"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "payloads": [
+       {
+        "change": {
+         "kind": "keptNow"
+        },
+        "samples": [
+         "dark"
+        ],
+        "system": "storage:cookies.theme",
+        "systemKey": "storage:cookies.theme"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "storage:cookies.theme"
+     },
+     {
+      "family": "storage",
+      "heading": {
+       "sub": "notes",
+       "title": "storage:bench-db"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "keptNow"
+        },
+        "samples": [
+         "{\"id\":\"kept\",\"text\":\"kept note\"}"
+        ],
+        "system": "storage:bench-db.notes",
+        "systemKey": "storage:bench-db.notes"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "storage:bench-db.notes"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada keeps their work"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the tab now keeps the draft \"kept draft\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "storage:tab",
+       "payloads": [],
+       "sub": "tab",
+       "title": "storage"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the browser now keeps the theme \"dark\" in a cookie"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "storage:cookies",
+       "payloads": [],
+       "sub": "cookies",
+       "title": "storage"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the browser database now keeps the note \"kept note\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "storage:bench-db",
+       "payloads": [],
+       "sub": "bench-db",
+       "title": "storage"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "storage/kept.feature:6|The page finds what the browser kept for it": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "The page finds what the browser kept for it",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [
+     {
+      "family": "storage",
+      "kind": "tile",
+      "label": "benchCookies",
+      "operation": null,
+      "payloadBadge": null,
+      "payloads": [],
+      "state": "plain",
+      "sub": null,
+      "system": "storage:cookies",
+      "title": "storage:cookies",
+      "type": {
+       "key": "systemType.storage"
+      }
+     },
+     {
+      "family": "storage",
+      "kind": "tile",
+      "label": "benchDatabase",
+      "operation": null,
+      "payloadBadge": null,
+      "payloads": [],
+      "state": "plain",
+      "sub": null,
+      "system": "storage:bench-db",
+      "title": "storage:bench-db",
+      "type": {
+       "key": "systemType.storage"
+      }
+     },
+     {
+      "family": "storage",
+      "kind": "tile",
+      "label": "tabStorage",
+      "operation": null,
+      "payloadBadge": null,
+      "payloads": [],
+      "state": "plain",
+      "sub": null,
+      "system": "storage:tab",
+      "title": "storage:tab",
+      "type": {
+       "key": "systemType.storage"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/kept::draft",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The draft found in the tab",
+        "samples": [
+         "{\"text\":\"half-written\"}"
+        ],
+        "step": 5,
+        "system": "dom:/kept::draft",
+        "systemKey": "dom:/kept::draft"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/kept::draft",
+      "title": "draft",
+      "type": {
+       "key": "systemType.ui"
+      }
+     },
+     {
+      "family": "ui",
+      "key": "dom:/kept::notes",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The notes found in the database",
+        "samples": [
+         "{\"text\":\"buy milk\"}"
+        ],
+        "step": 7,
+        "system": "dom:/kept::notes",
+        "systemKey": "dom:/kept::notes"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/kept::notes",
+      "title": "notes",
+      "type": {
+       "key": "systemType.ui"
+      }
+     },
+     {
+      "family": "ui",
+      "key": "dom:/kept::theme",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The theme found in a cookie",
+        "samples": [
+         "{\"text\":\"light\"}"
+        ],
+        "step": 6,
+        "system": "dom:/kept::theme",
+        "systemKey": "dom:/kept::theme"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/kept::theme",
+      "title": "theme",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "The page finds what the browser kept for it"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "storage",
+      "heading": {
+       "sub": "",
+       "title": "storage:cookies"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "benchCookies"
+      },
+      "payloads": [],
+      "state": "plain",
+      "system": "storage:cookies"
+     },
+     {
+      "family": "storage",
+      "heading": {
+       "sub": "",
+       "title": "storage:bench-db"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "benchDatabase"
+      },
+      "payloads": [],
+      "state": "plain",
+      "system": "storage:bench-db"
+     },
+     {
+      "family": "storage",
+      "heading": {
+       "sub": "",
+       "title": "storage:tab"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "tabStorage"
+      },
+      "payloads": [],
+      "state": "plain",
+      "system": "storage:tab"
+     }
+    ],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "draft"
+      },
+      "key": "dom:/kept::draft",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "draft"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The draft found in the tab",
+        "samples": [
+         "{\"text\":\"half-written\"}"
+        ],
+        "step": 5,
+        "system": "dom:/kept::draft",
+        "systemKey": "dom:/kept::draft"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/kept::draft"
+     },
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "notes"
+      },
+      "key": "dom:/kept::notes",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "notes"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The notes found in the database",
+        "samples": [
+         "{\"text\":\"buy milk\"}"
+        ],
+        "step": 7,
+        "system": "dom:/kept::notes",
+        "systemKey": "dom:/kept::notes"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/kept::notes"
+     },
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "theme"
+      },
+      "key": "dom:/kept::theme",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "theme"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The theme found in a cookie",
+        "samples": [
+         "{\"text\":\"light\"}"
+        ],
+        "step": 6,
+        "system": "dom:/kept::theme",
+        "systemKey": "dom:/kept::theme"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/kept::theme"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the tab keeps the draft \"half-written\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "tabStorage",
+       "payloads": [],
+       "sub": null,
+       "title": "tabStorage"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the browser keeps the theme \"light\" in a cookie"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "benchCookies",
+       "payloads": [],
+       "sub": null,
+       "title": "benchCookies"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the browser database keeps the note \"buy milk\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "benchDatabase",
+       "payloads": [],
+       "sub": null,
+       "title": "benchDatabase"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada opens the kept page"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page shows the draft \"half-written\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/kept::draft",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The draft found in the tab",
+         "samples": [
+          "{\"text\":\"half-written\"}"
+         ],
+         "step": 5,
+         "system": "dom:/kept::draft",
+         "systemKey": "dom:/kept::draft"
+        }
+       ],
+       "sub": null,
+       "title": "draft"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page shows the theme \"light\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/kept::theme",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The theme found in a cookie",
+         "samples": [
+          "{\"text\":\"light\"}"
+         ],
+         "step": 6,
+         "system": "dom:/kept::theme",
+         "systemKey": "dom:/kept::theme"
+        }
+       ],
+       "sub": null,
+       "title": "theme"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the page shows the note \"buy milk\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/kept::notes",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The notes found in the database",
+         "samples": [
+          "{\"text\":\"buy milk\"}"
+         ],
+         "step": 7,
+         "system": "dom:/kept::notes",
+         "systemKey": "dom:/kept::notes"
+        }
+       ],
+       "sub": null,
+       "title": "notes"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "unnamed/unnamed-buttons.feature:7|A member makes a text bold and goes to the next photos": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.scenario"
+     },
+     "name": "A member makes a text bold and goes to the next photos",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "ui",
+      "key": "dom:/board::title",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The title of the board",
+        "samples": [
+         "{\"text\":\"Board\"}"
+        ],
+        "step": 2,
+        "system": "dom:/board::title",
+        "systemKey": "dom:/board::title"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "dom:/board::title",
+      "title": "title",
+      "type": {
+       "key": "systemType.ui"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Member"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "scenario",
+     "name": {
+      "scenario": "A member makes a text bold and goes to the next photos"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "ui",
+      "heading": {
+       "sub": "",
+       "title": "title"
+      },
+      "key": "dom:/board::title",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "title"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "description": "The title of the board",
+        "samples": [
+         "{\"text\":\"Board\"}"
+        ],
+        "step": 2,
+        "system": "dom:/board::title",
+        "systemKey": "dom:/board::title"
+       }
+      ],
+      "state": "plain",
+      "system": "dom:/board::title"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "member"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "member"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada makes a text bold and goes to the next photos"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the board shows its title"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "dom:/board::title",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "description": "The title of the board",
+         "samples": [
+          "{\"text\":\"Board\"}"
+         ],
+         "step": 2,
+         "system": "dom:/board::title",
+         "systemKey": "dom:/board::title"
+        }
+       ],
+       "sub": null,
+       "title": "title"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ }
+}

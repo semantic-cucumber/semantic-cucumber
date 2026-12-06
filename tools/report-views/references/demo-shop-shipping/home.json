@@ -1,0 +1,617 @@
+{
+ "blind": null,
+ "details": {
+  "executions": null,
+  "features": {
+   "label": {
+    "key": "home.more.features",
+    "params": {
+     "count": 5
+    }
+   },
+   "value": "5"
+  },
+  "nominal": {
+   "hint": [
+    {
+     "key": "home.more.nominalTotal",
+     "params": {
+      "total": 13
+     }
+    }
+   ],
+   "label": {
+    "key": "home.more.nominal",
+    "params": {
+     "count": 6,
+     "percent": 46.2
+    }
+   },
+   "nominalScenarios": 6,
+   "totalScenarios": 13
+  },
+  "passed": null,
+  "quality": {
+   "percent": 100
+  },
+  "scenarios": {
+   "label": {
+    "key": "home.more.scenarios",
+    "params": {
+     "count": 13
+    }
+   },
+   "value": "13"
+  },
+  "useCases": {
+   "label": {
+    "key": "home.more.actions",
+    "params": {
+     "count": 5
+    }
+   },
+   "value": "5"
+  }
+ },
+ "domains": {
+  "flat": false,
+  "orphans": [],
+  "rows": [
+   {
+    "cases": {
+     "percent": 66.7,
+     "text": {
+      "key": "home.domain.cases",
+      "params": {
+       "covered": 8,
+       "total": 12
+      }
+     },
+     "tier": "mid"
+    },
+    "domain": "shipping",
+    "matrix": {
+     "state": "tables",
+     "tables": [
+      {
+       "columns": [
+        {
+         "key": "case.nominal"
+        },
+        {
+         "key": "case.unauthenticated"
+        },
+        {
+         "key": "case.forbidden"
+        },
+        {
+         "key": "case.notFound"
+        }
+       ],
+       "head": {
+        "key": "home.matrix.useCase"
+       },
+       "rows": [
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          }
+         ],
+         "name": "Hand a parcel over to the carrier"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Report a parcel delivered"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          }
+         ],
+         "name": "Track the parcel of an order"
+        }
+       ]
+      },
+      {
+       "columns": [
+        {
+         "key": "case.nominal"
+        }
+       ],
+       "head": {
+        "key": "home.matrix.useCaseByEvent"
+       },
+       "rows": [
+        {
+         "cells": [
+          {
+           "state": "covered"
+          }
+         ],
+         "name": "Prepare the shipment of a confirmed order"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          }
+         ],
+         "name": "Stop the shipment of a cancelled order"
+        }
+       ]
+      }
+     ]
+    },
+    "routes": {
+     "full": false,
+     "state": "measured",
+     "text": {
+      "key": "home.domain.routes",
+      "params": {
+       "covered": 3,
+       "total": 4
+      }
+     }
+    }
+   }
+  ]
+ },
+ "explanations": {
+  "cases": {
+   "definition": [
+    {
+     "key": "home.exp.cases",
+     "params": {
+      "detail": {
+       "key": "home.exp.casesDetail",
+       "params": {
+        "covered": 8,
+        "total": 12
+       }
+      }
+     }
+    },
+    {
+     "key": "home.exp.casesEvents"
+    },
+    {
+     "key": "home.exp.casesProven"
+    }
+   ],
+   "reading": {
+    "key": "home.plane.readCases"
+   }
+  },
+  "plane": {
+   "outside": [],
+   "points": [
+    {
+     "breadth": 75,
+     "cases": {
+      "covered": 8,
+      "total": 12
+     },
+     "depth": 66.7,
+     "detail": {
+      "cases": {
+       "key": "home.stat.casesFraction",
+       "params": {
+        "covered": 8,
+        "total": 12
+       }
+      },
+      "routes": {
+       "key": "home.stat.routesFraction",
+       "params": {
+        "covered": 3,
+        "total": 4
+       }
+      }
+     },
+     "domain": "shipping",
+     "routes": {
+      "covered": 3,
+      "total": 4
+     }
+    }
+   ],
+   "project": {
+    "breadth": 75,
+    "cases": {
+     "covered": 8,
+     "total": 12
+    },
+    "depth": 66.7,
+    "detail": {
+     "cases": {
+      "key": "home.stat.casesFraction",
+      "params": {
+       "covered": 8,
+       "total": 12
+      }
+     },
+     "routes": {
+      "key": "home.stat.routesFraction",
+      "params": {
+       "covered": 3,
+       "total": 4
+      }
+     }
+    },
+    "routes": {
+     "covered": 3,
+     "total": 4
+    }
+   },
+   "routesOutsideDomains": null
+  },
+  "quality": {
+   "byDomain": [
+    {
+     "domain": "shipping",
+     "percent": 100,
+     "tier": "high"
+    }
+   ],
+   "definition": [
+    {
+     "key": "home.exp.quality"
+    }
+   ]
+  },
+  "routes": {
+   "definition": [
+    {
+     "key": "home.exp.routes",
+     "params": {
+      "detail": {
+       "key": "home.exp.routesDetail",
+       "params": {
+        "covered": 3,
+        "total": 4
+       }
+      }
+     }
+    }
+   ],
+   "reading": {
+    "key": "home.plane.readRoutes"
+   }
+  },
+  "semantic": {
+   "definition": {
+    "key": "home.exp.complete"
+   },
+   "toMigrate": null
+  }
+ },
+ "header": {
+  "gauges": [
+   {
+    "fraction": {
+     "key": "home.stat.casesFraction",
+     "params": {
+      "covered": 8,
+      "total": 12
+     }
+    },
+    "gap": [],
+    "kind": "cases",
+    "percent": 66.7,
+    "tier": "mid"
+   },
+   {
+    "fraction": {
+     "key": "home.stat.routesFraction",
+     "params": {
+      "covered": 3,
+      "total": 4
+     }
+    },
+    "gap": [],
+    "kind": "routes",
+    "percent": 75,
+    "tier": "mid"
+   },
+   {
+    "barPercent": 100,
+    "incomplete": {
+     "key": "home.stat.incomplete",
+     "params": {
+      "count": 0
+     }
+    },
+    "kind": "semantic",
+    "semantic": 13,
+    "tier": "high",
+    "total": 13
+   },
+   {
+    "kind": "lastRun",
+    "run": {
+     "failing": false,
+     "opens": null,
+     "passed": 13,
+     "statuses": [
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.passed",
+        "params": {
+         "count": 13
+        }
+       }
+      },
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.failed",
+        "params": {
+         "count": 0
+        }
+       }
+      }
+     ],
+     "total": 13
+    }
+   }
+  ],
+  "stacksBanner": null,
+  "title": {
+   "project": "@demo-shop/shipping",
+   "scope": [
+    {
+     "key": "home.stack",
+     "params": {
+      "stack": "mysql + kafka"
+     }
+    }
+   ]
+  }
+ },
+ "migration": null,
+ "questions": [
+  {
+   "detail": {
+    "key": "question.failing",
+    "params": {
+     "system": "carrier:labels"
+    }
+   },
+   "kind": {
+    "key": "question.dependency"
+   },
+   "wording": [
+    {
+     "key": "question.dependency.other",
+     "params": {
+      "action": "Hand a parcel over to the carrier",
+      "system": "carrier:labels"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "case.notFound"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.notFound",
+     "params": {
+      "action": "Track the parcel of an order"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "case.notFound"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.notFound",
+     "params": {
+      "action": "Hand a parcel over to the carrier"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "case.unauthenticated"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.unauthenticated",
+     "params": {
+      "action": "Hand a parcel over to the carrier"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "case.unauthenticated"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.unauthenticated",
+     "params": {
+      "action": "Track the parcel of an order"
+     }
+    }
+   ]
+  }
+ ],
+ "stackMatrix": null,
+ "tracks": {
+  "count": {
+   "key": "cta.count",
+   "params": {
+    "count": 3
+   }
+  },
+  "folded": [],
+  "more": null,
+  "none": null,
+  "shown": [
+   {
+    "defect": false,
+    "kind": "cases",
+    "n": 4,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.cases.sentence",
+     "params": {
+      "count": 4
+     }
+    },
+    "sheet": "cases",
+    "unit": {
+     "key": "guide.cases.unit",
+     "params": {
+      "count": 4
+     }
+    },
+    "verb": {
+     "key": "cta.cases.verb"
+    }
+   },
+   {
+    "defect": false,
+    "kind": "holes",
+    "n": 2,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.uncalledMock.sentence",
+     "params": {
+      "count": 2
+     }
+    },
+    "sheet": "uncalledMock",
+    "unit": {
+     "key": "guide.uncalledMock.unit",
+     "params": {
+      "count": 2
+     }
+    },
+    "verb": {
+     "key": "cta.holes.verb"
+    }
+   },
+   {
+    "defect": false,
+    "kind": "routes",
+    "n": 1,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.routes.sentence",
+     "params": {
+      "count": 1
+     }
+    },
+    "sheet": "routes",
+    "unit": {
+     "key": "guide.routes.unit",
+     "params": {
+      "count": 1
+     }
+    },
+    "verb": {
+     "key": "cta.routes.verb"
+    }
+   }
+  ]
+ },
+ "uncovered": {
+  "groups": [
+   {
+    "name": {
+     "key": "home.uncovered.testedDomains"
+    },
+    "routes": [
+     {
+      "called": false,
+      "method": "GET",
+      "path": "/shipments/{shipmentId}"
+     }
+    ],
+    "split": [
+     {
+      "key": "home.uncovered.calledCount",
+      "params": {
+       "count": 0
+      }
+     },
+     {
+      "key": "home.uncovered.neverCount",
+      "params": {
+       "count": 1
+      }
+     }
+    ]
+   }
+  ],
+  "misnamedKeys": [],
+  "more": null,
+  "note": [],
+  "shownGroups": 1,
+  "state": "groups"
+ },
+ "ways": null
+}

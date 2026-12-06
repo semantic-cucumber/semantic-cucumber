@@ -1,0 +1,1706 @@
+{
+ "list": {
+  "actors": {
+   "byEvent": {
+    "checked": false,
+    "count": 8,
+    "label": {
+     "key": "explore.facet.triggeredByEvent"
+    }
+   },
+   "groups": [
+    {
+     "actors": [
+      {
+       "actor": "visitor",
+       "checked": false,
+       "count": 2,
+       "name": "Visitor"
+      }
+     ],
+     "check": "none",
+     "label": {
+      "key": "explore.segment.people"
+     },
+     "segment": "human"
+    }
+   ],
+   "label": {
+    "key": "explore.facet.all"
+   }
+  },
+  "apis": {
+   "label": {
+    "key": "explore.facet.allFeminine"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.allFeminine"
+     },
+     "on": true,
+     "value": ""
+    }
+   ]
+  },
+  "count": {
+   "key": "explore.actionsFound",
+   "params": {
+    "count": 10
+   }
+  },
+  "domains": {
+   "label": {
+    "key": "explore.facet.all"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.all"
+     },
+     "on": true,
+     "value": ""
+    },
+    {
+     "label": "Notification",
+     "on": false,
+     "value": "notification"
+    }
+   ]
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "visitor"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Ask to hear when a product is back in stock",
+      "outcomes": [
+       {
+        "code": "201",
+        "tone": "ok"
+       },
+       {
+        "code": "400",
+        "tone": "caution"
+       }
+      ],
+      "sub": "askStockAlert"
+     },
+     {
+      "actors": null,
+      "badges": [
+       {
+        "generic": false,
+        "text": {
+         "key": "family.mail"
+        },
+        "title": "Send an account-deleted mail",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Confirm the deletion of an account",
+      "outcomes": [],
+      "sub": "confirmAccountDeletion"
+     },
+     {
+      "actors": null,
+      "badges": [
+       {
+        "generic": false,
+        "text": {
+         "key": "family.mail"
+        },
+        "title": "Send an order-confirmed mail",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 3
+        }
+       },
+       "value": 3
+      },
+      "name": "Mail the customer that the order is confirmed",
+      "outcomes": [],
+      "sub": "mailOrderConfirmation"
+     },
+     {
+      "actors": null,
+      "badges": [
+       {
+        "generic": false,
+        "text": {
+         "key": "family.mail"
+        },
+        "title": "Send an order-shipped mail",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Mail the customer that the parcel left",
+      "outcomes": [],
+      "sub": "mailParcelLeft"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "visitor"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Take a stock alert back",
+      "outcomes": [
+       {
+        "code": "204",
+        "tone": "ok"
+       },
+       {
+        "code": "404",
+        "tone": "caution"
+       }
+      ],
+      "sub": "cancelStockAlert"
+     },
+     {
+      "actors": null,
+      "badges": [
+       {
+        "generic": false,
+        "text": {
+         "key": "family.mail"
+        },
+        "title": "Send an order-awaiting-stock mail",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Tell the customer the order awaits stock",
+      "outcomes": [],
+      "sub": "tellOrderAwaitsStock"
+     },
+     {
+      "actors": null,
+      "badges": [
+       {
+        "generic": false,
+        "text": {
+         "key": "family.push"
+        },
+        "title": "orderShipped",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 3
+        }
+       },
+       "value": 3
+      },
+      "name": "Tell the customer the parcel left",
+      "outcomes": [],
+      "sub": "tellParcelLeft"
+     },
+     {
+      "actors": null,
+      "badges": [
+       {
+        "generic": false,
+        "text": {
+         "key": "family.push"
+        },
+        "title": "orderDelivered",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Tell the customer the parcel was delivered",
+      "outcomes": [],
+      "sub": "tellParcelDelivered"
+     },
+     {
+      "actors": null,
+      "badges": [
+       {
+        "generic": false,
+        "text": {
+         "key": "family.mail"
+        },
+        "title": "Send a back-in-stock mail",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Tell those waiting that a product is back in stock",
+      "outcomes": [],
+      "sub": "tellProductBack"
+     },
+     {
+      "actors": null,
+      "badges": [
+       {
+        "generic": false,
+        "text": {
+         "key": "family.mail"
+        },
+        "title": "Send a welcome mail",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Welcome a new customer",
+      "outcomes": [],
+      "sub": "welcomeCustomer"
+     }
+    ],
+    "count": {
+     "key": "common.actions",
+     "params": {
+      "count": 10
+     }
+    },
+    "title": "Notification"
+   }
+  ],
+  "withoutUseCase": null
+ },
+ "sheets": {
+  "Ask to hear when a product is back in stock · notification": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "201",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.badRequest"
+     },
+     "outcomes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Notification"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 3
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 0
+         }
+        }
+       ]
+      }
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "askStockAlert"
+   },
+   "name": "Ask to hear when a product is back in stock",
+   "rights": [
+    {
+     "actor": "visitor",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Confirm the deletion of an account · notification": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.inputDown"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "mailbox.accountDeleted"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "mail:outbox"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "mail",
+     "generic": false,
+     "label": "Send an account-deleted mail",
+     "nature": {
+      "key": "family.mail"
+     },
+     "system": "mail:outbox"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Notification"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "confirmAccountDeletion"
+   },
+   "name": "Confirm the deletion of an account",
+   "rights": [],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Mail the customer that the order is confirmed · notification": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.inputDown"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.ignored"
+     },
+     "outcomes": [],
+     "scenarios": "2",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "notifiedMails"
+       ]
+      },
+      "role": null,
+      "system": "cache:notified"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "mailbox.orderConfirmed"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "mail:outbox"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "mail",
+     "generic": false,
+     "label": "Send an order-confirmed mail",
+     "nature": {
+      "key": "family.mail"
+     },
+     "system": "mail:outbox"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Notification"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": "3"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "mailOrderConfirmation"
+   },
+   "name": "Mail the customer that the order is confirmed",
+   "rights": [],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Mail the customer that the parcel left · notification": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.inputDown"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "mailbox.orderShipped"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "mail:outbox"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "mail",
+     "generic": false,
+     "label": "Send an order-shipped mail",
+     "nature": {
+      "key": "family.mail"
+     },
+     "system": "mail:outbox"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Notification"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "mailParcelLeft"
+   },
+   "name": "Mail the customer that the parcel left",
+   "rights": [],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Take a stock alert back · notification": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "204",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [
+      {
+       "code": "404",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "stockAlerts"
+       ]
+      },
+      "role": null,
+      "system": "cache:stock-alerts"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Notification"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 2
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 0
+         }
+        }
+       ]
+      }
+     },
+     "value": "2 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "cancelStockAlert"
+   },
+   "name": "Take a stock alert back",
+   "rights": [
+    {
+     "actor": "visitor",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Tell the customer the order awaits stock · notification": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.inputDown"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "mailbox.awaitingStock"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "mail:outbox"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "mail",
+     "generic": false,
+     "label": "Send an order-awaiting-stock mail",
+     "nature": {
+      "key": "family.mail"
+     },
+     "system": "mail:outbox"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Notification"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "tellOrderAwaitsStock"
+   },
+   "name": "Tell the customer the order awaits stock",
+   "rights": [],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Tell the customer the parcel left · notification": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.ignored"
+     },
+     "outcomes": [],
+     "scenarios": "2",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "liveChannel"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "push:live"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [
+    {
+     "family": "push",
+     "generic": false,
+     "label": "orderShipped",
+     "nature": {
+      "key": "family.push"
+     },
+     "system": "push:live"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Notification"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": "3"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "tellParcelLeft"
+   },
+   "name": "Tell the customer the parcel left",
+   "rights": [],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Tell the customer the parcel was delivered · notification": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "liveChannel"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "push:live"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [
+    {
+     "family": "push",
+     "generic": false,
+     "label": "orderDelivered",
+     "nature": {
+      "key": "family.push"
+     },
+     "system": "push:live"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Notification"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "tellParcelDelivered"
+   },
+   "name": "Tell the customer the parcel was delivered",
+   "rights": [],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Tell those waiting that a product is back in stock · notification": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.inputDown"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.ignored"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "stockAlerts"
+       ]
+      },
+      "role": null,
+      "system": "cache:stock-alerts"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "mailbox.backInStock"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "mail:outbox"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "mail",
+     "generic": false,
+     "label": "Send a back-in-stock mail",
+     "nature": {
+      "key": "family.mail"
+     },
+     "system": "mail:outbox"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Notification"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "tellProductBack"
+   },
+   "name": "Tell those waiting that a product is back in stock",
+   "rights": [],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Welcome a new customer · notification": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.inputDown"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "mailbox.welcome"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "mail:outbox"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "mail",
+     "generic": false,
+     "label": "Send a welcome mail",
+     "nature": {
+      "key": "family.mail"
+     },
+     "system": "mail:outbox"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Notification"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "welcomeCustomer"
+   },
+   "name": "Welcome a new customer",
+   "rights": [],
+   "undeclared": null,
+   "unverified": null
+  }
+ }
+}

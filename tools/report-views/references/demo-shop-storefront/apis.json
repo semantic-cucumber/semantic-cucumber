@@ -1,0 +1,895 @@
+{
+ "command": {
+  "detail": {
+   "chosen": "catalog:createProduct",
+   "description": "Record a product",
+   "items": [
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextMany",
+      "params": {
+       "count": 2,
+       "names": "A new product is recorded as a draft, Ticking On sale publishes a draft"
+      }
+     },
+     "response": {
+      "samples": {
+       "items": [
+        {
+         "body": "{\n  \"sku\": \"floor-lamp\",\n  \"name\": \"Floor lamp\",\n  \"category\": \"lamps\",\n  \"price\": 8990\n}",
+         "kind": "request",
+         "method": "POST",
+         "response": "{\n  \"sku\": \"floor-lamp\",\n  \"name\": \"Floor lamp\",\n  \"category\": \"lamps\",\n  \"price\": 8990,\n  \"status\": \"DRAFT\"\n}",
+         "status": {
+          "code": 200,
+          "tone": "ok"
+         },
+         "url": "http://localhost:4320/api/catalog/products"
+        }
+       ],
+       "kind": "samples"
+      }
+     },
+     "sample": "{\"url\":\"http://localhost:4320/products\",\"method\":\"POST\",\"bodyText\":\"{\\\"sku\\\":\\\"floor-lamp\\\",\\\"name\\\":\\\"Floor lamp\\\",\\\"category\\\":\\\"lamps\\\",\\\"price\\\":8990}\",\"responseStatus\":200,\"responseBodyText\":\"{\\\"sku\\\":\\\"floor-lamp\\\",\\\"name\\\":\\\"Floor lamp\\\",\\\"category\\\":\\\"lamps\\\",\\\"price\\\":8990,\\\"status\\\":\\\"DRAFT\\\"}\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"content-type\":\"application/json\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/admin\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"body\":{\"sku\":\"floor-lamp\",\"name\":\"Floor lamp\",\"category\":\"lamps\",\"price\":8990},\"responseBody\":{\"sku\":\"floor-lamp\",\"name\":\"Floor lamp\",\"category\":\"lamps\",\"price\":8990,\"status\":\"DRAFT\"},\"calledUrl\":\"http://localhost:4320/api/catalog/products\"}",
+     "title": "catalog records \"floor-lamp\" named \"Floor lamp\" at \"89.90\" as a draft"
+    }
+   ],
+   "nature": {
+    "key": "apis.outputCommand"
+   },
+   "noMock": null,
+   "operation": "createProduct",
+   "route": {
+    "method": "POST",
+    "path": "/products"
+   }
+  },
+  "list": {
+   "nodes": [
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 2
+            }
+           }
+          ]
+         },
+         "key": "catalog:createProduct",
+         "operation": "createProduct",
+         "route": {
+          "method": "POST",
+          "path": "/products"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 4
+            }
+           }
+          ]
+         },
+         "key": "catalog:postReview",
+         "operation": "postReview",
+         "route": {
+          "method": "POST",
+          "path": "/products/:sku/reviews"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "catalog:publishProduct",
+         "operation": "publishProduct",
+         "route": {
+          "method": "POST",
+          "path": "/products/:sku/publish"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "catalog:repriceProduct",
+         "operation": "repriceProduct",
+         "route": {
+          "method": "PUT",
+          "path": "/products/:sku/price"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "catalog:withdrawProduct",
+         "operation": "withdrawProduct",
+         "route": {
+          "method": "POST",
+          "path": "/products/:sku/withdraw"
+         }
+        }
+       ],
+       "view": "catalog"
+      }
+     ],
+     "title": "catalog",
+     "underBackend": false
+    },
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "customers:addAddress",
+         "operation": "addAddress",
+         "route": {
+          "method": "POST",
+          "path": "/customers/me/addresses"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "customers:closeAccount",
+         "operation": "closeAccount",
+         "route": {
+          "method": "DELETE",
+          "path": "/customers/me"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "customers:makeDefaultAddress",
+         "operation": "makeDefaultAddress",
+         "route": {
+          "method": "POST",
+          "path": "/customers/me/addresses/:addressId/default"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 2
+            }
+           }
+          ]
+         },
+         "key": "customers:signIn",
+         "operation": "signIn",
+         "route": {
+          "method": "POST",
+          "path": "/sessions"
+         }
+        }
+       ],
+       "view": "customers"
+      }
+     ],
+     "title": "customers",
+     "underBackend": false
+    },
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "notifications:cancelStockAlert",
+         "operation": "cancelStockAlert",
+         "route": {
+          "method": "DELETE",
+          "path": "/stock-alerts/:alertId"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 4
+            }
+           },
+           {
+            "key": "apis.absentIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "notifications:createStockAlert",
+         "operation": "createStockAlert",
+         "route": {
+          "method": "POST",
+          "path": "/stock-alerts"
+         }
+        }
+       ],
+       "view": "notifications"
+      }
+     ],
+     "title": "notifications",
+     "underBackend": false
+    },
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 3
+            }
+           }
+          ]
+         },
+         "key": "orders:cancelOrder",
+         "operation": "cancelOrder",
+         "route": {
+          "method": "POST",
+          "path": "/orders/:orderId/cancel"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.noScenario"
+           }
+          ]
+         },
+         "key": "orders:hideOrder",
+         "operation": "hideOrder",
+         "route": {
+          "method": "POST",
+          "path": "/orders/:orderId/hide"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 6
+            }
+           }
+          ]
+         },
+         "key": "orders:placeOrder",
+         "operation": "placeOrder",
+         "route": {
+          "method": "POST",
+          "path": "/orders"
+         }
+        }
+       ],
+       "view": "orders"
+      }
+     ],
+     "title": "orders",
+     "underBackend": false
+    }
+   ]
+  }
+ },
+ "query": {
+  "detail": {
+   "chosen": "catalog:createProduct",
+   "description": "Record a product",
+   "items": [
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextMany",
+      "params": {
+       "count": 2,
+       "names": "A new product is recorded as a draft, Ticking On sale publishes a draft"
+      }
+     },
+     "response": {
+      "samples": {
+       "items": [
+        {
+         "body": "{\n  \"sku\": \"floor-lamp\",\n  \"name\": \"Floor lamp\",\n  \"category\": \"lamps\",\n  \"price\": 8990\n}",
+         "kind": "request",
+         "method": "POST",
+         "response": "{\n  \"sku\": \"floor-lamp\",\n  \"name\": \"Floor lamp\",\n  \"category\": \"lamps\",\n  \"price\": 8990,\n  \"status\": \"DRAFT\"\n}",
+         "status": {
+          "code": 200,
+          "tone": "ok"
+         },
+         "url": "http://localhost:4320/api/catalog/products"
+        }
+       ],
+       "kind": "samples"
+      }
+     },
+     "sample": "{\"url\":\"http://localhost:4320/products\",\"method\":\"POST\",\"bodyText\":\"{\\\"sku\\\":\\\"floor-lamp\\\",\\\"name\\\":\\\"Floor lamp\\\",\\\"category\\\":\\\"lamps\\\",\\\"price\\\":8990}\",\"responseStatus\":200,\"responseBodyText\":\"{\\\"sku\\\":\\\"floor-lamp\\\",\\\"name\\\":\\\"Floor lamp\\\",\\\"category\\\":\\\"lamps\\\",\\\"price\\\":8990,\\\"status\\\":\\\"DRAFT\\\"}\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"content-type\":\"application/json\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/admin\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"body\":{\"sku\":\"floor-lamp\",\"name\":\"Floor lamp\",\"category\":\"lamps\",\"price\":8990},\"responseBody\":{\"sku\":\"floor-lamp\",\"name\":\"Floor lamp\",\"category\":\"lamps\",\"price\":8990,\"status\":\"DRAFT\"},\"calledUrl\":\"http://localhost:4320/api/catalog/products\"}",
+     "title": "catalog records \"floor-lamp\" named \"Floor lamp\" at \"89.90\" as a draft"
+    }
+   ],
+   "nature": {
+    "key": "apis.inputCommand"
+   },
+   "noMock": null,
+   "operation": "createProduct",
+   "route": {
+    "method": "POST",
+    "path": "/products"
+   }
+  },
+  "list": {
+   "nodes": [
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 2
+            }
+           }
+          ]
+         },
+         "key": "catalog:createProduct",
+         "operation": "createProduct",
+         "route": {
+          "method": "POST",
+          "path": "/products"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 4
+            }
+           }
+          ]
+         },
+         "key": "catalog:postReview",
+         "operation": "postReview",
+         "route": {
+          "method": "POST",
+          "path": "/products/:sku/reviews"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 36
+            }
+           }
+          ]
+         },
+         "key": "catalog:productBySku",
+         "operation": "productBySku",
+         "route": {
+          "method": "GET",
+          "path": "/products/:sku"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 9
+            }
+           }
+          ]
+         },
+         "key": "catalog:productReviews",
+         "operation": "productReviews",
+         "route": {
+          "method": "GET",
+          "path": "/products/:sku/reviews"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 20
+            }
+           }
+          ]
+         },
+         "key": "catalog:productsInCategory",
+         "operation": "productsInCategory",
+         "route": {
+          "method": "GET",
+          "path": "/categories/:category/products"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "catalog:publishProduct",
+         "operation": "publishProduct",
+         "route": {
+          "method": "POST",
+          "path": "/products/:sku/publish"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "catalog:repriceProduct",
+         "operation": "repriceProduct",
+         "route": {
+          "method": "PUT",
+          "path": "/products/:sku/price"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "catalog:withdrawProduct",
+         "operation": "withdrawProduct",
+         "route": {
+          "method": "POST",
+          "path": "/products/:sku/withdraw"
+         }
+        }
+       ],
+       "view": "catalog"
+      }
+     ],
+     "title": "catalog",
+     "underBackend": false
+    },
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "customers:addAddress",
+         "operation": "addAddress",
+         "route": {
+          "method": "POST",
+          "path": "/customers/me/addresses"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "customers:makeDefaultAddress",
+         "operation": "makeDefaultAddress",
+         "route": {
+          "method": "POST",
+          "path": "/customers/me/addresses/:addressId/default"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 11
+            }
+           }
+          ]
+         },
+         "key": "customers:myProfile",
+         "operation": "myProfile",
+         "route": {
+          "method": "GET",
+          "path": "/customers/me"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 2
+            }
+           }
+          ]
+         },
+         "key": "customers:signIn",
+         "operation": "signIn",
+         "route": {
+          "method": "POST",
+          "path": "/sessions"
+         }
+        }
+       ],
+       "view": "customers"
+      }
+     ],
+     "title": "customers",
+     "underBackend": false
+    },
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 8
+            }
+           }
+          ]
+         },
+         "key": "inventory:stockLevels",
+         "operation": "stockLevels",
+         "route": {
+          "method": "GET",
+          "path": "/stock"
+         }
+        }
+       ],
+       "view": "inventory"
+      }
+     ],
+     "title": "inventory",
+     "underBackend": false
+    },
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 4
+            }
+           },
+           {
+            "key": "apis.absentIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "notifications:createStockAlert",
+         "operation": "createStockAlert",
+         "route": {
+          "method": "POST",
+          "path": "/stock-alerts"
+         }
+        }
+       ],
+       "view": "notifications"
+      }
+     ],
+     "title": "notifications",
+     "underBackend": false
+    },
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 3
+            }
+           }
+          ]
+         },
+         "key": "orders:cancelOrder",
+         "operation": "cancelOrder",
+         "route": {
+          "method": "POST",
+          "path": "/orders/:orderId/cancel"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 3
+            }
+           }
+          ]
+         },
+         "key": "orders:myOrders",
+         "operation": "myOrders",
+         "route": {
+          "method": "GET",
+          "path": "/orders"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 13
+            }
+           }
+          ]
+         },
+         "key": "orders:orderById",
+         "operation": "orderById",
+         "route": {
+          "method": "GET",
+          "path": "/orders/:orderId"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 6
+            }
+           }
+          ]
+         },
+         "key": "orders:placeOrder",
+         "operation": "placeOrder",
+         "route": {
+          "method": "POST",
+          "path": "/orders"
+         }
+        }
+       ],
+       "view": "orders"
+      }
+     ],
+     "title": "orders",
+     "underBackend": false
+    },
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 13
+            }
+           }
+          ]
+         },
+         "key": "shipping:shipmentOfOrder",
+         "operation": "shipmentOfOrder",
+         "route": {
+          "method": "GET",
+          "path": "/orders/:orderId/shipment"
+         }
+        }
+       ],
+       "view": "shipping"
+      }
+     ],
+     "title": "shipping",
+     "underBackend": false
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+  "mocks": {
+    "mountPoints": {
+      "catalog": { "at": "/api/catalog" }
+    }
+  }
+}

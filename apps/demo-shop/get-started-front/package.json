@@ -1,0 +1,12 @@
+{
+  "name": "@demo-shop/get-started-front",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The site's front tutorial, followed to the letter against the vanilla storefront (docs/evolutions/193).",
+  "scripts": {
+    "ti": "APP_BASE_URL=http://localhost:4321 semantic-cucumber run --no-serve",
+    "ti:dry": "NODE_OPTIONS=\"--import tsx\" cucumber-js test/integration/features --import 'test/integration/semantics/**/*.ts' --import 'test/integration/steps/**/*.ts' --dry-run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

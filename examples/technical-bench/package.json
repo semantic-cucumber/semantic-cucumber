@@ -1,0 +1,25 @@
+{
+  "name": "@examples/technical-bench",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A maintainer's bench without business meaning: what the library promises about its transports, proven through run (117).",
+  "scripts": {
+    "start": "node service/main.ts",
+    "ti:run": "semantic-cucumber run",
+    "ti:dry": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config cucumber.mjs --dry-run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "ti:cut": "tsx test/expect-cut.ts",
+    "ti:refused-channel": "tsx test/expect-refused-channel.ts",
+    "ti:calls": "tsx test/expect-calls.ts",
+    "ti:failing-way": "tsx test/expect-failing-way.ts",
+    "ti:browser": "cd browser && semantic-cucumber run"
+  },
+  "dependencies": {
+    "avsc": "^5.7.9",
+    "kafkajs": "^2.2.4"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "11.3.0"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "@examples/technical-bench-browser",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The technical bench's front suite: a browser has an infra of its own, so it is a project of its own (117)."
+}

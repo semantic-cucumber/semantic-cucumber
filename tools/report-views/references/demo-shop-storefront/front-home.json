@@ -1,0 +1,2908 @@
+{
+ "draftKeys": [],
+ "screen": {
+  "actions": {
+   "cards": [
+    {
+     "actions": [
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Chairs Sit well, all day long",
+         "role": {
+          "key": "front.role.link"
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Desk lamp",
+         "role": {
+          "key": "front.role.link"
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Lamps Light that works as late as you do",
+         "role": {
+          "key": "front.role.link"
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Notebooks Paper for the ideas that matter",
+         "role": {
+          "key": "front.role.link"
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Browse the catalog",
+         "role": {
+          "key": "front.role.link"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "I have an account",
+         "role": {
+          "key": "front.role.link"
+         }
+        }
+       },
+       "touched": true
+      }
+     ],
+     "bar": {
+      "breakdown": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "front.actions.breakdownDeclared",
+         "params": {
+          "total": 2,
+          "touched": 2
+         }
+        },
+        {
+         "key": "front.actions.breakdownUndeclared",
+         "params": {
+          "total": 4,
+          "touched": 0
+         }
+        }
+       ]
+      },
+      "label": {
+       "key": "front.actions.touchedOf",
+       "params": {
+        "total": "6",
+        "touched": "2"
+       }
+      },
+      "percent": 33.3
+     },
+     "fold": null,
+     "hidden": false,
+     "name": "The home page",
+     "narrow": true,
+     "route": "/",
+     "seeOnPage": {
+      "key": "front.actions.seeOnPage"
+     },
+     "seenOnlyDisabled": null,
+     "untouched": {
+      "key": "front.actions.neverTouched",
+      "params": {
+       "count": 4
+      }
+     }
+    },
+    {
+     "actions": [
+      {
+       "label": {
+        "key": "front.action.copies",
+        "params": {
+         "count": "3",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Add Floor lamp to cart",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Price details",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Show photo 1",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Show photo 3",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "← Back to the catalog",
+         "role": {
+          "key": "front.role.link"
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.copies",
+        "params": {
+         "count": "3",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Floor lamp",
+           "role": {
+            "key": "front.role.link"
+           }
+          }
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Sign in",
+         "role": {
+          "key": "front.role.link"
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Add to cart",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Cancel the alert",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Notify me",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Post my review",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Show photo 2",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Also tell me about deals in this category",
+         "role": {
+          "key": "front.role.checkbox"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "radiogroup « Your rating »",
+         "name": {
+          "key": "front.action.copies",
+          "params": {
+           "count": "5",
+           "name": {
+            "key": "front.action.named",
+            "params": {
+             "name": "5 stars",
+             "role": {
+              "key": "front.role.radio"
+             }
+            }
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "E-mail",
+         "role": {
+          "key": "front.role.textbox"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Your comment (optional)",
+         "role": {
+          "key": "front.role.textbox"
+         }
+        }
+       },
+       "touched": true
+      }
+     ],
+     "bar": {
+      "breakdown": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "front.actions.breakdownDeclared",
+         "params": {
+          "total": 9,
+          "touched": 8
+         }
+        },
+        {
+         "key": "front.actions.breakdownUndeclared",
+         "params": {
+          "total": 7,
+          "touched": 1
+         }
+        }
+       ]
+      },
+      "label": {
+       "key": "front.actions.touchedOf",
+       "params": {
+        "total": "16",
+        "touched": "9"
+       }
+      },
+      "percent": 56.3
+     },
+     "fold": null,
+     "hidden": false,
+     "name": "A product",
+     "narrow": false,
+     "route": "/products/:sku",
+     "seeOnPage": {
+      "key": "front.actions.seeOnPage"
+     },
+     "seenOnlyDisabled": null,
+     "untouched": {
+      "key": "front.actions.neverTouched",
+      "params": {
+       "count": 7
+      }
+     }
+    },
+    {
+     "actions": [
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "dialog « Cancel this order? »",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Keep it",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Desk lamp",
+         "role": {
+          "key": "front.role.link"
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Cancel this order",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Stop following this parcel",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "dialog « Cancel this order? »",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Yes, cancel it",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      }
+     ],
+     "bar": {
+      "breakdown": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "front.actions.breakdownDeclared",
+         "params": {
+          "total": 4,
+          "touched": 3
+         }
+        },
+        {
+         "key": "front.actions.breakdownUndeclared",
+         "params": {
+          "total": 1,
+          "touched": 0
+         }
+        }
+       ]
+      },
+      "label": {
+       "key": "front.actions.touchedOf",
+       "params": {
+        "total": "5",
+        "touched": "3"
+       }
+      },
+      "percent": 60
+     },
+     "fold": null,
+     "hidden": false,
+     "name": "An order",
+     "narrow": true,
+     "route": "/orders/:orderId",
+     "seeOnPage": {
+      "key": "front.actions.seeOnPage"
+     },
+     "seenOnlyDisabled": null,
+     "untouched": {
+      "key": "front.actions.neverTouched",
+      "params": {
+       "count": 2
+      }
+     }
+    },
+    {
+     "actions": [
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "dialog « Place your order »",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Cancel",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.copies",
+        "params": {
+         "count": "2",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Decrease Desk lamp",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Remove Floor lamp from maybe later",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Find something you like",
+         "role": {
+          "key": "front.role.link"
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Check out",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.copies",
+        "params": {
+         "count": "2",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Increase Desk lamp",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Move Floor lamp to cart",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "dialog « Place your order »",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Place the order",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.copies",
+        "params": {
+         "count": "2",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Remove Desk lamp",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.copies",
+        "params": {
+         "count": "2",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Save Desk lamp for later",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Gift wrapping €4.00 per parcel, wrapped by hand with a card",
+         "role": {
+          "key": "front.role.checkbox"
+         }
+        }
+       },
+       "touched": true
+      }
+     ],
+     "bar": {
+      "breakdown": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "front.actions.breakdownDeclared",
+         "params": {
+          "total": 4,
+          "touched": 3
+         }
+        },
+        {
+         "key": "front.actions.breakdownUndeclared",
+         "params": {
+          "total": 7,
+          "touched": 4
+         }
+        }
+       ]
+      },
+      "label": {
+       "key": "front.actions.touchedOf",
+       "params": {
+        "total": "11",
+        "touched": "7"
+       }
+      },
+      "percent": 63.6
+     },
+     "fold": null,
+     "hidden": false,
+     "name": "The cart",
+     "narrow": false,
+     "route": "/cart",
+     "seeOnPage": {
+      "key": "front.actions.seeOnPage"
+     },
+     "seenOnlyDisabled": null,
+     "untouched": {
+      "key": "front.actions.neverTouched",
+      "params": {
+       "count": 4
+      }
+     }
+    },
+    {
+     "actions": [
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "navigation",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Catalog management",
+           "role": {
+            "key": "front.role.link"
+           }
+          }
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "demo-shop",
+         "role": {
+          "key": "front.role.link"
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "navigation",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Sign in",
+           "role": {
+            "key": "front.role.link"
+           }
+          }
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "menu « Your account »",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Catalog management",
+           "role": {
+            "key": "front.role.menuitem"
+           }
+          }
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "alice@demo-shop.test",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Close the delivery offer",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Menu",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "navigation",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Cart",
+           "role": {
+            "key": "front.role.link"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "navigation",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Catalog",
+           "role": {
+            "key": "front.role.link"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "navigation",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Orders",
+           "role": {
+            "key": "front.role.link"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "menu « Your account »",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "My account",
+           "role": {
+            "key": "front.role.menuitem"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "menu « Your account »",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "My orders",
+           "role": {
+            "key": "front.role.menuitem"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "menu « Your account »",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Sign out",
+           "role": {
+            "key": "front.role.menuitem"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      }
+     ],
+     "bar": {
+      "breakdown": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "front.actions.breakdownDeclared",
+         "params": {
+          "total": 12,
+          "touched": 9
+         }
+        },
+        {
+         "key": "front.actions.breakdownUndeclared",
+         "params": {
+          "total": 1,
+          "touched": 0
+         }
+        }
+       ]
+      },
+      "label": {
+       "key": "front.actions.touchedOf",
+       "params": {
+        "total": "13",
+        "touched": "9"
+       }
+      },
+      "percent": 69.2
+     },
+     "fold": {
+      "key": "front.actions.clickToFold"
+     },
+     "hidden": false,
+     "name": {
+      "key": "front.allPages"
+     },
+     "narrow": false,
+     "route": "*",
+     "seeOnPage": null,
+     "seenOnlyDisabled": null,
+     "untouched": {
+      "key": "front.actions.neverTouched",
+      "params": {
+       "count": 4
+      }
+     }
+    },
+    {
+     "actions": [
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "dialog « New address »",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Cancel",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "dialog « Close your account? »",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Keep it",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "dialog « New address »",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Save",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Add an address",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Close my account",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.copies",
+        "params": {
+         "count": "2",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Make 3 quai du Port, 13002 Marseille the default",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Sign out",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "dialog « Close your account? »",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Yes, close it",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "dialog « New address »",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "City",
+           "role": {
+            "key": "front.role.textbox"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "dialog « New address »",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Postal code",
+           "role": {
+            "key": "front.role.textbox"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "dialog « New address »",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Street",
+           "role": {
+            "key": "front.role.textbox"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      }
+     ],
+     "bar": {
+      "breakdown": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "front.actions.breakdownDeclared",
+         "params": {
+          "total": 10,
+          "touched": 7
+         }
+        },
+        {
+         "key": "front.actions.breakdownUndeclared",
+         "params": {
+          "total": 1,
+          "touched": 1
+         }
+        }
+       ]
+      },
+      "label": {
+       "key": "front.actions.touchedOf",
+       "params": {
+        "total": "11",
+        "touched": "8"
+       }
+      },
+      "percent": 72.7
+     },
+     "fold": null,
+     "hidden": false,
+     "name": "The account",
+     "narrow": false,
+     "route": "/account",
+     "seeOnPage": {
+      "key": "front.actions.seeOnPage"
+     },
+     "seenOnlyDisabled": null,
+     "untouched": {
+      "key": "front.actions.neverTouched",
+      "params": {
+       "count": 3
+      }
+     }
+    },
+    {
+     "actions": [
+      {
+       "label": {
+        "key": "front.action.copies",
+        "params": {
+         "count": "4",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Desk lamp",
+           "role": {
+            "key": "front.role.link"
+           }
+          }
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.copies",
+        "params": {
+         "count": "4",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Add Desk lamp to cart",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Retry",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Category",
+         "role": {
+          "key": "front.role.combobox"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Search",
+         "role": {
+          "key": "front.role.combobox"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.inContainer",
+        "params": {
+         "container": "listbox « Suggestions »",
+         "name": {
+          "key": "front.action.copies",
+          "params": {
+           "count": "3",
+           "name": {
+            "key": "front.action.named",
+            "params": {
+             "name": "Desk lamp",
+             "role": {
+              "key": "front.role.option"
+             }
+            }
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      }
+     ],
+     "bar": {
+      "breakdown": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "front.actions.breakdownDeclared",
+         "params": {
+          "total": 3,
+          "touched": 3
+         }
+        },
+        {
+         "key": "front.actions.breakdownUndeclared",
+         "params": {
+          "total": 3,
+          "touched": 2
+         }
+        }
+       ]
+      },
+      "label": {
+       "key": "front.actions.touchedOf",
+       "params": {
+        "total": "6",
+        "touched": "5"
+       }
+      },
+      "percent": 83.3
+     },
+     "fold": null,
+     "hidden": false,
+     "name": "The catalog",
+     "narrow": true,
+     "route": "/products",
+     "seeOnPage": {
+      "key": "front.actions.seeOnPage"
+     },
+     "seenOnlyDisabled": null,
+     "untouched": {
+      "key": "front.actions.neverTouched",
+      "params": {
+       "count": 1
+      }
+     }
+    },
+    {
+     "actions": [
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Category",
+         "role": {
+          "key": "front.role.combobox"
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Create the product",
+         "role": {
+          "key": "front.role.button"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.copies",
+        "params": {
+         "count": "2",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Move Desk lamp",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.copies",
+        "params": {
+         "count": "2",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Save the price of Desk lamp",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.copies",
+        "params": {
+         "count": "2",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "On sale: Desk lamp",
+           "role": {
+            "key": "front.role.checkbox"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Name",
+         "role": {
+          "key": "front.role.textbox"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Price (€)",
+         "role": {
+          "key": "front.role.textbox"
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.copies",
+        "params": {
+         "count": "2",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Price of Desk lamp",
+           "role": {
+            "key": "front.role.textbox"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      },
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "SKU",
+         "role": {
+          "key": "front.role.textbox"
+         }
+        }
+       },
+       "touched": true
+      }
+     ],
+     "bar": {
+      "breakdown": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "front.actions.breakdownDeclared",
+         "params": {
+          "total": 4,
+          "touched": 4
+         }
+        },
+        {
+         "key": "front.actions.breakdownUndeclared",
+         "params": {
+          "total": 5,
+          "touched": 4
+         }
+        }
+       ]
+      },
+      "label": {
+       "key": "front.actions.touchedOf",
+       "params": {
+        "total": "9",
+        "touched": "8"
+       }
+      },
+      "percent": 88.9
+     },
+     "fold": null,
+     "hidden": false,
+     "name": "Catalog management",
+     "narrow": false,
+     "route": "/admin",
+     "seeOnPage": {
+      "key": "front.actions.seeOnPage"
+     },
+     "seenOnlyDisabled": null,
+     "untouched": {
+      "key": "front.actions.neverTouched",
+      "params": {
+       "count": 1
+      }
+     }
+    },
+    {
+     "actions": [
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Back to the catalog",
+         "role": {
+          "key": "front.role.link"
+         }
+        }
+       },
+       "touched": false
+      }
+     ],
+     "bar": {
+      "breakdown": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "front.actions.breakdownUndeclared",
+         "params": {
+          "total": 1,
+          "touched": 0
+         }
+        }
+       ]
+      },
+      "label": {
+       "key": "front.actions.touchedOf",
+       "params": {
+        "total": "1",
+        "touched": "0"
+       }
+      },
+      "percent": 0
+     },
+     "fold": null,
+     "hidden": true,
+     "name": "Access denied",
+     "narrow": true,
+     "route": "/forbidden",
+     "seeOnPage": {
+      "key": "front.actions.seeOnPage"
+     },
+     "seenOnlyDisabled": null,
+     "untouched": {
+      "key": "front.actions.neverTouched",
+      "params": {
+       "count": 1
+      }
+     }
+    },
+    {
+     "actions": [
+      {
+       "label": {
+        "key": "front.action.named",
+        "params": {
+         "name": "Back to the home page",
+         "role": {
+          "key": "front.role.link"
+         }
+        }
+       },
+       "touched": false
+      }
+     ],
+     "bar": {
+      "breakdown": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "front.actions.breakdownUndeclared",
+         "params": {
+          "total": 1,
+          "touched": 0
+         }
+        }
+       ]
+      },
+      "label": {
+       "key": "front.actions.touchedOf",
+       "params": {
+        "total": "1",
+        "touched": "0"
+       }
+      },
+      "percent": 0
+     },
+     "fold": null,
+     "hidden": true,
+     "name": "Page not found",
+     "narrow": true,
+     "route": "/not-found",
+     "seeOnPage": {
+      "key": "front.actions.seeOnPage"
+     },
+     "seenOnlyDisabled": null,
+     "untouched": {
+      "key": "front.actions.neverTouched",
+      "params": {
+       "count": 1
+      }
+     }
+    },
+    {
+     "actions": [
+      {
+       "label": {
+        "key": "front.action.copies",
+        "params": {
+         "count": "2",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "o-1002",
+           "role": {
+            "key": "front.role.link"
+           }
+          }
+         }
+        }
+       },
+       "touched": false
+      },
+      {
+       "label": {
+        "key": "front.action.copies",
+        "params": {
+         "count": "2",
+         "name": {
+          "key": "front.action.named",
+          "params": {
+           "name": "Hide o-1002 from my history",
+           "role": {
+            "key": "front.role.button"
+           }
+          }
+         }
+        }
+       },
+       "touched": true
+      }
+     ],
+     "bar": {
+      "breakdown": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "front.actions.breakdownUndeclared",
+         "params": {
+          "total": 2,
+          "touched": 1
+         }
+        }
+       ]
+      },
+      "label": {
+       "key": "front.actions.touchedOf",
+       "params": {
+        "total": "2",
+        "touched": "1"
+       }
+      },
+      "percent": 50
+     },
+     "fold": null,
+     "hidden": true,
+     "name": "The order history",
+     "narrow": true,
+     "route": "/orders",
+     "seeOnPage": {
+      "key": "front.actions.seeOnPage"
+     },
+     "seenOnlyDisabled": null,
+     "untouched": {
+      "key": "front.actions.neverTouched",
+      "params": {
+       "count": 1
+      }
+     }
+    }
+   ],
+   "count": 10,
+   "more": {
+    "body": {
+     "key": "front.actions.how"
+    },
+    "summary": {
+     "key": "front.more.howMeasured"
+    }
+   },
+   "none": null,
+   "notes": [
+    {
+     "key": "front.actions.untraced",
+     "params": {
+      "count": 2
+     }
+    }
+   ],
+   "seeAll": {
+    "less": {
+     "key": "common.seeLess"
+    },
+    "more": {
+     "key": "front.actions.seeAll"
+    }
+   },
+   "sub": {
+    "key": "front.actions.sub"
+   },
+   "title": {
+    "key": "front.actions.title"
+   }
+  },
+  "gauges": [
+   {
+    "breakdown": null,
+    "explanation": {
+     "key": "front.health.scenariosGreenExplained"
+    },
+    "fraction": {
+     "key": "front.health.scenariosFraction",
+     "params": {
+      "count": 115,
+      "done": 115
+     }
+    },
+    "go": null,
+    "label": {
+     "key": "front.health.scenariosGreen"
+    },
+    "none": null,
+    "percent": 100,
+    "section": null,
+    "tier": "high"
+   },
+   {
+    "breakdown": {
+     "as": "dots",
+     "list": [
+      {
+       "key": "front.actions.breakdownDeclared",
+       "params": {
+        "total": 52,
+        "touched": 43
+       }
+      },
+      {
+       "key": "front.actions.breakdownUndeclared",
+       "params": {
+        "total": 33,
+        "touched": 13
+       }
+      }
+     ]
+    },
+    "explanation": {
+     "key": "front.health.actionsTouchedExplained"
+    },
+    "fraction": {
+     "key": "front.health.actionsFraction",
+     "params": {
+      "count": 85,
+      "done": 56
+     }
+    },
+    "go": {
+     "key": "front.health.actionsGo"
+    },
+    "label": {
+     "key": "front.health.actionsTouched"
+    },
+    "none": null,
+    "percent": 65.9,
+    "section": "fhActions",
+    "tier": "mid"
+   },
+   {
+    "breakdown": null,
+    "explanation": {
+     "key": "front.health.useCaseCasesExplained"
+    },
+    "fraction": {
+     "key": "front.health.casesFraction",
+     "params": {
+      "count": 58,
+      "done": 28
+     }
+    },
+    "go": null,
+    "label": {
+     "key": "front.health.useCaseCases"
+    },
+    "none": null,
+    "percent": 48.3,
+    "section": null,
+    "tier": "low"
+   },
+   {
+    "breakdown": null,
+    "explanation": {
+     "key": "front.health.rightsTestedExplained"
+    },
+    "fraction": {
+     "key": "front.health.casesFraction",
+     "params": {
+      "count": 15,
+      "done": 14
+     }
+    },
+    "go": {
+     "key": "front.health.rightsGo"
+    },
+    "label": {
+     "key": "front.health.rightsTested"
+    },
+    "none": null,
+    "percent": 93.3,
+    "section": "fhRights",
+    "tier": "high"
+   }
+  ],
+  "head": {
+   "inventory": {
+    "as": "dots",
+    "list": [
+     {
+      "key": "front.health.pages",
+      "params": {
+       "count": 12
+      }
+     },
+     {
+      "key": "front.health.elements",
+      "params": {
+       "count": 93
+      }
+     },
+     {
+      "key": "front.elements.shared",
+      "params": {
+       "count": 10
+      }
+     }
+    ]
+   },
+   "title": "@demo-shop/storefront"
+  },
+  "held": [
+   {
+    "key": "front.check.unvisitedPages.held"
+   },
+   {
+    "key": "front.check.accessOutcomes.held"
+   },
+   {
+    "key": "front.check.accessContradictions.held"
+   },
+   {
+    "key": "front.check.reservedRights.held"
+   },
+   {
+    "key": "front.check.failingWays.held"
+   },
+   {
+    "key": "front.check.unprovenWays.held"
+   }
+  ],
+  "inventory": null,
+  "rights": {
+   "footer": {
+    "counts": [
+     "8/9",
+     "8/9",
+     "1/9",
+     "2/9"
+    ],
+    "hint": {
+     "key": "front.rights.pagesTestedHint"
+    },
+    "label": {
+     "key": "front.rights.pagesTested"
+    }
+   },
+   "groups": [
+    {
+     "columns": [],
+     "hint": {
+      "key": "front.rights.anonymousHint"
+     },
+     "label": {
+      "key": "front.rights.anonymous"
+     },
+     "split": false
+    },
+    {
+     "columns": [
+      {
+       "invalid": null,
+       "noRole": {
+        "key": "front.rights.noRole"
+       },
+       "roles": null
+      },
+      {
+       "invalid": {
+        "hint": {
+         "key": "front.rights.invalidHint"
+        },
+        "text": "expired session"
+       },
+       "noRole": null,
+       "roles": null
+      },
+      {
+       "invalid": null,
+       "noRole": null,
+       "roles": "merchandiser"
+      }
+     ],
+     "hint": null,
+     "label": "Customer",
+     "split": true
+    }
+   ],
+   "more": {
+    "body": {
+     "key": "front.rights.how"
+    },
+    "summary": {
+     "key": "front.more.howToRead"
+    }
+   },
+   "reserve": null,
+   "sections": [
+    {
+     "kind": "public",
+     "rows": [
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": null,
+         "kind": "yes",
+         "marks": [
+          {
+           "text": "✓ 23",
+           "title": {
+            "key": "front.rights.reached",
+            "params": {
+             "count": 23
+            }
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "yes",
+         "marks": [
+          {
+           "text": "✓ 9",
+           "title": {
+            "key": "front.rights.reached",
+            "params": {
+             "count": 9
+            }
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "A product",
+       "route": "/products/:sku"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": null,
+         "kind": "yes",
+         "marks": [
+          {
+           "text": "✓ 11",
+           "title": {
+            "key": "front.rights.reached",
+            "params": {
+             "count": 11
+            }
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "yes",
+         "marks": [
+          {
+           "text": "✓ 2",
+           "title": {
+            "key": "front.rights.reached",
+            "params": {
+             "count": 2
+            }
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The catalog",
+       "route": "/products"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": null,
+         "kind": "yes",
+         "marks": [
+          {
+           "text": "✓ 11",
+           "title": {
+            "key": "front.rights.reached",
+            "params": {
+             "count": 11
+            }
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "yes",
+         "marks": [
+          {
+           "text": "✓ 3",
+           "title": {
+            "key": "front.rights.reached",
+            "params": {
+             "count": 3
+            }
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The home page",
+       "route": "/"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": null,
+         "kind": "yes",
+         "marks": [
+          {
+           "text": "✓ 4",
+           "title": {
+            "key": "front.rights.reached",
+            "params": {
+             "count": 4
+            }
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "Signing in",
+       "route": "/login"
+      }
+     ],
+     "title": {
+      "key": "front.section.public.title"
+     }
+    },
+    {
+     "kind": "protected",
+     "rows": [
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": null,
+         "kind": "refused",
+         "marks": [
+          {
+           "text": "🔑 401",
+           "title": {
+            "key": "front.rights.refusalObserved"
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "yes",
+         "marks": [
+          {
+           "text": "✓ 25",
+           "title": {
+            "key": "front.rights.reached",
+            "params": {
+             "count": 25
+            }
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "refused",
+         "marks": [
+          {
+           "text": "🔑 401",
+           "title": {
+            "key": "front.rights.refusalObserved"
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "yes",
+         "marks": [
+          {
+           "text": "✓ 1",
+           "title": {
+            "key": "front.rights.reached",
+            "params": {
+             "count": 1
+            }
+           }
+          }
+         ],
+         "never": null
+        }
+       ],
+       "name": "The cart",
+       "route": "/cart"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": null,
+         "kind": "refused",
+         "marks": [
+          {
+           "text": "🔑 401",
+           "title": {
+            "key": "front.rights.refusalObserved"
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "yes",
+         "marks": [
+          {
+           "text": "✓ 12",
+           "title": {
+            "key": "front.rights.reached",
+            "params": {
+             "count": 12
+            }
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "An order",
+       "route": "/orders/:orderId"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": null,
+         "kind": "refused",
+         "marks": [
+          {
+           "text": "🔑 401",
+           "title": {
+            "key": "front.rights.refusalObserved"
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "yes",
+         "marks": [
+          {
+           "text": "✓ 7",
+           "title": {
+            "key": "front.rights.reached",
+            "params": {
+             "count": 7
+            }
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The account",
+       "route": "/account"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": null,
+         "kind": "refused",
+         "marks": [
+          {
+           "text": "🔑 401",
+           "title": {
+            "key": "front.rights.refusalObserved"
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "refused",
+         "marks": [
+          {
+           "text": "🔒 403",
+           "title": {
+            "key": "front.rights.refusalObserved"
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        },
+        {
+         "gap": null,
+         "kind": "yes",
+         "marks": [
+          {
+           "text": "✓ 5",
+           "title": {
+            "key": "front.rights.reached",
+            "params": {
+             "count": 5
+            }
+           }
+          }
+         ],
+         "never": null
+        }
+       ],
+       "name": "Catalog management",
+       "route": "/admin"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapReserved"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "yes",
+         "marks": [
+          {
+           "text": "✓ 4",
+           "title": {
+            "key": "front.rights.reached",
+            "params": {
+             "count": 4
+            }
+           }
+          }
+         ],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The order history",
+       "route": "/orders"
+      }
+     ],
+     "title": {
+      "key": "front.section.protected.title"
+     }
+    }
+   ],
+   "sub": {
+    "key": "front.rights.sub"
+   },
+   "title": {
+    "key": "front.rights.title"
+   }
+  },
+  "todo": {
+   "cards": [
+    {
+     "defect": false,
+     "key": "anonymous-access",
+     "missing": 1,
+     "sentence": {
+      "key": "guide.anonymousAccess.sentence",
+      "params": {
+       "codes": "",
+       "count": 1
+      }
+     },
+     "title": {
+      "key": "front.check.anonymousAccess.title"
+     },
+     "unit": {
+      "key": "guide.anonymousAccess.unit",
+      "params": {
+       "count": 1
+      }
+     }
+    }
+   ],
+   "count": {
+    "key": "cta.count",
+    "params": {
+     "count": 1
+    }
+   },
+   "title": {
+    "key": "cta.title"
+   }
+  },
+  "ways": {
+   "cards": [
+    {
+     "failing": false,
+     "step": "The ‹customer› takes {name:string} off sale",
+     "ways": [
+      {
+       "byDefault": {
+        "key": "ways.byDefault"
+       },
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "by dragging it to Withdrawn",
+       "runs": []
+      },
+      {
+       "byDefault": null,
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "by unticking On sale",
+       "runs": [
+        {
+         "key": "access/access-control.feature:23|A customer may not take a product off sale",
+         "name": "A customer may not take a product off sale",
+         "status": "passed",
+         "way": "by unticking On sale"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "failing": false,
+     "step": "The ‹customer› opens their cart",
+     "ways": [
+      {
+       "byDefault": {
+        "key": "ways.byDefault"
+       },
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 16
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "the address",
+       "runs": []
+      },
+      {
+       "byDefault": null,
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "the Cart tab",
+       "runs": [
+        {
+         "key": "access/session-state.feature:10|A signed-in customer opens their cart",
+         "name": "A signed-in customer opens their cart",
+         "status": "passed",
+         "way": "the Cart tab"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "failing": false,
+     "step": "The ‹actor› opens their account",
+     "ways": [
+      {
+       "byDefault": {
+        "key": "ways.byDefault"
+       },
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 3
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "the address",
+       "runs": []
+      },
+      {
+       "byDefault": null,
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "the account menu",
+       "runs": [
+        {
+         "key": "account/addresses.feature:13|The account lists the addresses",
+         "name": "The account lists the addresses",
+         "status": "passed",
+         "way": "the account menu"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "failing": false,
+     "step": "A ‹visitor› signs in as {email:string} with the password {password:string}",
+     "ways": [
+      {
+       "byDefault": {
+        "key": "ways.byDefault"
+       },
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "the button",
+       "runs": []
+      },
+      {
+       "byDefault": null,
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "the Enter key",
+       "runs": [
+        {
+         "key": "account/sign-in.feature:6|A visitor signs in and lands on the catalog",
+         "name": "A visitor signs in and lands on the catalog",
+         "status": "passed",
+         "way": "the Enter key"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "failing": false,
+     "step": "The ‹customer› sets {name:string} aside for later",
+     "ways": [
+      {
+       "byDefault": {
+        "key": "ways.byDefault"
+       },
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "by dragging",
+       "runs": []
+      },
+      {
+       "byDefault": null,
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "by its button",
+       "runs": [
+        {
+         "key": "cart/later.feature:10|A line set aside for later leaves the total",
+         "name": "A line set aside for later leaves the total",
+         "status": "passed",
+         "way": "by its button"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "failing": false,
+     "step": "The ‹customer› puts {name:string} back in their cart",
+     "ways": [
+      {
+       "byDefault": {
+        "key": "ways.byDefault"
+       },
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "by dragging",
+       "runs": []
+      },
+      {
+       "byDefault": null,
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "by its button",
+       "runs": [
+        {
+         "key": "cart/later.feature:21|A line put back counts in the total again",
+         "name": "A line put back counts in the total again",
+         "status": "passed",
+         "way": "by its button"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "failing": false,
+     "step": "A/the ‹actor› opens the catalog",
+     "ways": [
+      {
+       "byDefault": {
+        "key": "ways.byDefault"
+       },
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 9
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "the address",
+       "runs": []
+      },
+      {
+       "byDefault": null,
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "the Catalog tab",
+       "runs": [
+        {
+         "key": "catalog/browse.feature:6|The catalog lists the products on sale in the first category",
+         "name": "The catalog lists the products on sale in the first category",
+         "status": "passed",
+         "way": "the Catalog tab"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "failing": false,
+     "step": "The ‹customer› opens their orders",
+     "ways": [
+      {
+       "byDefault": {
+        "key": "ways.byDefault"
+       },
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "the address",
+       "runs": []
+      },
+      {
+       "byDefault": null,
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "the Orders tab",
+       "runs": [
+        {
+         "key": "orders/history.feature:13|The history lists the customer's orders",
+         "name": "The history lists the customer's orders",
+         "status": "passed",
+         "way": "the Orders tab"
+        }
+       ]
+      },
+      {
+       "byDefault": null,
+       "count": {
+        "key": "ways.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "countFails": false,
+       "dot": "passed",
+       "name": "the account menu",
+       "runs": [
+        {
+         "key": "orders/history.feature:13|The history lists the customer's orders",
+         "name": "The history lists the customer's orders",
+         "status": "passed",
+         "way": "the account menu"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "intro": [
+    {
+     "key": "ways.intro"
+    },
+    {
+     "key": "ways.runsSummary",
+     "params": {
+      "runs": 124,
+      "scenarios": 115,
+      "variants": 9
+     }
+    }
+   ],
+   "more": {
+    "body": {
+     "key": "ways.how"
+    },
+    "summary": {
+     "key": "front.more.howPlayed"
+    }
+   },
+   "steps": {
+    "key": "front.ways.steps",
+    "params": {
+     "count": 8
+    }
+   },
+   "title": {
+    "key": "front.ways.title"
+   }
+  }
+ },
+ "unvisitedPage": null
+}

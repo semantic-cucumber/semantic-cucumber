@@ -1,0 +1,9 @@
+dialog.sheet.trail-deep { width:min(1240px,100vw); }
+.trail-root[hidden], .trail-level[hidden], .trail-crumbs[hidden] { display:none; }
+.trail-crumbs { display:flex; align-items:center; gap:.45rem; flex-wrap:wrap; font-size:.85rem; margin:-.4rem 0 1.1rem; }
+.trail-step { border:0; background:none; padding:0; font:inherit; color:var(--brand-2); text-decoration:underline; cursor:pointer; }
+.trail-step:hover { color:var(--brand); }
+.trail-sep { color:var(--muted); }
+.trail-here { font-weight:600; color:var(--ink); }
+.trail-leave { margin-left:auto; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:.8rem; padding:.2rem .65rem; cursor:pointer; }
+.trail-leave:hover { border-color:var(--brand-2); color:var(--brand); }

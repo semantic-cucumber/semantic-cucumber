@@ -1,0 +1,43 @@
+node_modules/
+dist/
+storybook-static/
+*.tsbuildinfo
+.angular/
+# généré par `journeys build` — jamais commité
+journeys-generated/
+
+# configuration locale de l'IDE
+.idea/
+
+# produit par le projet de fixture Cucumber
+packages/cucumber/test/fixtures/cucumber-project/catalogue.json
+packages/cucumber/test/.reversibility/
+packages/*/dist/
+packages/cucumber/test/.diagnostics/
+packages/cucumber/test/.end-of-run/
+
+# chantier: interface générée
+.chantier/*/interface.html
+graphify-out/
+
+# rapports produits par un run des suites du banc demo-shop (back et front)
+apps/demo-shop/*/reports/
+
+# macOS folder metadata, and throwaway probes kept out of the history
+.DS_Store
+scratch-*
+!packages/cucumber/test/cli-scenarios/scratch-project.ts
+.generated-*
+
+# Left by a killed play of tools/report-mutations (087), cleaned at the next one
+**/__mutation-*.feature
+**/*.feature.before-mutation
+
+# The demo-shop stack lock (apps/demo-shop/shared/src/stack-lock.ts).
+apps/demo-shop/.stack-lock/
+
+# Projects the CLI scenarios play in (149), removed after each test
+packages/cucumber/test/.cli-scenarios/
+
+# progress of the release guide, its rehearsal and its release
+.release/

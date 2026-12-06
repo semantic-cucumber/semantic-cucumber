@@ -1,0 +1,435 @@
+{
+ "blind": false,
+ "details": [
+  {
+   "actor": "customer",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Cancel an order",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Hide an order from the history",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "List my orders",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Place an order",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Refund an order",
+       "glyph": "🔒",
+       "mark": "forbidden"
+      }
+     ],
+     "count": 5,
+     "label": "Ordering"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Customer"
+    }
+   }
+  },
+  {
+   "actor": "support agent",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Cancel an order",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "List my orders",
+       "glyph": "🔒",
+       "mark": "forbidden"
+      },
+      {
+       "action": "Place an order",
+       "glyph": "🔒",
+       "mark": "forbidden"
+      },
+      {
+       "action": "Refund an order",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 4,
+     "label": "Ordering"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Support agent"
+    }
+   }
+  },
+  {
+   "actor": "visitor",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Cancel an order",
+       "glyph": "🔑",
+       "mark": "unauthenticated"
+      },
+      {
+       "action": "Hide an order from the history",
+       "glyph": "🔑",
+       "mark": "unauthenticated"
+      },
+      {
+       "action": "List my orders",
+       "glyph": "🔑",
+       "mark": "unauthenticated"
+      },
+      {
+       "action": "Place an order",
+       "glyph": "🔑",
+       "mark": "unauthenticated"
+      },
+      {
+       "action": "Refund an order",
+       "glyph": "🔑",
+       "mark": "unauthenticated"
+      }
+     ],
+     "count": 5,
+     "label": "Ordering"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Visitor"
+    }
+   }
+  }
+ ],
+ "grids": [
+  {
+   "actors": [
+    {
+     "actor": "customer",
+     "name": "Customer"
+    },
+    {
+     "actor": "support agent",
+     "name": "Support agent"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Ordering",
+     "rows": [
+      {
+       "action": "Cancel an order",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "support agent",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Hide an order from the history",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "support agent",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "List my orders",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "🔒",
+         "mark": "forbidden",
+         "title": [
+          "support agent",
+          {
+           "key": "grant.forbidden"
+          }
+         ],
+         "tone": "refused"
+        }
+       ]
+      },
+      {
+       "action": "Place an order",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "🔒",
+         "mark": "forbidden",
+         "title": [
+          "support agent",
+          {
+           "key": "grant.forbidden"
+          }
+         ],
+         "tone": "refused"
+        }
+       ]
+      },
+      {
+       "action": "Refund an order",
+       "cells": [
+        {
+         "glyph": "🔒",
+         "mark": "forbidden",
+         "title": [
+          "customer",
+          {
+           "key": "grant.forbidden"
+          }
+         ],
+         "tone": "refused"
+        },
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "support agent",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.human"
+   },
+   "kind": "human"
+  },
+  {
+   "actors": [
+    {
+     "actor": "visitor",
+     "name": "Visitor"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Ordering",
+     "rows": [
+      {
+       "action": "Cancel an order",
+       "cells": [
+        {
+         "glyph": "🔑",
+         "mark": "unauthenticated",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.unauthenticated"
+          }
+         ],
+         "tone": "refused"
+        }
+       ]
+      },
+      {
+       "action": "Hide an order from the history",
+       "cells": [
+        {
+         "glyph": "🔑",
+         "mark": "unauthenticated",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.unauthenticated"
+          }
+         ],
+         "tone": "refused"
+        }
+       ]
+      },
+      {
+       "action": "List my orders",
+       "cells": [
+        {
+         "glyph": "🔑",
+         "mark": "unauthenticated",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.unauthenticated"
+          }
+         ],
+         "tone": "refused"
+        }
+       ]
+      },
+      {
+       "action": "Place an order",
+       "cells": [
+        {
+         "glyph": "🔑",
+         "mark": "unauthenticated",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.unauthenticated"
+          }
+         ],
+         "tone": "refused"
+        }
+       ]
+      },
+      {
+       "action": "Refund an order",
+       "cells": [
+        {
+         "glyph": "🔑",
+         "mark": "unauthenticated",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.unauthenticated"
+          }
+         ],
+         "tone": "refused"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.anonymous"
+   },
+   "kind": "anonymous"
+  }
+ ],
+ "segments": [
+  {
+   "cards": [
+    {
+     "actor": "customer",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 5
+      }
+     },
+     "name": "Customer",
+     "nature": {
+      "key": "actorKind.human"
+     }
+    },
+    {
+     "actor": "visitor",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 5
+      }
+     },
+     "name": "Visitor",
+     "nature": {
+      "key": "actorKind.anonymous"
+     }
+    },
+    {
+     "actor": "support agent",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 4
+      }
+     },
+     "name": "Support agent",
+     "nature": {
+      "key": "actorKind.human"
+     }
+    }
+   ],
+   "icon": "person",
+   "label": {
+    "key": "explore.segment.people"
+   },
+   "segment": "human"
+  }
+ ]
+}

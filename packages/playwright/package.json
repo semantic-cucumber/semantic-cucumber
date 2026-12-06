@@ -1,0 +1,53 @@
+{
+  "name": "@semantic-cucumber/playwright",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/semantic-cucumber/semantic-cucumber.git",
+    "directory": "packages/playwright"
+  },
+  "homepage": "https://semantic-cucumber.dev",
+  "bugs": {
+    "url": "https://github.com/semantic-cucumber/semantic-cucumber/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "module": "./dist/index.js",
+  "files": [
+    "dist",
+    "THIRD-PARTY-NOTICES",
+    "!dist/**/*.map"
+  ],
+  "scripts": {
+    "build": "tsup"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.42",
+    "@semantic-cucumber/system": "0.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@semantic-cucumber/replay": "*",
+    "@semantic-cucumber/system": "*"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,474 @@
+{
+ "lede": {
+  "as": "dots",
+  "list": [
+   {
+    "key": "front.pages.declared",
+    "params": {
+     "count": 14
+    }
+   },
+   {
+    "key": "front.pages.crossed",
+    "params": {
+     "count": 0
+    }
+   }
+  ]
+ },
+ "reserve": {
+  "key": "front.actions.unmeasured",
+  "params": {
+   "count": 23
+  }
+ },
+ "sections": [
+  {
+   "cards": [
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 7,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/late",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "A page that writes after it loaded"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 11,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/postcode",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Checking a postcode"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 8,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/notes",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Notes saved by a classic form"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 1,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/board",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The board"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 4,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/front-desk",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The front desk"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 5,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/newsletter",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The newsletter"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 9,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/order-list",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The orders to cancel or to archive"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 10,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/photos",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The photo of the day"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 12,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/price",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The price of the day"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 3,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/dialogs",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Two dialogs to confirm"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 6,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/kept",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "What the browser kept"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 2,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/conditions",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "What the page reads of its browser"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 13,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/app",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Who is signed in"
+    }
+   ],
+   "count": 13,
+   "empty": null,
+   "hint": {
+    "key": "front.section.public.hint"
+   },
+   "kind": "public",
+   "title": {
+    "key": "front.section.public.title"
+   }
+  },
+  {
+   "cards": [
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 0,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/archive",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The archived notes"
+    }
+   ],
+   "count": 1,
+   "empty": null,
+   "hint": {
+    "key": "front.section.protected.hint"
+   },
+   "kind": "protected",
+   "title": {
+    "key": "front.section.protected.title"
+   }
+  },
+  {
+   "cards": [],
+   "count": null,
+   "empty": {
+    "key": "front.section.outcome.empty"
+   },
+   "hint": null,
+   "kind": "outcome",
+   "title": {
+    "key": "front.section.outcome.title"
+   }
+  }
+ ],
+ "title": {
+  "key": "tab.pages"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "en": [
+  "Coverage",
+  "  Cases proven: 13 of 25 expected (52%), over 8 use cases.",
+  "  12 cases missing in 6 use cases:",
+  "    Put a product on sale           3 missing: unauthenticated (401), forbidden (403), resource not found (404)",
+  "    Withdraw a product from sale    3 missing: unauthenticated (401), forbidden (403), resource not found (404)",
+  "    Change the price of a product   2 missing: unauthenticated (401), resource not found (404)",
+  "    Create a product                2 missing: unauthenticated (401), forbidden (403)",
+  "    Browse a category               1 missing: resource not found (404)",
+  "    … and 1 more use case, in the report",
+  "  1 scenario left an effect that no effect phrase checks (for example .createdIn or .updatedIn): A merchandiser changes a price",
+  "     → semantic-cucumber check details these findings, with the system, the stub or the operation concerned.",
+  "",
+  "Report",
+  "  Model: reports/demo-shop-catalog.model.json",
+  "",
+  "✔ 19 scenarios passed",
+  "Your report: file:///project/reports/semantic-report.html"
+ ],
+ "fr": [
+  "Couverture",
+  "  Cas prouvés : 13 sur 25 attendus (52 %), sur 8 use cases.",
+  "  12 cas manquants dans 6 use cases :",
+  "    Put a product on sale           3 manquants : non authentifié (401), interdit (403), ressource introuvable (404)",
+  "    Withdraw a product from sale    3 manquants : non authentifié (401), interdit (403), ressource introuvable (404)",
+  "    Change the price of a product   2 manquants : non authentifié (401), ressource introuvable (404)",
+  "    Create a product                2 manquants : non authentifié (401), interdit (403)",
+  "    Browse a category               1 manquant : ressource introuvable (404)",
+  "    … et 1 autre use case, dans le rapport",
+  "  1 scénario a laissé un effet qu'aucune phrase d'effet (par exemple .createdIn ou .updatedIn) ne vérifie : A merchandiser changes a price",
+  "     → semantic-cucumber check détaille ces signalements, avec le système, le mock ou l'opération concernés.",
+  "",
+  "Rapport",
+  "  Modèle : reports/demo-shop-catalog.model.json",
+  "",
+  "✔ 19 scénarios passés",
+  "Votre rapport : file:///project/reports/semantic-report.html"
+ ]
+}

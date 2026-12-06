@@ -1,0 +1,3262 @@
+{
+  "project": "@demo-shop/notifications",
+  "corpus": {
+    "features": 5,
+    "scenarios": 19,
+    "actions": 10,
+    "scenariosWithoutModel": 0,
+    "inheritedScenarios": 2,
+    "unnamedActions": 0,
+    "useCases": 10
+  },
+  "systems": [
+    {
+      "name": "mail:outbox",
+      "family": "mail",
+      "observed": true
+    },
+    {
+      "name": "push:live",
+      "family": "push",
+      "observed": true
+    }
+  ],
+  "actions": [
+    {
+      "name": "Ask to hear when a product is back in stock",
+      "constant": "askStockAlert",
+      "domain": "notification",
+      "branches": [
+        {
+          "actor": "visitor",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "201",
+            "400"
+          ],
+          "scenarios": 2,
+          "played": [
+            {
+              "feature": "features/notification/stock-alerts.feature",
+              "scenario": "A visitor asks to hear when a product is back",
+              "key": "notification/stock-alerts.feature:8|A visitor asks to hear when a product is back"
+            },
+            {
+              "feature": "features/notification/stock-alerts.feature",
+              "scenario": "An alert without a real e-mail address is refused",
+              "key": "notification/stock-alerts.feature:13|An alert without a real e-mail address is refused"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "visitor",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [],
+      "effects": [],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "201"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "badRequest",
+          "expected": false,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "400"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        }
+      ],
+      "dependencies": [],
+      "access": "public",
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/stock-alerts"
+        }
+      ]
+    },
+    {
+      "name": "Confirm the deletion of an account",
+      "constant": "confirmAccountDeletion",
+      "domain": "notification",
+      "branches": [],
+      "rights": [],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "mail:outbox",
+          "label": "Send an account-deleted mail",
+          "operation": "accountDeleted",
+          "family": "mail",
+          "icon": "✉️",
+          "generic": false
+        }
+      ],
+      "cases": [],
+      "eventCases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 1
+        },
+        {
+          "kind": "inputDown",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "scenarios": 0
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "Mail the customer that the order is confirmed",
+      "constant": "mailOrderConfirmation",
+      "domain": "notification",
+      "branches": [],
+      "rights": [],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "mail:outbox",
+          "label": "Send an order-confirmed mail",
+          "operation": "orderConfirmed",
+          "family": "mail",
+          "icon": "✉️",
+          "generic": false
+        }
+      ],
+      "cases": [],
+      "eventCases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 3
+        },
+        {
+          "kind": "inputDown",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "scenarios": 0
+        },
+        {
+          "kind": "eventRejected",
+          "expected": false,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 1
+        },
+        {
+          "kind": "ignored",
+          "expected": false,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 1
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "Mail the customer that the parcel left",
+      "constant": "mailParcelLeft",
+      "domain": "notification",
+      "branches": [],
+      "rights": [],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "mail:outbox",
+          "label": "Send an order-shipped mail",
+          "operation": "orderShipped",
+          "family": "mail",
+          "icon": "✉️",
+          "generic": false
+        }
+      ],
+      "cases": [],
+      "eventCases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 1
+        },
+        {
+          "kind": "inputDown",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "scenarios": 0
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "Take a stock alert back",
+      "constant": "cancelStockAlert",
+      "domain": "notification",
+      "branches": [
+        {
+          "actor": "visitor",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "204",
+            "404"
+          ],
+          "scenarios": 2,
+          "played": [
+            {
+              "feature": "features/notification/stock-alerts.feature",
+              "scenario": "A visitor takes an alert back",
+              "key": "notification/stock-alerts.feature:18|A visitor takes an alert back"
+            },
+            {
+              "feature": "features/notification/stock-alerts.feature",
+              "scenario": "An alert nobody holds cannot be taken back",
+              "key": "notification/stock-alerts.feature:24|An alert nobody holds cannot be taken back"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "visitor",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [],
+      "effects": [],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "204"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "404"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "cache:stock-alerts",
+          "family": "cache",
+          "failureTested": false,
+          "ops": [
+            "stockAlerts"
+          ]
+        }
+      ],
+      "access": "public",
+      "routes": [
+        {
+          "method": "DELETE",
+          "path": "/stock-alerts/:alertId"
+        }
+      ]
+    },
+    {
+      "name": "Tell the customer the order awaits stock",
+      "constant": "tellOrderAwaitsStock",
+      "domain": "notification",
+      "branches": [],
+      "rights": [],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "mail:outbox",
+          "label": "Send an order-awaiting-stock mail",
+          "operation": "awaitingStock",
+          "family": "mail",
+          "icon": "✉️",
+          "generic": false
+        }
+      ],
+      "cases": [],
+      "eventCases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 1
+        },
+        {
+          "kind": "inputDown",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "scenarios": 0
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "Tell the customer the parcel left",
+      "constant": "tellParcelLeft",
+      "domain": "notification",
+      "branches": [],
+      "rights": [],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "push:live",
+          "label": "Real-time push",
+          "family": "push",
+          "icon": "📡",
+          "generic": true
+        }
+      ],
+      "cases": [],
+      "eventCases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 2
+        },
+        {
+          "kind": "eventRejected",
+          "expected": false,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 1
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "Tell the customer the parcel was delivered",
+      "constant": "tellParcelDelivered",
+      "domain": "notification",
+      "branches": [],
+      "rights": [],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "push:live",
+          "label": "Real-time push",
+          "family": "push",
+          "icon": "📡",
+          "generic": true
+        }
+      ],
+      "cases": [],
+      "eventCases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 1
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "Tell those waiting that a product is back in stock",
+      "constant": "tellProductBack",
+      "domain": "notification",
+      "branches": [],
+      "rights": [],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "mail:outbox",
+          "label": "Send a back-in-stock mail",
+          "operation": "backInStock",
+          "family": "mail",
+          "icon": "✉️",
+          "generic": false
+        }
+      ],
+      "cases": [],
+      "eventCases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 1
+        },
+        {
+          "kind": "inputDown",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "scenarios": 0
+        },
+        {
+          "kind": "eventRejected",
+          "expected": false,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 1
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "Welcome a new customer",
+      "constant": "welcomeCustomer",
+      "domain": "notification",
+      "branches": [],
+      "rights": [],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "mail:outbox",
+          "label": "Send a welcome mail",
+          "operation": "welcome",
+          "family": "mail",
+          "icon": "✉️",
+          "generic": false
+        }
+      ],
+      "cases": [],
+      "eventCases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 1
+        },
+        {
+          "kind": "inputDown",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "scenarios": 0
+        }
+      ],
+      "dependencies": []
+    }
+  ],
+  "rawRequests": [],
+  "events": [
+    {
+      "id": "CustomerRegistered",
+      "topic": "customers",
+      "domain": "—",
+      "producer": "customers",
+      "scenarios": 1,
+      "reactions": [
+        "Send a welcome mail"
+      ],
+      "useCases": [
+        "Welcome a new customer"
+      ],
+      "covered": true
+    },
+    {
+      "id": "CustomerDeleted",
+      "topic": "customers",
+      "domain": "—",
+      "producer": "customers",
+      "scenarios": 1,
+      "reactions": [
+        "Send an account-deleted mail"
+      ],
+      "useCases": [
+        "Confirm the deletion of an account"
+      ],
+      "covered": true
+    },
+    {
+      "id": "OrderConfirmed",
+      "topic": "inventory",
+      "domain": "—",
+      "producer": "inventory",
+      "scenarios": 5,
+      "reactions": [
+        "Send an order-confirmed mail",
+        "no mail is sent about the order {orderId:string}",
+        "notified.created"
+      ],
+      "useCases": [
+        "Mail the customer that the order is confirmed"
+      ],
+      "covered": true
+    },
+    {
+      "id": "StockShortage",
+      "topic": "inventory",
+      "domain": "—",
+      "producer": "inventory",
+      "scenarios": 1,
+      "reactions": [
+        "Send an order-awaiting-stock mail"
+      ],
+      "useCases": [
+        "Tell the customer the order awaits stock"
+      ],
+      "covered": true
+    },
+    {
+      "id": "StockReplenished",
+      "topic": "inventory",
+      "domain": "—",
+      "producer": "inventory",
+      "scenarios": 2,
+      "reactions": [
+        "Send a back-in-stock mail",
+        "alerts.removed",
+        "no back-in-stock mail is sent"
+      ],
+      "useCases": [
+        "Tell those waiting that a product is back in stock"
+      ],
+      "covered": true
+    },
+    {
+      "id": "OrderShipped",
+      "topic": "shipping",
+      "domain": "—",
+      "producer": "shipping",
+      "scenarios": 4,
+      "reactions": [
+        "Grace hears nothing live about the order {orderId:string}",
+        "Real-time push",
+        "Send an order-shipped mail"
+      ],
+      "useCases": [
+        "Mail the customer that the parcel left",
+        "Tell the customer the parcel left"
+      ],
+      "covered": true
+    },
+    {
+      "id": "OrderDelivered",
+      "topic": "shipping",
+      "domain": "—",
+      "producer": "shipping",
+      "scenarios": 1,
+      "reactions": [
+        "Real-time push"
+      ],
+      "useCases": [
+        "Tell the customer the parcel was delivered"
+      ],
+      "covered": true
+    }
+  ],
+  "emittedEvents": [
+    "orderShipped",
+    "orderDelivered"
+  ],
+  "fedEvents": [
+    {
+      "id": "CustomerRegistered",
+      "scenarios": 1
+    },
+    {
+      "id": "CustomerDeleted",
+      "scenarios": 1
+    },
+    {
+      "id": "OrderShipped",
+      "scenarios": 4
+    },
+    {
+      "id": "OrderDelivered",
+      "scenarios": 1
+    },
+    {
+      "id": "mute",
+      "scenarios": 1
+    },
+    {
+      "id": "OrderConfirmed",
+      "scenarios": 5
+    },
+    {
+      "id": "StockShortage",
+      "scenarios": 1
+    },
+    {
+      "id": "StockReplenished",
+      "scenarios": 2
+    }
+  ],
+  "synthesis": {
+    "score": {
+      "coveredCases": 11,
+      "totalCases": 18,
+      "percent": 61,
+      "actions": 10,
+      "events": 7,
+      "complete": 3,
+      "actionCases": {
+        "covered": 3,
+        "total": 4
+      },
+      "eventCases": {
+        "covered": 8,
+        "total": 14
+      },
+      "writtenCases": 11,
+      "notPlayedCases": 0,
+      "failedCases": 0
+    },
+    "onlyNominal": 4,
+    "domains": [
+      {
+        "domain": "notification",
+        "actions": 10,
+        "events": 0,
+        "coveredCases": 11,
+        "totalCases": 18,
+        "percent": 61
+      }
+    ],
+    "questions": [
+      {
+        "action": "Confirm the deletion of an account",
+        "kind": "event",
+        "caseKind": "inputDown"
+      },
+      {
+        "action": "Mail the customer that the order is confirmed",
+        "kind": "event",
+        "caseKind": "inputDown"
+      },
+      {
+        "action": "Mail the customer that the parcel left",
+        "kind": "event",
+        "caseKind": "inputDown"
+      },
+      {
+        "action": "Tell the customer the order awaits stock",
+        "kind": "event",
+        "caseKind": "inputDown"
+      }
+    ],
+    "nominal": {
+      "percent": 68,
+      "nominalScenarios": 13,
+      "totalScenarios": 19,
+      "dense": []
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "A new customer is welcomed",
+      "key": "notification/account-mails.feature:8|A new customer is welcomed",
+      "label": "A new customer is welcomed",
+      "feature": "features/notification/account-mails.feature",
+      "domain": "notification",
+      "line": 8,
+      "actors": [],
+      "actions": [
+        "Welcome a new customer"
+      ],
+      "events": [
+        "CustomerRegistered"
+      ],
+      "case": "nominal",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [],
+      "failures": [],
+      "effects": [
+        {
+          "system": "mail:outbox",
+          "family": "mail",
+          "label": "Send a welcome mail",
+          "op": "welcome"
+        }
+      ],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 2,
+      "steps": 2,
+      "gherkin": [
+        {
+          "text": "customers announces that a customer registered:",
+          "role": "action",
+          "semantic": true,
+          "line": 9,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "a welcome mail is sent to \"carol@demo-shop.test\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "mail:outbox:welcome",
+              "family": "mail"
+            }
+          ],
+          "line": 13,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "A deleted account is told its deletion",
+      "key": "notification/account-mails.feature:16|A deleted account is told its deletion",
+      "label": "A deleted account is told its deletion",
+      "feature": "features/notification/account-mails.feature",
+      "domain": "notification",
+      "line": 16,
+      "actors": [],
+      "actions": [
+        "Confirm the deletion of an account"
+      ],
+      "events": [
+        "CustomerDeleted"
+      ],
+      "case": "nominal",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [],
+      "failures": [],
+      "effects": [
+        {
+          "system": "mail:outbox",
+          "family": "mail",
+          "label": "Send an account-deleted mail",
+          "op": "accountDeleted"
+        }
+      ],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 2,
+      "steps": 2,
+      "gherkin": [
+        {
+          "text": "customers announces that an account was deleted:",
+          "role": "action",
+          "semantic": true,
+          "line": 17,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "a mail confirming the deletion is sent to \"dave@demo-shop.test\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "mail:outbox:accountDeleted",
+              "family": "mail"
+            }
+          ],
+          "line": 21,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "A parcel handed over to the carrier is told live to its customer",
+      "key": "notification/live-tracking.feature:9|A parcel handed over to the carrier is told live to its customer",
+      "label": "A parcel handed over to the carrier is told live to its customer",
+      "feature": "features/notification/live-tracking.feature",
+      "domain": "notification",
+      "line": 9,
+      "actors": [],
+      "actions": [
+        "Tell the customer the parcel left"
+      ],
+      "events": [
+        "OrderShipped"
+      ],
+      "case": "nominal",
+      "emittedEvents": [
+        "orderShipped"
+      ],
+      "outcomes": [],
+      "inputs": [],
+      "failures": [],
+      "effects": [
+        {
+          "system": "push:live",
+          "family": "push",
+          "label": "Real-time push"
+        }
+      ],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 2,
+      "steps": 2,
+      "gherkin": [
+        {
+          "text": "shipping announces that an order is shipped:",
+          "role": "action",
+          "semantic": true,
+          "line": 10,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "Grace hears live that the order \"o-20\" left with \"TRK-20\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "push:live",
+              "family": "push"
+            }
+          ],
+          "line": 14,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "A delivered parcel is told live to its customer",
+      "key": "notification/live-tracking.feature:17|A delivered parcel is told live to its customer",
+      "label": "A delivered parcel is told live to its customer",
+      "feature": "features/notification/live-tracking.feature",
+      "domain": "notification",
+      "line": 17,
+      "actors": [],
+      "actions": [
+        "Tell the customer the parcel was delivered"
+      ],
+      "events": [
+        "OrderDelivered"
+      ],
+      "case": "nominal",
+      "emittedEvents": [
+        "orderDelivered"
+      ],
+      "outcomes": [],
+      "inputs": [],
+      "failures": [],
+      "effects": [
+        {
+          "system": "push:live",
+          "family": "push",
+          "label": "Real-time push"
+        }
+      ],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 2,
+      "steps": 2,
+      "gherkin": [
+        {
+          "text": "shipping announces that an order is delivered:",
+          "role": "action",
+          "semantic": true,
+          "line": 18,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "Grace hears live that the order \"o-21\" was delivered",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "push:live",
+              "family": "push"
+            }
+          ],
+          "line": 22,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "Another customer's parcel is not told on Grace's channel",
+      "key": "notification/live-tracking.feature:24|Another customer's parcel is not told on Grace's channel",
+      "label": "Another customer's parcel is not told on Grace's channel",
+      "feature": "features/notification/live-tracking.feature",
+      "domain": "notification",
+      "line": 24,
+      "actors": [],
+      "actions": [
+        "Tell the customer the parcel left"
+      ],
+      "events": [
+        "OrderShipped"
+      ],
+      "case": "eventRejected",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "push:live",
+          "family": "push",
+          "label": "Grace hears nothing live about the order {orderId:string}"
+        }
+      ],
+      "semanticSteps": 2,
+      "steps": 2,
+      "gherkin": [
+        {
+          "text": "shipping announces that an order is shipped:",
+          "role": "action",
+          "semantic": true,
+          "line": 25,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "Grace hears nothing live about the order \"o-22\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "push:live",
+              "family": "push",
+              "absent": true
+            }
+          ],
+          "line": 29,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "A parcel the customer muted is no longer told on her channel",
+      "key": "notification/live-tracking.feature:31|A parcel the customer muted is no longer told on her channel",
+      "label": "A parcel the customer muted is no longer told on her channel",
+      "feature": "features/notification/live-tracking.feature",
+      "domain": "notification",
+      "line": 31,
+      "actors": [],
+      "actions": [
+        "Tell the customer the parcel left"
+      ],
+      "events": [
+        "OrderShipped"
+      ],
+      "case": "nominal",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [],
+      "failures": [],
+      "effects": [
+        {
+          "system": "push:live",
+          "family": "push",
+          "label": "Real-time push"
+        }
+      ],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "push:live",
+          "family": "push",
+          "label": "Grace hears nothing live about the order {orderId:string}"
+        }
+      ],
+      "semanticSteps": 3,
+      "steps": 3,
+      "gherkin": [
+        {
+          "text": "Grace muted the live news of the order \"o-23\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "push:live",
+              "family": "push"
+            }
+          ],
+          "line": 32,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "shipping announces that an order is shipped:",
+          "role": "action",
+          "semantic": true,
+          "line": 33,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "Grace hears nothing live about the order \"o-23\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "push:live",
+              "family": "push",
+              "absent": true
+            }
+          ],
+          "line": 37,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "A confirmed order is mailed to the customer",
+      "key": "notification/notify-customer.feature:10|A confirmed order is mailed to the customer",
+      "label": "A confirmed order is mailed to the customer",
+      "feature": "features/notification/notify-customer.feature",
+      "domain": "notification",
+      "line": 10,
+      "actors": [],
+      "actions": [
+        "Mail the customer that the order is confirmed"
+      ],
+      "events": [
+        "OrderConfirmed"
+      ],
+      "case": "nominal",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [],
+      "failures": [],
+      "effects": [
+        {
+          "system": "mail:outbox",
+          "family": "mail",
+          "label": "Send an order-confirmed mail",
+          "op": "orderConfirmed"
+        }
+      ],
+      "stateChanges": [
+        {
+          "system": "cache:notified",
+          "family": "cache",
+          "label": "notified.created",
+          "key": "cache:notified.notified.created"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 3,
+      "steps": 3,
+      "gherkin": [
+        {
+          "text": "inventory announces that an order is confirmed:",
+          "role": "action",
+          "semantic": true,
+          "line": 11,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "an order confirmation mail for the order \"o-1\" is sent to \"alice@demo-shop.test\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "mail:outbox:orderConfirmed",
+              "family": "mail"
+            }
+          ],
+          "line": 15,
+          "keyword": "Then",
+          "operation": "Fact"
+        },
+        {
+          "text": "the confirmation of the order \"o-1\" is remembered as mailed to \"alice@demo-shop.test\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "cache:notified.notified.created",
+              "family": "cache"
+            }
+          ],
+          "line": 16,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "A stock shortage tells the customer the order awaits stock",
+      "key": "notification/notify-customer.feature:19|A stock shortage tells the customer the order awaits stock",
+      "label": "A stock shortage tells the customer the order awaits stock",
+      "feature": "features/notification/notify-customer.feature",
+      "domain": "notification",
+      "line": 19,
+      "actors": [],
+      "actions": [
+        "Tell the customer the order awaits stock"
+      ],
+      "events": [
+        "StockShortage"
+      ],
+      "case": "nominal",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [],
+      "failures": [],
+      "effects": [
+        {
+          "system": "mail:outbox",
+          "family": "mail",
+          "label": "Send an order-awaiting-stock mail",
+          "op": "awaitingStock"
+        }
+      ],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 2,
+      "steps": 2,
+      "gherkin": [
+        {
+          "text": "inventory announces a stock shortage:",
+          "role": "action",
+          "semantic": true,
+          "line": 20,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "an awaiting-stock mail for the order \"o-2\" is sent to \"bob@demo-shop.test\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "mail:outbox:awaitingStock",
+              "family": "mail"
+            }
+          ],
+          "line": 24,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "A parcel handed over to the carrier is mailed with its tracking number",
+      "key": "notification/notify-customer.feature:27|A parcel handed over to the carrier is mailed with its tracking number",
+      "label": "A parcel handed over to the carrier is mailed with its tracking number",
+      "feature": "features/notification/notify-customer.feature",
+      "domain": "notification",
+      "line": 27,
+      "actors": [],
+      "actions": [
+        "Mail the customer that the parcel left"
+      ],
+      "events": [
+        "OrderShipped"
+      ],
+      "case": "nominal",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [],
+      "failures": [],
+      "effects": [
+        {
+          "system": "mail:outbox",
+          "family": "mail",
+          "label": "Send an order-shipped mail",
+          "op": "orderShipped"
+        }
+      ],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 2,
+      "steps": 2,
+      "gherkin": [
+        {
+          "text": "shipping announces that an order is shipped:",
+          "role": "action",
+          "semantic": true,
+          "line": 28,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "a mail telling the parcel of the order \"o-5\" left is sent to \"dave@demo-shop.test\" with \"TRK-5\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "mail:outbox:orderShipped",
+              "family": "mail"
+            }
+          ],
+          "line": 32,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "A confirmation without customer is ignored",
+      "key": "notification/notify-customer.feature:34|A confirmation without customer is ignored",
+      "label": "A confirmation without customer is ignored",
+      "feature": "features/notification/notify-customer.feature",
+      "domain": "notification",
+      "line": 34,
+      "actors": [],
+      "actions": [
+        "Mail the customer that the order is confirmed"
+      ],
+      "events": [
+        "OrderConfirmed"
+      ],
+      "case": "eventRejected",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "mail:outbox",
+          "family": "mail",
+          "label": "no mail is sent about the order {orderId:string}"
+        }
+      ],
+      "semanticSteps": 2,
+      "steps": 2,
+      "gherkin": [
+        {
+          "text": "inventory announces that an order is confirmed:",
+          "role": "action",
+          "semantic": true,
+          "line": 35,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "no mail is sent about the order \"o-3\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "mail:outbox",
+              "family": "mail",
+              "absent": true
+            }
+          ],
+          "line": 39,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "An announcement delivered again is not mailed twice",
+      "key": "notification/notify-customer.feature:41|An announcement delivered again is not mailed twice",
+      "label": "An announcement delivered again is not mailed twice",
+      "feature": "features/notification/notify-customer.feature",
+      "domain": "notification",
+      "line": 41,
+      "actors": [],
+      "actions": [
+        "Mail the customer that the order is confirmed"
+      ],
+      "events": [
+        "OrderConfirmed"
+      ],
+      "case": "ignored",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [
+        {
+          "system": "cache:notified",
+          "family": "cache",
+          "ops": [
+            "notifiedMails"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "mail:outbox",
+          "family": "mail",
+          "label": "no mail is sent about the order {orderId:string}"
+        }
+      ],
+      "semanticSteps": 3,
+      "steps": 3,
+      "gherkin": [
+        {
+          "text": "the confirmation of the order \"o-4\" was already mailed to \"carol@demo-shop.test\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "notifiedMails",
+              "family": "cache"
+            }
+          ],
+          "line": 42,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "inventory announces that an order is confirmed:",
+          "role": "action",
+          "semantic": true,
+          "line": 43,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "no mail is sent about the order \"o-4\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "mail:outbox",
+              "family": "mail",
+              "absent": true
+            }
+          ],
+          "line": 47,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "A visitor asks to hear when a product is back",
+      "key": "notification/stock-alerts.feature:8|A visitor asks to hear when a product is back",
+      "label": "A visitor asks to hear when a product is back",
+      "feature": "features/notification/stock-alerts.feature",
+      "domain": "notification",
+      "line": 8,
+      "actors": [
+        "visitor"
+      ],
+      "actions": [
+        "Ask to hear when a product is back in stock"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "201"
+      ],
+      "inputs": [],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [
+        {
+          "system": "cache:stock-alerts",
+          "family": "cache",
+          "label": "alerts.created",
+          "key": "cache:stock-alerts.alerts.created"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 3,
+      "steps": 3,
+      "gherkin": [
+        {
+          "text": "the visitor asks to be told when \"mug-red\" is back, at \"bob@demo-shop.test\"",
+          "role": "action",
+          "semantic": true,
+          "line": 9,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the visitor receives 201",
+          "role": "outcome",
+          "semantic": true,
+          "line": 10,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "an alert on \"mug-red\" for \"bob@demo-shop.test\" is recorded",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "cache:stock-alerts.alerts.created",
+              "family": "cache"
+            }
+          ],
+          "line": 11,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "An alert without a real e-mail address is refused",
+      "key": "notification/stock-alerts.feature:13|An alert without a real e-mail address is refused",
+      "label": "An alert without a real e-mail address is refused",
+      "feature": "features/notification/stock-alerts.feature",
+      "domain": "notification",
+      "line": 13,
+      "actors": [
+        "visitor"
+      ],
+      "actions": [
+        "Ask to hear when a product is back in stock"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "400"
+      ],
+      "inputs": [],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "cache:stock-alerts",
+          "family": "cache",
+          "label": "no alert is recorded"
+        }
+      ],
+      "semanticSteps": 3,
+      "steps": 3,
+      "gherkin": [
+        {
+          "text": "the visitor asks to be told when \"mug-red\" is back, at \"bob\"",
+          "role": "action",
+          "semantic": true,
+          "line": 14,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the visitor receives 400",
+          "role": "outcome",
+          "semantic": true,
+          "line": 15,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "no alert is recorded",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "cache:stock-alerts",
+              "family": "cache",
+              "absent": true
+            }
+          ],
+          "line": 16,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "malformed"
+      ]
+    },
+    {
+      "scenario": "A visitor takes an alert back",
+      "key": "notification/stock-alerts.feature:18|A visitor takes an alert back",
+      "label": "A visitor takes an alert back",
+      "feature": "features/notification/stock-alerts.feature",
+      "domain": "notification",
+      "line": 18,
+      "actors": [
+        "visitor"
+      ],
+      "actions": [
+        "Take a stock alert back"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "204"
+      ],
+      "inputs": [
+        {
+          "system": "cache:stock-alerts",
+          "family": "cache",
+          "ops": [
+            "stockAlerts"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [
+        {
+          "system": "cache:stock-alerts",
+          "family": "cache",
+          "label": "alerts.removed",
+          "key": "cache:stock-alerts.alerts.removed"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 4,
+      "steps": 4,
+      "gherkin": [
+        {
+          "text": "\"bob@demo-shop.test\" waits for \"mug-red\" under the alert \"al-7\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockAlerts",
+              "family": "cache"
+            }
+          ],
+          "line": 19,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "the visitor takes back the alert \"al-7\"",
+          "role": "action",
+          "semantic": true,
+          "line": 20,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the visitor receives 204",
+          "role": "outcome",
+          "semantic": true,
+          "line": 21,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the alert \"al-7\" is forgotten",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "cache:stock-alerts.alerts.removed",
+              "family": "cache"
+            }
+          ],
+          "line": 22,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "An alert nobody holds cannot be taken back",
+      "key": "notification/stock-alerts.feature:24|An alert nobody holds cannot be taken back",
+      "label": "An alert nobody holds cannot be taken back",
+      "feature": "features/notification/stock-alerts.feature",
+      "domain": "notification",
+      "line": 24,
+      "actors": [
+        "visitor"
+      ],
+      "actions": [
+        "Take a stock alert back"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "404"
+      ],
+      "inputs": [],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "cache:stock-alerts",
+          "family": "cache",
+          "label": "no alert is recorded"
+        }
+      ],
+      "semanticSteps": 3,
+      "steps": 3,
+      "gherkin": [
+        {
+          "text": "the visitor takes back the alert \"al-9\"",
+          "role": "action",
+          "semantic": true,
+          "line": 25,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the visitor receives 404",
+          "role": "outcome",
+          "semantic": true,
+          "line": 26,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "no alert is recorded",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "cache:stock-alerts",
+              "family": "cache",
+              "absent": true
+            }
+          ],
+          "line": 27,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "notFound"
+      ]
+    },
+    {
+      "scenario": "Everyone waiting for a product is mailed when it is back",
+      "key": "notification/stock-alerts.feature:30|Everyone waiting for a product is mailed when it is back",
+      "label": "Everyone waiting for a product is mailed when it is back",
+      "feature": "features/notification/stock-alerts.feature",
+      "domain": "notification",
+      "line": 30,
+      "actors": [],
+      "actions": [
+        "Tell those waiting that a product is back in stock"
+      ],
+      "events": [
+        "StockReplenished"
+      ],
+      "case": "nominal",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [
+        {
+          "system": "cache:stock-alerts",
+          "family": "cache",
+          "ops": [
+            "stockAlerts"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [
+        {
+          "system": "mail:outbox",
+          "family": "mail",
+          "label": "Send a back-in-stock mail",
+          "op": "backInStock"
+        }
+      ],
+      "stateChanges": [
+        {
+          "system": "cache:stock-alerts",
+          "family": "cache",
+          "label": "alerts.removed",
+          "key": "cache:stock-alerts.alerts.removed"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 4,
+      "steps": 4,
+      "gherkin": [
+        {
+          "text": "\"bob@demo-shop.test\" waits for \"mug-red\" under the alert \"al-7\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockAlerts",
+              "family": "cache"
+            }
+          ],
+          "line": 31,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "inventory announces that a product is back in stock:",
+          "role": "action",
+          "semantic": true,
+          "line": 32,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "a back-in-stock mail for \"mug-red\" is sent to \"bob@demo-shop.test\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "mail:outbox:backInStock",
+              "family": "mail"
+            }
+          ],
+          "line": 36,
+          "keyword": "Then",
+          "operation": "Fact"
+        },
+        {
+          "text": "the alert \"al-7\" is forgotten",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "cache:stock-alerts.alerts.removed",
+              "family": "cache"
+            }
+          ],
+          "line": 37,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "A product nobody waits for mails nobody",
+      "key": "notification/stock-alerts.feature:40|A product nobody waits for mails nobody",
+      "label": "A product nobody waits for mails nobody",
+      "feature": "features/notification/stock-alerts.feature",
+      "domain": "notification",
+      "line": 40,
+      "actors": [],
+      "actions": [
+        "Tell those waiting that a product is back in stock"
+      ],
+      "events": [
+        "StockReplenished"
+      ],
+      "case": "eventRejected",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "mail:outbox",
+          "family": "mail",
+          "label": "no back-in-stock mail is sent"
+        }
+      ],
+      "semanticSteps": 2,
+      "steps": 2,
+      "gherkin": [
+        {
+          "text": "inventory announces that a product is back in stock:",
+          "role": "action",
+          "semantic": true,
+          "line": 41,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "no back-in-stock mail is sent",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "mail:outbox:backInStock",
+              "family": "mail",
+              "absent": true
+            }
+          ],
+          "line": 45,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "A confirmed order is mailed, after the suite reloaded its mappings",
+      "key": "notification/suite-managed-mappings.feature:8|A confirmed order is mailed, after the suite reloaded its mappings",
+      "label": "A confirmed order is mailed, after the suite reloaded its mappings",
+      "feature": "features/notification/suite-managed-mappings.feature",
+      "domain": "notification",
+      "line": 8,
+      "actors": [],
+      "actions": [
+        "Mail the customer that the order is confirmed"
+      ],
+      "events": [
+        "OrderConfirmed"
+      ],
+      "case": "nominal",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [],
+      "failures": [],
+      "effects": [
+        {
+          "system": "mail:outbox",
+          "family": "mail",
+          "label": "Send an order-confirmed mail",
+          "op": "orderConfirmed"
+        }
+      ],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 2,
+      "steps": 3,
+      "gherkin": [
+        {
+          "text": "inventory announces that an order is confirmed:",
+          "role": "action",
+          "semantic": true,
+          "line": 9,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "an order confirmation mail for the order \"o-5\" is sent to \"dan@demo-shop.test\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "mail:outbox:orderConfirmed",
+              "family": "mail"
+            }
+          ],
+          "line": 13,
+          "keyword": "Then",
+          "operation": "Fact"
+        },
+        {
+          "text": "the mail provider stub has received the confirmation of the order \"o-5\"",
+          "role": "outcome",
+          "semantic": false,
+          "line": 14,
+          "keyword": "And"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "The next scenario still reads the reloaded stub",
+      "key": "notification/suite-managed-mappings.feature:16|The next scenario still reads the reloaded stub",
+      "label": "The next scenario still reads the reloaded stub",
+      "feature": "features/notification/suite-managed-mappings.feature",
+      "domain": "notification",
+      "line": 16,
+      "actors": [],
+      "actions": [
+        "Mail the customer that the order is confirmed"
+      ],
+      "events": [
+        "OrderConfirmed"
+      ],
+      "case": "nominal",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [],
+      "failures": [],
+      "effects": [
+        {
+          "system": "mail:outbox",
+          "family": "mail",
+          "label": "Send an order-confirmed mail",
+          "op": "orderConfirmed"
+        }
+      ],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 2,
+      "steps": 3,
+      "gherkin": [
+        {
+          "text": "inventory announces that an order is confirmed:",
+          "role": "action",
+          "semantic": true,
+          "line": 17,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "an order confirmation mail for the order \"o-6\" is sent to \"erin@demo-shop.test\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "mail:outbox:orderConfirmed",
+              "family": "mail"
+            }
+          ],
+          "line": 21,
+          "keyword": "Then",
+          "operation": "Fact"
+        },
+        {
+          "text": "the mail provider stub has received the confirmation of the order \"o-6\"",
+          "role": "outcome",
+          "semantic": false,
+          "line": 22,
+          "keyword": "And"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    }
+  ],
+  "actorKinds": {
+    "visitor": "anonymous"
+  },
+  "http": {
+    "total": 2,
+    "covered": 2,
+    "written": 2,
+    "percent": 100,
+    "excluded": 0,
+    "untested": [],
+    "routes": [
+      {
+        "method": "POST",
+        "path": "/stock-alerts",
+        "tag": "notifications"
+      },
+      {
+        "method": "DELETE",
+        "path": "/stock-alerts/{alertId}",
+        "tag": "notifications"
+      }
+    ],
+    "orphans": [],
+    "actionsWithoutRoute": 8,
+    "calls": {
+      "called": [],
+      "neverCalled": []
+    }
+  },
+  "domainCoverage": {
+    "perDomain": [],
+    "untestedApi": [],
+    "untestedInTestedDomains": [],
+    "unclaimedTags": [
+      "notifications"
+    ],
+    "suggestions": [
+      {
+        "domain": "notification",
+        "tags": [
+          "notifications"
+        ]
+      }
+    ]
+  },
+  "quality": {
+    "percent": 98,
+    "scenarios": 19,
+    "withoutModel": 0,
+    "byDomain": [
+      {
+        "domain": "notification",
+        "percent": 98,
+        "scenarios": 19
+      }
+    ]
+  },
+  "apis": [
+    {
+      "system": "mail:outbox",
+      "backend": "mail",
+      "view": "outbox",
+      "variable": "mailbox",
+      "family": "mail",
+      "endpoints": [
+        {
+          "key": "mail:outbox:accountDeleted",
+          "operation": "accountDeleted",
+          "description": "Send an account-deleted mail",
+          "kind": "command",
+          "method": "POST",
+          "path": "/mailer/v1/messages"
+        },
+        {
+          "key": "mail:outbox:awaitingStock",
+          "operation": "awaitingStock",
+          "description": "Send an order-awaiting-stock mail",
+          "kind": "command",
+          "method": "POST",
+          "path": "/mailer/v1/messages"
+        },
+        {
+          "key": "mail:outbox:backInStock",
+          "operation": "backInStock",
+          "description": "Send a back-in-stock mail",
+          "kind": "command",
+          "method": "POST",
+          "path": "/mailer/v1/messages"
+        },
+        {
+          "key": "mail:outbox:orderConfirmed",
+          "operation": "orderConfirmed",
+          "description": "Send an order-confirmed mail",
+          "kind": "command",
+          "method": "POST",
+          "path": "/mailer/v1/messages"
+        },
+        {
+          "key": "mail:outbox:orderShipped",
+          "operation": "orderShipped",
+          "description": "Send an order-shipped mail",
+          "kind": "command",
+          "method": "POST",
+          "path": "/mailer/v1/messages"
+        },
+        {
+          "key": "mail:outbox:welcome",
+          "operation": "welcome",
+          "description": "Send a welcome mail",
+          "kind": "command",
+          "method": "POST",
+          "path": "/mailer/v1/messages"
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "summary": {
+      "passed": 19,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 0,
+      "other": 0,
+      "total": 19,
+      "variants": 0,
+      "durationMs": 16913.497561,
+      "endedAt": 1793058010838,
+      "scenarios": {
+        "passed": 19,
+        "failed": 0,
+        "other": 0,
+        "total": 19
+      }
+    },
+    "byScenario": {
+      "notification/account-mails.feature:8|A new customer is welcomed": {
+        "status": "passed",
+        "durationMs": 517.386151,
+        "traceId": "23b9efb391f8ce64a5d2c614c18df849",
+        "otherReactions": [
+          {
+            "system": "cache:notified.notified",
+            "systemKey": "cache:notified.notified",
+            "change": {
+              "kind": "countChange",
+              "delta": 1
+            },
+            "samples": [
+              "{\"key\":\"notified:welcome:c-carol\",\"value\":\"carol@demo-shop.test\"}"
+            ]
+          }
+        ],
+        "outboundCalls": [
+          {
+            "operation": "mail:outbox:welcome",
+            "count": 1
+          }
+        ],
+        "staticCalls": [
+          {
+            "operation": "mail:outbox:welcome",
+            "method": "POST",
+            "path": "/mailer/v1/messages",
+            "count": 1,
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"carol@demo-shop.test\\\",\\\"kind\\\":\\\"welcome\\\",\\\"fields\\\":{\\\"customerId\\\":\\\"c-carol\\\",\\\"name\\\":\\\"Carol\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"102\"},\"body\":{\"recipient\":\"carol@demo-shop.test\",\"kind\":\"welcome\",\"fields\":{\"customerId\":\"c-carol\",\"name\":\"Carol\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "observedEffects": [
+          {
+            "system": "mail:outbox:welcome",
+            "systemKey": "mail:outbox",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"carol@demo-shop.test\\\",\\\"kind\\\":\\\"welcome\\\",\\\"fields\\\":{\\\"customerId\\\":\\\"c-carol\\\",\\\"name\\\":\\\"Carol\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"102\"},\"body\":{\"recipient\":\"carol@demo-shop.test\",\"kind\":\"welcome\",\"fields\":{\"customerId\":\"c-carol\",\"name\":\"Carol\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "CustomerRegistered",
+            "samples": [
+              "{\"type\":\"CustomerRegistered\",\"payload\":{\"customerId\":\"c-carol\",\"email\":\"carol@demo-shop.test\",\"name\":\"Carol\"}}"
+            ],
+            "contents": [
+              "{\"customerId\":\"c-carol\",\"email\":\"carol@demo-shop.test\",\"name\":\"Carol\"}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "CustomerRegistered",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"CustomerRegistered\",\"payload\":{\"customerId\":\"c-carol\",\"email\":\"carol@demo-shop.test\",\"name\":\"Carol\"}}"
+          }
+        ]
+      },
+      "notification/account-mails.feature:16|A deleted account is told its deletion": {
+        "status": "passed",
+        "durationMs": 35.706269,
+        "traceId": "e9ef4dbe250150782dae3a50257fdd3d",
+        "otherReactions": [
+          {
+            "system": "cache:notified.notified",
+            "systemKey": "cache:notified.notified",
+            "change": {
+              "kind": "countChange",
+              "delta": 1
+            },
+            "samples": [
+              "{\"key\":\"notified:account-deleted:c-dave\",\"value\":\"dave@demo-shop.test\"}"
+            ]
+          }
+        ],
+        "outboundCalls": [
+          {
+            "operation": "mail:outbox:accountDeleted",
+            "count": 1
+          }
+        ],
+        "staticCalls": [
+          {
+            "operation": "mail:outbox:accountDeleted",
+            "method": "POST",
+            "path": "/mailer/v1/messages",
+            "count": 1,
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"dave@demo-shop.test\\\",\\\"kind\\\":\\\"account-deleted\\\",\\\"fields\\\":{\\\"customerId\\\":\\\"c-dave\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"recipient\":\"dave@demo-shop.test\",\"kind\":\"account-deleted\",\"fields\":{\"customerId\":\"c-dave\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "observedEffects": [
+          {
+            "system": "mail:outbox:accountDeleted",
+            "systemKey": "mail:outbox",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"dave@demo-shop.test\\\",\\\"kind\\\":\\\"account-deleted\\\",\\\"fields\\\":{\\\"customerId\\\":\\\"c-dave\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"recipient\":\"dave@demo-shop.test\",\"kind\":\"account-deleted\",\"fields\":{\"customerId\":\"c-dave\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "CustomerDeleted",
+            "samples": [
+              "{\"type\":\"CustomerDeleted\",\"payload\":{\"customerId\":\"c-dave\",\"email\":\"dave@demo-shop.test\"}}"
+            ],
+            "contents": [
+              "{\"customerId\":\"c-dave\",\"email\":\"dave@demo-shop.test\"}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "CustomerDeleted",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"CustomerDeleted\",\"payload\":{\"customerId\":\"c-dave\",\"email\":\"dave@demo-shop.test\"}}"
+          }
+        ]
+      },
+      "notification/live-tracking.feature:9|A parcel handed over to the carrier is told live to its customer": {
+        "status": "passed",
+        "durationMs": 33.311074000000005,
+        "traceId": "7cd6f7ec4c27e9f530419d78382a28cc",
+        "otherReactions": [
+          {
+            "system": "mail:outbox → orderShipped",
+            "systemKey": "mail:outbox",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"grace@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-20\\\",\\\"trackingNumber\\\":\\\"TRK-20\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"113\"},\"body\":{\"recipient\":\"grace@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-20\",\"trackingNumber\":\"TRK-20\"}},\"responseBody\":{}}"
+            ]
+          },
+          {
+            "system": "cache:notified.notified",
+            "systemKey": "cache:notified.notified",
+            "change": {
+              "kind": "countChange",
+              "delta": 1
+            },
+            "samples": [
+              "{\"key\":\"notified:order-shipped:o-20\",\"value\":\"grace@demo-shop.test\"}"
+            ]
+          }
+        ],
+        "outboundCalls": [
+          {
+            "operation": "mail:outbox:orderShipped",
+            "count": 1
+          }
+        ],
+        "staticCalls": [
+          {
+            "operation": "mail:outbox:orderShipped",
+            "method": "POST",
+            "path": "/mailer/v1/messages",
+            "count": 1,
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"grace@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-20\\\",\\\"trackingNumber\\\":\\\"TRK-20\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"113\"},\"body\":{\"recipient\":\"grace@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-20\",\"trackingNumber\":\"TRK-20\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "observedEffects": [
+          {
+            "system": "push:live:orderShipped",
+            "systemKey": "push:live:orderShipped",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"orderId\":\"o-20\",\"trackingNumber\":\"TRK-20\"}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "OrderShipped",
+            "samples": [
+              "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-20\",\"customer\":\"grace@demo-shop.test\",\"trackingNumber\":\"TRK-20\"}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-20\",\"customer\":\"grace@demo-shop.test\",\"trackingNumber\":\"TRK-20\"}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "OrderShipped",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-20\",\"customer\":\"grace@demo-shop.test\",\"trackingNumber\":\"TRK-20\"}}"
+          }
+        ]
+      },
+      "notification/live-tracking.feature:17|A delivered parcel is told live to its customer": {
+        "status": "passed",
+        "durationMs": 26.268282000000003,
+        "traceId": "1dccb0f8394e1e7ad7caecd3894731a5",
+        "outboundCalls": [],
+        "observedEffects": [
+          {
+            "system": "push:live:orderDelivered",
+            "systemKey": "push:live:orderDelivered",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"orderId\":\"o-21\"}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "OrderDelivered",
+            "samples": [
+              "{\"type\":\"OrderDelivered\",\"payload\":{\"orderId\":\"o-21\",\"customer\":\"grace@demo-shop.test\"}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-21\",\"customer\":\"grace@demo-shop.test\"}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "OrderDelivered",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderDelivered\",\"payload\":{\"orderId\":\"o-21\",\"customer\":\"grace@demo-shop.test\"}}"
+          }
+        ]
+      },
+      "notification/live-tracking.feature:24|Another customer's parcel is not told on Grace's channel": {
+        "status": "passed",
+        "durationMs": 3103.1465700000003,
+        "traceId": "ec8ec62d4ff0113dffbfc1e70e6915b2",
+        "otherReactions": [
+          {
+            "system": "mail:outbox → orderShipped",
+            "systemKey": "mail:outbox",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"heidi@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-22\\\",\\\"trackingNumber\\\":\\\"TRK-22\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"113\"},\"body\":{\"recipient\":\"heidi@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-22\",\"trackingNumber\":\"TRK-22\"}},\"responseBody\":{}}"
+            ]
+          },
+          {
+            "system": "cache:notified.notified",
+            "systemKey": "cache:notified.notified",
+            "change": {
+              "kind": "countChange",
+              "delta": 1
+            },
+            "samples": [
+              "{\"key\":\"notified:order-shipped:o-22\",\"value\":\"heidi@demo-shop.test\"}"
+            ]
+          }
+        ],
+        "outboundCalls": [
+          {
+            "operation": "mail:outbox:orderShipped",
+            "count": 1
+          }
+        ],
+        "staticCalls": [
+          {
+            "operation": "mail:outbox:orderShipped",
+            "method": "POST",
+            "path": "/mailer/v1/messages",
+            "count": 1,
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"heidi@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-22\\\",\\\"trackingNumber\\\":\\\"TRK-22\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"113\"},\"body\":{\"recipient\":\"heidi@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-22\",\"trackingNumber\":\"TRK-22\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "OrderShipped",
+            "samples": [
+              "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-22\",\"customer\":\"heidi@demo-shop.test\",\"trackingNumber\":\"TRK-22\"}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-22\",\"customer\":\"heidi@demo-shop.test\",\"trackingNumber\":\"TRK-22\"}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "OrderShipped",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-22\",\"customer\":\"heidi@demo-shop.test\",\"trackingNumber\":\"TRK-22\"}}"
+          }
+        ]
+      },
+      "notification/live-tracking.feature:31|A parcel the customer muted is no longer told on her channel": {
+        "status": "passed",
+        "durationMs": 3104.062099,
+        "traceId": "3a36d751b266a613c2f9b7dc8cc2a5b0",
+        "otherReactions": [
+          {
+            "system": "mail:outbox → orderShipped",
+            "systemKey": "mail:outbox",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"grace@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-23\\\",\\\"trackingNumber\\\":\\\"TRK-23\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"113\"},\"body\":{\"recipient\":\"grace@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-23\",\"trackingNumber\":\"TRK-23\"}},\"responseBody\":{}}"
+            ]
+          },
+          {
+            "system": "cache:notified.notified",
+            "systemKey": "cache:notified.notified",
+            "change": {
+              "kind": "countChange",
+              "delta": 1
+            },
+            "samples": [
+              "{\"key\":\"notified:order-shipped:o-23\",\"value\":\"grace@demo-shop.test\"}"
+            ]
+          }
+        ],
+        "outboundCalls": [
+          {
+            "operation": "mail:outbox:orderShipped",
+            "count": 1
+          }
+        ],
+        "staticCalls": [
+          {
+            "operation": "mail:outbox:orderShipped",
+            "method": "POST",
+            "path": "/mailer/v1/messages",
+            "count": 1,
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"grace@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-23\\\",\\\"trackingNumber\\\":\\\"TRK-23\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"113\"},\"body\":{\"recipient\":\"grace@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-23\",\"trackingNumber\":\"TRK-23\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "OrderShipped",
+            "samples": [
+              "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-23\",\"customer\":\"grace@demo-shop.test\",\"trackingNumber\":\"TRK-23\"}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-23\",\"customer\":\"grace@demo-shop.test\",\"trackingNumber\":\"TRK-23\"}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "mute",
+            "kind": "push",
+            "step": "given",
+            "payload": "{\"orderId\":\"o-23\"}"
+          },
+          {
+            "id": "OrderShipped",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-23\",\"customer\":\"grace@demo-shop.test\",\"trackingNumber\":\"TRK-23\"}}"
+          }
+        ]
+      },
+      "notification/notify-customer.feature:10|A confirmed order is mailed to the customer": {
+        "status": "passed",
+        "durationMs": 100.571558,
+        "traceId": "5f114c50c99b50f3406fbedf8c465020",
+        "outboundCalls": [
+          {
+            "operation": "mail:outbox:orderConfirmed",
+            "count": 1
+          }
+        ],
+        "staticCalls": [
+          {
+            "operation": "mail:outbox:orderConfirmed",
+            "method": "POST",
+            "path": "/mailer/v1/messages",
+            "count": 1,
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"alice@demo-shop.test\\\",\\\"kind\\\":\\\"order-confirmed\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"105\"},\"body\":{\"recipient\":\"alice@demo-shop.test\",\"kind\":\"order-confirmed\",\"fields\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "observedEffects": [
+          {
+            "system": "mail:outbox:orderConfirmed",
+            "systemKey": "mail:outbox",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"alice@demo-shop.test\\\",\\\"kind\\\":\\\"order-confirmed\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"105\"},\"body\":{\"recipient\":\"alice@demo-shop.test\",\"kind\":\"order-confirmed\",\"fields\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\"}},\"responseBody\":{}}"
+            ]
+          },
+          {
+            "system": "cache:notified.notified.created",
+            "systemKey": "cache:notified.notified.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"key\":\"notified:order-confirmed:o-1\",\"value\":\"alice@demo-shop.test\"}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "OrderConfirmed",
+            "samples": [
+              "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "OrderConfirmed",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2}}"
+          }
+        ]
+      },
+      "notification/notify-customer.feature:19|A stock shortage tells the customer the order awaits stock": {
+        "status": "passed",
+        "durationMs": 78.859939,
+        "traceId": "caaa36460b422558195f21bc8b47ebb1",
+        "otherReactions": [
+          {
+            "system": "cache:notified.notified",
+            "systemKey": "cache:notified.notified",
+            "change": {
+              "kind": "countChange",
+              "delta": 1
+            },
+            "samples": [
+              "{\"key\":\"notified:order-awaiting-stock:o-2\",\"value\":\"bob@demo-shop.test\"}"
+            ]
+          }
+        ],
+        "outboundCalls": [
+          {
+            "operation": "mail:outbox:awaitingStock",
+            "count": 1
+          }
+        ],
+        "staticCalls": [
+          {
+            "operation": "mail:outbox:awaitingStock",
+            "method": "POST",
+            "path": "/mailer/v1/messages",
+            "count": 1,
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"bob@demo-shop.test\\\",\\\"kind\\\":\\\"order-awaiting-stock\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-2\\\",\\\"sku\\\":\\\"mug-red\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"107\"},\"body\":{\"recipient\":\"bob@demo-shop.test\",\"kind\":\"order-awaiting-stock\",\"fields\":{\"orderId\":\"o-2\",\"sku\":\"mug-red\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "observedEffects": [
+          {
+            "system": "mail:outbox:awaitingStock",
+            "systemKey": "mail:outbox",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"bob@demo-shop.test\\\",\\\"kind\\\":\\\"order-awaiting-stock\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-2\\\",\\\"sku\\\":\\\"mug-red\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"107\"},\"body\":{\"recipient\":\"bob@demo-shop.test\",\"kind\":\"order-awaiting-stock\",\"fields\":{\"orderId\":\"o-2\",\"sku\":\"mug-red\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "StockShortage",
+            "samples": [
+              "{\"type\":\"StockShortage\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-red\",\"requested\":3,\"available\":1}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-red\",\"requested\":3,\"available\":1}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "StockShortage",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"StockShortage\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-red\",\"requested\":3,\"available\":1}}"
+          }
+        ]
+      },
+      "notification/notify-customer.feature:27|A parcel handed over to the carrier is mailed with its tracking number": {
+        "status": "passed",
+        "durationMs": 119.941693,
+        "traceId": "5239bdded750c3e7a27e6e7dd4f0b941",
+        "otherReactions": [
+          {
+            "system": "cache:notified.notified",
+            "systemKey": "cache:notified.notified",
+            "change": {
+              "kind": "countChange",
+              "delta": 1
+            },
+            "samples": [
+              "{\"key\":\"notified:order-shipped:o-5\",\"value\":\"dave@demo-shop.test\"}"
+            ]
+          }
+        ],
+        "outboundCalls": [
+          {
+            "operation": "mail:outbox:orderShipped",
+            "count": 1
+          }
+        ],
+        "staticCalls": [
+          {
+            "operation": "mail:outbox:orderShipped",
+            "method": "POST",
+            "path": "/mailer/v1/messages",
+            "count": 1,
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"dave@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-5\\\",\\\"trackingNumber\\\":\\\"TRK-5\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"110\"},\"body\":{\"recipient\":\"dave@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-5\",\"trackingNumber\":\"TRK-5\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "observedEffects": [
+          {
+            "system": "mail:outbox:orderShipped",
+            "systemKey": "mail:outbox",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"dave@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-5\\\",\\\"trackingNumber\\\":\\\"TRK-5\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"110\"},\"body\":{\"recipient\":\"dave@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-5\",\"trackingNumber\":\"TRK-5\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "OrderShipped",
+            "samples": [
+              "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-5\",\"customer\":\"dave@demo-shop.test\",\"trackingNumber\":\"TRK-5\"}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-5\",\"customer\":\"dave@demo-shop.test\",\"trackingNumber\":\"TRK-5\"}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "OrderShipped",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-5\",\"customer\":\"dave@demo-shop.test\",\"trackingNumber\":\"TRK-5\"}}"
+          }
+        ]
+      },
+      "notification/notify-customer.feature:34|A confirmation without customer is ignored": {
+        "status": "passed",
+        "durationMs": 3137.2822370000004,
+        "traceId": "fd33293f2a40aa19a43d33c42544dd53",
+        "outboundCalls": [],
+        "receivedEvents": [
+          {
+            "id": "OrderConfirmed",
+            "samples": [
+              "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-3\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-3\",\"sku\":\"mug-blue\",\"quantity\":1}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "OrderConfirmed",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-3\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+          }
+        ]
+      },
+      "notification/notify-customer.feature:41|An announcement delivered again is not mailed twice": {
+        "status": "passed",
+        "durationMs": 3104.075186,
+        "traceId": "07a9a6ea0913030cc707d2764463150a",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "cache:notified.notified / cache:notified.notified.created",
+            "systemKey": "cache:notified.notified",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"key\":\"notified:order-confirmed:o-4\",\"value\":\"carol@demo-shop.test\"}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "OrderConfirmed",
+            "samples": [
+              "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-4\",\"customer\":\"carol@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-4\",\"customer\":\"carol@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "OrderConfirmed",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-4\",\"customer\":\"carol@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+          }
+        ]
+      },
+      "notification/stock-alerts.feature:8|A visitor asks to hear when a product is back": {
+        "status": "passed",
+        "durationMs": 41.658522999999995,
+        "traceId": "3abecb78c498c88f3c6d815af088273e",
+        "outboundCalls": [],
+        "observedEffects": [
+          {
+            "system": "cache:stock-alerts.alerts.created",
+            "systemKey": "cache:stock-alerts.alerts.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"key\":\"stock-alert:mug-red:4e309d8d-93e0-4ff0-82a2-e8df76758a07\",\"value\":\"{\\\"id\\\":\\\"4e309d8d-93e0-4ff0-82a2-e8df76758a07\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/stock-alerts",
+            "request": "{\"sku\":\"mug-red\",\"email\":\"bob@demo-shop.test\"}",
+            "response": "{\"status\":201,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:40:07 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"id\":\"4e309d8d-93e0-4ff0-82a2-e8df76758a07\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/stock-alerts"
+          }
+        ]
+      },
+      "notification/stock-alerts.feature:13|An alert without a real e-mail address is refused": {
+        "status": "passed",
+        "durationMs": 34.174737,
+        "traceId": "c6c007434fef0298b5f73268c7359ad4",
+        "outboundCalls": [],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/stock-alerts",
+            "request": "{\"sku\":\"mug-red\",\"email\":\"bob\"}",
+            "response": "{\"status\":400,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:40:07 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"email must be an e-mail address.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/stock-alerts"
+          }
+        ]
+      },
+      "notification/stock-alerts.feature:18|A visitor takes an alert back": {
+        "status": "passed",
+        "durationMs": 53.625764,
+        "traceId": "a16dbc8af442e0217d6d3f08ad7ee24e",
+        "outboundCalls": [],
+        "observedEffects": [
+          {
+            "system": "cache:stock-alerts.alerts.removed",
+            "systemKey": "cache:stock-alerts.alerts.removed",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"key\":\"stock-alert:mug-red:al-7\",\"value\":\"{\\\"id\\\":\\\"al-7\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "cache:stock-alerts.alerts / cache:stock-alerts.alerts.created",
+            "systemKey": "cache:stock-alerts.alerts",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"key\":\"stock-alert:mug-red:al-7\",\"value\":\"{\\\"id\\\":\\\"al-7\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "DELETE",
+            "path": "/stock-alerts/al-7",
+            "response": "{\"status\":204,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:40:07 GMT\",\"keep-alive\":\"timeout=5\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "DELETE",
+            "path": "/stock-alerts/al-7"
+          }
+        ]
+      },
+      "notification/stock-alerts.feature:24|An alert nobody holds cannot be taken back": {
+        "status": "passed",
+        "durationMs": 41.99281500000001,
+        "traceId": "ce02e5d8e913d6ea9a70412a5e71f150",
+        "outboundCalls": [],
+        "requests": [
+          {
+            "method": "DELETE",
+            "path": "/stock-alerts/al-9",
+            "response": "{\"status\":404,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:40:07 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"No alert al-9.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "DELETE",
+            "path": "/stock-alerts/al-9"
+          }
+        ]
+      },
+      "notification/stock-alerts.feature:30|Everyone waiting for a product is mailed when it is back": {
+        "status": "passed",
+        "durationMs": 79.578639,
+        "traceId": "c616de1b344138669bfe4b70b89a5156",
+        "outboundCalls": [
+          {
+            "operation": "mail:outbox:backInStock",
+            "count": 1
+          }
+        ],
+        "staticCalls": [
+          {
+            "operation": "mail:outbox:backInStock",
+            "method": "POST",
+            "path": "/mailer/v1/messages",
+            "count": 1,
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"bob@demo-shop.test\\\",\\\"kind\\\":\\\"back-in-stock\\\",\\\"fields\\\":{\\\"sku\\\":\\\"mug-red\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"84\"},\"body\":{\"recipient\":\"bob@demo-shop.test\",\"kind\":\"back-in-stock\",\"fields\":{\"sku\":\"mug-red\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "observedEffects": [
+          {
+            "system": "mail:outbox:backInStock",
+            "systemKey": "mail:outbox",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"bob@demo-shop.test\\\",\\\"kind\\\":\\\"back-in-stock\\\",\\\"fields\\\":{\\\"sku\\\":\\\"mug-red\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"6811e35b-2bb6-40ca-bb5a-838d03443bed\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"84\"},\"body\":{\"recipient\":\"bob@demo-shop.test\",\"kind\":\"back-in-stock\",\"fields\":{\"sku\":\"mug-red\"}},\"responseBody\":{}}"
+            ]
+          },
+          {
+            "system": "cache:stock-alerts.alerts.removed",
+            "systemKey": "cache:stock-alerts.alerts.removed",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"key\":\"stock-alert:mug-red:al-7\",\"value\":\"{\\\"id\\\":\\\"al-7\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "cache:stock-alerts.alerts / cache:stock-alerts.alerts.created",
+            "systemKey": "cache:stock-alerts.alerts",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"key\":\"stock-alert:mug-red:al-7\",\"value\":\"{\\\"id\\\":\\\"al-7\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "StockReplenished",
+            "samples": [
+              "{\"type\":\"StockReplenished\",\"payload\":{\"sku\":\"mug-red\",\"available\":5}}"
+            ],
+            "contents": [
+              "{\"sku\":\"mug-red\",\"available\":5}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "StockReplenished",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"StockReplenished\",\"payload\":{\"sku\":\"mug-red\",\"available\":5}}"
+          }
+        ]
+      },
+      "notification/stock-alerts.feature:40|A product nobody waits for mails nobody": {
+        "status": "passed",
+        "durationMs": 3121.8870689999994,
+        "traceId": "5d363a555ad7d75f6de04d987ecda724",
+        "outboundCalls": [],
+        "receivedEvents": [
+          {
+            "id": "StockReplenished",
+            "samples": [
+              "{\"type\":\"StockReplenished\",\"payload\":{\"sku\":\"mug-blue\",\"available\":5}}"
+            ],
+            "contents": [
+              "{\"sku\":\"mug-blue\",\"available\":5}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "StockReplenished",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"StockReplenished\",\"payload\":{\"sku\":\"mug-blue\",\"available\":5}}"
+          }
+        ]
+      },
+      "notification/suite-managed-mappings.feature:8|A confirmed order is mailed, after the suite reloaded its mappings": {
+        "status": "passed",
+        "durationMs": 89.496898,
+        "traceId": "74fb0049653072ba5428e393d2f290d6",
+        "otherReactions": [
+          {
+            "system": "cache:notified.notified",
+            "systemKey": "cache:notified.notified",
+            "change": {
+              "kind": "countChange",
+              "delta": 1
+            },
+            "samples": [
+              "{\"key\":\"notified:order-confirmed:o-5\",\"value\":\"dan@demo-shop.test\"}"
+            ]
+          }
+        ],
+        "outboundCalls": [
+          {
+            "operation": "mail:outbox:orderConfirmed",
+            "count": 1
+          }
+        ],
+        "staticCalls": [
+          {
+            "operation": "mail:outbox:orderConfirmed",
+            "method": "POST",
+            "path": "/mailer/v1/messages",
+            "count": 1,
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"dan@demo-shop.test\\\",\\\"kind\\\":\\\"order-confirmed\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-5\\\",\\\"sku\\\":\\\"mug-blue\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"7ac94808-e982-4370-84a2-5d1e98fb5e41\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"103\"},\"body\":{\"recipient\":\"dan@demo-shop.test\",\"kind\":\"order-confirmed\",\"fields\":{\"orderId\":\"o-5\",\"sku\":\"mug-blue\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "observedEffects": [
+          {
+            "system": "mail:outbox:orderConfirmed",
+            "systemKey": "mail:outbox",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"dan@demo-shop.test\\\",\\\"kind\\\":\\\"order-confirmed\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-5\\\",\\\"sku\\\":\\\"mug-blue\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"7ac94808-e982-4370-84a2-5d1e98fb5e41\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"103\"},\"body\":{\"recipient\":\"dan@demo-shop.test\",\"kind\":\"order-confirmed\",\"fields\":{\"orderId\":\"o-5\",\"sku\":\"mug-blue\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "OrderConfirmed",
+            "samples": [
+              "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-5\",\"customer\":\"dan@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-5\",\"customer\":\"dan@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "OrderConfirmed",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-5\",\"customer\":\"dan@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+          }
+        ]
+      },
+      "notification/suite-managed-mappings.feature:16|The next scenario still reads the reloaded stub": {
+        "status": "passed",
+        "durationMs": 90.472058,
+        "traceId": "8dcd8e54efb2889c1b2e1c1d6737a495",
+        "otherReactions": [
+          {
+            "system": "cache:notified.notified",
+            "systemKey": "cache:notified.notified",
+            "change": {
+              "kind": "countChange",
+              "delta": 1
+            },
+            "samples": [
+              "{\"key\":\"notified:order-confirmed:o-6\",\"value\":\"erin@demo-shop.test\"}"
+            ]
+          }
+        ],
+        "outboundCalls": [
+          {
+            "operation": "mail:outbox:orderConfirmed",
+            "count": 1
+          }
+        ],
+        "staticCalls": [
+          {
+            "operation": "mail:outbox:orderConfirmed",
+            "method": "POST",
+            "path": "/mailer/v1/messages",
+            "count": 1,
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"erin@demo-shop.test\\\",\\\"kind\\\":\\\"order-confirmed\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-6\\\",\\\"sku\\\":\\\"mug-blue\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"269d6dec-a1f5-4786-9d53-25c832a8fd3d\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"104\"},\"body\":{\"recipient\":\"erin@demo-shop.test\",\"kind\":\"order-confirmed\",\"fields\":{\"orderId\":\"o-6\",\"sku\":\"mug-blue\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "observedEffects": [
+          {
+            "system": "mail:outbox:orderConfirmed",
+            "systemKey": "mail:outbox",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"erin@demo-shop.test\\\",\\\"kind\\\":\\\"order-confirmed\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-6\\\",\\\"sku\\\":\\\"mug-blue\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"269d6dec-a1f5-4786-9d53-25c832a8fd3d\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"104\"},\"body\":{\"recipient\":\"erin@demo-shop.test\",\"kind\":\"order-confirmed\",\"fields\":{\"orderId\":\"o-6\",\"sku\":\"mug-blue\"}},\"responseBody\":{}}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "OrderConfirmed",
+            "samples": [
+              "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-6\",\"customer\":\"erin@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-6\",\"customer\":\"erin@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "OrderConfirmed",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-6\",\"customer\":\"erin@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+          }
+        ]
+      }
+    },
+    "stacks": [
+      "kafka"
+    ]
+  },
+  "incompleteness": {
+    "measuredWithRun": true,
+    "total": 19,
+    "complete": 17,
+    "semantic": 17,
+    "counts": {
+      "noUseCase": 0,
+      "classicGiven": 0,
+      "classicThen": 2,
+      "undefinedStep": 0,
+      "unattributedEffect": 0,
+      "unassertedEffect": 0,
+      "uncalledMock": 0,
+      "missedOutage": 0
+    },
+    "scenarios": [
+      {
+        "key": "notification/suite-managed-mappings.feature:8|A confirmed order is mailed, after the suite reloaded its mappings",
+        "problems": [
+          {
+            "kind": "classicThen",
+            "line": 14,
+            "text": "the mail provider stub has received the confirmation of the order \"o-5\""
+          }
+        ]
+      },
+      {
+        "key": "notification/suite-managed-mappings.feature:16|The next scenario still reads the reloaded stub",
+        "problems": [
+          {
+            "kind": "classicThen",
+            "line": 22,
+            "text": "the mail provider stub has received the confirmation of the order \"o-6\""
+          }
+        ]
+      }
+    ]
+  },
+  "ways": [],
+  "scopeFindings": [],
+  "git": null,
+  "featureDomains": {
+    "flat": false,
+    "names": [
+      "notification"
+    ],
+    "orphans": []
+  },
+  "ambiguousWrites": 0,
+  "pages": [],
+  "actionCoverage": null
+}

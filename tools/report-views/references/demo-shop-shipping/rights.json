@@ -1,0 +1,258 @@
+{
+ "blind": false,
+ "details": [
+  {
+   "actor": "carrier",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Report a parcel delivered",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 1,
+     "label": "Shipping"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Carrier"
+    }
+   }
+  },
+  {
+   "actor": "customer",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Hand a parcel over to the carrier",
+       "glyph": "🔒",
+       "mark": "forbidden"
+      },
+      {
+       "action": "Track the parcel of an order",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 2,
+     "label": "Shipping"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Customer"
+    }
+   }
+  },
+  {
+   "actor": "warehouse operator",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Hand a parcel over to the carrier",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 1,
+     "label": "Shipping"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Warehouse operator"
+    }
+   }
+  }
+ ],
+ "grids": [
+  {
+   "actors": [
+    {
+     "actor": "customer",
+     "name": "Customer"
+    },
+    {
+     "actor": "warehouse operator",
+     "name": "Warehouse operator"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Shipping",
+     "rows": [
+      {
+       "action": "Hand a parcel over to the carrier",
+       "cells": [
+        {
+         "glyph": "🔒",
+         "mark": "forbidden",
+         "title": [
+          "customer",
+          {
+           "key": "grant.forbidden"
+          }
+         ],
+         "tone": "refused"
+        },
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "warehouse operator",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Track the parcel of an order",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          },
+          {
+           "key": "rights.refusedElsewhere",
+           "params": {
+            "cause": {
+             "key": "rights.cause.scope"
+            },
+            "code": "404"
+           }
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "warehouse operator",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.human"
+   },
+   "kind": "human"
+  },
+  {
+   "actors": [
+    {
+     "actor": "carrier",
+     "name": "Carrier"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Shipping",
+     "rows": [
+      {
+       "action": "Report a parcel delivered",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "carrier",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.webhook"
+   },
+   "kind": "webhook"
+  }
+ ],
+ "segments": [
+  {
+   "cards": [
+    {
+     "actor": "customer",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 2
+      }
+     },
+     "name": "Customer",
+     "nature": {
+      "key": "actorKind.human"
+     }
+    },
+    {
+     "actor": "warehouse operator",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 1
+      }
+     },
+     "name": "Warehouse operator",
+     "nature": {
+      "key": "actorKind.human"
+     }
+    }
+   ],
+   "icon": "person",
+   "label": {
+    "key": "explore.segment.people"
+   },
+   "segment": "human"
+  },
+  {
+   "cards": [
+    {
+     "actor": "carrier",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 1
+      }
+     },
+     "name": "Carrier",
+     "nature": {
+      "key": "actorKind.webhook"
+     }
+    }
+   ],
+   "icon": "machine",
+   "label": {
+    "key": "rights.segment.system"
+   },
+   "segment": "system"
+  }
+ ]
+}

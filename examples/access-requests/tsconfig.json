@@ -1,0 +1,24 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "baseUrl": ".",
+    "types": [
+      "node"
+    ],
+    "paths": {
+      "@semantic-cucumber/cucumber": [
+        "../../packages/cucumber/src/index.ts"
+      ],
+      "@semantic-cucumber/system": [
+        "../../packages/system/src/index.ts"
+      ],
+      "@semantic-cucumber/system/internal": [
+        "../../packages/system/src/internal.ts"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts"
+  ]
+}

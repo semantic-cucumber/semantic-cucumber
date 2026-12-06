@@ -1,0 +1,257 @@
+{
+ "command": {
+  "detail": {
+   "chosen": "catalog:tokens:postNotice",
+   "description": "Post a notice",
+   "items": [
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "A notice is posted, after the suite reloaded its mappings"
+      }
+     },
+     "response": {
+      "evidence": "leftOut",
+      "said": {
+       "key": "apis.leftOut"
+      }
+     },
+     "title": "the catalog receives the notice \"first\""
+    },
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "The next scenario still reads the reloaded stub"
+      }
+     },
+     "response": {
+      "evidence": "leftOut",
+      "said": {
+       "key": "apis.leftOut"
+      }
+     },
+     "title": "the catalog receives the notice \"second\""
+    }
+   ],
+   "nature": {
+    "key": "apis.outputCommand"
+   },
+   "noMock": null,
+   "operation": "postNotice",
+   "route": {
+    "method": "POST",
+    "path": "/notices"
+   }
+  },
+  "list": {
+   "nodes": [
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 2
+            }
+           }
+          ]
+         },
+         "key": "catalog:tokens:postNotice",
+         "operation": "postNotice",
+         "route": {
+          "method": "POST",
+          "path": "/notices"
+         }
+        }
+       ],
+       "view": "tokens"
+      }
+     ],
+     "title": "catalog",
+     "underBackend": true
+    }
+   ]
+  }
+ },
+ "query": {
+  "detail": {
+   "chosen": "carrier:tokens:getToken",
+   "description": "Get a token",
+   "items": [
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "The three external APIs answer, two under one mock server and one on its own"
+      }
+     },
+     "response": {
+      "evidence": "leftOut",
+      "said": {
+       "key": "apis.leftOut"
+      }
+     },
+     "title": "the carrier hands the token \"carrier-1\""
+    },
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "They answer again, each mock server having already received a call"
+      }
+     },
+     "response": {
+      "evidence": "leftOut",
+      "said": {
+       "key": "apis.leftOut"
+      }
+     },
+     "title": "the carrier hands the token \"carrier-2\""
+    },
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "Only the carrier answers"
+      }
+     },
+     "response": {
+      "evidence": "leftOut",
+      "said": {
+       "key": "apis.leftOut"
+      }
+     },
+     "title": "the carrier hands the token \"carrier-3\""
+    }
+   ],
+   "nature": {
+    "key": "apis.inputQuery"
+   },
+   "noMock": null,
+   "operation": "getToken",
+   "route": {
+    "method": "POST",
+    "path": "/oauth/token"
+   }
+  },
+  "list": {
+   "nodes": [
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 3
+            }
+           }
+          ]
+         },
+         "key": "carrier:tokens:getToken",
+         "operation": "getToken",
+         "route": {
+          "method": "POST",
+          "path": "/oauth/token"
+         }
+        }
+       ],
+       "view": "tokens"
+      }
+     ],
+     "title": "carrier",
+     "underBackend": true
+    },
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 3
+            }
+           }
+          ]
+         },
+         "key": "catalog:tokens:getToken",
+         "operation": "getToken",
+         "route": {
+          "method": "POST",
+          "path": "/oauth/token"
+         }
+        }
+       ],
+       "view": "tokens"
+      }
+     ],
+     "title": "catalog",
+     "underBackend": true
+    },
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 3
+            }
+           }
+          ]
+         },
+         "key": "payments:tokens:getToken",
+         "operation": "getToken",
+         "route": {
+          "method": "POST",
+          "path": "/oauth/token"
+         }
+        }
+       ],
+       "view": "tokens"
+      }
+     ],
+     "title": "payments",
+     "underBackend": true
+    }
+   ]
+  }
+ }
+}

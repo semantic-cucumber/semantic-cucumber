@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>demo-shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Same server, other host name = another origin: the stylesheet is cross-origin for the
+         page, which the offline-report gate of 028 §5.1 needs to meet. -->
+    <script>
+      (function () {
+        var otherHost = location.hostname === '127.0.0.1' ? 'localhost' : '127.0.0.1';
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = location.protocol + '//' + otherHost + ':' + location.port + '/assets/remote-theme.css';
+        document.head.appendChild(link);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

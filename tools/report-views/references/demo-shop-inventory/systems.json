@@ -1,0 +1,759 @@
+{
+ "list": {
+  "count": {
+   "key": "systems.found",
+   "params": {
+    "count": 2
+   }
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "badges": [],
+      "family": "database",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 15
+         }
+        },
+        "value": 15,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 14
+         }
+        },
+        "value": 14,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 14
+         }
+        },
+        "value": 14,
+        "zero": false
+       }
+      ],
+      "name": "db:stock",
+      "nature": {
+       "key": "family.database"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 1
+     }
+    },
+    "title": {
+     "key": "systems.group.data"
+    }
+   },
+   {
+    "cards": [
+     {
+      "badges": [],
+      "family": "event",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 9
+         }
+        },
+        "value": 9,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 9
+         }
+        },
+        "value": 9,
+        "zero": false
+       }
+      ],
+      "name": "bus:inventory",
+      "nature": {
+       "key": "family.event"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 1
+     }
+    },
+    "title": {
+     "key": "systems.group.messages"
+    }
+   }
+  ],
+  "natures": [
+   {
+    "label": {
+     "key": "explore.facet.all"
+    },
+    "value": ""
+   },
+   {
+    "label": {
+     "key": "family.database"
+    },
+    "value": "database"
+   },
+   {
+    "label": {
+     "key": "family.event"
+    },
+    "value": "event"
+   }
+  ]
+ },
+ "sheets": {
+  "bus:inventory": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.event"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 9
+      }
+     },
+     "value": 9,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 9
+      }
+     },
+     "value": 9,
+     "zero": false
+    }
+   ],
+   "links": [],
+   "scenarios": [
+    {
+     "key": "stock/release-stock.feature:7|The units of a cancelled order go back on the shelf",
+     "name": "The units of a cancelled order go back on the shelf",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/reservation-access.feature:7|A service without credentials is not recognised",
+     "name": "A service without credentials is not recognised",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/reservation-access.feature:16|A service not allowed to reserve is refused",
+     "name": "A service not allowed to reserve is refused",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/reserve-stock.feature:13|Enough units are available, the order is confirmed",
+     "name": "Enough units are available, the order is confirmed",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/reserve-stock.feature:22|Too few units are available, a shortage is announced",
+     "name": "Too few units are available, a shortage is announced",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/reserve-stock.feature:31|An invalid reservation is refused",
+     "name": "An invalid reservation is refused",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/restock.feature:9|Units come back to a product out of stock",
+     "name": "Units come back to a product out of stock",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/restock.feature:16|Units added to a product still in stock are not announced",
+     "name": "Units added to a product still in stock are not announced",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/restock.feature:23|The warehouse announces the next delivery",
+     "name": "The warehouse announces the next delivery",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 9
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "stock/reserve-stock.feature:13|Enough units are available, the order is confirmed",
+           "name": "Enough units are available, the order is confirmed"
+          },
+          {
+           "key": "stock/reserve-stock.feature:22|Too few units are available, a shortage is announced",
+           "name": "Too few units are available, a shortage is announced"
+          },
+          {
+           "key": "stock/restock.feature:9|Units come back to a product out of stock",
+           "name": "Units come back to a product out of stock"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 3
+          }
+         }
+        }
+       ],
+       "name": "Event"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.messages"
+     }
+    }
+   ],
+   "title": "bus:inventory"
+  },
+  "db:stock": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.database"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 15
+      }
+     },
+     "value": 15,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 14
+      }
+     },
+     "value": 14,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 14
+      }
+     },
+     "value": 14,
+     "zero": false
+    }
+   ],
+   "links": [],
+   "scenarios": [
+    {
+     "key": "stock/read-stock.feature:7|A visitor reads the stock of two products",
+     "name": "A visitor reads the stock of two products",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/release-stock.feature:7|The units of a cancelled order go back on the shelf",
+     "name": "The units of a cancelled order go back on the shelf",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/release-stock.feature:15|A service not allowed to reserve cannot release stock either",
+     "name": "A service not allowed to reserve cannot release stock either",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/release-stock.feature:21|A service without credentials cannot release stock",
+     "name": "A service without credentials cannot release stock",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/release-stock.feature:29|An invalid release is refused",
+     "name": "An invalid release is refused",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/reservation-access.feature:7|A service without credentials is not recognised",
+     "name": "A service without credentials is not recognised",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/reservation-access.feature:16|A service not allowed to reserve is refused",
+     "name": "A service not allowed to reserve is refused",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/reserve-stock.feature:13|Enough units are available, the order is confirmed",
+     "name": "Enough units are available, the order is confirmed",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/reserve-stock.feature:22|Too few units are available, a shortage is announced",
+     "name": "Too few units are available, a shortage is announced",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/reserve-stock.feature:31|An invalid reservation is refused",
+     "name": "An invalid reservation is refused",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/restock.feature:9|Units come back to a product out of stock",
+     "name": "Units come back to a product out of stock",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/restock.feature:16|Units added to a product still in stock are not announced",
+     "name": "Units added to a product still in stock are not announced",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/restock.feature:23|The warehouse announces the next delivery",
+     "name": "The warehouse announces the next delivery",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/restock.feature:30|Only the warehouse restocks",
+     "name": "Only the warehouse restocks",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "stock/restock.feature:37|An unknown product cannot be restocked",
+     "name": "An unknown product cannot be restocked",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 15
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "stock/read-stock.feature:7|A visitor reads the stock of two products",
+           "name": "A visitor reads the stock of two products"
+          },
+          {
+           "key": "stock/release-stock.feature:7|The units of a cancelled order go back on the shelf",
+           "name": "The units of a cancelled order go back on the shelf"
+          },
+          {
+           "key": "stock/release-stock.feature:15|A service not allowed to reserve cannot release stock either",
+           "name": "A service not allowed to reserve cannot release stock either"
+          },
+          {
+           "key": "stock/release-stock.feature:21|A service without credentials cannot release stock",
+           "name": "A service without credentials cannot release stock"
+          },
+          {
+           "key": "stock/release-stock.feature:29|An invalid release is refused",
+           "name": "An invalid release is refused"
+          },
+          {
+           "key": "stock/reservation-access.feature:7|A service without credentials is not recognised",
+           "name": "A service without credentials is not recognised"
+          },
+          {
+           "key": "stock/reservation-access.feature:16|A service not allowed to reserve is refused",
+           "name": "A service not allowed to reserve is refused"
+          },
+          {
+           "key": "stock/reserve-stock.feature:13|Enough units are available, the order is confirmed",
+           "name": "Enough units are available, the order is confirmed"
+          },
+          {
+           "key": "stock/reserve-stock.feature:22|Too few units are available, a shortage is announced",
+           "name": "Too few units are available, a shortage is announced"
+          },
+          {
+           "key": "stock/reserve-stock.feature:31|An invalid reservation is refused",
+           "name": "An invalid reservation is refused"
+          },
+          {
+           "key": "stock/restock.feature:9|Units come back to a product out of stock",
+           "name": "Units come back to a product out of stock"
+          },
+          {
+           "key": "stock/restock.feature:16|Units added to a product still in stock are not announced",
+           "name": "Units added to a product still in stock are not announced"
+          },
+          {
+           "key": "stock/restock.feature:23|The warehouse announces the next delivery",
+           "name": "The warehouse announces the next delivery"
+          },
+          {
+           "key": "stock/restock.feature:30|Only the warehouse restocks",
+           "name": "Only the warehouse restocks"
+          }
+         ],
+         "summary": {
+          "key": "systems.preparedBy",
+          "params": {
+           "count": 14
+          }
+         }
+        },
+        {
+         "scenarios": [
+          {
+           "key": "stock/release-stock.feature:7|The units of a cancelled order go back on the shelf",
+           "name": "The units of a cancelled order go back on the shelf"
+          },
+          {
+           "key": "stock/reserve-stock.feature:13|Enough units are available, the order is confirmed",
+           "name": "Enough units are available, the order is confirmed"
+          },
+          {
+           "key": "stock/restock.feature:9|Units come back to a product out of stock",
+           "name": "Units come back to a product out of stock"
+          },
+          {
+           "key": "stock/restock.feature:16|Units added to a product still in stock are not announced",
+           "name": "Units added to a product still in stock are not announced"
+          },
+          {
+           "key": "stock/restock.feature:23|The warehouse announces the next delivery",
+           "name": "The warehouse announces the next delivery"
+          }
+         ],
+         "summary": {
+          "key": "systems.verifiedBy",
+          "params": {
+           "count": 5
+          }
+         }
+        }
+       ],
+       "name": "stock"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.tables"
+     }
+    }
+   ],
+   "title": "db:stock"
+  }
+ }
+}

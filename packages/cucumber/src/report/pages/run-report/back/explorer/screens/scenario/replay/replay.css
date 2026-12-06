@@ -1,0 +1,124 @@
+.view-missing { text-align:center; }
+.view-missing button { border:0; background:none; padding:0; font:inherit; color:var(--green); text-decoration:underline; cursor:pointer; }
+/* The captured DOM is real, the dashed gesture frame illustrative: never confuse the two. */
+.rp { display:flex; flex-direction:column; gap:.7rem; }
+.rp-legend { display:flex; gap:1.2rem; flex-wrap:wrap; font-size:.74rem; color:var(--muted); }
+.rp-real::before, .rp-illus::before, .rp-checked::before { content:''; display:inline-block; width:.8rem; height:.8rem; margin-right:.4rem; vertical-align:-2px; border-radius:.2rem; }
+.rp-real::before { border:1px solid var(--line); background:var(--card); box-shadow:0 1px 2px color-mix(in srgb, var(--rp-shadow) 8%, transparent); }
+.rp-illus::before { border:2px dashed var(--rp-gesture); }
+.rp-checked::before { border:2px solid var(--rp-check); background:color-mix(in srgb, var(--rp-check) 12%, transparent); }
+.rp-check { position:absolute; z-index:2; border:2px solid var(--rp-check); border-radius:.35rem; background:color-mix(in srgb, var(--rp-check) 8%, transparent); box-shadow:0 0 0 4px color-mix(in srgb, var(--rp-check) 18%, transparent); pointer-events:none; animation:rp-check .9s ease-out; }
+.rp-check.rp-label-below span { top:auto; bottom:-1.4rem; }
+/* The label shows in full, then folds to a ✓ on the frame's corner: whatever the page puts above the element (a heading, a column title) stays readable. Hovering the frame unfolds it again. */
+.rp-check { pointer-events:auto; }
+.rp-check span { animation:rp-fold .35s ease 2s forwards; }
+.rp-check.rp-label-below span { animation-name:rp-fold-below; }
+.rp-check span em { font-style:normal; display:inline-block; max-width:6rem; overflow:hidden; vertical-align:bottom; animation:rp-fold-word .35s ease 2s forwards; }
+.rp-check:hover span, .rp-check:hover span em { animation:none; }
+/* The poster: the first frame dimmed, one big button to start — and to replay once it has played. */
+.rp-screen { position:relative; }
+.rp-poster { position:absolute; inset:0; z-index:6; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; margin:0; padding:1rem 2rem; border:0; background:color-mix(in srgb, var(--rp-dark) 55%, transparent); cursor:pointer; font:inherit; color:var(--rp-light); text-align:center; }
+.rp-poster-titles { display:flex; flex-direction:column; gap:.3rem; max-width:40rem; }
+.rp-poster-feature { font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:color-mix(in srgb, var(--rp-light) 75%, transparent); }
+.rp-poster-title { font-size:clamp(1.1rem, 2.4vw, 1.6rem); font-weight:700; line-height:1.25; text-wrap:balance; text-shadow:0 1px 8px color-mix(in srgb, var(--rp-shadow) 40%, transparent); }
+/* Paused by a click: the frame stays readable — no veil, no title, only the button to resume. */
+.rp-poster.rp-poster-paused { background:none; pointer-events:none; }
+.rp-poster.rp-poster-paused .rp-poster-titles { display:none; }
+.rp-poster.rp-poster-paused .rp-poster-button { pointer-events:auto; opacity:.85; }
+.rp-poster[hidden] { display:none; }
+.rp-poster-button { display:flex; align-items:center; gap:.6rem; padding:1.1rem; border-radius:999px; background:var(--rp-light); color:var(--rp-dark); box-shadow:0 10px 30px color-mix(in srgb, var(--rp-shadow) 35%, transparent); font:600 1rem system-ui, sans-serif; transition:transform .15s; }
+.rp-poster:hover .rp-poster-button, .rp-poster:focus-visible .rp-poster-button { transform:scale(1.06); }
+.rp-poster svg { width:2.2rem; height:2.2rem; fill:currentColor; }
+@media (prefers-reduced-motion: reduce) { .rp-poster-button { transition:none; } }
+.rp-step.rp-step-hint { background:var(--action); border-color:var(--rp-check); }
+/* Verified by an earlier Then on this same screen: shown at rest, not replayed. */
+.rp-check.rp-check-carried { animation:none; }
+.rp-check.rp-check-carried span { animation:none; top:-.55rem; left:-.55rem; padding:0 .25rem; }
+.rp-check-read { border-width:1px; background:none; box-shadow:none; animation:none; }
+.rp-check-read span { background:var(--rp-check-read); }
+.rp-check span { position:absolute; top:-1.4rem; left:-2px; font-size:.66rem; font-weight:700; color:var(--rp-light); background:var(--rp-check); border-radius:.25rem; padding:.05rem .35rem; white-space:nowrap; }
+.rp-off, .rp-sent { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:0 .4rem; white-space:nowrap; }
+.rp-sent { color:var(--green); border-color:var(--green); cursor:help; }
+.rp-missing { border:1px solid var(--line); border-left:3px solid var(--warn); background:var(--warn-soft); color:var(--warn); padding:.55rem .75rem; font-size:.8rem; }
+.rp-missing summary { cursor:pointer; }
+.rp-missing .rp-urls { margin-top:.4rem; max-height:12rem; overflow:auto; color:var(--muted); font-family:var(--mono); font-size:.72rem; word-break:break-all; }
+.rp-main { display:grid; grid-template-columns:minmax(200px,290px) minmax(0,1fr); gap:1rem; align-items:start; }
+@media (max-width:760px) { .rp-main { grid-template-columns:minmax(0,1fr); } }
+.rp-steps { display:flex; flex-direction:column; gap:.2rem; }
+.rp-step { display:flex; gap:.45rem; align-items:baseline; width:100%; margin:0; padding:.35rem .5rem; text-align:left; font:inherit; font-size:.8rem; color:var(--ink); background:none; border:1px solid transparent; border-radius:.4rem; cursor:pointer; }
+.rp-step:hover:not(:disabled) { background:var(--action); }
+.rp-step.on { border-color:var(--brand); background:var(--action); }
+.rp-step:disabled { color:var(--muted); cursor:default; }
+.rp-step-txt { flex:1; }
+.rp-gestures { display:flex; flex-direction:column; gap:.1rem; margin:0 0 .3rem 1.6rem; padding-left:.55rem; border-left:1px solid var(--line); }
+.rp-gestures[hidden] { display:none; }
+.rp-gesture { margin:0; padding:.2rem .45rem; text-align:left; font:inherit; font-size:.74rem; color:var(--muted); background:none; border:1px solid transparent; border-radius:.35rem; cursor:pointer; }
+.rp-gesture:hover { background:var(--action); color:var(--ink); }
+.rp-gesture.on { color:var(--ink); border-color:var(--brand); background:var(--action); }
+.rp-count { font-size:.66rem; color:var(--muted); background:var(--line); border-radius:999px; padding:0 .4rem; }
+.rp-view { min-width:0; }
+/* A browser window: its address bar above the captured page. The window clips, not the page, so the cursor can travel up to the bar. */
+.rp-window { overflow:hidden; background:var(--rp-light); border:1px solid var(--line); border-radius:.5rem; box-shadow:0 1px 3px color-mix(in srgb, var(--rp-shadow) 6%, transparent); }
+.rp-stage { position:relative; background:var(--rp-light); }
+.rp-stage iframe { position:absolute; top:0; left:0; border:0; pointer-events:none; }
+.rp-target { position:absolute; border:2px dashed var(--rp-gesture); border-radius:.3rem; box-shadow:0 0 0 3px color-mix(in srgb, var(--rp-gesture) 15%, transparent); pointer-events:none; }
+.rp-target[hidden] { display:none; }
+.rp-target span { position:absolute; top:-1.4rem; left:-2px; font-size:.66rem; font-weight:700; color:var(--rp-light); background:var(--rp-gesture); border-radius:.25rem; padding:.05rem .35rem; white-space:nowrap; }
+.rp-cursor { position:absolute; top:0; left:0; z-index:4; pointer-events:none; overflow:visible; filter:drop-shadow(0 1px 1.5px color-mix(in srgb, var(--rp-shadow) 35%, transparent)); }
+.rp-cursor[hidden] { display:none; }
+.rp-cursor path { fill:var(--rp-chrome-ink); stroke:var(--rp-light); stroke-width:1.3; stroke-linejoin:round; }
+.rp-cursor.rp-cursor-down path { fill:var(--rp-dark); }
+.rp-ripple { position:absolute; z-index:3; width:34px; height:34px; margin:-17px 0 0 -17px; border-radius:50%; border:2px solid var(--rp-gesture); background:color-mix(in srgb, var(--rp-gesture) 18%, transparent); pointer-events:none; animation:rp-ripple .55s ease-out forwards; }
+.rp-event { position:absolute; inset:0; z-index:6; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; padding:1rem 2rem; background:color-mix(in srgb, var(--rp-dark) 55%, transparent); color:var(--rp-light); text-align:center; pointer-events:none; }
+.rp-event-icon { display:flex; padding:1.2rem; border-radius:999px; background:var(--rp-light); color:var(--rp-dark); box-shadow:0 10px 30px color-mix(in srgb, var(--rp-shadow) 35%, transparent); }
+.rp-event-icon svg { width:2.6rem; height:2.6rem; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linejoin:round; }
+.rp-event-kind { font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:color-mix(in srgb, var(--rp-light) 75%, transparent); }
+.rp-event-name { font-size:clamp(1.1rem, 2.4vw, 1.6rem); font-weight:700; font-family:var(--mono); overflow-wrap:anywhere; text-shadow:0 1px 8px color-mix(in srgb, var(--rp-shadow) 40%, transparent); }
+/* An event is named as the code names it; an actor as the scenario does. */
+.rp-sign-in .rp-event-name { font-family:inherit; }
+.rp-key { position:absolute; z-index:4; left:50%; bottom:1rem; transform:translateX(-50%); font:600 .82rem var(--mono); color:var(--rp-chrome-ink); background:var(--rp-chrome); border:1px solid var(--rp-chrome-line); border-bottom-width:3px; border-radius:.35rem; padding:.3rem .7rem; box-shadow:0 4px 14px color-mix(in srgb, var(--rp-shadow) 18%, transparent); pointer-events:none; animation:rp-key .7s ease-out; }
+.rp-key[hidden] { display:none; }
+/* The address is each frame's real URL; only the click and the typing into it are illustrative. */
+.rp-address { display:flex; align-items:center; gap:.7rem; padding:.45rem .7rem; background:var(--rp-chrome); border-bottom:1px solid var(--rp-chrome-line); pointer-events:none; }
+.rp-address[hidden] { display:none; }
+.rp-address-dots { display:flex; gap:.35rem; }
+.rp-address-dots i { width:.62rem; height:.62rem; border-radius:50%; background:var(--rp-chrome-line); }
+.rp-address-field { flex:1; display:flex; align-items:center; min-width:0; background:var(--rp-light); border:1px solid var(--rp-chrome-line); border-radius:999px; padding:.3rem .9rem; font:400 .82rem/1.2 system-ui, sans-serif; color:var(--rp-chrome-ink); white-space:nowrap; overflow:hidden; }
+.rp-address.rp-address-focus .rp-address-field { border-color:var(--rp-focus); box-shadow:0 0 0 2px color-mix(in srgb, var(--rp-focus) 25%, transparent); }
+.rp-address-caret { display:none; width:1px; height:1em; margin-left:1px; background:var(--rp-chrome-ink); animation:rp-blink 1s steps(1) infinite; }
+.rp-address.rp-address-focus .rp-address-caret { display:inline-block; }
+.rp-options { position:absolute; z-index:3; background:var(--rp-light); border:1px solid var(--rp-chrome-line); border-radius:.35rem; box-shadow:0 8px 22px color-mix(in srgb, var(--rp-shadow) 18%, transparent); padding:.2rem 0; pointer-events:none; }
+.rp-options[hidden] { display:none; }
+.rp-option { padding:.25em .7em; color:var(--rp-chrome-ink); white-space:nowrap; }
+.rp-option-on { background:var(--rp-focus); color:var(--rp-light); }
+/* The player: dark, apart from the captured page, with the controls everyone knows from a video. */
+.rp-player { display:flex; align-items:center; gap:.9rem; padding:.6rem .9rem .75rem; background:var(--rp-dark); color:var(--rp-dark-ink); font-size:.8rem; }
+.rp-play { flex:none; display:grid; place-items:center; width:2.6rem; height:2.6rem; margin:0; padding:0; border:0; border-radius:50%; background:var(--rp-light); color:var(--rp-dark); cursor:pointer; }
+.rp-play:hover { background:var(--rp-dark-ink); }
+.rp-play svg { width:1rem; height:1rem; fill:currentColor; }
+.rp-play .rp-icon-pause, .rp-play .rp-icon-replay, .rp-play.rp-playing .rp-icon-play, .rp-play.rp-ended .rp-icon-play { display:none; }
+.rp-play.rp-ended:not(.rp-playing) .rp-icon-replay { display:block; }
+.rp-play.rp-playing .rp-icon-pause { display:block; }
+.rp-track { flex:1; min-width:0; display:flex; flex-direction:column; gap:.4rem; }
+.rp-now { display:flex; align-items:baseline; gap:.6rem; min-width:0; }
+.rp-now-step { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; }
+.rp-now-kw { margin-right:.35rem; color:var(--rp-dark-muted); font-variant:small-caps; font-weight:700; }
+.rp-cap { flex:none; max-width:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--rp-dark-muted); }
+.rp-bar { position:relative; height:6px; border-radius:3px; background:color-mix(in srgb, var(--rp-light) 22%, transparent); cursor:pointer; }
+.rp-bar:hover { height:8px; margin-top:-1px; margin-bottom:-1px; }
+.rp-bar-fill { position:absolute; top:0; bottom:0; left:0; border-radius:3px; background:var(--rp-progress); }
+.rp-bar-tick { position:absolute; top:0; bottom:0; width:3px; margin-left:-1.5px; background:var(--rp-dark); }
+/* Below the bar, never over the step title; fixed, since the window clips what overflows it. */
+.rp-bar-tip { position:fixed; z-index:50; padding:.2rem .45rem; border-radius:.25rem; background:var(--rp-shadow); color:var(--rp-light); font-size:.72rem; white-space:nowrap; pointer-events:none; }
+.rp-bar-tip[hidden] { display:none; }
+.rp-side { flex:none; display:flex; align-items:center; gap:.3rem; }
+.rp-side button { margin:0; padding:.15rem .5rem; font:inherit; color:var(--rp-dark-ink); background:none; border:1px solid color-mix(in srgb, var(--rp-light) 25%, transparent); border-radius:.35rem; cursor:pointer; }
+.rp-side button:hover { border-color:var(--rp-light); }
+.rp-pos { margin-left:.3rem; color:var(--rp-dark-muted); font-variant-numeric:tabular-nums; }
+@keyframes rp-fold { to { top:-.55rem; left:-.55rem; padding:0 .25rem; } }
+@keyframes rp-fold-below { to { bottom:-.55rem; left:-.55rem; padding:0 .25rem; } }
+@keyframes rp-fold-word { to { max-width:0; } }
+@keyframes rp-check { from { box-shadow:0 0 0 14px color-mix(in srgb, var(--rp-check) 0%, transparent); opacity:.2; } to { box-shadow:0 0 0 4px color-mix(in srgb, var(--rp-check) 18%, transparent); opacity:1; } }
+@keyframes rp-ripple { from { transform:scale(.3); opacity:1; } to { transform:scale(1.4); opacity:0; } }
+@keyframes rp-key { 0% { transform:translateX(-50%) translateY(2px); } 20% { transform:translateX(-50%) translateY(0); } }
+@keyframes rp-blink { 50% { opacity:0; } }

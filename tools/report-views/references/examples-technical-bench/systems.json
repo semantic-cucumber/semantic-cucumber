@@ -1,0 +1,963 @@
+{
+ "list": {
+  "count": {
+   "key": "systems.found",
+   "params": {
+    "count": 5
+   }
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "badges": [
+       {
+        "kind": "never",
+        "text": {
+         "key": "systems.failure.never"
+        }
+       }
+      ],
+      "family": "partner",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 5
+         }
+        },
+        "value": 5,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 3
+         }
+        },
+        "value": 3,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       }
+      ],
+      "name": "catalog:tokens",
+      "nature": {
+       "key": "family.partner"
+      }
+     },
+     {
+      "badges": [
+       {
+        "kind": "never",
+        "text": {
+         "key": "systems.failure.never"
+        }
+       }
+      ],
+      "family": "partner",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 3
+         }
+        },
+        "value": 3,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 3
+         }
+        },
+        "value": 3,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       }
+      ],
+      "name": "carrier:tokens",
+      "nature": {
+       "key": "family.partner"
+      }
+     },
+     {
+      "badges": [
+       {
+        "kind": "never",
+        "text": {
+         "key": "systems.failure.never"
+        }
+       }
+      ],
+      "family": "partner",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 3
+         }
+        },
+        "value": 3,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 3
+         }
+        },
+        "value": 3,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       }
+      ],
+      "name": "payments:tokens",
+      "nature": {
+       "key": "family.partner"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 3
+     }
+    },
+    "title": {
+     "key": "systems.group.partners"
+    }
+   },
+   {
+    "cards": [
+     {
+      "badges": [],
+      "family": "event",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 3
+         }
+        },
+        "value": 3,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 3
+         }
+        },
+        "value": 3,
+        "zero": false
+       }
+      ],
+      "name": "bus:readings",
+      "nature": {
+       "key": "family.event"
+      }
+     },
+     {
+      "badges": [],
+      "family": "push",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 1
+         }
+        },
+        "value": 1,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 1
+         }
+        },
+        "value": 1,
+        "zero": false
+       }
+      ],
+      "name": "push:live",
+      "nature": {
+       "key": "family.push"
+      }
+     }
+    ],
+    "count": {
+     "key": "systems.count",
+     "params": {
+      "count": 2
+     }
+    },
+    "title": {
+     "key": "systems.group.messages"
+    }
+   }
+  ],
+  "natures": [
+   {
+    "label": {
+     "key": "explore.facet.all"
+    },
+    "value": ""
+   },
+   {
+    "label": {
+     "key": "family.event"
+    },
+    "value": "event"
+   },
+   {
+    "label": {
+     "key": "family.partner"
+    },
+    "value": "partner"
+   },
+   {
+    "label": {
+     "key": "family.push"
+    },
+    "value": "push"
+   }
+  ]
+ },
+ "sheets": {
+  "bus:readings": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.event"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": 3,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": 3,
+     "zero": false
+    }
+   ],
+   "links": [
+    {
+     "see": "events",
+     "text": {
+      "key": "systems.seeEvents"
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "key": "bus/across-topics.feature:9|A reading is found on the bus without naming its topic",
+     "name": "A reading is found on the bus without naming its topic",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "bus/an-avro-event-keeps-its-order.feature:8|Two calibrations of one sensor are applied in their order, from one partition, under their key",
+     "name": "Two calibrations of one sensor are applied in their order, from one partition, …",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "bus/avro.feature:9|An Avro message reaches the decode byte for byte, with its key and headers",
+     "name": "An Avro message reaches the decode byte for byte, with its key and headers",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 3
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "bus/across-topics.feature:9|A reading is found on the bus without naming its topic",
+           "name": "A reading is found on the bus without naming its topic"
+          },
+          {
+           "key": "bus/an-avro-event-keeps-its-order.feature:8|Two calibrations of one sensor are applied in their order, from one partition, under their key",
+           "name": "Two calibrations of one sensor are applied in their order, from one partition, …"
+          },
+          {
+           "key": "bus/avro.feature:9|An Avro message reaches the decode byte for byte, with its key and headers",
+           "name": "An Avro message reaches the decode byte for byte, with its key and headers"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 3
+          }
+         }
+        }
+       ],
+       "name": "Event"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.messages"
+     }
+    }
+   ],
+   "title": "bus:readings"
+  },
+  "carrier:tokens": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.partner"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": 3,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": 3,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    }
+   ],
+   "links": [
+    {
+     "see": "apis",
+     "text": {
+      "key": "systems.seeApis"
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "key": "http/several-mock-servers.feature:6|The three external APIs answer, two under one mock server and one on its own",
+     "name": "The three external APIs answer, two under one mock server and one on its own",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "http/several-mock-servers.feature:14|They answer again, each mock server having already received a call",
+     "name": "They answer again, each mock server having already received a call",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "http/several-mock-servers.feature:22|Only the carrier answers",
+     "name": "Only the carrier answers",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 3
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "http/several-mock-servers.feature:6|The three external APIs answer, two under one mock server and one on its own",
+           "name": "The three external APIs answer, two under one mock server and one on its own"
+          },
+          {
+           "key": "http/several-mock-servers.feature:14|They answer again, each mock server having already received a call",
+           "name": "They answer again, each mock server having already received a call"
+          },
+          {
+           "key": "http/several-mock-servers.feature:22|Only the carrier answers",
+           "name": "Only the carrier answers"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 3
+          }
+         }
+        }
+       ],
+       "name": "Get a token"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.reads"
+     }
+    }
+   ],
+   "title": "carrier:tokens"
+  },
+  "catalog:tokens": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.partner"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 5
+      }
+     },
+     "value": 5,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": 3,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
+     "zero": false
+    }
+   ],
+   "links": [
+    {
+     "see": "apis",
+     "text": {
+      "key": "systems.seeApis"
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "key": "http/reloaded-mappings.feature:10|A notice is posted, after the suite reloaded its mappings",
+     "name": "A notice is posted, after the suite reloaded its mappings",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "http/reloaded-mappings.feature:16|The next scenario still reads the reloaded stub",
+     "name": "The next scenario still reads the reloaded stub",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "http/several-mock-servers.feature:6|The three external APIs answer, two under one mock server and one on its own",
+     "name": "The three external APIs answer, two under one mock server and one on its own",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "http/several-mock-servers.feature:14|They answer again, each mock server having already received a call",
+     "name": "They answer again, each mock server having already received a call",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "http/shared-route.feature:6|Each external API answers the token call sent under its own mount point",
+     "name": "Each external API answers the token call sent under its own mount point",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 5
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "http/several-mock-servers.feature:6|The three external APIs answer, two under one mock server and one on its own",
+           "name": "The three external APIs answer, two under one mock server and one on its own"
+          },
+          {
+           "key": "http/several-mock-servers.feature:14|They answer again, each mock server having already received a call",
+           "name": "They answer again, each mock server having already received a call"
+          },
+          {
+           "key": "http/shared-route.feature:6|Each external API answers the token call sent under its own mount point",
+           "name": "Each external API answers the token call sent under its own mount point"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 3
+          }
+         }
+        }
+       ],
+       "name": "Get a token"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.reads"
+     }
+    },
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "http/reloaded-mappings.feature:10|A notice is posted, after the suite reloaded its mappings",
+           "name": "A notice is posted, after the suite reloaded its mappings"
+          },
+          {
+           "key": "http/reloaded-mappings.feature:16|The next scenario still reads the reloaded stub",
+           "name": "The next scenario still reads the reloaded stub"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 2
+          }
+         }
+        }
+       ],
+       "name": "Post a notice"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.writes"
+     }
+    }
+   ],
+   "title": "catalog:tokens"
+  },
+  "payments:tokens": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.partner"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": 3,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": 3,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    }
+   ],
+   "links": [
+    {
+     "see": "apis",
+     "text": {
+      "key": "systems.seeApis"
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "key": "http/several-mock-servers.feature:6|The three external APIs answer, two under one mock server and one on its own",
+     "name": "The three external APIs answer, two under one mock server and one on its own",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "http/several-mock-servers.feature:14|They answer again, each mock server having already received a call",
+     "name": "They answer again, each mock server having already received a call",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
+    {
+     "key": "http/shared-route.feature:6|Each external API answers the token call sent under its own mount point",
+     "name": "Each external API answers the token call sent under its own mount point",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 3
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "http/several-mock-servers.feature:6|The three external APIs answer, two under one mock server and one on its own",
+           "name": "The three external APIs answer, two under one mock server and one on its own"
+          },
+          {
+           "key": "http/several-mock-servers.feature:14|They answer again, each mock server having already received a call",
+           "name": "They answer again, each mock server having already received a call"
+          },
+          {
+           "key": "http/shared-route.feature:6|Each external API answers the token call sent under its own mount point",
+           "name": "Each external API answers the token call sent under its own mount point"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 3
+          }
+         }
+        }
+       ],
+       "name": "Get a token"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.reads"
+     }
+    }
+   ],
+   "title": "payments:tokens"
+  },
+  "push:live": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.push"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": 1,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": 1,
+     "zero": false
+    }
+   ],
+   "links": [],
+   "scenarios": [
+    {
+     "key": "push/live-channel.feature:10|A pushed alert is read from the channel",
+     "name": "A pushed alert is read from the channel",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 1
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "push/live-channel.feature:10|A pushed alert is read from the channel",
+           "name": "A pushed alert is read from the channel"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "alert"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.messages"
+     }
+    }
+   ],
+   "title": "push:live"
+  }
+ }
+}

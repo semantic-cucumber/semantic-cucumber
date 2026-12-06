@@ -1,0 +1,3302 @@
+{
+  "project": "@demo-shop/inventory",
+  "corpus": {
+    "features": 5,
+    "scenarios": 15,
+    "actions": 4,
+    "scenariosWithoutModel": 0,
+    "inheritedScenarios": 0,
+    "unnamedActions": 0,
+    "useCases": 4
+  },
+  "systems": [
+    {
+      "name": "bus:inventory",
+      "family": "event",
+      "observed": true
+    }
+  ],
+  "actions": [
+    {
+      "name": "Read the stock of products",
+      "constant": "readStock",
+      "domain": "stock",
+      "branches": [
+        {
+          "actor": "visitor",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "200"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/stock/read-stock.feature",
+              "scenario": "A visitor reads the stock of two products",
+              "key": "stock/read-stock.feature:7|A visitor reads the stock of two products"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "visitor",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [],
+      "effects": [],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "200"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "stockDb"
+          ]
+        }
+      ],
+      "access": "public",
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/stock"
+        }
+      ]
+    },
+    {
+      "name": "Release the stock of an order",
+      "constant": "releaseStock",
+      "domain": "stock",
+      "branches": [
+        {
+          "actor": "internal service",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "403"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/stock/release-stock.feature",
+              "scenario": "A service not allowed to reserve cannot release stock either",
+              "key": "stock/release-stock.feature:15|A service not allowed to reserve cannot release stock either"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "internal service",
+          "facts": [],
+          "roles": [
+            "reserve"
+          ],
+          "rolesExplicit": true,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "204",
+            "400"
+          ],
+          "scenarios": 2,
+          "played": [
+            {
+              "feature": "features/stock/release-stock.feature",
+              "scenario": "The units of a cancelled order go back on the shelf",
+              "key": "stock/release-stock.feature:7|The units of a cancelled order go back on the shelf"
+            },
+            {
+              "feature": "features/stock/release-stock.feature",
+              "scenario": "An invalid release is refused",
+              "key": "stock/release-stock.feature:29|An invalid release is refused"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "internal service",
+          "facts": [],
+          "roles": [
+            "reserve"
+          ],
+          "rolesExplicit": true,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "401"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/stock/release-stock.feature",
+              "scenario": "A service without credentials cannot release stock",
+              "key": "stock/release-stock.feature:21|A service without credentials cannot release stock"
+            }
+          ],
+          "authentications": [
+            "no credentials"
+          ]
+        }
+      ],
+      "rights": [
+        {
+          "actor": "internal service",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [
+        {
+          "actor": "internal service",
+          "roles": [
+            "reserve"
+          ],
+          "scope": [],
+          "rolesExplicit": true,
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            {
+              "code": "204",
+              "grant": "allowed",
+              "reason": null
+            },
+            {
+              "code": "400",
+              "grant": "inconclusive",
+              "reason": null
+            },
+            {
+              "code": "401",
+              "grant": "refused",
+              "reason": "auth"
+            }
+          ],
+          "scenarios": 3
+        }
+      ],
+      "effects": [],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "204"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "badRequest",
+          "expected": false,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "400"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "401"
+          ],
+          "facts": [],
+          "authentications": [
+            "no credentials"
+          ],
+          "scenarios": 1
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "403"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "stockDb"
+          ]
+        }
+      ],
+      "access": "authenticated",
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/releases"
+        }
+      ]
+    },
+    {
+      "name": "Reserve the stock of an order",
+      "constant": "reserveStock",
+      "domain": "stock",
+      "branches": [
+        {
+          "actor": "internal service",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "403"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/stock/reservation-access.feature",
+              "scenario": "A service not allowed to reserve is refused",
+              "key": "stock/reservation-access.feature:16|A service not allowed to reserve is refused"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "internal service",
+          "facts": [],
+          "roles": [
+            "reserve"
+          ],
+          "rolesExplicit": true,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "200",
+            "400",
+            "RESERVED",
+            "SHORTAGE"
+          ],
+          "scenarios": 3,
+          "played": [
+            {
+              "feature": "features/stock/reserve-stock.feature",
+              "scenario": "Enough units are available, the order is confirmed",
+              "key": "stock/reserve-stock.feature:13|Enough units are available, the order is confirmed"
+            },
+            {
+              "feature": "features/stock/reserve-stock.feature",
+              "scenario": "Too few units are available, a shortage is announced",
+              "key": "stock/reserve-stock.feature:22|Too few units are available, a shortage is announced"
+            },
+            {
+              "feature": "features/stock/reserve-stock.feature",
+              "scenario": "An invalid reservation is refused",
+              "key": "stock/reserve-stock.feature:31|An invalid reservation is refused"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "internal service",
+          "facts": [],
+          "roles": [
+            "reserve"
+          ],
+          "rolesExplicit": true,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "401"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/stock/reservation-access.feature",
+              "scenario": "A service without credentials is not recognised",
+              "key": "stock/reservation-access.feature:7|A service without credentials is not recognised"
+            }
+          ],
+          "authentications": [
+            "no credentials"
+          ]
+        }
+      ],
+      "rights": [
+        {
+          "actor": "internal service",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [
+        {
+          "actor": "internal service",
+          "roles": [
+            "reserve"
+          ],
+          "scope": [],
+          "rolesExplicit": true,
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            {
+              "code": "200",
+              "grant": "allowed",
+              "reason": null
+            },
+            {
+              "code": "400",
+              "grant": "inconclusive",
+              "reason": null
+            },
+            {
+              "code": "401",
+              "grant": "refused",
+              "reason": "auth"
+            },
+            {
+              "code": "RESERVED",
+              "grant": "inconclusive",
+              "reason": null
+            },
+            {
+              "code": "SHORTAGE",
+              "grant": "inconclusive",
+              "reason": null
+            }
+          ],
+          "scenarios": 4
+        }
+      ],
+      "effects": [
+        {
+          "system": "bus:inventory",
+          "label": "Event",
+          "family": "event",
+          "icon": "📨",
+          "generic": true
+        }
+      ],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "200"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 2
+        },
+        {
+          "kind": "badRequest",
+          "expected": false,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "400"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "401"
+          ],
+          "facts": [],
+          "authentications": [
+            "no credentials"
+          ],
+          "scenarios": 1
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "403"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "undetermined",
+          "expected": false,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "RESERVED",
+            "SHORTAGE"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 2
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "bus:inventory",
+          "family": "event",
+          "failureTested": false,
+          "ops": [
+            "stockEvents"
+          ],
+          "role": "written"
+        },
+        {
+          "system": "db:stock",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "stockDb"
+          ]
+        }
+      ],
+      "access": "authenticated",
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/reservations"
+        }
+      ]
+    },
+    {
+      "name": "Restock a product",
+      "constant": "restock",
+      "domain": "stock",
+      "branches": [
+        {
+          "actor": "internal service",
+          "facts": [],
+          "roles": [
+            "reserve"
+          ],
+          "rolesExplicit": true,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "403"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/stock/restock.feature",
+              "scenario": "Only the warehouse restocks",
+              "key": "stock/restock.feature:30|Only the warehouse restocks"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "warehouse operator",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "200",
+            "404"
+          ],
+          "scenarios": 4,
+          "played": [
+            {
+              "feature": "features/stock/restock.feature",
+              "scenario": "Units come back to a product out of stock",
+              "key": "stock/restock.feature:9|Units come back to a product out of stock"
+            },
+            {
+              "feature": "features/stock/restock.feature",
+              "scenario": "Units added to a product still in stock are not announced",
+              "key": "stock/restock.feature:16|Units added to a product still in stock are not announced"
+            },
+            {
+              "feature": "features/stock/restock.feature",
+              "scenario": "The warehouse announces the next delivery",
+              "key": "stock/restock.feature:23|The warehouse announces the next delivery"
+            },
+            {
+              "feature": "features/stock/restock.feature",
+              "scenario": "An unknown product cannot be restocked",
+              "key": "stock/restock.feature:37|An unknown product cannot be restocked"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "internal service",
+          "grant": "refused",
+          "reason": "role"
+        },
+        {
+          "actor": "warehouse operator",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [
+        {
+          "actor": "internal service",
+          "roles": [
+            "reserve"
+          ],
+          "scope": [],
+          "rolesExplicit": true,
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            {
+              "code": "403",
+              "grant": "refused",
+              "reason": "role"
+            }
+          ],
+          "scenarios": 1
+        }
+      ],
+      "effects": [
+        {
+          "system": "bus:inventory",
+          "label": "Event",
+          "family": "event",
+          "icon": "📨",
+          "generic": true
+        }
+      ],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "200"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 3
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "403"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "404"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "bus:inventory",
+          "family": "event",
+          "failureTested": false,
+          "ops": [
+            "stockEvents"
+          ],
+          "role": "written"
+        },
+        {
+          "system": "db:stock",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "stockDb"
+          ]
+        }
+      ],
+      "access": "authenticated",
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/restocks"
+        }
+      ]
+    }
+  ],
+  "rawRequests": [],
+  "events": [],
+  "emittedEvents": [
+    "OrderConfirmed",
+    "StockShortage",
+    "StockReplenished"
+  ],
+  "synthesis": {
+    "score": {
+      "coveredCases": 10,
+      "totalCases": 13,
+      "percent": 77,
+      "actions": 4,
+      "events": 0,
+      "complete": 2,
+      "actionCases": {
+        "covered": 10,
+        "total": 13
+      },
+      "eventCases": {
+        "covered": 0,
+        "total": 0
+      },
+      "writtenCases": 10,
+      "notPlayedCases": 0,
+      "failedCases": 0
+    },
+    "onlyNominal": 1,
+    "domains": [
+      {
+        "domain": "stock",
+        "actions": 4,
+        "events": 0,
+        "coveredCases": 10,
+        "totalCases": 13,
+        "percent": 77
+      }
+    ],
+    "questions": [
+      {
+        "action": "Restock a product",
+        "kind": "case",
+        "caseKind": "unauthenticated"
+      }
+    ],
+    "nominal": {
+      "percent": 47,
+      "nominalScenarios": 7,
+      "totalScenarios": 15,
+      "dense": [
+        {
+          "action": "Restock a product",
+          "kind": "nominal",
+          "depth": 3,
+          "covered": 3,
+          "scenarios": [
+            {
+              "scenario": "Units come back to a product out of stock",
+              "feature": "features/stock/restock.feature"
+            },
+            {
+              "scenario": "Units added to a product still in stock are not announced",
+              "feature": "features/stock/restock.feature"
+            },
+            {
+              "scenario": "The warehouse announces the next delivery",
+              "feature": "features/stock/restock.feature"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "A visitor reads the stock of two products",
+      "key": "stock/read-stock.feature:7|A visitor reads the stock of two products",
+      "label": "A visitor reads the stock of two products",
+      "feature": "features/stock/read-stock.feature",
+      "domain": "stock",
+      "line": 7,
+      "actors": [
+        "visitor"
+      ],
+      "actions": [
+        "Read the stock of products"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "ops": [
+            "stockDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 7,
+      "steps": 7,
+      "gherkin": [
+        {
+          "text": "the warehouse holds 5 units of mug-blue",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockDb",
+              "family": "database"
+            }
+          ],
+          "line": 8,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "the warehouse holds no unit of mug-red, expected back on \"2026-11-02\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "the visitor reads the stock of \"mug-blue,mug-red,mug-none\"",
+          "role": "action",
+          "semantic": true,
+          "line": 10,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the visitor receives 200",
+          "role": "outcome",
+          "semantic": true,
+          "line": 11,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the visitor is shown 5 units of mug-blue",
+          "role": "outcome",
+          "semantic": true,
+          "line": 12,
+          "keyword": "And",
+          "operation": "Result"
+        },
+        {
+          "text": "the visitor is shown mug-red expected back on \"2026-11-02\"",
+          "role": "outcome",
+          "semantic": true,
+          "line": 13,
+          "keyword": "And",
+          "operation": "Result"
+        },
+        {
+          "text": "the visitor is shown nothing of mug-none",
+          "role": "outcome",
+          "semantic": true,
+          "line": 14,
+          "keyword": "And",
+          "operation": "Result"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "The units of a cancelled order go back on the shelf",
+      "key": "stock/release-stock.feature:7|The units of a cancelled order go back on the shelf",
+      "label": "The units of a cancelled order go back on the shelf",
+      "feature": "features/stock/release-stock.feature",
+      "domain": "stock",
+      "line": 7,
+      "actors": [
+        "internal service"
+      ],
+      "roles": [
+        "reserve"
+      ],
+      "actions": [
+        "Release the stock of an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "204"
+      ],
+      "inputs": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "ops": [
+            "stockDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "label": "stock.updated",
+          "key": "db:stock.stock.updated"
+        }
+      ],
+      "absences": [
+        {
+          "system": "bus:inventory",
+          "family": "event",
+          "label": "inventory announces nothing"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "an internal service is allowed to reserve stock",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorHasRoles"
+        },
+        {
+          "text": "the warehouse holds 3 units of mug-blue",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "the internal service releases 2 mug-blue of the order \"o-1\"",
+          "role": "action",
+          "semantic": true,
+          "line": 10,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the internal service receives 204",
+          "role": "outcome",
+          "semantic": true,
+          "line": 11,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the stock of mug-blue rises from 3 to 5",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:stock.stock.updated",
+              "family": "database"
+            }
+          ],
+          "line": 12,
+          "keyword": "And",
+          "operation": "Fact"
+        },
+        {
+          "text": "inventory announces nothing",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "bus:inventory",
+              "family": "event",
+              "absent": true
+            }
+          ],
+          "line": 13,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "A service not allowed to reserve cannot release stock either",
+      "key": "stock/release-stock.feature:15|A service not allowed to reserve cannot release stock either",
+      "label": "A service not allowed to reserve cannot release stock either",
+      "feature": "features/stock/release-stock.feature",
+      "domain": "stock",
+      "line": 15,
+      "actors": [
+        "internal service"
+      ],
+      "actions": [
+        "Release the stock of an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "403"
+      ],
+      "inputs": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "ops": [
+            "stockDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "label": "the stock is untouched"
+        }
+      ],
+      "semanticSteps": 4,
+      "steps": 4,
+      "gherkin": [
+        {
+          "text": "the warehouse holds 3 units of mug-blue",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockDb",
+              "family": "database"
+            }
+          ],
+          "line": 16,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "an internal service releases 2 mug-blue of the order \"o-2\"",
+          "role": "action",
+          "semantic": true,
+          "line": 17,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the internal service receives 403",
+          "role": "outcome",
+          "semantic": true,
+          "line": 18,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the stock is untouched",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:stock",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 19,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "forbidden"
+      ]
+    },
+    {
+      "scenario": "A service without credentials cannot release stock",
+      "key": "stock/release-stock.feature:21|A service without credentials cannot release stock",
+      "label": "A service without credentials cannot release stock",
+      "feature": "features/stock/release-stock.feature",
+      "domain": "stock",
+      "line": 21,
+      "actors": [
+        "internal service"
+      ],
+      "roles": [
+        "reserve"
+      ],
+      "actions": [
+        "Release the stock of an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "401"
+      ],
+      "inputs": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "ops": [
+            "stockDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "label": "the stock is untouched"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "the warehouse holds 3 units of mug-blue",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockDb",
+              "family": "database"
+            }
+          ],
+          "line": 22,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "an internal service is allowed to reserve stock",
+          "role": "context",
+          "semantic": true,
+          "line": 23,
+          "keyword": "And",
+          "operation": "ActorHasRoles"
+        },
+        {
+          "text": "the internal service presents no credentials",
+          "role": "context",
+          "semantic": true,
+          "line": 24,
+          "keyword": "And",
+          "operation": "ActorSignedOut"
+        },
+        {
+          "text": "the internal service releases 2 mug-blue of the order \"o-3\"",
+          "role": "action",
+          "semantic": true,
+          "line": 25,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the internal service receives 401",
+          "role": "outcome",
+          "semantic": true,
+          "line": 26,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the stock is untouched",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:stock",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 27,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "unauthenticated"
+      ]
+    },
+    {
+      "scenario": "An invalid release is refused",
+      "key": "stock/release-stock.feature:29|An invalid release is refused",
+      "label": "An invalid release is refused",
+      "feature": "features/stock/release-stock.feature",
+      "domain": "stock",
+      "line": 29,
+      "actors": [
+        "internal service"
+      ],
+      "roles": [
+        "reserve"
+      ],
+      "actions": [
+        "Release the stock of an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "400"
+      ],
+      "inputs": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "ops": [
+            "stockDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "label": "the stock is untouched"
+        }
+      ],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "an internal service is allowed to reserve stock",
+          "role": "context",
+          "semantic": true,
+          "line": 30,
+          "keyword": "Given",
+          "operation": "ActorHasRoles"
+        },
+        {
+          "text": "the warehouse holds 3 units of mug-blue",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockDb",
+              "family": "database"
+            }
+          ],
+          "line": 31,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "the internal service releases 0 mug-blue of the order \"o-4\"",
+          "role": "action",
+          "semantic": true,
+          "line": 32,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the internal service receives 400",
+          "role": "outcome",
+          "semantic": true,
+          "line": 33,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the stock is untouched",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:stock",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 34,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "malformed"
+      ]
+    },
+    {
+      "scenario": "A service without credentials is not recognised",
+      "key": "stock/reservation-access.feature:7|A service without credentials is not recognised",
+      "label": "A service without credentials is not recognised",
+      "feature": "features/stock/reservation-access.feature",
+      "domain": "stock",
+      "line": 7,
+      "actors": [
+        "internal service"
+      ],
+      "roles": [
+        "reserve"
+      ],
+      "actions": [
+        "Reserve the stock of an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "401"
+      ],
+      "inputs": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "ops": [
+            "stockDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "bus:inventory",
+          "family": "event",
+          "label": "inventory announces nothing"
+        },
+        {
+          "system": "db:stock",
+          "family": "database",
+          "label": "the stock is untouched"
+        }
+      ],
+      "semanticSteps": 7,
+      "steps": 7,
+      "gherkin": [
+        {
+          "text": "the warehouse holds 5 units of mug-blue",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockDb",
+              "family": "database"
+            }
+          ],
+          "line": 8,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "an internal service is allowed to reserve stock",
+          "role": "context",
+          "semantic": true,
+          "line": 9,
+          "keyword": "And",
+          "operation": "ActorHasRoles"
+        },
+        {
+          "text": "the internal service presents no credentials",
+          "role": "context",
+          "semantic": true,
+          "line": 10,
+          "keyword": "And",
+          "operation": "ActorSignedOut"
+        },
+        {
+          "text": "the internal service reserves 1 mug-blue for the order \"o-4\" of \"alice@demo-shop.test\"",
+          "role": "action",
+          "semantic": true,
+          "line": 11,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the internal service receives 401",
+          "role": "outcome",
+          "semantic": true,
+          "line": 12,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the stock is untouched",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:stock",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 13,
+          "keyword": "And",
+          "operation": "Fact"
+        },
+        {
+          "text": "inventory announces nothing",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "bus:inventory",
+              "family": "event",
+              "absent": true
+            }
+          ],
+          "line": 14,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "unauthenticated"
+      ]
+    },
+    {
+      "scenario": "A service not allowed to reserve is refused",
+      "key": "stock/reservation-access.feature:16|A service not allowed to reserve is refused",
+      "label": "A service not allowed to reserve is refused",
+      "feature": "features/stock/reservation-access.feature",
+      "domain": "stock",
+      "line": 16,
+      "actors": [
+        "internal service"
+      ],
+      "actions": [
+        "Reserve the stock of an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "403"
+      ],
+      "inputs": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "ops": [
+            "stockDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "bus:inventory",
+          "family": "event",
+          "label": "inventory announces nothing"
+        },
+        {
+          "system": "db:stock",
+          "family": "database",
+          "label": "the stock is untouched"
+        }
+      ],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "the warehouse holds 5 units of mug-blue",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockDb",
+              "family": "database"
+            }
+          ],
+          "line": 17,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "an internal service reserves 1 mug-blue for the order \"o-5\" of \"alice@demo-shop.test\"",
+          "role": "action",
+          "semantic": true,
+          "line": 18,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the internal service receives 403",
+          "role": "outcome",
+          "semantic": true,
+          "line": 19,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the stock is untouched",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:stock",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 20,
+          "keyword": "And",
+          "operation": "Fact"
+        },
+        {
+          "text": "inventory announces nothing",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "bus:inventory",
+              "family": "event",
+              "absent": true
+            }
+          ],
+          "line": 21,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "forbidden"
+      ]
+    },
+    {
+      "scenario": "Enough units are available, the order is confirmed",
+      "key": "stock/reserve-stock.feature:13|Enough units are available, the order is confirmed",
+      "label": "Enough units are available, the order is confirmed",
+      "feature": "features/stock/reserve-stock.feature",
+      "domain": "stock",
+      "line": 13,
+      "actors": [
+        "internal service"
+      ],
+      "roles": [
+        "reserve"
+      ],
+      "actions": [
+        "Reserve the stock of an order"
+      ],
+      "events": [],
+      "emittedEvents": [
+        "OrderConfirmed"
+      ],
+      "outcomes": [
+        "200",
+        "RESERVED"
+      ],
+      "inputs": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "ops": [
+            "stockDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [
+        {
+          "system": "bus:inventory",
+          "family": "event",
+          "label": "Event"
+        }
+      ],
+      "stateChanges": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "label": "stock.updated",
+          "key": "db:stock.stock.updated"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 7,
+      "steps": 7,
+      "gherkin": [
+        {
+          "text": "an internal service is allowed to reserve stock",
+          "role": "context",
+          "semantic": true,
+          "line": 10,
+          "keyword": "Given",
+          "operation": "ActorHasRoles"
+        },
+        {
+          "text": "the warehouse holds 5 units of mug-blue",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockDb",
+              "family": "database"
+            }
+          ],
+          "line": 14,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "an internal service reserves 2 mug-blue for the order \"o-1\" of \"alice@demo-shop.test\"",
+          "role": "action",
+          "semantic": true,
+          "line": 15,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the internal service receives 200",
+          "role": "outcome",
+          "semantic": true,
+          "line": 16,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the internal service is told the stock is \"RESERVED\"",
+          "role": "outcome",
+          "semantic": true,
+          "line": 17,
+          "keyword": "And",
+          "operation": "Result"
+        },
+        {
+          "text": "the stock of mug-blue drops from 5 to 3",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:stock.stock.updated",
+              "family": "database"
+            }
+          ],
+          "line": 18,
+          "keyword": "And",
+          "operation": "Fact"
+        },
+        {
+          "text": "inventory announces that the order \"o-1\" is confirmed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "bus:inventory",
+              "family": "event"
+            }
+          ],
+          "line": 19,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal",
+        "undetermined"
+      ]
+    },
+    {
+      "scenario": "Too few units are available, a shortage is announced",
+      "key": "stock/reserve-stock.feature:22|Too few units are available, a shortage is announced",
+      "label": "Too few units are available, a shortage is announced",
+      "feature": "features/stock/reserve-stock.feature",
+      "domain": "stock",
+      "line": 22,
+      "actors": [
+        "internal service"
+      ],
+      "roles": [
+        "reserve"
+      ],
+      "actions": [
+        "Reserve the stock of an order"
+      ],
+      "events": [],
+      "emittedEvents": [
+        "StockShortage"
+      ],
+      "outcomes": [
+        "200",
+        "SHORTAGE"
+      ],
+      "inputs": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "ops": [
+            "stockDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [
+        {
+          "system": "bus:inventory",
+          "family": "event",
+          "label": "Event"
+        }
+      ],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "label": "the stock is untouched"
+        }
+      ],
+      "semanticSteps": 7,
+      "steps": 7,
+      "gherkin": [
+        {
+          "text": "an internal service is allowed to reserve stock",
+          "role": "context",
+          "semantic": true,
+          "line": 10,
+          "keyword": "Given",
+          "operation": "ActorHasRoles"
+        },
+        {
+          "text": "the warehouse holds 1 unit of mug-red",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockDb",
+              "family": "database"
+            }
+          ],
+          "line": 23,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "an internal service reserves 3 mug-red for the order \"o-2\" of \"bob@demo-shop.test\"",
+          "role": "action",
+          "semantic": true,
+          "line": 24,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the internal service receives 200",
+          "role": "outcome",
+          "semantic": true,
+          "line": 25,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the internal service is told the stock is \"SHORTAGE\"",
+          "role": "outcome",
+          "semantic": true,
+          "line": 26,
+          "keyword": "And",
+          "operation": "Result"
+        },
+        {
+          "text": "the stock is untouched",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:stock",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 27,
+          "keyword": "And",
+          "operation": "Fact"
+        },
+        {
+          "text": "inventory announces a shortage for the order \"o-2\": 3 requested, 1 available",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "bus:inventory",
+              "family": "event"
+            }
+          ],
+          "line": 28,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal",
+        "undetermined"
+      ]
+    },
+    {
+      "scenario": "An invalid reservation is refused",
+      "key": "stock/reserve-stock.feature:31|An invalid reservation is refused",
+      "label": "An invalid reservation is refused",
+      "feature": "features/stock/reserve-stock.feature",
+      "domain": "stock",
+      "line": 31,
+      "actors": [
+        "internal service"
+      ],
+      "roles": [
+        "reserve"
+      ],
+      "actions": [
+        "Reserve the stock of an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "400"
+      ],
+      "inputs": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "ops": [
+            "stockDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "bus:inventory",
+          "family": "event",
+          "label": "inventory announces nothing"
+        },
+        {
+          "system": "db:stock",
+          "family": "database",
+          "label": "the stock is untouched"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "an internal service is allowed to reserve stock",
+          "role": "context",
+          "semantic": true,
+          "line": 10,
+          "keyword": "Given",
+          "operation": "ActorHasRoles"
+        },
+        {
+          "text": "the warehouse holds 5 units of mug-blue",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockDb",
+              "family": "database"
+            }
+          ],
+          "line": 32,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "an internal service reserves 0 mug-blue for the order \"o-3\" of \"alice@demo-shop.test\"",
+          "role": "action",
+          "semantic": true,
+          "line": 33,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the internal service receives 400",
+          "role": "outcome",
+          "semantic": true,
+          "line": 34,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the stock is untouched",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:stock",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 35,
+          "keyword": "And",
+          "operation": "Fact"
+        },
+        {
+          "text": "inventory announces nothing",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "bus:inventory",
+              "family": "event",
+              "absent": true
+            }
+          ],
+          "line": 36,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "malformed"
+      ]
+    },
+    {
+      "scenario": "Units come back to a product out of stock",
+      "key": "stock/restock.feature:9|Units come back to a product out of stock",
+      "label": "Units come back to a product out of stock",
+      "feature": "features/stock/restock.feature",
+      "domain": "stock",
+      "line": 9,
+      "actors": [
+        "warehouse operator"
+      ],
+      "actions": [
+        "Restock a product"
+      ],
+      "events": [],
+      "emittedEvents": [
+        "StockReplenished"
+      ],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "ops": [
+            "stockDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [
+        {
+          "system": "bus:inventory",
+          "family": "event",
+          "label": "Event"
+        }
+      ],
+      "stateChanges": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "label": "stock.updated",
+          "key": "db:stock.stock.updated"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Will is a warehouse operator",
+          "role": "context",
+          "semantic": true,
+          "line": 7,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "the warehouse holds no unit of mug-red, expected back on \"2026-11-02\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockDb",
+              "family": "database"
+            }
+          ],
+          "line": 10,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "Will takes delivery of 5 mug-red",
+          "role": "action",
+          "semantic": true,
+          "line": 11,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Will receives 200",
+          "role": "outcome",
+          "semantic": true,
+          "line": 12,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the stock of mug-red rises from 0 to 5, no delivery expected any more",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:stock.stock.updated",
+              "family": "database"
+            }
+          ],
+          "line": 13,
+          "keyword": "And",
+          "operation": "Fact"
+        },
+        {
+          "text": "inventory announces that mug-red is back in stock with 5 units",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "bus:inventory",
+              "family": "event"
+            }
+          ],
+          "line": 14,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "Units added to a product still in stock are not announced",
+      "key": "stock/restock.feature:16|Units added to a product still in stock are not announced",
+      "label": "Units added to a product still in stock are not announced",
+      "feature": "features/stock/restock.feature",
+      "domain": "stock",
+      "line": 16,
+      "actors": [
+        "warehouse operator"
+      ],
+      "actions": [
+        "Restock a product"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "ops": [
+            "stockDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "label": "stock.updated",
+          "key": "db:stock.stock.updated"
+        }
+      ],
+      "absences": [
+        {
+          "system": "bus:inventory",
+          "family": "event",
+          "label": "inventory announces nothing"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Will is a warehouse operator",
+          "role": "context",
+          "semantic": true,
+          "line": 7,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "the warehouse holds 2 units of mug-blue",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockDb",
+              "family": "database"
+            }
+          ],
+          "line": 17,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "Will takes delivery of 3 mug-blue",
+          "role": "action",
+          "semantic": true,
+          "line": 18,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Will receives 200",
+          "role": "outcome",
+          "semantic": true,
+          "line": 19,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the stock of mug-blue rises from 2 to 5, no delivery expected any more",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:stock.stock.updated",
+              "family": "database"
+            }
+          ],
+          "line": 20,
+          "keyword": "And",
+          "operation": "Fact"
+        },
+        {
+          "text": "inventory announces nothing",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "bus:inventory",
+              "family": "event",
+              "absent": true
+            }
+          ],
+          "line": 21,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "The warehouse announces the next delivery",
+      "key": "stock/restock.feature:23|The warehouse announces the next delivery",
+      "label": "The warehouse announces the next delivery",
+      "feature": "features/stock/restock.feature",
+      "domain": "stock",
+      "line": 23,
+      "actors": [
+        "warehouse operator"
+      ],
+      "actions": [
+        "Restock a product"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "ops": [
+            "stockDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "label": "stock.updated",
+          "key": "db:stock.stock.updated"
+        }
+      ],
+      "absences": [
+        {
+          "system": "bus:inventory",
+          "family": "event",
+          "label": "inventory announces nothing"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Will is a warehouse operator",
+          "role": "context",
+          "semantic": true,
+          "line": 7,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "the warehouse holds 0 units of mug-red",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockDb",
+              "family": "database"
+            }
+          ],
+          "line": 24,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "Will announces mug-red back on \"2026-11-02\"",
+          "role": "action",
+          "semantic": true,
+          "line": 25,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Will receives 200",
+          "role": "outcome",
+          "semantic": true,
+          "line": 26,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the next delivery of mug-red is expected on \"2026-11-02\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:stock.stock.updated",
+              "family": "database"
+            }
+          ],
+          "line": 27,
+          "keyword": "And",
+          "operation": "Fact"
+        },
+        {
+          "text": "inventory announces nothing",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "bus:inventory",
+              "family": "event",
+              "absent": true
+            }
+          ],
+          "line": 28,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "Only the warehouse restocks",
+      "key": "stock/restock.feature:30|Only the warehouse restocks",
+      "label": "Only the warehouse restocks",
+      "feature": "features/stock/restock.feature",
+      "domain": "stock",
+      "line": 30,
+      "actors": [
+        "internal service",
+        "warehouse operator"
+      ],
+      "roles": [
+        "reserve"
+      ],
+      "actions": [
+        "Restock a product"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "403"
+      ],
+      "inputs": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "ops": [
+            "stockDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "label": "the stock is untouched"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Will is a warehouse operator",
+          "role": "context",
+          "semantic": true,
+          "line": 7,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "the warehouse holds 0 units of mug-red",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "stockDb",
+              "family": "database"
+            }
+          ],
+          "line": 31,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "an internal service is allowed to reserve stock",
+          "role": "context",
+          "semantic": true,
+          "line": 32,
+          "keyword": "And",
+          "operation": "ActorHasRoles"
+        },
+        {
+          "text": "the internal service takes delivery of 5 mug-red",
+          "role": "action",
+          "semantic": true,
+          "line": 33,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the internal service receives 403",
+          "role": "outcome",
+          "semantic": true,
+          "line": 34,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the stock is untouched",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:stock",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 35,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "forbidden"
+      ]
+    },
+    {
+      "scenario": "An unknown product cannot be restocked",
+      "key": "stock/restock.feature:37|An unknown product cannot be restocked",
+      "label": "An unknown product cannot be restocked",
+      "feature": "features/stock/restock.feature",
+      "domain": "stock",
+      "line": 37,
+      "actors": [
+        "warehouse operator"
+      ],
+      "actions": [
+        "Restock a product"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "404"
+      ],
+      "inputs": [],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:stock",
+          "family": "database",
+          "label": "the stock is untouched"
+        }
+      ],
+      "semanticSteps": 4,
+      "steps": 4,
+      "gherkin": [
+        {
+          "text": "Will is a warehouse operator",
+          "role": "context",
+          "semantic": true,
+          "line": 7,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Will takes delivery of 5 mug-none",
+          "role": "action",
+          "semantic": true,
+          "line": 38,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Will receives 404",
+          "role": "outcome",
+          "semantic": true,
+          "line": 39,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the stock is untouched",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:stock",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 40,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "notFound"
+      ]
+    }
+  ],
+  "actorKinds": {
+    "internal service": "service",
+    "warehouse operator": "human",
+    "visitor": "anonymous"
+  },
+  "http": {
+    "total": 4,
+    "covered": 4,
+    "written": 4,
+    "percent": 100,
+    "excluded": 0,
+    "untested": [],
+    "routes": [
+      {
+        "method": "POST",
+        "path": "/reservations",
+        "tag": "inventory"
+      },
+      {
+        "method": "POST",
+        "path": "/releases",
+        "tag": "inventory"
+      },
+      {
+        "method": "GET",
+        "path": "/stock",
+        "tag": "inventory"
+      },
+      {
+        "method": "POST",
+        "path": "/restocks",
+        "tag": "inventory"
+      }
+    ],
+    "orphans": [],
+    "actionsWithoutRoute": 0,
+    "calls": {
+      "called": [],
+      "neverCalled": []
+    }
+  },
+  "domainCoverage": {
+    "perDomain": [],
+    "untestedApi": [],
+    "untestedInTestedDomains": [],
+    "unclaimedTags": [
+      "inventory"
+    ],
+    "suggestions": [
+      {
+        "domain": "stock",
+        "tags": [
+          "inventory"
+        ]
+      }
+    ]
+  },
+  "quality": {
+    "percent": 100,
+    "scenarios": 15,
+    "withoutModel": 0,
+    "byDomain": [
+      {
+        "domain": "stock",
+        "percent": 100,
+        "scenarios": 15
+      }
+    ]
+  },
+  "apis": [],
+  "execution": {
+    "summary": {
+      "passed": 15,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 0,
+      "other": 0,
+      "total": 15,
+      "variants": 0,
+      "durationMs": 364.426993,
+      "endedAt": 1793057962548,
+      "scenarios": {
+        "passed": 15,
+        "failed": 0,
+        "other": 0,
+        "total": 15
+      }
+    },
+    "byScenario": {
+      "stock/read-stock.feature:7|A visitor reads the stock of two products": {
+        "status": "passed",
+        "durationMs": 133.494916,
+        "traceId": "f6dcae7e8b262795f6ddb90ac6014cc8",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:stock.stock / db:stock.stock.created",
+            "systemKey": "db:stock.stock",
+            "change": {
+              "kind": "entries",
+              "count": 2
+            },
+            "samples": [
+              "{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}",
+              "{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":\"2026-11-02\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/stock",
+            "response": "{\"status\":200,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:39:22 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":[{\"sku\":\"mug-blue\",\"available\":5},{\"sku\":\"mug-red\",\"available\":0,\"expectedBack\":\"2026-11-02\"}]}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "GET",
+            "path": "/stock"
+          }
+        ]
+      },
+      "stock/release-stock.feature:7|The units of a cancelled order go back on the shelf": {
+        "status": "passed",
+        "durationMs": 17.137214999999998,
+        "traceId": "4fcaab4a1e91378d94bba812213d3524",
+        "outboundCalls": [],
+        "observedEffects": [
+          {
+            "system": "db:stock.stock.updated",
+            "systemKey": "db:stock.stock.updated",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"before\":{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null},\"after\":{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:stock.stock / db:stock.stock.created",
+            "systemKey": "db:stock.stock",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/releases",
+            "request": "{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":2}",
+            "response": "{\"status\":204,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:39:22 GMT\",\"keep-alive\":\"timeout=5\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/releases"
+          }
+        ]
+      },
+      "stock/release-stock.feature:15|A service not allowed to reserve cannot release stock either": {
+        "status": "passed",
+        "durationMs": 17.432637000000003,
+        "traceId": "316272bb26d3cebed3af01a54a9bd281",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:stock.stock / db:stock.stock.created",
+            "systemKey": "db:stock.stock",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/releases",
+            "request": "{\"orderId\":\"o-2\",\"sku\":\"mug-blue\",\"quantity\":2}",
+            "response": "{\"status\":403,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:39:22 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"The right \\\"reserve\\\" is required.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/releases"
+          }
+        ]
+      },
+      "stock/release-stock.feature:21|A service without credentials cannot release stock": {
+        "status": "passed",
+        "durationMs": 14.116631,
+        "traceId": "0648e1ce479f123c642524e84eb33998",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:stock.stock / db:stock.stock.created",
+            "systemKey": "db:stock.stock",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/releases",
+            "request": "{\"orderId\":\"o-3\",\"sku\":\"mug-blue\",\"quantity\":2}",
+            "response": "{\"status\":401,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:39:22 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"An internal service token is required.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/releases"
+          }
+        ]
+      },
+      "stock/release-stock.feature:29|An invalid release is refused": {
+        "status": "passed",
+        "durationMs": 12.367935000000001,
+        "traceId": "33200b73a504a21065441cfb87b832d2",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:stock.stock / db:stock.stock.created",
+            "systemKey": "db:stock.stock",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/releases",
+            "request": "{\"orderId\":\"o-4\",\"sku\":\"mug-blue\",\"quantity\":0}",
+            "response": "{\"status\":400,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:39:22 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"quantity must be a positive integer.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/releases"
+          }
+        ]
+      },
+      "stock/reservation-access.feature:7|A service without credentials is not recognised": {
+        "status": "passed",
+        "durationMs": 11.584293,
+        "traceId": "05a377e324db8a0434359ee25883c1c3",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:stock.stock / db:stock.stock.created",
+            "systemKey": "db:stock.stock",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/reservations",
+            "request": "{\"orderId\":\"o-4\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}",
+            "response": "{\"status\":401,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:39:22 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"An internal service token is required.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/reservations"
+          }
+        ]
+      },
+      "stock/reservation-access.feature:16|A service not allowed to reserve is refused": {
+        "status": "passed",
+        "durationMs": 13.253792999999998,
+        "traceId": "8427db2c6d8d751ca11bcb148bef95a3",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:stock.stock / db:stock.stock.created",
+            "systemKey": "db:stock.stock",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/reservations",
+            "request": "{\"orderId\":\"o-5\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}",
+            "response": "{\"status\":403,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:39:22 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"The right \\\"reserve\\\" is required.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/reservations"
+          }
+        ]
+      },
+      "stock/reserve-stock.feature:13|Enough units are available, the order is confirmed": {
+        "status": "passed",
+        "durationMs": 33.687464,
+        "traceId": "e4057bc32853e562158a13f8bf9ee3cf",
+        "outboundCalls": [],
+        "observedEffects": [
+          {
+            "system": "db:stock.stock.updated",
+            "systemKey": "db:stock.stock.updated",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"before\":{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null},\"after\":{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}}"
+            ]
+          },
+          {
+            "system": "bus:inventory",
+            "systemKey": "bus:inventory",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2}}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:stock.stock / db:stock.stock.created",
+            "systemKey": "db:stock.stock",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/reservations",
+            "request": "{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2}",
+            "response": "{\"status\":200,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:39:22 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"outcome\":\"RESERVED\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/reservations"
+          }
+        ]
+      },
+      "stock/reserve-stock.feature:22|Too few units are available, a shortage is announced": {
+        "status": "passed",
+        "durationMs": 26.137680000000003,
+        "traceId": "8c3f00347372effd854b3da7be4cc74b",
+        "outboundCalls": [],
+        "observedEffects": [
+          {
+            "system": "bus:inventory",
+            "systemKey": "bus:inventory",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"type\":\"StockShortage\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-red\",\"requested\":3,\"available\":1}}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:stock.stock / db:stock.stock.created",
+            "systemKey": "db:stock.stock",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"sku\":\"mug-red\",\"available\":1,\"expected_back\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/reservations",
+            "request": "{\"orderId\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-red\",\"quantity\":3}",
+            "response": "{\"status\":200,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:39:22 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"outcome\":\"SHORTAGE\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/reservations"
+          }
+        ]
+      },
+      "stock/reserve-stock.feature:31|An invalid reservation is refused": {
+        "status": "passed",
+        "durationMs": 14.827383999999999,
+        "traceId": "20770aa2ae563619c5fdc370c2ddbbc4",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:stock.stock / db:stock.stock.created",
+            "systemKey": "db:stock.stock",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/reservations",
+            "request": "{\"orderId\":\"o-3\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":0}",
+            "response": "{\"status\":400,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:39:22 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"quantity must be a positive integer.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/reservations"
+          }
+        ]
+      },
+      "stock/restock.feature:9|Units come back to a product out of stock": {
+        "status": "passed",
+        "durationMs": 19.717381,
+        "traceId": "c3697c486acfbf3f7186c8ab7237fa60",
+        "outboundCalls": [],
+        "observedEffects": [
+          {
+            "system": "db:stock.stock.updated",
+            "systemKey": "db:stock.stock.updated",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"before\":{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":\"2026-11-02\"},\"after\":{\"sku\":\"mug-red\",\"available\":5,\"expected_back\":null}}"
+            ]
+          },
+          {
+            "system": "bus:inventory",
+            "systemKey": "bus:inventory",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"type\":\"StockReplenished\",\"payload\":{\"sku\":\"mug-red\",\"available\":5}}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:stock.stock / db:stock.stock.created",
+            "systemKey": "db:stock.stock",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":\"2026-11-02\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/restocks",
+            "request": "{\"sku\":\"mug-red\",\"quantity\":5}",
+            "response": "{\"status\":200,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:39:22 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"sku\":\"mug-red\",\"available\":5}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/restocks"
+          }
+        ]
+      },
+      "stock/restock.feature:16|Units added to a product still in stock are not announced": {
+        "status": "passed",
+        "durationMs": 15.213007000000001,
+        "traceId": "47383edf7b117e08fe0460493b00df5f",
+        "outboundCalls": [],
+        "observedEffects": [
+          {
+            "system": "db:stock.stock.updated",
+            "systemKey": "db:stock.stock.updated",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"before\":{\"sku\":\"mug-blue\",\"available\":2,\"expected_back\":null},\"after\":{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:stock.stock / db:stock.stock.created",
+            "systemKey": "db:stock.stock",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"sku\":\"mug-blue\",\"available\":2,\"expected_back\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/restocks",
+            "request": "{\"sku\":\"mug-blue\",\"quantity\":3}",
+            "response": "{\"status\":200,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:39:22 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"sku\":\"mug-blue\",\"available\":5}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/restocks"
+          }
+        ]
+      },
+      "stock/restock.feature:23|The warehouse announces the next delivery": {
+        "status": "passed",
+        "durationMs": 12.773005000000003,
+        "traceId": "f079a0e5c3b76d5ade22c9f7b6a36dbd",
+        "outboundCalls": [],
+        "observedEffects": [
+          {
+            "system": "db:stock.stock.updated",
+            "systemKey": "db:stock.stock.updated",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"before\":{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":null},\"after\":{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":\"2026-11-02\"}}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:stock.stock / db:stock.stock.created",
+            "systemKey": "db:stock.stock",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/restocks",
+            "request": "{\"sku\":\"mug-red\",\"expectedBack\":\"2026-11-02\"}",
+            "response": "{\"status\":200,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:39:22 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"sku\":\"mug-red\",\"available\":0,\"expectedBack\":\"2026-11-02\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/restocks"
+          }
+        ]
+      },
+      "stock/restock.feature:30|Only the warehouse restocks": {
+        "status": "passed",
+        "durationMs": 11.530217,
+        "traceId": "fd964b329ebc75ba23dae82740e32003",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:stock.stock / db:stock.stock.created",
+            "systemKey": "db:stock.stock",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/restocks",
+            "request": "{\"sku\":\"mug-red\",\"quantity\":5}",
+            "response": "{\"status\":403,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:39:22 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"Only the warehouse restocks.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/restocks"
+          }
+        ]
+      },
+      "stock/restock.feature:37|An unknown product cannot be restocked": {
+        "status": "passed",
+        "durationMs": 11.153435,
+        "traceId": "021091340d1e03f8328736494903d642",
+        "outboundCalls": [],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/restocks",
+            "request": "{\"sku\":\"mug-none\",\"quantity\":5}",
+            "response": "{\"status\":404,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:39:22 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"No product mug-none in stock.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/restocks"
+          }
+        ]
+      }
+    },
+    "stacks": [
+      "mysql + kafka"
+    ]
+  },
+  "incompleteness": {
+    "measuredWithRun": true,
+    "total": 15,
+    "complete": 15,
+    "semantic": 15,
+    "counts": {
+      "noUseCase": 0,
+      "classicGiven": 0,
+      "classicThen": 0,
+      "undefinedStep": 0,
+      "unattributedEffect": 0,
+      "unassertedEffect": 0,
+      "uncalledMock": 0,
+      "missedOutage": 0
+    },
+    "scenarios": []
+  },
+  "ways": [],
+  "scopeFindings": [],
+  "git": null,
+  "featureDomains": {
+    "flat": false,
+    "names": [
+      "stock"
+    ],
+    "orphans": []
+  },
+  "ambiguousWrites": 0,
+  "pages": [],
+  "actionCoverage": null
+}

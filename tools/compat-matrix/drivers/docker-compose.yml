@@ -1,0 +1,88 @@
+# The engines the driver cells check the installed library against (050). Ports shifted from the bench's,
+# so that both can run; nothing bind-mounted, Docker Desktop being denied ~/Documents at times.
+name: semantic-cucumber-compat
+
+x-healthcheck-timing: &healthcheck-timing
+  interval: 2s
+  timeout: 5s
+  retries: 60
+
+services:
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: compat
+      MYSQL_DATABASE: compat
+    ports: ["3317:3306"]
+    healthcheck:
+      # Over TCP: the entrypoint's temporary server answers on the socket before the real one listens.
+      test: ["CMD", "mysql", "-h", "127.0.0.1", "-uroot", "-pcompat", "-e", "SELECT 1"]
+      <<: *healthcheck-timing
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: compat
+      POSTGRES_PASSWORD: compat
+      POSTGRES_DB: compat
+    ports: ["5443:5432"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "compat"]
+      <<: *healthcheck-timing
+
+  mongo:
+    image: mongo:7
+    ports: ["27027:27017"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 })"]
+      <<: *healthcheck-timing
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6390:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      <<: *healthcheck-timing
+
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9105
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:9105
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    ports: ["9105:9105"]
+    healthcheck:
+      test: ["CMD", "/opt/kafka/bin/kafka-topics.sh", "--bootstrap-server", "localhost:9092", "--list"]
+      <<: *healthcheck-timing
+
+  # The bus contract's topics exist before it subscribes: a consumer racing auto-creation misses the first event.
+  kafka-init:
+    image: apache/kafka:3.9.1
+    depends_on:
+      kafka: { condition: service_healthy }
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        for topic in contract.first contract.second; do
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server=kafka:9092 --create --if-not-exists
+        --topic=$$topic --partitions=1 --replication-factor=1 || exit 1;
+        done
+
+  rabbitmq:
+    image: rabbitmq:4-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: compat
+      RABBITMQ_DEFAULT_PASS: compat
+    ports: ["5683:5672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      <<: *healthcheck-timing

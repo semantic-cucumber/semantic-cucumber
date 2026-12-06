@@ -1,0 +1,716 @@
+{
+ "draftKeys": [],
+ "screen": {
+  "actions": {
+   "cards": [],
+   "count": null,
+   "more": {
+    "body": {
+     "key": "front.actions.how"
+    },
+    "summary": {
+     "key": "front.more.howMeasured"
+    }
+   },
+   "none": {
+    "key": "front.actions.none"
+   },
+   "notes": [
+    {
+     "key": "front.actions.unmeasured",
+     "params": {
+      "count": 23
+     }
+    }
+   ],
+   "seeAll": null,
+   "sub": {
+    "key": "front.actions.sub"
+   },
+   "title": {
+    "key": "front.actions.title"
+   }
+  },
+  "gauges": [
+   {
+    "breakdown": null,
+    "explanation": {
+     "key": "front.health.scenariosGreenExplained"
+    },
+    "fraction": {
+     "key": "front.health.scenariosFraction",
+     "params": {
+      "count": 23,
+      "done": 23
+     }
+    },
+    "go": null,
+    "label": {
+     "key": "front.health.scenariosGreen"
+    },
+    "none": null,
+    "percent": 100,
+    "section": null,
+    "tier": "high"
+   },
+   {
+    "breakdown": null,
+    "explanation": {
+     "key": "front.health.useCaseCasesExplained"
+    },
+    "fraction": {
+     "key": "front.health.casesFraction",
+     "params": {
+      "count": 6,
+      "done": 5
+     }
+    },
+    "go": null,
+    "label": {
+     "key": "front.health.useCaseCases"
+    },
+    "none": null,
+    "percent": 83.3,
+    "section": null,
+    "tier": "high"
+   },
+   {
+    "breakdown": null,
+    "explanation": {
+     "key": "front.health.rightsTestedExplained"
+    },
+    "fraction": {
+     "key": "front.health.casesFraction",
+     "params": {
+      "count": 15,
+      "done": 0
+     }
+    },
+    "go": {
+     "key": "front.health.rightsGo"
+    },
+    "label": {
+     "key": "front.health.rightsTested"
+    },
+    "none": null,
+    "percent": 0,
+    "section": "fhRights",
+    "tier": "low"
+   }
+  ],
+  "head": {
+   "inventory": {
+    "as": "dots",
+    "list": [
+     {
+      "key": "front.health.pages",
+      "params": {
+       "count": 14
+      }
+     },
+     {
+      "key": "front.health.elements",
+      "params": {
+       "count": 42
+      }
+     },
+     {
+      "key": "front.elements.shared",
+      "params": {
+       "count": 4
+      }
+     }
+    ]
+   },
+   "title": "@examples/technical-bench-browser"
+  },
+  "held": [
+   {
+    "key": "front.check.accessContradictions.held"
+   }
+  ],
+  "inventory": null,
+  "rights": {
+   "footer": {
+    "counts": [
+     "0/14",
+     "0/14"
+    ],
+    "hint": {
+     "key": "front.rights.pagesTestedHint"
+    },
+    "label": {
+     "key": "front.rights.pagesTested"
+    }
+   },
+   "groups": [
+    {
+     "columns": [],
+     "hint": {
+      "key": "front.rights.anonymousHint"
+     },
+     "label": {
+      "key": "front.rights.anonymous"
+     },
+     "split": false
+    },
+    {
+     "columns": [],
+     "hint": null,
+     "label": "Member",
+     "split": false
+    }
+   ],
+   "more": {
+    "body": {
+     "key": "front.rights.how"
+    },
+    "summary": {
+     "key": "front.more.howToRead"
+    }
+   },
+   "reserve": {
+    "key": "front.actions.unmeasured",
+    "params": {
+     "count": 23
+    }
+   },
+   "sections": [
+    {
+     "kind": "public",
+     "rows": [
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "A page that writes after it loaded",
+       "route": "/late"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "Checking a postcode",
+       "route": "/postcode"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "Notes saved by a classic form",
+       "route": "/notes"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The board",
+       "route": "/board"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The front desk",
+       "route": "/front-desk"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The newsletter",
+       "route": "/newsletter"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The orders to cancel or to archive",
+       "route": "/order-list"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The photo of the day",
+       "route": "/photos"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The price of the day",
+       "route": "/price"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "Two dialogs to confirm",
+       "route": "/dialogs"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "What the browser kept",
+       "route": "/kept"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "What the page reads of its browser",
+       "route": "/conditions"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "Who is signed in",
+       "route": "/app"
+      }
+     ],
+     "title": {
+      "key": "front.section.public.title"
+     }
+    },
+    {
+     "kind": "protected",
+     "rows": [
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapReserved"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The archived notes",
+       "route": "/archive"
+      }
+     ],
+     "title": {
+      "key": "front.section.protected.title"
+     }
+    }
+   ],
+   "sub": {
+    "key": "front.rights.sub"
+   },
+   "title": {
+    "key": "front.rights.title"
+   }
+  },
+  "todo": {
+   "cards": [
+    {
+     "defect": false,
+     "key": "unvisited-pages",
+     "missing": 14,
+     "sentence": {
+      "key": "guide.unvisitedPages.sentence",
+      "params": {
+       "codes": "",
+       "count": 14
+      }
+     },
+     "title": {
+      "key": "front.check.unvisitedPages.title"
+     },
+     "unit": {
+      "key": "guide.unvisitedPages.unit",
+      "params": {
+       "count": 14
+      }
+     }
+    },
+    {
+     "defect": false,
+     "key": "access-pages",
+     "missing": 2,
+     "sentence": {
+      "key": "guide.accessPages.sentence",
+      "params": {
+       "codes": "401, 404",
+       "count": 2
+      }
+     },
+     "title": {
+      "key": "front.check.accessPages.title"
+     },
+     "unit": {
+      "key": "guide.accessPages.unit",
+      "params": {
+       "count": 2
+      }
+     }
+    },
+    {
+     "defect": true,
+     "key": "anonymous-admitted",
+     "missing": 1,
+     "sentence": {
+      "key": "guide.anonymousAdmitted.sentence",
+      "params": {
+       "codes": "",
+       "count": 1
+      }
+     },
+     "title": {
+      "key": "front.check.anonymousAdmitted.title"
+     },
+     "unit": {
+      "key": "guide.anonymousAdmitted.unit",
+      "params": {
+       "count": 1
+      }
+     }
+    },
+    {
+     "defect": false,
+     "key": "reserved-rights",
+     "missing": 1,
+     "sentence": {
+      "key": "guide.reservedRights.sentence",
+      "params": {
+       "codes": "",
+       "count": 1
+      }
+     },
+     "title": {
+      "key": "front.check.reservedRights.title"
+     },
+     "unit": {
+      "key": "guide.reservedRights.unit",
+      "params": {
+       "count": 1
+      }
+     }
+    },
+    {
+     "defect": false,
+     "key": "anonymous-access",
+     "missing": 14,
+     "sentence": {
+      "key": "guide.anonymousAccess.sentence",
+      "params": {
+       "codes": "",
+       "count": 14
+      }
+     },
+     "title": {
+      "key": "front.check.anonymousAccess.title"
+     },
+     "unit": {
+      "key": "guide.anonymousAccess.unit",
+      "params": {
+       "count": 14
+      }
+     }
+    }
+   ],
+   "count": {
+    "key": "cta.count",
+    "params": {
+     "count": 5
+    }
+   },
+   "title": {
+    "key": "cta.title"
+   }
+  },
+  "ways": null
+ },
+ "unvisitedPage": "/archive"
+}

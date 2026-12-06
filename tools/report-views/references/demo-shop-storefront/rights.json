@@ -1,0 +1,656 @@
+{
+ "blind": false,
+ "details": [
+  {
+   "actor": "customer",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Add an address",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Close the account",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Make an address the default",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Sign out",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 4,
+     "label": "Account"
+    },
+    {
+     "actions": [
+      {
+       "action": "Add a product to the cart",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Increase the quantity of a line",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Put a line set aside back in the cart",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Remove a line from the cart",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Set a line aside for later",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 5,
+     "label": "Cart"
+    },
+    {
+     "actions": [
+      {
+       "action": "Ask to be told when a product is back",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Post a review of a product",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 2,
+     "label": "Catalog"
+    },
+    {
+     "actions": [
+      {
+       "action": "Change the price of a product",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Put a new product on sale",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Record a new product as a draft",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Take a product off sale",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 4,
+     "label": "Catalog management"
+    },
+    {
+     "actions": [
+      {
+       "action": "Cancel an order",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Hide an order from the history",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Place the order in the cart",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 3,
+     "label": "Orders"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Customer"
+    }
+   }
+  },
+  {
+   "actor": "visitor",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Sign in",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 1,
+     "label": "Account"
+    },
+    {
+     "actions": [
+      {
+       "action": "Add a product to the cart",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 1,
+     "label": "Cart"
+    },
+    {
+     "actions": [
+      {
+       "action": "Ask to be told when a product is back",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Cancel a stock alert",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 2,
+     "label": "Catalog"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Visitor"
+    }
+   }
+  }
+ ],
+ "grids": [
+  {
+   "actors": [
+    {
+     "actor": "customer",
+     "name": "Customer"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Account",
+     "rows": [
+      {
+       "action": "Add an address",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Close the account",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Make an address the default",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Sign out",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Cart",
+     "rows": [
+      {
+       "action": "Add a product to the cart",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Increase the quantity of a line",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Put a line set aside back in the cart",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Remove a line from the cart",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Set a line aside for later",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Catalog",
+     "rows": [
+      {
+       "action": "Ask to be told when a product is back",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Post a review of a product",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Catalog management",
+     "rows": [
+      {
+       "action": "Change the price of a product",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Put a new product on sale",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Record a new product as a draft",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Take a product off sale",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          },
+          {
+           "key": "rights.refusedElsewhere.bare",
+           "params": {
+            "code": "403"
+           }
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Orders",
+     "rows": [
+      {
+       "action": "Cancel an order",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Hide an order from the history",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Place the order in the cart",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "customer",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.human"
+   },
+   "kind": "human"
+  },
+  {
+   "actors": [
+    {
+     "actor": "visitor",
+     "name": "Visitor"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Account",
+     "rows": [
+      {
+       "action": "Sign in",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.allowed"
+          },
+          {
+           "key": "rights.refusedElsewhere.bare",
+           "params": {
+            "code": "401"
+           }
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Cart",
+     "rows": [
+      {
+       "action": "Add a product to the cart",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Catalog",
+     "rows": [
+      {
+       "action": "Ask to be told when a product is back",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Cancel a stock alert",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.anonymous"
+   },
+   "kind": "anonymous"
+  }
+ ],
+ "segments": [
+  {
+   "cards": [
+    {
+     "actor": "customer",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 18
+      }
+     },
+     "name": "Customer",
+     "nature": {
+      "key": "actorKind.human"
+     }
+    },
+    {
+     "actor": "visitor",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 4
+      }
+     },
+     "name": "Visitor",
+     "nature": {
+      "key": "actorKind.anonymous"
+     }
+    }
+   ],
+   "icon": "person",
+   "label": {
+    "key": "explore.segment.people"
+   },
+   "segment": "human"
+  }
+ ]
+}

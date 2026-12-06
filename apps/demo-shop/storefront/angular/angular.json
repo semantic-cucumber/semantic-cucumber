@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../../node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "storefront": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist",
+            "index": "src/index.html",
+            "main": "src/main.ts",
+            "polyfills": ["zone.js"],
+            "tsConfig": "tsconfig.json",
+            "styles": ["../common/styles.css"],
+            "assets": [{ "glob": "**/*", "input": "../common/public", "output": "/" }]
+          },
+          "configurations": {
+            "demo": { "fileReplacements": [{ "replace": "src/demo-mode.ts", "with": "src/demo-mode.demo.ts" }] }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "buildTarget": "storefront:build",
+            "port": 4320,
+            "host": "127.0.0.1",
+            "allowedHosts": ["localhost", "127.0.0.1"]
+          },
+          "configurations": {
+            "demo": { "buildTarget": "storefront:build:demo", "port": 4330 }
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

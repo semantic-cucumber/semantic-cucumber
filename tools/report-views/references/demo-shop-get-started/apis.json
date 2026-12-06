@@ -1,0 +1,200 @@
+{
+ "command": {
+  "detail": {
+   "chosen": "inventory:reserveStock",
+   "description": "Reserve the stock of an order",
+   "items": [
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "A signed-in customer orders, and the stock is reserved"
+      }
+     },
+     "response": {
+      "samples": {
+       "items": [
+        {
+         "body": "{\n  \"orderId\": \"<uuid>\",\n  \"customer\": \"customer@shop.test\",\n  \"sku\": \"mug-blue\",\n  \"quantity\": 2\n}",
+         "kind": "request",
+         "method": "POST",
+         "response": "{\n  \"outcome\": \"RESERVED\"\n}",
+         "status": {
+          "code": 200,
+          "tone": "ok"
+         },
+         "url": "/reservations"
+        }
+       ],
+       "kind": "samples"
+      }
+     },
+     "sample": "{\"url\":\"/reservations\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"<uuid>\\\",\\\"customer\\\":\\\"customer@shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reserveStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"outcome\\\":\\\"RESERVED\\\"}\",\"body\":{\"orderId\":\"<uuid>\",\"customer\":\"customer@shop.test\",\"sku\":\"mug-blue\",\"quantity\":2},\"responseBody\":{\"outcome\":\"RESERVED\"}}",
+     "title": "inventory can reserve the stock"
+    }
+   ],
+   "nature": {
+    "key": "apis.outputCommand"
+   },
+   "noMock": null,
+   "operation": "reserveStock",
+   "route": {
+    "method": "POST",
+    "path": "/reservations"
+   }
+  },
+  "list": {
+   "nodes": [
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "inventory:reserveStock",
+         "operation": "reserveStock",
+         "route": {
+          "method": "POST",
+          "path": "/reservations"
+         }
+        }
+       ],
+       "view": "inventory"
+      }
+     ],
+     "title": "inventory",
+     "underBackend": false
+    }
+   ]
+  }
+ },
+ "query": {
+  "detail": {
+   "chosen": "catalog:readProduct",
+   "description": "Read a product",
+   "items": [
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "A signed-in customer orders, and the stock is reserved"
+      }
+     },
+     "response": {
+      "samples": {
+       "items": [
+        {
+         "body": null,
+         "kind": "request",
+         "method": "GET",
+         "response": "{\n  \"sku\": \"mug-blue\",\n  \"price\": 1290\n}",
+         "status": {
+          "code": 200,
+          "tone": "ok"
+         },
+         "url": "/products/mug-blue"
+        }
+       ],
+       "kind": "samples"
+      }
+     },
+     "sample": "{\"url\":\"/products/mug-blue\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:readProduct-scenario-sku=mug-blue\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"price\\\":1290}\",\"responseBody\":{\"sku\":\"mug-blue\",\"price\":1290}}",
+     "title": "the catalog sells \"mug-blue\" at 12.90"
+    }
+   ],
+   "nature": {
+    "key": "apis.inputQuery"
+   },
+   "noMock": null,
+   "operation": "readProduct",
+   "route": {
+    "method": "GET",
+    "path": "/products/:sku"
+   }
+  },
+  "list": {
+   "nodes": [
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "catalog:readProduct",
+         "operation": "readProduct",
+         "route": {
+          "method": "GET",
+          "path": "/products/:sku"
+         }
+        }
+       ],
+       "view": "catalog"
+      }
+     ],
+     "title": "catalog",
+     "underBackend": false
+    },
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "inventory:reserveStock",
+         "operation": "reserveStock",
+         "route": {
+          "method": "POST",
+          "path": "/reservations"
+         }
+        }
+       ],
+       "view": "inventory"
+      }
+     ],
+     "title": "inventory",
+     "underBackend": false
+    }
+   ]
+  }
+ }
+}

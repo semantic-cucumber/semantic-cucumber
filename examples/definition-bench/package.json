@@ -1,0 +1,23 @@
+{
+  "name": "@examples/definition-bench",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A maintainer's bench without business meaning: every definition the assistant writes, played against effects that happen or are withheld (181).",
+  "scripts": {
+    "start": "node service/main.ts",
+    "ti:run": "semantic-cucumber run",
+    "ti": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config cucumber.mjs --exit",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "amqplib": "^2.2.0",
+    "kafkajs": "^2.2.4",
+    "mongodb": "^6.21.0",
+    "pg": "^8.23.1",
+    "ws": "^8.21.3"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "11.3.0"
+  }
+}

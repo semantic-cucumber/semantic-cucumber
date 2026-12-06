@@ -1,0 +1,25 @@
+{
+  "application": "technical-bench",
+  "env": {
+    "up": "docker compose up -d --build --wait bench",
+    "down": "docker compose down --volumes"
+  },
+  "mocks": {
+    "seenByApp": "http://partners:8080",
+    "mountPoints": {
+      "catalog": {
+        "at": "/catalog",
+        "overrides": "CATALOG_URL"
+      },
+      "payments": {
+        "at": "/payments",
+        "overrides": "PAYMENTS_URL"
+      },
+      "carrier": {
+        "at": "http://localhost:9198",
+        "seenByApp": "http://carrier-mock:8080",
+        "overrides": "CARRIER_URL"
+      }
+    }
+  }
+}

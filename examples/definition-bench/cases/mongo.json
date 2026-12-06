@@ -1,0 +1,305 @@
+[
+ {
+  "id": "mongo-created-keyed",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator files the document \"d-1\" named \"Memo\"",
+  "step": "Then the document \"d-1\" called \"Memo\" is on file",
+  "answers": [
+   [
+    "operation",
+    "createdIn"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "benchDocs"
+   ],
+   [
+    "part",
+    "collections.shelved"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/mongo-created-keyed.steps.ts"
+   ]
+  ]
+ },
+ {
+  "id": "mongo-created-keyless",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator notes \"opened\"",
+  "step": "Then the notes now read \"opened\"",
+  "answers": [
+   [
+    "operation",
+    "createdIn"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "benchDocs"
+   ],
+   [
+    "part",
+    "collections.notes"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/mongo-created-keyless.steps.ts"
+   ]
+  ]
+ },
+ {
+  "id": "mongo-updated",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator retitles the document \"d-1\" to \"Brief\"",
+  "step": "Then the document \"d-1\" now bears the title \"Brief\"",
+  "answers": [
+   [
+    "operation",
+    "updatedIn"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "benchDocs"
+   ],
+   [
+    "part",
+    "collections.shelved"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/mongo-updated.steps.ts"
+   ]
+  ],
+  "given": [
+   "Given the document \"d-1\" named \"Memo\" is filed"
+  ]
+ },
+ {
+  "id": "mongo-removed",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator discards the document \"d-1\"",
+  "step": "Then the document \"d-1\" is off file",
+  "answers": [
+   [
+    "operation",
+    "removedFrom"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "benchDocs"
+   ],
+   [
+    "part",
+    "collections.shelved"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/mongo-removed.steps.ts"
+   ]
+  ],
+  "given": [
+   "Given the document \"d-1\" named \"Memo\" is filed"
+  ]
+ },
+ {
+  "id": "mongo-not-created",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator files the document \"d-1\" named \"Memo\"",
+  "step": "Then no document is ever filed",
+  "answers": [
+   [
+    "operation",
+    "createdIn"
+   ],
+   [
+    "occurrence",
+    "absent"
+   ],
+   [
+    "system",
+    "benchDocs"
+   ],
+   [
+    "part",
+    "collections.shelved"
+   ],
+   [
+    "budget",
+    "immediately"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/mongo-not-created.steps.ts"
+   ]
+  ],
+  "checksAbsence": true
+ },
+ {
+  "id": "mongo-holds",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator files the document \"d-1\" named \"Memo\"",
+  "step": "Then the files now include \"d-1\" called \"Memo\"",
+  "answers": [
+   [
+    "operation",
+    "holdsIn"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "benchDocs"
+   ],
+   [
+    "part",
+    "collections.shelved"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/mongo-holds.steps.ts"
+   ]
+  ]
+ },
+ {
+  "id": "mongo-holds-not",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator discards the document \"d-1\"",
+  "step": "Then the files no longer include \"d-1\"",
+  "answers": [
+   [
+    "operation",
+    "holdsIn"
+   ],
+   [
+    "occurrence",
+    "absent"
+   ],
+   [
+    "system",
+    "benchDocs"
+   ],
+   [
+    "part",
+    "collections.shelved"
+   ],
+   [
+    "budget",
+    "immediately"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/mongo-holds-not.steps.ts"
+   ]
+  ],
+  "given": [
+   "Given the document \"d-1\" named \"Memo\" is filed"
+  ]
+ },
+ {
+  "id": "mongo-given",
+  "actor": "Given Olga is an operator",
+  "step": "Given the document \"d-1\" named \"Memo\" is in the archive",
+  "act": "When the operator looks up the document \"d-1\"",
+  "probe": "Then the operator is shown the document \"d-1\" named \"Memo\"",
+  "answers": [
+   [
+    "intent",
+    "entity"
+   ],
+   [
+    "target1",
+    "benchDocs.collections.shelved"
+   ],
+   [
+    "rows1",
+    "{ id: value, name: value2 }"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/mongo-given.steps.ts"
+   ]
+  ]
+ }
+]

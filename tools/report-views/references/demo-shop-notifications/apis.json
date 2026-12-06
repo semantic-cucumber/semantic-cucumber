@@ -1,0 +1,267 @@
+{
+ "command": {
+  "detail": {
+   "chosen": "mail:outbox:accountDeleted",
+   "description": "Send an account-deleted mail",
+   "items": [
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "A deleted account is told its deletion"
+      }
+     },
+     "response": {
+      "samples": {
+       "items": [
+        {
+         "body": "{\n  \"recipient\": \"dave@demo-shop.test\",\n  \"kind\": \"account-deleted\",\n  \"fields\": {\n    \"customerId\": \"c-dave\"\n  }\n}",
+         "kind": "request",
+         "method": "POST",
+         "response": null,
+         "status": {
+          "code": 202,
+          "tone": "ok"
+         },
+         "url": "/mailer/v1/messages"
+        }
+       ],
+       "kind": "samples"
+      }
+     },
+     "sample": "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"dave@demo-shop.test\\\",\\\"kind\\\":\\\"account-deleted\\\",\\\"fields\\\":{\\\"customerId\\\":\\\"c-dave\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"recipient\":\"dave@demo-shop.test\",\"kind\":\"account-deleted\",\"fields\":{\"customerId\":\"c-dave\"}},\"responseBody\":{}}",
+     "title": "a mail confirming the deletion is sent to \"dave@demo-shop.test\""
+    },
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "A confirmation without customer is ignored"
+      }
+     },
+     "response": {
+      "evidence": "verifiedAbsent",
+      "said": {
+       "key": "apis.verifiedAbsent"
+      }
+     },
+     "title": "no mail is sent about the order \"o-3\""
+    },
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "An announcement delivered again is not mailed twice"
+      }
+     },
+     "response": {
+      "evidence": "verifiedAbsent",
+      "said": {
+       "key": "apis.verifiedAbsent"
+      }
+     },
+     "title": "no mail is sent about the order \"o-4\""
+    }
+   ],
+   "nature": {
+    "key": "apis.outputCommand"
+   },
+   "noMock": null,
+   "operation": "accountDeleted",
+   "route": {
+    "method": "POST",
+    "path": "/mailer/v1/messages"
+   }
+  },
+  "list": {
+   "nodes": [
+    {
+     "family": "mail",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           },
+           {
+            "key": "apis.absentIn",
+            "params": {
+             "count": 2
+            }
+           }
+          ]
+         },
+         "key": "mail:outbox:accountDeleted",
+         "operation": "accountDeleted",
+         "route": {
+          "method": "POST",
+          "path": "/mailer/v1/messages"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           },
+           {
+            "key": "apis.absentIn",
+            "params": {
+             "count": 2
+            }
+           }
+          ]
+         },
+         "key": "mail:outbox:awaitingStock",
+         "operation": "awaitingStock",
+         "route": {
+          "method": "POST",
+          "path": "/mailer/v1/messages"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           },
+           {
+            "key": "apis.absentIn",
+            "params": {
+             "count": 3
+            }
+           }
+          ]
+         },
+         "key": "mail:outbox:backInStock",
+         "operation": "backInStock",
+         "route": {
+          "method": "POST",
+          "path": "/mailer/v1/messages"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           },
+           {
+            "key": "apis.absentIn",
+            "params": {
+             "count": 2
+            }
+           }
+          ]
+         },
+         "key": "mail:outbox:orderConfirmed",
+         "operation": "orderConfirmed",
+         "route": {
+          "method": "POST",
+          "path": "/mailer/v1/messages"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           },
+           {
+            "key": "apis.absentIn",
+            "params": {
+             "count": 2
+            }
+           }
+          ]
+         },
+         "key": "mail:outbox:orderShipped",
+         "operation": "orderShipped",
+         "route": {
+          "method": "POST",
+          "path": "/mailer/v1/messages"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           },
+           {
+            "key": "apis.absentIn",
+            "params": {
+             "count": 2
+            }
+           }
+          ]
+         },
+         "key": "mail:outbox:welcome",
+         "operation": "welcome",
+         "route": {
+          "method": "POST",
+          "path": "/mailer/v1/messages"
+         }
+        }
+       ],
+       "view": "outbox"
+      }
+     ],
+     "title": "mail",
+     "underBackend": true
+    }
+   ]
+  }
+ },
+ "query": {
+  "detail": {
+   "empty": {
+    "key": "apis.noEndpoint"
+   }
+  },
+  "list": {
+   "empty": {
+    "key": "apis.noReadEndpoint"
+   }
+  }
+ }
+}

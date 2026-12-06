@@ -1,0 +1,5080 @@
+{
+ "notification/account-mails.feature:16|A deleted account is told its deletion": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Confirm the deletion of an account",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": [
+      {
+       "key": "box.handlers.provenance"
+      },
+      {
+       "key": "box.handlers.unchecked"
+      }
+     ],
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSoList"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "mail",
+      "kind": "tile",
+      "label": "Send an account-deleted mail",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"dave@demo-shop.test\\\",\\\"kind\\\":\\\"account-deleted\\\",\\\"fields\\\":{\\\"customerId\\\":\\\"c-dave\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"recipient\":\"dave@demo-shop.test\",\"kind\":\"account-deleted\",\"fields\":{\"customerId\":\"c-dave\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox:accountDeleted",
+        "systemKey": "mail:outbox"
+       }
+      ],
+      "state": "plain",
+      "sub": "outbox",
+      "system": "mail:outbox",
+      "title": "Mail",
+      "type": {
+       "key": "systemType.mail"
+      }
+     },
+     {
+      "family": "cache",
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"key\":\"notified:account-deleted:c-dave\",\"value\":\"dave@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified",
+        "systemKey": "cache:notified.notified"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": "notified",
+      "system": "cache:notified.notified",
+      "title": "notified",
+      "type": {
+       "key": "systemType.cache"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": {
+     "calls": [
+      {
+       "label": "mail:outbox · accountDeleted",
+       "line": "POST /mailer/v1/messages",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"dave@demo-shop.test\\\",\\\"kind\\\":\\\"account-deleted\\\",\\\"fields\\\":{\\\"customerId\\\":\\\"c-dave\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"recipient\":\"dave@demo-shop.test\",\"kind\":\"account-deleted\",\"fields\":{\"customerId\":\"c-dave\"}},\"responseBody\":{}}"
+         ],
+         "system": "mail:outbox:accountDeleted"
+        }
+       ],
+       "times": {
+        "key": "box.undeclaredCalls.times",
+        "params": {
+         "count": 1
+        }
+       }
+      }
+     ],
+     "title": {
+      "key": "box.staticCalls.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "box.staticCalls.why"
+     }
+    },
+    "trigger": {
+     "event": "CustomerDeleted",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"CustomerDeleted\",\"payload\":{\"customerId\":\"c-dave\",\"email\":\"dave@demo-shop.test\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "CustomerDeleted"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Confirm the deletion of an account"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "mail",
+      "heading": {
+       "backend": "mail",
+       "sub": "outbox"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Send an account-deleted mail"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"dave@demo-shop.test\\\",\\\"kind\\\":\\\"account-deleted\\\",\\\"fields\\\":{\\\"customerId\\\":\\\"c-dave\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"recipient\":\"dave@demo-shop.test\",\"kind\":\"account-deleted\",\"fields\":{\"customerId\":\"c-dave\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox:accountDeleted",
+        "systemKey": "mail:outbox"
+       }
+      ],
+      "state": "plain",
+      "system": "mail:outbox"
+     },
+     {
+      "family": "cache",
+      "heading": {
+       "sub": "notified",
+       "title": "notified"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"key\":\"notified:account-deleted:c-dave\",\"value\":\"dave@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified",
+        "systemKey": "cache:notified.notified"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "cache:notified.notified"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "CustomerDeleted",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"CustomerDeleted\",\"payload\":{\"customerId\":\"c-dave\",\"email\":\"dave@demo-shop.test\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "CustomerDeleted"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "customers announces that an account was deleted:"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a mail confirming the deletion is sent to \"dave@demo-shop.test\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "mail:outbox:accountDeleted",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"dave@demo-shop.test\\\",\\\"kind\\\":\\\"account-deleted\\\",\\\"fields\\\":{\\\"customerId\\\":\\\"c-dave\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"recipient\":\"dave@demo-shop.test\",\"kind\":\"account-deleted\",\"fields\":{\"customerId\":\"c-dave\"}},\"responseBody\":{}}"
+         ],
+         "system": "mail:outbox:accountDeleted",
+         "systemKey": "mail:outbox"
+        }
+       ],
+       "sub": "outbox",
+       "title": "Mail"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/account-mails.feature:8|A new customer is welcomed": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Welcome a new customer",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": [
+      {
+       "key": "box.handlers.provenance"
+      },
+      {
+       "key": "box.handlers.unchecked"
+      }
+     ],
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSoList"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "mail",
+      "kind": "tile",
+      "label": "Send a welcome mail",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"carol@demo-shop.test\\\",\\\"kind\\\":\\\"welcome\\\",\\\"fields\\\":{\\\"customerId\\\":\\\"c-carol\\\",\\\"name\\\":\\\"Carol\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"102\"},\"body\":{\"recipient\":\"carol@demo-shop.test\",\"kind\":\"welcome\",\"fields\":{\"customerId\":\"c-carol\",\"name\":\"Carol\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox:welcome",
+        "systemKey": "mail:outbox"
+       }
+      ],
+      "state": "plain",
+      "sub": "outbox",
+      "system": "mail:outbox",
+      "title": "Mail",
+      "type": {
+       "key": "systemType.mail"
+      }
+     },
+     {
+      "family": "cache",
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"key\":\"notified:welcome:c-carol\",\"value\":\"carol@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified",
+        "systemKey": "cache:notified.notified"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": "notified",
+      "system": "cache:notified.notified",
+      "title": "notified",
+      "type": {
+       "key": "systemType.cache"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": {
+     "calls": [
+      {
+       "label": "mail:outbox · welcome",
+       "line": "POST /mailer/v1/messages",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"carol@demo-shop.test\\\",\\\"kind\\\":\\\"welcome\\\",\\\"fields\\\":{\\\"customerId\\\":\\\"c-carol\\\",\\\"name\\\":\\\"Carol\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"102\"},\"body\":{\"recipient\":\"carol@demo-shop.test\",\"kind\":\"welcome\",\"fields\":{\"customerId\":\"c-carol\",\"name\":\"Carol\"}},\"responseBody\":{}}"
+         ],
+         "system": "mail:outbox:welcome"
+        }
+       ],
+       "times": {
+        "key": "box.undeclaredCalls.times",
+        "params": {
+         "count": 1
+        }
+       }
+      }
+     ],
+     "title": {
+      "key": "box.staticCalls.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "box.staticCalls.why"
+     }
+    },
+    "trigger": {
+     "event": "CustomerRegistered",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"CustomerRegistered\",\"payload\":{\"customerId\":\"c-carol\",\"email\":\"carol@demo-shop.test\",\"name\":\"Carol\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "CustomerRegistered"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Welcome a new customer"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "mail",
+      "heading": {
+       "backend": "mail",
+       "sub": "outbox"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Send a welcome mail"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"carol@demo-shop.test\\\",\\\"kind\\\":\\\"welcome\\\",\\\"fields\\\":{\\\"customerId\\\":\\\"c-carol\\\",\\\"name\\\":\\\"Carol\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"102\"},\"body\":{\"recipient\":\"carol@demo-shop.test\",\"kind\":\"welcome\",\"fields\":{\"customerId\":\"c-carol\",\"name\":\"Carol\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox:welcome",
+        "systemKey": "mail:outbox"
+       }
+      ],
+      "state": "plain",
+      "system": "mail:outbox"
+     },
+     {
+      "family": "cache",
+      "heading": {
+       "sub": "notified",
+       "title": "notified"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"key\":\"notified:welcome:c-carol\",\"value\":\"carol@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified",
+        "systemKey": "cache:notified.notified"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "cache:notified.notified"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "CustomerRegistered",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"CustomerRegistered\",\"payload\":{\"customerId\":\"c-carol\",\"email\":\"carol@demo-shop.test\",\"name\":\"Carol\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "CustomerRegistered"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "customers announces that a customer registered:"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a welcome mail is sent to \"carol@demo-shop.test\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "mail:outbox:welcome",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"carol@demo-shop.test\\\",\\\"kind\\\":\\\"welcome\\\",\\\"fields\\\":{\\\"customerId\\\":\\\"c-carol\\\",\\\"name\\\":\\\"Carol\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"102\"},\"body\":{\"recipient\":\"carol@demo-shop.test\",\"kind\":\"welcome\",\"fields\":{\"customerId\":\"c-carol\",\"name\":\"Carol\"}},\"responseBody\":{}}"
+         ],
+         "system": "mail:outbox:welcome",
+         "systemKey": "mail:outbox"
+        }
+       ],
+       "sub": "outbox",
+       "title": "Mail"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/live-tracking.feature:17|A delivered parcel is told live to its customer": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Tell the customer the parcel was delivered",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": null,
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSo"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "push",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"orderId\":\"o-21\"}"
+        ],
+        "system": "push:live:orderDelivered",
+        "systemKey": "push:live:orderDelivered"
+       }
+      ],
+      "state": "plain",
+      "sub": "push:live",
+      "system": "push:live",
+      "title": "orderDelivered",
+      "type": "push"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "event": "OrderDelivered",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderDelivered\",\"payload\":{\"orderId\":\"o-21\",\"customer\":\"grace@demo-shop.test\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderDelivered"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Tell the customer the parcel was delivered"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "push",
+      "heading": {
+       "sub": "push:live",
+       "title": "orderDelivered"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "orderDelivered"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"orderId\":\"o-21\"}"
+        ],
+        "system": "push:live:orderDelivered",
+        "systemKey": "push:live:orderDelivered"
+       }
+      ],
+      "state": "plain",
+      "system": "push:live"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "OrderDelivered",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderDelivered\",\"payload\":{\"orderId\":\"o-21\",\"customer\":\"grace@demo-shop.test\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderDelivered"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "shipping announces that an order is delivered:"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Grace hears live that the order \"o-21\" was delivered"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "push:live:orderDelivered",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"orderId\":\"o-21\"}"
+         ],
+         "system": "push:live:orderDelivered",
+         "systemKey": "push:live:orderDelivered"
+        }
+       ],
+       "sub": "orderDelivered",
+       "title": "push:live"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/live-tracking.feature:24|Another customer's parcel is not told on Grace's channel": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Tell the customer the parcel left",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": [
+      {
+       "key": "box.handlers.provenance"
+      },
+      {
+       "key": "box.handlers.unchecked"
+      }
+     ],
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSoList"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "push",
+      "kind": "absence",
+      "label": "Grace hears nothing live about the order {orderId:string}",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "push:live"
+     },
+     {
+      "family": "mail",
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"heidi@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-22\\\",\\\"trackingNumber\\\":\\\"TRK-22\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"113\"},\"body\":{\"recipient\":\"heidi@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-22\",\"trackingNumber\":\"TRK-22\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox → orderShipped",
+        "systemKey": "mail:outbox",
+        "systemName": "mail:outbox:orderShipped"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": null,
+      "system": "mail:outbox → orderShipped",
+      "title": "outbox → orderShipped",
+      "type": {
+       "key": "systemType.mail"
+      }
+     },
+     {
+      "family": "cache",
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"key\":\"notified:order-shipped:o-22\",\"value\":\"heidi@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified",
+        "systemKey": "cache:notified.notified"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": "notified",
+      "system": "cache:notified.notified",
+      "title": "notified",
+      "type": {
+       "key": "systemType.cache"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": {
+     "calls": [
+      {
+       "label": "mail:outbox · orderShipped",
+       "line": "POST /mailer/v1/messages",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"heidi@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-22\\\",\\\"trackingNumber\\\":\\\"TRK-22\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"113\"},\"body\":{\"recipient\":\"heidi@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-22\",\"trackingNumber\":\"TRK-22\"}},\"responseBody\":{}}"
+         ],
+         "system": "mail:outbox:orderShipped"
+        }
+       ],
+       "times": {
+        "key": "box.undeclaredCalls.times",
+        "params": {
+         "count": 1
+        }
+       }
+      }
+     ],
+     "title": {
+      "key": "box.staticCalls.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "box.staticCalls.why"
+     }
+    },
+    "trigger": {
+     "event": "OrderShipped",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-22\",\"customer\":\"heidi@demo-shop.test\",\"trackingNumber\":\"TRK-22\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderShipped"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Tell the customer the parcel left"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "push",
+      "kind": "absence",
+      "label": "Grace hears nothing live about the order {orderId:string}",
+      "system": "push:live"
+     },
+     {
+      "family": "mail",
+      "heading": {
+       "sub": "",
+       "title": "outbox → orderShipped"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"heidi@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-22\\\",\\\"trackingNumber\\\":\\\"TRK-22\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"113\"},\"body\":{\"recipient\":\"heidi@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-22\",\"trackingNumber\":\"TRK-22\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox → orderShipped",
+        "systemKey": "mail:outbox",
+        "systemName": "mail:outbox:orderShipped"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "mail:outbox → orderShipped"
+     },
+     {
+      "family": "cache",
+      "heading": {
+       "sub": "notified",
+       "title": "notified"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"key\":\"notified:order-shipped:o-22\",\"value\":\"heidi@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified",
+        "systemKey": "cache:notified.notified"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "cache:notified.notified"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "OrderShipped",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-22\",\"customer\":\"heidi@demo-shop.test\",\"trackingNumber\":\"TRK-22\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderShipped"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "shipping announces that an order is shipped:"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Grace hears nothing live about the order \"o-22\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "push:live",
+       "payloads": [],
+       "sub": "live",
+       "title": "push"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/live-tracking.feature:31|A parcel the customer muted is no longer told on her channel": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Tell the customer the parcel left",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": [
+      {
+       "key": "box.handlers.provenance"
+      },
+      {
+       "key": "box.handlers.unchecked"
+      }
+     ],
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSoList"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "push",
+      "kind": "absence",
+      "label": "Grace hears nothing live about the order {orderId:string}",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "push:live"
+     },
+     {
+      "family": "mail",
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"grace@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-23\\\",\\\"trackingNumber\\\":\\\"TRK-23\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"113\"},\"body\":{\"recipient\":\"grace@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-23\",\"trackingNumber\":\"TRK-23\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox → orderShipped",
+        "systemKey": "mail:outbox",
+        "systemName": "mail:outbox:orderShipped"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": null,
+      "system": "mail:outbox → orderShipped",
+      "title": "outbox → orderShipped",
+      "type": {
+       "key": "systemType.mail"
+      }
+     },
+     {
+      "family": "cache",
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"key\":\"notified:order-shipped:o-23\",\"value\":\"grace@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified",
+        "systemKey": "cache:notified.notified"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": "notified",
+      "system": "cache:notified.notified",
+      "title": "notified",
+      "type": {
+       "key": "systemType.cache"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": {
+     "calls": [
+      {
+       "label": "mail:outbox · orderShipped",
+       "line": "POST /mailer/v1/messages",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"grace@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-23\\\",\\\"trackingNumber\\\":\\\"TRK-23\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"113\"},\"body\":{\"recipient\":\"grace@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-23\",\"trackingNumber\":\"TRK-23\"}},\"responseBody\":{}}"
+         ],
+         "system": "mail:outbox:orderShipped"
+        }
+       ],
+       "times": {
+        "key": "box.undeclaredCalls.times",
+        "params": {
+         "count": 1
+        }
+       }
+      }
+     ],
+     "title": {
+      "key": "box.staticCalls.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "box.staticCalls.why"
+     }
+    },
+    "trigger": {
+     "event": "OrderShipped",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-23\",\"customer\":\"grace@demo-shop.test\",\"trackingNumber\":\"TRK-23\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderShipped"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Tell the customer the parcel left"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "push",
+      "kind": "absence",
+      "label": "Grace hears nothing live about the order {orderId:string}",
+      "system": "push:live"
+     },
+     {
+      "family": "mail",
+      "heading": {
+       "sub": "",
+       "title": "outbox → orderShipped"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"grace@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-23\\\",\\\"trackingNumber\\\":\\\"TRK-23\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"113\"},\"body\":{\"recipient\":\"grace@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-23\",\"trackingNumber\":\"TRK-23\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox → orderShipped",
+        "systemKey": "mail:outbox",
+        "systemName": "mail:outbox:orderShipped"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "mail:outbox → orderShipped"
+     },
+     {
+      "family": "cache",
+      "heading": {
+       "sub": "notified",
+       "title": "notified"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"key\":\"notified:order-shipped:o-23\",\"value\":\"grace@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified",
+        "systemKey": "cache:notified.notified"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "cache:notified.notified"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "OrderShipped",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-23\",\"customer\":\"grace@demo-shop.test\",\"trackingNumber\":\"TRK-23\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderShipped"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Grace muted the live news of the order \"o-23\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "push:live",
+       "payloads": [],
+       "sub": "live",
+       "title": "push"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "shipping announces that an order is shipped:"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Grace hears nothing live about the order \"o-23\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "push:live",
+       "payloads": [],
+       "sub": "live",
+       "title": "push"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/live-tracking.feature:9|A parcel handed over to the carrier is told live to its customer": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Tell the customer the parcel left",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": [
+      {
+       "key": "box.handlers.provenance"
+      },
+      {
+       "key": "box.handlers.unchecked"
+      }
+     ],
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSoList"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "push",
+      "kind": "tile",
+      "label": null,
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"orderId\":\"o-20\",\"trackingNumber\":\"TRK-20\"}"
+        ],
+        "system": "push:live:orderShipped",
+        "systemKey": "push:live:orderShipped"
+       }
+      ],
+      "state": "plain",
+      "sub": "push:live",
+      "system": "push:live",
+      "title": "orderShipped",
+      "type": "push"
+     },
+     {
+      "family": "mail",
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"grace@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-20\\\",\\\"trackingNumber\\\":\\\"TRK-20\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"113\"},\"body\":{\"recipient\":\"grace@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-20\",\"trackingNumber\":\"TRK-20\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox → orderShipped",
+        "systemKey": "mail:outbox",
+        "systemName": "mail:outbox:orderShipped"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": null,
+      "system": "mail:outbox → orderShipped",
+      "title": "outbox → orderShipped",
+      "type": {
+       "key": "systemType.mail"
+      }
+     },
+     {
+      "family": "cache",
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"key\":\"notified:order-shipped:o-20\",\"value\":\"grace@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified",
+        "systemKey": "cache:notified.notified"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": "notified",
+      "system": "cache:notified.notified",
+      "title": "notified",
+      "type": {
+       "key": "systemType.cache"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": {
+     "calls": [
+      {
+       "label": "mail:outbox · orderShipped",
+       "line": "POST /mailer/v1/messages",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"grace@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-20\\\",\\\"trackingNumber\\\":\\\"TRK-20\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"113\"},\"body\":{\"recipient\":\"grace@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-20\",\"trackingNumber\":\"TRK-20\"}},\"responseBody\":{}}"
+         ],
+         "system": "mail:outbox:orderShipped"
+        }
+       ],
+       "times": {
+        "key": "box.undeclaredCalls.times",
+        "params": {
+         "count": 1
+        }
+       }
+      }
+     ],
+     "title": {
+      "key": "box.staticCalls.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "box.staticCalls.why"
+     }
+    },
+    "trigger": {
+     "event": "OrderShipped",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-20\",\"customer\":\"grace@demo-shop.test\",\"trackingNumber\":\"TRK-20\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderShipped"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Tell the customer the parcel left"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "push",
+      "heading": {
+       "sub": "push:live",
+       "title": "orderShipped"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "orderShipped"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"orderId\":\"o-20\",\"trackingNumber\":\"TRK-20\"}"
+        ],
+        "system": "push:live:orderShipped",
+        "systemKey": "push:live:orderShipped"
+       }
+      ],
+      "state": "plain",
+      "system": "push:live"
+     },
+     {
+      "family": "mail",
+      "heading": {
+       "sub": "",
+       "title": "outbox → orderShipped"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"grace@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-20\\\",\\\"trackingNumber\\\":\\\"TRK-20\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"113\"},\"body\":{\"recipient\":\"grace@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-20\",\"trackingNumber\":\"TRK-20\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox → orderShipped",
+        "systemKey": "mail:outbox",
+        "systemName": "mail:outbox:orderShipped"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "mail:outbox → orderShipped"
+     },
+     {
+      "family": "cache",
+      "heading": {
+       "sub": "notified",
+       "title": "notified"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"key\":\"notified:order-shipped:o-20\",\"value\":\"grace@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified",
+        "systemKey": "cache:notified.notified"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "cache:notified.notified"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "OrderShipped",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-20\",\"customer\":\"grace@demo-shop.test\",\"trackingNumber\":\"TRK-20\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderShipped"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "shipping announces that an order is shipped:"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Grace hears live that the order \"o-20\" left with \"TRK-20\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "push:live:orderShipped",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"orderId\":\"o-20\",\"trackingNumber\":\"TRK-20\"}"
+         ],
+         "system": "push:live:orderShipped",
+         "systemKey": "push:live:orderShipped"
+        }
+       ],
+       "sub": "orderShipped",
+       "title": "push:live"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/notify-customer.feature:10|A confirmed order is mailed to the customer": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Mail the customer that the order is confirmed",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": null,
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSo"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "mail",
+      "kind": "tile",
+      "label": "Send an order-confirmed mail",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"alice@demo-shop.test\\\",\\\"kind\\\":\\\"order-confirmed\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"105\"},\"body\":{\"recipient\":\"alice@demo-shop.test\",\"kind\":\"order-confirmed\",\"fields\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox:orderConfirmed",
+        "systemKey": "mail:outbox"
+       }
+      ],
+      "state": "plain",
+      "sub": "outbox",
+      "system": "mail:outbox",
+      "title": "Mail",
+      "type": {
+       "key": "systemType.mail"
+      }
+     },
+     {
+      "family": "cache",
+      "key": "cache:notified.notified.created",
+      "kind": "tile",
+      "label": "notified.created",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"key\":\"notified:order-confirmed:o-1\",\"value\":\"alice@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified.created",
+        "systemKey": "cache:notified.notified.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "cache:notified",
+      "title": "notified",
+      "type": {
+       "key": "systemType.cache"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": {
+     "calls": [
+      {
+       "label": "mail:outbox · orderConfirmed",
+       "line": "POST /mailer/v1/messages",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"alice@demo-shop.test\\\",\\\"kind\\\":\\\"order-confirmed\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"105\"},\"body\":{\"recipient\":\"alice@demo-shop.test\",\"kind\":\"order-confirmed\",\"fields\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\"}},\"responseBody\":{}}"
+         ],
+         "system": "mail:outbox:orderConfirmed"
+        }
+       ],
+       "times": {
+        "key": "box.undeclaredCalls.times",
+        "params": {
+         "count": 1
+        }
+       }
+      }
+     ],
+     "title": {
+      "key": "box.staticCalls.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "box.staticCalls.why"
+     }
+    },
+    "trigger": {
+     "event": "OrderConfirmed",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderConfirmed"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Mail the customer that the order is confirmed"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "mail",
+      "heading": {
+       "backend": "mail",
+       "sub": "outbox"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Send an order-confirmed mail"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"alice@demo-shop.test\\\",\\\"kind\\\":\\\"order-confirmed\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"105\"},\"body\":{\"recipient\":\"alice@demo-shop.test\",\"kind\":\"order-confirmed\",\"fields\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox:orderConfirmed",
+        "systemKey": "mail:outbox"
+       }
+      ],
+      "state": "plain",
+      "system": "mail:outbox"
+     },
+     {
+      "family": "cache",
+      "heading": {
+       "sub": "",
+       "title": "notified"
+      },
+      "key": "cache:notified.notified.created",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "notified.created"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"key\":\"notified:order-confirmed:o-1\",\"value\":\"alice@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified.created",
+        "systemKey": "cache:notified.notified.created"
+       }
+      ],
+      "state": "plain",
+      "system": "cache:notified"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "OrderConfirmed",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderConfirmed"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces that an order is confirmed:"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an order confirmation mail for the order \"o-1\" is sent to \"alice@demo-shop.test\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "mail:outbox:orderConfirmed",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"alice@demo-shop.test\\\",\\\"kind\\\":\\\"order-confirmed\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"105\"},\"body\":{\"recipient\":\"alice@demo-shop.test\",\"kind\":\"order-confirmed\",\"fields\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\"}},\"responseBody\":{}}"
+         ],
+         "system": "mail:outbox:orderConfirmed",
+         "systemKey": "mail:outbox"
+        }
+       ],
+       "sub": "outbox",
+       "title": "Mail"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the confirmation of the order \"o-1\" is remembered as mailed to \"alice@demo-shop.test\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "cache:notified.notified.created",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"key\":\"notified:order-confirmed:o-1\",\"value\":\"alice@demo-shop.test\"}"
+         ],
+         "system": "cache:notified.notified.created",
+         "systemKey": "cache:notified.notified.created"
+        }
+       ],
+       "sub": "notified.created",
+       "title": "notified"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/notify-customer.feature:19|A stock shortage tells the customer the order awaits stock": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Tell the customer the order awaits stock",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": [
+      {
+       "key": "box.handlers.provenance"
+      },
+      {
+       "key": "box.handlers.unchecked"
+      }
+     ],
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSoList"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "mail",
+      "kind": "tile",
+      "label": "Send an order-awaiting-stock mail",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"bob@demo-shop.test\\\",\\\"kind\\\":\\\"order-awaiting-stock\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-2\\\",\\\"sku\\\":\\\"mug-red\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"107\"},\"body\":{\"recipient\":\"bob@demo-shop.test\",\"kind\":\"order-awaiting-stock\",\"fields\":{\"orderId\":\"o-2\",\"sku\":\"mug-red\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox:awaitingStock",
+        "systemKey": "mail:outbox"
+       }
+      ],
+      "state": "plain",
+      "sub": "outbox",
+      "system": "mail:outbox",
+      "title": "Mail",
+      "type": {
+       "key": "systemType.mail"
+      }
+     },
+     {
+      "family": "cache",
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"key\":\"notified:order-awaiting-stock:o-2\",\"value\":\"bob@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified",
+        "systemKey": "cache:notified.notified"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": "notified",
+      "system": "cache:notified.notified",
+      "title": "notified",
+      "type": {
+       "key": "systemType.cache"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": {
+     "calls": [
+      {
+       "label": "mail:outbox · awaitingStock",
+       "line": "POST /mailer/v1/messages",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"bob@demo-shop.test\\\",\\\"kind\\\":\\\"order-awaiting-stock\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-2\\\",\\\"sku\\\":\\\"mug-red\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"107\"},\"body\":{\"recipient\":\"bob@demo-shop.test\",\"kind\":\"order-awaiting-stock\",\"fields\":{\"orderId\":\"o-2\",\"sku\":\"mug-red\"}},\"responseBody\":{}}"
+         ],
+         "system": "mail:outbox:awaitingStock"
+        }
+       ],
+       "times": {
+        "key": "box.undeclaredCalls.times",
+        "params": {
+         "count": 1
+        }
+       }
+      }
+     ],
+     "title": {
+      "key": "box.staticCalls.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "box.staticCalls.why"
+     }
+    },
+    "trigger": {
+     "event": "StockShortage",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"StockShortage\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-red\",\"requested\":3,\"available\":1}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "StockShortage"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Tell the customer the order awaits stock"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "mail",
+      "heading": {
+       "backend": "mail",
+       "sub": "outbox"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Send an order-awaiting-stock mail"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"bob@demo-shop.test\\\",\\\"kind\\\":\\\"order-awaiting-stock\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-2\\\",\\\"sku\\\":\\\"mug-red\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"107\"},\"body\":{\"recipient\":\"bob@demo-shop.test\",\"kind\":\"order-awaiting-stock\",\"fields\":{\"orderId\":\"o-2\",\"sku\":\"mug-red\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox:awaitingStock",
+        "systemKey": "mail:outbox"
+       }
+      ],
+      "state": "plain",
+      "system": "mail:outbox"
+     },
+     {
+      "family": "cache",
+      "heading": {
+       "sub": "notified",
+       "title": "notified"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"key\":\"notified:order-awaiting-stock:o-2\",\"value\":\"bob@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified",
+        "systemKey": "cache:notified.notified"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "cache:notified.notified"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "StockShortage",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"StockShortage\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-red\",\"requested\":3,\"available\":1}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "StockShortage"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces a stock shortage:"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an awaiting-stock mail for the order \"o-2\" is sent to \"bob@demo-shop.test\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "mail:outbox:awaitingStock",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"bob@demo-shop.test\\\",\\\"kind\\\":\\\"order-awaiting-stock\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-2\\\",\\\"sku\\\":\\\"mug-red\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"107\"},\"body\":{\"recipient\":\"bob@demo-shop.test\",\"kind\":\"order-awaiting-stock\",\"fields\":{\"orderId\":\"o-2\",\"sku\":\"mug-red\"}},\"responseBody\":{}}"
+         ],
+         "system": "mail:outbox:awaitingStock",
+         "systemKey": "mail:outbox"
+        }
+       ],
+       "sub": "outbox",
+       "title": "Mail"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/notify-customer.feature:27|A parcel handed over to the carrier is mailed with its tracking number": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Mail the customer that the parcel left",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": [
+      {
+       "key": "box.handlers.provenance"
+      },
+      {
+       "key": "box.handlers.unchecked"
+      }
+     ],
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSoList"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "mail",
+      "kind": "tile",
+      "label": "Send an order-shipped mail",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"dave@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-5\\\",\\\"trackingNumber\\\":\\\"TRK-5\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"110\"},\"body\":{\"recipient\":\"dave@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-5\",\"trackingNumber\":\"TRK-5\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox:orderShipped",
+        "systemKey": "mail:outbox"
+       }
+      ],
+      "state": "plain",
+      "sub": "outbox",
+      "system": "mail:outbox",
+      "title": "Mail",
+      "type": {
+       "key": "systemType.mail"
+      }
+     },
+     {
+      "family": "cache",
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"key\":\"notified:order-shipped:o-5\",\"value\":\"dave@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified",
+        "systemKey": "cache:notified.notified"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": "notified",
+      "system": "cache:notified.notified",
+      "title": "notified",
+      "type": {
+       "key": "systemType.cache"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": {
+     "calls": [
+      {
+       "label": "mail:outbox · orderShipped",
+       "line": "POST /mailer/v1/messages",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"dave@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-5\\\",\\\"trackingNumber\\\":\\\"TRK-5\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"110\"},\"body\":{\"recipient\":\"dave@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-5\",\"trackingNumber\":\"TRK-5\"}},\"responseBody\":{}}"
+         ],
+         "system": "mail:outbox:orderShipped"
+        }
+       ],
+       "times": {
+        "key": "box.undeclaredCalls.times",
+        "params": {
+         "count": 1
+        }
+       }
+      }
+     ],
+     "title": {
+      "key": "box.staticCalls.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "box.staticCalls.why"
+     }
+    },
+    "trigger": {
+     "event": "OrderShipped",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-5\",\"customer\":\"dave@demo-shop.test\",\"trackingNumber\":\"TRK-5\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderShipped"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Mail the customer that the parcel left"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "mail",
+      "heading": {
+       "backend": "mail",
+       "sub": "outbox"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Send an order-shipped mail"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"dave@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-5\\\",\\\"trackingNumber\\\":\\\"TRK-5\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"110\"},\"body\":{\"recipient\":\"dave@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-5\",\"trackingNumber\":\"TRK-5\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox:orderShipped",
+        "systemKey": "mail:outbox"
+       }
+      ],
+      "state": "plain",
+      "system": "mail:outbox"
+     },
+     {
+      "family": "cache",
+      "heading": {
+       "sub": "notified",
+       "title": "notified"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.otherReaction"
+      },
+      "payloads": [
+       {
+        "change": {
+         "delta": 1,
+         "kind": "countChange"
+        },
+        "samples": [
+         "{\"key\":\"notified:order-shipped:o-5\",\"value\":\"dave@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified",
+        "systemKey": "cache:notified.notified"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "cache:notified.notified"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "OrderShipped",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-5\",\"customer\":\"dave@demo-shop.test\",\"trackingNumber\":\"TRK-5\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderShipped"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "shipping announces that an order is shipped:"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a mail telling the parcel of the order \"o-5\" left is sent to \"dave@demo-shop.test\" with \"TRK-5\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "mail:outbox:orderShipped",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"dave@demo-shop.test\\\",\\\"kind\\\":\\\"order-shipped\\\",\\\"fields\\\":{\\\"orderId\\\":\\\"o-5\\\",\\\"trackingNumber\\\":\\\"TRK-5\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"110\"},\"body\":{\"recipient\":\"dave@demo-shop.test\",\"kind\":\"order-shipped\",\"fields\":{\"orderId\":\"o-5\",\"trackingNumber\":\"TRK-5\"}},\"responseBody\":{}}"
+         ],
+         "system": "mail:outbox:orderShipped",
+         "systemKey": "mail:outbox"
+        }
+       ],
+       "sub": "outbox",
+       "title": "Mail"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/notify-customer.feature:34|A confirmation without customer is ignored": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Mail the customer that the order is confirmed",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": null,
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSo"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "mail",
+      "kind": "absence",
+      "label": "no mail is sent about the order {orderId:string}",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "mail:outbox"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "event": "OrderConfirmed",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-3\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderConfirmed"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Mail the customer that the order is confirmed"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "mail",
+      "kind": "absence",
+      "label": "no mail is sent about the order {orderId:string}",
+      "system": "mail:outbox"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "OrderConfirmed",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-3\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderConfirmed"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces that an order is confirmed:"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no mail is sent about the order \"o-3\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "mail:outbox",
+       "payloads": [],
+       "sub": "outbox",
+       "title": "Mail"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/notify-customer.feature:41|An announcement delivered again is not mailed twice": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Mail the customer that the order is confirmed",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": null,
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSo"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [
+     {
+      "family": "cache",
+      "kind": "tile",
+      "label": "notifiedMails",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"key\":\"notified:order-confirmed:o-4\",\"value\":\"carol@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified / cache:notified.notified.created",
+        "systemKey": "cache:notified.notified",
+        "systemName": "cache:notified.notified.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "cache:notified",
+      "title": "notified",
+      "type": {
+       "key": "systemType.cache"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "mail",
+      "kind": "absence",
+      "label": "no mail is sent about the order {orderId:string}",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "mail:outbox"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "event": "OrderConfirmed",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-4\",\"customer\":\"carol@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderConfirmed"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Mail the customer that the order is confirmed"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [
+     {
+      "family": "cache",
+      "heading": {
+       "sub": "",
+       "title": "notified"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "notifiedMails"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"key\":\"notified:order-confirmed:o-4\",\"value\":\"carol@demo-shop.test\"}"
+        ],
+        "system": "cache:notified.notified / cache:notified.notified.created",
+        "systemKey": "cache:notified.notified",
+        "systemName": "cache:notified.notified.created"
+       }
+      ],
+      "state": "plain",
+      "system": "cache:notified"
+     }
+    ],
+    "outcomes": [],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "mail",
+      "kind": "absence",
+      "label": "no mail is sent about the order {orderId:string}",
+      "system": "mail:outbox"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "OrderConfirmed",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-4\",\"customer\":\"carol@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderConfirmed"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the confirmation of the order \"o-4\" was already mailed to \"carol@demo-shop.test\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "notifiedMails",
+       "payloads": [],
+       "sub": null,
+       "title": "notifiedMails"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces that an order is confirmed:"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no mail is sent about the order \"o-4\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "mail:outbox",
+       "payloads": [],
+       "sub": "outbox",
+       "title": "Mail"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/stock-alerts.feature:13|An alert without a real e-mail address is refused": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Ask to hear when a product is back in stock",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /stock-alerts"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "cache",
+      "kind": "absence",
+      "label": "no alert is recorded",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "cache:stock-alerts"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Ask to hear when a product is back in stock"
+     },
+     "sub": {
+      "route": "POST /stock-alerts"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [
+     {
+      "code": "400",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "cache",
+      "kind": "absence",
+      "label": "no alert is recorded",
+      "system": "cache:stock-alerts"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " asks to be told when \"mug-red\" is back, at \"bob\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 400"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no alert is recorded"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "cache:stock-alerts",
+       "payloads": [],
+       "sub": null,
+       "title": "stock-alerts"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/stock-alerts.feature:18|A visitor takes an alert back": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Take a stock alert back",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "DELETE /stock-alerts/al-7"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "204",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "cache",
+      "kind": "tile",
+      "label": "stockAlerts",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"key\":\"stock-alert:mug-red:al-7\",\"value\":\"{\\\"id\\\":\\\"al-7\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+        ],
+        "system": "cache:stock-alerts.alerts / cache:stock-alerts.alerts.created",
+        "systemKey": "cache:stock-alerts.alerts",
+        "systemName": "cache:stock-alerts.alerts.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "cache:stock-alerts",
+      "title": "stock-alerts",
+      "type": {
+       "key": "systemType.cache"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "cache",
+      "key": "cache:stock-alerts.alerts.removed",
+      "kind": "tile",
+      "label": "alerts.removed",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"key\":\"stock-alert:mug-red:al-7\",\"value\":\"{\\\"id\\\":\\\"al-7\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+        ],
+        "system": "cache:stock-alerts.alerts.removed",
+        "systemKey": "cache:stock-alerts.alerts.removed"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "cache:stock-alerts",
+      "title": "stock-alerts",
+      "type": {
+       "key": "systemType.cache"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Take a stock alert back"
+     },
+     "sub": {
+      "route": "DELETE /stock-alerts/al-7"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "cache",
+      "heading": {
+       "sub": "",
+       "title": "stock-alerts"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockAlerts"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"key\":\"stock-alert:mug-red:al-7\",\"value\":\"{\\\"id\\\":\\\"al-7\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+        ],
+        "system": "cache:stock-alerts.alerts / cache:stock-alerts.alerts.created",
+        "systemKey": "cache:stock-alerts.alerts",
+        "systemName": "cache:stock-alerts.alerts.created"
+       }
+      ],
+      "state": "plain",
+      "system": "cache:stock-alerts"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "204",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "cache",
+      "heading": {
+       "sub": "",
+       "title": "stock-alerts"
+      },
+      "key": "cache:stock-alerts.alerts.removed",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "alerts.removed"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"key\":\"stock-alert:mug-red:al-7\",\"value\":\"{\\\"id\\\":\\\"al-7\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+        ],
+        "system": "cache:stock-alerts.alerts.removed",
+        "systemKey": "cache:stock-alerts.alerts.removed"
+       }
+      ],
+      "state": "plain",
+      "system": "cache:stock-alerts"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "\"bob@demo-shop.test\" waits for \"mug-red\" under the alert \"al-7\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockAlerts",
+       "payloads": [],
+       "sub": null,
+       "title": "stockAlerts"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " takes back the alert \"al-7\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 204"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the alert \"al-7\" is forgotten"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "cache:stock-alerts.alerts.removed",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"key\":\"stock-alert:mug-red:al-7\",\"value\":\"{\\\"id\\\":\\\"al-7\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+         ],
+         "system": "cache:stock-alerts.alerts.removed",
+         "systemKey": "cache:stock-alerts.alerts.removed"
+        }
+       ],
+       "sub": "alerts.removed",
+       "title": "stock-alerts"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/stock-alerts.feature:24|An alert nobody holds cannot be taken back": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Take a stock alert back",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "DELETE /stock-alerts/al-9"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "404",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "cache",
+      "kind": "absence",
+      "label": "no alert is recorded",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "cache:stock-alerts"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Take a stock alert back"
+     },
+     "sub": {
+      "route": "DELETE /stock-alerts/al-9"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [
+     {
+      "code": "404",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "cache",
+      "kind": "absence",
+      "label": "no alert is recorded",
+      "system": "cache:stock-alerts"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " takes back the alert \"al-9\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 404"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no alert is recorded"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "cache:stock-alerts",
+       "payloads": [],
+       "sub": null,
+       "title": "stock-alerts"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/stock-alerts.feature:30|Everyone waiting for a product is mailed when it is back": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Tell those waiting that a product is back in stock",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": null,
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSo"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [
+     {
+      "family": "cache",
+      "kind": "tile",
+      "label": "stockAlerts",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"key\":\"stock-alert:mug-red:al-7\",\"value\":\"{\\\"id\\\":\\\"al-7\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+        ],
+        "system": "cache:stock-alerts.alerts / cache:stock-alerts.alerts.created",
+        "systemKey": "cache:stock-alerts.alerts",
+        "systemName": "cache:stock-alerts.alerts.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "cache:stock-alerts",
+      "title": "stock-alerts",
+      "type": {
+       "key": "systemType.cache"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "mail",
+      "kind": "tile",
+      "label": "Send a back-in-stock mail",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"bob@demo-shop.test\\\",\\\"kind\\\":\\\"back-in-stock\\\",\\\"fields\\\":{\\\"sku\\\":\\\"mug-red\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"84\"},\"body\":{\"recipient\":\"bob@demo-shop.test\",\"kind\":\"back-in-stock\",\"fields\":{\"sku\":\"mug-red\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox:backInStock",
+        "systemKey": "mail:outbox"
+       }
+      ],
+      "state": "plain",
+      "sub": "outbox",
+      "system": "mail:outbox",
+      "title": "Mail",
+      "type": {
+       "key": "systemType.mail"
+      }
+     },
+     {
+      "family": "cache",
+      "key": "cache:stock-alerts.alerts.removed",
+      "kind": "tile",
+      "label": "alerts.removed",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"key\":\"stock-alert:mug-red:al-7\",\"value\":\"{\\\"id\\\":\\\"al-7\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+        ],
+        "system": "cache:stock-alerts.alerts.removed",
+        "systemKey": "cache:stock-alerts.alerts.removed"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "cache:stock-alerts",
+      "title": "stock-alerts",
+      "type": {
+       "key": "systemType.cache"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": {
+     "calls": [
+      {
+       "label": "mail:outbox · backInStock",
+       "line": "POST /mailer/v1/messages",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"bob@demo-shop.test\\\",\\\"kind\\\":\\\"back-in-stock\\\",\\\"fields\\\":{\\\"sku\\\":\\\"mug-red\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"84\"},\"body\":{\"recipient\":\"bob@demo-shop.test\",\"kind\":\"back-in-stock\",\"fields\":{\"sku\":\"mug-red\"}},\"responseBody\":{}}"
+         ],
+         "system": "mail:outbox:backInStock"
+        }
+       ],
+       "times": {
+        "key": "box.undeclaredCalls.times",
+        "params": {
+         "count": 1
+        }
+       }
+      }
+     ],
+     "title": {
+      "key": "box.staticCalls.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "box.staticCalls.why"
+     }
+    },
+    "trigger": {
+     "event": "StockReplenished",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"StockReplenished\",\"payload\":{\"sku\":\"mug-red\",\"available\":5}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "StockReplenished"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Tell those waiting that a product is back in stock"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [
+     {
+      "family": "cache",
+      "heading": {
+       "sub": "",
+       "title": "stock-alerts"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockAlerts"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"key\":\"stock-alert:mug-red:al-7\",\"value\":\"{\\\"id\\\":\\\"al-7\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+        ],
+        "system": "cache:stock-alerts.alerts / cache:stock-alerts.alerts.created",
+        "systemKey": "cache:stock-alerts.alerts",
+        "systemName": "cache:stock-alerts.alerts.created"
+       }
+      ],
+      "state": "plain",
+      "system": "cache:stock-alerts"
+     }
+    ],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "mail",
+      "heading": {
+       "backend": "mail",
+       "sub": "outbox"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Send a back-in-stock mail"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"bob@demo-shop.test\\\",\\\"kind\\\":\\\"back-in-stock\\\",\\\"fields\\\":{\\\"sku\\\":\\\"mug-red\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"84\"},\"body\":{\"recipient\":\"bob@demo-shop.test\",\"kind\":\"back-in-stock\",\"fields\":{\"sku\":\"mug-red\"}},\"responseBody\":{}}"
+        ],
+        "system": "mail:outbox:backInStock",
+        "systemKey": "mail:outbox"
+       }
+      ],
+      "state": "plain",
+      "system": "mail:outbox"
+     },
+     {
+      "family": "cache",
+      "heading": {
+       "sub": "",
+       "title": "stock-alerts"
+      },
+      "key": "cache:stock-alerts.alerts.removed",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "alerts.removed"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"key\":\"stock-alert:mug-red:al-7\",\"value\":\"{\\\"id\\\":\\\"al-7\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+        ],
+        "system": "cache:stock-alerts.alerts.removed",
+        "systemKey": "cache:stock-alerts.alerts.removed"
+       }
+      ],
+      "state": "plain",
+      "system": "cache:stock-alerts"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "StockReplenished",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"StockReplenished\",\"payload\":{\"sku\":\"mug-red\",\"available\":5}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "StockReplenished"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "\"bob@demo-shop.test\" waits for \"mug-red\" under the alert \"al-7\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockAlerts",
+       "payloads": [],
+       "sub": null,
+       "title": "stockAlerts"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces that a product is back in stock:"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a back-in-stock mail for \"mug-red\" is sent to \"bob@demo-shop.test\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "mail:outbox:backInStock",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/mailer/v1/messages\",\"method\":\"POST\",\"bodyText\":\"{\\\"recipient\\\":\\\"bob@demo-shop.test\\\",\\\"kind\\\":\\\"back-in-stock\\\",\\\"fields\\\":{\\\"sku\\\":\\\"mug-red\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"mail-provider-send\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"84\"},\"body\":{\"recipient\":\"bob@demo-shop.test\",\"kind\":\"back-in-stock\",\"fields\":{\"sku\":\"mug-red\"}},\"responseBody\":{}}"
+         ],
+         "system": "mail:outbox:backInStock",
+         "systemKey": "mail:outbox"
+        }
+       ],
+       "sub": "outbox",
+       "title": "Mail"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the alert \"al-7\" is forgotten"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "cache:stock-alerts.alerts.removed",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"key\":\"stock-alert:mug-red:al-7\",\"value\":\"{\\\"id\\\":\\\"al-7\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+         ],
+         "system": "cache:stock-alerts.alerts.removed",
+         "systemKey": "cache:stock-alerts.alerts.removed"
+        }
+       ],
+       "sub": "alerts.removed",
+       "title": "stock-alerts"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/stock-alerts.feature:40|A product nobody waits for mails nobody": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Tell those waiting that a product is back in stock",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": null,
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSo"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "mail",
+      "kind": "absence",
+      "label": "no back-in-stock mail is sent",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "mail:outbox"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "event": "StockReplenished",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"StockReplenished\",\"payload\":{\"sku\":\"mug-blue\",\"available\":5}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "StockReplenished"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Tell those waiting that a product is back in stock"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "mail",
+      "kind": "absence",
+      "label": "no back-in-stock mail is sent",
+      "system": "mail:outbox"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "StockReplenished",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"StockReplenished\",\"payload\":{\"sku\":\"mug-blue\",\"available\":5}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "StockReplenished"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces that a product is back in stock:"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no back-in-stock mail is sent"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "mail:outbox:backInStock",
+       "payloads": [],
+       "sub": "outbox",
+       "title": "Mail"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "notification/stock-alerts.feature:8|A visitor asks to hear when a product is back": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Ask to hear when a product is back in stock",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /stock-alerts"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "201",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "cache",
+      "key": "cache:stock-alerts.alerts.created",
+      "kind": "tile",
+      "label": "alerts.created",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"key\":\"stock-alert:mug-red:<uuid>\",\"value\":\"{\\\"id\\\":\\\"<uuid>\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+        ],
+        "system": "cache:stock-alerts.alerts.created",
+        "systemKey": "cache:stock-alerts.alerts.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "cache:stock-alerts",
+      "title": "stock-alerts",
+      "type": {
+       "key": "systemType.cache"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Ask to hear when a product is back in stock"
+     },
+     "sub": {
+      "route": "POST /stock-alerts"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [
+     {
+      "code": "201",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "cache",
+      "heading": {
+       "sub": "",
+       "title": "stock-alerts"
+      },
+      "key": "cache:stock-alerts.alerts.created",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "alerts.created"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"key\":\"stock-alert:mug-red:<uuid>\",\"value\":\"{\\\"id\\\":\\\"<uuid>\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+        ],
+        "system": "cache:stock-alerts.alerts.created",
+        "systemKey": "cache:stock-alerts.alerts.created"
+       }
+      ],
+      "state": "plain",
+      "system": "cache:stock-alerts"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " asks to be told when \"mug-red\" is back, at \"bob@demo-shop.test\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 201"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an alert on \"mug-red\" for \"bob@demo-shop.test\" is recorded"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "cache:stock-alerts.alerts.created",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"key\":\"stock-alert:mug-red:<uuid>\",\"value\":\"{\\\"id\\\":\\\"<uuid>\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"categoryDeals\\\":false}\"}"
+         ],
+         "system": "cache:stock-alerts.alerts.created",
+         "systemKey": "cache:stock-alerts.alerts.created"
+        }
+       ],
+       "sub": "alerts.created",
+       "title": "stock-alerts"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ }
+}

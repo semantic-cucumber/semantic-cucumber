@@ -1,0 +1,308 @@
+{
+ "closed": {
+  "domains": [
+   {
+    "count": 15,
+    "node": "d|stock",
+    "open": false,
+    "title": "Stock",
+    "useCases": null
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Internal service",
+      "value": "internal service"
+     },
+     {
+      "label": "Visitor",
+      "value": "visitor"
+     },
+     {
+      "label": "Warehouse operator",
+      "value": "warehouse operator"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ },
+ "unfolded": {
+  "domains": [
+   {
+    "count": 15,
+    "node": "d|stock",
+    "open": true,
+    "title": "Stock",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Read the stock of products",
+      "node": "u|stock|Read the stock of products",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "stock/read-stock.feature:7|A visitor reads the stock of two products",
+        "name": "A visitor reads the stock of two products",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 4,
+      "label": "Release the stock of an order",
+      "node": "u|stock|Release the stock of an order",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "stock/release-stock.feature:7|The units of a cancelled order go back on the shelf",
+        "name": "The units of a cancelled order go back on the shelf",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "stock/release-stock.feature:15|A service not allowed to reserve cannot release stock either",
+        "name": "A service not allowed to reserve cannot release stock either",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "stock/release-stock.feature:21|A service without credentials cannot release stock",
+        "name": "A service without credentials cannot release stock",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "stock/release-stock.feature:29|An invalid release is refused",
+        "name": "An invalid release is refused",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 5,
+      "label": "Reserve the stock of an order",
+      "node": "u|stock|Reserve the stock of an order",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "stock/reservation-access.feature:7|A service without credentials is not recognised",
+        "name": "A service without credentials is not recognised",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "stock/reservation-access.feature:16|A service not allowed to reserve is refused",
+        "name": "A service not allowed to reserve is refused",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "stock/reserve-stock.feature:13|Enough units are available, the order is confirmed",
+        "name": "Enough units are available, the order is confirmed",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "stock/reserve-stock.feature:22|Too few units are available, a shortage is announced",
+        "name": "Too few units are available, a shortage is announced",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "stock/reserve-stock.feature:31|An invalid reservation is refused",
+        "name": "An invalid reservation is refused",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 5,
+      "label": "Restock a product",
+      "node": "u|stock|Restock a product",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "stock/restock.feature:9|Units come back to a product out of stock",
+        "name": "Units come back to a product out of stock",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "stock/restock.feature:16|Units added to a product still in stock are not announced",
+        "name": "Units added to a product still in stock are not announced",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "stock/restock.feature:23|The warehouse announces the next delivery",
+        "name": "The warehouse announces the next delivery",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "stock/restock.feature:30|Only the warehouse restocks",
+        "name": "Only the warehouse restocks",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "stock/restock.feature:37|An unknown product cannot be restocked",
+        "name": "An unknown product cannot be restocked",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Internal service",
+      "value": "internal service"
+     },
+     {
+      "label": "Visitor",
+      "value": "visitor"
+     },
+     {
+      "label": "Warehouse operator",
+      "value": "warehouse operator"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "en": [
+  "Coverage",
+  "  Cases proven: 14 of 21 expected (66.7%), over 8 use cases.",
+  "  7 cases missing in 4 use cases:",
+  "    Choose the default address          3 missing: unauthenticated (401), forbidden (403), resource not found (404)",
+  "    Read a customer's account           2 missing: unauthenticated (401), resource not found (404)",
+  "    Add a delivery address              1 missing: unauthenticated (401)",
+  "    Read a customer's default address   1 missing: unauthenticated (401)",
+  "  2 scenarios left an effect that no effect phrase checks (for example .createdIn or .updatedIn): A customer deletes the account, A wrong password is refused",
+  "     → semantic-cucumber check details these findings, with the system, the stub or the operation concerned.",
+  "",
+  "Report",
+  "  Model: reports/demo-shop-customers.model.json",
+  "",
+  "✔ 20 scenarios passed (40 executions)",
+  "Your report: file:///project/reports/semantic-report.html"
+ ],
+ "fr": [
+  "Couverture",
+  "  Cas prouvés : 14 sur 21 attendus (66,7 %), sur 8 use cases.",
+  "  7 cas manquants dans 4 use cases :",
+  "    Choose the default address          3 manquants : non authentifié (401), interdit (403), ressource introuvable (404)",
+  "    Read a customer's account           2 manquants : non authentifié (401), ressource introuvable (404)",
+  "    Add a delivery address              1 manquant : non authentifié (401)",
+  "    Read a customer's default address   1 manquant : non authentifié (401)",
+  "  2 scénarios ont laissé un effet qu'aucune phrase d'effet (par exemple .createdIn ou .updatedIn) ne vérifie : A customer deletes the account, A wrong password is refused",
+  "     → semantic-cucumber check détaille ces signalements, avec le système, le mock ou l'opération concernés.",
+  "",
+  "Rapport",
+  "  Modèle : reports/demo-shop-customers.model.json",
+  "",
+  "✔ 20 scénarios passés (40 exécutions)",
+  "Votre rapport : file:///project/reports/semantic-report.html"
+ ]
+}

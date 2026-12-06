@@ -1,0 +1,2 @@
+.meter-fill.t-low { background:var(--warn); }
+.meter-fill.t-mid { background:var(--caution); }

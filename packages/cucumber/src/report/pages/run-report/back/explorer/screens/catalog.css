@@ -1,0 +1,28 @@
+.catalog-domain { display:flex; justify-content:space-between; align-items:baseline; margin:2rem 0 .7rem; }
+.catalog-domain h2 { margin:0; }
+.catalog-domain span { font-size:.85rem; color:var(--muted); }
+/* What is clicked stands apart; what is read together (gauges, figures) shares its rules. */
+.catalog-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:.75rem; }
+.catalog-card { display:flex; flex-direction:column; gap:.9rem; min-height:12rem; padding:1.2rem 1.35rem; background:var(--action); border:1px solid var(--line); cursor:pointer; transition:background .12s; }
+.catalog-card:hover { background:var(--action-hover); }
+.catalog-card:focus-visible { outline:2px solid var(--green); outline-offset:-2px; }
+.catalog-card__name { margin:0; font:600 .88rem var(--mono); color:inherit; overflow-wrap:anywhere; }
+.catalog-card__subtitle { margin-top:.15rem; font:.76rem var(--mono); color:var(--muted); }
+.catalog-card__figure { display:flex; align-items:baseline; gap:.5rem; }
+.catalog-card__figure b { font:400 2.6rem/1 var(--figures); }
+.catalog-card__figure span { color:var(--muted); font-size:.88rem; }
+.catalog-card .badges { display:flex; flex-wrap:wrap; gap:.35rem; }
+.catalog-card .badges:empty { display:none; }
+.sheet-figures { display:grid; grid-template-columns:repeat(3,1fr); padding:.2rem 0 1.1rem; border-bottom:1px solid var(--line); }
+.sheet-figures > div { padding:0 1rem; border-left:1px solid var(--line); display:flex; flex-direction:column; }
+.sheet-figures > div:first-child { padding-left:0; border-left:0; }
+.sheet-figures b { font:400 2rem/1.2 var(--figures); }
+.sheet-figures span { font-size:.82rem; color:var(--muted); }
+.subh { font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:700; margin:1rem 0 .35rem; }
+table.ctx { width:100%; border-collapse:collapse; font-size:.82rem; margin:.25rem 0 .2rem; }
+table.ctx td { padding:.3rem .5rem; border-top:1px solid var(--line); vertical-align:top; }
+.dash-block .subh { margin:0 0 .6rem; }
+details.unverified { margin:1rem 0 0; }
+details.unverified summary { cursor:pointer; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:700; }
+.unverified-kind { font-size:.85rem; font-weight:600; margin:.5rem 0 .2rem; }
+.score-legend .subh { margin-top:0; }

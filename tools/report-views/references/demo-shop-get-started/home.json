@@ -1,0 +1,380 @@
+{
+ "blind": {
+  "folded": [],
+  "head": {
+   "key": "blind.head",
+   "params": {
+    "count": 3
+   }
+  },
+  "more": null,
+  "shown": [
+   {
+    "effect": {
+     "key": "blind.routeInventory.effect"
+    },
+    "fix": {
+     "key": "blind.routeInventory.fix"
+    },
+    "source": "routeInventory",
+    "what": {
+     "key": "blind.routeInventory.what"
+    }
+   },
+   {
+    "effect": {
+     "key": "blind.featureFolders.effect"
+    },
+    "fix": {
+     "key": "blind.featureFolders.fix"
+    },
+    "source": "featureFolders",
+    "what": {
+     "key": "blind.featureFolders.what"
+    }
+   },
+   {
+    "effect": {
+     "key": "blind.anonymousActor.effect"
+    },
+    "fix": {
+     "key": "blind.anonymousActor.fix"
+    },
+    "source": "anonymousActor",
+    "what": {
+     "key": "blind.anonymousActor.what"
+    }
+   }
+  ]
+ },
+ "details": {
+  "executions": null,
+  "features": {
+   "label": {
+    "key": "home.more.features",
+    "params": {
+     "count": 1
+    }
+   },
+   "value": "1"
+  },
+  "nominal": {
+   "hint": [
+    {
+     "key": "home.more.nominalTotal",
+     "params": {
+      "total": 2
+     }
+    }
+   ],
+   "label": {
+    "key": "home.more.nominal",
+    "params": {
+     "count": 1,
+     "percent": 50
+    }
+   },
+   "nominalScenarios": 1,
+   "totalScenarios": 2
+  },
+  "passed": null,
+  "quality": {
+   "percent": 95
+  },
+  "scenarios": {
+   "label": {
+    "key": "home.more.scenarios",
+    "params": {
+     "count": 2
+    }
+   },
+   "value": "2"
+  },
+  "useCases": {
+   "label": {
+    "key": "home.more.actions",
+    "params": {
+     "count": 1
+    }
+   },
+   "value": "1"
+  }
+ },
+ "domains": {
+  "flat": true,
+  "orphans": [],
+  "rows": [
+   {
+    "cases": {
+     "percent": 100,
+     "text": {
+      "key": "home.domain.cases",
+      "params": {
+       "covered": 2,
+       "total": 2
+      }
+     },
+     "tier": "high"
+    },
+    "domain": "—",
+    "matrix": {
+     "state": "tables",
+     "tables": [
+      {
+       "columns": [
+        {
+         "key": "case.nominal"
+        },
+        {
+         "key": "case.unauthenticated"
+        },
+        {
+         "key": "case.forbidden"
+        },
+        {
+         "key": "case.notFound"
+        }
+       ],
+       "head": {
+        "key": "home.matrix.useCase"
+       },
+       "rows": [
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Place an order"
+        }
+       ]
+      }
+     ]
+    },
+    "routes": {
+     "state": "none"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "get-started",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      },
+      {
+       "key": "home.matrix.playsTransverse",
+       "params": {
+        "count": 2
+       }
+      }
+     ],
+     "remedies": [],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   }
+  ]
+ },
+ "explanations": {
+  "cases": {
+   "definition": [
+    {
+     "key": "home.exp.cases",
+     "params": {
+      "detail": {
+       "key": "home.exp.casesDetail",
+       "params": {
+        "covered": 2,
+        "total": 2
+       }
+      }
+     }
+    },
+    {
+     "key": "home.exp.casesProven"
+    }
+   ],
+   "reading": null
+  },
+  "plane": null,
+  "quality": {
+   "byDomain": [
+    {
+     "domain": "get-started",
+     "percent": 95,
+     "tier": "high"
+    }
+   ],
+   "definition": [
+    {
+     "key": "home.exp.quality"
+    }
+   ]
+  },
+  "routes": null,
+  "semantic": {
+   "definition": {
+    "key": "home.exp.complete"
+   },
+   "toMigrate": null
+  }
+ },
+ "header": {
+  "gauges": [
+   {
+    "fraction": {
+     "key": "home.stat.casesFraction",
+     "params": {
+      "covered": 2,
+      "total": 2
+     }
+    },
+    "gap": [],
+    "kind": "cases",
+    "percent": 100,
+    "tier": "high"
+   },
+   {
+    "barPercent": 100,
+    "incomplete": {
+     "key": "home.stat.incomplete",
+     "params": {
+      "count": 0
+     }
+    },
+    "kind": "semantic",
+    "semantic": 2,
+    "tier": "high",
+    "total": 2
+   },
+   {
+    "kind": "lastRun",
+    "run": {
+     "failing": false,
+     "opens": null,
+     "passed": 2,
+     "statuses": [
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.passed",
+        "params": {
+         "count": 2
+        }
+       }
+      },
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.failed",
+        "params": {
+         "count": 0
+        }
+       }
+      }
+     ],
+     "total": 2
+    }
+   }
+  ],
+  "stacksBanner": null,
+  "title": {
+   "project": "@demo-shop/get-started",
+   "scope": []
+  }
+ },
+ "migration": null,
+ "questions": [
+  {
+   "detail": {
+    "key": "question.failing",
+    "params": {
+     "system": "catalog"
+    }
+   },
+   "kind": {
+    "key": "question.dependency"
+   },
+   "wording": [
+    {
+     "key": "question.dependency.other",
+     "params": {
+      "action": "Place an order",
+      "system": "catalog"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "question.failing",
+    "params": {
+     "system": "inventory"
+    }
+   },
+   "kind": {
+    "key": "question.dependency"
+   },
+   "wording": [
+    {
+     "key": "question.dependency.other",
+     "params": {
+      "action": "Place an order",
+      "system": "inventory"
+     }
+    }
+   ]
+  }
+ ],
+ "stackMatrix": null,
+ "tracks": {
+  "count": null,
+  "folded": [],
+  "more": null,
+  "none": {
+   "measured": true,
+   "text": {
+    "key": "cta.none"
+   }
+  },
+  "shown": []
+ },
+ "uncovered": {
+  "blind": {
+   "effect": {
+    "key": "blind.routeInventory.effect"
+   },
+   "fix": {
+    "key": "blind.routeInventory.fix"
+   },
+   "source": "routeInventory",
+   "what": {
+    "key": "blind.routeInventory.what"
+   }
+  },
+  "state": "unmeasured"
+ },
+ "ways": null
+}

@@ -1,0 +1,51 @@
+
+  .guide-desk { max-width: 1040px; }
+  .guide-back { font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .guide-back:hover { color: var(--ink); }
+  .guide-intro { margin: 0 0 1.2rem; max-width: 52rem; font-size: .92rem; }
+  .guide-progress { display: flex; align-items: center; gap: .8rem; margin: 0 0 1.4rem; font-size: .82rem; color: var(--muted); }
+  .guide-progress[hidden] { display: none; }
+  .guide-bar { flex: none; width: 12rem; height: 4px; background: var(--line); }
+  .guide-bar span { display: block; height: 100%; background: var(--green); transition: width .3s; }
+  #guideStatus { margin-bottom: 1.2rem; }
+  .guide { list-style: none; counter-reset: guide; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .guide-step { counter-increment: guide; border: 1px solid var(--line); border-left-width: 4px; background: var(--panel); padding: 1rem 1.2rem; display: grid; gap: .6rem; font-size: .9rem; }
+  .guide-step.done { border-left-color: var(--green); }
+  .guide-step h3 { margin: 0; font: 400 1.15rem/1.3 var(--serif); display: flex; gap: .6rem; align-items: baseline; }
+  .guide-step h3::before { content: counter(guide); font: 600 .8rem var(--mono); color: var(--muted); }
+  .guide-step.done h3::after { content: '✓'; color: var(--green); font: 600 .95rem var(--sans); }
+  .guide-step p { margin: 0; }
+  .guide-step pre { margin: 0; font: .78rem/1.5 var(--mono); background: var(--bg); border: 1px solid var(--line); padding: .7rem .8rem; overflow-x: auto; white-space: pre; }
+  .guide-step .btn { justify-self: start; }
+  .guide-ok::before { content: '✓ '; color: var(--green); }
+  .guide-note { color: var(--muted); font-size: .82rem; }
+  .guide-why { color: var(--muted); }
+  .guide-tick { display: flex; gap: .45rem; align-items: center; font-weight: 600; justify-self: start; cursor: pointer; }
+  .guide-wait { color: var(--muted); }
+  .guide-step .btn.busy { display: inline-flex; align-items: center; gap: .5rem; }
+  .guide-step .btn.busy::before { content: ''; flex: none; width: .85rem; height: .85rem; border-radius: 50%; border: 2px solid currentColor; border-top-color: transparent; animation: hub-spin .8s linear infinite; }
+  .guide-step.flagged { border-left-color: var(--danger); }
+  .guide-trouble { margin-top: 1.6rem; border: 1px dashed var(--line); padding: 1rem 1.2rem; display: grid; gap: .6rem; font-size: .9rem; }
+  .guide-trouble h3 { margin: 0; font: 400 1.15rem/1.3 var(--serif); }
+  .guide-trouble p { margin: 0; }
+  .guide-trouble textarea { font: .78rem/1.45 var(--mono); padding: .6rem .7rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); resize: vertical; width: 100%; box-sizing: border-box; }
+  .guide-trouble .btn { justify-self: start; }
+  .guide-trouble .btn.busy { display: inline-flex; align-items: center; gap: .5rem; }
+  .guide-trouble .btn.busy::before { content: ''; flex: none; width: .85rem; height: .85rem; border-radius: 50%; border: 2px solid currentColor; border-top-color: transparent; animation: hub-spin .8s linear infinite; }
+  .guide-trouble-jobs { display: grid; gap: .6rem; }
+  .guide-trouble-group { display: grid; gap: .3rem; }
+  .guide-trouble-group > span { font: 600 .78rem var(--mono); color: var(--muted); }
+  .guide-trouble-group > div { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .guide-trouble-group .btn { font: .8rem var(--mono); padding: .3rem .6rem; }
+  .guide-trouble-way { display: grid; gap: .6rem; }
+  .guide-trouble-way[hidden] { display: none; }
+  .guide-failures { display: grid; gap: .4rem; justify-items: start; }
+  .gl-failure { display: inline-flex; gap: .5rem; align-items: center; text-align: left; font: .8rem -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff; background: #333238; border: 0; border-radius: 4px; padding: .45rem .7rem; cursor: pointer; }
+  .gl-failure span { color: #f57f6c; font-weight: 700; }
+  .gl-failure:hover { background: #18171d; }
+  .gl-failure.busy { opacity: .6; }
+  .guide-causes { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .guide-settings { margin: 0; padding-left: 1.4rem; display: grid; gap: .3rem; }
+  .guide-causes li { display: grid; gap: .45rem; justify-items: start; border: 1px solid var(--line); border-left: 4px solid var(--danger); background: var(--panel); padding: .7rem .9rem; }
+  .guide-file { font: .82rem var(--mono); white-space: nowrap; }
+  .guide-chip { display: inline-block; padding: .05rem .5rem; border: 1px solid var(--line); border-radius: 999px; background: var(--action); color: var(--ink); cursor: help; }

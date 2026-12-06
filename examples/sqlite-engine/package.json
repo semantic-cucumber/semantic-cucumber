@@ -1,0 +1,15 @@
+{
+  "name": "@examples/sqlite-engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A SQLite engine written outside semantic-cucumber, following packages/cucumber/docs/engines.md only (047 lot 6).",
+  "scripts": {
+    "ti:run": "semantic-cucumber run",
+    "ti:dry": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config cucumber.mjs --dry-run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "11.3.0"
+  }
+}

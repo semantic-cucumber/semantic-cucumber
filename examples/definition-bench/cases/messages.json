@@ -1,0 +1,368 @@
+[
+ {
+  "id": "rabbit-sent",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator raises the alert \"a-1\"",
+  "step": "Then the alert \"a-1\" goes out",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "benchAlerts"
+   ],
+   [
+    "part",
+    "topics.alerts"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/rabbit-sent.steps.ts"
+   ]
+  ]
+ },
+ {
+  "id": "rabbit-not-sent-immediately",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator raises the alert \"a-1\"",
+  "step": "Then no alert ever goes out",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "absent"
+   ],
+   [
+    "system",
+    "benchAlerts"
+   ],
+   [
+    "part",
+    "topics.alerts"
+   ],
+   [
+    "budget",
+    "immediately"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/rabbit-not-sent-immediately.steps.ts"
+   ]
+  ],
+  "checksAbsence": true
+ },
+ {
+  "id": "rabbit-not-sent-throughout",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator raises the alert \"a-1\"",
+  "step": "Then no alert ever goes out",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "absent"
+   ],
+   [
+    "system",
+    "benchAlerts"
+   ],
+   [
+    "part",
+    "topics.alerts"
+   ],
+   [
+    "budget",
+    "throughout"
+   ],
+   [
+    "duration",
+    "3s"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/rabbit-not-sent-throughout.steps.ts"
+   ]
+  ],
+  "checksAbsence": true
+ },
+ {
+  "id": "push-sent",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator pings \"p-1\" live",
+  "step": "Then \"p-1\" is heard live",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "liveChannel"
+   ],
+   [
+    "part",
+    "messages.ping"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/push-sent.steps.ts"
+   ]
+  ]
+ },
+ {
+  "id": "push-not-sent-immediately",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator pings \"p-1\" live",
+  "step": "Then nothing is ever heard live",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "absent"
+   ],
+   [
+    "system",
+    "liveChannel"
+   ],
+   [
+    "part",
+    "messages.ping"
+   ],
+   [
+    "budget",
+    "immediately"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/push-not-sent-immediately.steps.ts"
+   ]
+  ],
+  "checksAbsence": true
+ },
+ {
+  "id": "push-not-sent-throughout",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator pings \"p-1\" live",
+  "step": "Then nothing is ever heard live",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "absent"
+   ],
+   [
+    "system",
+    "liveChannel"
+   ],
+   [
+    "part",
+    "messages.ping"
+   ],
+   [
+    "budget",
+    "throughout"
+   ],
+   [
+    "duration",
+    "3s"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/push-not-sent-throughout.steps.ts"
+   ]
+  ],
+  "checksAbsence": true
+ },
+ {
+  "id": "mail-sent",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator greets \"Ada\" at \"ada@bench.test\"",
+  "step": "Then \"ada@bench.test\" receives a greeting for \"Ada\"",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "present"
+   ],
+   [
+    "system",
+    "outbox"
+   ],
+   [
+    "part",
+    "greeting"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/mail-sent.steps.ts"
+   ]
+  ]
+ },
+ {
+  "id": "mail-not-sent-immediately",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator greets \"Ada\" at \"ada@bench.test\"",
+  "step": "Then no greeting is ever mailed",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "absent"
+   ],
+   [
+    "system",
+    "outbox"
+   ],
+   [
+    "part",
+    "greeting"
+   ],
+   [
+    "budget",
+    "immediately"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/mail-not-sent-immediately.steps.ts"
+   ]
+  ],
+  "checksAbsence": true
+ },
+ {
+  "id": "mail-not-sent-throughout",
+  "actor": "Given Olga is an operator",
+  "act": "When the operator greets \"Ada\" at \"ada@bench.test\"",
+  "step": "Then no greeting is ever mailed",
+  "answers": [
+   [
+    "operation",
+    "sent"
+   ],
+   [
+    "occurrence",
+    "absent"
+   ],
+   [
+    "system",
+    "outbox"
+   ],
+   [
+    "part",
+    "greeting"
+   ],
+   [
+    "budget",
+    "throughout"
+   ],
+   [
+    "duration",
+    "3s"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/mail-not-sent-throughout.steps.ts"
+   ]
+  ],
+  "checksAbsence": true
+ }
+]

@@ -1,0 +1,22 @@
+# Laid over apps/demo-shop/docker-compose.yml: Compose resolves every path below from that first file's folder.
+services:
+  # run does not start orders here, so no `overrides` can give it the mount point: the address is written by hand.
+  orders:
+    environment:
+      PAYMENTS_URL: http://partners:8080/payments
+
+  tests:
+    profiles: [tests]
+    build:
+      context: ../../examples/setups/orders-in-container
+      # demo-shop's .dockerignore leaves out every test folder: the suite comes in through a context of its own.
+      additional_contexts:
+        demo-shop: .
+        suite: ./orders/test/integration
+    environment:
+      ORDERS_URL: http://orders:3001
+      DATABASE_URL: mysql://root:root@mysql:3306/shop
+      PARTNERS_URL: http://partners:8080
+      BROKER_URL: kafka://kafka:9092
+    depends_on:
+      orders: { condition: service_healthy }

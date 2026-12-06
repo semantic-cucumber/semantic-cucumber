@@ -1,0 +1,716 @@
+{
+ "blind": {
+  "folded": [],
+  "head": {
+   "key": "blind.head",
+   "params": {
+    "count": 1
+   }
+  },
+  "more": null,
+  "shown": [
+   {
+    "effect": {
+     "key": "blind.anonymousActor.effect"
+    },
+    "fix": {
+     "key": "blind.anonymousActor.fix"
+    },
+    "source": "anonymousActor",
+    "what": {
+     "key": "blind.anonymousActor.what"
+    }
+   }
+  ]
+ },
+ "details": {
+  "executions": null,
+  "features": {
+   "label": {
+    "key": "home.more.features",
+    "params": {
+     "count": 17
+    }
+   },
+   "value": "17"
+  },
+  "nominal": {
+   "hint": [
+    {
+     "key": "home.more.nominalTotal",
+     "params": {
+      "total": 6
+     }
+    },
+    {
+     "key": "home.more.nominalUnattached",
+     "params": {
+      "count": 16
+     }
+    }
+   ],
+   "label": {
+    "key": "home.more.nominal",
+    "params": {
+     "count": 6,
+     "percent": 100
+    }
+   },
+   "nominalScenarios": 6,
+   "totalScenarios": 6
+  },
+  "passed": null,
+  "quality": {
+   "percent": 61.4
+  },
+  "scenarios": {
+   "label": {
+    "key": "home.more.scenarios",
+    "params": {
+     "count": 23
+    }
+   },
+   "value": "23"
+  },
+  "useCases": {
+   "label": {
+    "key": "home.more.actions",
+    "params": {
+     "count": 5
+    }
+   },
+   "value": "5"
+  }
+ },
+ "domains": {
+  "flat": false,
+  "orphans": [],
+  "rows": [
+   {
+    "cases": {
+     "percent": 83.3,
+     "text": {
+      "key": "home.domain.cases",
+      "params": {
+       "covered": 5,
+       "total": 6
+      }
+     },
+     "tier": "high"
+    },
+    "domain": "—",
+    "matrix": {
+     "state": "tables",
+     "tables": []
+    },
+    "routes": {
+     "state": "none"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "acts",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      }
+     ],
+     "remedies": [],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "arrival",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      },
+      {
+       "key": "home.matrix.playsTransverse",
+       "params": {
+        "count": 2
+       }
+      }
+     ],
+     "remedies": [
+      {
+       "link": {
+        "kind": "domainRule",
+        "label": {
+         "key": "home.domainRule.show"
+        }
+       },
+       "text": {
+        "key": "home.matrix.declareHereRemedy",
+        "params": {
+         "semantics": "semantics/domains/arrival/"
+        }
+       }
+      }
+     ],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "calls",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      },
+      {
+       "key": "home.matrix.playsTransverse",
+       "params": {
+        "count": 1
+       }
+      }
+     ],
+     "remedies": [
+      {
+       "link": {
+        "kind": "domainRule",
+        "label": {
+         "key": "home.domainRule.show"
+        }
+       },
+       "text": {
+        "key": "home.matrix.declareHereRemedy",
+        "params": {
+         "semantics": "semantics/domains/calls/"
+        }
+       }
+      }
+     ],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "conditions",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      }
+     ],
+     "remedies": [],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "containers",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      }
+     ],
+     "remedies": [],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "dialogs",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      }
+     ],
+     "remedies": [],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "fields",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      },
+      {
+       "key": "home.matrix.playsTransverse",
+       "params": {
+        "count": 1
+       }
+      }
+     ],
+     "remedies": [
+      {
+       "link": {
+        "kind": "domainRule",
+        "label": {
+         "key": "home.domainRule.show"
+        }
+       },
+       "text": {
+        "key": "home.matrix.declareHereRemedy",
+        "params": {
+         "semantics": "semantics/domains/fields/"
+        }
+       }
+      }
+     ],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "files",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      }
+     ],
+     "remedies": [],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "frame",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      }
+     ],
+     "remedies": [],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "journal",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      }
+     ],
+     "remedies": [],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "session",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      },
+      {
+       "key": "home.matrix.playsTransverse",
+       "params": {
+        "count": 2
+       }
+      }
+     ],
+     "remedies": [
+      {
+       "link": {
+        "kind": "domainRule",
+        "label": {
+         "key": "home.domainRule.show"
+        }
+       },
+       "text": {
+        "key": "home.matrix.declareHereRemedy",
+        "params": {
+         "semantics": "semantics/domains/session/"
+        }
+       }
+      }
+     ],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "storage",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      }
+     ],
+     "remedies": [],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "unnamed",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      }
+     ],
+     "remedies": [],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   }
+  ]
+ },
+ "explanations": {
+  "cases": {
+   "definition": [
+    {
+     "key": "home.exp.cases",
+     "params": {
+      "detail": {
+       "key": "home.exp.casesDetail",
+       "params": {
+        "covered": 5,
+        "total": 6
+       }
+      }
+     }
+    },
+    {
+     "key": "home.exp.casesProven"
+    }
+   ],
+   "reading": null
+  },
+  "plane": null,
+  "quality": {
+   "byDomain": [
+    {
+     "domain": "conditions",
+     "percent": 50,
+     "tier": "mid"
+    },
+    {
+     "domain": "containers",
+     "percent": 50,
+     "tier": "mid"
+    },
+    {
+     "domain": "dialogs",
+     "percent": 50,
+     "tier": "mid"
+    },
+    {
+     "domain": "frame",
+     "percent": 50,
+     "tier": "mid"
+    },
+    {
+     "domain": "journal",
+     "percent": 50,
+     "tier": "mid"
+    },
+    {
+     "domain": "unnamed",
+     "percent": 50,
+     "tier": "mid"
+    },
+    {
+     "domain": "storage",
+     "percent": 56.3,
+     "tier": "mid"
+    },
+    {
+     "domain": "session",
+     "percent": 60.7,
+     "tier": "mid"
+    },
+    {
+     "domain": "files",
+     "percent": 62.5,
+     "tier": "mid"
+    },
+    {
+     "domain": "arrival",
+     "percent": 87.5,
+     "tier": "high"
+    },
+    {
+     "domain": "calls",
+     "percent": 87.5,
+     "tier": "high"
+    },
+    {
+     "domain": "fields",
+     "percent": 87.5,
+     "tier": "high"
+    }
+   ],
+   "definition": [
+    {
+     "key": "home.exp.quality"
+    }
+   ]
+  },
+  "routes": null,
+  "semantic": {
+   "definition": {
+    "key": "home.exp.complete"
+   },
+   "toMigrate": {
+    "key": "home.exp.completeGo",
+    "params": {
+     "count": 1
+    }
+   }
+  }
+ },
+ "header": {
+  "gauges": [
+   {
+    "fraction": {
+     "key": "home.stat.casesFraction",
+     "params": {
+      "covered": 5,
+      "total": 6
+     }
+    },
+    "gap": [],
+    "kind": "cases",
+    "percent": 83.3,
+    "tier": "high"
+   },
+   {
+    "barPercent": 95.7,
+    "incomplete": {
+     "key": "home.stat.incomplete",
+     "params": {
+      "count": 1
+     }
+    },
+    "kind": "semantic",
+    "semantic": 22,
+    "tier": "high",
+    "total": 23
+   },
+   {
+    "kind": "lastRun",
+    "run": {
+     "failing": false,
+     "opens": null,
+     "passed": 23,
+     "statuses": [
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.passed",
+        "params": {
+         "count": 23
+        }
+       }
+      },
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.failed",
+        "params": {
+         "count": 0
+        }
+       }
+      }
+     ],
+     "total": 23
+    }
+   }
+  ],
+  "stacksBanner": null,
+  "title": {
+   "project": "@examples/technical-bench-browser",
+   "scope": []
+  }
+ },
+ "migration": null,
+ "questions": [
+  {
+   "detail": {
+    "key": "question.access.detail.openWithoutToken"
+   },
+   "kind": {
+    "key": "question.access"
+   },
+   "wording": [
+    {
+     "key": "question.access.openWithoutToken",
+     "params": {
+      "action": "Read the archived notes"
+     }
+    }
+   ]
+  }
+ ],
+ "stackMatrix": null,
+ "tracks": {
+  "count": {
+   "key": "cta.count",
+   "params": {
+    "count": 3
+   }
+  },
+  "folded": [],
+  "more": null,
+  "none": null,
+  "shown": [
+   {
+    "defect": false,
+    "kind": "cases",
+    "n": 1,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.cases.sentence",
+     "params": {
+      "count": 1
+     }
+    },
+    "sheet": "cases",
+    "unit": {
+     "key": "guide.cases.unit",
+     "params": {
+      "count": 1
+     }
+    },
+    "verb": {
+     "key": "cta.cases.verb"
+    }
+   },
+   {
+    "defect": false,
+    "kind": "holes",
+    "n": 1,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.holes.sentence",
+     "params": {
+      "count": 1
+     }
+    },
+    "sheet": "holes",
+    "unit": {
+     "key": "guide.holes.unit",
+     "params": {
+      "count": 1
+     }
+    },
+    "verb": {
+     "key": "cta.holes.verb"
+    }
+   },
+   {
+    "defect": false,
+    "kind": "incomplete",
+    "n": 1,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.incomplete.sentence",
+     "params": {
+      "count": 1,
+      "total": 23
+     }
+    },
+    "sheet": "incomplete",
+    "unit": {
+     "key": "guide.incomplete.unit",
+     "params": {
+      "count": 1
+     }
+    },
+    "verb": {
+     "key": "cta.incomplete.verb"
+    }
+   }
+  ]
+ },
+ "uncovered": null,
+ "ways": null
+}

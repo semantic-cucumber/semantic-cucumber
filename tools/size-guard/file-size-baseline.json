@@ -1,0 +1,16 @@
+{
+  "cucumber/src/entry-points/lsp/protocol.ts": 655,
+  "cucumber/src/entry-points/server/project-hub.ts": 673,
+  "cucumber/src/index.ts": 841,
+  "cucumber/src/model/judgements/application/http-links.ts": 598,
+  "cucumber/src/model/judgements/project/front-facet.ts": 828,
+  "cucumber/src/report/pages/application/map/drawing/exchange-geometry.ts": 512,
+  "cucumber/src/report/pages/application/map/gestures/map-gestures.ts": 638,
+  "cucumber/src/report/pages/run-report/back/explorer/screens/scenario/replay/replay-stage.ts": 606,
+  "cucumber/src/report/pages/run-report/back/explorer/screens/systems/system-view.ts": 531,
+  "cucumber/src/report/pages/run-report/front/home/front-home-view.ts": 553,
+  "cucumber/src/report/pages/shared/history/history-chart-view.ts": 592,
+  "cucumber/src/runtime/observation/execution-log.ts": 775,
+  "cucumber/src/runtime/observation/observation.ts": 713,
+  "playwright/src/playwright-browser-client.ts": 549
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@demo-shop/storefront-vanilla",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The demo-shop storefront without a framework (evol 089): the same DOM contract as the Angular one, so the storefront suite proves it owes nothing to a framework.",
+  "scripts": {
+    "start": "vite",
+    "demo": "vite --mode demo",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.5.4",
+    "vite": "^5.4.0"
+  }
+}

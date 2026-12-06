@@ -1,0 +1,106 @@
+{
+ "list": {
+  "count": {
+   "key": "events.found",
+   "params": {
+    "count": 1
+   }
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "id": "CalibrationRequested",
+      "topic": {
+       "key": "events.topic",
+       "params": {
+        "topic": "calibrations"
+       }
+      },
+      "useCases": [
+       {
+        "complete": false,
+        "count": "0 / 1",
+        "name": "Apply a calibration to a sensor, received in Avro"
+       }
+      ]
+     }
+    ],
+    "count": {
+     "key": "events.count",
+     "params": {
+      "count": 1
+     }
+    },
+    "producer": "calibrator"
+   }
+  ]
+ },
+ "sheets": {
+  "CalibrationRequested": {
+   "empty": null,
+   "eyebrow": {
+    "key": "events.dialog.eyebrow",
+    "params": {
+     "producer": "calibrator"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "events.figure.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "meta": {
+    "key": "events.topic",
+    "params": {
+     "topic": "calibrations"
+    }
+   },
+   "receivers": [
+    {
+     "key": "bus/an-avro-event-keeps-its-order.feature:8|Two calibrations of one sensor are applied in their order, from one partition, under their key",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "Two calibrations of one sensor are applied in their order, from one partition, …",
+       "trial": {
+        "key": "case.nominal"
+       }
+      }
+     }
+    }
+   ],
+   "title": "CalibrationRequested",
+   "useCases": [
+    {
+     "complete": false,
+     "count": "0 / 1",
+     "name": "Apply a calibration to a sensor, received in Avro"
+    }
+   ]
+  }
+ }
+}

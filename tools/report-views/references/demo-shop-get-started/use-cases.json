@@ -1,0 +1,375 @@
+{
+ "list": {
+  "actors": {
+   "byEvent": null,
+   "groups": [
+    {
+     "actors": [
+      {
+       "actor": "customer",
+       "checked": false,
+       "count": 1,
+       "name": "Customer"
+      }
+     ],
+     "check": "none",
+     "label": {
+      "key": "explore.segment.people"
+     },
+     "segment": "human"
+    }
+   ],
+   "label": {
+    "key": "explore.facet.all"
+   }
+  },
+  "apis": {
+   "label": {
+    "key": "explore.facet.allFeminine"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.allFeminine"
+     },
+     "on": true,
+     "value": ""
+    },
+    {
+     "label": "catalog",
+     "on": false,
+     "value": "catalog"
+    },
+    {
+     "label": "inventory",
+     "on": false,
+     "value": "inventory"
+    }
+   ]
+  },
+  "count": {
+   "key": "explore.actionsFound",
+   "params": {
+    "count": 1
+   }
+  },
+  "domains": {
+   "label": {
+    "key": "explore.facet.all"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.all"
+     },
+     "on": true,
+     "value": ""
+    },
+    {
+     "label": {
+      "key": "events.noDomain"
+     },
+     "on": false,
+     "value": "—"
+    }
+   ]
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "inventory",
+        "title": "Reserve the stock of an order",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Place an order",
+      "outcomes": [
+       {
+        "code": "201",
+        "tone": "ok"
+       },
+       {
+        "code": "401",
+        "tone": "caution"
+       }
+      ],
+      "sub": "placeOrder"
+     }
+    ],
+    "count": {
+     "key": "common.actions",
+     "params": {
+      "count": 1
+     }
+    },
+    "title": {
+     "key": "events.noDomain"
+    }
+   }
+  ],
+  "withoutUseCase": null
+ },
+ "sheets": {
+  "Place an order · —": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "201",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [
+      "no credentials"
+     ],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalog.readProduct"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "catalog"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "inventory.reserveStock"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "inventory"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 2
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Reserve the stock of an order",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "inventory"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": {
+      "key": "events.noDomain"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 2
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 0
+         }
+        }
+       ]
+      }
+     },
+     "value": "2 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "placeOrder"
+   },
+   "name": "Place an order",
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  }
+ }
+}

@@ -1,0 +1,844 @@
+{
+ "blind": false,
+ "details": [
+  {
+   "actor": "client",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Record a temperature reading, published in Avro",
+       "glyph": "✓",
+       "mark": "allowed",
+       "unproven": {
+        "key": "rights.unproven.notPlayed",
+        "params": {
+         "grant": {
+          "key": "grant.allowed"
+         }
+        }
+       }
+      }
+     ],
+     "count": 1,
+     "label": "Bus"
+    },
+    {
+     "actions": [
+      {
+       "action": "Ask each external API for its token",
+       "glyph": "✓",
+       "mark": "allowed",
+       "unproven": {
+        "key": "rights.unproven.notPlayed",
+        "params": {
+         "grant": {
+          "key": "grant.allowed"
+         }
+        }
+       }
+      },
+      {
+       "action": "Ask the carrier for its token",
+       "glyph": "✓",
+       "mark": "allowed",
+       "unproven": {
+        "key": "rights.unproven.notPlayed",
+        "params": {
+         "grant": {
+          "key": "grant.allowed"
+         }
+        }
+       }
+      },
+      {
+       "action": "Ask the three external APIs for their tokens",
+       "glyph": "✓",
+       "mark": "allowed",
+       "unproven": {
+        "key": "rights.unproven.notPlayed",
+        "params": {
+         "grant": {
+          "key": "grant.allowed"
+         }
+        }
+       }
+      },
+      {
+       "action": "Download an invoice as PDF",
+       "glyph": "✓",
+       "mark": "allowed",
+       "unproven": {
+        "key": "rights.unproven.notPlayed",
+        "params": {
+         "grant": {
+          "key": "grant.allowed"
+         }
+        }
+       }
+      },
+      {
+       "action": "Export the orders as CSV",
+       "glyph": "✓",
+       "mark": "allowed",
+       "unproven": {
+        "key": "rights.unproven.notPlayed",
+        "params": {
+         "grant": {
+          "key": "grant.allowed"
+         }
+        }
+       }
+      },
+      {
+       "action": "Import a CSV sent as text",
+       "glyph": "✓",
+       "mark": "allowed",
+       "unproven": {
+        "key": "rights.unproven.notPlayed",
+        "params": {
+         "grant": {
+          "key": "grant.allowed"
+         }
+        }
+       }
+      },
+      {
+       "action": "Post a notice to the catalog",
+       "glyph": "✓",
+       "mark": "allowed",
+       "unproven": {
+        "key": "rights.unproven.notPlayed",
+        "params": {
+         "grant": {
+          "key": "grant.allowed"
+         }
+        }
+       }
+      },
+      {
+       "action": "Read the preferences, set as cookies",
+       "glyph": "✓",
+       "mark": "allowed",
+       "unproven": {
+        "key": "rights.unproven.notPlayed",
+        "params": {
+         "grant": {
+          "key": "grant.allowed"
+         }
+        }
+       }
+      },
+      {
+       "action": "Read what the service received, with a header of the call",
+       "glyph": "✓",
+       "mark": "allowed",
+       "unproven": {
+        "key": "rights.unproven.notPlayed",
+        "params": {
+         "grant": {
+          "key": "grant.allowed"
+         }
+        }
+       }
+      },
+      {
+       "action": "Read what the service received, with a query of the call",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Upload a file as multipart",
+       "glyph": "✓",
+       "mark": "allowed",
+       "unproven": {
+        "key": "rights.unproven.notPlayed",
+        "params": {
+         "grant": {
+          "key": "grant.allowed"
+         }
+        }
+       }
+      }
+     ],
+     "count": 11,
+     "label": "Http"
+    },
+    {
+     "actions": [
+      {
+       "action": "Raise an alert, pushed on the live channel",
+       "glyph": "✓",
+       "mark": "allowed",
+       "unproven": {
+        "key": "rights.unproven.notPlayed",
+        "params": {
+         "grant": {
+          "key": "grant.allowed"
+         }
+        }
+       }
+      }
+     ],
+     "count": 1,
+     "label": "Push"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Client"
+    }
+   }
+  },
+  {
+   "actor": "newcomer",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Read the opening hours",
+       "glyph": "✓",
+       "mark": "allowed",
+       "unproven": {
+        "key": "rights.unproven.notPlayed",
+        "params": {
+         "grant": {
+          "key": "grant.allowed"
+         }
+        }
+       }
+      }
+     ],
+     "count": 1,
+     "label": "Http"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Newcomer"
+    }
+   }
+  }
+ ],
+ "grids": [
+  {
+   "actors": [
+    {
+     "actor": "client",
+     "name": "Client"
+    },
+    {
+     "actor": "newcomer",
+     "name": "Newcomer"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Bus",
+     "rows": [
+      {
+       "action": "Record a temperature reading, published in Avro",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "client",
+          {
+           "key": "rights.unproven.notPlayed",
+           "params": {
+            "grant": {
+             "key": "grant.allowed"
+            }
+           }
+          }
+         ],
+         "tone": "none",
+         "unproven": {
+          "key": "rights.unproven.notPlayed",
+          "params": {
+           "grant": {
+            "key": "grant.allowed"
+           }
+          }
+         }
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Http",
+     "rows": [
+      {
+       "action": "Ask each external API for its token",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "client",
+          {
+           "key": "rights.unproven.notPlayed",
+           "params": {
+            "grant": {
+             "key": "grant.allowed"
+            }
+           }
+          }
+         ],
+         "tone": "none",
+         "unproven": {
+          "key": "rights.unproven.notPlayed",
+          "params": {
+           "grant": {
+            "key": "grant.allowed"
+           }
+          }
+         }
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Ask the carrier for its token",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "client",
+          {
+           "key": "rights.unproven.notPlayed",
+           "params": {
+            "grant": {
+             "key": "grant.allowed"
+            }
+           }
+          }
+         ],
+         "tone": "none",
+         "unproven": {
+          "key": "rights.unproven.notPlayed",
+          "params": {
+           "grant": {
+            "key": "grant.allowed"
+           }
+          }
+         }
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Ask the three external APIs for their tokens",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "client",
+          {
+           "key": "rights.unproven.notPlayed",
+           "params": {
+            "grant": {
+             "key": "grant.allowed"
+            }
+           }
+          }
+         ],
+         "tone": "none",
+         "unproven": {
+          "key": "rights.unproven.notPlayed",
+          "params": {
+           "grant": {
+            "key": "grant.allowed"
+           }
+          }
+         }
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Download an invoice as PDF",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "client",
+          {
+           "key": "rights.unproven.notPlayed",
+           "params": {
+            "grant": {
+             "key": "grant.allowed"
+            }
+           }
+          }
+         ],
+         "tone": "none",
+         "unproven": {
+          "key": "rights.unproven.notPlayed",
+          "params": {
+           "grant": {
+            "key": "grant.allowed"
+           }
+          }
+         }
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Export the orders as CSV",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "client",
+          {
+           "key": "rights.unproven.notPlayed",
+           "params": {
+            "grant": {
+             "key": "grant.allowed"
+            }
+           }
+          }
+         ],
+         "tone": "none",
+         "unproven": {
+          "key": "rights.unproven.notPlayed",
+          "params": {
+           "grant": {
+            "key": "grant.allowed"
+           }
+          }
+         }
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Import a CSV sent as text",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "client",
+          {
+           "key": "rights.unproven.notPlayed",
+           "params": {
+            "grant": {
+             "key": "grant.allowed"
+            }
+           }
+          }
+         ],
+         "tone": "none",
+         "unproven": {
+          "key": "rights.unproven.notPlayed",
+          "params": {
+           "grant": {
+            "key": "grant.allowed"
+           }
+          }
+         }
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Post a notice to the catalog",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "client",
+          {
+           "key": "rights.unproven.notPlayed",
+           "params": {
+            "grant": {
+             "key": "grant.allowed"
+            }
+           }
+          }
+         ],
+         "tone": "none",
+         "unproven": {
+          "key": "rights.unproven.notPlayed",
+          "params": {
+           "grant": {
+            "key": "grant.allowed"
+           }
+          }
+         }
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Read the opening hours",
+       "cells": [
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "client",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        },
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "newcomer",
+          {
+           "key": "rights.unproven.notPlayed",
+           "params": {
+            "grant": {
+             "key": "grant.allowed"
+            }
+           }
+          }
+         ],
+         "tone": "none",
+         "unproven": {
+          "key": "rights.unproven.notPlayed",
+          "params": {
+           "grant": {
+            "key": "grant.allowed"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "action": "Read the preferences, set as cookies",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "client",
+          {
+           "key": "rights.unproven.notPlayed",
+           "params": {
+            "grant": {
+             "key": "grant.allowed"
+            }
+           }
+          }
+         ],
+         "tone": "none",
+         "unproven": {
+          "key": "rights.unproven.notPlayed",
+          "params": {
+           "grant": {
+            "key": "grant.allowed"
+           }
+          }
+         }
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Read what the service received, with a header of the call",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "client",
+          {
+           "key": "rights.unproven.notPlayed",
+           "params": {
+            "grant": {
+             "key": "grant.allowed"
+            }
+           }
+          }
+         ],
+         "tone": "none",
+         "unproven": {
+          "key": "rights.unproven.notPlayed",
+          "params": {
+           "grant": {
+            "key": "grant.allowed"
+           }
+          }
+         }
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Read what the service received, with a query of the call",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "client",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Upload a file as multipart",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "client",
+          {
+           "key": "rights.unproven.notPlayed",
+           "params": {
+            "grant": {
+             "key": "grant.allowed"
+            }
+           }
+          }
+         ],
+         "tone": "none",
+         "unproven": {
+          "key": "rights.unproven.notPlayed",
+          "params": {
+           "grant": {
+            "key": "grant.allowed"
+           }
+          }
+         }
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Push",
+     "rows": [
+      {
+       "action": "Raise an alert, pushed on the live channel",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "client",
+          {
+           "key": "rights.unproven.notPlayed",
+           "params": {
+            "grant": {
+             "key": "grant.allowed"
+            }
+           }
+          }
+         ],
+         "tone": "none",
+         "unproven": {
+          "key": "rights.unproven.notPlayed",
+          "params": {
+           "grant": {
+            "key": "grant.allowed"
+           }
+          }
+         }
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.human"
+   },
+   "kind": "human"
+  }
+ ],
+ "segments": [
+  {
+   "cards": [
+    {
+     "actor": "client",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 13
+      }
+     },
+     "name": "Client",
+     "nature": {
+      "key": "actorKind.human"
+     }
+    },
+    {
+     "actor": "newcomer",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 1
+      }
+     },
+     "name": "Newcomer",
+     "nature": {
+      "key": "actorKind.human"
+     }
+    }
+   ],
+   "icon": "person",
+   "label": {
+    "key": "explore.segment.people"
+   },
+   "segment": "human"
+  }
+ ]
+}

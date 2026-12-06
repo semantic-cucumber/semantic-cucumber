@@ -1,0 +1,1856 @@
+{
+ "list": {
+  "actors": {
+   "byEvent": null,
+   "groups": [
+    {
+     "actors": [
+      {
+       "actor": "customer",
+       "checked": false,
+       "count": 5,
+       "name": "Customer"
+      },
+      {
+       "actor": "support agent",
+       "checked": false,
+       "count": 4,
+       "name": "Support agent"
+      },
+      {
+       "actor": "visitor",
+       "checked": false,
+       "count": 5,
+       "name": "Visitor"
+      }
+     ],
+     "check": "none",
+     "label": {
+      "key": "explore.segment.people"
+     },
+     "segment": "human"
+    }
+   ],
+   "label": {
+    "key": "explore.facet.all"
+   }
+  },
+  "apis": {
+   "label": {
+    "key": "explore.facet.allFeminine"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.allFeminine"
+     },
+     "on": true,
+     "value": ""
+    },
+    {
+     "label": "catalog:products",
+     "on": false,
+     "value": "catalog:products"
+    },
+    {
+     "label": "inventory:reservations",
+     "on": false,
+     "value": "inventory:reservations"
+    },
+    {
+     "label": "payments:refunds",
+     "on": false,
+     "value": "payments:refunds"
+    }
+   ]
+  },
+  "count": {
+   "key": "explore.actionsFound",
+   "params": {
+    "count": 5
+   }
+  },
+  "domains": {
+   "label": {
+    "key": "explore.facet.all"
+   },
+   "options": [
+    {
+     "label": {
+      "key": "explore.facet.all"
+     },
+     "on": true,
+     "value": ""
+    },
+    {
+     "label": "Ordering",
+     "on": false,
+     "value": "ordering"
+    }
+   ]
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer",
+         "support agent",
+         "visitor"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": true,
+        "text": {
+         "key": "family.event"
+        },
+        "title": {
+         "key": "family.event"
+        },
+        "warn": false
+       },
+       {
+        "generic": false,
+        "text": "inventory:reservations",
+        "title": "Release the stock of an order",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 7
+        }
+       },
+       "value": 7
+      },
+      "name": "Cancel an order",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       },
+       {
+        "code": "401",
+        "tone": "caution"
+       },
+       {
+        "code": "403",
+        "tone": "caution"
+       },
+       {
+        "code": "404",
+        "tone": "caution"
+       },
+       {
+        "code": "502",
+        "tone": "caution"
+       }
+      ],
+      "sub": "cancelOrder"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer",
+         "visitor"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 3
+        }
+       },
+       "value": 3
+      },
+      "name": "Hide an order from the history",
+      "outcomes": [
+       {
+        "code": "204",
+        "tone": "ok"
+       },
+       {
+        "code": "401",
+        "tone": "caution"
+       }
+      ],
+      "sub": "hideOrder"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer",
+         "support agent",
+         "visitor"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 5
+        }
+       },
+       "value": 5
+      },
+      "name": "List my orders",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       },
+       {
+        "code": "401",
+        "tone": "caution"
+       },
+       {
+        "code": "403",
+        "tone": "caution"
+       }
+      ],
+      "sub": "listOrders"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer",
+         "support agent",
+         "visitor"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "inventory:reservations",
+        "title": "Reserve the stock of an order",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 11
+        }
+       },
+       "value": 11
+      },
+      "name": "Place an order",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       },
+       {
+        "code": "201",
+        "tone": "ok"
+       },
+       {
+        "code": "400",
+        "tone": "caution"
+       },
+       {
+        "code": "401",
+        "tone": "caution"
+       },
+       {
+        "code": "403",
+        "tone": "caution"
+       },
+       {
+        "code": "422",
+        "tone": "caution"
+       },
+       {
+        "code": "503",
+        "tone": "caution"
+       }
+      ],
+      "sub": "placeOrder"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "customer",
+         "support agent",
+         "visitor"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "payments:refunds",
+        "title": "Refund the payment of an order",
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 6
+        }
+       },
+       "value": 6
+      },
+      "name": "Refund an order",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       },
+       {
+        "code": "401",
+        "tone": "caution"
+       },
+       {
+        "code": "403",
+        "tone": "caution"
+       },
+       {
+        "code": "404",
+        "tone": "caution"
+       },
+       {
+        "code": "409",
+        "tone": "caution"
+       },
+       {
+        "code": "502",
+        "tone": "caution"
+       }
+      ],
+      "sub": "refundOrder"
+     }
+    ],
+    "count": {
+     "key": "common.actions",
+     "params": {
+      "count": 5
+     }
+    },
+    "title": "Ordering"
+   }
+  ],
+  "withoutUseCase": null
+ },
+ "sheets": {
+  "Cancel an order · ordering": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "3",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [
+      {
+       "code": "404",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.serverError"
+     },
+     "outcomes": [
+      {
+       "code": "502",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "orderEvents"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "bus:orders"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "ordersDb"
+       ]
+      },
+      "role": null,
+      "system": "db:orders"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.failureTested"
+       },
+       "tone": "ok"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "inventory.releaseStock"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "inventory:reservations"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 1,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "event",
+     "generic": true,
+     "label": {
+      "key": "family.event"
+     },
+     "nature": {
+      "key": "family.event"
+     },
+     "system": "bus:orders"
+    },
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Release the stock of an order",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "inventory:reservations"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Ordering"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 7
+      }
+     },
+     "value": "7"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "4 / 4"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": {
+    "key": "action.genericNote"
+   },
+   "meta": {
+    "constant": "cancelOrder"
+   },
+   "name": "Cancel an order",
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    },
+    {
+     "actor": "support agent",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    },
+    {
+     "actor": "visitor",
+     "glyph": "🔑",
+     "mark": "unauthenticated",
+     "said": {
+      "key": "grant.unauthenticated"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Hide an order from the history · ordering": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "204",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [
+      {
+       "code": "204",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    }
+   ],
+   "contexts": [
+    {
+     "actor": "customer",
+     "empty": null,
+     "outcomes": [
+      {
+       "code": "204",
+       "tone": "ok",
+       "verdict": {
+        "text": {
+         "key": "context.covers"
+        },
+        "tone": "ok"
+       }
+      }
+     ],
+     "relation": {
+      "key": "context.withinScope"
+     },
+     "roles": [],
+     "scopes": []
+    },
+    {
+     "actor": "customer",
+     "empty": null,
+     "outcomes": [
+      {
+       "code": "204",
+       "tone": "ok",
+       "verdict": {
+        "hint": {
+         "key": "context.neutralisedHint.write"
+        },
+        "text": {
+         "key": "grant.neutralised"
+        },
+        "tone": "neu"
+       }
+      }
+     ],
+     "relation": {
+      "key": "context.beyondScope"
+     },
+     "roles": [],
+     "scopes": []
+    }
+   ],
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "ordersDb"
+       ]
+      },
+      "role": null,
+      "system": "db:orders"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Ordering"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": "3"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "3 / 4"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "hideOrder"
+   },
+   "name": "Hide an order from the history",
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    },
+    {
+     "actor": "visitor",
+     "glyph": "🔑",
+     "mark": "unauthenticated",
+     "said": {
+      "key": "grant.unauthenticated"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "List my orders · ordering": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "3",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "ordersDb"
+       ]
+      },
+      "role": null,
+      "system": "db:orders"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Ordering"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 5
+      }
+     },
+     "value": "5"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 1
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 3
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 0
+         }
+        }
+       ]
+      }
+     },
+     "value": "3 / 3"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "listOrders"
+   },
+   "name": "List my orders",
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    },
+    {
+     "actor": "support agent",
+     "glyph": "🔒",
+     "mark": "forbidden",
+     "said": {
+      "key": "grant.forbidden"
+     }
+    },
+    {
+     "actor": "visitor",
+     "glyph": "🔑",
+     "mark": "unauthenticated",
+     "said": {
+      "key": "grant.unauthenticated"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Place an order · ordering": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      },
+      {
+       "code": "201",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "4",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": "",
+     "trigger": {
+      "name": "current",
+      "routes": {
+       "as": "dots",
+       "list": [
+        "POST /orders"
+       ]
+      }
+     }
+    },
+    {
+     "authentications": [
+      "no credentials"
+     ],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "2",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.badRequest"
+     },
+     "outcomes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.businessRefusal"
+     },
+     "outcomes": [
+      {
+       "code": "422",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.serverError"
+     },
+     "outcomes": [
+      {
+       "code": "503",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "2",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "201",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "2",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": "",
+     "trigger": {
+      "name": "legacy",
+      "routes": {
+       "as": "dots",
+       "list": [
+        "POST /api/orders"
+       ]
+      }
+     }
+    },
+    {
+     "authentications": [
+      "no credentials"
+     ],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "2",
+     "status": {
+      "hint": {
+       "key": "case.writtenNotPlayedThroughHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedThrough",
+       "params": {
+        "ways": {
+         "as": "and",
+         "list": [
+          "the legacy route"
+         ]
+        }
+       }
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenNotPlayedThroughHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedThrough",
+       "params": {
+        "ways": {
+         "as": "and",
+         "list": [
+          "the legacy route"
+         ]
+        }
+       }
+      },
+      "tone": "amb"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.badRequest"
+     },
+     "outcomes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenNotPlayedThroughHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedThrough",
+       "params": {
+        "ways": {
+         "as": "and",
+         "list": [
+          "the legacy route"
+         ]
+        }
+       }
+      },
+      "tone": "amb"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.businessRefusal"
+     },
+     "outcomes": [
+      {
+       "code": "422",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenNotPlayedThroughHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedThrough",
+       "params": {
+        "ways": {
+         "as": "and",
+         "list": [
+          "the legacy route"
+         ]
+        }
+       }
+      },
+      "tone": "amb"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.serverError"
+     },
+     "outcomes": [
+      {
+       "code": "503",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "2",
+     "status": {
+      "hint": {
+       "key": "case.writtenNotPlayedThroughHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedThrough",
+       "params": {
+        "ways": {
+         "as": "and",
+         "list": [
+          "the legacy route"
+         ]
+        }
+       }
+      },
+      "tone": "amb"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.failureTested"
+       },
+       "tone": "ok"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalog.readProduct"
+       ]
+      },
+      "role": {
+       "key": "action.role.read"
+      },
+      "system": "catalog:products"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "ordersDb"
+       ]
+      },
+      "role": null,
+      "system": "db:orders"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.failureTested"
+       },
+       "tone": "ok"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "inventory.reserveStock"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "inventory:reservations"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 2,
+       "total": 2
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Reserve the stock of an order",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "inventory:reservations"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Ordering"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 11
+      }
+     },
+     "value": "11"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 4
+         }
+        },
+        {
+         "key": "action.figure.unproven",
+         "params": {
+          "count": 2
+         }
+        }
+       ]
+      }
+     },
+     "value": "4 / 6"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "2 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "placeOrder"
+   },
+   "name": "Place an order",
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    },
+    {
+     "actor": "support agent",
+     "glyph": "🔒",
+     "mark": "forbidden",
+     "said": {
+      "key": "grant.forbidden"
+     }
+    },
+    {
+     "actor": "visitor",
+     "glyph": "🔑",
+     "mark": "unauthenticated",
+     "said": {
+      "key": "grant.unauthenticated"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Refund an order · ordering": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [
+      {
+       "code": "404",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.conflict"
+     },
+     "outcomes": [
+      {
+       "code": "409",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.serverError"
+     },
+     "outcomes": [
+      {
+       "code": "502",
+       "tone": "caution"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "ordersDb"
+       ]
+      },
+      "role": null,
+      "system": "db:orders"
+     },
+     {
+      "failure": {
+       "text": {
+        "key": "action.failureTested"
+       },
+       "tone": "ok"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "payments.refundPayment"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "payments:refunds"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 1,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Refund the payment of an order",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "payments:refunds"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Ordering"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 6
+      }
+     },
+     "value": "6"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "4 / 4"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "refundOrder"
+   },
+   "name": "Refund an order",
+   "rights": [
+    {
+     "actor": "customer",
+     "glyph": "🔒",
+     "mark": "forbidden",
+     "said": {
+      "key": "grant.forbidden"
+     }
+    },
+    {
+     "actor": "support agent",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    },
+    {
+     "actor": "visitor",
+     "glyph": "🔑",
+     "mark": "unauthenticated",
+     "said": {
+      "key": "grant.unauthenticated"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  }
+ }
+}

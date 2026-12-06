@@ -1,0 +1,4 @@
+.embed-root { padding:.5rem; }
+.embed-message { margin:2rem auto; max-width:32rem; text-align:center; color:var(--muted); }
+.nav-miss { position:sticky; top:0; z-index:50; display:flex; gap:.6rem; align-items:center; justify-content:center; font-size:.8rem; color:var(--ink); background:color-mix(in srgb, var(--brand-2) 14%, var(--paper)); padding:.35rem .8rem; }
+.nav-miss button { border:0; background:none; cursor:pointer; font-size:1rem; color:inherit; }

@@ -1,0 +1,10 @@
+{
+  "httpRoutes": "../../../apps/demo-shop/orders/openapi.json",
+  "mocks": {
+    "mountPoints": {
+      "payments": {
+        "at": "/payments"
+      }
+    }
+  }
+}

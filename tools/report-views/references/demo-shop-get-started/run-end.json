@@ -1,0 +1,28 @@
+{
+ "en": [
+  "Coverage",
+  "  Cases proven: 2 of 2 expected (100%), over 1 use case.",
+  "",
+  "Never tested with a dependency down",
+  "  Place an order   catalog (read), inventory (read and written)",
+  "",
+  "Report",
+  "  Model: reports/demo-shop-get-started.model.json",
+  "",
+  "✔ 2 scenarios passed",
+  "Your report: file:///project/reports/semantic-report.html"
+ ],
+ "fr": [
+  "Couverture",
+  "  Cas prouvés : 2 sur 2 attendus (100 %), sur 1 use case.",
+  "",
+  "Jamais testés avec une dépendance en panne",
+  "  Place an order   catalog (lue), inventory (lue et écrite)",
+  "",
+  "Rapport",
+  "  Modèle : reports/demo-shop-get-started.model.json",
+  "",
+  "✔ 2 scénarios passés",
+  "Votre rapport : file:///project/reports/semantic-report.html"
+ ]
+}

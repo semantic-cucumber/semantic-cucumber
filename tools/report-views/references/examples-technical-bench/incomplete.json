@@ -1,0 +1,844 @@
+{
+ "all": {
+  "all": 4,
+  "explanation": {
+   "key": "incomplete.explain.all"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unmockedQuery",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 3,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "classicThen",
+      "needsRun": false
+     },
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "groups": [
+   {
+    "densityPercent": 3.4,
+    "domain": "http",
+    "problems": 3,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "carrier:tokens:getToken",
+        "dimmed": false,
+        "kind": "unmockedQuery",
+        "line": 6,
+        "payloads": [],
+        "peekable": false,
+        "text": "carrier:tokens:getToken"
+       }
+      ],
+      "feature": "features/http/call-no-stub-answers.feature",
+      "key": "http/call-no-stub-answers.feature:6|The carrier is asked for a token no step prepared",
+      "line": 6,
+      "name": "The carrier is asked for a token no step prepared",
+      "problems": [
+       {
+        "detail": "carrier:tokens:getToken",
+        "dimmed": false,
+        "kind": "unmockedQuery",
+        "line": 6,
+        "payloads": [],
+        "peekable": false,
+        "text": "carrier:tokens:getToken"
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "dimmed": false,
+        "kind": "classicThen",
+        "line": 14,
+        "payloads": [],
+        "peekable": true,
+        "text": "the catalog notice stub has received the notice \"first\""
+       }
+      ],
+      "feature": "features/http/reloaded-mappings.feature",
+      "key": "http/reloaded-mappings.feature:10|A notice is posted, after the suite reloaded its mappings",
+      "line": 10,
+      "name": "A notice is posted, after the suite reloaded its mappings",
+      "problems": [
+       {
+        "dimmed": false,
+        "kind": "classicThen",
+        "line": 14,
+        "payloads": [],
+        "peekable": true,
+        "text": "the catalog notice stub has received the notice \"first\""
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "dimmed": false,
+        "kind": "classicThen",
+        "line": 20,
+        "payloads": [],
+        "peekable": true,
+        "text": "the catalog notice stub has received the notice \"second\""
+       }
+      ],
+      "feature": "features/http/reloaded-mappings.feature",
+      "key": "http/reloaded-mappings.feature:16|The next scenario still reads the reloaded stub",
+      "line": 16,
+      "name": "The next scenario still reads the reloaded stub",
+      "problems": [
+       {
+        "dimmed": false,
+        "kind": "classicThen",
+        "line": 20,
+        "payloads": [],
+        "peekable": true,
+        "text": "the catalog notice stub has received the notice \"second\""
+       }
+      ]
+     }
+    ],
+    "scenarios": 3
+   },
+   {
+    "densityPercent": 12.5,
+    "domain": "push",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "dimmed": false,
+        "kind": "severalActs",
+        "line": 19,
+        "payloads": [],
+        "peekable": true,
+        "text": "Ada raises the alert \"boiler offline\""
+       }
+      ],
+      "feature": "features/push/live-channel.feature",
+      "key": "push/live-channel.feature:17|A channel the service ends is never read as a silence",
+      "line": 17,
+      "name": "A channel the service ends is never read as a silence",
+      "problems": [
+       {
+        "dimmed": false,
+        "kind": "severalActs",
+        "line": 19,
+        "payloads": [],
+        "peekable": true,
+        "text": "Ada raises the alert \"boiler offline\""
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 4,
+    "total": 24
+   }
+  }
+ },
+ "classicGiven": {
+  "all": 4,
+  "exampleKind": "classicGiven",
+  "explanation": {
+   "key": "incomplete.explain.classicGiven"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unmockedQuery",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 3,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "classicThen",
+      "needsRun": false
+     },
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicGiven"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 4,
+    "total": 24
+   }
+  }
+ },
+ "classicThen": {
+  "all": 4,
+  "exampleKind": "classicThen",
+  "explanation": {
+   "key": "incomplete.explain.classicThen"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unmockedQuery",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 3,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "classicThen",
+      "needsRun": false
+     },
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicThen"
+  ],
+  "groups": [
+   {
+    "densityPercent": 2.2,
+    "domain": "http",
+    "problems": 2,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "dimmed": false,
+        "kind": "classicThen",
+        "line": 14,
+        "payloads": [],
+        "peekable": true,
+        "text": "the catalog notice stub has received the notice \"first\""
+       }
+      ],
+      "feature": "features/http/reloaded-mappings.feature",
+      "key": "http/reloaded-mappings.feature:10|A notice is posted, after the suite reloaded its mappings",
+      "line": 10,
+      "name": "A notice is posted, after the suite reloaded its mappings",
+      "problems": [
+       {
+        "dimmed": false,
+        "kind": "classicThen",
+        "line": 14,
+        "payloads": [],
+        "peekable": true,
+        "text": "the catalog notice stub has received the notice \"first\""
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "dimmed": false,
+        "kind": "classicThen",
+        "line": 20,
+        "payloads": [],
+        "peekable": true,
+        "text": "the catalog notice stub has received the notice \"second\""
+       }
+      ],
+      "feature": "features/http/reloaded-mappings.feature",
+      "key": "http/reloaded-mappings.feature:16|The next scenario still reads the reloaded stub",
+      "line": 16,
+      "name": "The next scenario still reads the reloaded stub",
+      "problems": [
+       {
+        "dimmed": false,
+        "kind": "classicThen",
+        "line": 20,
+        "payloads": [],
+        "peekable": true,
+        "text": "the catalog notice stub has received the notice \"second\""
+       }
+      ]
+     }
+    ],
+    "scenarios": 2
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 4,
+    "total": 24
+   }
+  }
+ },
+ "missedOutage": {
+  "all": 4,
+  "exampleKind": "missedOutage",
+  "explanation": {
+   "key": "incomplete.explain.missedOutage"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unmockedQuery",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 3,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "classicThen",
+      "needsRun": false
+     },
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "missedOutage"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 4,
+    "total": 24
+   }
+  }
+ },
+ "noUseCase": {
+  "all": 4,
+  "exampleKind": "noUseCase",
+  "explanation": {
+   "key": "incomplete.explain.noUseCase"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unmockedQuery",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 3,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "classicThen",
+      "needsRun": false
+     },
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "noUseCase"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 4,
+    "total": 24
+   }
+  }
+ },
+ "severalActs": {
+  "all": 4,
+  "exampleKind": "severalActs",
+  "explanation": {
+   "key": "incomplete.explain.severalActs"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unmockedQuery",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 3,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "classicThen",
+      "needsRun": false
+     },
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "severalActs"
+  ],
+  "groups": [
+   {
+    "densityPercent": 12.5,
+    "domain": "push",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "dimmed": false,
+        "kind": "severalActs",
+        "line": 19,
+        "payloads": [],
+        "peekable": true,
+        "text": "Ada raises the alert \"boiler offline\""
+       }
+      ],
+      "feature": "features/push/live-channel.feature",
+      "key": "push/live-channel.feature:17|A channel the service ends is never read as a silence",
+      "line": 17,
+      "name": "A channel the service ends is never read as a silence",
+      "problems": [
+       {
+        "dimmed": false,
+        "kind": "severalActs",
+        "line": 19,
+        "payloads": [],
+        "peekable": true,
+        "text": "Ada raises the alert \"boiler offline\""
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 4,
+    "total": 24
+   }
+  }
+ },
+ "unassertedEffect": {
+  "all": 4,
+  "exampleKind": "unassertedEffect",
+  "explanation": {
+   "key": "incomplete.explain.unassertedEffect"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unmockedQuery",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 3,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "classicThen",
+      "needsRun": false
+     },
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unassertedEffect"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 4,
+    "total": 24
+   }
+  }
+ },
+ "uncalledMock": {
+  "all": 4,
+  "exampleKind": "uncalledMock",
+  "explanation": {
+   "key": "incomplete.explain.uncalledMock"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unmockedQuery",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 3,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "classicThen",
+      "needsRun": false
+     },
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "uncalledMock"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 4,
+    "total": 24
+   }
+  }
+ },
+ "undefinedStep": {
+  "all": 4,
+  "exampleKind": "undefinedStep",
+  "explanation": {
+   "key": "incomplete.explain.undefinedStep"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unmockedQuery",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 3,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "classicThen",
+      "needsRun": false
+     },
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "undefinedStep"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 4,
+    "total": 24
+   }
+  }
+ },
+ "unmockedQuery": {
+  "all": 4,
+  "exampleKind": "unmockedQuery",
+  "explanation": {
+   "key": "incomplete.explain.unmockedQuery"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unmockedQuery",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 3,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "classicThen",
+      "needsRun": false
+     },
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unmockedQuery"
+  ],
+  "groups": [
+   {
+    "densityPercent": 1.1,
+    "domain": "http",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "carrier:tokens:getToken",
+        "dimmed": false,
+        "kind": "unmockedQuery",
+        "line": 6,
+        "payloads": [],
+        "peekable": false,
+        "text": "carrier:tokens:getToken"
+       }
+      ],
+      "feature": "features/http/call-no-stub-answers.feature",
+      "key": "http/call-no-stub-answers.feature:6|The carrier is asked for a token no step prepared",
+      "line": 6,
+      "name": "The carrier is asked for a token no step prepared",
+      "problems": [
+       {
+        "detail": "carrier:tokens:getToken",
+        "dimmed": false,
+        "kind": "unmockedQuery",
+        "line": 6,
+        "payloads": [],
+        "peekable": false,
+        "text": "carrier:tokens:getToken"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 4,
+    "total": 24
+   }
+  }
+ }
+}

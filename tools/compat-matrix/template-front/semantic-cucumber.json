@@ -1,0 +1,8 @@
+{
+  "env": {
+    "start": "node app/server.mjs",
+    "health": "http://localhost:4720/",
+    "healthTimeoutSeconds": 30,
+    "vars": { "REPLAY": "true" }
+  }
+}

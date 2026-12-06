@@ -1,0 +1,154 @@
+{
+ "blocks": [
+  {
+   "action": "Remove a line from the cart",
+   "count": 1,
+   "countLabel": {
+    "key": "holes.count",
+    "params": {
+     "count": 1
+    }
+   },
+   "gaps": [
+    {
+     "change": {
+      "key": "effect.keptNowEntries",
+      "params": {
+       "count": 0
+      }
+     },
+     "family": "storage",
+     "payload": null,
+     "system": "storage:shop.cart"
+    }
+   ],
+   "go": {
+    "key": "holes.seeScenarios"
+   }
+  },
+  {
+   "action": "Set a line aside for later",
+   "count": 1,
+   "countLabel": {
+    "key": "holes.count",
+    "params": {
+     "count": 1
+    }
+   },
+   "gaps": [
+    {
+     "change": {
+      "key": "effect.keptNowEntries",
+      "params": {
+       "count": 1
+      }
+     },
+     "family": "storage",
+     "payload": {
+      "change": {
+       "count": 1,
+       "kind": "keptNow"
+      },
+      "example": {
+       "feature": "later.feature",
+       "label": "A line set aside for later leaves the total",
+       "scenario": "A line set aside for later leaves the total"
+      },
+      "producers": [
+       {
+        "feature": "later.feature",
+        "label": "A line set aside for later leaves the total",
+        "scenario": "A line set aside for later leaves the total"
+       }
+      ],
+      "samples": [
+       "{\"sku\":\"desk-lamp\",\"name\":\"Desk lamp\",\"price\":2400,\"quantity\":2,\"image\":\"/assets/products/desk-lamp.webp\"}"
+      ],
+      "system": "storage:shop.cart",
+      "systemKey": "storage:shop.cart"
+     },
+     "system": "storage:shop.cart"
+    }
+   ],
+   "go": {
+    "key": "holes.seeScenarios"
+   }
+  },
+  {
+   "action": "Put a line set aside back in the cart",
+   "count": 1,
+   "countLabel": {
+    "key": "holes.count",
+    "params": {
+     "count": 1
+    }
+   },
+   "gaps": [
+    {
+     "change": {
+      "key": "effect.keptNowEntries",
+      "params": {
+       "count": 0
+      }
+     },
+     "family": "storage",
+     "payload": null,
+     "system": "storage:shop.savedForLater"
+    }
+   ],
+   "go": {
+    "key": "holes.seeScenarios"
+   }
+  },
+  {
+   "action": "Hide an order from the history",
+   "count": 1,
+   "countLabel": {
+    "key": "holes.count",
+    "params": {
+     "count": 1
+    }
+   },
+   "gaps": [
+    {
+     "change": {
+      "key": "effect.entries",
+      "params": {
+       "count": 1
+      }
+     },
+     "family": "partner",
+     "payload": {
+      "change": {
+       "count": 1,
+       "kind": "entries"
+      },
+      "example": {
+       "feature": "history.feature",
+       "label": "Hiding an order removes it from the history",
+       "scenario": "Hiding an order removes it from the history"
+      },
+      "producers": [
+       {
+        "feature": "history.feature",
+        "label": "Hiding an order removes it from the history",
+        "scenario": "Hiding an order removes it from the history"
+       }
+      ],
+      "samples": [
+       "{\"url\":\"http://localhost:4320/orders/o-1001/hide\",\"method\":\"POST\",\"bodyText\":\"\",\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/orders\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"calledUrl\":\"http://localhost:4320/api/orders/orders/o-1001/hide\"}"
+      ],
+      "system": "orders → hideOrder",
+      "systemKey": "orders",
+      "systemName": "orders:hideOrder"
+     },
+     "system": "orders → hideOrder"
+    }
+   ],
+   "go": {
+    "key": "holes.seeScenarios"
+   }
+  }
+ ],
+ "empty": null
+}

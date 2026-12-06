@@ -1,0 +1,109 @@
+{
+ "blind": false,
+ "details": [
+  {
+   "actor": "visitor",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Ask to hear when a product is back in stock",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Take a stock alert back",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 2,
+     "label": "Notification"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Visitor"
+    }
+   }
+  }
+ ],
+ "grids": [
+  {
+   "actors": [
+    {
+     "actor": "visitor",
+     "name": "Visitor"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Notification",
+     "rows": [
+      {
+       "action": "Ask to hear when a product is back in stock",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Take a stock alert back",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.anonymous"
+   },
+   "kind": "anonymous"
+  }
+ ],
+ "segments": [
+  {
+   "cards": [
+    {
+     "actor": "visitor",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 2
+      }
+     },
+     "name": "Visitor",
+     "nature": {
+      "key": "actorKind.anonymous"
+     }
+    }
+   ],
+   "icon": "person",
+   "label": {
+    "key": "explore.segment.people"
+   },
+   "segment": "human"
+  }
+ ]
+}

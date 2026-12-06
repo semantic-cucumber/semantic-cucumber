@@ -1,0 +1,368 @@
+{
+ "closed": {
+  "domains": [
+   {
+    "count": 17,
+    "node": "d|notification",
+    "open": false,
+    "title": "Notification",
+    "useCases": null
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Visitor",
+      "value": "visitor"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ },
+ "unfolded": {
+  "domains": [
+   {
+    "count": 17,
+    "node": "d|notification",
+    "open": true,
+    "title": "Notification",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Ask to hear when a product is back in stock",
+      "node": "u|notification|Ask to hear when a product is back in stock",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "notification/stock-alerts.feature:8|A visitor asks to hear when a product is back",
+        "name": "A visitor asks to hear when a product is back",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "notification/stock-alerts.feature:13|An alert without a real e-mail address is refused",
+        "name": "An alert without a real e-mail address is refused",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Confirm the deletion of an account",
+      "node": "u|notification|Confirm the deletion of an account",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "notification/account-mails.feature:16|A deleted account is told its deletion",
+        "name": "A deleted account is told its deletion",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 3,
+      "label": "Mail the customer that the order is confirmed",
+      "node": "u|notification|Mail the customer that the order is confirmed",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "notification/notify-customer.feature:10|A confirmed order is mailed to the customer",
+        "name": "A confirmed order is mailed to the customer",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "notification/notify-customer.feature:34|A confirmation without customer is ignored",
+        "name": "A confirmation without customer is ignored",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "notification/notify-customer.feature:41|An announcement delivered again is not mailed twice",
+        "name": "An announcement delivered again is not mailed twice",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Mail the customer that the parcel left",
+      "node": "u|notification|Mail the customer that the parcel left",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "notification/notify-customer.feature:27|A parcel handed over to the carrier is mailed with its tracking number",
+        "name": "A parcel handed over to the carrier is mailed with its tracking number",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Take a stock alert back",
+      "node": "u|notification|Take a stock alert back",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "notification/stock-alerts.feature:18|A visitor takes an alert back",
+        "name": "A visitor takes an alert back",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "notification/stock-alerts.feature:24|An alert nobody holds cannot be taken back",
+        "name": "An alert nobody holds cannot be taken back",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Tell the customer the order awaits stock",
+      "node": "u|notification|Tell the customer the order awaits stock",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "notification/notify-customer.feature:19|A stock shortage tells the customer the order awaits stock",
+        "name": "A stock shortage tells the customer the order awaits stock",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 3,
+      "label": "Tell the customer the parcel left",
+      "node": "u|notification|Tell the customer the parcel left",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "notification/live-tracking.feature:9|A parcel handed over to the carrier is told live to its customer",
+        "name": "A parcel handed over to the carrier is told live to its customer",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "notification/live-tracking.feature:24|Another customer's parcel is not told on Grace's channel",
+        "name": "Another customer's parcel is not told on Grace's channel",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "notification/live-tracking.feature:31|A parcel the customer muted is no longer told on her channel",
+        "name": "A parcel the customer muted is no longer told on her channel",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Tell the customer the parcel was delivered",
+      "node": "u|notification|Tell the customer the parcel was delivered",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "notification/live-tracking.feature:17|A delivered parcel is told live to its customer",
+        "name": "A delivered parcel is told live to its customer",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Tell those waiting that a product is back in stock",
+      "node": "u|notification|Tell those waiting that a product is back in stock",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "notification/stock-alerts.feature:30|Everyone waiting for a product is mailed when it is back",
+        "name": "Everyone waiting for a product is mailed when it is back",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "notification/stock-alerts.feature:40|A product nobody waits for mails nobody",
+        "name": "A product nobody waits for mails nobody",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Welcome a new customer",
+      "node": "u|notification|Welcome a new customer",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "notification/account-mails.feature:8|A new customer is welcomed",
+        "name": "A new customer is welcomed",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Visitor",
+      "value": "visitor"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ }
+}

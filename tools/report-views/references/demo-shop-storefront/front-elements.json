@@ -1,0 +1,7919 @@
+{
+ "read": {
+  "found": [
+   {
+    "css": "app-toaster .toast",
+    "element": {
+     "description": "The toaster",
+     "key": "toasts",
+     "route": "*",
+     "used": 31
+    },
+    "family": "read",
+    "locator": "app-toaster .toast",
+    "region": true,
+    "scenarios": [
+     "account/account-menu.feature:39|Signing out from the account menu ends the session",
+     "account/addresses.feature:20|Adding an address, validated with Enter",
+     "account/addresses.feature:30|Another address becomes the default",
+     "account/close-account.feature:11|A confirmed closing deletes the account and signs out",
+     "account/session.feature:10|Signing out ends the session",
+     "account/sign-in.feature:6|A visitor signs in and lands on the catalog",
+     "cart/cart.feature:9|A product added from the catalog is kept in the browser",
+     "cart/gift.feature:28|Each order placed says it is to be gift-wrapped",
+     "cart/later.feature:36|Only the cart leaves with the order",
+     "catalog-management/board.feature:12|A new product is recorded as a draft",
+     "catalog-management/board.feature:19|A product taken off sale is withdrawn",
+     "catalog-management/board.feature:26|Ticking On sale publishes a draft",
+     "catalog-management/board.feature:35|Changing a price replaces the one shown",
+     "catalog/browse.feature:29|The catalog fails to load, says so, then loads when tried again",
+     "catalog/photos.feature:29|The cart keeps the photo of what was put in",
+     "catalog/product.feature:12|A product no longer on sale leads back to the catalog",
+     "catalog/product.feature:27|Adding a product shows a toast that then goes away",
+     "catalog/review-drafts.feature:22|A review posted is no longer kept as started",
+     "catalog/reviews.feature:31|A customer rates a product and comments on it",
+     "catalog/reviews.feature:54|A rating alone is a review: the comment is optional",
+     "catalog/reviews.feature:64|A review that cannot be posted keeps what was written",
+     "catalog/stock.feature:65|An alert that cannot be set says so, and can be set again",
+     "orders/cancel.feature:16|A confirmed cancellation cancels the order",
+     "orders/cancel.feature:23|An order that can no longer be cancelled is refused",
+     "orders/cancel.feature:31|A cancellation that fails leaves the order as it was",
+     "orders/checkout.feature:17|Placing the order sends it to orders and opens it",
+     "orders/checkout.feature:29|A product no longer sold is refused, and the order stays to place",
+     "orders/checkout.feature:38|An order that cannot be placed asks to try again",
+     "orders/history.feature:20|Hiding an order removes it from the history",
+     "orders/tracking.feature:43|The parcel ships while the customer watches the order",
+     "orders/tracking.feature:54|News of the parcel reaches the customer on another tab"
+    ],
+    "shot": {
+     "box": {
+      "height": 51.1875,
+      "width": 260,
+      "x": 996,
+      "y": 644.8125
+     },
+     "frame": 4,
+     "nodeIds": [
+      128
+     ],
+     "scenario": "account/account-menu.feature:39|Signing out from the account menu ends the session"
+    },
+    "type": "TOASTER"
+   },
+   {
+    "element": {
+     "description": "The order to place",
+     "key": "checkout",
+     "route": "/cart",
+     "used": 7
+    },
+    "family": "read",
+    "locator": "",
+    "region": true,
+    "scenarios": [
+     "cart/gift.feature:28|Each order placed says it is to be gift-wrapped",
+     "cart/gift.feature:37|An order without gift wrapping says nothing of it",
+     "cart/later.feature:36|Only the cart leaves with the order",
+     "orders/checkout.feature:17|Placing the order sends it to orders and opens it",
+     "orders/checkout.feature:29|A product no longer sold is refused, and the order stays to place",
+     "orders/checkout.feature:38|An order that cannot be placed asks to try again",
+     "orders/checkout.feature:45|Escape closes the order dialog"
+    ],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 154.46875,
+      "x": 428,
+      "y": 441.4375
+     },
+     "enclosingRole": "dialog",
+     "frame": 3,
+     "nodeIds": [
+      177
+     ],
+     "scenario": "cart/gift.feature:28|Each order placed says it is to be gift-wrapped"
+    },
+    "type": "DIALOG"
+   },
+   {
+    "element": {
+     "description": "The cancellation to confirm",
+     "key": "cancelDialog",
+     "route": "/orders/:orderId",
+     "used": 4
+    },
+    "family": "read",
+    "locator": "",
+    "region": true,
+    "scenarios": [
+     "orders/cancel.feature:11|Cancelling asks for confirmation first",
+     "orders/cancel.feature:16|A confirmed cancellation cancels the order",
+     "orders/cancel.feature:23|An order that can no longer be cancelled is refused",
+     "orders/cancel.feature:31|A cancellation that fails leaves the order as it was"
+    ],
+    "shot": {
+     "box": {
+      "height": 191.03125,
+      "width": 480,
+      "x": 400,
+      "y": 264.484375
+     },
+     "frame": 2,
+     "nodeIds": [
+      101
+     ],
+     "scenario": "orders/cancel.feature:11|Cancelling asks for confirmation first"
+    },
+    "type": "DIALOG"
+   },
+   {
+    "element": {
+     "description": "The closing to confirm",
+     "key": "closeDialog",
+     "route": "/account",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "",
+    "region": true,
+    "scenarios": [
+     "account/close-account.feature:5|Closing the account asks for confirmation first",
+     "account/close-account.feature:11|A confirmed closing deletes the account and signs out"
+    ],
+    "shot": {
+     "box": {
+      "height": 191.03125,
+      "width": 480,
+      "x": 400,
+      "y": 264.484375
+     },
+     "frame": 2,
+     "nodeIds": [
+      84
+     ],
+     "scenario": "account/close-account.feature:5|Closing the account asks for confirmation first"
+    },
+    "type": "DIALOG"
+   },
+   {
+    "element": {
+     "description": "An address to add",
+     "key": "newAddress",
+     "route": "/account",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "",
+    "region": true,
+    "scenarios": [
+     "account/addresses.feature:20|Adding an address, validated with Enter"
+    ],
+    "type": "DIALOG"
+   },
+   {
+    "css": "[data-testid=\"cart-line\"]",
+    "element": {
+     "description": "The lines of the cart",
+     "key": "lines",
+     "route": "/cart",
+     "used": 7
+    },
+    "family": "read",
+    "locator": "[data-testid=\"cart-line\"]",
+    "region": true,
+    "scenarios": [
+     "cart/cart.feature:17|A returning customer finds their cart",
+     "cart/cart.feature:23|Increasing a quantity updates the totals",
+     "cart/cart.feature:30|Removing the last line empties the cart",
+     "cart/later.feature:10|A line set aside for later leaves the total",
+     "cart/later.feature:21|A line put back counts in the total again",
+     "cart/offline.feature:6|Without network, the cart is kept and checking out waits",
+     "orders/checkout.feature:29|A product no longer sold is refused, and the order stays to place"
+    ],
+    "shot": {
+     "box": {
+      "height": 105.1875,
+      "width": 756,
+      "x": 76,
+      "y": 242.015625
+     },
+     "frame": 1,
+     "nodeIds": [
+      79
+     ],
+     "scenario": "cart/cart.feature:17|A returning customer finds their cart"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "[data-testid=\"managed-product\"]",
+    "element": {
+     "description": "The products on the board",
+     "key": "products",
+     "route": "/admin",
+     "used": 4
+    },
+    "family": "read",
+    "locator": "[data-testid=\"managed-product\"]",
+    "region": true,
+    "scenarios": [
+     "catalog-management/board.feature:12|A new product is recorded as a draft",
+     "catalog-management/board.feature:19|A product taken off sale is withdrawn",
+     "catalog-management/board.feature:26|Ticking On sale publishes a draft",
+     "catalog-management/board.feature:35|Changing a price replaces the one shown"
+    ],
+    "shot": {
+     "box": {
+      "height": 113.609375,
+      "width": 310.65625,
+      "x": 124,
+      "y": 511.84375
+     },
+     "frame": 5,
+     "nodeIds": [
+      101
+     ],
+     "scenario": "catalog-management/board.feature:12|A new product is recorded as a draft"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "[data-testid=\"address-row\"]",
+    "element": {
+     "description": "The addresses",
+     "key": "addresses",
+     "route": "/account",
+     "used": 3
+    },
+    "family": "read",
+    "locator": "[data-testid=\"address-row\"]",
+    "region": true,
+    "scenarios": [
+     "account/addresses.feature:13|The account lists the addresses",
+     "account/addresses.feature:20|Adding an address, validated with Enter",
+     "account/addresses.feature:30|Another address becomes the default"
+    ],
+    "shot": {
+     "box": {
+      "height": 137.484375,
+      "width": 1066,
+      "x": 107,
+      "y": 321.015625
+     },
+     "frame": 1,
+     "nodeIds": [
+      78,
+      84
+     ],
+     "scenario": "account/addresses.feature:13|The account lists the addresses"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "[data-testid=\"product-row\"]",
+    "element": {
+     "description": "The products on sale",
+     "key": "products",
+     "route": "/products",
+     "used": 3
+    },
+    "family": "read",
+    "locator": "[data-testid=\"product-row\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/browse.feature:6|The catalog lists the products on sale in the first category",
+     "catalog/browse.feature:17|Choosing a category lists its products",
+     "catalog/browse.feature:29|The catalog fails to load, says so, then loads when tried again"
+    ],
+    "shot": {
+     "box": {
+      "height": 417.546875,
+      "width": 556,
+      "x": 74,
+      "y": 343.140625
+     },
+     "frame": 1,
+     "nodeIds": [
+      82,
+      96
+     ],
+     "scenario": "catalog/browse.feature:6|The catalog lists the products on sale in the first category"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "[data-testid=\"saved-line\"]",
+    "element": {
+     "description": "What is set aside for later",
+     "key": "savedForLater",
+     "route": "/cart",
+     "used": 3
+    },
+    "family": "read",
+    "locator": "[data-testid=\"saved-line\"]",
+    "region": true,
+    "scenarios": [
+     "cart/later.feature:10|A line set aside for later leaves the total",
+     "cart/later.feature:21|A line put back counts in the total again",
+     "cart/later.feature:30|What was set aside is still there when the customer comes back"
+    ],
+    "shot": {
+     "box": {
+      "height": 105.1875,
+      "width": 716,
+      "x": 96,
+      "y": 457.46875
+     },
+     "frame": 2,
+     "nodeIds": [
+      112
+     ],
+     "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": ".gallery .thumb-photo",
+    "element": {
+     "description": "The thumbnails of the gallery",
+     "key": "thumbnails",
+     "route": "/products/:sku",
+     "used": 3
+    },
+    "family": "read",
+    "locator": ".gallery .thumb-photo",
+    "region": true,
+    "scenarios": [
+     "catalog/product-page.feature:6|A product with several photos shows each as a thumbnail, the first one large",
+     "catalog/product-page.feature:16|Choosing a thumbnail shows its photo large",
+     "catalog/product-page.feature:26|A product with a single photo has no thumbnail"
+    ],
+    "shot": {
+     "box": {
+      "height": 274.375,
+      "width": 84,
+      "x": 74,
+      "y": 142.0625
+     },
+     "frame": 1,
+     "nodeIds": [
+      60,
+      62,
+      64
+     ],
+     "scenario": "catalog/product-page.feature:6|A product with several photos shows each as a thumbnail, the first one large"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "#account-menu [role=\"menuitem\"]",
+    "element": {
+     "description": "What the account menu offers",
+     "key": "accountMenuEntries",
+     "route": "*",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "#account-menu [role=\"menuitem\"]",
+    "region": true,
+    "scenarios": [
+     "account/account-menu.feature:7|The account menu offers the customer's pages and signing out",
+     "account/account-menu.feature:18|A merchandiser's account menu leads to catalog management too"
+    ],
+    "shot": {
+     "box": {
+      "height": 135.984375,
+      "width": 205.21875,
+      "x": 1017.390625,
+      "y": 101.75
+     },
+     "frame": 3,
+     "nodeIds": [
+      61,
+      64,
+      69
+     ],
+     "scenario": "account/account-menu.feature:7|The account menu offers the customer's pages and signing out"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "[data-testid=\"order-row\"]",
+    "element": {
+     "description": "The orders of the customer",
+     "key": "orders",
+     "route": "/orders",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"order-row\"]",
+    "region": true,
+    "scenarios": [
+     "orders/history.feature:13|The history lists the customer's orders",
+     "orders/history.feature:20|Hiding an order removes it from the history"
+    ],
+    "shot": {
+     "box": {
+      "height": 147.09375,
+      "width": 1132,
+      "x": 74,
+      "y": 240.78125
+     },
+     "frame": 1,
+     "nodeIds": [
+      72,
+      79
+     ],
+     "scenario": "orders/history.feature:13|The history lists the customer's orders"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "[data-testid=\"product-row\"]",
+    "element": {
+     "description": "The photos of the products",
+     "key": "photos",
+     "route": "/products",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"product-row\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/photos.feature:6|Each product of the catalog shows its photo, or the drawing when it has none",
+     "catalog/photos.feature:17|A photo that cannot be loaded leaves the drawing"
+    ],
+    "shot": {
+     "box": {
+      "height": 417.546875,
+      "width": 556,
+      "x": 74,
+      "y": 343.140625
+     },
+     "frame": 1,
+     "nodeIds": [
+      82,
+      96
+     ],
+     "scenario": "catalog/photos.feature:6|Each product of the catalog shows its photo, or the drawing when it has none"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "[data-testid=\"recently-viewed\"] li",
+    "element": {
+     "description": "What the visitor viewed during the visit",
+     "key": "recentlyViewed",
+     "route": "/",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"recently-viewed\"] li",
+    "region": true,
+    "scenarios": [
+     "home/recently-viewed.feature:11|The home page recalls what the visitor viewed during the visit",
+     "home/recently-viewed.feature:16|A first visit recalls nothing"
+    ],
+    "shot": {
+     "box": {
+      "height": 37.1875,
+      "width": 102.4375,
+      "x": 74,
+      "y": 715.21875
+     },
+     "frame": 1,
+     "nodeIds": [
+      76
+     ],
+     "scenario": "home/recently-viewed.feature:11|The home page recalls what the visitor viewed during the visit"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "[data-testid=\"related-product\"]",
+    "element": {
+     "description": "What the page suggests beside it",
+     "key": "related",
+     "route": "/products/:sku",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"related-product\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/product-page.feature:37|The product page suggests other products of its category",
+     "catalog/product-page.feature:51|Nothing is suggested when the product is alone in its category"
+    ],
+    "shot": {
+     "box": {
+      "height": 417.546875,
+      "width": 556,
+      "x": 74,
+      "y": 876.546875
+     },
+     "frame": 1,
+     "nodeIds": [
+      113,
+      124
+     ],
+     "scenario": "catalog/product-page.feature:37|The product page suggests other products of its category"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "[data-testid=\"review\"]",
+    "element": {
+     "description": "The reviews, latest first",
+     "key": "reviews",
+     "route": "/products/:sku",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"review\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/reviews.feature:6|The product page shows the average, the shares and the latest reviews",
+     "catalog/reviews.feature:31|A customer rates a product and comments on it"
+    ],
+    "shot": {
+     "box": {
+      "height": 252.09375,
+      "width": 752,
+      "x": 454,
+      "y": 42.78125
+     },
+     "frame": 5,
+     "nodeIds": [
+      201,
+      215
+     ],
+     "scenario": "catalog/reviews.feature:31|A customer rates a product and comments on it"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "#catalog-suggestions [role=\"option\"]",
+    "element": {
+     "description": "The search suggestions",
+     "key": "suggestions",
+     "route": "/products",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "#catalog-suggestions [role=\"option\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product",
+     "catalog/search.feature:27|Clearing the search closes the suggestions"
+    ],
+    "shot": {
+     "box": {
+      "height": 86.375,
+      "width": 401.21875,
+      "x": 321.390625,
+      "y": 328.53125
+     },
+     "frame": 2,
+     "nodeIds": [
+      80,
+      82
+     ],
+     "scenario": "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "[data-testid=\"product-row\"]",
+    "element": {
+     "description": "Whether each product is in stock",
+     "key": "availability",
+     "route": "/products",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"product-row\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/stock.feature:7|The catalog marks what is out of stock"
+    ],
+    "shot": {
+     "box": {
+      "height": 417.546875,
+      "width": 268,
+      "x": 362,
+      "y": 343.140625
+     },
+     "frame": 1,
+     "nodeIds": [
+      96
+     ],
+     "scenario": "catalog/stock.feature:7|The catalog marks what is out of stock"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "[data-testid=\"cart-line\"]",
+    "element": {
+     "description": "The photos of the lines",
+     "key": "photos",
+     "route": "/cart",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"cart-line\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/photos.feature:36|The cart shows the photo of each line it keeps"
+    ],
+    "shot": {
+     "box": {
+      "height": 105.1875,
+      "width": 756,
+      "x": 76,
+      "y": 242.015625
+     },
+     "frame": 1,
+     "nodeIds": [
+      79
+     ],
+     "scenario": "catalog/photos.feature:36|The cart shows the photo of each line it keeps"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "[data-testid=\"rating-share\"]",
+    "element": {
+     "description": "How many gave each rating",
+     "key": "ratingShares",
+     "route": "/products/:sku",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"rating-share\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/reviews.feature:6|The product page shows the average, the shares and the latest reviews"
+    ],
+    "shot": {
+     "box": {
+      "height": 124.328125,
+      "width": 340,
+      "x": 74,
+      "y": 825.171875
+     },
+     "frame": 2,
+     "nodeIds": [
+      122,
+      129,
+      136,
+      143,
+      150
+     ],
+     "scenario": "catalog/reviews.feature:6|The product page shows the average, the shares and the latest reviews"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "[data-testid=\"tracking-event\"]",
+    "element": {
+     "description": "The news of its parcel",
+     "key": "tracking",
+     "route": "/orders/:orderId",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"tracking-event\"]",
+    "region": true,
+    "scenarios": [
+     "orders/tracking.feature:43|The parcel ships while the customer watches the order"
+    ],
+    "shot": {
+     "box": {
+      "height": 38.390625,
+      "width": 1064,
+      "x": 109,
+      "y": 558.65625
+     },
+     "frame": 4,
+     "nodeIds": [
+      98
+     ],
+     "scenario": "orders/tracking.feature:43|The parcel ships while the customer watches the order"
+    },
+    "type": "LIST"
+   },
+   {
+    "css": "[data-testid=\"unauthorized\"]",
+    "element": {
+     "description": "The sign-in required notice",
+     "key": "notice",
+     "route": "/unauthorized",
+     "used": 3
+    },
+    "family": "read",
+    "locator": "[data-testid=\"unauthorized\"]",
+    "region": true,
+    "scenarios": [
+     "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in",
+     "access/session-state.feature:15|A signed-out customer must sign in again",
+     "access/session-state.feature:21|An expired session is no session"
+    ],
+    "shot": {
+     "box": {
+      "height": 282.0625,
+      "width": 560,
+      "x": 360,
+      "y": 174.0625
+     },
+     "frame": 2,
+     "nodeIds": [
+      57
+     ],
+     "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
+    },
+    "type": "ALERT"
+   },
+   {
+    "css": "[data-testid=\"login-error\"]",
+    "element": {
+     "description": "Why signing in failed",
+     "key": "error",
+     "route": "/login",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"login-error\"]",
+    "region": true,
+    "scenarios": [
+     "account/sign-in.feature:15|A wrong password is refused"
+    ],
+    "shot": {
+     "box": {
+      "height": 48,
+      "width": 374,
+      "x": 453,
+      "y": 449.1875
+     },
+     "frame": 4,
+     "nodeIds": [
+      69
+     ],
+     "scenario": "account/sign-in.feature:15|A wrong password is refused"
+    },
+    "type": "ALERT"
+   },
+   {
+    "css": "[data-testid=\"catalog-error\"]",
+    "element": {
+     "description": "The catalog could not be loaded",
+     "key": "loadError",
+     "route": "/products",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"catalog-error\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/browse.feature:29|The catalog fails to load, says so, then loads when tried again"
+    ],
+    "shot": {
+     "box": {
+      "height": 48,
+      "width": 1132,
+      "x": 74,
+      "y": 343.140625
+     },
+     "frame": 1,
+     "nodeIds": [
+      80
+     ],
+     "scenario": "catalog/browse.feature:29|The catalog fails to load, says so, then loads when tried again"
+    },
+    "type": "ALERT"
+   },
+   {
+    "css": "[data-testid=\"forbidden\"]",
+    "element": {
+     "description": "The access denied notice",
+     "key": "notice",
+     "route": "/forbidden",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"forbidden\"]",
+    "region": true,
+    "scenarios": [
+     "access/access-control.feature:23|A customer may not take a product off sale"
+    ],
+    "shot": {
+     "box": {
+      "height": 258.796875,
+      "width": 560,
+      "x": 360,
+      "y": 174.0625
+     },
+     "frame": 2,
+     "nodeIds": [
+      64
+     ],
+     "scenario": "access/access-control.feature:23|A customer may not take a product off sale"
+    },
+    "type": "ALERT"
+   },
+   {
+    "css": "[data-testid=\"not-found\"]",
+    "element": {
+     "description": "The not found notice",
+     "key": "notice",
+     "route": "/not-found",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"not-found\"]",
+    "region": true,
+    "scenarios": [
+     "access/access-control.feature:29|An unknown address shows a not found page"
+    ],
+    "shot": {
+     "box": {
+      "height": 258.796875,
+      "width": 560,
+      "x": 360,
+      "y": 174.0625
+     },
+     "frame": 2,
+     "nodeIds": [
+      57
+     ],
+     "scenario": "access/access-control.feature:29|An unknown address shows a not found page"
+    },
+    "type": "ALERT"
+   },
+   {
+    "element": {
+     "description": "What the price includes",
+     "key": "priceTooltip",
+     "route": "/products/:sku",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "",
+    "region": true,
+    "scenarios": [
+     "catalog/product.feature:21|Hovering the price details tells what the price includes"
+    ],
+    "shot": {
+     "box": {
+      "height": 51.4375,
+      "width": 272,
+      "x": 913,
+      "y": 241.890625
+     },
+     "frame": 2,
+     "nodeIds": [
+      84
+     ],
+     "scenario": "catalog/product.feature:21|Hovering the price details tells what the price includes"
+    },
+    "type": "TOOLTIP"
+   },
+   {
+    "css": "[data-testid=\"order\"]",
+    "element": {
+     "description": "The order",
+     "key": "order",
+     "route": "/orders/:orderId",
+     "used": 5
+    },
+    "family": "read",
+    "locator": "[data-testid=\"order\"]",
+    "region": true,
+    "scenarios": [
+     "orders/cancel.feature:16|A confirmed cancellation cancels the order",
+     "orders/cancel.feature:23|An order that can no longer be cancelled is refused",
+     "orders/cancel.feature:31|A cancellation that fails leaves the order as it was",
+     "orders/checkout.feature:17|Placing the order sends it to orders and opens it",
+     "orders/tracking.feature:10|An order shows its status and its parcel"
+    ],
+    "shot": {
+     "box": {
+      "height": 242.796875,
+      "width": 1132,
+      "x": 74,
+      "y": 142.0625
+     },
+     "frame": 3,
+     "nodeIds": [
+      64
+     ],
+     "scenario": "orders/cancel.feature:16|A confirmed cancellation cancels the order"
+    },
+    "type": "SECTION"
+   },
+   {
+    "css": "[data-testid=\"product\"]",
+    "element": {
+     "description": "The product sheet",
+     "key": "product",
+     "route": "/products/:sku",
+     "used": 4
+    },
+    "family": "read",
+    "locator": "[data-testid=\"product\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/browse.feature:40|Clicking a product's photo opens its page",
+     "catalog/product-page.feature:60|Clicking the photo of a suggestion opens its page",
+     "catalog/product.feature:6|Opening a product's address shows it",
+     "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product"
+    ],
+    "shot": {
+     "box": {
+      "height": 506.953125,
+      "width": 1132,
+      "x": 74,
+      "y": 142.0625
+     },
+     "frame": 3,
+     "nodeIds": [
+      57
+     ],
+     "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
+    },
+    "type": "SECTION"
+   },
+   {
+    "css": "[data-testid=\"shipment\"]",
+    "element": {
+     "description": "Its parcel",
+     "key": "delivery",
+     "route": "/orders/:orderId",
+     "used": 3
+    },
+    "family": "read",
+    "locator": "[data-testid=\"shipment\"]",
+    "region": true,
+    "scenarios": [
+     "orders/checkout.feature:17|Placing the order sends it to orders and opens it",
+     "orders/tracking.feature:10|An order shows its status and its parcel",
+     "orders/tracking.feature:43|The parcel ships while the customer watches the order"
+    ],
+    "shot": {
+     "box": {
+      "height": 186.796875,
+      "width": 1132,
+      "x": 74,
+      "y": 454.125
+     },
+     "frame": 6,
+     "nodeIds": [
+      87
+     ],
+     "scenario": "orders/checkout.feature:17|Placing the order sends it to orders and opens it"
+    },
+    "type": "SECTION"
+   },
+   {
+    "css": "[data-testid=\"cart\"]",
+    "element": {
+     "description": "The cart",
+     "key": "cart",
+     "route": "/cart",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"cart\"]",
+    "region": true,
+    "scenarios": [
+     "access/session-state.feature:10|A signed-in customer opens their cart"
+    ],
+    "shot": {
+     "box": {
+      "height": 214.0625,
+      "width": 1132,
+      "x": 74,
+      "y": 142.0625
+     },
+     "frame": 2,
+     "nodeIds": [
+      64
+     ],
+     "scenario": "access/session-state.feature:10|A signed-in customer opens their cart"
+    },
+    "type": "SECTION"
+   },
+   {
+    "css": "[data-testid=\"home\"]",
+    "element": {
+     "description": "What the shop offers",
+     "key": "hero",
+     "route": "/",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"home\"]",
+    "region": true,
+    "scenarios": [
+     "home/home.feature:6|A visitor discovers the shop"
+    ],
+    "shot": {
+     "box": {
+      "height": 520,
+      "width": 1132,
+      "x": 74,
+      "y": 142.0625
+     },
+     "frame": 1,
+     "nodeIds": [
+      57
+     ],
+     "scenario": "home/home.feature:6|A visitor discovers the shop"
+    },
+    "type": "SECTION"
+   },
+   {
+    "css": "[data-testid=\"catalog-management\"]",
+    "element": {
+     "description": "The management panel",
+     "key": "panel",
+     "route": "/admin",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"catalog-management\"]",
+    "region": true,
+    "scenarios": [
+     "access/access-control.feature:14|A merchandiser opens catalog management"
+    ],
+    "shot": {
+     "box": {
+      "height": 547.515625,
+      "width": 1132,
+      "x": 74,
+      "y": 142.0625
+     },
+     "frame": 2,
+     "nodeIds": [
+      66
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "type": "SECTION"
+   },
+   {
+    "css": "[data-testid=\"signed-in-as\"]",
+    "element": {
+     "description": "Who is signed in",
+     "key": "identity",
+     "route": "*",
+     "used": 9
+    },
+    "family": "read",
+    "locator": "[data-testid=\"signed-in-as\"]",
+    "region": true,
+    "scenarios": [
+     "account/account-menu.feature:7|The account menu offers the customer's pages and signing out",
+     "account/account-menu.feature:18|A merchandiser's account menu leads to catalog management too",
+     "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu",
+     "account/account-menu.feature:39|Signing out from the account menu ends the session",
+     "account/account-menu.feature:47|Escape closes the account menu",
+     "account/account-menu.feature:54|A click elsewhere closes the account menu",
+     "account/sign-in.feature:6|A visitor signs in and lands on the catalog",
+     "account/addresses.feature:13|The account lists the addresses · via the account menu",
+     "orders/history.feature:13|The history lists the customer's orders · via the account menu"
+    ],
+    "shot": {
+     "box": {
+      "height": 37.59375,
+      "width": 232.90625,
+      "x": 997.09375,
+      "y": 48.765625
+     },
+     "frame": 1,
+     "nodeIds": [
+      57
+     ],
+     "scenario": "account/account-menu.feature:7|The account menu offers the customer's pages and signing out"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "header nav",
+    "element": {
+     "description": "The tabs of the shop",
+     "key": "navigation",
+     "route": "*",
+     "used": 6
+    },
+    "family": "read",
+    "locator": "header nav",
+    "region": true,
+    "scenarios": [
+     "home/phone.feature:6|On a phone, the tabs fold behind a Menu button",
+     "home/phone.feature:18|On a computer, the tabs are shown as they are",
+     "orders/tracking.feature:54|News of the parcel reaches the customer on another tab",
+     "access/session-state.feature:10|A signed-in customer opens their cart · via the Cart tab",
+     "catalog/browse.feature:6|The catalog lists the products on sale in the first category · via the Catalog tab",
+     "orders/history.feature:13|The history lists the customer's orders · via the Orders tab"
+    ],
+    "shot": {
+     "box": {
+      "height": 38.78125,
+      "width": 68.78125,
+      "x": 297.21875,
+      "y": 48.171875
+     },
+     "frame": 1,
+     "nodeIds": [
+      44
+     ],
+     "scenario": "home/phone.feature:6|On a phone, the tabs fold behind a Menu button"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"cart-total\"]",
+    "element": {
+     "description": "The total of the cart",
+     "key": "total",
+     "route": "/cart",
+     "used": 6
+    },
+    "family": "read",
+    "locator": "[data-testid=\"cart-total\"]",
+    "region": true,
+    "scenarios": [
+     "cart/cart.feature:17|A returning customer finds their cart",
+     "cart/cart.feature:23|Increasing a quantity updates the totals",
+     "cart/gift.feature:13|Ticking gift wrapping adds its cost per parcel",
+     "cart/gift.feature:20|Unticking it takes the cost off again",
+     "cart/later.feature:10|A line set aside for later leaves the total",
+     "cart/later.feature:21|A line put back counts in the total again"
+    ],
+    "shot": {
+     "box": {
+      "height": 48.203125,
+      "width": 290,
+      "x": 891,
+      "y": 424.765625
+     },
+     "frame": 2,
+     "nodeIds": [
+      126
+     ],
+     "scenario": "cart/cart.feature:17|A returning customer finds their cart"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": ".promo",
+    "element": {
+     "description": "The free delivery offer above every page",
+     "key": "deliveryOffer",
+     "route": "*",
+     "used": 4
+    },
+    "family": "read",
+    "locator": ".promo",
+    "region": true,
+    "scenarios": [
+     "account/account-menu.feature:54|A click elsewhere closes the account menu",
+     "home/delivery-offer.feature:6|The delivery offer greets a first visit",
+     "home/delivery-offer.feature:10|A visitor closes the delivery offer, and the browser remembers it",
+     "home/delivery-offer.feature:16|A visitor who closed the delivery offer does not see it again"
+    ],
+    "shot": {
+     "box": {
+      "height": 34.0625,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+     },
+     "frame": 2,
+     "nodeIds": [
+      32
+     ],
+     "scenario": "account/account-menu.feature:54|A click elsewhere closes the account menu"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"product\"] .visual",
+    "element": {
+     "description": "The photo of the product",
+     "key": "photo",
+     "route": "/products/:sku",
+     "used": 4
+    },
+    "family": "read",
+    "locator": "[data-testid=\"product\"] .visual",
+    "region": true,
+    "scenarios": [
+     "catalog/photos.feature:24|The product page shows the photo",
+     "catalog/product-page.feature:6|A product with several photos shows each as a thumbnail, the first one large",
+     "catalog/product-page.feature:16|Choosing a thumbnail shows its photo large",
+     "catalog/product-page.feature:26|A product with a single photo has no thumbnail"
+    ],
+    "shot": {
+     "box": {
+      "height": 506.953125,
+      "width": 469.40625,
+      "x": 172.390625,
+      "y": 142.0625
+     },
+     "frame": 3,
+     "nodeIds": [
+      68
+     ],
+     "scenario": "catalog/product-page.feature:6|A product with several photos shows each as a thumbnail, the first one large"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"review-summary\"]",
+    "element": {
+     "description": "The average rating",
+     "key": "reviewSummary",
+     "route": "/products/:sku",
+     "used": 3
+    },
+    "family": "read",
+    "locator": "[data-testid=\"review-summary\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/reviews.feature:6|The product page shows the average, the shares and the latest reviews",
+     "catalog/reviews.feature:31|A customer rates a product and comments on it",
+     "catalog/reviews.feature:54|A rating alone is a review: the comment is optional"
+    ],
+    "shot": {
+     "box": {
+      "height": 62.390625,
+      "width": 340,
+      "x": 74,
+      "y": 42.78125
+     },
+     "frame": 6,
+     "nodeIds": [
+      120
+     ],
+     "scenario": "catalog/reviews.feature:31|A customer rates a product and comments on it"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"back-in-stock\"] form",
+    "element": {
+     "description": "The back-in-stock alert to set",
+     "key": "alertForm",
+     "route": "/products/:sku",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"back-in-stock\"] form",
+    "region": true,
+    "scenarios": [
+     "catalog/stock.feature:48|Cancelling the alert offers to set it again",
+     "catalog/stock.feature:65|An alert that cannot be set says so, and can be set again"
+    ],
+    "shot": {
+     "box": {
+      "height": 167.765625,
+      "width": 474.203125,
+      "x": 710.796875,
+      "y": 449.640625
+     },
+     "frame": 4,
+     "nodeIds": [
+      95
+     ],
+     "scenario": "catalog/stock.feature:48|Cancelling the alert offers to set it again"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"alert-set\"]",
+    "element": {
+     "description": "The back-in-stock alert set",
+     "key": "alertSet",
+     "route": "/products/:sku",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"alert-set\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/stock.feature:30|A visitor leaves their e-mail to be told",
+     "catalog/stock.feature:38|A signed-in customer finds their e-mail already there, and may ask for the deals too"
+    ],
+    "shot": {
+     "box": {
+      "height": 83.703125,
+      "width": 474.203125,
+      "x": 710.796875,
+      "y": 449.640625
+     },
+     "frame": 3,
+     "nodeIds": [
+      94
+     ],
+     "scenario": "catalog/stock.feature:30|A visitor leaves their e-mail to be told"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"delivery-promise\"]",
+    "element": {
+     "description": "When an order would be delivered",
+     "key": "deliveryPromise",
+     "route": "/products/:sku",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"delivery-promise\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/delivery-promise.feature:6|Before 2 p.m., the page counts the time left for a delivery tomorrow",
+     "catalog/delivery-promise.feature:12|From 2 p.m., the page promises a delivery in two days"
+    ],
+    "shot": {
+     "box": {
+      "height": 23,
+      "width": 516.203125,
+      "x": 689.796875,
+      "y": 400.640625
+     },
+     "frame": 1,
+     "nodeIds": [
+      91
+     ],
+     "scenario": "catalog/delivery-promise.feature:6|Before 2 p.m., the page counts the time left for a delivery tomorrow"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"cart-empty\"]",
+    "element": {
+     "description": "The empty cart notice",
+     "key": "empty",
+     "route": "/cart",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"cart-empty\"]",
+    "region": true,
+    "scenarios": [
+     "cart/cart.feature:30|Removing the last line empties the cart",
+     "cart/later.feature:30|What was set aside is still there when the customer comes back"
+    ],
+    "shot": {
+     "box": {
+      "height": 24,
+      "width": 1066,
+      "x": 107,
+      "y": 239.859375
+     },
+     "frame": 3,
+     "nodeIds": [
+      69
+     ],
+     "scenario": "cart/cart.feature:30|Removing the last line empties the cart"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"gift-wrap-cost\"]",
+    "element": {
+     "description": "What the gift wrapping costs",
+     "key": "giftWrapCost",
+     "route": "/cart",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"gift-wrap-cost\"]",
+    "region": true,
+    "scenarios": [
+     "cart/gift.feature:13|Ticking gift wrapping adds its cost per parcel",
+     "cart/gift.feature:20|Unticking it takes the cost off again"
+    ],
+    "shot": {
+     "box": {
+      "height": 24,
+      "width": 290,
+      "x": 891,
+      "y": 392.375
+     },
+     "frame": 3,
+     "nodeIds": [
+      145
+     ],
+     "scenario": "cart/gift.feature:13|Ticking gift wrapping adds its cost per parcel"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"order-item\"]",
+    "element": {
+     "description": "What was bought",
+     "key": "item",
+     "route": "/orders/:orderId",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"order-item\"]",
+    "region": true,
+    "scenarios": [
+     "orders/tracking.feature:16|An order shows the product bought, with its photo",
+     "orders/tracking.feature:23|A product no longer on sale is shown by its reference"
+    ],
+    "shot": {
+     "box": {
+      "height": 96,
+      "width": 1066,
+      "x": 107,
+      "y": 235.859375
+     },
+     "frame": 1,
+     "nodeIds": [
+      72
+     ],
+     "scenario": "orders/tracking.feature:16|An order shows the product bought, with its photo"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": ".menu-toggle",
+    "element": {
+     "description": "The button the tabs fold behind on a phone",
+     "key": "menuButton",
+     "route": "*",
+     "used": 2
+    },
+    "family": "read",
+    "locator": ".menu-toggle",
+    "region": true,
+    "scenarios": [
+     "home/phone.feature:6|On a phone, the tabs fold behind a Menu button",
+     "home/phone.feature:18|On a computer, the tabs are shown as they are"
+    ],
+    "shot": {
+     "box": {
+      "height": 38.78125,
+      "width": 68.78125,
+      "x": 297.21875,
+      "y": 48.171875
+     },
+     "frame": 1,
+     "nodeIds": [
+      44
+     ],
+     "scenario": "home/phone.feature:6|On a phone, the tabs fold behind a Menu button"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"offline-notice\"]",
+    "element": {
+     "description": "Why checking out waits",
+     "key": "offlineNotice",
+     "route": "/cart",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"offline-notice\"]",
+    "region": true,
+    "scenarios": [
+     "cart/offline.feature:6|Without network, the cart is kept and checking out waits",
+     "cart/offline.feature:15|With the network, the cart offers to check out"
+    ],
+    "shot": {
+     "box": {
+      "height": 56.78125,
+      "width": 290,
+      "x": 891,
+      "y": 484.96875
+     },
+     "frame": 2,
+     "nodeIds": [
+      130
+     ],
+     "scenario": "cart/offline.feature:6|Without network, the cart is kept and checking out waits"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"checkout-address\"]",
+    "element": {
+     "description": "Where the order goes",
+     "key": "deliveryAddress",
+     "route": "/cart",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"checkout-address\"]",
+    "region": true,
+    "scenarios": [
+     "orders/checkout.feature:12|The order dialog says where the parcel goes"
+    ],
+    "shot": {
+     "box": {
+      "height": 49.59375,
+      "width": 424,
+      "x": 428,
+      "y": 341.453125
+     },
+     "frame": 2,
+     "nodeIds": [
+      144
+     ],
+     "scenario": "orders/checkout.feature:12|The order dialog says where the parcel goes"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"description\"]",
+    "element": {
+     "description": "What the product is",
+     "key": "description",
+     "route": "/products/:sku",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"description\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/product-page.feature:32|The product page says what the product is"
+    ],
+    "shot": {
+     "box": {
+      "height": 25.921875,
+      "width": 476.921875,
+      "x": 689.796875,
+      "y": 309.078125
+     },
+     "frame": 1,
+     "nodeIds": [
+      85
+     ],
+     "scenario": "catalog/product-page.feature:32|The product page says what the product is"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"parcel-muted\"]",
+    "element": {
+     "description": "Whether its parcel is still followed",
+     "key": "following",
+     "route": "/orders/:orderId",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"parcel-muted\"]",
+    "region": true,
+    "scenarios": [
+     "orders/tracking.feature:30|The customer stops following the parcel of an order"
+    ],
+    "shot": {
+     "box": {
+      "height": 24,
+      "width": 1066,
+      "x": 107,
+      "y": 558.65625
+     },
+     "frame": 2,
+     "nodeIds": [
+      97
+     ],
+     "scenario": "orders/tracking.feature:30|The customer stops following the parcel of an order"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"no-reviews\"]",
+    "element": {
+     "description": "Nobody has rated the product yet",
+     "key": "noReviews",
+     "route": "/products/:sku",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"no-reviews\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/reviews.feature:24|A visitor reads the reviews, and is asked to sign in to rate"
+    ],
+    "shot": {
+     "box": {
+      "height": 24,
+      "width": 340,
+      "x": 74,
+      "y": 750.78125
+     },
+     "frame": 1,
+     "nodeIds": [
+      106
+     ],
+     "scenario": "catalog/reviews.feature:24|A visitor reads the reviews, and is asked to sign in to rate"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"signed-in\"]",
+    "element": {
+     "description": "Who is signed in",
+     "key": "signedIn",
+     "route": "/account",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"signed-in\"]",
+    "region": true,
+    "scenarios": [
+     "account/session.feature:5|A returning customer is already signed in"
+    ],
+    "shot": {
+     "box": {
+      "height": 24,
+      "width": 1066,
+      "x": 107,
+      "y": 219.859375
+     },
+     "frame": 1,
+     "nodeIds": [
+      67
+     ],
+     "scenario": "account/session.feature:5|A returning customer is already signed in"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"sign-in-to-review\"]",
+    "element": {
+     "description": "Signing in comes before rating",
+     "key": "signInToReview",
+     "route": "/products/:sku",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"sign-in-to-review\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/reviews.feature:24|A visitor reads the reviews, and is asked to sign in to rate"
+    ],
+    "shot": {
+     "box": {
+      "height": 58,
+      "width": 340,
+      "x": 74,
+      "y": 786.78125
+     },
+     "frame": 2,
+     "nodeIds": [
+      110
+     ],
+     "scenario": "catalog/reviews.feature:24|A visitor reads the reviews, and is asked to sign in to rate"
+    },
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"stock-state\"]",
+    "element": {
+     "description": "Whether the product is in stock",
+     "key": "stockState",
+     "route": "/products/:sku",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"stock-state\"]",
+    "region": true,
+    "scenarios": [
+     "catalog/stock.feature:17|A product out of stock says when it is back, and cannot be added"
+    ],
+    "shot": {
+     "box": {
+      "height": 24,
+      "width": 516.203125,
+      "x": 689.796875,
+      "y": 309.078125
+     },
+     "frame": 1,
+     "nodeIds": [
+      88
+     ],
+     "scenario": "catalog/stock.feature:17|A product out of stock says when it is back, and cannot be added"
+    },
+    "type": "ELEMENT"
+   }
+  ],
+  "screen": {
+   "body": {
+    "groups": [
+     {
+      "cards": [
+       {
+        "index": 0,
+        "key": "toasts",
+        "layout": true,
+        "name": "The toaster",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 31
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 1,
+      "icon": "🔔",
+      "label": {
+       "key": "front.elementType.TOASTER"
+      },
+      "type": "TOASTER"
+     },
+     {
+      "cards": [
+       {
+        "index": 1,
+        "key": "checkout",
+        "layout": false,
+        "name": "The order to place",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 7
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 2,
+        "key": "cancelDialog",
+        "layout": false,
+        "name": "The cancellation to confirm",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "An order",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 4
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 3,
+        "key": "closeDialog",
+        "layout": false,
+        "name": "The closing to confirm",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The account",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 4,
+        "key": "newAddress",
+        "layout": false,
+        "name": "An address to add",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The account",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 4,
+      "icon": "▭",
+      "label": {
+       "key": "front.elementType.DIALOG"
+      },
+      "type": "DIALOG"
+     },
+     {
+      "cards": [
+       {
+        "index": 5,
+        "key": "lines",
+        "layout": false,
+        "name": "The lines of the cart",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 7
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 6,
+        "key": "products",
+        "layout": false,
+        "name": "The products on the board",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Catalog management",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 4
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 7,
+        "key": "addresses",
+        "layout": false,
+        "name": "The addresses",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The account",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 3
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 8,
+        "key": "products",
+        "layout": false,
+        "name": "The products on sale",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The catalog",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 3
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 9,
+        "key": "savedForLater",
+        "layout": false,
+        "name": "What is set aside for later",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 3
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 10,
+        "key": "thumbnails",
+        "layout": false,
+        "name": "The thumbnails of the gallery",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 3
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 11,
+        "key": "accountMenuEntries",
+        "layout": true,
+        "name": "What the account menu offers",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 12,
+        "key": "orders",
+        "layout": false,
+        "name": "The orders of the customer",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The order history",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 13,
+        "key": "photos",
+        "layout": false,
+        "name": "The photos of the products",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The catalog",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 14,
+        "key": "recentlyViewed",
+        "layout": false,
+        "name": "What the visitor viewed during the visit",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The home page",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 15,
+        "key": "related",
+        "layout": false,
+        "name": "What the page suggests beside it",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 16,
+        "key": "reviews",
+        "layout": false,
+        "name": "The reviews, latest first",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 17,
+        "key": "suggestions",
+        "layout": false,
+        "name": "The search suggestions",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The catalog",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 18,
+        "key": "availability",
+        "layout": false,
+        "name": "Whether each product is in stock",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The catalog",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 19,
+        "key": "photos",
+        "layout": false,
+        "name": "The photos of the lines",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 20,
+        "key": "ratingShares",
+        "layout": false,
+        "name": "How many gave each rating",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 21,
+        "key": "tracking",
+        "layout": false,
+        "name": "The news of its parcel",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "An order",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 17,
+      "icon": "☰",
+      "label": {
+       "key": "front.elementType.LIST"
+      },
+      "type": "LIST"
+     },
+     {
+      "cards": [
+       {
+        "index": 22,
+        "key": "notice",
+        "layout": false,
+        "name": "The sign-in required notice",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Sign-in required",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 3
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 23,
+        "key": "error",
+        "layout": false,
+        "name": "Why signing in failed",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Signing in",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 24,
+        "key": "loadError",
+        "layout": false,
+        "name": "The catalog could not be loaded",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The catalog",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 25,
+        "key": "notice",
+        "layout": false,
+        "name": "The access denied notice",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Access denied",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 26,
+        "key": "notice",
+        "layout": false,
+        "name": "The not found notice",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Page not found",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 5,
+      "icon": "⚠",
+      "label": {
+       "key": "front.elementType.ALERT"
+      },
+      "type": "ALERT"
+     },
+     {
+      "cards": [
+       {
+        "index": 27,
+        "key": "priceTooltip",
+        "layout": false,
+        "name": "What the price includes",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 1,
+      "icon": "💬",
+      "label": {
+       "key": "front.elementType.TOOLTIP"
+      },
+      "type": "TOOLTIP"
+     },
+     {
+      "cards": [
+       {
+        "index": 28,
+        "key": "order",
+        "layout": false,
+        "name": "The order",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "An order",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 5
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 29,
+        "key": "product",
+        "layout": false,
+        "name": "The product sheet",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 4
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 30,
+        "key": "delivery",
+        "layout": false,
+        "name": "Its parcel",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "An order",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 3
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 31,
+        "key": "cart",
+        "layout": false,
+        "name": "The cart",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 32,
+        "key": "hero",
+        "layout": false,
+        "name": "What the shop offers",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The home page",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 33,
+        "key": "panel",
+        "layout": false,
+        "name": "The management panel",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Catalog management",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 6,
+      "icon": "▤",
+      "label": {
+       "key": "front.elementType.SECTION"
+      },
+      "type": "SECTION"
+     },
+     {
+      "cards": [
+       {
+        "index": 34,
+        "key": "identity",
+        "layout": true,
+        "name": "Who is signed in",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 9
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 35,
+        "key": "navigation",
+        "layout": true,
+        "name": "The tabs of the shop",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 6
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 36,
+        "key": "total",
+        "layout": false,
+        "name": "The total of the cart",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 6
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 37,
+        "key": "deliveryOffer",
+        "layout": true,
+        "name": "The free delivery offer above every page",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 4
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 38,
+        "key": "photo",
+        "layout": false,
+        "name": "The photo of the product",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 4
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 39,
+        "key": "reviewSummary",
+        "layout": false,
+        "name": "The average rating",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 3
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 40,
+        "key": "alertForm",
+        "layout": false,
+        "name": "The back-in-stock alert to set",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 41,
+        "key": "alertSet",
+        "layout": false,
+        "name": "The back-in-stock alert set",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 42,
+        "key": "deliveryPromise",
+        "layout": false,
+        "name": "When an order would be delivered",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 43,
+        "key": "empty",
+        "layout": false,
+        "name": "The empty cart notice",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 44,
+        "key": "giftWrapCost",
+        "layout": false,
+        "name": "What the gift wrapping costs",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 45,
+        "key": "item",
+        "layout": false,
+        "name": "What was bought",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "An order",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 46,
+        "key": "menuButton",
+        "layout": true,
+        "name": "The button the tabs fold behind on a phone",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 47,
+        "key": "offlineNotice",
+        "layout": false,
+        "name": "Why checking out waits",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 48,
+        "key": "deliveryAddress",
+        "layout": false,
+        "name": "Where the order goes",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 49,
+        "key": "description",
+        "layout": false,
+        "name": "What the product is",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 50,
+        "key": "following",
+        "layout": false,
+        "name": "Whether its parcel is still followed",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "An order",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 51,
+        "key": "noReviews",
+        "layout": false,
+        "name": "Nobody has rated the product yet",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 52,
+        "key": "signedIn",
+        "layout": false,
+        "name": "Who is signed in",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The account",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 53,
+        "key": "signInToReview",
+        "layout": false,
+        "name": "Signing in comes before rating",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 54,
+        "key": "stockState",
+        "layout": false,
+        "name": "Whether the product is in stock",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 21,
+      "icon": "▢",
+      "label": {
+       "key": "front.elementType.ELEMENT"
+      },
+      "type": "ELEMENT"
+     }
+    ],
+    "kind": "declared",
+    "sub": {
+     "key": "front.catalog.readSub"
+    }
+   },
+   "families": [
+    {
+     "count": 55,
+     "label": {
+      "key": "front.catalog.family.read"
+     },
+     "name": "read",
+     "on": true
+    },
+    {
+     "count": 38,
+     "label": {
+      "key": "front.catalog.family.touch"
+     },
+     "name": "touch",
+     "on": false
+    },
+    {
+     "count": 33,
+     "label": {
+      "key": "front.catalog.family.undeclared"
+     },
+     "name": "undeclared",
+     "on": false
+    }
+   ],
+   "lede": {
+    "as": "dots",
+    "list": [
+     {
+      "key": "front.catalog.declared",
+      "params": {
+       "count": 93
+      }
+     },
+     {
+      "key": "front.elements.shared",
+      "params": {
+       "count": 10
+      }
+     }
+    ]
+   },
+   "searchCount": null,
+   "title": {
+    "key": "tab.elements"
+   }
+  },
+  "stacked": [
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:*:1",
+    "name": "demo-shop",
+    "route": "*",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 31.1875,
+      "width": 141.390625,
+      "x": 50,
+      "y": 51.96875
+     },
+     "frame": 0,
+     "nodeIds": [
+      41
+     ],
+     "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
+    },
+    "slot": "*|link||egt4sw",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/:0",
+    "name": "Chairs Sit well, all day long",
+    "route": "/",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 309.390625,
+      "width": 364,
+      "x": 458,
+      "y": 747.828125
+     },
+     "frame": 0,
+     "nodeIds": [
+      83
+     ],
+     "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
+    },
+    "slot": "/|link||1tct6dx",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/:1",
+    "name": "Desk lamp",
+    "route": "/",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 37.1875,
+      "width": 102.4375,
+      "x": 74,
+      "y": 715.21875
+     },
+     "frame": 1,
+     "nodeIds": [
+      77
+     ],
+     "scenario": "home/recently-viewed.feature:11|The home page recalls what the visitor viewed during the visit"
+    },
+    "slot": "/|link||1ngaqkm",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/:2",
+    "name": "Lamps Light that works as late as you do",
+    "route": "/",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 309.390625,
+      "width": 364,
+      "x": 74,
+      "y": 747.828125
+     },
+     "frame": 0,
+     "nodeIds": [
+      76
+     ],
+     "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
+    },
+    "slot": "/|link||1tct6dw",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/:3",
+    "name": "Notebooks Paper for the ideas that matter",
+    "route": "/",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 309.390625,
+      "width": 364,
+      "x": 842,
+      "y": 747.828125
+     },
+     "frame": 0,
+     "nodeIds": [
+      90
+     ],
+     "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
+    },
+    "slot": "/|link||1tct6dy",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/account:5",
+    "name": "Make 3 quai du Port, 13002 Marseille the default",
+    "route": "/account",
+    "scenarios": [
+     "account/addresses.feature:30|Another address becomes the default"
+    ],
+    "shot": {
+     "box": {
+      "height": 35.171875,
+      "width": 113.3125,
+      "x": 1041.09375,
+      "y": 407.140625
+     },
+     "frame": 1,
+     "nodeIds": [
+      89
+     ],
+     "scenario": "account/addresses.feature:13|The account lists the addresses"
+    },
+    "slot": "/account|button||12mzhs5",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/admin:0",
+    "name": "Category",
+    "route": "/admin",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 48.375,
+      "width": 224,
+      "x": 107,
+      "y": 245.84375
+     },
+     "frame": 1,
+     "nodeIds": [
+      73
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "slot": "/admin|combobox||1qj7q3t",
+    "type": "DROPDOWN"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/admin:2",
+    "name": "Move Desk lamp",
+    "route": "/admin",
+    "scenarios": [
+     "catalog-management/board.feature:19|A product taken off sale is withdrawn"
+    ],
+    "shot": {
+     "box": {
+      "height": 28,
+      "width": 28,
+      "x": 497.65625,
+      "y": 524.84375
+     },
+     "frame": 1,
+     "nodeIds": [
+      107
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "slot": "/admin|button||19fiyax",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/admin:3",
+    "name": "Save the price of Desk lamp",
+    "route": "/admin",
+    "scenarios": [
+     "catalog-management/board.feature:35|Changing a price replaces the one shown"
+    ],
+    "shot": {
+     "box": {
+      "height": 35.171875,
+      "width": 61.140625,
+      "x": 681.46875,
+      "y": 561.453125
+     },
+     "frame": 1,
+     "nodeIds": [
+      119
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "slot": "/admin|button||19fiyay",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/admin:4",
+    "name": "On sale: Desk lamp",
+    "route": "/admin",
+    "scenarios": [
+     "catalog-management/board.feature:26|Ticking On sale publishes a draft"
+    ],
+    "shot": {
+     "box": {
+      "height": 16,
+      "width": 16,
+      "x": 501.65625,
+      "y": 571.03125
+     },
+     "frame": 1,
+     "nodeIds": [
+      116
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "slot": "/admin|checkbox||14d8cvv",
+    "type": "checkbox"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/admin:7",
+    "name": "Price of Desk lamp",
+    "route": "/admin",
+    "scenarios": [
+     "catalog-management/board.feature:35|Changing a price replaces the one shown"
+    ],
+    "shot": {
+     "box": {
+      "height": 36.390625,
+      "width": 88,
+      "x": 583.875,
+      "y": 560.84375
+     },
+     "frame": 1,
+     "nodeIds": [
+      118
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "slot": "/admin|textbox||ao8trx",
+    "type": "field"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/cart:1",
+    "name": "Decrease Desk lamp",
+    "route": "/cart",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 36,
+      "width": 36,
+      "x": 500.71875,
+      "y": 276.609375
+     },
+     "frame": 1,
+     "nodeIds": [
+      88
+     ],
+     "scenario": "cart/cart.feature:17|A returning customer finds their cart"
+    },
+    "slot": "/cart|button||10ay13s@6:g96b@9:wn81",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/cart:2",
+    "name": "Remove Floor lamp from maybe later",
+    "route": "/cart",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 22.390625,
+      "width": 62.5625,
+      "x": 732.4375,
+      "y": 511.65625
+     },
+     "frame": 2,
+     "nodeIds": [
+      127
+     ],
+     "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
+    },
+    "slot": "/cart|button||10ay13t@6:lqnt@9:vuj8",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/cart:3",
+    "name": "Find something you like",
+    "route": "/cart",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 47.265625,
+      "width": 215.796875,
+      "x": 107,
+      "y": 275.859375
+     },
+     "frame": 1,
+     "nodeIds": [
+      71
+     ],
+     "scenario": "access/session-state.feature:10|A signed-in customer opens their cart"
+    },
+    "slot": "/cart|link||g1nt4",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/cart:5",
+    "name": "Increase Desk lamp",
+    "route": "/cart",
+    "scenarios": [
+     "cart/cart.feature:23|Increasing a quantity updates the totals"
+    ],
+    "shot": {
+     "box": {
+      "height": 36,
+      "width": 36,
+      "x": 568.71875,
+      "y": 276.609375
+     },
+     "frame": 1,
+     "nodeIds": [
+      92
+     ],
+     "scenario": "cart/cart.feature:17|A returning customer finds their cart"
+    },
+    "slot": "/cart|button||10ay13t@6:g96b@9:wn81",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/cart:6",
+    "name": "Move Floor lamp to cart",
+    "route": "/cart",
+    "scenarios": [
+     "cart/later.feature:21|A line put back counts in the total again · via by its button"
+    ],
+    "shot": {
+     "box": {
+      "height": 22.390625,
+      "width": 91,
+      "x": 704,
+      "y": 486.078125
+     },
+     "frame": 2,
+     "nodeIds": [
+      125
+     ],
+     "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
+    },
+    "slot": "/cart|button||10ay13s@6:lqnt@9:vuj8",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/cart:8",
+    "name": "Remove Desk lamp",
+    "route": "/cart",
+    "scenarios": [
+     "cart/cart.feature:30|Removing the last line empties the cart"
+    ],
+    "shot": {
+     "box": {
+      "height": 22.390625,
+      "width": 62.5625,
+      "x": 752.4375,
+      "y": 296.203125
+     },
+     "frame": 1,
+     "nodeIds": [
+      99
+     ],
+     "scenario": "cart/cart.feature:17|A returning customer finds their cart"
+    },
+    "slot": "/cart|button||10ay13t@6:g96b@9:vuj8",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/cart:9",
+    "name": "Save Desk lamp for later",
+    "route": "/cart",
+    "scenarios": [
+     "cart/later.feature:10|A line set aside for later leaves the total · via by its button"
+    ],
+    "shot": {
+     "box": {
+      "height": 22.390625,
+      "width": 97.28125,
+      "x": 717.71875,
+      "y": 270.625
+     },
+     "frame": 1,
+     "nodeIds": [
+      97
+     ],
+     "scenario": "cart/cart.feature:17|A returning customer finds their cart"
+    },
+    "slot": "/cart|button||10ay13s@6:g96b@9:vuj8",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/forbidden:0",
+    "name": "Back to the catalog",
+    "route": "/forbidden",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 22,
+      "width": 137.5,
+      "x": 571.25,
+      "y": 376.859375
+     },
+     "frame": 1,
+     "nodeIds": [
+      69
+     ],
+     "scenario": "access/access-control.feature:23|A customer may not take a product off sale"
+    },
+    "slot": "/forbidden|link||rtpiew",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/not-found:0",
+    "name": "Back to the home page",
+    "route": "/not-found",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 22,
+      "width": 164.65625,
+      "x": 557.671875,
+      "y": 376.859375
+     },
+     "frame": 1,
+     "nodeIds": [
+      62
+     ],
+     "scenario": "access/access-control.feature:29|An unknown address shows a not found page"
+    },
+    "slot": "/not-found|link||19qguv9",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/orders:0",
+    "name": "o-1002",
+    "route": "/orders",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 24,
+      "width": 940.171875,
+      "x": 92.59375,
+      "y": 262.546875
+     },
+     "frame": 1,
+     "nodeIds": [
+      73
+     ],
+     "scenario": "orders/history.feature:13|The history lists the customer's orders"
+    },
+    "slot": "/orders|link||tqx1ik",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/orders:1",
+    "name": "Hide o-1002 from my history",
+    "route": "/orders",
+    "scenarios": [
+     "orders/history.feature:20|Hiding an order removes it from the history"
+    ],
+    "shot": {
+     "box": {
+      "height": 35.171875,
+      "width": 60.296875,
+      "x": 1127.109375,
+      "y": 256.96875
+     },
+     "frame": 1,
+     "nodeIds": [
+      77
+     ],
+     "scenario": "orders/history.feature:13|The history lists the customer's orders"
+    },
+    "slot": "/orders|button||zkht6v",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/orders/:orderId:1",
+    "name": "Desk lamp",
+    "route": "/orders/:orderId",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 25,
+      "width": 90.921875,
+      "x": 220.59375,
+      "y": 257.453125
+     },
+     "frame": 1,
+     "nodeIds": [
+      80
+     ],
+     "scenario": "orders/tracking.feature:16|An order shows the product bought, with its photo"
+    },
+    "slot": "/orders/:orderId|link||wucjd5",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×4 copies",
+    "family": "touch",
+    "id": "action:/products:0",
+    "name": "Desk lamp",
+    "route": "/products",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 25.1875,
+      "width": 238.8125,
+      "x": 88.59375,
+      "y": 623.671875
+     },
+     "frame": 1,
+     "nodeIds": [
+      95
+     ],
+     "scenario": "cart/cart.feature:9|A product added from the catalog is kept in the browser"
+    },
+    "slot": "/products|link||1fux60p",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×4 copies",
+    "family": "touch",
+    "id": "action:/products:1",
+    "name": "Add Desk lamp to cart",
+    "route": "/products",
+    "scenarios": [
+     "cart/cart.feature:9|A product added from the catalog is kept in the browser"
+    ],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 238.8125,
+      "x": 88.59375,
+      "y": 692.828125
+     },
+     "frame": 1,
+     "nodeIds": [
+      99
+     ],
+     "scenario": "cart/cart.feature:9|A product added from the catalog is kept in the browser"
+    },
+    "slot": "/products|button||dbdpar",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "description": "listbox « Suggestions » · ×3 copies",
+    "family": "touch",
+    "id": "action:/products:5",
+    "name": "Desk lamp",
+    "route": "/products",
+    "scenarios": [
+     "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product"
+    ],
+    "shot": {
+     "box": {
+      "height": 43.1875,
+      "width": 401.21875,
+      "x": 321.390625,
+      "y": 328.53125
+     },
+     "frame": 2,
+     "nodeIds": [
+      80
+     ],
+     "scenario": "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product"
+    },
+    "slot": "/products|option|listbox « Suggestions »|u3luix",
+    "type": "option"
+   },
+   {
+    "declared": false,
+    "description": "×3 copies",
+    "family": "touch",
+    "id": "action:/products/:sku:0",
+    "name": "Add Floor lamp to cart",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 238.8125,
+      "x": 88.59375,
+      "y": 1226.234375
+     },
+     "frame": 1,
+     "nodeIds": [
+      122
+     ],
+     "scenario": "catalog/product-page.feature:37|The product page suggests other products of its category"
+    },
+    "slot": "/products/:sku|button||udnika",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/products/:sku:2",
+    "name": "Show photo 1",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 84,
+      "width": 84,
+      "x": 74,
+      "y": 142.0625
+     },
+     "frame": 3,
+     "nodeIds": [
+      60
+     ],
+     "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
+    },
+    "slot": "/products/:sku|button||1tvbmtl",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/products/:sku:3",
+    "name": "Show photo 3",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 84,
+      "width": 84,
+      "x": 74,
+      "y": 332.4375
+     },
+     "frame": 3,
+     "nodeIds": [
+      64
+     ],
+     "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
+    },
+    "slot": "/products/:sku|button||1tvbmtn",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/products/:sku:4",
+    "name": "← Back to the catalog",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 20,
+      "width": 146.328125,
+      "x": 689.796875,
+      "y": 144.0625
+     },
+     "frame": 3,
+     "nodeIds": [
+      73
+     ],
+     "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
+    },
+    "slot": "/products/:sku|link||1dtjggd",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×3 copies",
+    "family": "touch",
+    "id": "action:/products/:sku:5",
+    "name": "Floor lamp",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 25.1875,
+      "width": 238.8125,
+      "x": 88.59375,
+      "y": 1157.078125
+     },
+     "frame": 1,
+     "nodeIds": [
+      118
+     ],
+     "scenario": "catalog/product-page.feature:37|The product page suggests other products of its category"
+    },
+    "slot": "/products/:sku|link||73l58g",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/products/:sku:6",
+    "name": "Sign in",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 22,
+      "width": 50.96875,
+      "x": 301.734375,
+      "y": 991.5
+     },
+     "frame": 1,
+     "nodeIds": [
+      161
+     ],
+     "scenario": "catalog/reviews.feature:6|The product page shows the average, the shares and the latest reviews"
+    },
+    "slot": "/products/:sku|link||ghqxz1",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/products/:sku:11",
+    "name": "Show photo 2",
+    "route": "/products/:sku",
+    "scenarios": [
+     "catalog/product-page.feature:16|Choosing a thumbnail shows its photo large"
+    ],
+    "shot": {
+     "box": {
+      "height": 84,
+      "width": 84,
+      "x": 74,
+      "y": 237.25
+     },
+     "frame": 3,
+     "nodeIds": [
+      62
+     ],
+     "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
+    },
+    "slot": "/products/:sku|button||1tvbmtm",
+    "type": "button"
+   }
+  ]
+ },
+ "touch": {
+  "found": [
+   {
+    "element": {
+     "description": "The chosen category",
+     "key": "category",
+     "route": "/products",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "",
+    "region": true,
+    "scenarios": [
+     "catalog/browse.feature:17|Choosing a category lists its products"
+    ],
+    "shot": {
+     "box": {
+      "height": 48.375,
+      "width": 224,
+      "x": 74,
+      "y": 266.765625
+     },
+     "frame": 1,
+     "nodeIds": [
+      67
+     ],
+     "scenario": "catalog/browse.feature:17|Choosing a category lists its products"
+    },
+    "type": "DROPDOWN"
+   },
+   {
+    "css": "header nav",
+    "element": {
+     "description": "The main navigation",
+     "key": "tabs",
+     "route": "*",
+     "used": 5
+    },
+    "family": "touch",
+    "locator": "header nav",
+    "region": true,
+    "scenarios": [
+     "home/phone.feature:11|On a phone, the menu opens on the tabs",
+     "orders/tracking.feature:54|News of the parcel reaches the customer on another tab",
+     "access/session-state.feature:10|A signed-in customer opens their cart · via the Cart tab",
+     "catalog/browse.feature:6|The catalog lists the products on sale in the first category · via the Catalog tab",
+     "orders/history.feature:13|The history lists the customer's orders · via the Orders tab"
+    ],
+    "shot": {
+     "box": {
+      "height": 38.3125,
+      "width": 81.25,
+      "x": 744.09375,
+      "y": 48.40625
+     },
+     "frame": 1,
+     "nodeIds": [
+      47
+     ],
+     "scenario": "orders/tracking.feature:54|News of the parcel reaches the customer on another tab"
+    },
+    "type": "TABS"
+   },
+   {
+    "css": "[data-testid=\"signed-in-as\"]",
+    "element": {
+     "description": "The menu of the account",
+     "key": "accountMenu",
+     "route": "*",
+     "used": 8
+    },
+    "family": "touch",
+    "locator": "[data-testid=\"signed-in-as\"]",
+    "region": true,
+    "scenarios": [
+     "account/account-menu.feature:7|The account menu offers the customer's pages and signing out",
+     "account/account-menu.feature:18|A merchandiser's account menu leads to catalog management too",
+     "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu",
+     "account/account-menu.feature:39|Signing out from the account menu ends the session",
+     "account/account-menu.feature:47|Escape closes the account menu",
+     "account/account-menu.feature:54|A click elsewhere closes the account menu",
+     "account/addresses.feature:13|The account lists the addresses · via the account menu",
+     "orders/history.feature:13|The history lists the customer's orders · via the account menu"
+    ],
+    "shot": {
+     "box": {
+      "height": 37.59375,
+      "width": 232.90625,
+      "x": 997.09375,
+      "y": 48.765625
+     },
+     "frame": 1,
+     "nodeIds": [
+      57
+     ],
+     "scenario": "account/account-menu.feature:7|The account menu offers the customer's pages and signing out"
+    },
+    "type": "MENU"
+   },
+   {
+    "element": {
+     "description": "Whether the cart can be checked out",
+     "key": "checkOut",
+     "route": "/cart",
+     "used": 10
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Check out', { description: 'Whether the cart can be checked out' })",
+    "region": true,
+    "scenarios": [
+     "cart/gift.feature:28|Each order placed says it is to be gift-wrapped",
+     "cart/gift.feature:37|An order without gift wrapping says nothing of it",
+     "cart/later.feature:36|Only the cart leaves with the order",
+     "cart/offline.feature:6|Without network, the cart is kept and checking out waits",
+     "cart/offline.feature:15|With the network, the cart offers to check out",
+     "orders/checkout.feature:12|The order dialog says where the parcel goes",
+     "orders/checkout.feature:17|Placing the order sends it to orders and opens it",
+     "orders/checkout.feature:29|A product no longer sold is refused, and the order stays to place",
+     "orders/checkout.feature:38|An order that cannot be placed asks to try again",
+     "orders/checkout.feature:45|Escape closes the order dialog"
+    ],
+    "shot": {
+     "box": {
+      "height": 47.265625,
+      "width": 290,
+      "x": 891,
+      "y": 526.5625
+     },
+     "frame": 2,
+     "nodeIds": [
+      157
+     ],
+     "scenario": "cart/gift.feature:28|Each order placed says it is to be gift-wrapped"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "notifyMe",
+     "route": "/products/:sku",
+     "used": 5
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Notify me')",
+    "region": true,
+    "scenarios": [
+     "catalog/stock.feature:30|A visitor leaves their e-mail to be told",
+     "catalog/stock.feature:38|A signed-in customer finds their e-mail already there, and may ask for the deals too",
+     "catalog/stock.feature:48|Cancelling the alert offers to set it again",
+     "catalog/stock.feature:58|An address that is not one is refused before anything is sent",
+     "catalog/stock.feature:65|An alert that cannot be set says so, and can be set again"
+    ],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 117.046875,
+      "x": 1067.953125,
+      "y": 534.140625
+     },
+     "frame": 2,
+     "nodeIds": [
+      105
+     ],
+     "scenario": "catalog/stock.feature:30|A visitor leaves their e-mail to be told"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "description": "Whether the review can be posted",
+     "key": "postReview",
+     "route": "/products/:sku",
+     "used": 5
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Post my review', { description: 'Whether the review can be posted' })",
+    "region": true,
+    "scenarios": [
+     "catalog/review-drafts.feature:22|A review posted is no longer kept as started",
+     "catalog/reviews.feature:31|A customer rates a product and comments on it",
+     "catalog/reviews.feature:44|A review cannot be posted before a rating is chosen",
+     "catalog/reviews.feature:54|A rating alone is a review: the comment is optional",
+     "catalog/reviews.feature:64|A review that cannot be posted keeps what was written"
+    ],
+    "shot": {
+     "box": {
+      "height": 47.265625,
+      "width": 298,
+      "x": 95,
+      "y": 522.34375
+     },
+     "frame": 2,
+     "nodeIds": [
+      148
+     ],
+     "scenario": "catalog/review-drafts.feature:22|A review posted is no longer kept as started"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "description": "Whether the product can be added",
+     "key": "addToCart",
+     "route": "/products/:sku",
+     "used": 4
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Add to cart', { description: 'Whether the product can be added' })",
+    "region": true,
+    "scenarios": [
+     "catalog/photos.feature:29|The cart keeps the photo of what was put in",
+     "catalog/product.feature:27|Adding a product shows a toast that then goes away",
+     "catalog/stock.feature:17|A product out of stock says when it is back, and cannot be added",
+     "catalog/stock.feature:24|When inventory cannot tell, the product stays on sale"
+    ],
+    "shot": {
+     "box": {
+      "height": 55.5625,
+      "width": 158.59375,
+      "x": 689.796875,
+      "y": 317.078125
+     },
+     "frame": 1,
+     "nodeIds": [
+      86
+     ],
+     "scenario": "catalog/photos.feature:29|The cart keeps the photo of what was put in"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "cancel",
+     "route": "/orders/:orderId",
+     "used": 4
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Cancel this order')",
+    "region": true,
+    "scenarios": [
+     "orders/cancel.feature:11|Cancelling asks for confirmation first",
+     "orders/cancel.feature:16|A confirmed cancellation cancels the order",
+     "orders/cancel.feature:23|An order that can no longer be cancelled is refused",
+     "orders/cancel.feature:31|A cancellation that fails leaves the order as it was"
+    ],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 168.8125,
+      "x": 107,
+      "y": 351.859375
+     },
+     "frame": 1,
+     "nodeIds": [
+      84
+     ],
+     "scenario": "orders/cancel.feature:11|Cancelling asks for confirmation first"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "closeAccount",
+     "route": "/account",
+     "used": 2
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Close my account')",
+    "region": true,
+    "scenarios": [
+     "account/close-account.feature:5|Closing the account asks for confirmation first",
+     "account/close-account.feature:11|A confirmed closing deletes the account and signs out"
+    ],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 173,
+      "x": 397.53125,
+      "y": 323.859375
+     },
+     "frame": 1,
+     "nodeIds": [
+      80
+     ],
+     "scenario": "account/close-account.feature:5|Closing the account asks for confirmation first"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "closeDeliveryOffer",
+     "route": "*",
+     "used": 2
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Close the delivery offer')",
+    "region": true,
+    "scenarios": [
+     "home/delivery-offer.feature:10|A visitor closes the delivery offer, and the browser remembers it",
+     "account/account-menu.feature:54|A click elsewhere closes the account menu"
+    ],
+    "shot": {
+     "box": {
+      "height": 20.78125,
+      "width": 20.796875,
+      "x": 1247.203125,
+      "y": 6.640625
+     },
+     "frame": 1,
+     "nodeIds": [
+      37
+     ],
+     "scenario": "home/delivery-offer.feature:10|A visitor closes the delivery offer, and the browser remembers it"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "create",
+     "route": "/admin",
+     "used": 2
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Create the product')",
+    "region": true,
+    "scenarios": [
+     "catalog-management/board.feature:12|A new product is recorded as a draft",
+     "catalog-management/board.feature:26|Ticking On sale publishes a draft"
+    ],
+    "shot": {
+     "box": {
+      "height": 47.265625,
+      "width": 180.140625,
+      "x": 847,
+      "y": 369.3125
+     },
+     "frame": 4,
+     "nodeIds": [
+      94
+     ],
+     "scenario": "catalog-management/board.feature:12|A new product is recorded as a draft"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "signIn",
+     "route": "/login",
+     "used": 2
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Sign in')",
+    "region": true,
+    "scenarios": [
+     "account/sign-in.feature:6|A visitor signs in and lands on the catalog",
+     "account/sign-in.feature:15|A wrong password is refused"
+    ],
+    "shot": {
+     "box": {
+      "height": 47.265625,
+      "width": 374,
+      "x": 453,
+      "y": 458.78125
+     },
+     "frame": 3,
+     "nodeIds": [
+      70
+     ],
+     "scenario": "account/sign-in.feature:6|A visitor signs in and lands on the catalog"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "addAddress",
+     "route": "/account",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Add an address')",
+    "region": true,
+    "scenarios": [
+     "account/addresses.feature:20|Adding an address, validated with Enter"
+    ],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 159.46875,
+      "x": 107,
+      "y": 478.5
+     },
+     "frame": 1,
+     "nodeIds": [
+      96
+     ],
+     "scenario": "account/addresses.feature:20|Adding an address, validated with Enter"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "cancelAlert",
+     "route": "/products/:sku",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Cancel the alert')",
+    "region": true,
+    "scenarios": [
+     "catalog/stock.feature:48|Cancelling the alert offers to set it again"
+    ],
+    "shot": {
+     "box": {
+      "height": 22.390625,
+      "width": 112.296875,
+      "x": 710.796875,
+      "y": 510.953125
+     },
+     "frame": 3,
+     "nodeIds": [
+      102
+     ],
+     "scenario": "catalog/stock.feature:48|Cancelling the alert offers to set it again"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "openMenu",
+     "route": "*",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Menu')",
+    "region": true,
+    "scenarios": [
+     "home/phone.feature:11|On a phone, the menu opens on the tabs"
+    ],
+    "shot": {
+     "box": {
+      "height": 38.78125,
+      "width": 68.78125,
+      "x": 297.21875,
+      "y": 48.171875
+     },
+     "frame": 1,
+     "nodeIds": [
+      44
+     ],
+     "scenario": "home/phone.feature:11|On a phone, the menu opens on the tabs"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "priceDetails",
+     "route": "/products/:sku",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Price details')",
+    "region": true,
+    "scenarios": [
+     "catalog/product.feature:21|Hovering the price details tells what the price includes"
+    ],
+    "shot": {
+     "box": {
+      "height": 29.1875,
+      "width": 98.859375,
+      "x": 801.34375,
+      "y": 252.890625
+     },
+     "frame": 1,
+     "nodeIds": [
+      82
+     ],
+     "scenario": "catalog/product.feature:21|Hovering the price details tells what the price includes"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "retry",
+     "route": "/products",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Retry')",
+    "region": true,
+    "scenarios": [
+     "catalog/browse.feature:29|The catalog fails to load, says so, then loads when tried again"
+    ],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 86.28125,
+      "x": 74,
+      "y": 403.140625
+     },
+     "frame": 3,
+     "nodeIds": [
+      82
+     ],
+     "scenario": "catalog/browse.feature:29|The catalog fails to load, says so, then loads when tried again"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "signOut",
+     "route": "/account",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Sign out')",
+    "region": true,
+    "scenarios": [
+     "account/session.feature:10|Signing out ends the session"
+    ],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 107.0625,
+      "x": 278.46875,
+      "y": 323.859375
+     },
+     "frame": 1,
+     "nodeIds": [
+      78
+     ],
+     "scenario": "account/session.feature:10|Signing out ends the session"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "stopFollowing",
+     "route": "/orders/:orderId",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Stop following this parcel')",
+    "region": true,
+    "scenarios": [
+     "orders/tracking.feature:30|The customer stops following the parcel of an order"
+    ],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 232.71875,
+      "x": 107,
+      "y": 558.65625
+     },
+     "frame": 1,
+     "nodeIds": [
+      96
+     ],
+     "scenario": "orders/tracking.feature:30|The customer stops following the parcel of an order"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "browse",
+     "route": "/",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.link('Browse the catalog')",
+    "region": true,
+    "scenarios": [
+     "home/home.feature:15|A visitor goes to the catalog from the home page"
+    ],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 184.515625,
+      "x": 130,
+      "y": 533.140625
+     },
+     "frame": 1,
+     "nodeIds": [
+      66
+     ],
+     "scenario": "home/home.feature:15|A visitor goes to the catalog from the home page"
+    },
+    "type": "link"
+   },
+   {
+    "element": {
+     "key": "signIn",
+     "route": "/unauthorized",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.link('Sign in to continue')",
+    "region": true,
+    "scenarios": [
+     "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
+    ],
+    "shot": {
+     "box": {
+      "height": 47.265625,
+      "width": 179,
+      "x": 550.5,
+      "y": 375.859375
+     },
+     "frame": 3,
+     "nodeIds": [
+      62
+     ],
+     "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
+    },
+    "type": "link"
+   },
+   {
+    "element": {
+     "key": "signIn",
+     "route": "/",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.link('I have an account')",
+    "region": true,
+    "scenarios": [
+     "home/home.feature:10|A visitor goes to sign in from the home page"
+    ],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 171.015625,
+      "x": 326.515625,
+      "y": 533.140625
+     },
+     "frame": 1,
+     "nodeIds": [
+      68
+     ],
+     "scenario": "home/home.feature:10|A visitor goes to sign in from the home page"
+    },
+    "type": "link"
+   },
+   {
+    "element": {
+     "description": "The address the alert goes to, and why it was refused",
+     "key": "alertEmail",
+     "route": "/products/:sku",
+     "used": 4
+    },
+    "family": "touch",
+    "locator": "UI.components.textbox('E-mail', { description: 'The address the alert goes to, and why it was refused' })",
+    "region": true,
+    "scenarios": [
+     "catalog/stock.feature:30|A visitor leaves their e-mail to be told",
+     "catalog/stock.feature:48|Cancelling the alert offers to set it again",
+     "catalog/stock.feature:58|An address that is not one is refused before anything is sent",
+     "catalog/stock.feature:65|An alert that cannot be set says so, and can be set again"
+    ],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 349.15625,
+      "x": 710.796875,
+      "y": 534.140625
+     },
+     "frame": 1,
+     "nodeIds": [
+      104
+     ],
+     "scenario": "catalog/stock.feature:30|A visitor leaves their e-mail to be told"
+    },
+    "type": "field"
+   },
+   {
+    "element": {
+     "description": "The comment being written",
+     "key": "comment",
+     "route": "/products/:sku",
+     "used": 4
+    },
+    "family": "touch",
+    "locator": "UI.components.textbox('Your comment (optional)', { description: 'The comment being written' })",
+    "region": true,
+    "scenarios": [
+     "catalog/review-drafts.feature:6|The browser keeps a comment as it is written",
+     "catalog/review-drafts.feature:14|A customer comes back to the review they started",
+     "catalog/reviews.feature:31|A customer rates a product and comments on it",
+     "catalog/reviews.feature:64|A review that cannot be posted keeps what was written"
+    ],
+    "shot": {
+     "box": {
+      "height": 96.375,
+      "width": 298,
+      "x": 95,
+      "y": 416.09375
+     },
+     "frame": 2,
+     "nodeIds": [
+      196
+     ],
+     "scenario": "catalog/reviews.feature:31|A customer rates a product and comments on it"
+    },
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "email",
+     "route": "/login",
+     "used": 3
+    },
+    "family": "touch",
+    "locator": "UI.by.label('E-mail')",
+    "region": false,
+    "scenarios": [
+     "account/sign-in.feature:6|A visitor signs in and lands on the catalog",
+     "account/sign-in.feature:15|A wrong password is refused",
+     "account/sign-in.feature:6|A visitor signs in and lands on the catalog · via the Enter key"
+    ],
+    "shot": {
+     "box": {
+      "height": 48.375,
+      "width": 374,
+      "x": 453,
+      "y": 296.078125
+     },
+     "frame": 1,
+     "nodeIds": [
+      65
+     ],
+     "scenario": "account/sign-in.feature:6|A visitor signs in and lands on the catalog"
+    },
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "password",
+     "route": "/login",
+     "used": 3
+    },
+    "family": "touch",
+    "locator": "UI.by.label('Password')",
+    "region": false,
+    "scenarios": [
+     "account/sign-in.feature:6|A visitor signs in and lands on the catalog",
+     "account/sign-in.feature:15|A wrong password is refused",
+     "account/sign-in.feature:6|A visitor signs in and lands on the catalog · via the Enter key"
+    ],
+    "shot": {
+     "box": {
+      "height": 48.375,
+      "width": 374,
+      "x": 453,
+      "y": 385.625
+     },
+     "frame": 2,
+     "nodeIds": [
+      68
+     ],
+     "scenario": "account/sign-in.feature:6|A visitor signs in and lands on the catalog"
+    },
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "name",
+     "route": "/admin",
+     "used": 2
+    },
+    "family": "touch",
+    "locator": "UI.by.label('Name')",
+    "region": false,
+    "scenarios": [
+     "catalog-management/board.feature:12|A new product is recorded as a draft",
+     "catalog-management/board.feature:26|Ticking On sale publishes a draft"
+    ],
+    "shot": {
+     "box": {
+      "height": 48.375,
+      "width": 224,
+      "x": 367,
+      "y": 368.203125
+     },
+     "frame": 2,
+     "nodeIds": [
+      89
+     ],
+     "scenario": "catalog-management/board.feature:12|A new product is recorded as a draft"
+    },
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "price",
+     "route": "/admin",
+     "used": 2
+    },
+    "family": "touch",
+    "locator": "UI.by.label('Price (€)')",
+    "region": false,
+    "scenarios": [
+     "catalog-management/board.feature:12|A new product is recorded as a draft",
+     "catalog-management/board.feature:26|Ticking On sale publishes a draft"
+    ],
+    "shot": {
+     "box": {
+      "height": 48.375,
+      "width": 224,
+      "x": 607,
+      "y": 368.203125
+     },
+     "frame": 3,
+     "nodeIds": [
+      93
+     ],
+     "scenario": "catalog-management/board.feature:12|A new product is recorded as a draft"
+    },
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "search",
+     "route": "/products",
+     "used": 2
+    },
+    "family": "touch",
+    "locator": "UI.by.label('Search')",
+    "region": false,
+    "scenarios": [
+     "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product",
+     "catalog/search.feature:27|Clearing the search closes the suggestions"
+    ],
+    "shot": {
+     "box": {
+      "height": 48.375,
+      "width": 416,
+      "x": 314,
+      "y": 266.765625
+     },
+     "frame": 1,
+     "nodeIds": [
+      78
+     ],
+     "scenario": "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product"
+    },
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "sku",
+     "route": "/admin",
+     "used": 2
+    },
+    "family": "touch",
+    "locator": "UI.by.label('SKU')",
+    "region": false,
+    "scenarios": [
+     "catalog-management/board.feature:12|A new product is recorded as a draft",
+     "catalog-management/board.feature:26|Ticking On sale publishes a draft"
+    ],
+    "shot": {
+     "box": {
+      "height": 48.375,
+      "width": 224,
+      "x": 127,
+      "y": 368.203125
+     },
+     "frame": 1,
+     "nodeIds": [
+      85
+     ],
+     "scenario": "catalog-management/board.feature:12|A new product is recorded as a draft"
+    },
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "city",
+     "route": "/account",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.by.label('City')",
+    "region": false,
+    "scenarios": [
+     "account/addresses.feature:20|Adding an address, validated with Enter"
+    ],
+    "shot": {
+     "box": {
+      "height": 48.375,
+      "width": 424,
+      "x": 428,
+      "y": 412.203125
+     },
+     "frame": 4,
+     "nodeIds": [
+      115
+     ],
+     "scenario": "account/addresses.feature:20|Adding an address, validated with Enter"
+    },
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "postalCode",
+     "route": "/account",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.by.label('Postal code')",
+    "region": false,
+    "scenarios": [
+     "account/addresses.feature:20|Adding an address, validated with Enter"
+    ],
+    "shot": {
+     "box": {
+      "height": 48.375,
+      "width": 424,
+      "x": 428,
+      "y": 322.65625
+     },
+     "frame": 3,
+     "nodeIds": [
+      112
+     ],
+     "scenario": "account/addresses.feature:20|Adding an address, validated with Enter"
+    },
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "street",
+     "route": "/account",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.by.label('Street')",
+    "region": false,
+    "scenarios": [
+     "account/addresses.feature:20|Adding an address, validated with Enter"
+    ],
+    "shot": {
+     "box": {
+      "height": 48.375,
+      "width": 424,
+      "x": 428,
+      "y": 233.109375
+     },
+     "frame": 2,
+     "nodeIds": [
+      109
+     ],
+     "scenario": "account/addresses.feature:20|Adding an address, validated with Enter"
+    },
+    "type": "field"
+   },
+   {
+    "element": {
+     "description": "Whether the order is to be gift-wrapped",
+     "key": "giftWrap",
+     "route": "/cart",
+     "used": 3
+    },
+    "family": "touch",
+    "locator": "UI.components.checkbox('Gift wrapping', { description: 'Whether the order is to be gift-wrapped' })",
+    "region": true,
+    "scenarios": [
+     "cart/gift.feature:13|Ticking gift wrapping adds its cost per parcel",
+     "cart/gift.feature:20|Unticking it takes the cost off again",
+     "cart/gift.feature:28|Each order placed says it is to be gift-wrapped"
+    ],
+    "shot": {
+     "box": {
+      "height": 16,
+      "width": 13.203125,
+      "x": 908,
+      "y": 310.796875
+     },
+     "frame": 1,
+     "nodeIds": [
+      140
+     ],
+     "scenario": "cart/gift.feature:13|Ticking gift wrapping adds its cost per parcel"
+    },
+    "type": "checkbox"
+   },
+   {
+    "element": {
+     "description": "Whether the alert also covers the deals of the category",
+     "key": "categoryDeals",
+     "route": "/products/:sku",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.checkbox('Also tell me about deals in this category', { description: 'Whether the alert also covers the deals of the category' })",
+    "region": true,
+    "scenarios": [
+     "catalog/stock.feature:38|A signed-in customer finds their e-mail already there, and may ask for the deals too"
+    ],
+    "shot": {
+     "box": {
+      "height": 16,
+      "width": 16,
+      "x": 714.796875,
+      "y": 598.40625
+     },
+     "frame": 1,
+     "nodeIds": [
+      117
+     ],
+     "scenario": "catalog/stock.feature:38|A signed-in customer finds their e-mail already there, and may ask for the deals too"
+    },
+    "type": "checkbox"
+   },
+   {
+    "element": {
+     "description": "The stars the product is rated with",
+     "key": "rating",
+     "route": "/products/:sku",
+     "used": 5
+    },
+    "family": "touch",
+    "locator": "UI.components.radioGroup('Your rating', { description: 'The stars the product is rated with' })",
+    "region": true,
+    "scenarios": [
+     "catalog/review-drafts.feature:22|A review posted is no longer kept as started",
+     "catalog/reviews.feature:31|A customer rates a product and comments on it",
+     "catalog/reviews.feature:44|A review cannot be posted before a rating is chosen",
+     "catalog/reviews.feature:54|A rating alone is a review: the comment is optional",
+     "catalog/reviews.feature:64|A review that cannot be posted keeps what was written"
+    ],
+    "shot": {
+     "box": {
+      "height": 55.203125,
+      "width": 298,
+      "x": 95,
+      "y": 320.375
+     },
+     "frame": 4,
+     "nodeIds": [
+      121
+     ],
+     "scenario": "catalog/reviews.feature:44|A review cannot be posted before a rating is chosen"
+    },
+    "type": "radio"
+   },
+   {
+    "css": "[data-testid=\"cart-zone\"]",
+    "element": {
+     "key": "cartZone",
+     "route": "/cart",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.by.testId('cart-zone')",
+    "region": false,
+    "scenarios": [
+     "cart/later.feature:21|A line put back counts in the total again"
+    ],
+    "shot": {
+     "box": {
+      "height": 166.34375,
+      "width": 784,
+      "x": 62,
+      "y": 194.859375
+     },
+     "frame": 1,
+     "nodeIds": [
+      71
+     ],
+     "scenario": "cart/later.feature:21|A line put back counts in the total again"
+    },
+    "type": "untyped"
+   },
+   {
+    "css": "[data-testid=\"later-zone\"]",
+    "element": {
+     "key": "laterZone",
+     "route": "/cart",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.by.testId('later-zone')",
+    "region": false,
+    "scenarios": [
+     "cart/later.feature:10|A line set aside for later leaves the total"
+    ],
+    "shot": {
+     "box": {
+      "height": 106.265625,
+      "width": 760,
+      "x": 74,
+      "y": 491.984375
+     },
+     "frame": 1,
+     "nodeIds": [
+      125
+     ],
+     "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
+    },
+    "type": "untyped"
+   }
+  ],
+  "screen": {
+   "body": {
+    "groups": [
+     {
+      "cards": [
+       {
+        "index": 0,
+        "key": "category",
+        "layout": false,
+        "name": "The chosen category",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The catalog",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 1,
+      "icon": "▾",
+      "label": {
+       "key": "front.elementType.DROPDOWN"
+      },
+      "type": "DROPDOWN"
+     },
+     {
+      "cards": [
+       {
+        "index": 1,
+        "key": "tabs",
+        "layout": true,
+        "name": "The main navigation",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 5
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 1,
+      "icon": "⇆",
+      "label": {
+       "key": "front.elementType.TABS"
+      },
+      "type": "TABS"
+     },
+     {
+      "cards": [
+       {
+        "index": 2,
+        "key": "accountMenu",
+        "layout": true,
+        "name": "The menu of the account",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 8
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 1,
+      "icon": "≡",
+      "label": {
+       "key": "front.elementType.MENU"
+      },
+      "type": "MENU"
+     },
+     {
+      "cards": [
+       {
+        "index": 3,
+        "key": "checkOut",
+        "layout": false,
+        "name": "Whether the cart can be checked out",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 10
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 4,
+        "key": "notifyMe",
+        "layout": false,
+        "name": "notifyMe",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 5
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 5,
+        "key": "postReview",
+        "layout": false,
+        "name": "Whether the review can be posted",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 5
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 6,
+        "key": "addToCart",
+        "layout": false,
+        "name": "Whether the product can be added",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 4
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 7,
+        "key": "cancel",
+        "layout": false,
+        "name": "cancel",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "An order",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 4
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 8,
+        "key": "closeAccount",
+        "layout": false,
+        "name": "closeAccount",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The account",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 9,
+        "key": "closeDeliveryOffer",
+        "layout": true,
+        "name": "closeDeliveryOffer",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 10,
+        "key": "create",
+        "layout": false,
+        "name": "create",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Catalog management",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 11,
+        "key": "signIn",
+        "layout": false,
+        "name": "signIn",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Signing in",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 12,
+        "key": "addAddress",
+        "layout": false,
+        "name": "addAddress",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The account",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 13,
+        "key": "cancelAlert",
+        "layout": false,
+        "name": "cancelAlert",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 14,
+        "key": "openMenu",
+        "layout": true,
+        "name": "openMenu",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 15,
+        "key": "priceDetails",
+        "layout": false,
+        "name": "priceDetails",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 16,
+        "key": "retry",
+        "layout": false,
+        "name": "retry",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The catalog",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 17,
+        "key": "signOut",
+        "layout": false,
+        "name": "signOut",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The account",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 18,
+        "key": "stopFollowing",
+        "layout": false,
+        "name": "stopFollowing",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "An order",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 16,
+      "icon": "👆",
+      "label": {
+       "key": "front.elementType.button"
+      },
+      "type": "button"
+     },
+     {
+      "cards": [
+       {
+        "index": 19,
+        "key": "browse",
+        "layout": false,
+        "name": "browse",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The home page",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 20,
+        "key": "signIn",
+        "layout": false,
+        "name": "signIn",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Sign-in required",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 21,
+        "key": "signIn",
+        "layout": false,
+        "name": "signIn",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The home page",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 3,
+      "icon": "🔗",
+      "label": {
+       "key": "front.elementType.link"
+      },
+      "type": "link"
+     },
+     {
+      "cards": [
+       {
+        "index": 22,
+        "key": "alertEmail",
+        "layout": false,
+        "name": "The address the alert goes to, and why it was refused",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 4
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 23,
+        "key": "comment",
+        "layout": false,
+        "name": "The comment being written",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 4
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 24,
+        "key": "email",
+        "layout": false,
+        "name": "email",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Signing in",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 3
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 25,
+        "key": "password",
+        "layout": false,
+        "name": "password",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Signing in",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 3
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 26,
+        "key": "name",
+        "layout": false,
+        "name": "name",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Catalog management",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 27,
+        "key": "price",
+        "layout": false,
+        "name": "price",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Catalog management",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 28,
+        "key": "search",
+        "layout": false,
+        "name": "search",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The catalog",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 29,
+        "key": "sku",
+        "layout": false,
+        "name": "sku",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Catalog management",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 30,
+        "key": "city",
+        "layout": false,
+        "name": "city",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The account",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 31,
+        "key": "postalCode",
+        "layout": false,
+        "name": "postalCode",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The account",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 32,
+        "key": "street",
+        "layout": false,
+        "name": "street",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The account",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 11,
+      "icon": "✎",
+      "label": {
+       "key": "front.elementType.field"
+      },
+      "type": "field"
+     },
+     {
+      "cards": [
+       {
+        "index": 33,
+        "key": "giftWrap",
+        "layout": false,
+        "name": "Whether the order is to be gift-wrapped",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 3
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 34,
+        "key": "categoryDeals",
+        "layout": false,
+        "name": "Whether the alert also covers the deals of the category",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 2,
+      "icon": "☑",
+      "label": {
+       "key": "front.elementType.checkbox"
+      },
+      "type": "checkbox"
+     },
+     {
+      "cards": [
+       {
+        "index": 35,
+        "key": "rating",
+        "layout": false,
+        "name": "The stars the product is rated with",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 5
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 1,
+      "icon": "◉",
+      "label": {
+       "key": "front.elementType.radio"
+      },
+      "type": "radio"
+     },
+     {
+      "cards": [
+       {
+        "index": 36,
+        "key": "cartZone",
+        "layout": false,
+        "name": "cartZone",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 37,
+        "key": "laterZone",
+        "layout": false,
+        "name": "laterZone",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 2,
+      "icon": "?",
+      "label": {
+       "key": "front.elementType.untyped"
+      },
+      "type": "untyped"
+     }
+    ],
+    "kind": "declared",
+    "sub": {
+     "key": "front.catalog.touchSub"
+    }
+   },
+   "families": [
+    {
+     "count": 55,
+     "label": {
+      "key": "front.catalog.family.read"
+     },
+     "name": "read",
+     "on": false
+    },
+    {
+     "count": 38,
+     "label": {
+      "key": "front.catalog.family.touch"
+     },
+     "name": "touch",
+     "on": true
+    },
+    {
+     "count": 33,
+     "label": {
+      "key": "front.catalog.family.undeclared"
+     },
+     "name": "undeclared",
+     "on": false
+    }
+   ],
+   "lede": {
+    "as": "dots",
+    "list": [
+     {
+      "key": "front.catalog.declared",
+      "params": {
+       "count": 93
+      }
+     },
+     {
+      "key": "front.elements.shared",
+      "params": {
+       "count": 10
+      }
+     }
+    ]
+   },
+   "searchCount": null,
+   "title": {
+    "key": "tab.elements"
+   }
+  },
+  "stacked": [
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:*:1",
+    "name": "demo-shop",
+    "route": "*",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 31.1875,
+      "width": 141.390625,
+      "x": 50,
+      "y": 51.96875
+     },
+     "frame": 0,
+     "nodeIds": [
+      41
+     ],
+     "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
+    },
+    "slot": "*|link||egt4sw",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/:0",
+    "name": "Chairs Sit well, all day long",
+    "route": "/",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 309.390625,
+      "width": 364,
+      "x": 458,
+      "y": 747.828125
+     },
+     "frame": 0,
+     "nodeIds": [
+      83
+     ],
+     "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
+    },
+    "slot": "/|link||1tct6dx",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/:1",
+    "name": "Desk lamp",
+    "route": "/",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 37.1875,
+      "width": 102.4375,
+      "x": 74,
+      "y": 715.21875
+     },
+     "frame": 1,
+     "nodeIds": [
+      77
+     ],
+     "scenario": "home/recently-viewed.feature:11|The home page recalls what the visitor viewed during the visit"
+    },
+    "slot": "/|link||1ngaqkm",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/:2",
+    "name": "Lamps Light that works as late as you do",
+    "route": "/",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 309.390625,
+      "width": 364,
+      "x": 74,
+      "y": 747.828125
+     },
+     "frame": 0,
+     "nodeIds": [
+      76
+     ],
+     "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
+    },
+    "slot": "/|link||1tct6dw",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/:3",
+    "name": "Notebooks Paper for the ideas that matter",
+    "route": "/",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 309.390625,
+      "width": 364,
+      "x": 842,
+      "y": 747.828125
+     },
+     "frame": 0,
+     "nodeIds": [
+      90
+     ],
+     "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
+    },
+    "slot": "/|link||1tct6dy",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/account:5",
+    "name": "Make 3 quai du Port, 13002 Marseille the default",
+    "route": "/account",
+    "scenarios": [
+     "account/addresses.feature:30|Another address becomes the default"
+    ],
+    "shot": {
+     "box": {
+      "height": 35.171875,
+      "width": 113.3125,
+      "x": 1041.09375,
+      "y": 407.140625
+     },
+     "frame": 1,
+     "nodeIds": [
+      89
+     ],
+     "scenario": "account/addresses.feature:13|The account lists the addresses"
+    },
+    "slot": "/account|button||12mzhs5",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/admin:0",
+    "name": "Category",
+    "route": "/admin",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 48.375,
+      "width": 224,
+      "x": 107,
+      "y": 245.84375
+     },
+     "frame": 1,
+     "nodeIds": [
+      73
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "slot": "/admin|combobox||1qj7q3t",
+    "type": "DROPDOWN"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/admin:2",
+    "name": "Move Desk lamp",
+    "route": "/admin",
+    "scenarios": [
+     "catalog-management/board.feature:19|A product taken off sale is withdrawn"
+    ],
+    "shot": {
+     "box": {
+      "height": 28,
+      "width": 28,
+      "x": 497.65625,
+      "y": 524.84375
+     },
+     "frame": 1,
+     "nodeIds": [
+      107
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "slot": "/admin|button||19fiyax",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/admin:3",
+    "name": "Save the price of Desk lamp",
+    "route": "/admin",
+    "scenarios": [
+     "catalog-management/board.feature:35|Changing a price replaces the one shown"
+    ],
+    "shot": {
+     "box": {
+      "height": 35.171875,
+      "width": 61.140625,
+      "x": 681.46875,
+      "y": 561.453125
+     },
+     "frame": 1,
+     "nodeIds": [
+      119
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "slot": "/admin|button||19fiyay",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/admin:4",
+    "name": "On sale: Desk lamp",
+    "route": "/admin",
+    "scenarios": [
+     "catalog-management/board.feature:26|Ticking On sale publishes a draft"
+    ],
+    "shot": {
+     "box": {
+      "height": 16,
+      "width": 16,
+      "x": 501.65625,
+      "y": 571.03125
+     },
+     "frame": 1,
+     "nodeIds": [
+      116
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "slot": "/admin|checkbox||14d8cvv",
+    "type": "checkbox"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/admin:7",
+    "name": "Price of Desk lamp",
+    "route": "/admin",
+    "scenarios": [
+     "catalog-management/board.feature:35|Changing a price replaces the one shown"
+    ],
+    "shot": {
+     "box": {
+      "height": 36.390625,
+      "width": 88,
+      "x": 583.875,
+      "y": 560.84375
+     },
+     "frame": 1,
+     "nodeIds": [
+      118
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "slot": "/admin|textbox||ao8trx",
+    "type": "field"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/cart:1",
+    "name": "Decrease Desk lamp",
+    "route": "/cart",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 36,
+      "width": 36,
+      "x": 500.71875,
+      "y": 276.609375
+     },
+     "frame": 1,
+     "nodeIds": [
+      88
+     ],
+     "scenario": "cart/cart.feature:17|A returning customer finds their cart"
+    },
+    "slot": "/cart|button||10ay13s@6:g96b@9:wn81",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/cart:2",
+    "name": "Remove Floor lamp from maybe later",
+    "route": "/cart",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 22.390625,
+      "width": 62.5625,
+      "x": 732.4375,
+      "y": 511.65625
+     },
+     "frame": 2,
+     "nodeIds": [
+      127
+     ],
+     "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
+    },
+    "slot": "/cart|button||10ay13t@6:lqnt@9:vuj8",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/cart:3",
+    "name": "Find something you like",
+    "route": "/cart",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 47.265625,
+      "width": 215.796875,
+      "x": 107,
+      "y": 275.859375
+     },
+     "frame": 1,
+     "nodeIds": [
+      71
+     ],
+     "scenario": "access/session-state.feature:10|A signed-in customer opens their cart"
+    },
+    "slot": "/cart|link||g1nt4",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/cart:5",
+    "name": "Increase Desk lamp",
+    "route": "/cart",
+    "scenarios": [
+     "cart/cart.feature:23|Increasing a quantity updates the totals"
+    ],
+    "shot": {
+     "box": {
+      "height": 36,
+      "width": 36,
+      "x": 568.71875,
+      "y": 276.609375
+     },
+     "frame": 1,
+     "nodeIds": [
+      92
+     ],
+     "scenario": "cart/cart.feature:17|A returning customer finds their cart"
+    },
+    "slot": "/cart|button||10ay13t@6:g96b@9:wn81",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/cart:6",
+    "name": "Move Floor lamp to cart",
+    "route": "/cart",
+    "scenarios": [
+     "cart/later.feature:21|A line put back counts in the total again · via by its button"
+    ],
+    "shot": {
+     "box": {
+      "height": 22.390625,
+      "width": 91,
+      "x": 704,
+      "y": 486.078125
+     },
+     "frame": 2,
+     "nodeIds": [
+      125
+     ],
+     "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
+    },
+    "slot": "/cart|button||10ay13s@6:lqnt@9:vuj8",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/cart:8",
+    "name": "Remove Desk lamp",
+    "route": "/cart",
+    "scenarios": [
+     "cart/cart.feature:30|Removing the last line empties the cart"
+    ],
+    "shot": {
+     "box": {
+      "height": 22.390625,
+      "width": 62.5625,
+      "x": 752.4375,
+      "y": 296.203125
+     },
+     "frame": 1,
+     "nodeIds": [
+      99
+     ],
+     "scenario": "cart/cart.feature:17|A returning customer finds their cart"
+    },
+    "slot": "/cart|button||10ay13t@6:g96b@9:vuj8",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/cart:9",
+    "name": "Save Desk lamp for later",
+    "route": "/cart",
+    "scenarios": [
+     "cart/later.feature:10|A line set aside for later leaves the total · via by its button"
+    ],
+    "shot": {
+     "box": {
+      "height": 22.390625,
+      "width": 97.28125,
+      "x": 717.71875,
+      "y": 270.625
+     },
+     "frame": 1,
+     "nodeIds": [
+      97
+     ],
+     "scenario": "cart/cart.feature:17|A returning customer finds their cart"
+    },
+    "slot": "/cart|button||10ay13s@6:g96b@9:vuj8",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/forbidden:0",
+    "name": "Back to the catalog",
+    "route": "/forbidden",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 22,
+      "width": 137.5,
+      "x": 571.25,
+      "y": 376.859375
+     },
+     "frame": 1,
+     "nodeIds": [
+      69
+     ],
+     "scenario": "access/access-control.feature:23|A customer may not take a product off sale"
+    },
+    "slot": "/forbidden|link||rtpiew",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/not-found:0",
+    "name": "Back to the home page",
+    "route": "/not-found",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 22,
+      "width": 164.65625,
+      "x": 557.671875,
+      "y": 376.859375
+     },
+     "frame": 1,
+     "nodeIds": [
+      62
+     ],
+     "scenario": "access/access-control.feature:29|An unknown address shows a not found page"
+    },
+    "slot": "/not-found|link||19qguv9",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/orders:0",
+    "name": "o-1002",
+    "route": "/orders",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 24,
+      "width": 940.171875,
+      "x": 92.59375,
+      "y": 262.546875
+     },
+     "frame": 1,
+     "nodeIds": [
+      73
+     ],
+     "scenario": "orders/history.feature:13|The history lists the customer's orders"
+    },
+    "slot": "/orders|link||tqx1ik",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/orders:1",
+    "name": "Hide o-1002 from my history",
+    "route": "/orders",
+    "scenarios": [
+     "orders/history.feature:20|Hiding an order removes it from the history"
+    ],
+    "shot": {
+     "box": {
+      "height": 35.171875,
+      "width": 60.296875,
+      "x": 1127.109375,
+      "y": 256.96875
+     },
+     "frame": 1,
+     "nodeIds": [
+      77
+     ],
+     "scenario": "orders/history.feature:13|The history lists the customer's orders"
+    },
+    "slot": "/orders|button||zkht6v",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/orders/:orderId:1",
+    "name": "Desk lamp",
+    "route": "/orders/:orderId",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 25,
+      "width": 90.921875,
+      "x": 220.59375,
+      "y": 257.453125
+     },
+     "frame": 1,
+     "nodeIds": [
+      80
+     ],
+     "scenario": "orders/tracking.feature:16|An order shows the product bought, with its photo"
+    },
+    "slot": "/orders/:orderId|link||wucjd5",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×4 copies",
+    "family": "touch",
+    "id": "action:/products:0",
+    "name": "Desk lamp",
+    "route": "/products",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 25.1875,
+      "width": 238.8125,
+      "x": 88.59375,
+      "y": 623.671875
+     },
+     "frame": 1,
+     "nodeIds": [
+      95
+     ],
+     "scenario": "cart/cart.feature:9|A product added from the catalog is kept in the browser"
+    },
+    "slot": "/products|link||1fux60p",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×4 copies",
+    "family": "touch",
+    "id": "action:/products:1",
+    "name": "Add Desk lamp to cart",
+    "route": "/products",
+    "scenarios": [
+     "cart/cart.feature:9|A product added from the catalog is kept in the browser"
+    ],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 238.8125,
+      "x": 88.59375,
+      "y": 692.828125
+     },
+     "frame": 1,
+     "nodeIds": [
+      99
+     ],
+     "scenario": "cart/cart.feature:9|A product added from the catalog is kept in the browser"
+    },
+    "slot": "/products|button||dbdpar",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "description": "listbox « Suggestions » · ×3 copies",
+    "family": "touch",
+    "id": "action:/products:5",
+    "name": "Desk lamp",
+    "route": "/products",
+    "scenarios": [
+     "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product"
+    ],
+    "shot": {
+     "box": {
+      "height": 43.1875,
+      "width": 401.21875,
+      "x": 321.390625,
+      "y": 328.53125
+     },
+     "frame": 2,
+     "nodeIds": [
+      80
+     ],
+     "scenario": "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product"
+    },
+    "slot": "/products|option|listbox « Suggestions »|u3luix",
+    "type": "option"
+   },
+   {
+    "declared": false,
+    "description": "×3 copies",
+    "family": "touch",
+    "id": "action:/products/:sku:0",
+    "name": "Add Floor lamp to cart",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 238.8125,
+      "x": 88.59375,
+      "y": 1226.234375
+     },
+     "frame": 1,
+     "nodeIds": [
+      122
+     ],
+     "scenario": "catalog/product-page.feature:37|The product page suggests other products of its category"
+    },
+    "slot": "/products/:sku|button||udnika",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/products/:sku:2",
+    "name": "Show photo 1",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 84,
+      "width": 84,
+      "x": 74,
+      "y": 142.0625
+     },
+     "frame": 3,
+     "nodeIds": [
+      60
+     ],
+     "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
+    },
+    "slot": "/products/:sku|button||1tvbmtl",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/products/:sku:3",
+    "name": "Show photo 3",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 84,
+      "width": 84,
+      "x": 74,
+      "y": 332.4375
+     },
+     "frame": 3,
+     "nodeIds": [
+      64
+     ],
+     "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
+    },
+    "slot": "/products/:sku|button||1tvbmtn",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/products/:sku:4",
+    "name": "← Back to the catalog",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 20,
+      "width": 146.328125,
+      "x": 689.796875,
+      "y": 144.0625
+     },
+     "frame": 3,
+     "nodeIds": [
+      73
+     ],
+     "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
+    },
+    "slot": "/products/:sku|link||1dtjggd",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×3 copies",
+    "family": "touch",
+    "id": "action:/products/:sku:5",
+    "name": "Floor lamp",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 25.1875,
+      "width": 238.8125,
+      "x": 88.59375,
+      "y": 1157.078125
+     },
+     "frame": 1,
+     "nodeIds": [
+      118
+     ],
+     "scenario": "catalog/product-page.feature:37|The product page suggests other products of its category"
+    },
+    "slot": "/products/:sku|link||73l58g",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/products/:sku:6",
+    "name": "Sign in",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 22,
+      "width": 50.96875,
+      "x": 301.734375,
+      "y": 991.5
+     },
+     "frame": 1,
+     "nodeIds": [
+      161
+     ],
+     "scenario": "catalog/reviews.feature:6|The product page shows the average, the shares and the latest reviews"
+    },
+    "slot": "/products/:sku|link||ghqxz1",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/products/:sku:11",
+    "name": "Show photo 2",
+    "route": "/products/:sku",
+    "scenarios": [
+     "catalog/product-page.feature:16|Choosing a thumbnail shows its photo large"
+    ],
+    "shot": {
+     "box": {
+      "height": 84,
+      "width": 84,
+      "x": 74,
+      "y": 237.25
+     },
+     "frame": 3,
+     "nodeIds": [
+      62
+     ],
+     "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
+    },
+    "slot": "/products/:sku|button||1tvbmtm",
+    "type": "button"
+   }
+  ]
+ },
+ "undeclared": {
+  "found": [],
+  "screen": {
+   "body": {
+    "kind": "undeclared",
+    "runs": [
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 0,
+        "layout": true,
+        "name": "demo-shop",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 1,
+        "layout": false,
+        "name": "Chairs Sit well, all day long",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The home page",
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 2,
+        "layout": false,
+        "name": "Desk lamp",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The home page",
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 3,
+        "layout": false,
+        "name": "Lamps Light that works as late as you do",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The home page",
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 4,
+        "layout": false,
+        "name": "Notebooks Paper for the ideas that matter",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The home page",
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 5,
+        "layout": false,
+        "name": "Make 3 quai du Port, 13002 Marseille the default",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "×2 copies",
+          "place": "The account"
+         }
+        },
+        "stacked": false,
+        "touched": true,
+        "use": {
+         "key": "front.catalog.touchedBy",
+         "params": {
+          "count": 1
+         }
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 6,
+        "layout": false,
+        "name": "Category",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Catalog management",
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 7,
+        "layout": false,
+        "name": "Move Desk lamp",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "×2 copies",
+          "place": "Catalog management"
+         }
+        },
+        "stacked": false,
+        "touched": true,
+        "use": {
+         "key": "front.catalog.touchedBy",
+         "params": {
+          "count": 1
+         }
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 8,
+        "layout": false,
+        "name": "Save the price of Desk lamp",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "×2 copies",
+          "place": "Catalog management"
+         }
+        },
+        "stacked": false,
+        "touched": true,
+        "use": {
+         "key": "front.catalog.touchedBy",
+         "params": {
+          "count": 1
+         }
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 9,
+        "layout": false,
+        "name": "On sale: Desk lamp",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "×2 copies",
+          "place": "Catalog management"
+         }
+        },
+        "stacked": false,
+        "touched": true,
+        "use": {
+         "key": "front.catalog.touchedBy",
+         "params": {
+          "count": 1
+         }
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 10,
+        "layout": false,
+        "name": "Price of Desk lamp",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "×2 copies",
+          "place": "Catalog management"
+         }
+        },
+        "stacked": false,
+        "touched": true,
+        "use": {
+         "key": "front.catalog.touchedBy",
+         "params": {
+          "count": 1
+         }
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 11,
+        "layout": false,
+        "name": "Decrease Desk lamp",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "×2 copies",
+          "place": "The cart"
+         }
+        },
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 12,
+        "layout": false,
+        "name": "Remove Floor lamp from maybe later",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 13,
+        "layout": false,
+        "name": "Find something you like",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 14,
+        "layout": false,
+        "name": "Increase Desk lamp",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "×2 copies",
+          "place": "The cart"
+         }
+        },
+        "stacked": false,
+        "touched": true,
+        "use": {
+         "key": "front.catalog.touchedBy",
+         "params": {
+          "count": 1
+         }
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 15,
+        "layout": false,
+        "name": "Move Floor lamp to cart",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The cart",
+        "stacked": false,
+        "touched": true,
+        "use": {
+         "key": "front.catalog.touchedBy",
+         "params": {
+          "count": 1
+         }
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 16,
+        "layout": false,
+        "name": "Remove Desk lamp",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "×2 copies",
+          "place": "The cart"
+         }
+        },
+        "stacked": false,
+        "touched": true,
+        "use": {
+         "key": "front.catalog.touchedBy",
+         "params": {
+          "count": 1
+         }
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 17,
+        "layout": false,
+        "name": "Save Desk lamp for later",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "×2 copies",
+          "place": "The cart"
+         }
+        },
+        "stacked": false,
+        "touched": true,
+        "use": {
+         "key": "front.catalog.touchedBy",
+         "params": {
+          "count": 1
+         }
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 18,
+        "layout": false,
+        "name": "Back to the catalog",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Access denied",
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 19,
+        "layout": false,
+        "name": "Back to the home page",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Page not found",
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 20,
+        "layout": false,
+        "name": "o-1002",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "×2 copies",
+          "place": "The order history"
+         }
+        },
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 21,
+        "layout": false,
+        "name": "Hide o-1002 from my history",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "×2 copies",
+          "place": "The order history"
+         }
+        },
+        "stacked": false,
+        "touched": true,
+        "use": {
+         "key": "front.catalog.touchedBy",
+         "params": {
+          "count": 1
+         }
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 22,
+        "layout": false,
+        "name": "Desk lamp",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "An order",
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 23,
+        "layout": false,
+        "name": "Desk lamp",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "×4 copies",
+          "place": "The catalog"
+         }
+        },
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 24,
+        "layout": false,
+        "name": "Add Desk lamp to cart",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "×4 copies",
+          "place": "The catalog"
+         }
+        },
+        "stacked": false,
+        "touched": true,
+        "use": {
+         "key": "front.catalog.touchedBy",
+         "params": {
+          "count": 1
+         }
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 25,
+        "layout": false,
+        "name": "Desk lamp",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "listbox « Suggestions » · ×3 copies",
+          "place": "The catalog"
+         }
+        },
+        "stacked": false,
+        "touched": true,
+        "use": {
+         "key": "front.catalog.touchedBy",
+         "params": {
+          "count": 1
+         }
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 26,
+        "layout": false,
+        "name": "Add Floor lamp to cart",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "×3 copies",
+          "place": "A product"
+         }
+        },
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 27,
+        "layout": false,
+        "name": "Show photo 1",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 28,
+        "layout": false,
+        "name": "Show photo 3",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 29,
+        "layout": false,
+        "name": "← Back to the catalog",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 30,
+        "layout": false,
+        "name": "Floor lamp",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.catalog.placeDescribed",
+         "params": {
+          "description": "×3 copies",
+          "place": "A product"
+         }
+        },
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 31,
+        "layout": false,
+        "name": "Sign in",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "stacked": false,
+        "touched": false,
+        "use": {
+         "key": "front.catalog.neverTouched"
+        }
+       }
+      ]
+     },
+     {
+      "band": null,
+      "cards": [
+       {
+        "index": 32,
+        "layout": false,
+        "name": "Show photo 2",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A product",
+        "stacked": false,
+        "touched": true,
+        "use": {
+         "key": "front.catalog.touchedBy",
+         "params": {
+          "count": 1
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "sub": {
+     "key": "front.catalog.undeclaredSub"
+    }
+   },
+   "families": [
+    {
+     "count": 55,
+     "label": {
+      "key": "front.catalog.family.read"
+     },
+     "name": "read",
+     "on": false
+    },
+    {
+     "count": 38,
+     "label": {
+      "key": "front.catalog.family.touch"
+     },
+     "name": "touch",
+     "on": false
+    },
+    {
+     "count": 33,
+     "label": {
+      "key": "front.catalog.family.undeclared"
+     },
+     "name": "undeclared",
+     "on": true
+    }
+   ],
+   "lede": {
+    "as": "dots",
+    "list": [
+     {
+      "key": "front.catalog.declared",
+      "params": {
+       "count": 93
+      }
+     },
+     {
+      "key": "front.elements.shared",
+      "params": {
+       "count": 10
+      }
+     }
+    ]
+   },
+   "searchCount": null,
+   "title": {
+    "key": "tab.elements"
+   }
+  },
+  "stacked": [
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:*:1",
+    "name": "demo-shop",
+    "route": "*",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 31.1875,
+      "width": 141.390625,
+      "x": 50,
+      "y": 51.96875
+     },
+     "frame": 0,
+     "nodeIds": [
+      41
+     ],
+     "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
+    },
+    "slot": "*|link||egt4sw",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/:0",
+    "name": "Chairs Sit well, all day long",
+    "route": "/",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 309.390625,
+      "width": 364,
+      "x": 458,
+      "y": 747.828125
+     },
+     "frame": 0,
+     "nodeIds": [
+      83
+     ],
+     "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
+    },
+    "slot": "/|link||1tct6dx",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/:1",
+    "name": "Desk lamp",
+    "route": "/",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 37.1875,
+      "width": 102.4375,
+      "x": 74,
+      "y": 715.21875
+     },
+     "frame": 1,
+     "nodeIds": [
+      77
+     ],
+     "scenario": "home/recently-viewed.feature:11|The home page recalls what the visitor viewed during the visit"
+    },
+    "slot": "/|link||1ngaqkm",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/:2",
+    "name": "Lamps Light that works as late as you do",
+    "route": "/",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 309.390625,
+      "width": 364,
+      "x": 74,
+      "y": 747.828125
+     },
+     "frame": 0,
+     "nodeIds": [
+      76
+     ],
+     "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
+    },
+    "slot": "/|link||1tct6dw",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/:3",
+    "name": "Notebooks Paper for the ideas that matter",
+    "route": "/",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 309.390625,
+      "width": 364,
+      "x": 842,
+      "y": 747.828125
+     },
+     "frame": 0,
+     "nodeIds": [
+      90
+     ],
+     "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
+    },
+    "slot": "/|link||1tct6dy",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/account:5",
+    "name": "Make 3 quai du Port, 13002 Marseille the default",
+    "route": "/account",
+    "scenarios": [
+     "account/addresses.feature:30|Another address becomes the default"
+    ],
+    "shot": {
+     "box": {
+      "height": 35.171875,
+      "width": 113.3125,
+      "x": 1041.09375,
+      "y": 407.140625
+     },
+     "frame": 1,
+     "nodeIds": [
+      89
+     ],
+     "scenario": "account/addresses.feature:13|The account lists the addresses"
+    },
+    "slot": "/account|button||12mzhs5",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/admin:0",
+    "name": "Category",
+    "route": "/admin",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 48.375,
+      "width": 224,
+      "x": 107,
+      "y": 245.84375
+     },
+     "frame": 1,
+     "nodeIds": [
+      73
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "slot": "/admin|combobox||1qj7q3t",
+    "type": "DROPDOWN"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/admin:2",
+    "name": "Move Desk lamp",
+    "route": "/admin",
+    "scenarios": [
+     "catalog-management/board.feature:19|A product taken off sale is withdrawn"
+    ],
+    "shot": {
+     "box": {
+      "height": 28,
+      "width": 28,
+      "x": 497.65625,
+      "y": 524.84375
+     },
+     "frame": 1,
+     "nodeIds": [
+      107
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "slot": "/admin|button||19fiyax",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/admin:3",
+    "name": "Save the price of Desk lamp",
+    "route": "/admin",
+    "scenarios": [
+     "catalog-management/board.feature:35|Changing a price replaces the one shown"
+    ],
+    "shot": {
+     "box": {
+      "height": 35.171875,
+      "width": 61.140625,
+      "x": 681.46875,
+      "y": 561.453125
+     },
+     "frame": 1,
+     "nodeIds": [
+      119
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "slot": "/admin|button||19fiyay",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/admin:4",
+    "name": "On sale: Desk lamp",
+    "route": "/admin",
+    "scenarios": [
+     "catalog-management/board.feature:26|Ticking On sale publishes a draft"
+    ],
+    "shot": {
+     "box": {
+      "height": 16,
+      "width": 16,
+      "x": 501.65625,
+      "y": 571.03125
+     },
+     "frame": 1,
+     "nodeIds": [
+      116
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "slot": "/admin|checkbox||14d8cvv",
+    "type": "checkbox"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/admin:7",
+    "name": "Price of Desk lamp",
+    "route": "/admin",
+    "scenarios": [
+     "catalog-management/board.feature:35|Changing a price replaces the one shown"
+    ],
+    "shot": {
+     "box": {
+      "height": 36.390625,
+      "width": 88,
+      "x": 583.875,
+      "y": 560.84375
+     },
+     "frame": 1,
+     "nodeIds": [
+      118
+     ],
+     "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
+    },
+    "slot": "/admin|textbox||ao8trx",
+    "type": "field"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/cart:1",
+    "name": "Decrease Desk lamp",
+    "route": "/cart",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 36,
+      "width": 36,
+      "x": 500.71875,
+      "y": 276.609375
+     },
+     "frame": 1,
+     "nodeIds": [
+      88
+     ],
+     "scenario": "cart/cart.feature:17|A returning customer finds their cart"
+    },
+    "slot": "/cart|button||10ay13s@6:g96b@9:wn81",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/cart:2",
+    "name": "Remove Floor lamp from maybe later",
+    "route": "/cart",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 22.390625,
+      "width": 62.5625,
+      "x": 732.4375,
+      "y": 511.65625
+     },
+     "frame": 2,
+     "nodeIds": [
+      127
+     ],
+     "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
+    },
+    "slot": "/cart|button||10ay13t@6:lqnt@9:vuj8",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/cart:3",
+    "name": "Find something you like",
+    "route": "/cart",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 47.265625,
+      "width": 215.796875,
+      "x": 107,
+      "y": 275.859375
+     },
+     "frame": 1,
+     "nodeIds": [
+      71
+     ],
+     "scenario": "access/session-state.feature:10|A signed-in customer opens their cart"
+    },
+    "slot": "/cart|link||g1nt4",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/cart:5",
+    "name": "Increase Desk lamp",
+    "route": "/cart",
+    "scenarios": [
+     "cart/cart.feature:23|Increasing a quantity updates the totals"
+    ],
+    "shot": {
+     "box": {
+      "height": 36,
+      "width": 36,
+      "x": 568.71875,
+      "y": 276.609375
+     },
+     "frame": 1,
+     "nodeIds": [
+      92
+     ],
+     "scenario": "cart/cart.feature:17|A returning customer finds their cart"
+    },
+    "slot": "/cart|button||10ay13t@6:g96b@9:wn81",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/cart:6",
+    "name": "Move Floor lamp to cart",
+    "route": "/cart",
+    "scenarios": [
+     "cart/later.feature:21|A line put back counts in the total again · via by its button"
+    ],
+    "shot": {
+     "box": {
+      "height": 22.390625,
+      "width": 91,
+      "x": 704,
+      "y": 486.078125
+     },
+     "frame": 2,
+     "nodeIds": [
+      125
+     ],
+     "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
+    },
+    "slot": "/cart|button||10ay13s@6:lqnt@9:vuj8",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/cart:8",
+    "name": "Remove Desk lamp",
+    "route": "/cart",
+    "scenarios": [
+     "cart/cart.feature:30|Removing the last line empties the cart"
+    ],
+    "shot": {
+     "box": {
+      "height": 22.390625,
+      "width": 62.5625,
+      "x": 752.4375,
+      "y": 296.203125
+     },
+     "frame": 1,
+     "nodeIds": [
+      99
+     ],
+     "scenario": "cart/cart.feature:17|A returning customer finds their cart"
+    },
+    "slot": "/cart|button||10ay13t@6:g96b@9:vuj8",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/cart:9",
+    "name": "Save Desk lamp for later",
+    "route": "/cart",
+    "scenarios": [
+     "cart/later.feature:10|A line set aside for later leaves the total · via by its button"
+    ],
+    "shot": {
+     "box": {
+      "height": 22.390625,
+      "width": 97.28125,
+      "x": 717.71875,
+      "y": 270.625
+     },
+     "frame": 1,
+     "nodeIds": [
+      97
+     ],
+     "scenario": "cart/cart.feature:17|A returning customer finds their cart"
+    },
+    "slot": "/cart|button||10ay13s@6:g96b@9:vuj8",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/forbidden:0",
+    "name": "Back to the catalog",
+    "route": "/forbidden",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 22,
+      "width": 137.5,
+      "x": 571.25,
+      "y": 376.859375
+     },
+     "frame": 1,
+     "nodeIds": [
+      69
+     ],
+     "scenario": "access/access-control.feature:23|A customer may not take a product off sale"
+    },
+    "slot": "/forbidden|link||rtpiew",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/not-found:0",
+    "name": "Back to the home page",
+    "route": "/not-found",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 22,
+      "width": 164.65625,
+      "x": 557.671875,
+      "y": 376.859375
+     },
+     "frame": 1,
+     "nodeIds": [
+      62
+     ],
+     "scenario": "access/access-control.feature:29|An unknown address shows a not found page"
+    },
+    "slot": "/not-found|link||19qguv9",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/orders:0",
+    "name": "o-1002",
+    "route": "/orders",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 24,
+      "width": 940.171875,
+      "x": 92.59375,
+      "y": 262.546875
+     },
+     "frame": 1,
+     "nodeIds": [
+      73
+     ],
+     "scenario": "orders/history.feature:13|The history lists the customer's orders"
+    },
+    "slot": "/orders|link||tqx1ik",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×2 copies",
+    "family": "touch",
+    "id": "action:/orders:1",
+    "name": "Hide o-1002 from my history",
+    "route": "/orders",
+    "scenarios": [
+     "orders/history.feature:20|Hiding an order removes it from the history"
+    ],
+    "shot": {
+     "box": {
+      "height": 35.171875,
+      "width": 60.296875,
+      "x": 1127.109375,
+      "y": 256.96875
+     },
+     "frame": 1,
+     "nodeIds": [
+      77
+     ],
+     "scenario": "orders/history.feature:13|The history lists the customer's orders"
+    },
+    "slot": "/orders|button||zkht6v",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/orders/:orderId:1",
+    "name": "Desk lamp",
+    "route": "/orders/:orderId",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 25,
+      "width": 90.921875,
+      "x": 220.59375,
+      "y": 257.453125
+     },
+     "frame": 1,
+     "nodeIds": [
+      80
+     ],
+     "scenario": "orders/tracking.feature:16|An order shows the product bought, with its photo"
+    },
+    "slot": "/orders/:orderId|link||wucjd5",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×4 copies",
+    "family": "touch",
+    "id": "action:/products:0",
+    "name": "Desk lamp",
+    "route": "/products",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 25.1875,
+      "width": 238.8125,
+      "x": 88.59375,
+      "y": 623.671875
+     },
+     "frame": 1,
+     "nodeIds": [
+      95
+     ],
+     "scenario": "cart/cart.feature:9|A product added from the catalog is kept in the browser"
+    },
+    "slot": "/products|link||1fux60p",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×4 copies",
+    "family": "touch",
+    "id": "action:/products:1",
+    "name": "Add Desk lamp to cart",
+    "route": "/products",
+    "scenarios": [
+     "cart/cart.feature:9|A product added from the catalog is kept in the browser"
+    ],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 238.8125,
+      "x": 88.59375,
+      "y": 692.828125
+     },
+     "frame": 1,
+     "nodeIds": [
+      99
+     ],
+     "scenario": "cart/cart.feature:9|A product added from the catalog is kept in the browser"
+    },
+    "slot": "/products|button||dbdpar",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "description": "listbox « Suggestions » · ×3 copies",
+    "family": "touch",
+    "id": "action:/products:5",
+    "name": "Desk lamp",
+    "route": "/products",
+    "scenarios": [
+     "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product"
+    ],
+    "shot": {
+     "box": {
+      "height": 43.1875,
+      "width": 401.21875,
+      "x": 321.390625,
+      "y": 328.53125
+     },
+     "frame": 2,
+     "nodeIds": [
+      80
+     ],
+     "scenario": "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product"
+    },
+    "slot": "/products|option|listbox « Suggestions »|u3luix",
+    "type": "option"
+   },
+   {
+    "declared": false,
+    "description": "×3 copies",
+    "family": "touch",
+    "id": "action:/products/:sku:0",
+    "name": "Add Floor lamp to cart",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 49.265625,
+      "width": 238.8125,
+      "x": 88.59375,
+      "y": 1226.234375
+     },
+     "frame": 1,
+     "nodeIds": [
+      122
+     ],
+     "scenario": "catalog/product-page.feature:37|The product page suggests other products of its category"
+    },
+    "slot": "/products/:sku|button||udnika",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/products/:sku:2",
+    "name": "Show photo 1",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 84,
+      "width": 84,
+      "x": 74,
+      "y": 142.0625
+     },
+     "frame": 3,
+     "nodeIds": [
+      60
+     ],
+     "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
+    },
+    "slot": "/products/:sku|button||1tvbmtl",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/products/:sku:3",
+    "name": "Show photo 3",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 84,
+      "width": 84,
+      "x": 74,
+      "y": 332.4375
+     },
+     "frame": 3,
+     "nodeIds": [
+      64
+     ],
+     "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
+    },
+    "slot": "/products/:sku|button||1tvbmtn",
+    "type": "button"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/products/:sku:4",
+    "name": "← Back to the catalog",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 20,
+      "width": 146.328125,
+      "x": 689.796875,
+      "y": 144.0625
+     },
+     "frame": 3,
+     "nodeIds": [
+      73
+     ],
+     "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
+    },
+    "slot": "/products/:sku|link||1dtjggd",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "description": "×3 copies",
+    "family": "touch",
+    "id": "action:/products/:sku:5",
+    "name": "Floor lamp",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 25.1875,
+      "width": 238.8125,
+      "x": 88.59375,
+      "y": 1157.078125
+     },
+     "frame": 1,
+     "nodeIds": [
+      118
+     ],
+     "scenario": "catalog/product-page.feature:37|The product page suggests other products of its category"
+    },
+    "slot": "/products/:sku|link||73l58g",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/products/:sku:6",
+    "name": "Sign in",
+    "route": "/products/:sku",
+    "scenarios": [],
+    "shot": {
+     "box": {
+      "height": 22,
+      "width": 50.96875,
+      "x": 301.734375,
+      "y": 991.5
+     },
+     "frame": 1,
+     "nodeIds": [
+      161
+     ],
+     "scenario": "catalog/reviews.feature:6|The product page shows the average, the shares and the latest reviews"
+    },
+    "slot": "/products/:sku|link||ghqxz1",
+    "type": "link"
+   },
+   {
+    "declared": false,
+    "family": "touch",
+    "id": "action:/products/:sku:11",
+    "name": "Show photo 2",
+    "route": "/products/:sku",
+    "scenarios": [
+     "catalog/product-page.feature:16|Choosing a thumbnail shows its photo large"
+    ],
+    "shot": {
+     "box": {
+      "height": 84,
+      "width": 84,
+      "x": 74,
+      "y": 237.25
+     },
+     "frame": 3,
+     "nodeIds": [
+      62
+     ],
+     "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
+    },
+    "slot": "/products/:sku|button||1tvbmtm",
+    "type": "button"
+   }
+  ]
+ }
+}

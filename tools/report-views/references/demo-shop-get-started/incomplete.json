@@ -1,0 +1,228 @@
+{
+ "all": {
+  "all": 0,
+  "explanation": {
+   "key": "incomplete.explain.all"
+  },
+  "families": [],
+  "familyKinds": [],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 0,
+    "total": 2
+   }
+  }
+ },
+ "classicGiven": {
+  "all": 0,
+  "exampleKind": "classicGiven",
+  "explanation": {
+   "key": "incomplete.explain.classicGiven"
+  },
+  "families": [],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicGiven"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 0,
+    "total": 2
+   }
+  }
+ },
+ "classicThen": {
+  "all": 0,
+  "exampleKind": "classicThen",
+  "explanation": {
+   "key": "incomplete.explain.classicThen"
+  },
+  "families": [],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicThen"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 0,
+    "total": 2
+   }
+  }
+ },
+ "missedOutage": {
+  "all": 0,
+  "exampleKind": "missedOutage",
+  "explanation": {
+   "key": "incomplete.explain.missedOutage"
+  },
+  "families": [],
+  "familyKinds": [],
+  "filteredKinds": [
+   "missedOutage"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 0,
+    "total": 2
+   }
+  }
+ },
+ "noUseCase": {
+  "all": 0,
+  "exampleKind": "noUseCase",
+  "explanation": {
+   "key": "incomplete.explain.noUseCase"
+  },
+  "families": [],
+  "familyKinds": [],
+  "filteredKinds": [
+   "noUseCase"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 0,
+    "total": 2
+   }
+  }
+ },
+ "severalActs": {
+  "all": 0,
+  "exampleKind": "severalActs",
+  "explanation": {
+   "key": "incomplete.explain.severalActs"
+  },
+  "families": [],
+  "familyKinds": [],
+  "filteredKinds": [
+   "severalActs"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 0,
+    "total": 2
+   }
+  }
+ },
+ "unassertedEffect": {
+  "all": 0,
+  "exampleKind": "unassertedEffect",
+  "explanation": {
+   "key": "incomplete.explain.unassertedEffect"
+  },
+  "families": [],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unassertedEffect"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 0,
+    "total": 2
+   }
+  }
+ },
+ "uncalledMock": {
+  "all": 0,
+  "exampleKind": "uncalledMock",
+  "explanation": {
+   "key": "incomplete.explain.uncalledMock"
+  },
+  "families": [],
+  "familyKinds": [],
+  "filteredKinds": [
+   "uncalledMock"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 0,
+    "total": 2
+   }
+  }
+ },
+ "undefinedStep": {
+  "all": 0,
+  "exampleKind": "undefinedStep",
+  "explanation": {
+   "key": "incomplete.explain.undefinedStep"
+  },
+  "families": [],
+  "familyKinds": [],
+  "filteredKinds": [
+   "undefinedStep"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 0,
+    "total": 2
+   }
+  }
+ },
+ "unmockedQuery": {
+  "all": 0,
+  "exampleKind": "unmockedQuery",
+  "explanation": {
+   "key": "incomplete.explain.unmockedQuery"
+  },
+  "families": [],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unmockedQuery"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 0,
+    "total": 2
+   }
+  }
+ }
+}

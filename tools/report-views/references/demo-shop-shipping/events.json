@@ -1,0 +1,253 @@
+{
+ "list": {
+  "count": {
+   "key": "events.found",
+   "params": {
+    "count": 2
+   }
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 4
+        }
+       },
+       "value": 4
+      },
+      "id": "OrderConfirmed",
+      "topic": {
+       "key": "events.topic",
+       "params": {
+        "topic": "inventory"
+       }
+      },
+      "useCases": [
+       {
+        "complete": true,
+        "count": "1 / 1",
+        "name": "Prepare the shipment of a confirmed order"
+       }
+      ]
+     }
+    ],
+    "count": {
+     "key": "events.count",
+     "params": {
+      "count": 1
+     }
+    },
+    "producer": "inventory"
+   },
+   {
+    "cards": [
+     {
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "id": "OrderCancelled",
+      "topic": {
+       "key": "events.topic",
+       "params": {
+        "topic": "orders"
+       }
+      },
+      "useCases": [
+       {
+        "complete": true,
+        "count": "1 / 1",
+        "name": "Stop the shipment of a cancelled order"
+       }
+      ]
+     }
+    ],
+    "count": {
+     "key": "events.count",
+     "params": {
+      "count": 1
+     }
+    },
+    "producer": "orders"
+   }
+  ]
+ },
+ "sheets": {
+  "OrderCancelled": {
+   "empty": null,
+   "eyebrow": {
+    "key": "events.dialog.eyebrow",
+    "params": {
+     "producer": "orders"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "events.figure.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "meta": {
+    "key": "events.topic",
+    "params": {
+     "topic": "orders"
+    }
+   },
+   "receivers": [
+    {
+     "key": "shipping/cancelled-order.feature:8|An order cancelled before the hand-over is not shipped",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "An order cancelled before the hand-over is not shipped",
+       "trial": {
+        "key": "case.nominal"
+       }
+      }
+     }
+    },
+    {
+     "key": "shipping/cancelled-order.feature:14|An order cancelled after the hand-over keeps its shipment",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "An order cancelled after the hand-over keeps its shipment",
+       "trial": {
+        "key": "case.ignored"
+       }
+      }
+     }
+    }
+   ],
+   "title": "OrderCancelled",
+   "useCases": [
+    {
+     "complete": true,
+     "count": "1 / 1",
+     "name": "Stop the shipment of a cancelled order"
+    }
+   ]
+  },
+  "OrderConfirmed": {
+   "empty": null,
+   "eyebrow": {
+    "key": "events.dialog.eyebrow",
+    "params": {
+     "producer": "inventory"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "events.figure.scenarios",
+      "params": {
+       "count": 4
+      }
+     },
+     "value": "4"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "meta": {
+    "key": "events.topic",
+    "params": {
+     "topic": "inventory"
+    }
+   },
+   "receivers": [
+    {
+     "key": "shipping/prepare-shipment.feature:9|A confirmed order gets a shipment to prepare",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "A confirmed order gets a shipment to prepare",
+       "trial": {
+        "key": "case.nominal"
+       }
+      }
+     }
+    },
+    {
+     "key": "shipping/prepare-shipment.feature:21|A customer without address gets a shipment missing one",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "A customer without address gets a shipment missing one",
+       "trial": {
+        "key": "case.nominal"
+       }
+      }
+     }
+    },
+    {
+     "key": "shipping/prepare-shipment.feature:26|When the address cannot be read, the shipment awaits it",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "When the address cannot be read, the shipment awaits it",
+       "trial": {
+        "as": "comma",
+        "list": [
+         {
+          "key": "events.systemDown",
+          "params": {
+           "system": "customers:delivery addresses"
+          }
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "shipping/prepare-shipment.feature:15|A confirmation delivered twice ships the order once",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "A confirmation delivered twice ships the order once",
+       "trial": {
+        "key": "case.ignored"
+       }
+      }
+     }
+    }
+   ],
+   "title": "OrderConfirmed",
+   "useCases": [
+    {
+     "complete": true,
+     "count": "1 / 1",
+     "name": "Prepare the shipment of a confirmed order"
+    }
+   ]
+  }
+ }
+}

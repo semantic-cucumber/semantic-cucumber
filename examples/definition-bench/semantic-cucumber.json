@@ -1,0 +1,7 @@
+{
+  "application": "definition-bench",
+  "env": {
+    "up": "docker compose up -d --build --wait bench",
+    "down": "docker compose down --volumes"
+  }
+}

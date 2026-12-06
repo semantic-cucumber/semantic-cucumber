@@ -1,0 +1,53 @@
+{
+ "blocks": [
+  {
+   "action": "Change the price of a product",
+   "count": 1,
+   "countLabel": {
+    "key": "holes.count",
+    "params": {
+     "count": 1
+    }
+   },
+   "gaps": [
+    {
+     "change": {
+      "key": "effect.added",
+      "params": {
+       "count": 1
+      }
+     },
+     "family": "database",
+     "payload": {
+      "change": {
+       "delta": 1,
+       "kind": "countChange"
+      },
+      "example": {
+       "feature": "manage-products.feature",
+       "label": "A merchandiser changes a price",
+       "scenario": "A merchandiser changes a price"
+      },
+      "producers": [
+       {
+        "feature": "manage-products.feature",
+        "label": "A merchandiser changes a price",
+        "scenario": "A merchandiser changes a price"
+       }
+      ],
+      "samples": [
+       "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"price\":1490,\"previousPrice\":1290,\"changedAt\":<epoch>}"
+      ],
+      "system": "db:catalog.priceHistory",
+      "systemKey": "db:catalog.priceHistory"
+     },
+     "system": "db:catalog.priceHistory"
+    }
+   ],
+   "go": {
+    "key": "holes.seeScenarios"
+   }
+  }
+ ],
+ "empty": null
+}

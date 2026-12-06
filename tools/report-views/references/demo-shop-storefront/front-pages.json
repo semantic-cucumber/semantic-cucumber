@@ -1,0 +1,887 @@
+{
+ "lede": {
+  "as": "dots",
+  "list": [
+   {
+    "key": "front.pages.declared",
+    "params": {
+     "count": 12
+    }
+   },
+   {
+    "key": "front.pages.crossed",
+    "params": {
+     "count": 12
+    }
+   }
+  ]
+ },
+ "reserve": null,
+ "sections": [
+  {
+   "cards": [
+    {
+     "actions": [
+      {
+       "hint": {
+        "key": "front.page.declaredTouchedHint"
+       },
+       "text": {
+        "key": "front.page.declaredTouched",
+        "params": {
+         "total": 9,
+         "touched": 8
+        }
+       }
+      },
+      {
+       "hint": {
+        "key": "front.page.estimatedHint"
+       },
+       "text": {
+        "key": "front.page.undeclaredTouched",
+        "params": {
+         "total": 7,
+         "touched": 1
+        }
+       }
+      }
+     ],
+     "actors": [
+      "Visitor",
+      "Customer"
+     ],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 3
+      }
+     },
+     "badge": null,
+     "caption": {
+      "failed": false,
+      "failedLabel": null,
+      "frame": 2,
+      "name": "Clicking a product's photo opens its page",
+      "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page",
+      "title": {
+       "key": "front.capture.openReplay"
+      },
+      "when": {
+       "key": "front.capture.afterCheck",
+       "params": {
+        "step": "the visitor lands on a product page"
+       }
+      }
+     },
+     "declaredElements": null,
+     "index": 11,
+     "noScenario": null,
+     "refusals": null,
+     "route": "/products/:sku",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 32
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "A product"
+    },
+    {
+     "actions": [
+      {
+       "hint": {
+        "key": "front.page.declaredTouchedHint"
+       },
+       "text": {
+        "key": "front.page.declaredTouched",
+        "params": {
+         "total": 3,
+         "touched": 3
+        }
+       }
+      },
+      {
+       "hint": {
+        "key": "front.page.estimatedHint"
+       },
+       "text": {
+        "key": "front.page.undeclaredTouched",
+        "params": {
+         "total": 3,
+         "touched": 2
+        }
+       }
+      }
+     ],
+     "actors": [
+      "Visitor",
+      "Customer"
+     ],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 5
+      }
+     },
+     "badge": null,
+     "caption": {
+      "failed": false,
+      "failedLabel": null,
+      "frame": 4,
+      "name": "A visitor signs in and lands on the catalog",
+      "scenario": "account/sign-in.feature:6|A visitor signs in and lands on the catalog",
+      "title": {
+       "key": "front.capture.openReplay"
+      },
+      "when": {
+       "key": "front.capture.afterCheck",
+       "params": {
+        "step": "the visitor lands on \"/products\""
+       }
+      }
+     },
+     "declaredElements": null,
+     "index": 6,
+     "noScenario": null,
+     "refusals": null,
+     "route": "/products",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 14
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The catalog"
+    },
+    {
+     "actions": [
+      {
+       "hint": {
+        "key": "front.page.declaredTouchedHint"
+       },
+       "text": {
+        "key": "front.page.declaredTouched",
+        "params": {
+         "total": 2,
+         "touched": 2
+        }
+       }
+      },
+      {
+       "hint": {
+        "key": "front.page.estimatedHint"
+       },
+       "text": {
+        "key": "front.page.undeclaredTouched",
+        "params": {
+         "total": 4,
+         "touched": 0
+        }
+       }
+      }
+     ],
+     "actors": [
+      "Customer",
+      "Visitor"
+     ],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 1
+      }
+     },
+     "badge": null,
+     "caption": {
+      "failed": false,
+      "failedLabel": null,
+      "frame": 3,
+      "name": "Signing out from the account menu ends the session",
+      "scenario": "account/account-menu.feature:39|Signing out from the account menu ends the session",
+      "title": {
+       "key": "front.capture.openReplay"
+      },
+      "when": {
+       "key": "front.capture.afterCheck",
+       "params": {
+        "step": "the customer lands on \"/\""
+       }
+      }
+     },
+     "declaredElements": null,
+     "index": 7,
+     "noScenario": null,
+     "refusals": null,
+     "route": "/",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 14
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The home page"
+    },
+    {
+     "actions": [
+      {
+       "hint": {
+        "key": "front.page.declaredTouchedHint"
+       },
+       "text": {
+        "key": "front.page.declaredTouched",
+        "params": {
+         "total": 3,
+         "touched": 3
+        }
+       }
+      }
+     ],
+     "actors": [
+      "Visitor"
+     ],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 1
+      }
+     },
+     "badge": null,
+     "caption": {
+      "failed": false,
+      "failedLabel": null,
+      "frame": 4,
+      "name": "A visitor is asked to sign in before reaching a cart, then led to signing in",
+      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in",
+      "title": {
+       "key": "front.capture.openReplay"
+      },
+      "when": {
+       "key": "front.capture.afterCheck",
+       "params": {
+        "step": "the visitor lands on \"/login\""
+       }
+      }
+     },
+     "declaredElements": null,
+     "index": 8,
+     "noScenario": null,
+     "refusals": null,
+     "route": "/login",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 4
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Signing in"
+    }
+   ],
+   "count": 4,
+   "empty": null,
+   "hint": {
+    "key": "front.section.public.hint"
+   },
+   "kind": "public",
+   "title": {
+    "key": "front.section.public.title"
+   }
+  },
+  {
+   "cards": [
+    {
+     "actions": [
+      {
+       "hint": {
+        "key": "front.page.declaredTouchedHint"
+       },
+       "text": {
+        "key": "front.page.declaredTouched",
+        "params": {
+         "total": 4,
+         "touched": 3
+        }
+       }
+      },
+      {
+       "hint": {
+        "key": "front.page.estimatedHint"
+       },
+       "text": {
+        "key": "front.page.undeclaredTouched",
+        "params": {
+         "total": 7,
+         "touched": 4
+        }
+       }
+      }
+     ],
+     "actors": [
+      "Customer"
+     ],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 3
+      }
+     },
+     "badge": null,
+     "caption": {
+      "failed": false,
+      "failedLabel": null,
+      "frame": 1,
+      "name": "A signed-in customer opens their cart",
+      "scenario": "access/session-state.feature:10|A signed-in customer opens their cart",
+      "title": {
+       "key": "front.capture.openReplay"
+      },
+      "when": {
+       "key": "front.capture.afterCheck",
+       "params": {
+        "step": "the customer lands on \"/cart\""
+       }
+      }
+     },
+     "declaredElements": null,
+     "index": 4,
+     "noScenario": null,
+     "refusals": {
+      "items": [
+       {
+        "key": "front.page.refusal.UNAUTHENTICATED"
+       }
+      ],
+      "label": {
+       "key": "front.page.refusals",
+       "params": {
+        "count": 1
+       }
+      }
+     },
+     "route": "/cart",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 26
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The cart"
+    },
+    {
+     "actions": [
+      {
+       "hint": {
+        "key": "front.page.declaredTouchedHint"
+       },
+       "text": {
+        "key": "front.page.declaredTouched",
+        "params": {
+         "total": 4,
+         "touched": 3
+        }
+       }
+      },
+      {
+       "hint": {
+        "key": "front.page.estimatedHint"
+       },
+       "text": {
+        "key": "front.page.undeclaredTouched",
+        "params": {
+         "total": 1,
+         "touched": 0
+        }
+       }
+      }
+     ],
+     "actors": [
+      "Customer"
+     ],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 4
+      }
+     },
+     "badge": null,
+     "caption": {
+      "failed": false,
+      "failedLabel": null,
+      "frame": 3,
+      "name": "Only the cart leaves with the order",
+      "scenario": "cart/later.feature:36|Only the cart leaves with the order",
+      "title": {
+       "key": "front.capture.openReplay"
+      },
+      "when": {
+       "key": "front.capture.afterCheck",
+       "params": {
+        "step": "a success toast reads \"Order placed\""
+       }
+      }
+     },
+     "declaredElements": null,
+     "index": 9,
+     "noScenario": null,
+     "refusals": {
+      "items": [
+       {
+        "key": "front.page.refusal.UNAUTHENTICATED"
+       }
+      ],
+      "label": {
+       "key": "front.page.refusals",
+       "params": {
+        "count": 1
+       }
+      }
+     },
+     "route": "/orders/:orderId",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 12
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "An order"
+    },
+    {
+     "actions": [
+      {
+       "hint": {
+        "key": "front.page.declaredTouchedHint"
+       },
+       "text": {
+        "key": "front.page.declaredTouched",
+        "params": {
+         "total": 10,
+         "touched": 7
+        }
+       }
+      },
+      {
+       "hint": {
+        "key": "front.page.estimatedHint"
+       },
+       "text": {
+        "key": "front.page.undeclaredTouched",
+        "params": {
+         "total": 1,
+         "touched": 1
+        }
+       }
+      }
+     ],
+     "actors": [
+      "Customer"
+     ],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 1
+      }
+     },
+     "badge": null,
+     "caption": {
+      "failed": false,
+      "failedLabel": null,
+      "frame": 1,
+      "name": "The account lists the addresses",
+      "scenario": "account/addresses.feature:13|The account lists the addresses",
+      "title": {
+       "key": "front.capture.openReplay"
+      },
+      "when": {
+       "key": "front.capture.afterCheck",
+       "params": {
+        "step": "the account lists:"
+       }
+      }
+     },
+     "declaredElements": null,
+     "index": 3,
+     "noScenario": null,
+     "refusals": {
+      "items": [
+       {
+        "key": "front.page.refusal.UNAUTHENTICATED"
+       }
+      ],
+      "label": {
+       "key": "front.page.refusals",
+       "params": {
+        "count": 1
+       }
+      }
+     },
+     "route": "/account",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 7
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The account"
+    },
+    {
+     "actions": [
+      {
+       "hint": {
+        "key": "front.page.declaredTouchedHint"
+       },
+       "text": {
+        "key": "front.page.declaredTouched",
+        "params": {
+         "total": 4,
+         "touched": 4
+        }
+       }
+      },
+      {
+       "hint": {
+        "key": "front.page.estimatedHint"
+       },
+       "text": {
+        "key": "front.page.undeclaredTouched",
+        "params": {
+         "total": 5,
+         "touched": 4
+        }
+       }
+      }
+     ],
+     "actors": [
+      "Customer"
+     ],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 1
+      }
+     },
+     "badge": null,
+     "caption": {
+      "failed": false,
+      "failedLabel": null,
+      "frame": 1,
+      "name": "A merchandiser opens catalog management",
+      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management",
+      "title": {
+       "key": "front.capture.openReplay"
+      },
+      "when": {
+       "key": "front.capture.afterCheck",
+       "params": {
+        "step": "the customer lands on \"/admin\""
+       }
+      }
+     },
+     "declaredElements": null,
+     "index": 5,
+     "noScenario": null,
+     "refusals": {
+      "items": [
+       {
+        "key": "front.page.refusal.UNAUTHENTICATED"
+       },
+       {
+        "key": "front.page.refusal.FORBIDDEN"
+       }
+      ],
+      "label": {
+       "key": "front.page.refusals",
+       "params": {
+        "count": 2
+       }
+      }
+     },
+     "route": "/admin",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 5
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Catalog management"
+    },
+    {
+     "actions": [
+      {
+       "hint": {
+        "key": "front.page.estimatedHint"
+       },
+       "text": {
+        "key": "front.page.undeclaredTouched",
+        "params": {
+         "total": 2,
+         "touched": 1
+        }
+       }
+      }
+     ],
+     "actors": [
+      "Customer"
+     ],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 2
+      }
+     },
+     "badge": null,
+     "caption": {
+      "failed": false,
+      "failedLabel": null,
+      "frame": 3,
+      "name": "Choosing an entry opens its page and closes the menu",
+      "scenario": "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu",
+      "title": {
+       "key": "front.capture.openReplay"
+      },
+      "when": {
+       "key": "front.capture.afterCheck",
+       "params": {
+        "step": "the customer lands on \"/orders\""
+       }
+      }
+     },
+     "declaredElements": null,
+     "index": 10,
+     "noScenario": null,
+     "refusals": null,
+     "route": "/orders",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 4
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The order history"
+    }
+   ],
+   "count": 5,
+   "empty": null,
+   "hint": {
+    "key": "front.section.protected.hint"
+   },
+   "kind": "protected",
+   "title": {
+    "key": "front.section.protected.title"
+   }
+  },
+  {
+   "cards": [
+    {
+     "actions": [
+      {
+       "hint": {
+        "key": "front.page.declaredTouchedHint"
+       },
+       "text": {
+        "key": "front.page.declaredTouched",
+        "params": {
+         "total": 1,
+         "touched": 1
+        }
+       }
+      }
+     ],
+     "actors": [
+      "Visitor",
+      "Customer"
+     ],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": "🔑 401",
+     "caption": {
+      "failed": false,
+      "failedLabel": null,
+      "frame": 1,
+      "name": "A visitor is asked to sign in before reaching a cart, then led to signing in",
+      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in",
+      "title": {
+       "key": "front.capture.openReplay"
+      },
+      "when": {
+       "key": "front.capture.afterCheck",
+       "params": {
+        "step": "the visitor must sign in first"
+       }
+      }
+     },
+     "declaredElements": null,
+     "index": 2,
+     "noScenario": null,
+     "refusals": null,
+     "route": "/unauthorized",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 7
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Sign-in required"
+    },
+    {
+     "actions": [
+      {
+       "hint": {
+        "key": "front.page.estimatedHint"
+       },
+       "text": {
+        "key": "front.page.undeclaredTouched",
+        "params": {
+         "total": 1,
+         "touched": 0
+        }
+       }
+      }
+     ],
+     "actors": [
+      "Customer"
+     ],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": "🔒 403",
+     "caption": {
+      "failed": false,
+      "failedLabel": null,
+      "frame": 1,
+      "name": "A customer may not take a product off sale",
+      "scenario": "access/access-control.feature:23|A customer may not take a product off sale",
+      "title": {
+       "key": "front.capture.openReplay"
+      },
+      "when": {
+       "key": "front.capture.afterCheck",
+       "params": {
+        "step": "the customer is refused catalog management"
+       }
+      }
+     },
+     "declaredElements": null,
+     "index": 0,
+     "noScenario": null,
+     "refusals": null,
+     "route": "/forbidden",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Access denied"
+    },
+    {
+     "actions": [
+      {
+       "hint": {
+        "key": "front.page.estimatedHint"
+       },
+       "text": {
+        "key": "front.page.undeclaredTouched",
+        "params": {
+         "total": 1,
+         "touched": 0
+        }
+       }
+      }
+     ],
+     "actors": [
+      "Visitor"
+     ],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": "❓ 404",
+     "caption": {
+      "failed": false,
+      "failedLabel": null,
+      "frame": 1,
+      "name": "An unknown address shows a not found page",
+      "scenario": "access/access-control.feature:29|An unknown address shows a not found page",
+      "title": {
+       "key": "front.capture.openReplay"
+      },
+      "when": {
+       "key": "front.capture.afterCheck",
+       "params": {
+        "step": "the page is not found"
+       }
+      }
+     },
+     "declaredElements": null,
+     "index": 1,
+     "noScenario": null,
+     "refusals": null,
+     "route": "/not-found",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Page not found"
+    }
+   ],
+   "count": 3,
+   "empty": null,
+   "hint": {
+    "key": "front.section.outcome.hint"
+   },
+   "kind": "outcome",
+   "title": {
+    "key": "front.section.outcome.title"
+   }
+  }
+ ],
+ "title": {
+  "key": "tab.pages"
+ }
+}

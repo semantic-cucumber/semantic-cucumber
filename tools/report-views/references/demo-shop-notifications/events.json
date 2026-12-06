@@ -1,0 +1,690 @@
+{
+ "list": {
+  "count": {
+   "key": "events.found",
+   "params": {
+    "count": 7
+   }
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "id": "CustomerDeleted",
+      "topic": {
+       "key": "events.topic",
+       "params": {
+        "topic": "customers"
+       }
+      },
+      "useCases": [
+       {
+        "complete": false,
+        "count": "1 / 2",
+        "name": "Confirm the deletion of an account"
+       }
+      ]
+     },
+     {
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "id": "CustomerRegistered",
+      "topic": {
+       "key": "events.topic",
+       "params": {
+        "topic": "customers"
+       }
+      },
+      "useCases": [
+       {
+        "complete": false,
+        "count": "1 / 2",
+        "name": "Welcome a new customer"
+       }
+      ]
+     }
+    ],
+    "count": {
+     "key": "events.count",
+     "params": {
+      "count": 2
+     }
+    },
+    "producer": "customers"
+   },
+   {
+    "cards": [
+     {
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 3
+        }
+       },
+       "value": 3
+      },
+      "id": "OrderConfirmed",
+      "topic": {
+       "key": "events.topic",
+       "params": {
+        "topic": "inventory"
+       }
+      },
+      "useCases": [
+       {
+        "complete": false,
+        "count": "1 / 2",
+        "name": "Mail the customer that the order is confirmed"
+       }
+      ]
+     },
+     {
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "id": "StockReplenished",
+      "topic": {
+       "key": "events.topic",
+       "params": {
+        "topic": "inventory"
+       }
+      },
+      "useCases": [
+       {
+        "complete": false,
+        "count": "1 / 2",
+        "name": "Tell those waiting that a product is back in stock"
+       }
+      ]
+     },
+     {
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "id": "StockShortage",
+      "topic": {
+       "key": "events.topic",
+       "params": {
+        "topic": "inventory"
+       }
+      },
+      "useCases": [
+       {
+        "complete": false,
+        "count": "1 / 2",
+        "name": "Tell the customer the order awaits stock"
+       }
+      ]
+     }
+    ],
+    "count": {
+     "key": "events.count",
+     "params": {
+      "count": 3
+     }
+    },
+    "producer": "inventory"
+   },
+   {
+    "cards": [
+     {
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "id": "OrderDelivered",
+      "topic": {
+       "key": "events.topic",
+       "params": {
+        "topic": "shipping"
+       }
+      },
+      "useCases": [
+       {
+        "complete": true,
+        "count": "1 / 1",
+        "name": "Tell the customer the parcel was delivered"
+       }
+      ]
+     },
+     {
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 4
+        }
+       },
+       "value": 4
+      },
+      "id": "OrderShipped",
+      "topic": {
+       "key": "events.topic",
+       "params": {
+        "topic": "shipping"
+       }
+      },
+      "useCases": [
+       {
+        "complete": false,
+        "count": "1 / 2",
+        "name": "Mail the customer that the parcel left"
+       },
+       {
+        "complete": true,
+        "count": "1 / 1",
+        "name": "Tell the customer the parcel left"
+       }
+      ]
+     }
+    ],
+    "count": {
+     "key": "events.count",
+     "params": {
+      "count": 2
+     }
+    },
+    "producer": "shipping"
+   }
+  ]
+ },
+ "sheets": {
+  "CustomerDeleted": {
+   "empty": null,
+   "eyebrow": {
+    "key": "events.dialog.eyebrow",
+    "params": {
+     "producer": "customers"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "events.figure.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    }
+   ],
+   "meta": {
+    "key": "events.topic",
+    "params": {
+     "topic": "customers"
+    }
+   },
+   "receivers": [
+    {
+     "key": "notification/account-mails.feature:16|A deleted account is told its deletion",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "A deleted account is told its deletion",
+       "trial": {
+        "key": "case.nominal"
+       }
+      }
+     }
+    }
+   ],
+   "title": "CustomerDeleted",
+   "useCases": [
+    {
+     "complete": false,
+     "count": "1 / 2",
+     "name": "Confirm the deletion of an account"
+    }
+   ]
+  },
+  "CustomerRegistered": {
+   "empty": null,
+   "eyebrow": {
+    "key": "events.dialog.eyebrow",
+    "params": {
+     "producer": "customers"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "events.figure.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    }
+   ],
+   "meta": {
+    "key": "events.topic",
+    "params": {
+     "topic": "customers"
+    }
+   },
+   "receivers": [
+    {
+     "key": "notification/account-mails.feature:8|A new customer is welcomed",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "A new customer is welcomed",
+       "trial": {
+        "key": "case.nominal"
+       }
+      }
+     }
+    }
+   ],
+   "title": "CustomerRegistered",
+   "useCases": [
+    {
+     "complete": false,
+     "count": "1 / 2",
+     "name": "Welcome a new customer"
+    }
+   ]
+  },
+  "OrderConfirmed": {
+   "empty": null,
+   "eyebrow": {
+    "key": "events.dialog.eyebrow",
+    "params": {
+     "producer": "inventory"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "events.figure.scenarios",
+      "params": {
+       "count": 3
+      }
+     },
+     "value": "3"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    }
+   ],
+   "meta": {
+    "key": "events.topic",
+    "params": {
+     "topic": "inventory"
+    }
+   },
+   "receivers": [
+    {
+     "key": "notification/notify-customer.feature:10|A confirmed order is mailed to the customer",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "A confirmed order is mailed to the customer",
+       "trial": {
+        "key": "case.nominal"
+       }
+      }
+     }
+    },
+    {
+     "key": "notification/notify-customer.feature:34|A confirmation without customer is ignored",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "A confirmation without customer is ignored",
+       "trial": {
+        "key": "case.ignored"
+       }
+      }
+     }
+    },
+    {
+     "key": "notification/notify-customer.feature:41|An announcement delivered again is not mailed twice",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "An announcement delivered again is not mailed twice",
+       "trial": {
+        "key": "case.ignored"
+       }
+      }
+     }
+    }
+   ],
+   "title": "OrderConfirmed",
+   "useCases": [
+    {
+     "complete": false,
+     "count": "1 / 2",
+     "name": "Mail the customer that the order is confirmed"
+    }
+   ]
+  },
+  "OrderDelivered": {
+   "empty": null,
+   "eyebrow": {
+    "key": "events.dialog.eyebrow",
+    "params": {
+     "producer": "shipping"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "events.figure.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "meta": {
+    "key": "events.topic",
+    "params": {
+     "topic": "shipping"
+    }
+   },
+   "receivers": [
+    {
+     "key": "notification/live-tracking.feature:17|A delivered parcel is told live to its customer",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "A delivered parcel is told live to its customer",
+       "trial": {
+        "key": "case.nominal"
+       }
+      }
+     }
+    }
+   ],
+   "title": "OrderDelivered",
+   "useCases": [
+    {
+     "complete": true,
+     "count": "1 / 1",
+     "name": "Tell the customer the parcel was delivered"
+    }
+   ]
+  },
+  "OrderShipped": {
+   "empty": null,
+   "eyebrow": {
+    "key": "events.dialog.eyebrow",
+    "params": {
+     "producer": "shipping"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "events.figure.scenarios",
+      "params": {
+       "count": 4
+      }
+     },
+     "value": "4"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "2 / 3"
+    }
+   ],
+   "meta": {
+    "key": "events.topic",
+    "params": {
+     "topic": "shipping"
+    }
+   },
+   "receivers": [
+    {
+     "key": "notification/live-tracking.feature:9|A parcel handed over to the carrier is told live to its customer",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "A parcel handed over to the carrier is told live to its customer",
+       "trial": {
+        "key": "case.nominal"
+       }
+      }
+     }
+    },
+    {
+     "key": "notification/notify-customer.feature:27|A parcel handed over to the carrier is mailed with its tracking number",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "A parcel handed over to the carrier is mailed with its tracking number",
+       "trial": {
+        "key": "case.nominal"
+       }
+      }
+     }
+    },
+    {
+     "key": "notification/live-tracking.feature:24|Another customer's parcel is not told on Grace's channel",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "Another customer's parcel is not told on Grace's channel",
+       "trial": {
+        "key": "case.ignored"
+       }
+      }
+     }
+    },
+    {
+     "key": "notification/live-tracking.feature:31|A parcel the customer muted is no longer told on her channel",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "A parcel the customer muted is no longer told on her channel",
+       "trial": {
+        "key": "case.ignored"
+       }
+      }
+     }
+    }
+   ],
+   "title": "OrderShipped",
+   "useCases": [
+    {
+     "complete": false,
+     "count": "1 / 2",
+     "name": "Mail the customer that the parcel left"
+    },
+    {
+     "complete": true,
+     "count": "1 / 1",
+     "name": "Tell the customer the parcel left"
+    }
+   ]
+  },
+  "StockReplenished": {
+   "empty": null,
+   "eyebrow": {
+    "key": "events.dialog.eyebrow",
+    "params": {
+     "producer": "inventory"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "events.figure.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    }
+   ],
+   "meta": {
+    "key": "events.topic",
+    "params": {
+     "topic": "inventory"
+    }
+   },
+   "receivers": [
+    {
+     "key": "notification/stock-alerts.feature:30|Everyone waiting for a product is mailed when it is back",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "Everyone waiting for a product is mailed when it is back",
+       "trial": {
+        "key": "case.nominal"
+       }
+      }
+     }
+    },
+    {
+     "key": "notification/stock-alerts.feature:40|A product nobody waits for mails nobody",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "A product nobody waits for mails nobody",
+       "trial": {
+        "key": "case.ignored"
+       }
+      }
+     }
+    }
+   ],
+   "title": "StockReplenished",
+   "useCases": [
+    {
+     "complete": false,
+     "count": "1 / 2",
+     "name": "Tell those waiting that a product is back in stock"
+    }
+   ]
+  },
+  "StockShortage": {
+   "empty": null,
+   "eyebrow": {
+    "key": "events.dialog.eyebrow",
+    "params": {
+     "producer": "inventory"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "events.figure.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 2"
+    }
+   ],
+   "meta": {
+    "key": "events.topic",
+    "params": {
+     "topic": "inventory"
+    }
+   },
+   "receivers": [
+    {
+     "key": "notification/notify-customer.feature:19|A stock shortage tells the customer the order awaits stock",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "A stock shortage tells the customer the order awaits stock",
+       "trial": {
+        "key": "case.nominal"
+       }
+      }
+     }
+    }
+   ],
+   "title": "StockShortage",
+   "useCases": [
+    {
+     "complete": false,
+     "count": "1 / 2",
+     "name": "Tell the customer the order awaits stock"
+    }
+   ]
+  }
+ }
+}

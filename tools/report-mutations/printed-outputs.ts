@@ -1,0 +1,158 @@
+import type { MessageKey } from '../../packages/cucumber/src/i18n/catalogs/en';
+import { caseKindOf, countOf, firstLineSaying, lineSaying } from './printed-lines';
+
+/** What a play printed besides the page: the end of the run, and `check` reading that run. */
+export interface Printed {
+  readonly runConsole: string;
+  readonly check: string;
+}
+
+/** The scenarios an output names, each with what it names for it; `cut` when the output named only the first ones. */
+export interface Listing {
+  readonly named: ReadonlyMap<string, readonly string[]>;
+  readonly cut: boolean;
+}
+
+export interface ScoreSaid {
+  readonly coveredCases: number;
+  readonly totalCases: number;
+  readonly writtenCases: number;
+  readonly notPlayedCases: number;
+  readonly failedCases: number;
+}
+
+const NOTHING: Listing = { named: new Map(), cut: false };
+
+/** The score the run console ends on; the gap to the cases written is said only when there is one. */
+export function scoreInRunConsole(runConsole: string): ScoreSaid | undefined {
+  const lines = runConsole.split('\n');
+  const score = firstLineSaying(lines, 'run.summary.score');
+  if (score === undefined) return undefined;
+  const coveredCases = countOf(score.said['coveredCases']);
+  const gap = writtenGapIn(lines);
+  return {
+    coveredCases,
+    totalCases: countOf(score.said['totalCases']),
+    writtenCases: gap?.written ?? coveredCases,
+    notPlayedCases: gap?.notPlayed ?? 0,
+    failedCases: gap?.failed ?? 0,
+  };
+}
+
+/** `Written: 14. 2 were not played on postgres + rabbit, 1 is covered only by a scenario that failed.` */
+function writtenGapIn(lines: readonly string[]): { readonly written: number; readonly notPlayed: number; readonly failed: number } | undefined {
+  for (const line of lines) {
+    const text = line.trim();
+    const end = text.indexOf('. ');
+    const head = end === -1 ? text : text.slice(0, end + 1);
+    const written = lineSaying(head, 'run.summary.written');
+    if (written === undefined) continue;
+    const causes = end === -1 ? [] : text.slice(end + 2).replace(/\.$/, '').split(', ');
+    const counted = (keys: readonly MessageKey[]) =>
+      causes.reduce((total, cause) => {
+        const said = keys.map((key) => lineSaying(uncapitalized(cause), key)).find((found) => found !== undefined);
+        return total + (said === undefined ? 0 : countOf(said['count']));
+      }, 0);
+    return { written: countOf(written['count']), notPlayed: counted(['run.summary.notPlayed', 'run.summary.notPlayedHere', 'run.summary.notPlayedThroughWay']), failed: counted(['run.summary.failedOnly']) };
+  }
+  return undefined;
+}
+
+/** The scenarios the run console says stubbed a call never made; it names no stub, only the scenario. */
+export function uncalledStubsInRunConsole(runConsole: string): Listing {
+  return placesListing(runConsole, 'run.summary.uncalledStubs');
+}
+
+/** The scenarios the run console says called a query no stub answered; it names no operation, only the scenario. */
+export function unmockedQueriesInRunConsole(runConsole: string): Listing {
+  return placesListing(runConsole, 'run.summary.unmockedQueries');
+}
+
+/** The scenarios `check` says call a query no stub answers, each with the operations it names. */
+export function unmockedQueriesInCheck(check: string): Listing {
+  return checkBlock(check, 'check.lastRun.unmocked', 'check.lastRun.unmocked.remedy');
+}
+
+/** The scenarios the run console says left an effect unchecked; it names no system, only the scenario. */
+export function unverifiedEffectsInRunConsole(runConsole: string): Listing {
+  return placesListing(runConsole, 'run.summary.unverifiedEffects');
+}
+
+/** The actions the run console says miss cases, each with the kinds it misses; the first actions only. */
+export function missingCasesInRunConsole(runConsole: string): Listing {
+  const lines = runConsole.split('\n');
+  const title = firstLineSaying(lines, 'run.summary.missingCases');
+  if (title === undefined) return NOTHING;
+  const named = new Map<string, string[]>();
+  let cut = false;
+  for (const line of lines.slice(title.index + 1)) {
+    if (lineSaying(line, 'run.summary.moreActions') !== undefined) {
+      cut = true;
+      break;
+    }
+    const [action, detail] = line.trim().split(/\s{3,}/);
+    const row = detail === undefined ? undefined : lineSaying(detail, 'run.summary.missingRow');
+    if (action === undefined || row === undefined) break;
+    named.set(action, (row['cases'] ?? '').split(', ').map((said) => withoutCode(said)).map((label) => caseKindOf(label) ?? label));
+  }
+  return { named, cut };
+}
+
+/** The console names a case with its HTTP code, `forbidden (403)`: the kind is read from the name alone. */
+function withoutCode(said: string): string {
+  return said.replace(/ \(\d{3}\)$/, '');
+}
+
+/** `check` repeats the last run only when it read one; an output that read none cannot vouch for anything. */
+export function checkReadTheRun(check: string): boolean {
+  const lines = check.split('\n');
+  return (['check.lastRun.title', 'check.lastRun.clean', 'check.lastRun.cleanScoped'] as const).some((key) => firstLineSaying(lines, key) !== undefined);
+}
+
+/** The scenarios `check` says stub a call that never happens, each with the stubs it names. */
+export function uncalledStubsInCheck(check: string): Listing {
+  return checkBlock(check, 'check.lastRun.uncalled', 'check.lastRun.uncalled.remedy');
+}
+
+/** What `check` advises on the stubs never called: the arrow line closing their list. */
+export function uncalledStubsRemedyInCheck(check: string): string | undefined {
+  const lines = check.split('\n');
+  const title = firstLineSaying(lines, 'check.lastRun.uncalled');
+  if (title === undefined) return undefined;
+  return lines.slice(title.index + 1).find((line) => line.trim().startsWith('→'))?.trim();
+}
+
+/** The scenarios `check` says change something no Then checks, each with the systems it names. */
+export function unverifiedEffectsInCheck(check: string): Listing {
+  return checkBlock(check, 'check.lastRun.unverified', 'check.lastRun.unverified.remedy');
+}
+
+function checkBlock(check: string, title: MessageKey, remedy: MessageKey): Listing {
+  const lines = check.split('\n');
+  const found = firstLineSaying(lines, title);
+  if (found === undefined) return NOTHING;
+  const named = new Map<string, string[]>();
+  let cut = false;
+  for (const line of lines.slice(found.index + 1)) {
+    if (lineSaying(line, remedy) !== undefined || line.trim() === '') break;
+    if (lineSaying(line, 'analysis.others') !== undefined) {
+      cut = true;
+      continue;
+    }
+    const [scenario, names] = line.trim().split(/\s{3,}/);
+    if (scenario !== undefined) named.set(scenario, names === undefined ? [] : names.split(', '));
+  }
+  return { named, cut };
+}
+
+function placesListing(printed: string, key: MessageKey): Listing {
+  const found = firstLineSaying(printed.split('\n'), key);
+  if (found === undefined) return NOTHING;
+  const places = (found.said['places'] ?? '').split(', ');
+  const cut = places.at(-1) === '…';
+  return { named: new Map(places.filter((place) => place !== '…').map((place) => [place, []])), cut };
+}
+
+function uncapitalized(text: string): string {
+  return text.charAt(0).toLowerCase() + text.slice(1);
+}

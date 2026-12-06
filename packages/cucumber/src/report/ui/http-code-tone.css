@@ -1,0 +1,5 @@
+/* Read last: a screen's own colour for a label must not cover the meaning of the code it shows. */
+.http-ok { color:var(--green); fill:var(--green); }
+.http-neutral { color:var(--muted); fill:var(--muted); }
+.http-caution { color:var(--caution); fill:var(--caution); }
+.http-failed { color:var(--danger); fill:var(--danger); }

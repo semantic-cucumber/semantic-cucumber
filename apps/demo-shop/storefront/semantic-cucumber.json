@@ -1,0 +1,34 @@
+{
+  "application": "demo-shop",
+  "env": {
+    "start": "npm --prefix angular start",
+    "health": "http://localhost:4320/",
+    "healthTimeoutSeconds": 180,
+    "vars": {
+      "REPLAY": "true",
+      "APP_BASE_URL": "http://localhost:4320"
+    }
+  },
+  "mocks": {
+    "mountPoints": {
+      "catalog": {
+        "at": "/api/catalog"
+      },
+      "customers": {
+        "at": "/api/customers"
+      },
+      "inventory": {
+        "at": "/api/inventory"
+      },
+      "notifications": {
+        "at": "/api/notifications"
+      },
+      "orders": {
+        "at": "/api/orders"
+      },
+      "shipping": {
+        "at": "/api/shipping"
+      }
+    }
+  }
+}

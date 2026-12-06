@@ -1,0 +1,50 @@
+# The shop the tutorial tests: the orders service, its MySQL database and a WireMock server
+# that plays catalog and inventory. Each one listens at the address `semantic-cucumber init`
+# offers by default; when a port is taken on your machine, change the left-hand side here.
+name: shop
+
+services:
+  mysql:
+    build:
+      context: ./app/mysql
+      dockerfile_inline: |
+        FROM mysql:8
+        COPY init.sql /docker-entrypoint-initdb.d/
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: shop
+    ports: ["3306:3306"]
+    healthcheck:
+      # On a table of init.sql: a bare ping answers before the schema exists.
+      test: ["CMD", "mysql", "-uroot", "-e", "SELECT 1 FROM shop.orders"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  mock:
+    image: wiremock/wiremock:3.13.2
+    ports: ["8080:8080"]
+
+  orders:
+    build:
+      context: ./app
+      args: { SERVICE: orders }
+    environment:
+      PORT: 3000
+      AUTH_SECRET: demo-shop-secret
+      DATABASE_URL: mysql://root@mysql:3306/shop
+      CATALOG_URL: http://mock:8080
+      INVENTORY_URL: http://mock:8080
+      PAYMENTS_URL: http://mock:8080
+      # No broker: orders only announces its cancellations, which the tutorials never make.
+      BROKER_URL: amqp://no-broker
+      ORDERS_TOPIC: shop.orders
+    ports: ["3000:3000"]
+    depends_on:
+      mysql: { condition: service_healthy }
+      mock: { condition: service_started }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 2s
+      timeout: 5s
+      retries: 60

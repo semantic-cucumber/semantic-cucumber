@@ -1,0 +1,610 @@
+{
+ "all": {
+  "all": 2,
+  "explanation": {
+   "key": "incomplete.explain.all"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "groups": [
+   {
+    "densityPercent": 1.9,
+    "domain": "accounts",
+    "problems": 2,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "bus:customers",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 13,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"type\":\"CustomerDeleted\",\"payload\":{\"customerId\":\"c-alice\",\"email\":\"alice@demo-shop.test\"}}"
+          ],
+          "system": "bus:customers",
+          "systemKey": "bus:customers"
+         }
+        ],
+        "peekable": true,
+        "text": "bus:customers"
+       }
+      ],
+      "feature": "features/accounts/delete-account.feature",
+      "key": "accounts/delete-account.feature:12|A customer deletes the account",
+      "line": 12,
+      "name": "A customer deletes the account",
+      "problems": [
+       {
+        "detail": "bus:customers",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 13,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"type\":\"CustomerDeleted\",\"payload\":{\"customerId\":\"c-alice\",\"email\":\"alice@demo-shop.test\"}}"
+          ],
+          "system": "bus:customers",
+          "systemKey": "bus:customers"
+         }
+        ],
+        "peekable": true,
+        "text": "bus:customers"
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "db:customers.customers",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 17,
+        "payloads": [
+         {
+          "change": {
+           "kind": "contentChanged"
+          },
+          "samples": [
+           "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":1,\"locked_until\":null}"
+          ],
+          "system": "db:customers.customers",
+          "systemKey": "db:customers.customers"
+         }
+        ],
+        "peekable": true,
+        "text": "db:customers.customers"
+       }
+      ],
+      "feature": "features/accounts/sign-in.feature",
+      "key": "accounts/sign-in.feature:16|A wrong password is refused",
+      "line": 16,
+      "name": "A wrong password is refused",
+      "problems": [
+       {
+        "detail": "db:customers.customers",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 17,
+        "payloads": [
+         {
+          "change": {
+           "kind": "contentChanged"
+          },
+          "samples": [
+           "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":1,\"locked_until\":null}"
+          ],
+          "system": "db:customers.customers",
+          "systemKey": "db:customers.customers"
+         }
+        ],
+        "peekable": true,
+        "text": "db:customers.customers"
+       }
+      ]
+     }
+    ],
+    "scenarios": 2
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 2,
+    "total": 20
+   }
+  }
+ },
+ "classicGiven": {
+  "all": 2,
+  "exampleKind": "classicGiven",
+  "explanation": {
+   "key": "incomplete.explain.classicGiven"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicGiven"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 2,
+    "total": 20
+   }
+  }
+ },
+ "classicThen": {
+  "all": 2,
+  "exampleKind": "classicThen",
+  "explanation": {
+   "key": "incomplete.explain.classicThen"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicThen"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 2,
+    "total": 20
+   }
+  }
+ },
+ "missedOutage": {
+  "all": 2,
+  "exampleKind": "missedOutage",
+  "explanation": {
+   "key": "incomplete.explain.missedOutage"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "missedOutage"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 2,
+    "total": 20
+   }
+  }
+ },
+ "noUseCase": {
+  "all": 2,
+  "exampleKind": "noUseCase",
+  "explanation": {
+   "key": "incomplete.explain.noUseCase"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "noUseCase"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 2,
+    "total": 20
+   }
+  }
+ },
+ "severalActs": {
+  "all": 2,
+  "exampleKind": "severalActs",
+  "explanation": {
+   "key": "incomplete.explain.severalActs"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "severalActs"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 2,
+    "total": 20
+   }
+  }
+ },
+ "unassertedEffect": {
+  "all": 2,
+  "exampleKind": "unassertedEffect",
+  "explanation": {
+   "key": "incomplete.explain.unassertedEffect"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unassertedEffect"
+  ],
+  "groups": [
+   {
+    "densityPercent": 1.9,
+    "domain": "accounts",
+    "problems": 2,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "bus:customers",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 13,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"type\":\"CustomerDeleted\",\"payload\":{\"customerId\":\"c-alice\",\"email\":\"alice@demo-shop.test\"}}"
+          ],
+          "system": "bus:customers",
+          "systemKey": "bus:customers"
+         }
+        ],
+        "peekable": true,
+        "text": "bus:customers"
+       }
+      ],
+      "feature": "features/accounts/delete-account.feature",
+      "key": "accounts/delete-account.feature:12|A customer deletes the account",
+      "line": 12,
+      "name": "A customer deletes the account",
+      "problems": [
+       {
+        "detail": "bus:customers",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 13,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"type\":\"CustomerDeleted\",\"payload\":{\"customerId\":\"c-alice\",\"email\":\"alice@demo-shop.test\"}}"
+          ],
+          "system": "bus:customers",
+          "systemKey": "bus:customers"
+         }
+        ],
+        "peekable": true,
+        "text": "bus:customers"
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "db:customers.customers",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 17,
+        "payloads": [
+         {
+          "change": {
+           "kind": "contentChanged"
+          },
+          "samples": [
+           "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":1,\"locked_until\":null}"
+          ],
+          "system": "db:customers.customers",
+          "systemKey": "db:customers.customers"
+         }
+        ],
+        "peekable": true,
+        "text": "db:customers.customers"
+       }
+      ],
+      "feature": "features/accounts/sign-in.feature",
+      "key": "accounts/sign-in.feature:16|A wrong password is refused",
+      "line": 16,
+      "name": "A wrong password is refused",
+      "problems": [
+       {
+        "detail": "db:customers.customers",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 17,
+        "payloads": [
+         {
+          "change": {
+           "kind": "contentChanged"
+          },
+          "samples": [
+           "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":1,\"locked_until\":null}"
+          ],
+          "system": "db:customers.customers",
+          "systemKey": "db:customers.customers"
+         }
+        ],
+        "peekable": true,
+        "text": "db:customers.customers"
+       }
+      ]
+     }
+    ],
+    "scenarios": 2
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 2,
+    "total": 20
+   }
+  }
+ },
+ "uncalledMock": {
+  "all": 2,
+  "exampleKind": "uncalledMock",
+  "explanation": {
+   "key": "incomplete.explain.uncalledMock"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "uncalledMock"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 2,
+    "total": 20
+   }
+  }
+ },
+ "undefinedStep": {
+  "all": 2,
+  "exampleKind": "undefinedStep",
+  "explanation": {
+   "key": "incomplete.explain.undefinedStep"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "undefinedStep"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 2,
+    "total": 20
+   }
+  }
+ },
+ "unmockedQuery": {
+  "all": 2,
+  "exampleKind": "unmockedQuery",
+  "explanation": {
+   "key": "incomplete.explain.unmockedQuery"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unmockedQuery"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 2,
+    "total": 20
+   }
+  }
+ }
+}

@@ -1,0 +1,675 @@
+{
+  "phases": [
+    {
+      "title": "0. Les comptes",
+      "intro": "Une seule fois, avant la première publication. Rien de tout cela ne peut se faire à votre place : ce sont vos comptes et vos mots de passe.",
+      "steps": [
+        {
+          "id": "npm-account",
+          "title": "Le compte npm et l'organisation semantic-cucumber",
+          "why": "Les paquets s'appellent @semantic-cucumber/… : pour les publier, l'organisation semantic-cucumber doit exister sur npmjs.org et vous en être propriétaire. La double authentification protège la publication.",
+          "kind": "manual",
+          "where": "web",
+          "pace": "free",
+          "instructions": [
+            "Créer un compte sur https://www.npmjs.com/signup (ou se connecter).",
+            "Activer la double authentification : Account › Two-Factor Authentication, mode « Authorization and writes ».",
+            "Créer l'organisation : https://www.npmjs.com/org/create, nom semantic-cucumber, plan gratuit (paquets publics).",
+            "Dans un terminal : npm login --registry https://registry.npmjs.org"
+          ],
+          "commands": [
+            "npm whoami --registry https://registry.npmjs.org"
+          ]
+        },
+        {
+          "id": "marketplace-publisher",
+          "title": "L'éditeur semantic-cucumber sur la Marketplace de VS Code",
+          "why": "L'extension est publiée au nom d'un éditeur (champ publisher de son package.json : semantic-cucumber). Il se crée sur la Marketplace, et la publication en ligne de commande demande un jeton Azure DevOps.",
+          "kind": "manual",
+          "where": "web",
+          "pace": "free",
+          "instructions": [
+            "Créer l'éditeur : https://marketplace.visualstudio.com/manage/createpublisher, identifiant semantic-cucumber (il doit être exactement celui du package.json de l'extension).",
+            "Créer un jeton : https://dev.azure.com › User settings › Personal access tokens › New token, organisation « All accessible organizations », portée Marketplace › Manage.",
+            "Dans le dossier de l'extension : npx @vscode/vsce login semantic-cucumber, puis coller le jeton."
+          ],
+          "commands": [
+            "npx @vscode/vsce ls-publishers"
+          ]
+        },
+        {
+          "id": "firebase-login",
+          "title": "La connexion à Firebase",
+          "why": "Le site est servi par Firebase Hosting. Le déploiement se fait depuis votre poste.",
+          "kind": "manual",
+          "where": "site",
+          "pace": "free",
+          "instructions": [
+            "Dans le dossier du site : npx firebase-tools login",
+            "Vérifier que le projet du site est bien listé."
+          ],
+          "commands": [
+            "npx firebase-tools projects:list"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "1. Geler et vérifier la lib",
+      "intro": "Tout se passe dans le dépôt de travail, qui garde son historique. Rien n'y est poussé. Chaque contrôle s'arrête au premier défaut : on corrige, on commite, on relance l'étape.",
+      "steps": [
+        {
+          "id": "clean-tree",
+          "title": "Un arbre propre",
+          "why": "Le dépôt public sera construit à partir du dernier commit : un fichier modifié et non commité n'y serait pas, et ce qui serait vérifié ne serait pas ce qui part.",
+          "kind": "auto",
+          "where": "lib",
+          "pace": "free",
+          "commands": [
+            "git status --porcelain --untracked-files=no | (! grep .)",
+            "git log --oneline -1"
+          ]
+        },
+        {
+          "id": "links",
+          "title": "Les liens officiels",
+          "why": "Le README, la page npm, l'extension et le site doivent renvoyer vers les adresses officielles (site, npm, Marketplace, dépôt public) et vers elles seules. Les manifestes doivent publier sur npm, en public. Une adresse officielle qui change se remplace partout avec npm run release:links.",
+          "kind": "auto",
+          "where": "lib",
+          "pace": "free",
+          "commands": [
+            "npx tsx tools/release/guide/check-links.ts"
+          ]
+        },
+        {
+          "id": "client-names",
+          "title": "Aucun nom du client",
+          "why": "Le garde-fou lit tout ce que contient le dépôt public, documentation et exemples compris, contre la liste des noms et des mots du client.",
+          "kind": "auto",
+          "where": "lib",
+          "pace": "free",
+          "commands": [
+            "npx vitest run tools/word-guard"
+          ]
+        },
+        {
+          "id": "build",
+          "title": "La construction des paquets",
+          "why": "Chaque paquet se construit après ceux dont il dépend : cucumber se compile contre les déclarations de system.",
+          "kind": "auto",
+          "where": "lib",
+          "pace": "free",
+          "commands": [
+            "for name in $(npx tsx tools/release/cli.ts order); do npm run build -w \"@semantic-cucumber/$name\"; done"
+          ]
+        },
+        {
+          "id": "unit",
+          "title": "Le typage et les tests unitaires",
+          "why": "Environ dix minutes. Les gardes (taille, couches, langue, documentation publique) en font partie.",
+          "kind": "auto",
+          "where": "lib",
+          "pace": "free",
+          "commands": [
+            "npm run typecheck",
+            "npm run test:unit"
+          ]
+        },
+        {
+          "id": "report",
+          "title": "Les tests du rapport, joués pour de vrai",
+          "why": "Environ quarante-cinq minutes, avec la pile Docker de demo-shop. Ils jouent les suites de demo-shop et vérifient ce que le rapport, la console et check en disent.",
+          "kind": "auto",
+          "where": "lib",
+          "pace": "free",
+          "commands": [
+            "npm run test:report"
+          ]
+        },
+        {
+          "id": "pack",
+          "title": "Le contenu des archives",
+          "why": "Une archive npm ne doit contenir que dist, bin, docs et les notices : rien du dépôt de travail.",
+          "kind": "auto",
+          "where": "lib",
+          "pace": "free",
+          "commands": [
+            "npx tsx tools/release/cli.ts check-pack"
+          ]
+        },
+        {
+          "id": "smoke-pack",
+          "title": "L'installation à blanc, depuis les archives",
+          "why": "Les archives sont installées dans un projet vide, comme un utilisateur le ferait. Un fichier importe chaque paquet et TypeScript le vérifie : un type qui renverrait vers un paquet non publié échouerait ici, et pas chez l'utilisateur.",
+          "kind": "auto",
+          "where": "lib",
+          "pace": "free",
+          "commands": [
+            "npx tsx tools/release/guide/smoke-install.ts packs"
+          ]
+        },
+        {
+          "id": "corpus",
+          "title": "Le corpus de référence",
+          "why": "Toute modification de la lib se vérifie sur le corpus de référence : le vert des scénarios ne suffit pas, la référence compare les faits du rapport.",
+          "kind": "manual",
+          "where": "lib",
+          "pace": "free",
+          "instructions": [
+            "Porter la lib : (cd packages/system && npx yalc push --no-scripts) puis (cd packages/cucumber && npx yalc push --no-scripts).",
+            "Dans le corpus : npx semantic-cucumber check, npx tsc -p test/integration/tsconfig.json --noEmit, le dry-run, puis son exécution complète (environ 4 minutes).",
+            "Depuis la lib : npx tsx tools/report-reference/cli.ts check --model <corpus>/reports/<projet>.model.json --reference <corpus>/semantic-reference.json"
+          ],
+          "commands": []
+        },
+        {
+          "id": "readme",
+          "title": "Le README",
+          "why": "C'est la première page lue, sur GitHub comme sur npm. Ses captures et son exemple de sortie doivent être ceux de la version publiée.",
+          "kind": "manual",
+          "where": "lib",
+          "pace": "free",
+          "instructions": [
+            "Regénérer les captures : node tools/readme-captures/capture.mjs",
+            "Jouer get-started et comparer sa sortie à l'exemple du README : cd apps/demo-shop/get-started && npx semantic-cucumber run --no-serve",
+            "Relire le README en entier, ses liens et sa version (0.1.0), puis commiter."
+          ],
+          "commands": []
+        }
+      ]
+    },
+    {
+      "title": "2. L'extension, prête à publier",
+      "intro": "Dans le dépôt de l'extension. Elle ne contient pas la lib : elle lance celle du projet ouvert. Elle n'attend donc pas npm pour être construite, mais elle sera publiée après la lib, puisque sa page dit de l'installer.",
+      "steps": [
+        {
+          "id": "extension-branch",
+          "title": "La branche de l'extension",
+          "why": "La version publiée part de main, où sont aussi les scénarios de l'éditeur joués sur la lib livrée.",
+          "kind": "auto",
+          "where": "extension",
+          "pace": "free",
+          "commands": [
+            "git checkout main",
+            "git log --oneline -1"
+          ]
+        },
+        {
+          "id": "extension-manifest",
+          "title": "Le manifeste et le README de l'extension",
+          "why": "La Marketplace refuse un paquet marqué private, et sa page affiche homepage et repository. Le README doit renvoyer vers le site et vers la page npm de la lib, et la lib doit venir de npm, pas de yalc.",
+          "kind": "manual",
+          "where": "extension",
+          "pace": "free",
+          "instructions": [
+            "package.json : retirer \"private\": true, ajouter \"homepage\": \"https://semantic-cucumber.dev\", \"repository\": { \"type\": \"git\", \"url\": \"https://github.com/semantic-cucumber/ide-plugins-vscode.git\" }, \"bugs\" vers ses issues.",
+            "README.md : un lien vers https://semantic-cucumber.dev et vers https://www.npmjs.com/package/@semantic-cucumber/cucumber.",
+            "Commiter."
+          ],
+          "commands": []
+        },
+        {
+          "id": "extension-check",
+          "title": "Les tests et le paquet de l'extension",
+          "why": "Le .vsix est construit et vérifié avant la publication : la Marketplace n'accepte pas de retrait silencieux.",
+          "kind": "auto",
+          "where": "extension",
+          "pace": "free",
+          "commands": [
+            "npm run typecheck",
+            "npm test",
+            "npm run package"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "3. Le dépôt public de la lib",
+      "intro": "L'historique de travail part dans une archive privée, puis le dépôt public repart à zéro avec un seul commit. Rien n'est poussé sans votre « oui ».",
+      "steps": [
+        {
+          "id": "history-repository",
+          "title": "Les dépôts d'archive sur GitHub",
+          "why": "Tout l'historique est conservé, mais à part, dans des dépôts privés : celui de la lib et celui de l'extension. Leurs dépôts publics ne recevront qu'un seul commit.",
+          "kind": "manual",
+          "where": "web",
+          "pace": "free",
+          "instructions": [
+            "Créer sur GitHub deux dépôts privés et vides (sans README ni licence) : semantic-cucumber/semantic-cucumber-history et semantic-cucumber/ide-plugins-vscode-history."
+          ],
+          "asks": [
+            {
+              "key": "historyRemote",
+              "question": "Adresse SSH du dépôt d'archive",
+              "default": "git@github.com:semantic-cucumber/semantic-cucumber-history.git"
+            },
+            {
+              "key": "extensionHistoryRemote",
+              "question": "Adresse SSH de l'archive de l'extension",
+              "default": "git@github.com:semantic-cucumber/ide-plugins-vscode-history.git"
+            }
+          ],
+          "commands": []
+        },
+        {
+          "id": "history-push",
+          "title": "Pousser tout l'historique dans l'archive",
+          "why": "Les branches d'origin telles qu'elles sont, les branches locales à part sous local/, et tous les tags : rien de l'historique ne reste seulement sur ce poste.",
+          "kind": "confirm",
+          "where": "lib",
+          "pace": "free",
+          "irreversible": true,
+          "commands": [
+            "git remote get-url history >/dev/null 2>&1 || git remote add history {historyRemote}",
+            "git fetch origin --prune",
+            "git push history 'refs/remotes/origin/*:refs/heads/*' '^refs/remotes/origin/HEAD'",
+            "git push history 'refs/heads/*:refs/heads/local/*'",
+            "git push history --tags"
+          ]
+        },
+        {
+          "id": "history-check",
+          "title": "Vérifier que l'archive contient tout",
+          "why": "L'ancien dépôt va être supprimé : chaque branche et chaque tag d'origin, et chaque branche de ce poste, doivent se retrouver dans l'archive, au même commit.",
+          "kind": "auto",
+          "where": "lib",
+          "pace": "free",
+          "commands": [
+            "npx tsx tools/release/guide/check-archive.ts origin history"
+          ],
+          "rehearse": false
+        },
+        {
+          "id": "origin-to-archive",
+          "title": "Le dépôt de travail pousse désormais vers l'archive",
+          "why": "Dès que l'ancien dépôt est recréé, origin désignerait le dépôt public, et un git push y enverrait tout l'historique. Le remote origin devient l'archive avant toute suppression.",
+          "kind": "confirm",
+          "where": "lib",
+          "pace": "free",
+          "commands": [
+            "git remote set-url origin {historyRemote}",
+            "git remote -v"
+          ]
+        },
+        {
+          "id": "extension-archive",
+          "title": "Archiver l'historique de l'extension",
+          "why": "Comme la lib : tout l'historique de l'extension part dans son archive privée, qui est vérifiée, puis origin désigne l'archive. Son dépôt public sera recréé et ne recevra qu'un seul commit.",
+          "kind": "confirm",
+          "where": "extension",
+          "pace": "free",
+          "irreversible": true,
+          "commands": [
+            "git remote get-url history >/dev/null 2>&1 || git remote add history {extensionHistoryRemote}",
+            "git fetch origin --prune",
+            "git push history 'refs/remotes/origin/*:refs/heads/*' '^refs/remotes/origin/HEAD'",
+            "git push history 'refs/heads/*:refs/heads/local/*'",
+            "git push history --tags",
+            "{lib}/node_modules/.bin/tsx {lib}/tools/release/guide/check-archive.ts origin history",
+            "git remote set-url origin {extensionHistoryRemote}",
+            "git remote -v"
+          ]
+        },
+        {
+          "id": "public-export",
+          "title": "Construire le dépôt public, en un seul commit",
+          "why": "Seul ce que liste tools/public-repo/published.ts part, à la version {version}, avec un seul commit signé de l'auteur choisi. Il part du dernier commit, jamais d'une modification qui n'est pas commitée.",
+          "kind": "auto",
+          "where": "lib",
+          "pace": "free",
+          "asks": [
+            {
+              "key": "authorName",
+              "question": "Nom de l'auteur du commit public"
+            },
+            {
+              "key": "authorEmail",
+              "question": "Email de l'auteur du commit public (pas celui d'un employeur)"
+            }
+          ],
+          "commands": [
+            "npx tsx tools/release/guide/export-public.ts {publicRepository} {version} \"{authorName}\" \"{authorEmail}\""
+          ]
+        },
+        {
+          "id": "public-build",
+          "title": "Le dépôt public se construit et se teste seul",
+          "why": "Il ne doit rien emprunter au dépôt de travail : installation propre, construction, typage, tests unitaires.",
+          "kind": "auto",
+          "where": "public",
+          "pace": "free",
+          "commands": [
+            "npm ci",
+            "for name in $(npx tsx tools/release/cli.ts order); do npm run build -w \"@semantic-cucumber/$name\"; done",
+            "npm run typecheck",
+            "npm run test:unit"
+          ]
+        },
+        {
+          "id": "recreate-public",
+          "title": "Supprimer l'ancien dépôt et le recréer vide",
+          "why": "Un push forcé laisserait les anciens commits lisibles par leur identifiant sur les serveurs de GitHub. Un dépôt neuf n'en contient aucun.",
+          "kind": "manual",
+          "where": "web",
+          "pace": "hour",
+          "paceWhy": "Le dépôt public reste vide jusqu'au push de la nouvelle version, et ses visiteurs n'y trouvent rien.",
+          "irreversible": true,
+          "instructions": [
+            "Sur GitHub : semantic-cucumber/semantic-cucumber › Settings › Delete this repository (définitif, l'archive le remplace).",
+            "Recréer semantic-cucumber/semantic-cucumber, public, vide : sans README, licence ni .gitignore."
+          ],
+          "asks": [
+            {
+              "key": "publicRemote",
+              "question": "Adresse SSH du dépôt public",
+              "default": "git@github.com:semantic-cucumber/semantic-cucumber.git"
+            }
+          ],
+          "commands": []
+        },
+        {
+          "id": "public-push",
+          "title": "Pousser le dépôt public et son tag",
+          "why": "Le commit unique et le tag v{version} deviennent publics.",
+          "kind": "confirm",
+          "where": "public",
+          "pace": "hour",
+          "paceWhy": "Le README du dépôt renvoie vers npm, où les paquets ne sont pas encore publiés.",
+          "irreversible": true,
+          "commands": [
+            "git remote get-url origin >/dev/null 2>&1 || git remote add origin {publicRemote}",
+            "git push -u origin main",
+            "git push origin v{version}"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "4. La lib sur npm",
+      "intro": "Depuis le dépôt public : ce qui part sur npm est exactement ce qu'on lit sur GitHub.",
+      "steps": [
+        {
+          "id": "npm-publish",
+          "title": "Publier les paquets",
+          "why": "Chaque paquet après ceux dont il dépend. npm vous demandera votre code de double authentification.",
+          "kind": "confirm",
+          "where": "public",
+          "pace": "hour",
+          "paceWhy": "Le README des paquets renvoie vers l'extension, qui doit suivre idéalement dans l'heure, au plus tard le jour même.",
+          "irreversible": true,
+          "commands": [
+            "for name in $(npx tsx tools/release/cli.ts order); do if npm view \"@semantic-cucumber/$name@{version}\" version --registry https://registry.npmjs.org >/dev/null 2>&1; then echo \"@semantic-cucumber/$name@{version} est déjà publié\"; continue; fi; npm publish -w \"@semantic-cucumber/$name\" --access public --registry https://registry.npmjs.org || exit 1; done"
+          ]
+        },
+        {
+          "id": "npm-check",
+          "title": "Vérifier la publication",
+          "why": "Chaque paquet est en ligne à la bonne version, et s'installe depuis npm dans un projet vide.",
+          "kind": "auto",
+          "where": "lib",
+          "pace": "hour",
+          "paceWhy": "Le README des paquets renvoie vers l'extension, qui doit suivre idéalement dans l'heure, au plus tard le jour même.",
+          "commands": [
+            "for name in $(npx tsx tools/release/cli.ts order); do npm view \"@semantic-cucumber/$name@{version}\" version --registry https://registry.npmjs.org || exit 1; done",
+            "npx tsx tools/release/guide/smoke-install.ts registry {version}"
+          ],
+          "rehearse": false
+        }
+      ]
+    },
+    {
+      "title": "5. L'extension sur la Marketplace",
+      "intro": "La lib est sur npm : la page de l'extension peut y renvoyer.",
+      "steps": [
+        {
+          "id": "extension-on-npm",
+          "title": "L'extension contre la lib publiée",
+          "why": "Jusqu'ici l'extension s'est construite avec la lib copiée par yalc. Le paquet publié doit l'être contre la {version} que npm sert.",
+          "kind": "auto",
+          "where": "extension",
+          "pace": "hour",
+          "paceWhy": "Le README des paquets renvoie vers l'extension, qui doit suivre idéalement dans l'heure, au plus tard le jour même.",
+          "rehearse": false,
+          "commands": [
+            "npm install --save-dev \"@semantic-cucumber/cucumber@^{version}\" \"@semantic-cucumber/system@^{version}\"",
+            "npm run typecheck",
+            "npm test",
+            "npm run package",
+            "git commit -m \"build: the lib from npm, {version}\" -- package.json package-lock.json"
+          ]
+        },
+        {
+          "id": "extension-export",
+          "title": "Construire le dépôt public de l'extension, en un seul commit",
+          "why": "Le dépôt de l'extension garde son historique dans l'archive. Son dépôt public reçoit son dernier commit seul, signé de l'auteur public, sans la copie yalc de la lib.",
+          "kind": "auto",
+          "where": "lib",
+          "pace": "day",
+          "paceWhy": "Les tutoriels et le site annoncent encore l'ancienne version, ils suivent le jour même.",
+          "commands": [
+            "npx tsx tools/release/guide/export-repository.ts {extension} {publicExtension} \"semantic-cucumber-vscode {version}\" v{version} \"{authorName}\" \"{authorEmail}\" .yalc yalc.lock"
+          ]
+        },
+        {
+          "id": "extension-publish",
+          "title": "Publier l'extension",
+          "why": "vsce publie le paquet construit à l'étape 2. La page apparaît en quelques minutes.",
+          "kind": "confirm",
+          "where": "extension",
+          "pace": "day",
+          "paceWhy": "Les tutoriels et le site annoncent encore l'ancienne version, ils suivent le jour même.",
+          "irreversible": true,
+          "commands": [
+            "npx @vscode/vsce publish --packagePath \"$(ls -t *.vsix | head -1)\""
+          ]
+        },
+        {
+          "id": "extension-check-online",
+          "title": "Vérifier la page de l'extension",
+          "why": "La page publique doit afficher la bonne version, le README et les liens vers le site et npm.",
+          "kind": "manual",
+          "where": "web",
+          "pace": "day",
+          "paceWhy": "Les tutoriels et le site annoncent encore l'ancienne version, ils suivent le jour même.",
+          "instructions": [
+            "Ouvrir https://marketplace.visualstudio.com/items?itemName=semantic-cucumber.semantic-cucumber-vscode",
+            "L'ajouter à un VS Code propre et ouvrir un projet qui a la lib."
+          ],
+          "commands": []
+        },
+        {
+          "id": "extension-recreate",
+          "title": "Supprimer l'ancien dépôt de l'extension et le recréer vide",
+          "why": "Ses branches portent l'historique, que l'archive garde désormais. Un dépôt neuf n'en contient aucun commit.",
+          "kind": "manual",
+          "where": "web",
+          "pace": "day",
+          "paceWhy": "Les tutoriels et le site annoncent encore l'ancienne version, ils suivent le jour même.",
+          "irreversible": true,
+          "instructions": [
+            "Sur GitHub : semantic-cucumber/ide-plugins-vscode › Settings › Delete this repository (l'archive le remplace).",
+            "Le recréer, public, vide : sans README, licence ni .gitignore."
+          ],
+          "asks": [
+            {
+              "key": "extensionPublicRemote",
+              "question": "Adresse SSH du dépôt public de l'extension",
+              "default": "git@github.com:semantic-cucumber/ide-plugins-vscode.git"
+            }
+          ],
+          "commands": []
+        },
+        {
+          "id": "extension-push",
+          "title": "Pousser le dépôt public de l'extension",
+          "why": "Son commit unique et le tag v{version}, pour retrouver ce qui a été publié.",
+          "kind": "confirm",
+          "where": "publicExtension",
+          "pace": "day",
+          "paceWhy": "Les tutoriels et le site annoncent encore l'ancienne version, ils suivent le jour même.",
+          "irreversible": true,
+          "commands": [
+            "git remote get-url origin >/dev/null 2>&1 || git remote add origin {extensionPublicRemote}",
+            "git push -u origin main",
+            "git push origin v{version}"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "6. Les tutoriels",
+      "intro": "Chaque tutoriel du site a son dépôt : main est son point de départ, solution son point d'arrivée. Ils installent désormais la lib depuis npm.",
+      "steps": [
+        {
+          "id": "tutorials-export",
+          "title": "Exporter les tutoriels sur la version {version}",
+          "why": "L'export construit chaque dépôt depuis le monorepo, à la version publiée, dans un dossier neuf : main et solution n'y ont qu'un commit chacun, signé de l'auteur public.",
+          "kind": "auto",
+          "where": "lib",
+          "pace": "day",
+          "paceWhy": "Le site annonce encore l'ancienne version et doit suivre le jour même.",
+          "commands": [
+            "GIT_AUTHOR_NAME=\"{authorName}\" GIT_AUTHOR_EMAIL=\"{authorEmail}\" GIT_COMMITTER_NAME=\"{authorName}\" GIT_COMMITTER_EMAIL=\"{authorEmail}\" npx tsx tools/tutorial-export/cli.ts {tutorials} {version}"
+          ]
+        },
+        {
+          "id": "tutorials-check",
+          "title": "Rejouer chaque tutoriel",
+          "why": "Un lecteur suit le tutoriel depuis main : chaque solution doit se construire avec les paquets de npm et passer.",
+          "kind": "manual",
+          "where": "tutorials",
+          "pace": "day",
+          "paceWhy": "Le site annonce encore l'ancienne version et doit suivre le jour même.",
+          "instructions": [
+            "Pour chaque dépôt : git checkout solution && npm install && npm test (ou la commande que donne son README), avec Docker démarré.",
+            "Revenir sur main."
+          ],
+          "commands": []
+        },
+        {
+          "id": "tutorials-recreate",
+          "title": "Supprimer les anciens dépôts des tutoriels et les recréer vides",
+          "why": "Leurs historiques portent les exports précédents. Les tutoriels se reconstruisent depuis le monorepo : ils n'ont pas d'archive.",
+          "kind": "manual",
+          "where": "web",
+          "pace": "day",
+          "paceWhy": "Le site annonce encore l'ancienne version et doit suivre le jour même.",
+          "irreversible": true,
+          "instructions": [
+            "Sur GitHub, pour semantic-cucumber-start-from-scratch, semantic-cucumber-migrate-first-scenario et semantic-cucumber-test-a-front : Settings › Delete this repository.",
+            "Les recréer, publics, vides : sans README, licence ni .gitignore."
+          ],
+          "commands": []
+        },
+        {
+          "id": "tutorials-push",
+          "title": "Pousser les tutoriels",
+          "why": "main, le point de départ du lecteur, et solution, la fin du tutoriel.",
+          "kind": "confirm",
+          "where": "tutorials",
+          "pace": "day",
+          "paceWhy": "Le site annonce encore l'ancienne version et doit suivre le jour même.",
+          "irreversible": true,
+          "commands": [
+            "for repository in */; do (cd \"$repository\" && (git remote get-url origin >/dev/null 2>&1 || git remote add origin \"git@github.com:semantic-cucumber/${repository%/}.git\") && git push -u origin main && git push origin solution) || exit 1; done"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "7. Le site",
+      "intro": "En dernier : il annonce la {version} et renvoie vers npm, la Marketplace et les tutoriels, qui doivent déjà exister.",
+      "steps": [
+        {
+          "id": "site-content",
+          "title": "La version et les liens du site",
+          "why": "La page des versions annonce la {version} avec sa date, les commandes d'installation donnent la version, et le site renvoie vers npm et la Marketplace.",
+          "kind": "manual",
+          "where": "site",
+          "pace": "day",
+          "paceWhy": "Le site annonce encore l'ancienne version et doit suivre le jour même.",
+          "instructions": [
+            "La page des versions : la {version} et la date du jour.",
+            "Un lien vers https://www.npmjs.com/package/@semantic-cucumber/cucumber et vers https://marketplace.visualstudio.com/items?itemName=semantic-cucumber.semantic-cucumber-vscode (accueil, installation, pied de page).",
+            "Relancer le contrôle des liens depuis la lib : npx tsx tools/release/guide/check-links.ts",
+            "Commiter."
+          ],
+          "commands": []
+        },
+        {
+          "id": "site-build",
+          "title": "Les tests et la construction du site",
+          "why": "Ce qui est déployé est ce qui est construit ici.",
+          "kind": "auto",
+          "where": "site",
+          "pace": "day",
+          "paceWhy": "Le site annonce encore l'ancienne version et doit suivre le jour même.",
+          "commands": [
+            "npx vitest run",
+            "npx ng build"
+          ]
+        },
+        {
+          "id": "site-hosting",
+          "title": "Servir le site au lieu de la page de maintenance",
+          "why": "firebase.json sert aujourd'hui maintenance/ avec un en-tête noindex : il doit servir le site construit, sans noindex, pour que les moteurs de recherche l'indexent.",
+          "kind": "manual",
+          "where": "site",
+          "pace": "day",
+          "paceWhy": "Le site annonce encore l'ancienne version et doit suivre le jour même.",
+          "instructions": [
+            "firebase.json : hosting.public vers le dossier construit (dist/…/browser), retirer l'en-tête X-Robots-Tag noindex.",
+            "Commiter."
+          ],
+          "commands": []
+        },
+        {
+          "id": "site-deploy",
+          "title": "Déployer le site",
+          "why": "La mise en ligne sur semantic-cucumber.dev.",
+          "kind": "confirm",
+          "where": "site",
+          "pace": "day",
+          "paceWhy": "Le domaine montre encore la page « en construction ».",
+          "irreversible": true,
+          "commands": [
+            "npx firebase-tools deploy --only hosting"
+          ]
+        },
+        {
+          "id": "site-domain",
+          "title": "Le domaine et la page « en construction »",
+          "why": "semantic-cucumber.dev doit mener au site déployé. La page « en construction » (dépôt semantic-cucumber.github.io, qui porte un CNAME vers ce domaine) ne doit plus le réclamer.",
+          "kind": "manual",
+          "where": "web",
+          "pace": "free",
+          "instructions": [
+            "Console Firebase › Hosting › Ajouter un domaine personnalisé : semantic-cucumber.dev, puis mettre à jour le DNS comme indiqué.",
+            "Dépôt semantic-cucumber.github.io : retirer le CNAME, ou désactiver GitHub Pages.",
+            "Ouvrir https://semantic-cucumber.dev : la page d'accueil, une page de doc, un tutoriel, et les liens vers npm et la Marketplace."
+          ],
+          "commands": []
+        }
+      ]
+    },
+    {
+      "title": "8. Après la publication",
+      "intro": "La lib est publique.",
+      "steps": [
+        {
+          "id": "after",
+          "title": "Le rangement",
+          "why": "Ce qui reste à faire une fois que tout est en ligne.",
+          "kind": "manual",
+          "where": "lib",
+          "pace": "free",
+          "instructions": [
+            "Annoncer la version.",
+            "Ranger les branches devenues inutiles."
+          ],
+          "commands": []
+        }
+      ]
+    }
+  ]
+}

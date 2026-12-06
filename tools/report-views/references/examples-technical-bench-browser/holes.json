@@ -1,0 +1,54 @@
+{
+ "blocks": [
+  {
+   "action": "Stamp the page",
+   "count": 1,
+   "countLabel": {
+    "key": "holes.count",
+    "params": {
+     "count": 1
+    }
+   },
+   "gaps": [
+    {
+     "change": {
+      "key": "effect.keptNow"
+     },
+     "family": "storage",
+     "payload": {
+      "change": {
+       "kind": "keptNow"
+      },
+      "example": {
+       "feature": "late-page.feature",
+       "label": "The note of a page still loading is not an effect of the gesture",
+       "scenario": "The note of a page still loading is not an effect of the gesture"
+      },
+      "producers": [
+       {
+        "feature": "late-page.feature",
+        "label": "The note of a page still loading is not an effect of the gesture",
+        "scenario": "The note of a page still loading is not an effect of the gesture"
+       },
+       {
+        "feature": "late-page.feature",
+        "label": "The note of a page still loading is told apart from what the gesture left unver…",
+        "scenario": "The note of a page still loading is told apart from what the gesture left unverified"
+       }
+      ],
+      "samples": [
+       "stamped"
+      ],
+      "system": "storage:tab.stamp",
+      "systemKey": "storage:tab.stamp"
+     },
+     "system": "storage:tab.stamp"
+    }
+   ],
+   "go": {
+    "key": "holes.seeScenarios"
+   }
+  }
+ ],
+ "empty": null
+}

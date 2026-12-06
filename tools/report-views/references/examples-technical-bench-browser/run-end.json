@@ -1,0 +1,40 @@
+{
+ "en": [
+  "Coverage",
+  "  Cases proven: 5 of 6 expected (83.3%), over 5 use cases.",
+  "  1 case missing in 1 use case:",
+  "    Read the archived notes   1 missing: unauthenticated",
+  "  1 scenario has several Whens, outside the cases and the dependencies: features/acts/several-acts.feature:9",
+  "     → semantic-cucumber check shows its When too many, and how to keep only one.",
+  "  2 scenarios left an effect that no effect phrase checks (for example .createdIn or .updatedIn): The note of a page still loading is not an effect of the gesture, The note of a page still loading is told apart from what the gesture left unverified",
+  "     This count covers the 6 scenarios judged, out of 23. On a front, a scenario is judged on its effects only when it has a single When and that When plays a use case.",
+  "     of which 1 where a state phrase reads this effect, to turn into an effect phrase",
+  "     → semantic-cucumber check details these findings, with the system, the stub or the operation concerned.",
+  "  1 use case asking for a signed-in user was played by an actor presenting no credentials, and succeeded: Read the archived notes",
+  "",
+  "Report",
+  "  Model: reports/examples-technical-bench-browser.model.json",
+  "",
+  "✔ 23 scenarios passed",
+  "Your report: file:///project/reports/semantic-report.html"
+ ],
+ "fr": [
+  "Couverture",
+  "  Cas prouvés : 5 sur 6 attendus (83,3 %), sur 5 use cases.",
+  "  1 cas manquant dans 1 use case :",
+  "    Read the archived notes   1 manquant : non authentifié",
+  "  1 scénario a plusieurs When, hors des cas et des dépendances : features/acts/several-acts.feature:9",
+  "     → semantic-cucumber check montre son When de trop, et comment n'en garder qu'un.",
+  "  2 scénarios ont laissé un effet qu'aucune phrase d'effet (par exemple .createdIn ou .updatedIn) ne vérifie : The note of a page still loading is not an effect of the gesture, The note of a page still loading is told apart from what the gesture left unverified",
+  "     Ce compte porte sur les 6 scénarios jugés, sur 23. Sur un front, un scénario n'est jugé sur ses effets que s'il a un seul When et que ce When joue un use case.",
+  "     dont 1 où une phrase d'état lit cet effet, à passer en phrase d'effet",
+  "     → semantic-cucumber check détaille ces signalements, avec le système, le mock ou l'opération concernés.",
+  "  1 use case réservé aux utilisateurs connectés a été joué par un acteur sans identifiants, et a réussi : Read the archived notes",
+  "",
+  "Rapport",
+  "  Modèle : reports/examples-technical-bench-browser.model.json",
+  "",
+  "✔ 23 scénarios passés",
+  "Votre rapport : file:///project/reports/semantic-report.html"
+ ]
+}

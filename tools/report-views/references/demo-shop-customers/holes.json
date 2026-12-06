@@ -1,0 +1,97 @@
+{
+ "blocks": [
+  {
+   "action": "Delete my account",
+   "count": 1,
+   "countLabel": {
+    "key": "holes.count",
+    "params": {
+     "count": 1
+    }
+   },
+   "gaps": [
+    {
+     "change": {
+      "key": "effect.entries",
+      "params": {
+       "count": 1
+      }
+     },
+     "family": "event",
+     "payload": {
+      "change": {
+       "count": 1,
+       "kind": "entries"
+      },
+      "example": {
+       "feature": "delete-account.feature",
+       "label": "A customer deletes the account",
+       "scenario": "A customer deletes the account"
+      },
+      "producers": [
+       {
+        "feature": "delete-account.feature",
+        "label": "A customer deletes the account",
+        "scenario": "A customer deletes the account"
+       }
+      ],
+      "samples": [
+       "{\"type\":\"CustomerDeleted\",\"payload\":{\"customerId\":\"c-alice\",\"email\":\"alice@demo-shop.test\"}}"
+      ],
+      "system": "bus:customers",
+      "systemKey": "bus:customers"
+     },
+     "system": "bus:customers"
+    }
+   ],
+   "go": {
+    "key": "holes.seeScenarios"
+   }
+  },
+  {
+   "action": "Sign in",
+   "count": 1,
+   "countLabel": {
+    "key": "holes.count",
+    "params": {
+     "count": 1
+    }
+   },
+   "gaps": [
+    {
+     "change": {
+      "key": "effect.contentChanged"
+     },
+     "family": "database",
+     "payload": {
+      "change": {
+       "kind": "contentChanged"
+      },
+      "example": {
+       "feature": "sign-in.feature",
+       "label": "A wrong password is refused",
+       "scenario": "A wrong password is refused"
+      },
+      "producers": [
+       {
+        "feature": "sign-in.feature",
+        "label": "A wrong password is refused",
+        "scenario": "A wrong password is refused"
+       }
+      ],
+      "samples": [
+       "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":1,\"locked_until\":null}"
+      ],
+      "system": "db:customers.customers",
+      "systemKey": "db:customers.customers"
+     },
+     "system": "db:customers.customers"
+    }
+   ],
+   "go": {
+    "key": "holes.seeScenarios"
+   }
+  }
+ ],
+ "empty": null
+}

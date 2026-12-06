@@ -1,0 +1,26 @@
+{
+ "command": {
+  "detail": {
+   "empty": {
+    "key": "apis.noEndpoint"
+   }
+  },
+  "list": {
+   "empty": {
+    "key": "apis.noWriteEndpoint"
+   }
+  }
+ },
+ "query": {
+  "detail": {
+   "empty": {
+    "key": "apis.noEndpoint"
+   }
+  },
+  "list": {
+   "empty": {
+    "key": "apis.noReadEndpoint"
+   }
+  }
+ }
+}

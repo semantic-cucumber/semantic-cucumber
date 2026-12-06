@@ -1,0 +1,248 @@
+{
+ "command": {
+  "detail": {
+   "chosen": "carrier:labels:cancelLabel",
+   "description": "Cancel a parcel label",
+   "items": [
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "An order cancelled before the hand-over is not shipped"
+      }
+     },
+     "response": {
+      "evidence": "unobserved",
+      "said": {
+       "key": "apis.unobserved"
+      }
+     },
+     "title": "the carrier accepts to cancel the label \"TRK-1\""
+    }
+   ],
+   "nature": {
+    "key": "apis.outputCommand"
+   },
+   "noMock": null,
+   "operation": "cancelLabel",
+   "route": {
+    "method": "DELETE",
+    "path": "/labels/:trackingNumber"
+   }
+  },
+  "list": {
+   "nodes": [
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.noScenario"
+           }
+          ]
+         },
+         "key": "carrier:labels:cancelLabel",
+         "operation": "cancelLabel",
+         "route": {
+          "method": "DELETE",
+          "path": "/labels/:trackingNumber"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "carrier:labels:createLabel",
+         "operation": "createLabel",
+         "route": {
+          "method": "POST",
+          "path": "/labels"
+         }
+        }
+       ],
+       "view": "labels"
+      }
+     ],
+     "title": "carrier",
+     "underBackend": true
+    }
+   ]
+  }
+ },
+ "query": {
+  "detail": {
+   "chosen": "carrier:labels:createLabel",
+   "description": "Create a parcel label",
+   "items": [
+    {
+     "choices": [
+      {
+       "index": 1,
+       "title": "the carrier does not deliver to \"Ajaccio\""
+      }
+     ],
+     "compare": {
+      "key": "apis.compareWith"
+     },
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "The warehouse hands a parcel over"
+      }
+     },
+     "response": {
+      "samples": {
+       "items": [
+        {
+         "body": "{\n  \"reference\": \"o-1\",\n  \"address\": {\n    \"line\": \"1 rue de la Paix\",\n    \"postalCode\": \"75002\",\n    \"city\": \"Paris\"\n  }\n}",
+         "kind": "request",
+         "method": "POST",
+         "response": "{\n  \"trackingNumber\": \"TRK-1\"\n}",
+         "status": {
+          "code": 200,
+          "tone": "ok"
+         },
+         "url": "/labels"
+        }
+       ],
+       "kind": "samples"
+      }
+     },
+     "sample": "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-1\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Paris\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"trackingNumber\\\":\\\"TRK-1\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"reference\":\"o-1\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Paris\"}},\"responseBody\":{\"trackingNumber\":\"TRK-1\"}}",
+     "title": "the carrier labels the parcel \"TRK-1\""
+    },
+    {
+     "choices": [
+      {
+       "index": 0,
+       "title": "the carrier labels the parcel \"TRK-1\""
+      }
+     ],
+     "compare": {
+      "key": "apis.compareWith"
+     },
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "The carrier does not deliver to the city of the shipment"
+      }
+     },
+     "response": {
+      "samples": {
+       "items": [
+        {
+         "body": "{\n  \"reference\": \"o-2\",\n  \"address\": {\n    \"line\": \"1 rue de la Paix\",\n    \"postalCode\": \"75002\",\n    \"city\": \"Ajaccio\"\n  }\n}",
+         "kind": "request",
+         "method": "POST",
+         "response": null,
+         "status": {
+          "code": 404,
+          "tone": "caution"
+         },
+         "url": "/labels"
+        }
+       ],
+       "kind": "samples"
+      }
+     },
+     "sample": "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-2\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Ajaccio\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"95\"},\"body\":{\"reference\":\"o-2\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Ajaccio\"}}}",
+     "title": "the carrier does not deliver to \"Ajaccio\""
+    }
+   ],
+   "nature": {
+    "key": "apis.inputCommand"
+   },
+   "noMock": null,
+   "operation": "createLabel",
+   "route": {
+    "method": "POST",
+    "path": "/labels"
+   }
+  },
+  "list": {
+   "nodes": [
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 2
+            }
+           }
+          ]
+         },
+         "key": "carrier:labels:createLabel",
+         "operation": "createLabel",
+         "route": {
+          "method": "POST",
+          "path": "/labels"
+         }
+        }
+       ],
+       "view": "labels"
+      }
+     ],
+     "title": "carrier",
+     "underBackend": true
+    },
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 4
+            }
+           }
+          ]
+         },
+         "key": "customers:delivery addresses:readDeliveryAddress",
+         "operation": "readDeliveryAddress",
+         "route": {
+          "method": "GET",
+          "path": "/delivery-addresses/:email"
+         }
+        }
+       ],
+       "view": "delivery addresses"
+      }
+     ],
+     "title": "customers",
+     "underBackend": true
+    }
+   ]
+  }
+ }
+}

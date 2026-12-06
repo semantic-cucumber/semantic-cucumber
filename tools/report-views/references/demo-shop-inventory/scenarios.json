@@ -1,0 +1,5787 @@
+{
+ "stock/read-stock.feature:7|A visitor reads the stock of two products": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read the stock of products",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /stock"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "stockDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}",
+         "{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":\"2026-11-02\"}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read the stock of products"
+     },
+     "sub": {
+      "route": "GET /stock"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}",
+         "{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":\"2026-11-02\"}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the warehouse holds 5 units of mug-blue"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockDb",
+       "payloads": [],
+       "sub": null,
+       "title": "stockDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the warehouse holds no unit of mug-red, expected back on \"2026-11-02\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockDb",
+       "payloads": [],
+       "sub": null,
+       "title": "stockDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " reads the stock of \"mug-blue,mug-red,mug-none\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " is shown 5 units of mug-blue"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " is shown mug-red expected back on \"2026-11-02\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " is shown nothing of mug-none"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "stock/release-stock.feature:15|A service not allowed to reserve cannot release stock either": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Release the stock of an order",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /releases"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "stockDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "server",
+       "kind": {
+        "key": "actorKind.service"
+       },
+       "name": "Internal service"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Release the stock of an order"
+     },
+     "sub": {
+      "route": "POST /releases"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "403",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "service",
+       "name": "internal service"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the warehouse holds 3 units of mug-blue"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockDb",
+       "payloads": [],
+       "sub": null,
+       "title": "stockDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " releases 2 mug-blue of the order \"o-2\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " receives 403"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the stock is untouched"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:stock",
+       "payloads": [],
+       "sub": null,
+       "title": "stock"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "stock/release-stock.feature:21|A service without credentials cannot release stock": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Release the stock of an order",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /releases"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "stockDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "server",
+       "kind": {
+        "key": "actorKind.service"
+       },
+       "name": "Internal service"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Release the stock of an order"
+     },
+     "sub": {
+      "route": "POST /releases"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "401",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "service",
+       "name": "internal service"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the warehouse holds 3 units of mug-blue"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockDb",
+       "payloads": [],
+       "sub": null,
+       "title": "stockDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " is allowed to reserve stock"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " presents no credentials"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " releases 2 mug-blue of the order \"o-3\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " receives 401"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the stock is untouched"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:stock",
+       "payloads": [],
+       "sub": null,
+       "title": "stock"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "stock/release-stock.feature:29|An invalid release is refused": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Release the stock of an order",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /releases"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "stockDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "server",
+       "kind": {
+        "key": "actorKind.service"
+       },
+       "name": "Internal service"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Release the stock of an order"
+     },
+     "sub": {
+      "route": "POST /releases"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "400",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "service",
+       "name": "internal service"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " is allowed to reserve stock"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the warehouse holds 3 units of mug-blue"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockDb",
+       "payloads": [],
+       "sub": null,
+       "title": "stockDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " releases 0 mug-blue of the order \"o-4\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " receives 400"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the stock is untouched"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:stock",
+       "payloads": [],
+       "sub": null,
+       "title": "stock"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "stock/release-stock.feature:7|The units of a cancelled order go back on the shelf": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Release the stock of an order",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /releases"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "204",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "stockDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "database",
+      "key": "db:stock.stock.updated",
+      "kind": "tile",
+      "label": "stock.updated",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null},\"after\":{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}}"
+        ],
+        "system": "db:stock.stock.updated",
+        "systemKey": "db:stock.stock.updated"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     },
+     {
+      "check": "verified",
+      "family": "event",
+      "kind": "absence",
+      "label": "inventory announces nothing",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "bus:inventory"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "server",
+       "kind": {
+        "key": "actorKind.service"
+       },
+       "name": "Internal service"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Release the stock of an order"
+     },
+     "sub": {
+      "route": "POST /releases"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "204",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "key": "db:stock.stock.updated",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "stock.updated"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null},\"after\":{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}}"
+        ],
+        "system": "db:stock.stock.updated",
+        "systemKey": "db:stock.stock.updated"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     },
+     {
+      "check": "verified",
+      "family": "event",
+      "kind": "absence",
+      "label": "inventory announces nothing",
+      "system": "bus:inventory"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "service",
+       "name": "internal service"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " is allowed to reserve stock"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the warehouse holds 3 units of mug-blue"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockDb",
+       "payloads": [],
+       "sub": null,
+       "title": "stockDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " releases 2 mug-blue of the order \"o-1\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " receives 204"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the stock of mug-blue rises from 3 to 5"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:stock.stock.updated",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"before\":{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null},\"after\":{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}}"
+         ],
+         "system": "db:stock.stock.updated",
+         "systemKey": "db:stock.stock.updated"
+        }
+       ],
+       "sub": "stock.updated",
+       "title": "stock"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces nothing"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "bus:inventory",
+       "payloads": [],
+       "sub": null,
+       "title": "inventory"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "stock/reservation-access.feature:16|A service not allowed to reserve is refused": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Reserve the stock of an order",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /reservations"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "stockDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "event",
+      "kind": "absence",
+      "label": "inventory announces nothing",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "bus:inventory"
+     },
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "server",
+       "kind": {
+        "key": "actorKind.service"
+       },
+       "name": "Internal service"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Reserve the stock of an order"
+     },
+     "sub": {
+      "route": "POST /reservations"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "403",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "event",
+      "kind": "absence",
+      "label": "inventory announces nothing",
+      "system": "bus:inventory"
+     },
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "service",
+       "name": "internal service"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the warehouse holds 5 units of mug-blue"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockDb",
+       "payloads": [],
+       "sub": null,
+       "title": "stockDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " reserves 1 mug-blue for the order \"o-5\" of \"alice@demo-shop.test\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " receives 403"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the stock is untouched"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:stock",
+       "payloads": [],
+       "sub": null,
+       "title": "stock"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces nothing"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "bus:inventory",
+       "payloads": [],
+       "sub": null,
+       "title": "inventory"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "stock/reservation-access.feature:7|A service without credentials is not recognised": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Reserve the stock of an order",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /reservations"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "stockDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "event",
+      "kind": "absence",
+      "label": "inventory announces nothing",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "bus:inventory"
+     },
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "server",
+       "kind": {
+        "key": "actorKind.service"
+       },
+       "name": "Internal service"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Reserve the stock of an order"
+     },
+     "sub": {
+      "route": "POST /reservations"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "401",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "event",
+      "kind": "absence",
+      "label": "inventory announces nothing",
+      "system": "bus:inventory"
+     },
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "service",
+       "name": "internal service"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the warehouse holds 5 units of mug-blue"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockDb",
+       "payloads": [],
+       "sub": null,
+       "title": "stockDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " is allowed to reserve stock"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " presents no credentials"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " reserves 1 mug-blue for the order \"o-4\" of \"alice@demo-shop.test\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " receives 401"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the stock is untouched"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:stock",
+       "payloads": [],
+       "sub": null,
+       "title": "stock"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces nothing"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "bus:inventory",
+       "payloads": [],
+       "sub": null,
+       "title": "inventory"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "stock/reserve-stock.feature:13|Enough units are available, the order is confirmed": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Reserve the stock of an order",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /reservations"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      },
+      {
+       "code": "RESERVED",
+       "tone": "neutral"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "stockDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "event",
+      "kind": "tile",
+      "label": {
+       "key": "family.event"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2}}"
+        ],
+        "system": "bus:inventory",
+        "systemKey": "bus:inventory"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "bus:inventory",
+      "title": "inventory",
+      "type": {
+       "key": "systemType.event"
+      }
+     },
+     {
+      "family": "database",
+      "key": "db:stock.stock.updated",
+      "kind": "tile",
+      "label": "stock.updated",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null},\"after\":{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}}"
+        ],
+        "system": "db:stock.stock.updated",
+        "systemKey": "db:stock.stock.updated"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "server",
+       "kind": {
+        "key": "actorKind.service"
+       },
+       "name": "Internal service"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Reserve the stock of an order"
+     },
+     "sub": {
+      "route": "POST /reservations"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     },
+     {
+      "code": "RESERVED",
+      "tone": "neutral"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "inventory"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Event"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2}}"
+        ],
+        "system": "bus:inventory",
+        "systemKey": "bus:inventory"
+       }
+      ],
+      "state": "plain",
+      "system": "bus:inventory"
+     },
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "key": "db:stock.stock.updated",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "stock.updated"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null},\"after\":{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}}"
+        ],
+        "system": "db:stock.stock.updated",
+        "systemKey": "db:stock.stock.updated"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "service",
+       "name": "internal service"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " is allowed to reserve stock"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the warehouse holds 5 units of mug-blue"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockDb",
+       "payloads": [],
+       "sub": null,
+       "title": "stockDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " reserves 2 mug-blue for the order \"o-1\" of \"alice@demo-shop.test\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " is told the stock is \"RESERVED\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the stock of mug-blue drops from 5 to 3"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:stock.stock.updated",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"before\":{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null},\"after\":{\"sku\":\"mug-blue\",\"available\":3,\"expected_back\":null}}"
+         ],
+         "system": "db:stock.stock.updated",
+         "systemKey": "db:stock.stock.updated"
+        }
+       ],
+       "sub": "stock.updated",
+       "title": "stock"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces that the order \"o-1\" is confirmed"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "bus:inventory",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2}}"
+         ],
+         "system": "bus:inventory",
+         "systemKey": "bus:inventory"
+        }
+       ],
+       "sub": null,
+       "title": "inventory"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "stock/reserve-stock.feature:22|Too few units are available, a shortage is announced": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Reserve the stock of an order",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /reservations"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      },
+      {
+       "code": "SHORTAGE",
+       "tone": "neutral"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "stockDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-red\",\"available\":1,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "event",
+      "kind": "tile",
+      "label": {
+       "key": "family.event"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"StockShortage\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-red\",\"requested\":3,\"available\":1}}"
+        ],
+        "system": "bus:inventory",
+        "systemKey": "bus:inventory"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "bus:inventory",
+      "title": "inventory",
+      "type": {
+       "key": "systemType.event"
+      }
+     },
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "server",
+       "kind": {
+        "key": "actorKind.service"
+       },
+       "name": "Internal service"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Reserve the stock of an order"
+     },
+     "sub": {
+      "route": "POST /reservations"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-red\",\"available\":1,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     },
+     {
+      "code": "SHORTAGE",
+      "tone": "neutral"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "inventory"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Event"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"StockShortage\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-red\",\"requested\":3,\"available\":1}}"
+        ],
+        "system": "bus:inventory",
+        "systemKey": "bus:inventory"
+       }
+      ],
+      "state": "plain",
+      "system": "bus:inventory"
+     },
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "service",
+       "name": "internal service"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " is allowed to reserve stock"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the warehouse holds 1 unit of mug-red"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockDb",
+       "payloads": [],
+       "sub": null,
+       "title": "stockDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " reserves 3 mug-red for the order \"o-2\" of \"bob@demo-shop.test\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " is told the stock is \"SHORTAGE\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the stock is untouched"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:stock",
+       "payloads": [],
+       "sub": null,
+       "title": "stock"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces a shortage for the order \"o-2\": 3 requested, 1 available"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "bus:inventory",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"type\":\"StockShortage\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-red\",\"requested\":3,\"available\":1}}"
+         ],
+         "system": "bus:inventory",
+         "systemKey": "bus:inventory"
+        }
+       ],
+       "sub": null,
+       "title": "inventory"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "stock/reserve-stock.feature:31|An invalid reservation is refused": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Reserve the stock of an order",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /reservations"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "stockDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "event",
+      "kind": "absence",
+      "label": "inventory announces nothing",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "bus:inventory"
+     },
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "server",
+       "kind": {
+        "key": "actorKind.service"
+       },
+       "name": "Internal service"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Reserve the stock of an order"
+     },
+     "sub": {
+      "route": "POST /reservations"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "400",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "event",
+      "kind": "absence",
+      "label": "inventory announces nothing",
+      "system": "bus:inventory"
+     },
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "service",
+       "name": "internal service"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " is allowed to reserve stock"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the warehouse holds 5 units of mug-blue"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockDb",
+       "payloads": [],
+       "sub": null,
+       "title": "stockDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " reserves 0 mug-blue for the order \"o-3\" of \"alice@demo-shop.test\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " receives 400"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the stock is untouched"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:stock",
+       "payloads": [],
+       "sub": null,
+       "title": "stock"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces nothing"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "bus:inventory",
+       "payloads": [],
+       "sub": null,
+       "title": "inventory"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "stock/restock.feature:16|Units added to a product still in stock are not announced": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Restock a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /restocks"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "stockDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":2,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "database",
+      "key": "db:stock.stock.updated",
+      "kind": "tile",
+      "label": "stock.updated",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"sku\":\"mug-blue\",\"available\":2,\"expected_back\":null},\"after\":{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}}"
+        ],
+        "system": "db:stock.stock.updated",
+        "systemKey": "db:stock.stock.updated"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     },
+     {
+      "check": "verified",
+      "family": "event",
+      "kind": "absence",
+      "label": "inventory announces nothing",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "bus:inventory"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Warehouse operator"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Restock a product"
+     },
+     "sub": {
+      "route": "POST /restocks"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-blue\",\"available\":2,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "key": "db:stock.stock.updated",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "stock.updated"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"sku\":\"mug-blue\",\"available\":2,\"expected_back\":null},\"after\":{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}}"
+        ],
+        "system": "db:stock.stock.updated",
+        "systemKey": "db:stock.stock.updated"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     },
+     {
+      "check": "verified",
+      "family": "event",
+      "kind": "absence",
+      "label": "inventory announces nothing",
+      "system": "bus:inventory"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "warehouse operator"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will is a "
+      },
+      {
+       "actor": true,
+       "text": "warehouse operator"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the warehouse holds 2 units of mug-blue"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockDb",
+       "payloads": [],
+       "sub": null,
+       "title": "stockDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will takes delivery of 3 mug-blue"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the stock of mug-blue rises from 2 to 5, no delivery expected any more"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:stock.stock.updated",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"before\":{\"sku\":\"mug-blue\",\"available\":2,\"expected_back\":null},\"after\":{\"sku\":\"mug-blue\",\"available\":5,\"expected_back\":null}}"
+         ],
+         "system": "db:stock.stock.updated",
+         "systemKey": "db:stock.stock.updated"
+        }
+       ],
+       "sub": "stock.updated",
+       "title": "stock"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces nothing"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "bus:inventory",
+       "payloads": [],
+       "sub": null,
+       "title": "inventory"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "stock/restock.feature:23|The warehouse announces the next delivery": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Restock a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /restocks"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "stockDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "database",
+      "key": "db:stock.stock.updated",
+      "kind": "tile",
+      "label": "stock.updated",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":null},\"after\":{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":\"2026-11-02\"}}"
+        ],
+        "system": "db:stock.stock.updated",
+        "systemKey": "db:stock.stock.updated"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     },
+     {
+      "check": "verified",
+      "family": "event",
+      "kind": "absence",
+      "label": "inventory announces nothing",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "bus:inventory"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Warehouse operator"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Restock a product"
+     },
+     "sub": {
+      "route": "POST /restocks"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "key": "db:stock.stock.updated",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "stock.updated"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":null},\"after\":{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":\"2026-11-02\"}}"
+        ],
+        "system": "db:stock.stock.updated",
+        "systemKey": "db:stock.stock.updated"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     },
+     {
+      "check": "verified",
+      "family": "event",
+      "kind": "absence",
+      "label": "inventory announces nothing",
+      "system": "bus:inventory"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "warehouse operator"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will is a "
+      },
+      {
+       "actor": true,
+       "text": "warehouse operator"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the warehouse holds 0 units of mug-red"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockDb",
+       "payloads": [],
+       "sub": null,
+       "title": "stockDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will announces mug-red back on \"2026-11-02\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the next delivery of mug-red is expected on \"2026-11-02\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:stock.stock.updated",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"before\":{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":null},\"after\":{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":\"2026-11-02\"}}"
+         ],
+         "system": "db:stock.stock.updated",
+         "systemKey": "db:stock.stock.updated"
+        }
+       ],
+       "sub": "stock.updated",
+       "title": "stock"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces nothing"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "bus:inventory",
+       "payloads": [],
+       "sub": null,
+       "title": "inventory"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "stock/restock.feature:30|Only the warehouse restocks": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Restock a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /restocks"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "stockDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "server",
+       "kind": {
+        "key": "actorKind.service"
+       },
+       "name": "Internal service"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Restock a product"
+     },
+     "sub": {
+      "route": "POST /restocks"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":null}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "403",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "service",
+       "name": "internal service"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will is a "
+      },
+      {
+       "actor": true,
+       "text": "warehouse operator"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the warehouse holds 0 units of mug-red"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockDb",
+       "payloads": [],
+       "sub": null,
+       "title": "stockDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " is allowed to reserve stock"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " takes delivery of 5 mug-red"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " receives 403"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the stock is untouched"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:stock",
+       "payloads": [],
+       "sub": null,
+       "title": "stock"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "stock/restock.feature:37|An unknown product cannot be restocked": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Restock a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /restocks"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "404",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Warehouse operator"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Restock a product"
+     },
+     "sub": {
+      "route": "POST /restocks"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [
+     {
+      "code": "404",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "the stock is untouched",
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "warehouse operator"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will is a "
+      },
+      {
+       "actor": true,
+       "text": "warehouse operator"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will takes delivery of 5 mug-none"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will receives 404"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the stock is untouched"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:stock",
+       "payloads": [],
+       "sub": null,
+       "title": "stock"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "stock/restock.feature:9|Units come back to a product out of stock": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Restock a product",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /restocks"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "stockDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":\"2026-11-02\"}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "event",
+      "kind": "tile",
+      "label": {
+       "key": "family.event"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"StockReplenished\",\"payload\":{\"sku\":\"mug-red\",\"available\":5}}"
+        ],
+        "system": "bus:inventory",
+        "systemKey": "bus:inventory"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "bus:inventory",
+      "title": "inventory",
+      "type": {
+       "key": "systemType.event"
+      }
+     },
+     {
+      "family": "database",
+      "key": "db:stock.stock.updated",
+      "kind": "tile",
+      "label": "stock.updated",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":\"2026-11-02\"},\"after\":{\"sku\":\"mug-red\",\"available\":5,\"expected_back\":null}}"
+        ],
+        "system": "db:stock.stock.updated",
+        "systemKey": "db:stock.stock.updated"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Warehouse operator"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Restock a product"
+     },
+     "sub": {
+      "route": "POST /restocks"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "stockDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":\"2026-11-02\"}"
+        ],
+        "system": "db:stock.stock / db:stock.stock.created",
+        "systemKey": "db:stock.stock",
+        "systemName": "db:stock.stock.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "inventory"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Event"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"StockReplenished\",\"payload\":{\"sku\":\"mug-red\",\"available\":5}}"
+        ],
+        "system": "bus:inventory",
+        "systemKey": "bus:inventory"
+       }
+      ],
+      "state": "plain",
+      "system": "bus:inventory"
+     },
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
+      "key": "db:stock.stock.updated",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "stock.updated"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":\"2026-11-02\"},\"after\":{\"sku\":\"mug-red\",\"available\":5,\"expected_back\":null}}"
+        ],
+        "system": "db:stock.stock.updated",
+        "systemKey": "db:stock.stock.updated"
+       }
+      ],
+      "state": "plain",
+      "system": "db:stock"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "warehouse operator"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will is a "
+      },
+      {
+       "actor": true,
+       "text": "warehouse operator"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the warehouse holds no unit of mug-red, expected back on \"2026-11-02\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "stockDb",
+       "payloads": [],
+       "sub": null,
+       "title": "stockDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will takes delivery of 5 mug-red"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the stock of mug-red rises from 0 to 5, no delivery expected any more"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:stock.stock.updated",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"before\":{\"sku\":\"mug-red\",\"available\":0,\"expected_back\":\"2026-11-02\"},\"after\":{\"sku\":\"mug-red\",\"available\":5,\"expected_back\":null}}"
+         ],
+         "system": "db:stock.stock.updated",
+         "systemKey": "db:stock.stock.updated"
+        }
+       ],
+       "sub": "stock.updated",
+       "title": "stock"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces that mug-red is back in stock with 5 units"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "bus:inventory",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"type\":\"StockReplenished\",\"payload\":{\"sku\":\"mug-red\",\"available\":5}}"
+         ],
+         "system": "bus:inventory",
+         "systemKey": "bus:inventory"
+        }
+       ],
+       "sub": null,
+       "title": "inventory"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ }
+}

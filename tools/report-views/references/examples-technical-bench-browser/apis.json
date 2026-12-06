@@ -1,0 +1,104 @@
+{
+ "command": {
+  "detail": {
+   "empty": {
+    "key": "apis.noEndpoint"
+   }
+  },
+  "list": {
+   "empty": {
+    "key": "apis.noWriteEndpoint"
+   }
+  }
+ },
+ "query": {
+  "detail": {
+   "chosen": "photos:photo",
+   "description": "Read a photo",
+   "items": [
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "The page shows the photo the mock served"
+      }
+     },
+     "response": {
+      "samples": {
+       "items": [
+        {
+         "body": null,
+         "kind": "request",
+         "method": "GET",
+         "response": {
+          "key": "box.servedFile",
+          "params": {
+           "name": "fixtures/lighthouse.png",
+           "size": 73,
+           "type": "image/png"
+          }
+         },
+         "status": {
+          "code": 200,
+          "tone": "ok"
+         },
+         "url": "http://localhost:3910/api/photos/7"
+        }
+       ],
+       "kind": "samples"
+      }
+     },
+     "sample": "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":200,\"responseFile\":{\"name\":\"fixtures/lighthouse.png\",\"contentType\":\"image/png\",\"size\":73},\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\",\"sec-ch-ua\":\"\\\"Chromium\\\";v=\\\"158\\\", \\\"Not.A/Brand\\\";v=\\\"24\\\", \\\"HeadlessChrome\\\";v=\\\"158\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"Linux\\\"\"}}",
+     "title": "the photo API serves the photo \"7\" from \"fixtures/lighthouse.png\""
+    }
+   ],
+   "nature": {
+    "key": "apis.inputQuery"
+   },
+   "noMock": null,
+   "operation": "photo",
+   "route": {
+    "method": "GET",
+    "path": "/api/photos/:id"
+   }
+  },
+  "list": {
+   "nodes": [
+    {
+     "family": "partner",
+     "systems": [
+      {
+       "endpoints": [
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.mockedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "photos:photo",
+         "operation": "photo",
+         "route": {
+          "method": "GET",
+          "path": "/api/photos/:id"
+         }
+        }
+       ],
+       "view": "photos"
+      }
+     ],
+     "title": "photos",
+     "underBackend": false
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,510 @@
+{
+ "all": {
+  "all": 1,
+  "explanation": {
+   "key": "incomplete.explain.all"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "groups": [
+   {
+    "densityPercent": 0.5,
+    "domain": "ordering",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "db:audit.events",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 33,
+        "payloads": [
+         {
+          "change": {
+           "delta": 1,
+           "kind": "countChange"
+          },
+          "samples": [
+           "{\"order_id\":\"o-2\",\"event\":\"CANCELLED\"}"
+          ],
+          "system": "db:audit.events",
+          "systemKey": "db:audit.events"
+         }
+        ],
+        "peekable": true,
+        "text": "db:audit.events"
+       }
+      ],
+      "feature": "features/ordering/cancel-order.feature",
+      "key": "ordering/cancel-order.feature:31|An order awaiting stock is cancelled without asking inventory",
+      "line": 31,
+      "name": "An order awaiting stock is cancelled without asking inventory",
+      "problems": [
+       {
+        "detail": "db:audit.events",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 33,
+        "payloads": [
+         {
+          "change": {
+           "delta": 1,
+           "kind": "countChange"
+          },
+          "samples": [
+           "{\"order_id\":\"o-2\",\"event\":\"CANCELLED\"}"
+          ],
+          "system": "db:audit.events",
+          "systemKey": "db:audit.events"
+         }
+        ],
+        "peekable": true,
+        "text": "db:audit.events"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 32
+   }
+  }
+ },
+ "classicGiven": {
+  "all": 1,
+  "exampleKind": "classicGiven",
+  "explanation": {
+   "key": "incomplete.explain.classicGiven"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicGiven"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 32
+   }
+  }
+ },
+ "classicThen": {
+  "all": 1,
+  "exampleKind": "classicThen",
+  "explanation": {
+   "key": "incomplete.explain.classicThen"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicThen"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 32
+   }
+  }
+ },
+ "missedOutage": {
+  "all": 1,
+  "exampleKind": "missedOutage",
+  "explanation": {
+   "key": "incomplete.explain.missedOutage"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "missedOutage"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 32
+   }
+  }
+ },
+ "noUseCase": {
+  "all": 1,
+  "exampleKind": "noUseCase",
+  "explanation": {
+   "key": "incomplete.explain.noUseCase"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "noUseCase"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 32
+   }
+  }
+ },
+ "severalActs": {
+  "all": 1,
+  "exampleKind": "severalActs",
+  "explanation": {
+   "key": "incomplete.explain.severalActs"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "severalActs"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 32
+   }
+  }
+ },
+ "unassertedEffect": {
+  "all": 1,
+  "exampleKind": "unassertedEffect",
+  "explanation": {
+   "key": "incomplete.explain.unassertedEffect"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unassertedEffect"
+  ],
+  "groups": [
+   {
+    "densityPercent": 0.5,
+    "domain": "ordering",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "db:audit.events",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 33,
+        "payloads": [
+         {
+          "change": {
+           "delta": 1,
+           "kind": "countChange"
+          },
+          "samples": [
+           "{\"order_id\":\"o-2\",\"event\":\"CANCELLED\"}"
+          ],
+          "system": "db:audit.events",
+          "systemKey": "db:audit.events"
+         }
+        ],
+        "peekable": true,
+        "text": "db:audit.events"
+       }
+      ],
+      "feature": "features/ordering/cancel-order.feature",
+      "key": "ordering/cancel-order.feature:31|An order awaiting stock is cancelled without asking inventory",
+      "line": 31,
+      "name": "An order awaiting stock is cancelled without asking inventory",
+      "problems": [
+       {
+        "detail": "db:audit.events",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 33,
+        "payloads": [
+         {
+          "change": {
+           "delta": 1,
+           "kind": "countChange"
+          },
+          "samples": [
+           "{\"order_id\":\"o-2\",\"event\":\"CANCELLED\"}"
+          ],
+          "system": "db:audit.events",
+          "systemKey": "db:audit.events"
+         }
+        ],
+        "peekable": true,
+        "text": "db:audit.events"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 32
+   }
+  }
+ },
+ "uncalledMock": {
+  "all": 1,
+  "exampleKind": "uncalledMock",
+  "explanation": {
+   "key": "incomplete.explain.uncalledMock"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "uncalledMock"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 32
+   }
+  }
+ },
+ "undefinedStep": {
+  "all": 1,
+  "exampleKind": "undefinedStep",
+  "explanation": {
+   "key": "incomplete.explain.undefinedStep"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "undefinedStep"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 32
+   }
+  }
+ },
+ "unmockedQuery": {
+  "all": 1,
+  "exampleKind": "unmockedQuery",
+  "explanation": {
+   "key": "incomplete.explain.unmockedQuery"
+  },
+  "families": [
+   {
+    "count": 1,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unmockedQuery"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 1,
+    "total": 32
+   }
+  }
+ }
+}

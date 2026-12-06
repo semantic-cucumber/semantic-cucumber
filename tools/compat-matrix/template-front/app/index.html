@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lending desk</title>
+    <link rel="stylesheet" href="/desk.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Lending desk</h1>
+      <label>Title <input id="title" /></label>
+      <button type="button" id="lend">Lend</button>
+      <ul aria-label="Loans"></ul>
+    </main>
+    <script>
+      // A book is lent at a click, in the page alone: the cell proves the browser, not a back end.
+      document.getElementById('lend').addEventListener('click', () => {
+        const title = document.getElementById('title');
+        if (title.value.trim() === '') return;
+        const loan = document.createElement('li');
+        loan.dataset.testid = 'loan';
+        loan.innerHTML = '<span class="book"></span>';
+        loan.querySelector('.book').textContent = title.value.trim();
+        document.querySelector('ul').append(loan);
+        title.value = '';
+      });
+    </script>
+  </body>
+</html>

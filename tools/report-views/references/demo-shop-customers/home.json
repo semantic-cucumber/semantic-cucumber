@@ -1,0 +1,1056 @@
+{
+ "blind": {
+  "folded": [],
+  "head": {
+   "key": "blind.head",
+   "params": {
+    "count": 1
+   }
+  },
+  "more": null,
+  "shown": [
+   {
+    "effect": {
+     "key": "blind.externalApis.effect"
+    },
+    "fix": {
+     "key": "blind.externalApis.fix"
+    },
+    "source": "externalApis",
+    "what": {
+     "key": "blind.externalApis.what"
+    }
+   }
+  ]
+ },
+ "details": {
+  "executions": null,
+  "features": {
+   "label": {
+    "key": "home.more.features",
+    "params": {
+     "count": 6
+    }
+   },
+   "value": "6"
+  },
+  "nominal": {
+   "hint": [
+    {
+     "key": "home.more.nominalTotal",
+     "params": {
+      "total": 20
+     }
+    }
+   ],
+   "label": {
+    "key": "home.more.nominal",
+    "params": {
+     "count": 8,
+     "percent": 40
+    }
+   },
+   "nominalScenarios": 8,
+   "totalScenarios": 20
+  },
+  "passed": null,
+  "quality": {
+   "percent": 100
+  },
+  "scenarios": {
+   "label": {
+    "key": "home.more.scenarios",
+    "params": {
+     "count": 20
+    }
+   },
+   "value": "20"
+  },
+  "useCases": {
+   "label": {
+    "key": "home.more.actions",
+    "params": {
+     "count": 8
+    }
+   },
+   "value": "8"
+  }
+ },
+ "domains": {
+  "flat": false,
+  "orphans": [],
+  "rows": [
+   {
+    "cases": {
+     "percent": 66.7,
+     "text": {
+      "key": "home.domain.cases",
+      "params": {
+       "covered": 14,
+       "total": 21
+      }
+     },
+     "tier": "mid"
+    },
+    "domain": "accounts",
+    "matrix": {
+     "state": "tables",
+     "tables": [
+      {
+       "columns": [
+        {
+         "key": "case.nominal"
+        },
+        {
+         "key": "case.unauthenticated"
+        },
+        {
+         "key": "case.forbidden"
+        },
+        {
+         "key": "case.notFound"
+        },
+        {
+         "key": "case.credentialsRefused"
+        }
+       ],
+       "head": {
+        "key": "home.matrix.useCase"
+       },
+       "rows": [
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": null,
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Add a delivery address"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": null,
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Choose the default address"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": null,
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Create an account"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": null,
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Delete my account"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": null,
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Read a customer's account"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "hint": null,
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Read a customer's default address"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": null,
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Read my account"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "state": "covered"
+          }
+         ],
+         "name": "Sign in"
+        }
+       ]
+      }
+     ]
+    },
+    "routes": {
+     "choices": [
+      "customers"
+     ],
+     "hint": [
+      {
+       "key": "home.domain.noTag"
+      },
+      {
+       "key": "home.domain.suggestedTags",
+       "params": {
+        "tags": "customers"
+       }
+      },
+      {
+       "key": "home.domain.declareTags"
+      },
+      "\"domainTags\": { \"accounts\": [\"customers\"] }"
+     ],
+     "state": "noTag"
+    }
+   }
+  ]
+ },
+ "explanations": {
+  "cases": {
+   "definition": [
+    {
+     "key": "home.exp.cases",
+     "params": {
+      "detail": {
+       "key": "home.exp.casesDetail",
+       "params": {
+        "covered": 14,
+        "total": 21
+       }
+      }
+     }
+    },
+    {
+     "key": "home.exp.casesProven"
+    }
+   ],
+   "reading": {
+    "key": "home.plane.readCases"
+   }
+  },
+  "plane": {
+   "outside": [
+    {
+     "domains": [
+      "accounts"
+     ],
+     "reason": "withoutRoute"
+    }
+   ],
+   "points": [],
+   "project": {
+    "breadth": 100,
+    "cases": {
+     "covered": 14,
+     "total": 21
+    },
+    "depth": 66.7,
+    "detail": {
+     "cases": {
+      "key": "home.stat.casesFraction",
+      "params": {
+       "covered": 14,
+       "total": 21
+      }
+     },
+     "routes": {
+      "key": "home.stat.routesFraction",
+      "params": {
+       "covered": 8,
+       "total": 8
+      }
+     }
+    },
+    "routes": {
+     "covered": 8,
+     "total": 8
+    }
+   },
+   "routesOutsideDomains": {
+    "key": "home.plane.routesOutsideDomains",
+    "params": {
+     "count": 8
+    }
+   }
+  },
+  "quality": {
+   "byDomain": [
+    {
+     "domain": "accounts",
+     "percent": 100,
+     "tier": "high"
+    }
+   ],
+   "definition": [
+    {
+     "key": "home.exp.quality"
+    }
+   ]
+  },
+  "routes": {
+   "definition": [
+    {
+     "key": "home.exp.routes",
+     "params": {
+      "detail": {
+       "key": "home.exp.routesDetail",
+       "params": {
+        "covered": 8,
+        "total": 8
+       }
+      }
+     }
+    }
+   ],
+   "reading": {
+    "key": "home.plane.readRoutes"
+   }
+  },
+  "semantic": {
+   "definition": {
+    "key": "home.exp.complete"
+   },
+   "toMigrate": null
+  }
+ },
+ "header": {
+  "gauges": [
+   {
+    "fraction": {
+     "key": "home.stat.casesFraction",
+     "params": {
+      "covered": 14,
+      "total": 21
+     }
+    },
+    "gap": [],
+    "kind": "cases",
+    "percent": 66.7,
+    "tier": "mid"
+   },
+   {
+    "fraction": {
+     "key": "home.stat.routesFraction",
+     "params": {
+      "covered": 8,
+      "total": 8
+     }
+    },
+    "gap": [],
+    "kind": "routes",
+    "percent": 100,
+    "tier": "high"
+   },
+   {
+    "barPercent": 100,
+    "incomplete": {
+     "key": "home.stat.incomplete",
+     "params": {
+      "count": 0
+     }
+    },
+    "kind": "semantic",
+    "semantic": 20,
+    "tier": "high",
+    "total": 20
+   },
+   {
+    "kind": "lastRun",
+    "run": {
+     "failing": false,
+     "opens": {
+      "go": null,
+      "href": "#homeMatrixSec"
+     },
+     "passed": 20,
+     "stacks": 2,
+     "statuses": [
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.passedEverywhere",
+        "params": {
+         "count": 20
+        }
+       }
+      },
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.failed",
+        "params": {
+         "count": 0
+        }
+       }
+      }
+     ],
+     "total": 20
+    }
+   }
+  ],
+  "stacksBanner": {
+   "divergent": null,
+   "migrating": false,
+   "stacks": [
+    "mysql + kafka",
+    "postgres + rabbit"
+   ],
+   "title": {
+    "key": "home.banner.portability",
+    "params": {
+     "count": 2
+    }
+   }
+  },
+  "title": {
+   "project": "@demo-shop/customers",
+   "scope": []
+  }
+ },
+ "migration": null,
+ "questions": [
+  {
+   "detail": {
+    "key": "case.forbidden"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.forbidden",
+     "params": {
+      "action": "Choose the default address"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "case.notFound"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.notFound",
+     "params": {
+      "action": "Read a customer's account"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "case.unauthenticated"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.unauthenticated",
+     "params": {
+      "action": "Add a delivery address"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "case.unauthenticated"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.unauthenticated",
+     "params": {
+      "action": "Read a customer's default address"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "case.notFound"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.notFound",
+     "params": {
+      "action": "Choose the default address"
+     }
+    }
+   ]
+  }
+ ],
+ "stackMatrix": {
+  "rows": [
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/account-details.feature:11|A customer reads the account details",
+    "name": "A customer reads the account details"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/account-details.feature:16|A customer who is not signed in cannot read the account details",
+    "name": "A customer who is not signed in cannot read the account details"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/account-details.feature:21|The first delivery address becomes the default one",
+    "name": "The first delivery address becomes the default one"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/account-details.feature:26|An address with an invalid postal code is refused",
+    "name": "An address with an invalid postal code is refused"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/account-details.feature:31|A customer chooses another default address",
+    "name": "A customer chooses another default address"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/delete-account.feature:12|A customer deletes the account",
+    "name": "A customer deletes the account"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/delete-account.feature:18|A visitor cannot delete an account",
+    "name": "A visitor cannot delete an account"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/delivery-address.feature:11|A service allowed to read addresses gets the default address",
+    "name": "A service allowed to read addresses gets the default address"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/delivery-address.feature:18|A customer without a default address has none to give",
+    "name": "A customer without a default address has none to give"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/delivery-address.feature:23|A service not allowed to read addresses is refused",
+    "name": "A service not allowed to read addresses is refused"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/sign-in.feature:11|A customer signs in with the right password",
+    "name": "A customer signs in with the right password"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/sign-in.feature:16|A wrong password is refused",
+    "name": "A wrong password is refused"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/sign-in.feature:20|A locked account refuses even the right password",
+    "name": "A locked account refuses even the right password"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/sign-in.feature:26|A deleted account cannot sign in",
+    "name": "A deleted account cannot sign in"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/sign-up.feature:8|A visitor creates an account",
+    "name": "A visitor creates an account"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/sign-up.feature:14|An e-mail already used is refused",
+    "name": "An e-mail already used is refused"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/sign-up.feature:22|An e-mail that is not one is refused",
+    "name": "An e-mail that is not one is refused"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/sign-up.feature:27|A password that is too short is refused",
+    "name": "A password that is too short is refused"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/support-access.feature:12|Support reads the account of a customer",
+    "name": "Support reads the account of a customer"
+   },
+   {
+    "cells": [
+     {
+      "stack": "mysql + kafka",
+      "status": "passed"
+     },
+     {
+      "stack": "postgres + rabbit",
+      "status": "passed"
+     }
+    ],
+    "diverges": false,
+    "key": "accounts/support-access.feature:18|A customer cannot read the account of another customer",
+    "name": "A customer cannot read the account of another customer"
+   }
+  ],
+  "stacks": [
+   {
+    "cases": {
+     "key": "home.matrix.cases",
+     "params": {
+      "covered": 14,
+      "total": 21
+     }
+    },
+    "stack": "mysql + kafka"
+   },
+   {
+    "cases": {
+     "key": "home.matrix.cases",
+     "params": {
+      "covered": 14,
+      "total": 21
+     }
+    },
+    "stack": "postgres + rabbit"
+   }
+  ],
+  "sub": {
+   "key": "home.matrix.sub",
+   "params": {
+    "reference": "mysql + kafka"
+   }
+  }
+ },
+ "tracks": {
+  "count": {
+   "key": "cta.count",
+   "params": {
+    "count": 3
+   }
+  },
+  "folded": [],
+  "more": null,
+  "none": null,
+  "shown": [
+   {
+    "defect": false,
+    "kind": "cases",
+    "n": 7,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.cases.sentence",
+     "params": {
+      "count": 7
+     }
+    },
+    "sheet": "cases",
+    "unit": {
+     "key": "guide.cases.unit",
+     "params": {
+      "count": 7
+     }
+    },
+    "verb": {
+     "key": "cta.cases.verb"
+    }
+   },
+   {
+    "defect": false,
+    "kind": "holes",
+    "n": 2,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.holes.sentence",
+     "params": {
+      "count": 2
+     }
+    },
+    "sheet": "holes",
+    "unit": {
+     "key": "guide.holes.unit",
+     "params": {
+      "count": 2
+     }
+    },
+    "verb": {
+     "key": "cta.holes.verb"
+    }
+   },
+   {
+    "defect": false,
+    "kind": "shallow",
+    "n": 1,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.shallow.sentence",
+     "params": {
+      "count": 1
+     }
+    },
+    "sheet": "shallow",
+    "unit": {
+     "key": "guide.shallow.unit",
+     "params": {
+      "count": 1
+     }
+    },
+    "verb": {
+     "key": "cta.shallow.verb"
+    }
+   }
+  ]
+ },
+ "uncovered": {
+  "misnamedKeys": [],
+  "state": "none"
+ },
+ "ways": null
+}

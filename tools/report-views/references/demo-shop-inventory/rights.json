@@ -1,0 +1,294 @@
+{
+ "blind": false,
+ "details": [
+  {
+   "actor": "internal service",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Release the stock of an order",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Reserve the stock of an order",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Restock a product",
+       "glyph": "🔒",
+       "mark": "forbidden"
+      }
+     ],
+     "count": 3,
+     "label": "Stock"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Internal service"
+    }
+   }
+  },
+  {
+   "actor": "visitor",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Read the stock of products",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 1,
+     "label": "Stock"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Visitor"
+    }
+   }
+  },
+  {
+   "actor": "warehouse operator",
+   "domains": [
+    {
+     "actions": [
+      {
+       "action": "Restock a product",
+       "glyph": "✓",
+       "mark": "allowed"
+      }
+     ],
+     "count": 1,
+     "label": "Stock"
+    }
+   ],
+   "title": {
+    "key": "rights.actionsByDomain",
+    "params": {
+     "actor": "Warehouse operator"
+    }
+   }
+  }
+ ],
+ "grids": [
+  {
+   "actors": [
+    {
+     "actor": "warehouse operator",
+     "name": "Warehouse operator"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Stock",
+     "rows": [
+      {
+       "action": "Restock a product",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "warehouse operator",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.human"
+   },
+   "kind": "human"
+  },
+  {
+   "actors": [
+    {
+     "actor": "visitor",
+     "name": "Visitor"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Stock",
+     "rows": [
+      {
+       "action": "Read the stock of products",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "visitor",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.anonymous"
+   },
+   "kind": "anonymous"
+  },
+  {
+   "actors": [
+    {
+     "actor": "internal service",
+     "name": "Internal service"
+    }
+   ],
+   "domains": [
+    {
+     "label": "Stock",
+     "rows": [
+      {
+       "action": "Release the stock of an order",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "internal service",
+          {
+           "key": "grant.allowed"
+          },
+          {
+           "key": "rights.refusedElsewhere.bare",
+           "params": {
+            "code": "401"
+           }
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Reserve the stock of an order",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "internal service",
+          {
+           "key": "grant.allowed"
+          },
+          {
+           "key": "rights.refusedElsewhere.bare",
+           "params": {
+            "code": "401"
+           }
+          }
+         ],
+         "tone": "allowed"
+        }
+       ]
+      },
+      {
+       "action": "Restock a product",
+       "cells": [
+        {
+         "glyph": "🔒",
+         "mark": "forbidden",
+         "title": [
+          "internal service",
+          {
+           "key": "grant.forbidden"
+          },
+          {
+           "key": "rights.cause.role"
+          }
+         ],
+         "tone": "refused"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "heading": {
+    "key": "rights.group.service"
+   },
+   "kind": "service"
+  }
+ ],
+ "segments": [
+  {
+   "cards": [
+    {
+     "actor": "visitor",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 1
+      }
+     },
+     "name": "Visitor",
+     "nature": {
+      "key": "actorKind.anonymous"
+     }
+    },
+    {
+     "actor": "warehouse operator",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 1
+      }
+     },
+     "name": "Warehouse operator",
+     "nature": {
+      "key": "actorKind.human"
+     }
+    }
+   ],
+   "icon": "person",
+   "label": {
+    "key": "explore.segment.people"
+   },
+   "segment": "human"
+  },
+  {
+   "cards": [
+    {
+     "actor": "internal service",
+     "count": {
+      "key": "common.actions",
+      "params": {
+       "count": 3
+      }
+     },
+     "name": "Internal service",
+     "nature": {
+      "key": "actorKind.service"
+     }
+    }
+   ],
+   "icon": "machine",
+   "label": {
+    "key": "rights.segment.system"
+   },
+   "segment": "system"
+  }
+ ]
+}

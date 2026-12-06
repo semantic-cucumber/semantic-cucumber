@@ -1,0 +1,1010 @@
+{
+ "all": {
+  "all": 6,
+  "explanation": {
+   "key": "incomplete.explain.all"
+  },
+  "families": [
+   {
+    "count": 6,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 6,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "groups": [
+   {
+    "densityPercent": 5.2,
+    "domain": "cart",
+    "problems": 5,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "dom:layout::toasts",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 40,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "description": "The toaster",
+          "samples": [
+           "{\"status\":\"success\",\"text\":\"Order placed\"}"
+          ],
+          "system": "dom:layout::toasts",
+          "systemKey": "dom:layout::toasts"
+         }
+        ],
+        "peekable": true,
+        "text": "dom:layout::toasts"
+       },
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 40,
+        "payloads": [],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ],
+      "feature": "features/cart/gift.feature",
+      "key": "cart/gift.feature:37|An order without gift wrapping says nothing of it",
+      "line": 37,
+      "name": "An order without gift wrapping says nothing of it",
+      "problems": [
+       {
+        "detail": "dom:layout::toasts",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 40,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "description": "The toaster",
+          "samples": [
+           "{\"status\":\"success\",\"text\":\"Order placed\"}"
+          ],
+          "system": "dom:layout::toasts",
+          "systemKey": "dom:layout::toasts"
+         }
+        ],
+        "peekable": true,
+        "text": "dom:layout::toasts"
+       },
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 40,
+        "payloads": [],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 32,
+        "payloads": [],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ],
+      "feature": "features/cart/cart.feature",
+      "key": "cart/cart.feature:30|Removing the last line empties the cart",
+      "line": 30,
+      "name": "Removing the last line empties the cart",
+      "problems": [
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 32,
+        "payloads": [],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 15,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "keptNow"
+          },
+          "samples": [
+           "{\"sku\":\"desk-lamp\",\"name\":\"Desk lamp\",\"price\":2400,\"quantity\":2,\"image\":\"/assets/products/desk-lamp.webp\"}"
+          ],
+          "system": "storage:shop.cart",
+          "systemKey": "storage:shop.cart"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ],
+      "feature": "features/cart/later.feature",
+      "key": "cart/later.feature:10|A line set aside for later leaves the total",
+      "line": 10,
+      "name": "A line set aside for later leaves the total",
+      "problems": [
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 15,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "keptNow"
+          },
+          "samples": [
+           "{\"sku\":\"desk-lamp\",\"name\":\"Desk lamp\",\"price\":2400,\"quantity\":2,\"image\":\"/assets/products/desk-lamp.webp\"}"
+          ],
+          "system": "storage:shop.cart",
+          "systemKey": "storage:shop.cart"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:shop.savedForLater",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 24,
+        "payloads": [],
+        "peekable": true,
+        "text": "storage:shop.savedForLater"
+       }
+      ],
+      "feature": "features/cart/later.feature",
+      "key": "cart/later.feature:21|A line put back counts in the total again",
+      "line": 21,
+      "name": "A line put back counts in the total again",
+      "problems": [
+       {
+        "detail": "storage:shop.savedForLater",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 24,
+        "payloads": [],
+        "peekable": true,
+        "text": "storage:shop.savedForLater"
+       }
+      ]
+     }
+    ],
+    "scenarios": 4
+   },
+   {
+    "densityPercent": 0.4,
+    "domain": "catalog",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 29,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "keptNow"
+          },
+          "samples": [
+           "{\"sku\":\"desk-lamp\",\"name\":\"Desk lamp\",\"price\":2400,\"image\":\"/assets/products/desk-lamp.webp\",\"quantity\":1}"
+          ],
+          "system": "storage:shop.cart",
+          "systemKey": "storage:shop.cart"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ],
+      "feature": "features/catalog/product.feature",
+      "key": "catalog/product.feature:27|Adding a product shows a toast that then goes away",
+      "line": 27,
+      "name": "Adding a product shows a toast that then goes away",
+      "problems": [
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 29,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "keptNow"
+          },
+          "samples": [
+           "{\"sku\":\"desk-lamp\",\"name\":\"Desk lamp\",\"price\":2400,\"image\":\"/assets/products/desk-lamp.webp\",\"quantity\":1}"
+          ],
+          "system": "storage:shop.cart",
+          "systemKey": "storage:shop.cart"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   },
+   {
+    "densityPercent": 0.7,
+    "domain": "orders",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "orders → hideOrder",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 22,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"url\":\"http://localhost:4320/orders/o-1001/hide\",\"method\":\"POST\",\"bodyText\":\"\",\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/orders\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"calledUrl\":\"http://localhost:4320/api/orders/orders/o-1001/hide\"}"
+          ],
+          "system": "orders → hideOrder",
+          "systemKey": "orders",
+          "systemName": "orders:hideOrder"
+         }
+        ],
+        "peekable": true,
+        "text": "orders → hideOrder"
+       }
+      ],
+      "feature": "features/orders/history.feature",
+      "key": "orders/history.feature:20|Hiding an order removes it from the history",
+      "line": 20,
+      "name": "Hiding an order removes it from the history",
+      "problems": [
+       {
+        "detail": "orders → hideOrder",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 22,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"url\":\"http://localhost:4320/orders/o-1001/hide\",\"method\":\"POST\",\"bodyText\":\"\",\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/orders\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"calledUrl\":\"http://localhost:4320/api/orders/orders/o-1001/hide\"}"
+          ],
+          "system": "orders → hideOrder",
+          "systemKey": "orders",
+          "systemName": "orders:hideOrder"
+         }
+        ],
+        "peekable": true,
+        "text": "orders → hideOrder"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 6,
+    "total": 115
+   }
+  }
+ },
+ "classicGiven": {
+  "all": 6,
+  "exampleKind": "classicGiven",
+  "explanation": {
+   "key": "incomplete.explain.classicGiven"
+  },
+  "families": [
+   {
+    "count": 6,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 6,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicGiven"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 6,
+    "total": 115
+   }
+  }
+ },
+ "classicThen": {
+  "all": 6,
+  "exampleKind": "classicThen",
+  "explanation": {
+   "key": "incomplete.explain.classicThen"
+  },
+  "families": [
+   {
+    "count": 6,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 6,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "classicThen"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 6,
+    "total": 115
+   }
+  }
+ },
+ "missedOutage": {
+  "all": 6,
+  "exampleKind": "missedOutage",
+  "explanation": {
+   "key": "incomplete.explain.missedOutage"
+  },
+  "families": [
+   {
+    "count": 6,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 6,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "missedOutage"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 6,
+    "total": 115
+   }
+  }
+ },
+ "noUseCase": {
+  "all": 6,
+  "exampleKind": "noUseCase",
+  "explanation": {
+   "key": "incomplete.explain.noUseCase"
+  },
+  "families": [
+   {
+    "count": 6,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 6,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "noUseCase"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 6,
+    "total": 115
+   }
+  }
+ },
+ "severalActs": {
+  "all": 6,
+  "exampleKind": "severalActs",
+  "explanation": {
+   "key": "incomplete.explain.severalActs"
+  },
+  "families": [
+   {
+    "count": 6,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 6,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "severalActs"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 6,
+    "total": 115
+   }
+  }
+ },
+ "unassertedEffect": {
+  "all": 6,
+  "exampleKind": "unassertedEffect",
+  "explanation": {
+   "key": "incomplete.explain.unassertedEffect"
+  },
+  "families": [
+   {
+    "count": 6,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 6,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unassertedEffect"
+  ],
+  "groups": [
+   {
+    "densityPercent": 5.2,
+    "domain": "cart",
+    "problems": 5,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "dom:layout::toasts",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 40,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "description": "The toaster",
+          "samples": [
+           "{\"status\":\"success\",\"text\":\"Order placed\"}"
+          ],
+          "system": "dom:layout::toasts",
+          "systemKey": "dom:layout::toasts"
+         }
+        ],
+        "peekable": true,
+        "text": "dom:layout::toasts"
+       },
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 40,
+        "payloads": [],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ],
+      "feature": "features/cart/gift.feature",
+      "key": "cart/gift.feature:37|An order without gift wrapping says nothing of it",
+      "line": 37,
+      "name": "An order without gift wrapping says nothing of it",
+      "problems": [
+       {
+        "detail": "dom:layout::toasts",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 40,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "description": "The toaster",
+          "samples": [
+           "{\"status\":\"success\",\"text\":\"Order placed\"}"
+          ],
+          "system": "dom:layout::toasts",
+          "systemKey": "dom:layout::toasts"
+         }
+        ],
+        "peekable": true,
+        "text": "dom:layout::toasts"
+       },
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 40,
+        "payloads": [],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 32,
+        "payloads": [],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ],
+      "feature": "features/cart/cart.feature",
+      "key": "cart/cart.feature:30|Removing the last line empties the cart",
+      "line": 30,
+      "name": "Removing the last line empties the cart",
+      "problems": [
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 32,
+        "payloads": [],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 15,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "keptNow"
+          },
+          "samples": [
+           "{\"sku\":\"desk-lamp\",\"name\":\"Desk lamp\",\"price\":2400,\"quantity\":2,\"image\":\"/assets/products/desk-lamp.webp\"}"
+          ],
+          "system": "storage:shop.cart",
+          "systemKey": "storage:shop.cart"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ],
+      "feature": "features/cart/later.feature",
+      "key": "cart/later.feature:10|A line set aside for later leaves the total",
+      "line": 10,
+      "name": "A line set aside for later leaves the total",
+      "problems": [
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 15,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "keptNow"
+          },
+          "samples": [
+           "{\"sku\":\"desk-lamp\",\"name\":\"Desk lamp\",\"price\":2400,\"quantity\":2,\"image\":\"/assets/products/desk-lamp.webp\"}"
+          ],
+          "system": "storage:shop.cart",
+          "systemKey": "storage:shop.cart"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:shop.savedForLater",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 24,
+        "payloads": [],
+        "peekable": true,
+        "text": "storage:shop.savedForLater"
+       }
+      ],
+      "feature": "features/cart/later.feature",
+      "key": "cart/later.feature:21|A line put back counts in the total again",
+      "line": 21,
+      "name": "A line put back counts in the total again",
+      "problems": [
+       {
+        "detail": "storage:shop.savedForLater",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 24,
+        "payloads": [],
+        "peekable": true,
+        "text": "storage:shop.savedForLater"
+       }
+      ]
+     }
+    ],
+    "scenarios": 4
+   },
+   {
+    "densityPercent": 0.4,
+    "domain": "catalog",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 29,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "keptNow"
+          },
+          "samples": [
+           "{\"sku\":\"desk-lamp\",\"name\":\"Desk lamp\",\"price\":2400,\"image\":\"/assets/products/desk-lamp.webp\",\"quantity\":1}"
+          ],
+          "system": "storage:shop.cart",
+          "systemKey": "storage:shop.cart"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ],
+      "feature": "features/catalog/product.feature",
+      "key": "catalog/product.feature:27|Adding a product shows a toast that then goes away",
+      "line": 27,
+      "name": "Adding a product shows a toast that then goes away",
+      "problems": [
+       {
+        "detail": "storage:shop.cart",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 29,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "keptNow"
+          },
+          "samples": [
+           "{\"sku\":\"desk-lamp\",\"name\":\"Desk lamp\",\"price\":2400,\"image\":\"/assets/products/desk-lamp.webp\",\"quantity\":1}"
+          ],
+          "system": "storage:shop.cart",
+          "systemKey": "storage:shop.cart"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:shop.cart"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   },
+   {
+    "densityPercent": 0.7,
+    "domain": "orders",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "orders → hideOrder",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 22,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"url\":\"http://localhost:4320/orders/o-1001/hide\",\"method\":\"POST\",\"bodyText\":\"\",\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/orders\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"calledUrl\":\"http://localhost:4320/api/orders/orders/o-1001/hide\"}"
+          ],
+          "system": "orders → hideOrder",
+          "systemKey": "orders",
+          "systemName": "orders:hideOrder"
+         }
+        ],
+        "peekable": true,
+        "text": "orders → hideOrder"
+       }
+      ],
+      "feature": "features/orders/history.feature",
+      "key": "orders/history.feature:20|Hiding an order removes it from the history",
+      "line": 20,
+      "name": "Hiding an order removes it from the history",
+      "problems": [
+       {
+        "detail": "orders → hideOrder",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 22,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"url\":\"http://localhost:4320/orders/o-1001/hide\",\"method\":\"POST\",\"bodyText\":\"\",\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/orders\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"calledUrl\":\"http://localhost:4320/api/orders/orders/o-1001/hide\"}"
+          ],
+          "system": "orders → hideOrder",
+          "systemKey": "orders",
+          "systemName": "orders:hideOrder"
+         }
+        ],
+        "peekable": true,
+        "text": "orders → hideOrder"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   }
+  ],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 6,
+    "total": 115
+   }
+  }
+ },
+ "uncalledMock": {
+  "all": 6,
+  "exampleKind": "uncalledMock",
+  "explanation": {
+   "key": "incomplete.explain.uncalledMock"
+  },
+  "families": [
+   {
+    "count": 6,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 6,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "uncalledMock"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 6,
+    "total": 115
+   }
+  }
+ },
+ "undefinedStep": {
+  "all": 6,
+  "exampleKind": "undefinedStep",
+  "explanation": {
+   "key": "incomplete.explain.undefinedStep"
+  },
+  "families": [
+   {
+    "count": 6,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 6,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "undefinedStep"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 6,
+    "total": 115
+   }
+  }
+ },
+ "unmockedQuery": {
+  "all": 6,
+  "exampleKind": "unmockedQuery",
+  "explanation": {
+   "key": "incomplete.explain.unmockedQuery"
+  },
+  "families": [
+   {
+    "count": 6,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 6,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "unmockedQuery"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 6,
+    "total": 115
+   }
+  }
+ }
+}

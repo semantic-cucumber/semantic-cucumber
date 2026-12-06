@@ -1,0 +1,651 @@
+{
+ "blind": null,
+ "details": {
+  "executions": null,
+  "features": {
+   "label": {
+    "key": "home.more.features",
+    "params": {
+     "count": 3
+    }
+   },
+   "value": "3"
+  },
+  "nominal": {
+   "hint": [
+    {
+     "key": "home.more.nominalTotal",
+     "params": {
+      "total": 19
+     }
+    }
+   ],
+   "label": {
+    "key": "home.more.nominal",
+    "params": {
+     "count": 9,
+     "percent": 47.4
+    }
+   },
+   "nominalScenarios": 9,
+   "totalScenarios": 19
+  },
+  "passed": null,
+  "quality": {
+   "percent": 99.5
+  },
+  "scenarios": {
+   "label": {
+    "key": "home.more.scenarios",
+    "params": {
+     "count": 19
+    }
+   },
+   "value": "19"
+  },
+  "useCases": {
+   "label": {
+    "key": "home.more.actions",
+    "params": {
+     "count": 8
+    }
+   },
+   "value": "8"
+  }
+ },
+ "domains": {
+  "flat": false,
+  "orphans": [],
+  "rows": [
+   {
+    "cases": {
+     "percent": 52,
+     "text": {
+      "key": "home.domain.cases",
+      "params": {
+       "covered": 13,
+       "total": 25
+      }
+     },
+     "tier": "mid"
+    },
+    "domain": "catalog",
+    "matrix": {
+     "state": "tables",
+     "tables": [
+      {
+       "columns": [
+        {
+         "key": "case.nominal"
+        },
+        {
+         "key": "case.unauthenticated"
+        },
+        {
+         "key": "case.forbidden"
+        },
+        {
+         "key": "case.notFound"
+        }
+       ],
+       "head": {
+        "key": "home.matrix.useCase"
+       },
+       "rows": [
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "state": "uncovered"
+          }
+         ],
+         "name": "Browse a category"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          }
+         ],
+         "name": "Change the price of a product"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Create a product"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "state": "uncovered"
+          }
+         ],
+         "name": "Put a product on sale"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "state": "covered"
+          }
+         ],
+         "name": "Read a product"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "state": "covered"
+          }
+         ],
+         "name": "Read the reviews of a product"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          }
+         ],
+         "name": "Review a product"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "state": "uncovered"
+          }
+         ],
+         "name": "Withdraw a product from sale"
+        }
+       ]
+      }
+     ]
+    },
+    "routes": {
+     "full": true,
+     "state": "measured",
+     "text": {
+      "key": "home.domain.routes",
+      "params": {
+       "covered": 8,
+       "total": 8
+      }
+     }
+    }
+   }
+  ]
+ },
+ "explanations": {
+  "cases": {
+   "definition": [
+    {
+     "key": "home.exp.cases",
+     "params": {
+      "detail": {
+       "key": "home.exp.casesDetail",
+       "params": {
+        "covered": 13,
+        "total": 25
+       }
+      }
+     }
+    },
+    {
+     "key": "home.exp.casesProven"
+    }
+   ],
+   "reading": {
+    "key": "home.plane.readCases"
+   }
+  },
+  "plane": {
+   "outside": [],
+   "points": [
+    {
+     "breadth": 100,
+     "cases": {
+      "covered": 13,
+      "total": 25
+     },
+     "depth": 52,
+     "detail": {
+      "cases": {
+       "key": "home.stat.casesFraction",
+       "params": {
+        "covered": 13,
+        "total": 25
+       }
+      },
+      "routes": {
+       "key": "home.stat.routesFraction",
+       "params": {
+        "covered": 8,
+        "total": 8
+       }
+      }
+     },
+     "domain": "catalog",
+     "routes": {
+      "covered": 8,
+      "total": 8
+     }
+    }
+   ],
+   "project": {
+    "breadth": 100,
+    "cases": {
+     "covered": 13,
+     "total": 25
+    },
+    "depth": 52,
+    "detail": {
+     "cases": {
+      "key": "home.stat.casesFraction",
+      "params": {
+       "covered": 13,
+       "total": 25
+      }
+     },
+     "routes": {
+      "key": "home.stat.routesFraction",
+      "params": {
+       "covered": 8,
+       "total": 8
+      }
+     }
+    },
+    "routes": {
+     "covered": 8,
+     "total": 8
+    }
+   },
+   "routesOutsideDomains": null
+  },
+  "quality": {
+   "byDomain": [
+    {
+     "domain": "catalog",
+     "percent": 99.5,
+     "tier": "high"
+    }
+   ],
+   "definition": [
+    {
+     "key": "home.exp.quality"
+    }
+   ]
+  },
+  "routes": {
+   "definition": [
+    {
+     "key": "home.exp.routes",
+     "params": {
+      "detail": {
+       "key": "home.exp.routesDetail",
+       "params": {
+        "covered": 8,
+        "total": 8
+       }
+      }
+     }
+    }
+   ],
+   "reading": {
+    "key": "home.plane.readRoutes"
+   }
+  },
+  "semantic": {
+   "definition": {
+    "key": "home.exp.complete"
+   },
+   "toMigrate": null
+  }
+ },
+ "header": {
+  "gauges": [
+   {
+    "fraction": {
+     "key": "home.stat.casesFraction",
+     "params": {
+      "covered": 13,
+      "total": 25
+     }
+    },
+    "gap": [],
+    "kind": "cases",
+    "percent": 52,
+    "tier": "mid"
+   },
+   {
+    "fraction": {
+     "key": "home.stat.routesFraction",
+     "params": {
+      "covered": 8,
+      "total": 8
+     }
+    },
+    "gap": [],
+    "kind": "routes",
+    "percent": 100,
+    "tier": "high"
+   },
+   {
+    "barPercent": 100,
+    "incomplete": {
+     "key": "home.stat.incomplete",
+     "params": {
+      "count": 0
+     }
+    },
+    "kind": "semantic",
+    "semantic": 19,
+    "tier": "high",
+    "total": 19
+   },
+   {
+    "kind": "lastRun",
+    "run": {
+     "failing": false,
+     "opens": null,
+     "passed": 19,
+     "statuses": [
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.passed",
+        "params": {
+         "count": 19
+        }
+       }
+      },
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.failed",
+        "params": {
+         "count": 0
+        }
+       }
+      }
+     ],
+     "total": 19
+    }
+   }
+  ],
+  "stacksBanner": null,
+  "title": {
+   "project": "@demo-shop/catalog",
+   "scope": [
+    {
+     "key": "home.stack",
+     "params": {
+      "stack": "kafka"
+     }
+    }
+   ]
+  }
+ },
+ "migration": null,
+ "questions": [
+  {
+   "detail": {
+    "key": "case.forbidden"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.forbidden",
+     "params": {
+      "action": "Create a product"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "case.forbidden"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.forbidden",
+     "params": {
+      "action": "Put a product on sale"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "case.notFound"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.notFound",
+     "params": {
+      "action": "Browse a category"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "case.notFound"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.notFound",
+     "params": {
+      "action": "Change the price of a product"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "case.unauthenticated"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.unauthenticated",
+     "params": {
+      "action": "Withdraw a product from sale"
+     }
+    }
+   ]
+  }
+ ],
+ "stackMatrix": null,
+ "tracks": {
+  "count": {
+   "key": "cta.count",
+   "params": {
+    "count": 3
+   }
+  },
+  "folded": [],
+  "more": null,
+  "none": null,
+  "shown": [
+   {
+    "defect": false,
+    "kind": "cases",
+    "n": 12,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.cases.sentence",
+     "params": {
+      "count": 12
+     }
+    },
+    "sheet": "cases",
+    "unit": {
+     "key": "guide.cases.unit",
+     "params": {
+      "count": 12
+     }
+    },
+    "verb": {
+     "key": "cta.cases.verb"
+    }
+   },
+   {
+    "defect": false,
+    "kind": "holes",
+    "n": 1,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.holes.sentence",
+     "params": {
+      "count": 1
+     }
+    },
+    "sheet": "holes",
+    "unit": {
+     "key": "guide.holes.unit",
+     "params": {
+      "count": 1
+     }
+    },
+    "verb": {
+     "key": "cta.holes.verb"
+    }
+   },
+   {
+    "defect": false,
+    "kind": "shallow",
+    "n": 3,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.shallow.sentence",
+     "params": {
+      "count": 3
+     }
+    },
+    "sheet": "shallow",
+    "unit": {
+     "key": "guide.shallow.unit",
+     "params": {
+      "count": 3
+     }
+    },
+    "verb": {
+     "key": "cta.shallow.verb"
+    }
+   }
+  ]
+ },
+ "uncovered": {
+  "misnamedKeys": [],
+  "state": "none"
+ },
+ "ways": null
+}

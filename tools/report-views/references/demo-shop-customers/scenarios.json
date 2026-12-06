@@ -1,0 +1,6837 @@
+{
+ "accounts/account-details.feature:11|A customer reads the account details": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read my account",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /customers/me"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read my account"
+     },
+     "sub": {
+      "route": "GET /customers/me"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice reads the account details"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is shown the name \"Alice\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/account-details.feature:16|A customer who is not signed in cannot read the account details": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read my account",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /customers/me"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read my account"
+     },
+     "sub": {
+      "route": "GET /customers/me"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "401",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is not signed in"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice reads the account details"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 401"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/account-details.feature:21|The first delivery address becomes the default one": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Add a delivery address",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /customers/me/addresses"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "201",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "database",
+      "key": "db:customers.addresses.created",
+      "kind": "tile",
+      "label": "addresses.created",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"<uuid>\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+        ],
+        "system": "db:customers.addresses.created",
+        "systemKey": "db:customers.addresses.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Add a delivery address"
+     },
+     "sub": {
+      "route": "POST /customers/me/addresses"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "201",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "key": "db:customers.addresses.created",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "addresses.created"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"<uuid>\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+        ],
+        "system": "db:customers.addresses.created",
+        "systemKey": "db:customers.addresses.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice adds the delivery address \"1 rue de la Paix\", \"75002\" \"Paris\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 201"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the address \"1 rue de la Paix\" in \"Paris\" is recorded as the default one of Alice"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:customers.addresses.created",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"id\":\"<uuid>\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+         ],
+         "system": "db:customers.addresses.created",
+         "systemKey": "db:customers.addresses.created"
+        }
+       ],
+       "sub": "addresses.created",
+       "title": "customers"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/account-details.feature:26|An address with an invalid postal code is refused": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Add a delivery address",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /customers/me/addresses"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no address is recorded",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:customers"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Add a delivery address"
+     },
+     "sub": {
+      "route": "POST /customers/me/addresses"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "400",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no address is recorded",
+      "system": "db:customers"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice adds the delivery address \"1 rue de la Paix\", \"7500\" \"Paris\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 400"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no address is recorded"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:customers",
+       "payloads": [],
+       "sub": null,
+       "title": "customers"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/account-details.feature:31|A customer chooses another default address": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Choose the default address",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /customers/me/addresses/a-work/default"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       },
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}",
+         "{\"id\":\"a-work\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Lyon\",\"preference\":\"OTHER\"}"
+        ],
+        "system": "db:customers.addresses / db:customers.addresses.created",
+        "systemKey": "db:customers.addresses",
+        "systemName": "db:customers.addresses.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "database",
+      "key": "db:customers.addresses.updated",
+      "kind": "tile",
+      "label": "addresses.updated",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"},\"after\":{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"OTHER\"}}",
+         "{\"before\":{\"id\":\"a-work\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Lyon\",\"preference\":\"OTHER\"},\"after\":{\"id\":\"a-work\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Lyon\",\"preference\":\"DEFAULT\"}}"
+        ],
+        "system": "db:customers.addresses.updated",
+        "systemKey": "db:customers.addresses.updated"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Choose the default address"
+     },
+     "sub": {
+      "route": "POST /customers/me/addresses/a-work/default"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       },
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}",
+         "{\"id\":\"a-work\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Lyon\",\"preference\":\"OTHER\"}"
+        ],
+        "system": "db:customers.addresses / db:customers.addresses.created",
+        "systemKey": "db:customers.addresses",
+        "systemName": "db:customers.addresses.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "key": "db:customers.addresses.updated",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "addresses.updated"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"},\"after\":{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"OTHER\"}}",
+         "{\"before\":{\"id\":\"a-work\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Lyon\",\"preference\":\"OTHER\"},\"after\":{\"id\":\"a-work\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Lyon\",\"preference\":\"DEFAULT\"}}"
+        ],
+        "system": "db:customers.addresses.updated",
+        "systemKey": "db:customers.addresses.updated"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has the default address \"a-home\" in \"Paris\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has another address \"a-work\" in \"Lyon\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice makes \"a-work\" the default address"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the default address of Alice moves from \"a-home\" to \"a-work\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:customers.addresses.updated",
+       "payloads": [
+        {
+         "change": {
+          "count": 2,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"before\":{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"},\"after\":{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"OTHER\"}}",
+          "{\"before\":{\"id\":\"a-work\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Lyon\",\"preference\":\"OTHER\"},\"after\":{\"id\":\"a-work\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Lyon\",\"preference\":\"DEFAULT\"}}"
+         ],
+         "system": "db:customers.addresses.updated",
+         "systemKey": "db:customers.addresses.updated"
+        }
+       ],
+       "sub": "addresses.updated",
+       "title": "customers"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/delete-account.feature:12|A customer deletes the account": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Delete my account",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "DELETE /customers/me"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "204",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+        ],
+        "system": "db:customers.addresses / db:customers.addresses.created",
+        "systemKey": "db:customers.addresses",
+        "systemName": "db:customers.addresses.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "database",
+      "key": "db:customers.addresses.removed",
+      "kind": "tile",
+      "label": "addresses.removed",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+        ],
+        "system": "db:customers.addresses.removed",
+        "systemKey": "db:customers.addresses.removed"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     },
+     {
+      "family": "database",
+      "key": "db:customers.customers.updated",
+      "kind": "tile",
+      "label": "customers.updated",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null},\"after\":{\"id\":\"c-alice\",\"email\":\"deleted-c-alice@anonymized.invalid\",\"name\":\"Deleted customer\",\"password_hash\":\"\",\"status\":\"DELETED\",\"failed_logins\":0,\"locked_until\":null}}"
+        ],
+        "system": "db:customers.customers.updated",
+        "systemKey": "db:customers.customers.updated"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     },
+     {
+      "family": "event",
+      "kind": "tile",
+      "label": {
+       "key": "box.observedNotAsserted"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"CustomerDeleted\",\"payload\":{\"customerId\":\"c-alice\",\"email\":\"alice@demo-shop.test\"}}"
+        ],
+        "system": "bus:customers",
+        "systemKey": "bus:customers"
+       }
+      ],
+      "state": "unasserted",
+      "sub": "customers",
+      "system": "bus:customers",
+      "title": "CustomerDeleted",
+      "type": {
+       "key": "systemType.event"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Delete my account"
+     },
+     "sub": {
+      "route": "DELETE /customers/me"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+        ],
+        "system": "db:customers.addresses / db:customers.addresses.created",
+        "systemKey": "db:customers.addresses",
+        "systemName": "db:customers.addresses.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "204",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "key": "db:customers.addresses.removed",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "addresses.removed"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+        ],
+        "system": "db:customers.addresses.removed",
+        "systemKey": "db:customers.addresses.removed"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     },
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "key": "db:customers.customers.updated",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "customers.updated"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null},\"after\":{\"id\":\"c-alice\",\"email\":\"deleted-c-alice@anonymized.invalid\",\"name\":\"Deleted customer\",\"password_hash\":\"\",\"status\":\"DELETED\",\"failed_logins\":0,\"locked_until\":null}}"
+        ],
+        "system": "db:customers.customers.updated",
+        "systemKey": "db:customers.customers.updated"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     },
+     {
+      "family": "event",
+      "heading": {
+       "sub": "customers",
+       "title": "CustomerDeleted"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.observedNotAsserted"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"CustomerDeleted\",\"payload\":{\"customerId\":\"c-alice\",\"email\":\"alice@demo-shop.test\"}}"
+        ],
+        "system": "bus:customers",
+        "systemKey": "bus:customers"
+       }
+      ],
+      "state": "unasserted",
+      "system": "bus:customers"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has the default address \"a-home\" in \"Paris\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice deletes the account"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 204"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the account of Alice is anonymized"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:customers.customers.updated",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"before\":{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null},\"after\":{\"id\":\"c-alice\",\"email\":\"deleted-c-alice@anonymized.invalid\",\"name\":\"Deleted customer\",\"password_hash\":\"\",\"status\":\"DELETED\",\"failed_logins\":0,\"locked_until\":null}}"
+         ],
+         "system": "db:customers.customers.updated",
+         "systemKey": "db:customers.customers.updated"
+        }
+       ],
+       "sub": "customers.updated",
+       "title": "customers"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the addresses of Alice are removed"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:customers.addresses.removed",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+         ],
+         "system": "db:customers.addresses.removed",
+         "systemKey": "db:customers.addresses.removed"
+        }
+       ],
+       "sub": "addresses.removed",
+       "title": "customers"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/delete-account.feature:18|A visitor cannot delete an account": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Delete my account",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "DELETE /customers/me"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+        ],
+        "system": "db:customers.addresses / db:customers.addresses.created",
+        "systemKey": "db:customers.addresses",
+        "systemName": "db:customers.addresses.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no account is changed",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:customers"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Delete my account"
+     },
+     "sub": {
+      "route": "DELETE /customers/me"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+        ],
+        "system": "db:customers.addresses / db:customers.addresses.created",
+        "systemKey": "db:customers.addresses",
+        "systemName": "db:customers.addresses.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "401",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no account is changed",
+      "system": "db:customers"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has the default address \"a-home\" in \"Paris\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " deletes the account"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 401"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no account is changed"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:customers",
+       "payloads": [],
+       "sub": null,
+       "title": "customers"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/delivery-address.feature:11|A service allowed to read addresses gets the default address": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read a customer's default address",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /delivery-addresses/alice%40demo-shop.test"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+        ],
+        "system": "db:customers.addresses / db:customers.addresses.created",
+        "systemKey": "db:customers.addresses",
+        "systemName": "db:customers.addresses.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "server",
+       "kind": {
+        "key": "actorKind.service"
+       },
+       "name": "Internal service"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read a customer's default address"
+     },
+     "sub": {
+      "route": "GET /delivery-addresses/alice%40demo-shop.test"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+        ],
+        "system": "db:customers.addresses / db:customers.addresses.created",
+        "systemKey": "db:customers.addresses",
+        "systemName": "db:customers.addresses.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "service",
+       "name": "internal service"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has the default address \"a-home\" in \"Paris\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " is allowed to read addresses"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " reads the default address of Alice"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " is given an address in \"Paris\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/delivery-address.feature:18|A customer without a default address has none to give": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read a customer's default address",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /delivery-addresses/alice%40demo-shop.test"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "404",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "server",
+       "kind": {
+        "key": "actorKind.service"
+       },
+       "name": "Internal service"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read a customer's default address"
+     },
+     "sub": {
+      "route": "GET /delivery-addresses/alice%40demo-shop.test"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "404",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "service",
+       "name": "internal service"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " is allowed to read addresses"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " reads the default address of Alice"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " receives 404"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/delivery-address.feature:23|A service not allowed to read addresses is refused": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read a customer's default address",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /delivery-addresses/alice%40demo-shop.test"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+        ],
+        "system": "db:customers.addresses / db:customers.addresses.created",
+        "systemKey": "db:customers.addresses",
+        "systemName": "db:customers.addresses.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "server",
+       "kind": {
+        "key": "actorKind.service"
+       },
+       "name": "Internal service"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read a customer's default address"
+     },
+     "sub": {
+      "route": "GET /delivery-addresses/alice%40demo-shop.test"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"a-home\",\"customer_id\":\"c-alice\",\"line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}"
+        ],
+        "system": "db:customers.addresses / db:customers.addresses.created",
+        "systemKey": "db:customers.addresses",
+        "systemName": "db:customers.addresses.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "403",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "service",
+       "name": "internal service"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has the default address \"a-home\" in \"Paris\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " reads the default address of Alice"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "internal service"
+      },
+      {
+       "actor": false,
+       "text": " receives 403"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/sign-in.feature:11|A customer signs in with the right password": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Sign in",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /sessions"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Sign in"
+     },
+     "sub": {
+      "route": "POST /sessions"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice signs in with the password \"correct horse\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is given a token"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/sign-in.feature:16|A wrong password is refused": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Sign in",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /sessions"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": {
+       "key": "box.observedNotAsserted"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "kind": "contentChanged"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":1,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers",
+        "systemKey": "db:customers.customers"
+       }
+      ],
+      "state": "unasserted",
+      "sub": "customers",
+      "system": "db:customers.customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Sign in"
+     },
+     "sub": {
+      "route": "POST /sessions"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "401",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "customers",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.observedNotAsserted"
+      },
+      "payloads": [
+       {
+        "change": {
+         "kind": "contentChanged"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":1,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers",
+        "systemKey": "db:customers.customers"
+       }
+      ],
+      "state": "unasserted",
+      "system": "db:customers.customers"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice signs in with the password \"wrong horse\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 401"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/sign-in.feature:20|A locked account refuses even the right password": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Sign in",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /sessions"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "429",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":<epoch>}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no account is changed",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:customers"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Sign in"
+     },
+     "sub": {
+      "route": "POST /sessions"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":<epoch>}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "429",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no account is changed",
+      "system": "db:customers"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice failed to sign in five times in a row"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice signs in with the password \"correct horse\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 429"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no account is changed"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:customers",
+       "payloads": [],
+       "sub": null,
+       "title": "customers"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/sign-in.feature:26|A deleted account cannot sign in": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Sign in",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /sessions"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}",
+         "{\"id\":\"c-bob\",\"email\":\"deleted-c-bob@anonymized.invalid\",\"name\":\"Deleted customer\",\"password_hash\":\"\",\"status\":\"DELETED\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Sign in"
+     },
+     "sub": {
+      "route": "POST /sessions"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}",
+         "{\"id\":\"c-bob\",\"email\":\"deleted-c-bob@anonymized.invalid\",\"name\":\"Deleted customer\",\"password_hash\":\"\",\"status\":\"DELETED\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "401",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the account of Bob was deleted"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob signs in with the password \"correct horse\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob receives 401"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/sign-up.feature:14|An e-mail already used is refused": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Create an account",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /customers"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "409",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "event",
+      "kind": "absence",
+      "label": "customers announces nothing",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "bus:customers"
+     },
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no account is created",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:customers"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Create an account"
+     },
+     "sub": {
+      "route": "POST /customers"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "409",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "event",
+      "kind": "absence",
+      "label": "customers announces nothing",
+      "system": "bus:customers"
+     },
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no account is created",
+      "system": "db:customers"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " signs up as \"alice@demo-shop.test\" named \"Alice\" with the password \"another one\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 409"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no account is created"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:customers",
+       "payloads": [],
+       "sub": null,
+       "title": "customers"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": true,
+       "text": "customer"
+      },
+      {
+       "actor": false,
+       "text": "s announces nothing"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "bus:customers",
+       "payloads": [],
+       "sub": null,
+       "title": "customers"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/sign-up.feature:22|An e-mail that is not one is refused": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Create an account",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /customers"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no account is created",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:customers"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Create an account"
+     },
+     "sub": {
+      "route": "POST /customers"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [
+     {
+      "code": "400",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no account is created",
+      "system": "db:customers"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " signs up as \"carol\" named \"Carol\" with the password \"correct horse\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 400"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no account is created"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:customers",
+       "payloads": [],
+       "sub": null,
+       "title": "customers"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/sign-up.feature:27|A password that is too short is refused": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Create an account",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /customers"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "400",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no account is created",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:customers"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Create an account"
+     },
+     "sub": {
+      "route": "POST /customers"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [
+     {
+      "code": "400",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no account is created",
+      "system": "db:customers"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " signs up as \"carol@demo-shop.test\" named \"Carol\" with the password \"short\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 400"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no account is created"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:customers",
+       "payloads": [],
+       "sub": null,
+       "title": "customers"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/sign-up.feature:8|A visitor creates an account": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Create an account",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /customers"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "201",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "event",
+      "kind": "tile",
+      "label": {
+       "key": "family.event"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"CustomerRegistered\",\"payload\":{\"customerId\":\"<uuid>\",\"email\":\"carol@demo-shop.test\",\"name\":\"Carol\"}}"
+        ],
+        "system": "bus:customers",
+        "systemKey": "bus:customers"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "bus:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.event"
+      }
+     },
+     {
+      "family": "database",
+      "key": "db:customers.customers.created",
+      "kind": "tile",
+      "label": "customers.created",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"<uuid>\",\"email\":\"carol@demo-shop.test\",\"name\":\"Carol\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers.created",
+        "systemKey": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.anonymous"
+       },
+       "name": "Visitor"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Create an account"
+     },
+     "sub": {
+      "route": "POST /customers"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [
+     {
+      "code": "201",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Event"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"CustomerRegistered\",\"payload\":{\"customerId\":\"<uuid>\",\"email\":\"carol@demo-shop.test\",\"name\":\"Carol\"}}"
+        ],
+        "system": "bus:customers",
+        "systemKey": "bus:customers"
+       }
+      ],
+      "state": "plain",
+      "system": "bus:customers"
+     },
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "key": "db:customers.customers.created",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "customers.created"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"<uuid>\",\"email\":\"carol@demo-shop.test\",\"name\":\"Carol\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers.created",
+        "systemKey": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "anonymous",
+       "name": "visitor"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " signs up as \"carol@demo-shop.test\" named \"Carol\" with the password \"correct horse\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "visitor"
+      },
+      {
+       "actor": false,
+       "text": " receives 201"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an account is created for \"carol@demo-shop.test\" named \"Carol\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:customers.customers.created",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"id\":\"<uuid>\",\"email\":\"carol@demo-shop.test\",\"name\":\"Carol\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+         ],
+         "system": "db:customers.customers.created",
+         "systemKey": "db:customers.customers.created"
+        }
+       ],
+       "sub": "customers.created",
+       "title": "customers"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": true,
+       "text": "customer"
+      },
+      {
+       "actor": false,
+       "text": "s announces that \"carol@demo-shop.test\" registered"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "bus:customers",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"type\":\"CustomerRegistered\",\"payload\":{\"customerId\":\"<uuid>\",\"email\":\"carol@demo-shop.test\",\"name\":\"Carol\"}}"
+         ],
+         "system": "bus:customers",
+         "systemKey": "bus:customers"
+        }
+       ],
+       "sub": null,
+       "title": "customers"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/support-access.feature:12|Support reads the account of a customer": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read a customer's account",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /customers/c-alice"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}",
+         "{\"id\":\"c-bob\",\"email\":\"bob@demo-shop.test\",\"name\":\"Bob\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Support agent"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read a customer's account"
+     },
+     "sub": {
+      "route": "GET /customers/c-alice"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}",
+         "{\"id\":\"c-bob\",\"email\":\"bob@demo-shop.test\",\"name\":\"Bob\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "support agent"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob has an account with the password \"another one\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Sam is a "
+      },
+      {
+       "actor": true,
+       "text": "support agent"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Sam reads the account of Alice"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Sam receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Sam is shown the e-mail \"alice@demo-shop.test\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "accounts/support-access.feature:18|A customer cannot read the account of another customer": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read a customer's account",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /customers/c-alice"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "customersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}",
+         "{\"id\":\"c-bob\",\"email\":\"bob@demo-shop.test\",\"name\":\"Bob\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read a customer's account"
+     },
+     "sub": {
+      "route": "GET /customers/c-alice"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "customersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"c-alice\",\"email\":\"alice@demo-shop.test\",\"name\":\"Alice\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}",
+         "{\"id\":\"c-bob\",\"email\":\"bob@demo-shop.test\",\"name\":\"Bob\",\"password_hash\":\"<redacted>\",\"status\":\"ACTIVE\",\"failed_logins\":0,\"locked_until\":null}"
+        ],
+        "system": "db:customers.customers / db:customers.customers.created",
+        "systemKey": "db:customers.customers",
+        "systemName": "db:customers.customers.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:customers"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "403",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice has an account with the password \"correct horse\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob has an account with the password \"another one\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "customersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob reads the account of Alice"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob receives 403"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ }
+}

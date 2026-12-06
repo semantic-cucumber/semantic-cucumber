@@ -1,0 +1,8 @@
+{
+  "default": {
+    "paths": ["orders/test/integration/features/**/*.feature"],
+    "import": ["orders/test/classic/support/**/*.ts", "orders/test/classic/steps/**/*.ts"],
+    "format": ["progress", "summary"],
+    "strict": true
+  }
+}

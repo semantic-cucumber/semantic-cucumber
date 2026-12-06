@@ -1,0 +1,28 @@
+{
+  "name": "@demo-shop/customers",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Service customers du banc back multi-ms (évol 084) : comptes, connexion, adresses.",
+  "scripts": {
+    "start": "node src/main.ts",
+    "ti": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config cucumber.mjs --exit",
+    "ti:dry": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config cucumber.mjs --dry-run",
+    "ti:run": "semantic-cucumber run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:contract": "CONTRACT_MYSQL_URL=mysql://root:root@localhost:3307/shop CONTRACT_POSTGRES_URL=postgres://shop:shop@localhost:5433/shop vitest run --config ../vitest.contract.config.ts",
+    "ti:classic": "tsx ../shared/src/stack-lock-cli.ts run customers-classic -- bash test/classic/run-with-stack.sh",
+    "ti:classic:dry": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config test/classic/cucumber.mjs --dry-run"
+  },
+  "dependencies": {
+    "amqplib": "^2.2.0",
+    "kafkajs": "^2.2.4",
+    "mysql2": "^3.11.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@confluentinc/kafka-javascript": "1.10.0",
+    "@cucumber/cucumber": "11.3.0",
+    "@types/pg": "^8.15.6"
+  }
+}

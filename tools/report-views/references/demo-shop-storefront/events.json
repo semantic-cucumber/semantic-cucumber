@@ -1,0 +1,186 @@
+{
+ "list": {
+  "count": {
+   "key": "events.found",
+   "params": {
+    "count": 2
+   }
+  },
+  "empty": null,
+  "groups": [
+   {
+    "cards": [
+     {
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "id": "orderDelivered",
+      "topic": {
+       "key": "events.topic",
+       "params": {
+        "topic": "live"
+       }
+      },
+      "useCases": [
+       {
+        "complete": true,
+        "count": "1 / 1",
+        "name": "Show the customer the parcel was delivered"
+       }
+      ]
+     },
+     {
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "id": "orderShipped",
+      "topic": {
+       "key": "events.topic",
+       "params": {
+        "topic": "live"
+       }
+      },
+      "useCases": [
+       {
+        "complete": true,
+        "count": "1 / 1",
+        "name": "Show the customer the parcel left"
+       }
+      ]
+     }
+    ],
+    "count": {
+     "key": "events.count",
+     "params": {
+      "count": 2
+     }
+    },
+    "producer": "notifications"
+   }
+  ]
+ },
+ "sheets": {
+  "orderDelivered": {
+   "empty": null,
+   "eyebrow": {
+    "key": "events.dialog.eyebrow",
+    "params": {
+     "producer": "notifications"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "events.figure.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "meta": {
+    "key": "events.topic",
+    "params": {
+     "topic": "live"
+    }
+   },
+   "receivers": [
+    {
+     "key": "orders/tracking.feature:54|News of the parcel reaches the customer on another tab",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "News of the parcel reaches the customer on another tab",
+       "trial": {
+        "key": "case.nominal"
+       }
+      }
+     }
+    }
+   ],
+   "title": "orderDelivered",
+   "useCases": [
+    {
+     "complete": true,
+     "count": "1 / 1",
+     "name": "Show the customer the parcel was delivered"
+    }
+   ]
+  },
+  "orderShipped": {
+   "empty": null,
+   "eyebrow": {
+    "key": "events.dialog.eyebrow",
+    "params": {
+     "producer": "notifications"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "events.figure.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "meta": {
+    "key": "events.topic",
+    "params": {
+     "topic": "live"
+    }
+   },
+   "receivers": [
+    {
+     "key": "orders/tracking.feature:43|The parcel ships while the customer watches the order",
+     "label": {
+      "key": "events.receiver.trial",
+      "params": {
+       "name": "The parcel ships while the customer watches the order",
+       "trial": {
+        "key": "case.nominal"
+       }
+      }
+     }
+    }
+   ],
+   "title": "orderShipped",
+   "useCases": [
+    {
+     "complete": true,
+     "count": "1 / 1",
+     "name": "Show the customer the parcel left"
+    }
+   ]
+  }
+ }
+}

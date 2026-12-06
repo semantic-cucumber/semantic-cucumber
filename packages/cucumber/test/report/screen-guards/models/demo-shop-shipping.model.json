@@ -1,0 +1,3042 @@
+{
+  "project": "@demo-shop/shipping",
+  "corpus": {
+    "features": 5,
+    "scenarios": 13,
+    "actions": 5,
+    "scenariosWithoutModel": 0,
+    "inheritedScenarios": 0,
+    "unnamedActions": 0,
+    "useCases": 5
+  },
+  "systems": [
+    {
+      "name": "bus:shipping",
+      "family": "event",
+      "observed": true
+    },
+    {
+      "name": "carrier:labels",
+      "family": "partner",
+      "observed": true
+    }
+  ],
+  "actions": [
+    {
+      "name": "Hand a parcel over to the carrier",
+      "constant": "handOver",
+      "domain": "shipping",
+      "branches": [
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "403"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/shipping/hand-over.feature",
+              "scenario": "A customer cannot hand a parcel over",
+              "key": "shipping/hand-over.feature:19|A customer cannot hand a parcel over"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "warehouse operator",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "200",
+            "422"
+          ],
+          "scenarios": 2,
+          "played": [
+            {
+              "feature": "features/shipping/hand-over.feature",
+              "scenario": "The warehouse hands a parcel over",
+              "key": "shipping/hand-over.feature:11|The warehouse hands a parcel over"
+            },
+            {
+              "feature": "features/shipping/hand-over.feature",
+              "scenario": "The carrier does not deliver to the city of the shipment",
+              "key": "shipping/hand-over.feature:25|The carrier does not deliver to the city of the shipment"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "customer",
+          "grant": "refused",
+          "reason": null
+        },
+        {
+          "actor": "warehouse operator",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "bus:shipping",
+          "label": "Event",
+          "family": "event",
+          "icon": "📨",
+          "generic": true
+        },
+        {
+          "system": "carrier:labels",
+          "label": "Create a parcel label",
+          "operation": "createLabel",
+          "family": "partner",
+          "icon": "↗",
+          "generic": false
+        }
+      ],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "200"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "403"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "businessRefusal",
+          "expected": false,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "422"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "bus:shipping",
+          "family": "event",
+          "failureTested": false,
+          "ops": [
+            "shippingEvents"
+          ],
+          "role": "written"
+        },
+        {
+          "system": "carrier:labels",
+          "family": "partner",
+          "failureTested": false,
+          "ops": [
+            "carrier.createLabel"
+          ],
+          "role": "read-written"
+        },
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "shipmentsDb"
+          ]
+        }
+      ],
+      "access": "authenticated",
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/shipments/:id/dispatch"
+        }
+      ]
+    },
+    {
+      "name": "Prepare the shipment of a confirmed order",
+      "constant": "prepareShipment",
+      "domain": "shipping",
+      "branches": [],
+      "rights": [],
+      "contexts": [],
+      "effects": [],
+      "cases": [],
+      "eventCases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 2
+        },
+        {
+          "kind": "inputDown",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 1
+        },
+        {
+          "kind": "ignored",
+          "expected": false,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 1
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "Report a parcel delivered",
+      "constant": "reportDelivery",
+      "domain": "shipping",
+      "branches": [
+        {
+          "actor": "carrier",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "200"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/shipping/delivery.feature",
+              "scenario": "The carrier reports a parcel delivered",
+              "key": "shipping/delivery.feature:10|The carrier reports a parcel delivered"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "carrier",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": false,
+          "scopeKind": null,
+          "outcomes": [
+            "401"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/shipping/delivery.feature",
+              "scenario": "A call without the carrier's token changes nothing",
+              "key": "shipping/delivery.feature:16|A call without the carrier's token changes nothing"
+            }
+          ],
+          "authentications": [
+            "no credentials"
+          ]
+        }
+      ],
+      "rights": [
+        {
+          "actor": "carrier",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "bus:shipping",
+          "label": "Event",
+          "family": "event",
+          "icon": "📨",
+          "generic": true
+        }
+      ],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "200"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "401"
+          ],
+          "facts": [],
+          "authentications": [
+            "no credentials"
+          ],
+          "scenarios": 1
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": false,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "bus:shipping",
+          "family": "event",
+          "failureTested": false,
+          "ops": [
+            "shippingEvents"
+          ],
+          "role": "written"
+        },
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "shipmentsDb"
+          ]
+        }
+      ],
+      "access": "authenticated",
+      "routes": [
+        {
+          "method": "POST",
+          "path": "/carrier-webhooks/delivered"
+        }
+      ]
+    },
+    {
+      "name": "Stop the shipment of a cancelled order",
+      "constant": "stopShipment",
+      "domain": "shipping",
+      "branches": [],
+      "rights": [],
+      "contexts": [],
+      "effects": [
+        {
+          "system": "carrier:labels",
+          "label": "Cancel a parcel label",
+          "operation": "cancelLabel",
+          "family": "partner",
+          "icon": "↗",
+          "generic": false
+        }
+      ],
+      "cases": [],
+      "eventCases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 1
+        },
+        {
+          "kind": "ignored",
+          "expected": false,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "scenarios": 1
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "Track the parcel of an order",
+      "constant": "trackParcel",
+      "domain": "shipping",
+      "branches": [
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": true,
+          "scopeKind": null,
+          "scopeRelation": "inScope",
+          "outcomes": [
+            "200"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/shipping/track-parcel.feature",
+              "scenario": "A customer tracks the parcel of their order",
+              "key": "shipping/track-parcel.feature:9|A customer tracks the parcel of their order"
+            }
+          ],
+          "authentications": []
+        },
+        {
+          "actor": "customer",
+          "facts": [],
+          "roles": [],
+          "rolesExplicit": false,
+          "scope": [],
+          "scopeExplicit": true,
+          "scopeKind": null,
+          "scopeRelation": "outOfScope",
+          "outcomes": [
+            "404"
+          ],
+          "scenarios": 1,
+          "played": [
+            {
+              "feature": "features/shipping/track-parcel.feature",
+              "scenario": "A customer cannot track the parcel of someone else",
+              "key": "shipping/track-parcel.feature:15|A customer cannot track the parcel of someone else"
+            }
+          ],
+          "authentications": []
+        }
+      ],
+      "rights": [
+        {
+          "actor": "customer",
+          "grant": "allowed",
+          "reason": null
+        }
+      ],
+      "contexts": [
+        {
+          "actor": "customer",
+          "roles": [],
+          "scope": [],
+          "rolesExplicit": false,
+          "scopeExplicit": true,
+          "scopeKind": null,
+          "scopeRelation": "inScope",
+          "outcomes": [
+            {
+              "code": "200",
+              "grant": "allowed",
+              "reason": null
+            }
+          ],
+          "scenarios": 1
+        },
+        {
+          "actor": "customer",
+          "roles": [],
+          "scope": [],
+          "rolesExplicit": false,
+          "scopeExplicit": true,
+          "scopeKind": null,
+          "scopeRelation": "outOfScope",
+          "outcomes": [
+            {
+              "code": "404",
+              "grant": "refused",
+              "reason": "scope"
+            }
+          ],
+          "scenarios": 1
+        }
+      ],
+      "effects": [],
+      "cases": [
+        {
+          "kind": "nominal",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "200"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "unauthenticated",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        },
+        {
+          "kind": "forbidden",
+          "expected": true,
+          "covered": true,
+          "written": true,
+          "proof": "proven",
+          "applies": true,
+          "outcomes": [
+            "404"
+          ],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 1
+        },
+        {
+          "kind": "notFound",
+          "expected": true,
+          "covered": false,
+          "written": false,
+          "applies": true,
+          "outcomes": [],
+          "facts": [],
+          "authentications": [],
+          "scenarios": 0
+        }
+      ],
+      "dependencies": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "failureTested": false,
+          "ops": [
+            "shipmentsDb"
+          ]
+        }
+      ],
+      "access": "authenticated",
+      "routes": [
+        {
+          "method": "GET",
+          "path": "/orders/:orderId/shipment"
+        }
+      ]
+    }
+  ],
+  "rawRequests": [],
+  "events": [
+    {
+      "id": "OrderConfirmed",
+      "topic": "inventory",
+      "domain": "—",
+      "producer": "inventory",
+      "scenarios": 4,
+      "reactions": [
+        "awaitingLabel.created",
+        "no shipment is created",
+        "shipments.created"
+      ],
+      "useCases": [
+        "Prepare the shipment of a confirmed order"
+      ],
+      "covered": true
+    },
+    {
+      "id": "OrderCancelled",
+      "topic": "orders",
+      "domain": "—",
+      "producer": "orders",
+      "scenarios": 2,
+      "reactions": [
+        "Cancel a parcel label",
+        "no shipment is changed for a while",
+        "shipments.updated"
+      ],
+      "useCases": [
+        "Stop the shipment of a cancelled order"
+      ],
+      "covered": true
+    }
+  ],
+  "emittedEvents": [
+    "OrderDelivered",
+    "OrderShipped"
+  ],
+  "fedEvents": [
+    {
+      "id": "OrderCancelled",
+      "scenarios": 2
+    },
+    {
+      "id": "OrderConfirmed",
+      "scenarios": 4
+    }
+  ],
+  "synthesis": {
+    "score": {
+      "coveredCases": 9,
+      "totalCases": 17,
+      "percent": 53,
+      "actions": 5,
+      "events": 2,
+      "complete": 2,
+      "actionCases": {
+        "covered": 6,
+        "total": 14
+      },
+      "eventCases": {
+        "covered": 3,
+        "total": 3
+      },
+      "writtenCases": 9,
+      "notPlayedCases": 0,
+      "failedCases": 0
+    },
+    "onlyNominal": 0,
+    "domains": [
+      {
+        "domain": "shipping",
+        "actions": 5,
+        "events": 0,
+        "coveredCases": 9,
+        "totalCases": 17,
+        "percent": 53
+      }
+    ],
+    "questions": [
+      {
+        "action": "Hand a parcel over to the carrier",
+        "kind": "dependency",
+        "system": "carrier:labels",
+        "family": "partner"
+      },
+      {
+        "action": "Report a parcel delivered",
+        "kind": "case",
+        "caseKind": "forbidden"
+      },
+      {
+        "action": "Track the parcel of an order",
+        "kind": "case",
+        "caseKind": "notFound"
+      },
+      {
+        "action": "Hand a parcel over to the carrier",
+        "kind": "case",
+        "caseKind": "notFound"
+      },
+      {
+        "action": "Hand a parcel over to the carrier",
+        "kind": "case",
+        "caseKind": "unauthenticated"
+      }
+    ],
+    "nominal": {
+      "percent": 46,
+      "nominalScenarios": 6,
+      "totalScenarios": 13,
+      "dense": []
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "An order cancelled before the hand-over is not shipped",
+      "key": "shipping/cancelled-order.feature:8|An order cancelled before the hand-over is not shipped",
+      "label": "An order cancelled before the hand-over is not shipped",
+      "feature": "features/shipping/cancelled-order.feature",
+      "domain": "shipping",
+      "line": 8,
+      "actors": [],
+      "actions": [
+        "Stop the shipment of a cancelled order"
+      ],
+      "events": [
+        "OrderCancelled"
+      ],
+      "case": "nominal",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [
+        {
+          "system": "carrier:labels",
+          "family": "partner",
+          "ops": [
+            "Cancel a parcel label"
+          ],
+          "failing": false,
+          "kinds": {
+            "Cancel a parcel label": "command"
+          }
+        },
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "ops": [
+            "shipmentsDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [
+        {
+          "system": "carrier:labels",
+          "family": "partner",
+          "label": "Cancel a parcel label",
+          "op": "cancelLabel"
+        }
+      ],
+      "stateChanges": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "label": "shipments.updated",
+          "key": "db:shipments.shipments.updated"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 4,
+      "steps": 4,
+      "gherkin": [
+        {
+          "text": "a shipment \"s-1\" of the order \"o-1\" for \"alice@demo-shop.test\" is \"TO_PREPARE\" in \"Paris\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "shipmentsDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "the carrier accepts to cancel the label \"TRK-1\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "carrier:labels:cancelLabel",
+              "family": "partner"
+            }
+          ],
+          "line": 10,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "orders announces that the order \"o-1\" of \"alice@demo-shop.test\" is cancelled",
+          "role": "action",
+          "semantic": true,
+          "line": 11,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "the shipment \"s-1\" goes from \"TO_PREPARE\" to \"CANCELLED\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:shipments.shipments.updated",
+              "family": "database"
+            }
+          ],
+          "line": 12,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "An order cancelled after the hand-over keeps its shipment",
+      "key": "shipping/cancelled-order.feature:14|An order cancelled after the hand-over keeps its shipment",
+      "label": "An order cancelled after the hand-over keeps its shipment",
+      "feature": "features/shipping/cancelled-order.feature",
+      "domain": "shipping",
+      "line": 14,
+      "actors": [],
+      "actions": [
+        "Stop the shipment of a cancelled order"
+      ],
+      "events": [
+        "OrderCancelled"
+      ],
+      "case": "ignored",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "ops": [
+            "shipmentsDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "label": "no shipment is changed for a while"
+        }
+      ],
+      "semanticSteps": 3,
+      "steps": 3,
+      "gherkin": [
+        {
+          "text": "a shipment \"s-2\" of the order \"o-2\" for \"alice@demo-shop.test\" is \"HANDED_OVER\" in \"Paris\" with \"TRK-2\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "shipmentsDb",
+              "family": "database"
+            }
+          ],
+          "line": 15,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "orders announces that the order \"o-2\" of \"alice@demo-shop.test\" is cancelled",
+          "role": "action",
+          "semantic": true,
+          "line": 16,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "no shipment is changed for a while",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:shipments",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 17,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "The carrier reports a parcel delivered",
+      "key": "shipping/delivery.feature:10|The carrier reports a parcel delivered",
+      "label": "The carrier reports a parcel delivered",
+      "feature": "features/shipping/delivery.feature",
+      "domain": "shipping",
+      "line": 10,
+      "actors": [
+        "carrier"
+      ],
+      "actions": [
+        "Report a parcel delivered"
+      ],
+      "events": [],
+      "emittedEvents": [
+        "OrderDelivered"
+      ],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "ops": [
+            "shipmentsDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [
+        {
+          "system": "bus:shipping",
+          "family": "event",
+          "label": "Event"
+        }
+      ],
+      "stateChanges": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "label": "shipments.updated",
+          "key": "db:shipments.shipments.updated"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "a shipment \"s-2\" of the order \"o-2\" for \"alice@demo-shop.test\" is \"HANDED_OVER\" in \"Paris\" with \"TRK-2\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "shipmentsDb",
+              "family": "database"
+            }
+          ],
+          "line": 8,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "the carrier reports the parcel \"TRK-2\" delivered",
+          "role": "action",
+          "semantic": true,
+          "line": 11,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the carrier receives 200",
+          "role": "outcome",
+          "semantic": true,
+          "line": 12,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the shipment \"s-2\" goes from \"HANDED_OVER\" to \"DELIVERED\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:shipments.shipments.updated",
+              "family": "database"
+            }
+          ],
+          "line": 13,
+          "keyword": "And",
+          "operation": "Fact"
+        },
+        {
+          "text": "shipping announces that the order \"o-2\" is delivered",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "bus:shipping",
+              "family": "event"
+            }
+          ],
+          "line": 14,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "A call without the carrier's token changes nothing",
+      "key": "shipping/delivery.feature:16|A call without the carrier's token changes nothing",
+      "label": "A call without the carrier's token changes nothing",
+      "feature": "features/shipping/delivery.feature",
+      "domain": "shipping",
+      "line": 16,
+      "actors": [
+        "carrier"
+      ],
+      "actions": [
+        "Report a parcel delivered"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "401"
+      ],
+      "inputs": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "ops": [
+            "shipmentsDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "label": "no shipment is changed"
+        }
+      ],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "a shipment \"s-2\" of the order \"o-2\" for \"alice@demo-shop.test\" is \"HANDED_OVER\" in \"Paris\" with \"TRK-2\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "shipmentsDb",
+              "family": "database"
+            }
+          ],
+          "line": 8,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "the carrier presents no token",
+          "role": "context",
+          "semantic": true,
+          "line": 17,
+          "keyword": "Given",
+          "operation": "ActorSignedOut"
+        },
+        {
+          "text": "the carrier reports the parcel \"TRK-2\" delivered",
+          "role": "action",
+          "semantic": true,
+          "line": 18,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "the carrier receives 401",
+          "role": "outcome",
+          "semantic": true,
+          "line": 19,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "no shipment is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:shipments",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 20,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "unauthenticated"
+      ]
+    },
+    {
+      "scenario": "The warehouse hands a parcel over",
+      "key": "shipping/hand-over.feature:11|The warehouse hands a parcel over",
+      "label": "The warehouse hands a parcel over",
+      "feature": "features/shipping/hand-over.feature",
+      "domain": "shipping",
+      "line": 11,
+      "actors": [
+        "warehouse operator"
+      ],
+      "actions": [
+        "Hand a parcel over to the carrier"
+      ],
+      "events": [],
+      "emittedEvents": [
+        "OrderShipped"
+      ],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "carrier:labels",
+          "family": "partner",
+          "ops": [
+            "Create a parcel label"
+          ],
+          "failing": false,
+          "kinds": {
+            "Create a parcel label": "command"
+          }
+        },
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "ops": [
+            "shipmentsDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [
+        {
+          "system": "bus:shipping",
+          "family": "event",
+          "label": "Event"
+        },
+        {
+          "system": "carrier:labels",
+          "family": "partner",
+          "label": "Create a parcel label",
+          "op": "createLabel"
+        }
+      ],
+      "stateChanges": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "label": "shipments.updated",
+          "key": "db:shipments.shipments.updated"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 8,
+      "steps": 8,
+      "gherkin": [
+        {
+          "text": "Will is a warehouse operator",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "a shipment \"s-1\" of the order \"o-1\" for \"alice@demo-shop.test\" is \"TO_PREPARE\" in \"Paris\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "shipmentsDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "the carrier labels the parcel \"TRK-1\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "carrier:labels:createLabel",
+              "family": "partner"
+            }
+          ],
+          "line": 12,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "Will hands the shipment \"s-1\" over",
+          "role": "action",
+          "semantic": true,
+          "line": 13,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Will receives 200",
+          "role": "outcome",
+          "semantic": true,
+          "line": 14,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "the carrier is asked for a label for the order \"o-1\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "carrier:labels:createLabel",
+              "family": "partner"
+            }
+          ],
+          "line": 15,
+          "keyword": "And",
+          "operation": "Fact"
+        },
+        {
+          "text": "the shipment \"s-1\" goes from \"TO_PREPARE\" to \"HANDED_OVER\" with the tracking number \"TRK-1\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:shipments.shipments.updated",
+              "family": "database"
+            }
+          ],
+          "line": 16,
+          "keyword": "And",
+          "operation": "Fact"
+        },
+        {
+          "text": "shipping announces that the order \"o-1\" is shipped with \"TRK-1\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "bus:shipping",
+              "family": "event"
+            }
+          ],
+          "line": 17,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ]
+    },
+    {
+      "scenario": "A customer cannot hand a parcel over",
+      "key": "shipping/hand-over.feature:19|A customer cannot hand a parcel over",
+      "label": "A customer cannot hand a parcel over",
+      "feature": "features/shipping/hand-over.feature",
+      "domain": "shipping",
+      "line": 19,
+      "actors": [
+        "customer",
+        "warehouse operator"
+      ],
+      "actions": [
+        "Hand a parcel over to the carrier"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "403"
+      ],
+      "inputs": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "ops": [
+            "shipmentsDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "label": "no shipment is changed"
+        }
+      ],
+      "semanticSteps": 6,
+      "steps": 6,
+      "gherkin": [
+        {
+          "text": "Will is a warehouse operator",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "a shipment \"s-1\" of the order \"o-1\" for \"alice@demo-shop.test\" is \"TO_PREPARE\" in \"Paris\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "shipmentsDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 20,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice hands the shipment \"s-1\" over",
+          "role": "action",
+          "semantic": true,
+          "line": 21,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Alice receives 403",
+          "role": "outcome",
+          "semantic": true,
+          "line": 22,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "no shipment is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:shipments",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 23,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "forbidden"
+      ]
+    },
+    {
+      "scenario": "The carrier does not deliver to the city of the shipment",
+      "key": "shipping/hand-over.feature:25|The carrier does not deliver to the city of the shipment",
+      "label": "The carrier does not deliver to the city of the shipment",
+      "feature": "features/shipping/hand-over.feature",
+      "domain": "shipping",
+      "line": 25,
+      "actors": [
+        "warehouse operator"
+      ],
+      "actions": [
+        "Hand a parcel over to the carrier"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "422"
+      ],
+      "inputs": [
+        {
+          "system": "carrier:labels",
+          "family": "partner",
+          "ops": [
+            "Create a parcel label"
+          ],
+          "failing": false,
+          "kinds": {
+            "Create a parcel label": "command"
+          }
+        },
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "ops": [
+            "shipmentsDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [
+        {
+          "system": "carrier:labels",
+          "family": "partner",
+          "label": "Create a parcel label",
+          "op": "createLabel"
+        }
+      ],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "label": "no shipment is changed"
+        }
+      ],
+      "semanticSteps": 7,
+      "steps": 7,
+      "gherkin": [
+        {
+          "text": "Will is a warehouse operator",
+          "role": "context",
+          "semantic": true,
+          "line": 8,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "a shipment \"s-1\" of the order \"o-1\" for \"alice@demo-shop.test\" is \"TO_PREPARE\" in \"Paris\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "shipmentsDb",
+              "family": "database"
+            }
+          ],
+          "line": 9,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "a shipment \"s-2\" of the order \"o-2\" for \"alice@demo-shop.test\" is \"TO_PREPARE\" in \"Ajaccio\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "shipmentsDb",
+              "family": "database"
+            }
+          ],
+          "line": 26,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "the carrier does not deliver to \"Ajaccio\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "carrier:labels:createLabel",
+              "family": "partner"
+            }
+          ],
+          "line": 27,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "Will hands the shipment \"s-2\" over",
+          "role": "action",
+          "semantic": true,
+          "line": 28,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Will receives 422",
+          "role": "outcome",
+          "semantic": true,
+          "line": 29,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "no shipment is changed",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:shipments",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 30,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "businessRefusal"
+      ]
+    },
+    {
+      "scenario": "A confirmed order gets a shipment to prepare",
+      "key": "shipping/prepare-shipment.feature:9|A confirmed order gets a shipment to prepare",
+      "label": "A confirmed order gets a shipment to prepare",
+      "feature": "features/shipping/prepare-shipment.feature",
+      "domain": "shipping",
+      "line": 9,
+      "actors": [],
+      "actions": [
+        "Prepare the shipment of a confirmed order"
+      ],
+      "events": [
+        "OrderConfirmed"
+      ],
+      "case": "nominal",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [
+        {
+          "system": "customers:delivery addresses",
+          "family": "partner",
+          "ops": [
+            "Read the delivery address of a customer"
+          ],
+          "failing": false,
+          "kinds": {
+            "Read the delivery address of a customer": "query"
+          }
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "label": "awaitingLabel.created",
+          "key": "db:shipments.awaitingLabel.created"
+        },
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "label": "shipments.created",
+          "key": "db:shipments.shipments.created"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 4,
+      "steps": 4,
+      "gherkin": [
+        {
+          "text": "customers delivers \"alice@demo-shop.test\" in \"Paris\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customers:delivery addresses:readDeliveryAddress",
+              "family": "partner"
+            }
+          ],
+          "line": 10,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "inventory announces that the order \"o-1\" of \"alice@demo-shop.test\" is confirmed",
+          "role": "action",
+          "semantic": true,
+          "line": 11,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "a shipment of the order \"o-1\" is created \"TO_PREPARE\" to \"Paris\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:shipments.shipments.created",
+              "family": "database"
+            }
+          ],
+          "line": 12,
+          "keyword": "Then",
+          "operation": "Fact"
+        },
+        {
+          "text": "the shipment of the order \"o-1\" awaits its label",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:shipments.awaitingLabel.created",
+              "family": "database",
+              "table": "db:shipments.shipments.created"
+            }
+          ],
+          "line": 13,
+          "keyword": "And",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "A confirmation delivered twice ships the order once",
+      "key": "shipping/prepare-shipment.feature:15|A confirmation delivered twice ships the order once",
+      "label": "A confirmation delivered twice ships the order once",
+      "feature": "features/shipping/prepare-shipment.feature",
+      "domain": "shipping",
+      "line": 15,
+      "actors": [],
+      "actions": [
+        "Prepare the shipment of a confirmed order"
+      ],
+      "events": [
+        "OrderConfirmed"
+      ],
+      "case": "ignored",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [
+        {
+          "system": "customers:delivery addresses",
+          "family": "partner",
+          "ops": [
+            "Read the delivery address of a customer"
+          ],
+          "failing": false,
+          "kinds": {
+            "Read the delivery address of a customer": "query"
+          }
+        },
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "ops": [
+            "shipmentsDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "label": "no shipment is created"
+        }
+      ],
+      "semanticSteps": 4,
+      "steps": 4,
+      "gherkin": [
+        {
+          "text": "customers delivers \"alice@demo-shop.test\" in \"Paris\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customers:delivery addresses:readDeliveryAddress",
+              "family": "partner"
+            }
+          ],
+          "line": 16,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "a shipment \"s-1\" of the order \"o-1\" for \"alice@demo-shop.test\" is \"TO_PREPARE\" in \"Paris\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "shipmentsDb",
+              "family": "database"
+            }
+          ],
+          "line": 17,
+          "keyword": "And",
+          "operation": "State"
+        },
+        {
+          "text": "inventory announces that the order \"o-1\" of \"alice@demo-shop.test\" is confirmed",
+          "role": "action",
+          "semantic": true,
+          "line": 18,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "no shipment is created",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:shipments",
+              "family": "database",
+              "absent": true
+            }
+          ],
+          "line": 19,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "A customer without address gets a shipment missing one",
+      "key": "shipping/prepare-shipment.feature:21|A customer without address gets a shipment missing one",
+      "label": "A customer without address gets a shipment missing one",
+      "feature": "features/shipping/prepare-shipment.feature",
+      "domain": "shipping",
+      "line": 21,
+      "actors": [],
+      "actions": [
+        "Prepare the shipment of a confirmed order"
+      ],
+      "events": [
+        "OrderConfirmed"
+      ],
+      "case": "nominal",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [
+        {
+          "system": "customers:delivery addresses",
+          "family": "partner",
+          "ops": [
+            "Read the delivery address of a customer"
+          ],
+          "failing": false,
+          "kinds": {
+            "Read the delivery address of a customer": "query"
+          }
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "label": "shipments.created",
+          "key": "db:shipments.shipments.created"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 3,
+      "steps": 3,
+      "gherkin": [
+        {
+          "text": "customers knows no address for \"bob@demo-shop.test\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customers:delivery addresses:readDeliveryAddress",
+              "family": "partner"
+            }
+          ],
+          "line": 22,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "inventory announces that the order \"o-2\" of \"bob@demo-shop.test\" is confirmed",
+          "role": "action",
+          "semantic": true,
+          "line": 23,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "a shipment of the order \"o-2\" is created \"MISSING_ADDRESS\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:shipments.shipments.created",
+              "family": "database"
+            }
+          ],
+          "line": 24,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "When the address cannot be read, the shipment awaits it",
+      "key": "shipping/prepare-shipment.feature:26|When the address cannot be read, the shipment awaits it",
+      "label": "When the address cannot be read, the shipment awaits it",
+      "feature": "features/shipping/prepare-shipment.feature",
+      "domain": "shipping",
+      "line": 26,
+      "actors": [],
+      "actions": [
+        "Prepare the shipment of a confirmed order"
+      ],
+      "events": [
+        "OrderConfirmed"
+      ],
+      "case": "inputDown",
+      "emittedEvents": [],
+      "outcomes": [],
+      "inputs": [
+        {
+          "system": "customers:delivery addresses",
+          "family": "partner",
+          "ops": [
+            "Read the delivery address of a customer"
+          ],
+          "failing": true,
+          "kinds": {
+            "Read the delivery address of a customer": "query"
+          }
+        }
+      ],
+      "failures": [
+        {
+          "system": "customers:delivery addresses",
+          "family": "partner",
+          "outage": "met"
+        }
+      ],
+      "effects": [],
+      "stateChanges": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "label": "shipments.created",
+          "key": "db:shipments.shipments.created"
+        }
+      ],
+      "absences": [],
+      "semanticSteps": 3,
+      "steps": 3,
+      "gherkin": [
+        {
+          "text": "customers is unavailable",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "customers:delivery addresses:readDeliveryAddress",
+              "family": "partner"
+            }
+          ],
+          "line": 27,
+          "keyword": "Given",
+          "operation": "State"
+        },
+        {
+          "text": "inventory announces that the order \"o-3\" of \"carol@demo-shop.test\" is confirmed",
+          "role": "action",
+          "semantic": true,
+          "line": 28,
+          "keyword": "When",
+          "operation": "EventReceived"
+        },
+        {
+          "text": "a shipment of the order \"o-3\" is created \"AWAITING_ADDRESS\"",
+          "role": "outcome",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "db:shipments.shipments.created",
+              "family": "database"
+            }
+          ],
+          "line": 29,
+          "keyword": "Then",
+          "operation": "Fact"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null
+    },
+    {
+      "scenario": "A customer tracks the parcel of their order",
+      "key": "shipping/track-parcel.feature:9|A customer tracks the parcel of their order",
+      "label": "A customer tracks the parcel of their order",
+      "feature": "features/shipping/track-parcel.feature",
+      "domain": "shipping",
+      "line": 9,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Track the parcel of an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "200"
+      ],
+      "inputs": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "ops": [
+            "shipmentsDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 5,
+      "steps": 5,
+      "gherkin": [
+        {
+          "text": "the parcel of the order \"o-2\" of \"Alice\" left with \"TRK-2\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "shipmentsDb",
+              "family": "database"
+            }
+          ],
+          "line": 7,
+          "keyword": "Given",
+          "operation": "ResourceInScope"
+        },
+        {
+          "text": "Alice is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 10,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Alice tracks the parcel of the order \"o-2\"",
+          "role": "action",
+          "semantic": true,
+          "line": 11,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Alice receives 200",
+          "role": "outcome",
+          "semantic": true,
+          "line": 12,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        },
+        {
+          "text": "Alice is shown the tracking number \"TRK-2\"",
+          "role": "outcome",
+          "semantic": true,
+          "line": 13,
+          "keyword": "And",
+          "operation": "Result"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "nominal"
+      ],
+      "scope": {
+        "relation": "inScope",
+        "reading": "nominal"
+      }
+    },
+    {
+      "scenario": "A customer cannot track the parcel of someone else",
+      "key": "shipping/track-parcel.feature:15|A customer cannot track the parcel of someone else",
+      "label": "A customer cannot track the parcel of someone else",
+      "feature": "features/shipping/track-parcel.feature",
+      "domain": "shipping",
+      "line": 15,
+      "actors": [
+        "customer"
+      ],
+      "actions": [
+        "Track the parcel of an order"
+      ],
+      "events": [],
+      "emittedEvents": [],
+      "outcomes": [
+        "404"
+      ],
+      "inputs": [
+        {
+          "system": "db:shipments",
+          "family": "database",
+          "ops": [
+            "shipmentsDb"
+          ],
+          "failing": false
+        }
+      ],
+      "failures": [],
+      "effects": [],
+      "stateChanges": [],
+      "absences": [],
+      "semanticSteps": 4,
+      "steps": 4,
+      "gherkin": [
+        {
+          "text": "the parcel of the order \"o-2\" of \"Alice\" left with \"TRK-2\"",
+          "role": "context",
+          "semantic": true,
+          "systems": [
+            {
+              "key": "shipmentsDb",
+              "family": "database"
+            }
+          ],
+          "line": 7,
+          "keyword": "Given",
+          "operation": "ResourceInScope"
+        },
+        {
+          "text": "Bob is a customer",
+          "role": "context",
+          "semantic": true,
+          "line": 16,
+          "keyword": "Given",
+          "operation": "ActorIs"
+        },
+        {
+          "text": "Bob tracks the parcel of the order \"o-2\"",
+          "role": "action",
+          "semantic": true,
+          "line": 17,
+          "keyword": "When",
+          "operation": "ActorPerforms"
+        },
+        {
+          "text": "Bob receives 404",
+          "role": "outcome",
+          "semantic": true,
+          "line": 18,
+          "keyword": "Then",
+          "operation": "HttpStatus"
+        }
+      ],
+      "changedInBranch": null,
+      "changedSinceRelease": null,
+      "cases": [
+        "forbidden"
+      ],
+      "scope": {
+        "relation": "outOfScope",
+        "reading": "forbiddenCovered"
+      }
+    }
+  ],
+  "actorKinds": {
+    "warehouse operator": "human",
+    "customer": "human",
+    "carrier": "webhook",
+    "visitor": "anonymous"
+  },
+  "http": {
+    "total": 4,
+    "covered": 3,
+    "written": 3,
+    "percent": 75,
+    "excluded": 0,
+    "untested": [
+      {
+        "method": "GET",
+        "path": "/shipments/{shipmentId}",
+        "tag": "shipping"
+      }
+    ],
+    "routes": [
+      {
+        "method": "POST",
+        "path": "/shipments/{shipmentId}/dispatch",
+        "tag": "shipping"
+      },
+      {
+        "method": "POST",
+        "path": "/carrier-webhooks/delivered",
+        "tag": "shipping"
+      },
+      {
+        "method": "GET",
+        "path": "/orders/{orderId}/shipment",
+        "tag": "shipping"
+      },
+      {
+        "method": "GET",
+        "path": "/shipments/{shipmentId}",
+        "tag": "shipping"
+      }
+    ],
+    "orphans": [],
+    "actionsWithoutRoute": 2,
+    "calls": {
+      "called": [],
+      "neverCalled": [
+        {
+          "method": "GET",
+          "path": "/shipments/{shipmentId}",
+          "tag": "shipping"
+        }
+      ]
+    }
+  },
+  "domainCoverage": {
+    "perDomain": [
+      {
+        "domain": "shipping",
+        "covered": 3,
+        "total": 4,
+        "percent": 75
+      }
+    ],
+    "untestedApi": [],
+    "untestedInTestedDomains": [
+      {
+        "method": "GET",
+        "path": "/shipments/{shipmentId}",
+        "tag": "shipping"
+      }
+    ],
+    "unclaimedTags": [],
+    "suggestions": []
+  },
+  "quality": {
+    "percent": 100,
+    "scenarios": 13,
+    "withoutModel": 0,
+    "byDomain": [
+      {
+        "domain": "shipping",
+        "percent": 100,
+        "scenarios": 13
+      }
+    ]
+  },
+  "apis": [
+    {
+      "system": "carrier:labels",
+      "backend": "carrier",
+      "view": "labels",
+      "variable": "carrier",
+      "family": "partner",
+      "endpoints": [
+        {
+          "key": "carrier:labels:cancelLabel",
+          "operation": "cancelLabel",
+          "description": "Cancel a parcel label",
+          "kind": "command",
+          "method": "DELETE",
+          "path": "/labels/:trackingNumber"
+        },
+        {
+          "key": "carrier:labels:createLabel",
+          "operation": "createLabel",
+          "description": "Create a parcel label",
+          "kind": "command",
+          "method": "POST",
+          "path": "/labels"
+        }
+      ]
+    },
+    {
+      "system": "customers:delivery addresses",
+      "backend": "customers",
+      "view": "delivery addresses",
+      "variable": "customers",
+      "family": "partner",
+      "endpoints": [
+        {
+          "key": "customers:delivery addresses:readDeliveryAddress",
+          "operation": "readDeliveryAddress",
+          "description": "Read the delivery address of a customer",
+          "kind": "query",
+          "method": "GET",
+          "path": "/delivery-addresses/:email"
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "summary": {
+      "passed": 13,
+      "failed": 0,
+      "pending": 0,
+      "skipped": 0,
+      "other": 0,
+      "total": 13,
+      "variants": 0,
+      "durationMs": 7811.822896,
+      "endedAt": 1793058087347,
+      "scenarios": {
+        "passed": 13,
+        "failed": 0,
+        "other": 0,
+        "total": 13
+      }
+    },
+    "byScenario": {
+      "shipping/cancelled-order.feature:8|An order cancelled before the hand-over is not shipped": {
+        "status": "passed",
+        "durationMs": 779.4215589999999,
+        "traceId": "7a5df734c1aeab714051e682d0f2a1ee",
+        "uncalledStubs": [
+          "carrier:labels:cancelLabel"
+        ],
+        "outboundCalls": [],
+        "observedEffects": [
+          {
+            "system": "db:shipments.shipments.updated",
+            "systemKey": "db:shipments.shipments.updated",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"before\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null},\"after\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"CANCELLED\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:shipments.shipments / db:shipments.shipments.created",
+            "systemKey": "db:shipments.shipments",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+            ]
+          },
+          {
+            "system": "db:shipments.awaitingLabel / db:shipments.awaitingLabel.created",
+            "systemKey": "db:shipments.awaitingLabel",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "OrderCancelled",
+            "samples": [
+              "{\"type\":\"OrderCancelled\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\"}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\"}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "OrderCancelled",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderCancelled\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\"}}"
+          }
+        ]
+      },
+      "shipping/cancelled-order.feature:14|An order cancelled after the hand-over keeps its shipment": {
+        "status": "passed",
+        "durationMs": 3086.21606,
+        "traceId": "d754dadab3907dfd5df5267fe38d1a42",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:shipments.shipments / db:shipments.shipments.created",
+            "systemKey": "db:shipments.shipments",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "OrderCancelled",
+            "samples": [
+              "{\"type\":\"OrderCancelled\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"alice@demo-shop.test\"}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-2\",\"customer\":\"alice@demo-shop.test\"}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "OrderCancelled",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderCancelled\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"alice@demo-shop.test\"}}"
+          }
+        ]
+      },
+      "shipping/delivery.feature:10|The carrier reports a parcel delivered": {
+        "status": "passed",
+        "durationMs": 49.127175,
+        "traceId": "bcb2d8e9bd461e5b66ad12fde81f5ce7",
+        "outboundCalls": [],
+        "observedEffects": [
+          {
+            "system": "db:shipments.shipments.updated",
+            "systemKey": "db:shipments.shipments.updated",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"before\":{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"},\"after\":{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"DELIVERED\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}}"
+            ]
+          },
+          {
+            "system": "bus:shipping",
+            "systemKey": "bus:shipping",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"type\":\"OrderDelivered\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"alice@demo-shop.test\"}}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:shipments.shipments / db:shipments.shipments.created",
+            "systemKey": "db:shipments.shipments",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/carrier-webhooks/delivered",
+            "request": "{\"trackingNumber\":\"TRK-2\"}",
+            "response": "{\"status\":200,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:41:23 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"id\":\"s-2\",\"orderId\":\"o-2\",\"status\":\"DELIVERED\",\"trackingNumber\":\"TRK-2\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/carrier-webhooks/delivered"
+          }
+        ]
+      },
+      "shipping/delivery.feature:16|A call without the carrier's token changes nothing": {
+        "status": "passed",
+        "durationMs": 24.46555,
+        "traceId": "02398d9c78241534a95e92815820782c",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:shipments.shipments / db:shipments.shipments.created",
+            "systemKey": "db:shipments.shipments",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/carrier-webhooks/delivered",
+            "request": "{\"trackingNumber\":\"TRK-2\"}",
+            "response": "{\"status\":401,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:41:23 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"Unknown caller.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/carrier-webhooks/delivered"
+          }
+        ]
+      },
+      "shipping/hand-over.feature:11|The warehouse hands a parcel over": {
+        "status": "passed",
+        "durationMs": 64.45962800000001,
+        "traceId": "ca108503a2347239f3f0313d44417332",
+        "outboundCalls": [
+          {
+            "operation": "carrier:labels:createLabel",
+            "count": 1
+          }
+        ],
+        "observedEffects": [
+          {
+            "system": "carrier:labels:createLabel",
+            "systemKey": "carrier:labels",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-1\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Paris\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"299c0e94-5b92-4f60-8ff1-0395644373e0\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"trackingNumber\\\":\\\"TRK-1\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"reference\":\"o-1\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Paris\"}},\"responseBody\":{\"trackingNumber\":\"TRK-1\"}}"
+            ]
+          },
+          {
+            "system": "db:shipments.shipments.updated",
+            "systemKey": "db:shipments.shipments.updated",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"before\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null},\"after\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-1\"}}"
+            ]
+          },
+          {
+            "system": "bus:shipping",
+            "systemKey": "bus:shipping",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"trackingNumber\":\"TRK-1\"}}"
+            ]
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:shipments.shipments / db:shipments.shipments.created",
+            "systemKey": "db:shipments.shipments",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+            ]
+          },
+          {
+            "system": "db:shipments.awaitingLabel / db:shipments.awaitingLabel.created",
+            "systemKey": "db:shipments.awaitingLabel",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+            ]
+          }
+        ],
+        "consumedQueries": [
+          {
+            "system": "carrier:labels:createLabel",
+            "systemKey": "carrier:labels",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-1\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Paris\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"299c0e94-5b92-4f60-8ff1-0395644373e0\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"trackingNumber\\\":\\\"TRK-1\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"reference\":\"o-1\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Paris\"}},\"responseBody\":{\"trackingNumber\":\"TRK-1\"}}"
+            ],
+            "kind": "command"
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/shipments/s-1/dispatch",
+            "response": "{\"status\":200,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:41:23 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"id\":\"s-1\",\"orderId\":\"o-1\",\"status\":\"HANDED_OVER\",\"trackingNumber\":\"TRK-1\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/shipments/s-1/dispatch"
+          }
+        ]
+      },
+      "shipping/hand-over.feature:19|A customer cannot hand a parcel over": {
+        "status": "passed",
+        "durationMs": 18.613660999999997,
+        "traceId": "18779692f759c64b903bc39fe0526d47",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:shipments.shipments / db:shipments.shipments.created",
+            "systemKey": "db:shipments.shipments",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+            ]
+          },
+          {
+            "system": "db:shipments.awaitingLabel / db:shipments.awaitingLabel.created",
+            "systemKey": "db:shipments.awaitingLabel",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/shipments/s-1/dispatch",
+            "response": "{\"status\":403,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:41:23 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"Only the warehouse hands a parcel over.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/shipments/s-1/dispatch"
+          }
+        ]
+      },
+      "shipping/hand-over.feature:25|The carrier does not deliver to the city of the shipment": {
+        "status": "passed",
+        "durationMs": 25.811742,
+        "traceId": "6bb222e28c25814a0b57e10ce9bff5b4",
+        "silentEffects": [
+          {
+            "system": "carrier:labels → createLabel",
+            "systemKey": "carrier:labels",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-2\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Ajaccio\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"e12f2fb6-d858-4c9f-bc5e-c5e6d52f1d7c\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"95\"},\"body\":{\"reference\":\"o-2\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Ajaccio\"}}}"
+            ]
+          }
+        ],
+        "outboundCalls": [
+          {
+            "operation": "carrier:labels:createLabel",
+            "count": 1
+          }
+        ],
+        "seededStates": [
+          {
+            "system": "db:shipments.shipments / db:shipments.shipments.created",
+            "systemKey": "db:shipments.shipments",
+            "change": {
+              "kind": "entries",
+              "count": 2
+            },
+            "samples": [
+              "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}",
+              "{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Ajaccio\",\"tracking_number\":null}"
+            ]
+          },
+          {
+            "system": "db:shipments.awaitingLabel / db:shipments.awaitingLabel.created",
+            "systemKey": "db:shipments.awaitingLabel",
+            "change": {
+              "kind": "entries",
+              "count": 2
+            },
+            "samples": [
+              "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}",
+              "{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Ajaccio\",\"tracking_number\":null}"
+            ]
+          }
+        ],
+        "consumedQueries": [
+          {
+            "system": "carrier:labels:createLabel",
+            "systemKey": "carrier:labels",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-2\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Ajaccio\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"e12f2fb6-d858-4c9f-bc5e-c5e6d52f1d7c\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"95\"},\"body\":{\"reference\":\"o-2\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Ajaccio\"}}}"
+            ],
+            "kind": "command"
+          }
+        ],
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/shipments/s-2/dispatch",
+            "response": "{\"status\":422,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:41:23 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"The carrier does not deliver the shipment s-2.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "POST",
+            "path": "/shipments/s-2/dispatch"
+          }
+        ]
+      },
+      "shipping/prepare-shipment.feature:9|A confirmed order gets a shipment to prepare": {
+        "status": "passed",
+        "durationMs": 60.796762,
+        "traceId": "baa9ccec06bbc4a466120efafa2dd51b",
+        "outboundCalls": [
+          {
+            "operation": "customers:delivery addresses:readDeliveryAddress",
+            "count": 1
+          }
+        ],
+        "observedEffects": [
+          {
+            "system": "db:shipments.shipments.created",
+            "systemKey": "db:shipments.shipments.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"831e60bf-a3aa-4174-aa3b-0dbf19a53111\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+            ]
+          },
+          {
+            "system": "db:shipments.awaitingLabel.created",
+            "systemKey": "db:shipments.awaitingLabel.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"831e60bf-a3aa-4174-aa3b-0dbf19a53111\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+            ]
+          }
+        ],
+        "consumedQueries": [
+          {
+            "system": "customers:delivery addresses:readDeliveryAddress",
+            "systemKey": "customers:delivery addresses",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/delivery-addresses/alice%40demo-shop.test\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"9dd0f245-62d1-4690-82d3-cdcb56183e12\",\"name\":\"customers:delivery addresses:readDeliveryAddress-scenario-email=alice@demo-shop.test\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Paris\\\",\\\"preference\\\":\\\"DEFAULT\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"},\"responseBody\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "OrderConfirmed",
+            "samples": [
+              "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "OrderConfirmed",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+          }
+        ]
+      },
+      "shipping/prepare-shipment.feature:15|A confirmation delivered twice ships the order once": {
+        "status": "passed",
+        "durationMs": 3569.772048,
+        "traceId": "b44df2e049db35b93a8ce31b2184f267",
+        "uncalledStubs": [
+          "customers:delivery addresses:readDeliveryAddress"
+        ],
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:shipments.shipments / db:shipments.shipments.created",
+            "systemKey": "db:shipments.shipments",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+            ]
+          },
+          {
+            "system": "db:shipments.awaitingLabel / db:shipments.awaitingLabel.created",
+            "systemKey": "db:shipments.awaitingLabel",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "OrderConfirmed",
+            "samples": [
+              "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "OrderConfirmed",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+          }
+        ]
+      },
+      "shipping/prepare-shipment.feature:21|A customer without address gets a shipment missing one": {
+        "status": "passed",
+        "durationMs": 45.635436999999996,
+        "traceId": "d30fe1239fcabec76e882db2ba04036d",
+        "outboundCalls": [
+          {
+            "operation": "customers:delivery addresses:readDeliveryAddress",
+            "count": 1
+          }
+        ],
+        "observedEffects": [
+          {
+            "system": "db:shipments.shipments.created",
+            "systemKey": "db:shipments.shipments.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"50732121-9204-4d30-af0d-59180d446e5b\",\"order_id\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"status\":\"MISSING_ADDRESS\",\"address_line\":null,\"postal_code\":null,\"city\":null,\"tracking_number\":null}"
+            ]
+          }
+        ],
+        "consumedQueries": [
+          {
+            "system": "customers:delivery addresses:readDeliveryAddress",
+            "systemKey": "customers:delivery addresses",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/delivery-addresses/bob%40demo-shop.test\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"64693268-a080-495d-945a-7ae087e3abf5\",\"name\":\"customers:delivery addresses:readDeliveryAddress-scenario-email=bob@demo-shop.test\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "OrderConfirmed",
+            "samples": [
+              "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "OrderConfirmed",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+          }
+        ]
+      },
+      "shipping/prepare-shipment.feature:26|When the address cannot be read, the shipment awaits it": {
+        "status": "passed",
+        "durationMs": 39.60331299999999,
+        "traceId": "8fb017c2692bbd272077468ff537c3a2",
+        "outages": [
+          {
+            "system": "customers:delivery addresses",
+            "met": [
+              "customers:delivery addresses:readDeliveryAddress"
+            ]
+          }
+        ],
+        "outboundCalls": [
+          {
+            "operation": "customers:delivery addresses:readDeliveryAddress",
+            "count": 1
+          }
+        ],
+        "observedEffects": [
+          {
+            "system": "db:shipments.shipments.created",
+            "systemKey": "db:shipments.shipments.created",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"3f2052cc-261a-4877-b97f-fc47a075ce4b\",\"order_id\":\"o-3\",\"customer\":\"carol@demo-shop.test\",\"status\":\"AWAITING_ADDRESS\",\"address_line\":null,\"postal_code\":null,\"city\":null,\"tracking_number\":null}"
+            ]
+          }
+        ],
+        "consumedQueries": [
+          {
+            "system": "customers:delivery addresses:readDeliveryAddress",
+            "systemKey": "customers:delivery addresses",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"url\":\"/delivery-addresses/carol%40demo-shop.test\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"5493d615-bfa1-447b-8da8-6ddbf200dcd0\",\"name\":\"customers:delivery addresses:readDeliveryAddress-scenario\"},\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}"
+            ]
+          }
+        ],
+        "receivedEvents": [
+          {
+            "id": "OrderConfirmed",
+            "samples": [
+              "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-3\",\"customer\":\"carol@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+            ],
+            "contents": [
+              "{\"orderId\":\"o-3\",\"customer\":\"carol@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}"
+            ]
+          }
+        ],
+        "sentMessages": [
+          {
+            "id": "OrderConfirmed",
+            "kind": "bus",
+            "step": "when",
+            "payload": "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-3\",\"customer\":\"carol@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+          }
+        ]
+      },
+      "shipping/track-parcel.feature:9|A customer tracks the parcel of their order": {
+        "status": "passed",
+        "durationMs": 26.597099000000004,
+        "traceId": "10cc0e4492e6275dda662879bb5fdabb",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:shipments.shipments / db:shipments.shipments.created",
+            "systemKey": "db:shipments.shipments",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"s-o-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/orders/o-2/shipment",
+            "response": "{\"status\":200,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:41:27 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"id\":\"s-o-2\",\"orderId\":\"o-2\",\"status\":\"HANDED_OVER\",\"trackingNumber\":\"TRK-2\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "GET",
+            "path": "/orders/o-2/shipment"
+          }
+        ]
+      },
+      "shipping/track-parcel.feature:15|A customer cannot track the parcel of someone else": {
+        "status": "passed",
+        "durationMs": 21.302862000000005,
+        "traceId": "8d36d9840ff7103726b07b772cc6f7ec",
+        "outboundCalls": [],
+        "seededStates": [
+          {
+            "system": "db:shipments.shipments / db:shipments.shipments.created",
+            "systemKey": "db:shipments.shipments",
+            "change": {
+              "kind": "entries",
+              "count": 1
+            },
+            "samples": [
+              "{\"id\":\"s-o-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}"
+            ]
+          }
+        ],
+        "requests": [
+          {
+            "method": "GET",
+            "path": "/orders/o-2/shipment",
+            "response": "{\"status\":404,\"headers\":{\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"date\":\"Mon, 26 Oct 2026 23:41:27 GMT\",\"keep-alive\":\"timeout=5\",\"transfer-encoding\":\"chunked\"},\"body\":{\"error\":\"No shipment for the order o-2.\"}}"
+          }
+        ],
+        "sutCalls": [
+          {
+            "method": "GET",
+            "path": "/orders/o-2/shipment"
+          }
+        ]
+      }
+    },
+    "stacks": [
+      "mysql + kafka"
+    ]
+  },
+  "incompleteness": {
+    "measuredWithRun": true,
+    "total": 13,
+    "complete": 10,
+    "semantic": 13,
+    "counts": {
+      "noUseCase": 0,
+      "classicGiven": 0,
+      "classicThen": 0,
+      "undefinedStep": 0,
+      "unattributedEffect": 0,
+      "unassertedEffect": 1,
+      "uncalledMock": 2,
+      "missedOutage": 0
+    },
+    "scenarios": [
+      {
+        "key": "shipping/cancelled-order.feature:8|An order cancelled before the hand-over is not shipped",
+        "problems": [
+          {
+            "kind": "uncalledMock",
+            "line": 10,
+            "text": "the carrier accepts to cancel the label \"TRK-1\"",
+            "detail": "carrier:labels:cancelLabel"
+          }
+        ]
+      },
+      {
+        "key": "shipping/hand-over.feature:25|The carrier does not deliver to the city of the shipment",
+        "problems": [
+          {
+            "kind": "unassertedEffect",
+            "line": 28,
+            "detail": "carrier:labels → createLabel"
+          }
+        ]
+      },
+      {
+        "key": "shipping/prepare-shipment.feature:15|A confirmation delivered twice ships the order once",
+        "problems": [
+          {
+            "kind": "uncalledMock",
+            "line": 16,
+            "text": "customers delivers \"alice@demo-shop.test\" in \"Paris\"",
+            "detail": "customers:delivery addresses:readDeliveryAddress"
+          }
+        ]
+      }
+    ]
+  },
+  "ways": [],
+  "scopeFindings": [],
+  "git": null,
+  "featureDomains": {
+    "flat": false,
+    "names": [
+      "shipping"
+    ],
+    "orphans": []
+  },
+  "ambiguousWrites": 0,
+  "pages": [],
+  "actionCoverage": null
+}

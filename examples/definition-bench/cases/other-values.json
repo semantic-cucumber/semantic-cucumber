@@ -1,0 +1,154 @@
+[
+ {
+  "id": "given-state-row-other",
+  "actor": "Given Olga is an operator",
+  "step": "Given the item \"i-1\" named \"Lamp\" is on the shelf",
+  "act": "When the operator looks up the item \"i-1\"",
+  "probe": "Then the operator is shown the item \"i-1\" named \"Lamp\"",
+  "playedAs": {
+   "step": "Given the item \"i-2\" named \"Chair\" is on the shelf",
+   "act": "When the operator looks up the item \"i-2\"",
+   "probe": "Then the operator is shown the item \"i-2\" named \"Chair\""
+  },
+  "answers": [
+   [
+    "intent",
+    "entity"
+   ],
+   [
+    "target1",
+    "benchDb.tables.items"
+   ],
+   [
+    "rows1",
+    "{ id: 'i-1', name: 'Lamp' }"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/given-state-row-other.steps.ts"
+   ]
+  ]
+ },
+ {
+  "id": "given-mock-price-other",
+  "actor": "Given Olga is an operator",
+  "step": "Given pricing prices \"i-1\" at 12",
+  "act": "When the operator asks for a quote of the item \"i-1\"",
+  "probe": "Then the operator is quoted 12",
+  "playedAs": {
+   "step": "Given pricing prices \"i-2\" at 30",
+   "act": "When the operator asks for a quote of the item \"i-2\"",
+   "probe": "Then the operator is quoted 30"
+  },
+  "answers": [
+   [
+    "intent",
+    "mock"
+   ],
+   [
+    "target1",
+    "pricing.requestQuote"
+   ],
+   [
+    "payload1",
+    "{ price: 12 }"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/given-mock-price-other.steps.ts"
+   ]
+  ]
+ },
+ {
+  "id": "given-state-row-named",
+  "actor": "Given Olga is an operator",
+  "step": "Given the item \"i-1\" named \"Lamp\" is on the shelf",
+  "act": "When the operator looks up the item \"i-1\"",
+  "probe": "Then the operator is shown the item \"i-1\" named \"Lamp\"",
+  "playedAs": {
+   "step": "Given the item \"i-2\" named \"Chair\" is on the shelf",
+   "act": "When the operator looks up the item \"i-2\"",
+   "probe": "Then the operator is shown the item \"i-2\" named \"Chair\""
+  },
+  "answers": [
+   [
+    "intent",
+    "entity"
+   ],
+   [
+    "target1",
+    "benchDb.tables.items"
+   ],
+   [
+    "rows1",
+    "{ id: value, name: value2 }"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/given-state-row-named.steps.ts"
+   ]
+  ]
+ },
+ {
+  "id": "given-mock-price-named",
+  "actor": "Given Olga is an operator",
+  "step": "Given pricing prices \"i-1\" at 12",
+  "act": "When the operator asks for a quote of the item \"i-1\"",
+  "probe": "Then the operator is quoted 12",
+  "playedAs": {
+   "step": "Given pricing prices \"i-2\" at 30",
+   "act": "When the operator asks for a quote of the item \"i-2\"",
+   "probe": "Then the operator is quoted 30"
+  },
+  "answers": [
+   [
+    "intent",
+    "mock"
+   ],
+   [
+    "target1",
+    "pricing.requestQuote"
+   ],
+   [
+    "payload1",
+    "{ price: value2 }"
+   ],
+   [
+    "more1",
+    "done"
+   ],
+   [
+    "file",
+    "new"
+   ],
+   [
+    "fileName",
+    "passage/given-mock-price-named.steps.ts"
+   ]
+  ]
+ }
+]

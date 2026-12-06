@@ -1,0 +1,19 @@
+{
+  "name": "storefront",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite app/vanilla --port 4200"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "11.3.0",
+    "@playwright/test": "^1.48.0",
+    "@semantic-cucumber/cucumber": "*",
+    "@semantic-cucumber/playwright": "*",
+    "@semantic-cucumber/system": "*",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.23.13",
+    "typescript": "5.5.4",
+    "vite": "^5.4.0"
+  }
+}

@@ -1,0 +1,295 @@
+{
+ "closed": {
+  "domains": [
+   {
+    "count": 13,
+    "node": "d|shipping",
+    "open": false,
+    "title": "Shipping",
+    "useCases": null
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Carrier",
+      "value": "carrier"
+     },
+     {
+      "label": "Customer",
+      "value": "customer"
+     },
+     {
+      "label": "Warehouse operator",
+      "value": "warehouse operator"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ },
+ "unfolded": {
+  "domains": [
+   {
+    "count": 13,
+    "node": "d|shipping",
+    "open": true,
+    "title": "Shipping",
+    "useCases": [
+     {
+      "apart": false,
+      "count": 3,
+      "label": "Hand a parcel over to the carrier",
+      "node": "u|shipping|Hand a parcel over to the carrier",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "shipping/hand-over.feature:11|The warehouse hands a parcel over",
+        "name": "The warehouse hands a parcel over",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "shipping/hand-over.feature:19|A customer cannot hand a parcel over",
+        "name": "A customer cannot hand a parcel over",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "shipping/hand-over.feature:25|The carrier does not deliver to the city of the shipment",
+        "name": "The carrier does not deliver to the city of the shipment",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 4,
+      "label": "Prepare the shipment of a confirmed order",
+      "node": "u|shipping|Prepare the shipment of a confirmed order",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "shipping/prepare-shipment.feature:9|A confirmed order gets a shipment to prepare",
+        "name": "A confirmed order gets a shipment to prepare",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "shipping/prepare-shipment.feature:15|A confirmation delivered twice ships the order once",
+        "name": "A confirmation delivered twice ships the order once",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "shipping/prepare-shipment.feature:21|A customer without address gets a shipment missing one",
+        "name": "A customer without address gets a shipment missing one",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "shipping/prepare-shipment.feature:26|When the address cannot be read, the shipment awaits it",
+        "name": "When the address cannot be read, the shipment awaits it",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Report a parcel delivered",
+      "node": "u|shipping|Report a parcel delivered",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "shipping/delivery.feature:10|The carrier reports a parcel delivered",
+        "name": "The carrier reports a parcel delivered",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "shipping/delivery.feature:16|A call without the carrier's token changes nothing",
+        "name": "A call without the carrier's token changes nothing",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Stop the shipment of a cancelled order",
+      "node": "u|shipping|Stop the shipment of a cancelled order",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "shipping/cancelled-order.feature:8|An order cancelled before the hand-over is not shipped",
+        "name": "An order cancelled before the hand-over is not shipped",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "shipping/cancelled-order.feature:14|An order cancelled after the hand-over keeps its shipment",
+        "name": "An order cancelled after the hand-over keeps its shipment",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Track the parcel of an order",
+      "node": "u|shipping|Track the parcel of an order",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "shipping/track-parcel.feature:9|A customer tracks the parcel of their order",
+        "name": "A customer tracks the parcel of their order",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "shipping/track-parcel.feature:15|A customer cannot track the parcel of someone else",
+        "name": "A customer cannot track the parcel of someone else",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "filters": {
+   "actor": {
+    "all": {
+     "key": "tree.filter.allActors"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.actor"
+    },
+    "options": [
+     {
+      "label": "Carrier",
+      "value": "carrier"
+     },
+     {
+      "label": "Customer",
+      "value": "customer"
+     },
+     {
+      "label": "Warehouse operator",
+      "value": "warehouse operator"
+     }
+    ]
+   },
+   "status": {
+    "all": {
+     "key": "tree.filter.allStatuses"
+    },
+    "chosen": "",
+    "heading": {
+     "key": "tree.filter.status"
+    },
+    "options": [
+     {
+      "label": "Passed",
+      "value": "passed"
+     }
+    ]
+   },
+   "text": ""
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@examples/setup-orders-in-container",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Setup D (129): the tests run in a container on demo-shop's compose network, as orders and its dependencies do; the library is installed from its npm pack archives.",
+  "scripts": {
+    "ti:run": "tsx ../../../apps/demo-shop/shared/src/stack-lock-cli.ts run setup-orders-in-container -- bash run.sh"
+  }
+}

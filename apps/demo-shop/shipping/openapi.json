@@ -1,0 +1,153 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "demo-shop shipping",
+    "version": "1.0.0"
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/shipments/{shipmentId}/dispatch": {
+      "post": {
+        "summary": "Hand a parcel over to the carrier",
+        "parameters": [
+          {
+            "name": "shipmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Handed over"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Not allowed"
+          },
+          "404": {
+            "description": "No such shipment"
+          },
+          "409": {
+            "description": "Not ready"
+          },
+          "502": {
+            "description": "Carrier failed"
+          }
+        },
+        "tags": [
+          "shipping"
+        ]
+      }
+    },
+    "/carrier-webhooks/delivered": {
+      "post": {
+        "summary": "Report a parcel delivered",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Delivered"
+          },
+          "400": {
+            "description": "Malformed request"
+          },
+          "401": {
+            "description": "Unknown caller"
+          },
+          "404": {
+            "description": "No such parcel"
+          }
+        },
+        "tags": [
+          "shipping"
+        ]
+      }
+    },
+    "/orders/{orderId}/shipment": {
+      "get": {
+        "summary": "Track the parcel of an order",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Shipment"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "404": {
+            "description": "No shipment for this order"
+          }
+        },
+        "tags": [
+          "shipping"
+        ]
+      }
+    },
+    "/shipments/{shipmentId}": {
+      "get": {
+        "summary": "Read a shipment",
+        "parameters": [
+          {
+            "name": "shipmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Shipment"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Not allowed"
+          },
+          "404": {
+            "description": "No such shipment"
+          }
+        },
+        "tags": [
+          "shipping"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,969 @@
+{
+ "blind": {
+  "folded": [],
+  "head": {
+   "key": "blind.head",
+   "params": {
+    "count": 2
+   }
+  },
+  "more": null,
+  "shown": [
+   {
+    "effect": {
+     "key": "blind.routeInventory.effect"
+    },
+    "fix": {
+     "key": "blind.routeInventory.fix"
+    },
+    "source": "routeInventory",
+    "what": {
+     "key": "blind.routeInventory.what"
+    }
+   },
+   {
+    "effect": {
+     "key": "blind.anonymousActor.effect"
+    },
+    "fix": {
+     "key": "blind.anonymousActor.fix"
+    },
+    "source": "anonymousActor",
+    "what": {
+     "key": "blind.anonymousActor.what"
+    }
+   }
+  ]
+ },
+ "details": {
+  "executions": null,
+  "features": {
+   "label": {
+    "key": "home.more.features",
+    "params": {
+     "count": 14
+    }
+   },
+   "value": "14"
+  },
+  "nominal": {
+   "hint": [
+    {
+     "key": "home.more.nominalTotal",
+     "params": {
+      "total": 23
+     }
+    }
+   ],
+   "label": {
+    "key": "home.more.nominal",
+    "params": {
+     "count": 21,
+     "percent": 91.3
+    }
+   },
+   "nominalScenarios": 21,
+   "totalScenarios": 23
+  },
+  "passed": null,
+  "quality": {
+   "percent": 92.3
+  },
+  "scenarios": {
+   "label": {
+    "key": "home.more.scenarios",
+    "params": {
+     "count": 24
+    }
+   },
+   "value": "24"
+  },
+  "useCases": {
+   "label": {
+    "key": "home.more.actions",
+    "params": {
+     "count": 17
+    }
+   },
+   "value": "17"
+  }
+ },
+ "domains": {
+  "flat": false,
+  "orphans": [],
+  "rows": [
+   {
+    "cases": {
+     "percent": 25,
+     "text": {
+      "key": "home.domain.cases",
+      "params": {
+       "covered": 1,
+       "total": 4
+      }
+     },
+     "tier": "low"
+    },
+    "domain": "push",
+    "matrix": {
+     "state": "tables",
+     "tables": [
+      {
+       "columns": [
+        {
+         "key": "case.nominal"
+        },
+        {
+         "key": "case.unauthenticated"
+        },
+        {
+         "key": "case.forbidden"
+        },
+        {
+         "key": "case.notFound"
+        }
+       ],
+       "head": {
+        "key": "home.matrix.useCase"
+       },
+       "rows": [
+        {
+         "cells": [
+          {
+           "state": "uncovered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Have the service cut its live channel"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Raise an alert, pushed on the live channel"
+        }
+       ]
+      }
+     ]
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": {
+     "percent": 50,
+     "text": {
+      "key": "home.domain.cases",
+      "params": {
+       "covered": 13,
+       "total": 26
+      }
+     },
+     "tier": "mid"
+    },
+    "domain": "http",
+    "matrix": {
+     "state": "tables",
+     "tables": [
+      {
+       "columns": [
+        {
+         "key": "case.nominal"
+        },
+        {
+         "key": "case.unauthenticated"
+        },
+        {
+         "key": "case.forbidden"
+        },
+        {
+         "key": "case.notFound"
+        }
+       ],
+       "head": {
+        "key": "home.matrix.useCase"
+       },
+       "rows": [
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Ask each external API for its token"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Ask the carrier for its token"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Ask the carrier for its token, if it hands any"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Ask the three external APIs for their tokens"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Download an invoice as PDF"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Export the orders as CSV"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Import a CSV sent as text"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Post a notice to the catalog"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Read the opening hours"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Read the preferences, set as cookies"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Read what the service received, with a header of the call"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Read what the service received, with a query of the call"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Upload a file as multipart"
+        }
+       ]
+      }
+     ]
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": {
+     "percent": 66.7,
+     "text": {
+      "key": "home.domain.cases",
+      "params": {
+       "covered": 2,
+       "total": 3
+      }
+     },
+     "tier": "mid"
+    },
+    "domain": "bus",
+    "matrix": {
+     "state": "tables",
+     "tables": [
+      {
+       "columns": [
+        {
+         "key": "case.nominal"
+        },
+        {
+         "key": "case.unauthenticated"
+        },
+        {
+         "key": "case.forbidden"
+        },
+        {
+         "key": "case.notFound"
+        }
+       ],
+       "head": {
+        "key": "home.matrix.useCase"
+       },
+       "rows": [
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Record a temperature reading, published in Avro"
+        }
+       ]
+      },
+      {
+       "columns": [
+        {
+         "key": "case.nominal"
+        }
+       ],
+       "head": {
+        "key": "home.matrix.useCaseByEvent"
+       },
+       "rows": [
+        {
+         "cells": [
+          {
+           "state": "covered"
+          }
+         ],
+         "name": "Apply a calibration to a sensor, received in Avro"
+        }
+       ]
+      }
+     ]
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   }
+  ]
+ },
+ "explanations": {
+  "cases": {
+   "definition": [
+    {
+     "key": "home.exp.cases",
+     "params": {
+      "detail": {
+       "key": "home.exp.casesDetail",
+       "params": {
+        "covered": 16,
+        "total": 33
+       }
+      }
+     }
+    },
+    {
+     "key": "home.exp.casesEvents"
+    },
+    {
+     "key": "home.exp.casesProven"
+    }
+   ],
+   "reading": null
+  },
+  "plane": null,
+  "quality": {
+   "byDomain": [
+    {
+     "domain": "http",
+     "percent": 90.6,
+     "tier": "high"
+    },
+    {
+     "domain": "bus",
+     "percent": 100,
+     "tier": "high"
+    },
+    {
+     "domain": "push",
+     "percent": 100,
+     "tier": "high"
+    }
+   ],
+   "definition": [
+    {
+     "key": "home.exp.quality"
+    }
+   ]
+  },
+  "routes": null,
+  "semantic": {
+   "definition": {
+    "key": "home.exp.complete"
+   },
+   "toMigrate": {
+    "key": "home.exp.completeGo",
+    "params": {
+     "count": 3
+    }
+   }
+  }
+ },
+ "header": {
+  "gauges": [
+   {
+    "fraction": {
+     "key": "home.stat.casesFraction",
+     "params": {
+      "covered": 16,
+      "total": 33
+     }
+    },
+    "gap": [],
+    "kind": "cases",
+    "percent": 48.5,
+    "tier": "low"
+   },
+   {
+    "barPercent": 87.5,
+    "incomplete": {
+     "key": "home.stat.incomplete",
+     "params": {
+      "count": 3
+     }
+    },
+    "kind": "semantic",
+    "semantic": 21,
+    "tier": "high",
+    "total": 24
+   },
+   {
+    "kind": "lastRun",
+    "run": {
+     "failing": false,
+     "opens": null,
+     "passed": 22,
+     "statuses": [
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.passed",
+        "params": {
+         "count": 22
+        }
+       }
+      },
+      {
+       "failure": false,
+       "said": {
+        "key": "home.run.failed",
+        "params": {
+         "count": 0
+        }
+       }
+      }
+     ],
+     "total": 22
+    }
+   }
+  ],
+  "stacksBanner": null,
+  "title": {
+   "project": "@examples/technical-bench",
+   "scope": []
+  }
+ },
+ "migration": null,
+ "questions": [
+  {
+   "detail": {
+    "key": "question.access.detail.openWithoutToken"
+   },
+   "kind": {
+    "key": "question.access"
+   },
+   "wording": [
+    {
+     "key": "question.access.openWithoutToken",
+     "params": {
+      "action": "Read the opening hours"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "question.failing",
+    "params": {
+     "system": "catalog:tokens"
+    }
+   },
+   "kind": {
+    "key": "question.dependency"
+   },
+   "wording": [
+    {
+     "key": "question.dependency.other",
+     "params": {
+      "action": "Ask each external API for its token",
+      "system": "catalog:tokens"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "question.failing",
+    "params": {
+     "system": "carrier:tokens"
+    }
+   },
+   "kind": {
+    "key": "question.dependency"
+   },
+   "wording": [
+    {
+     "key": "question.dependency.other",
+     "params": {
+      "action": "Ask the carrier for its token",
+      "system": "carrier:tokens"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "case.unauthenticated"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.unauthenticated",
+     "params": {
+      "action": "Ask the carrier for its token, if it hands any"
+     }
+    }
+   ]
+  },
+  {
+   "detail": {
+    "key": "case.unauthenticated"
+   },
+   "kind": {
+    "key": "question.case"
+   },
+   "wording": [
+    {
+     "key": "question.case.unauthenticated",
+     "params": {
+      "action": "Ask the three external APIs for their tokens"
+     }
+    }
+   ]
+  }
+ ],
+ "stackMatrix": null,
+ "tracks": {
+  "count": {
+   "key": "cta.count",
+   "params": {
+    "count": 4
+   }
+  },
+  "folded": [
+   {
+    "defect": false,
+    "kind": "shallow",
+    "n": 14,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.shallow.sentence",
+     "params": {
+      "count": 14
+     }
+    },
+    "sheet": "shallow",
+    "unit": {
+     "key": "guide.shallow.unit",
+     "params": {
+      "count": 14
+     }
+    },
+    "verb": {
+     "key": "cta.shallow.verb"
+    }
+   }
+  ],
+  "more": {
+   "key": "cta.more",
+   "params": {
+    "count": 1
+   }
+  },
+  "none": null,
+  "shown": [
+   {
+    "defect": false,
+    "kind": "cases",
+    "n": 17,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.cases.sentence",
+     "params": {
+      "count": 17
+     }
+    },
+    "sheet": "cases",
+    "unit": {
+     "key": "guide.cases.unit",
+     "params": {
+      "count": 17
+     }
+    },
+    "verb": {
+     "key": "cta.cases.verb"
+    }
+   },
+   {
+    "defect": false,
+    "kind": "holes",
+    "n": 1,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.unmockedQuery.sentence",
+     "params": {
+      "count": 1
+     }
+    },
+    "sheet": "unmockedQuery",
+    "unit": {
+     "key": "guide.unmockedQuery.unit",
+     "params": {
+      "count": 1
+     }
+    },
+    "verb": {
+     "key": "cta.holes.verb"
+    }
+   },
+   {
+    "defect": false,
+    "kind": "incomplete",
+    "n": 3,
+    "note": null,
+    "others": [],
+    "sentence": {
+     "key": "guide.incomplete.sentence",
+     "params": {
+      "count": 3,
+      "total": 24
+     }
+    },
+    "sheet": "incomplete",
+    "unit": {
+     "key": "guide.incomplete.unit",
+     "params": {
+      "count": 3
+     }
+    },
+    "verb": {
+     "key": "cta.incomplete.verb"
+    }
+   }
+  ]
+ },
+ "uncovered": {
+  "blind": {
+   "effect": {
+    "key": "blind.routeInventory.effect"
+   },
+   "fix": {
+    "key": "blind.routeInventory.fix"
+   },
+   "source": "routeInventory",
+   "what": {
+    "key": "blind.routeInventory.what"
+   }
+  },
+  "state": "unmeasured"
+ },
+ "ways": null
+}

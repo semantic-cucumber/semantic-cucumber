@@ -1,0 +1,6 @@
+{
+  "default": {
+    "paths": ["test/fixtures/cucumber-project/features/**/*.feature"],
+    "import": ["test/fixtures/cucumber-project/steps.ts"]
+  }
+}

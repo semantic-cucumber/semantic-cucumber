@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "noEmit": true,
+    "rootDir": "../.."
+  },
+  "include": ["*.ts", "../../apps/demo-shop/*/test/report/**/*.ts", "../../examples/technical-bench/browser/test/report/**/*.ts", "../../examples/technical-bench/test/report/**/*.ts"]
+}

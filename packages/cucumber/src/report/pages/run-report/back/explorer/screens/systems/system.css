@@ -1,0 +1,26 @@
+/* Every side sheet reads alike: serif section titles, rules between rows, chips on tokens. */
+dialog.sheet .system-sheet__heading, dialog.sheet .subh { margin:1.6rem 0 .4rem; font:400 1.3rem/1.3 var(--serif); letter-spacing:0; text-transform:none; color:var(--ink); }
+dialog.sheet .system-sheet__slice { padding:.75rem 0; border:0; border-top:1px solid var(--line); border-radius:0; background:none; margin:0; }
+dialog.sheet .system-sheet__scenario-row { display:flex; align-items:baseline; flex-wrap:wrap; gap:.5rem; }
+#systemDlgBody > .system-sheet__scenario-row { padding:.45rem 0; border-top:1px solid var(--line); }
+dialog.sheet .system-sheet__scenario { border:0; background:none; padding:0; font:inherit; font-size:.92rem; color:var(--ink); text-align:left; cursor:pointer; }
+dialog.sheet .system-sheet__scenario:hover { color:var(--green); text-decoration:underline; }
+dialog.sheet .system-sheet__roles { margin-left:auto; display:flex; gap:.3rem; }
+dialog.sheet .system-sheet__role { font-size:.72rem; font-weight:600; padding:.1rem .5rem; border:0; border-radius:0; background:var(--soft); color:var(--green); }
+dialog.sheet .system-sheet__role--failure { background:var(--warn-soft); color:var(--warn); }
+.badge--met { color:var(--green); border-color:var(--green); }
+.system-card .catalog-card__name { display:flex; align-items:center; gap:.5rem; }
+.system-card { min-height:0; }
+.system-card__icon { display:inline-flex; flex:none; }
+.system-card__icon svg { width:18px; height:18px; fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; stroke:var(--green); }
+.system-card__stats { display:grid; grid-template-columns:repeat(3,1fr); }
+.system-card__stats > div { display:flex; flex-direction:column; padding:0 .8rem; border-left:1px solid var(--line); }
+.system-card__stats > div:first-child { padding-left:0; border-left:0; }
+.system-card__stats b { font:400 2rem/1.1 var(--figures); }
+.system-card__stats span { font-size:.8rem; color:var(--muted); }
+.system-card__stat--zero b, .sheet-figures__figure--zero b { color:var(--muted); }
+.system-sheet__slice-name { font-family:var(--mono); font-size:.84rem; font-weight:600; }
+.system-sheet__slice-name--prose { font-family:inherit; font-size:.88rem; }
+.system-sheet__slice details .system-sheet__scenario-row { padding-left:.8rem; }
+.system-sheet__links { margin-top:1rem; display:flex; gap:1rem; }
+.system-sheet__links a { cursor:pointer; font-size:.85rem; }

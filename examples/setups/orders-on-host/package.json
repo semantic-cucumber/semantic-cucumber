@@ -1,0 +1,10 @@
+{
+  "name": "@examples/setup-orders-on-host",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Montage B (129 · 0): orders runs on the host through env.start, its dependencies in demo-shop's compose.",
+  "scripts": {
+    "ti:run": "tsx ../../../apps/demo-shop/shared/src/stack-lock-cli.ts run setup-orders-on-host -- npx semantic-cucumber run"
+  }
+}

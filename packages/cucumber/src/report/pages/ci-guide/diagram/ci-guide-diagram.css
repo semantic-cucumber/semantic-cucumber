@@ -1,0 +1,19 @@
+
+  .guide-diagram { margin: 0 0 1.6rem; max-width: 980px; }
+  .guide-diagram svg { display: block; width: 100%; height: auto; }
+  .guide-diagram figcaption { margin-top: .5rem; font-size: .8rem; color: var(--muted); }
+  .gd-box { fill: var(--panel); stroke: var(--line); }
+  .gd-rule { stroke: var(--line); }
+  .gd-title { font: 600 13px var(--mono); fill: var(--ink); }
+  .gd-label { font: 13px var(--sans); fill: var(--ink); }
+  .gd-note { font: 12px var(--sans); fill: var(--muted); }
+  .gd-code { font: 11px var(--mono); fill: var(--ink); }
+  .gd-arrow { stroke: var(--muted); stroke-width: 1.4; }
+  .gd-head { fill: var(--muted); }
+  .gd-arrow-label { font: italic 12px var(--sans); fill: var(--muted); text-anchor: middle; }
+  .gd-badge circle { fill: var(--bg); stroke: var(--muted); stroke-width: 1.4; transition: fill .2s, stroke .2s; }
+  .gd-badge text { font: 600 11px var(--mono); fill: var(--ink); text-anchor: middle; pointer-events: none; }
+  .gd-badge.done circle { fill: var(--green); stroke: var(--green); }
+  .gd-badge.done text { fill: var(--bg); }
+  .gd-badge.lit circle, .gd-badge:hover circle { stroke: var(--ink); stroke-width: 2.4; }
+  .guide-step:target { outline: 2px solid var(--green); outline-offset: 2px; }

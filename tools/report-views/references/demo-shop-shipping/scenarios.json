@@ -1,0 +1,5005 @@
+{
+ "shipping/cancelled-order.feature:14|An order cancelled after the hand-over keeps its shipment": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Stop the shipment of a cancelled order",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": null,
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSo"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "shipmentsDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no shipment is changed for a while",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "event": "OrderCancelled",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderCancelled\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"alice@demo-shop.test\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderCancelled"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Stop the shipment of a cancelled order"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "shipmentsDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "outcomes": [],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no shipment is changed for a while",
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "OrderCancelled",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderCancelled\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"alice@demo-shop.test\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderCancelled"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a shipment \"s-2\" of the order \"o-2\" for \"alice@demo-shop.test\" is \"HANDED_OVER\" in \"Paris\" with \"TRK-2\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "shipmentsDb",
+       "payloads": [],
+       "sub": null,
+       "title": "shipmentsDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "orders announces that the order \"o-2\" of \"alice@demo-shop.test\" is cancelled"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no shipment is changed for a while"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:shipments",
+       "payloads": [],
+       "sub": null,
+       "title": "shipments"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "shipping/cancelled-order.feature:8|An order cancelled before the hand-over is not shipped": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Stop the shipment of a cancelled order",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": null,
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSo"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "shipmentsDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.awaitingLabel / db:shipments.awaitingLabel.created",
+        "systemKey": "db:shipments.awaitingLabel",
+        "systemName": "db:shipments.awaitingLabel.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "database",
+      "key": "db:shipments.shipments.updated",
+      "kind": "tile",
+      "label": "shipments.updated",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null},\"after\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"CANCELLED\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}}"
+        ],
+        "system": "db:shipments.shipments.updated",
+        "systemKey": "db:shipments.shipments.updated"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "event": "OrderCancelled",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderCancelled\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderCancelled"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Stop the shipment of a cancelled order"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "shipmentsDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.awaitingLabel / db:shipments.awaitingLabel.created",
+        "systemKey": "db:shipments.awaitingLabel",
+        "systemName": "db:shipments.awaitingLabel.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "key": "db:shipments.shipments.updated",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "shipments.updated"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null},\"after\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"CANCELLED\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}}"
+        ],
+        "system": "db:shipments.shipments.updated",
+        "systemKey": "db:shipments.shipments.updated"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "OrderCancelled",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderCancelled\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderCancelled"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a shipment \"s-1\" of the order \"o-1\" for \"alice@demo-shop.test\" is \"TO_PREPARE\" in \"Paris\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "shipmentsDb",
+       "payloads": [],
+       "sub": null,
+       "title": "shipmentsDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "carrier"
+      },
+      {
+       "actor": false,
+       "text": " accepts to cancel the label \"TRK-1\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "carrier:labels:cancelLabel",
+       "payloads": [],
+       "sub": "labels",
+       "title": "Carrier"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "orders announces that the order \"o-1\" of \"alice@demo-shop.test\" is cancelled"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the shipment \"s-1\" goes from \"TO_PREPARE\" to \"CANCELLED\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:shipments.shipments.updated",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"before\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null},\"after\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"CANCELLED\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}}"
+         ],
+         "system": "db:shipments.shipments.updated",
+         "systemKey": "db:shipments.shipments.updated"
+        }
+       ],
+       "sub": "shipments.updated",
+       "title": "shipments"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "shipping/delivery.feature:10|The carrier reports a parcel delivered": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Report a parcel delivered",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /carrier-webhooks/delivered"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "shipmentsDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "event",
+      "kind": "tile",
+      "label": {
+       "key": "family.event"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"OrderDelivered\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"alice@demo-shop.test\"}}"
+        ],
+        "system": "bus:shipping",
+        "systemKey": "bus:shipping"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "bus:shipping",
+      "title": "shipping",
+      "type": {
+       "key": "systemType.event"
+      }
+     },
+     {
+      "family": "database",
+      "key": "db:shipments.shipments.updated",
+      "kind": "tile",
+      "label": "shipments.updated",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"},\"after\":{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"DELIVERED\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}}"
+        ],
+        "system": "db:shipments.shipments.updated",
+        "systemKey": "db:shipments.shipments.updated"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "globe",
+       "kind": {
+        "key": "actorKind.webhook"
+       },
+       "name": "Carrier"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Report a parcel delivered"
+     },
+     "sub": {
+      "route": "POST /carrier-webhooks/delivered"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "shipmentsDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "shipping"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Event"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"OrderDelivered\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"alice@demo-shop.test\"}}"
+        ],
+        "system": "bus:shipping",
+        "systemKey": "bus:shipping"
+       }
+      ],
+      "state": "plain",
+      "system": "bus:shipping"
+     },
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "key": "db:shipments.shipments.updated",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "shipments.updated"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"},\"after\":{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"DELIVERED\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}}"
+        ],
+        "system": "db:shipments.shipments.updated",
+        "systemKey": "db:shipments.shipments.updated"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "webhook",
+       "name": "carrier"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a shipment \"s-2\" of the order \"o-2\" for \"alice@demo-shop.test\" is \"HANDED_OVER\" in \"Paris\" with \"TRK-2\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "shipmentsDb",
+       "payloads": [],
+       "sub": null,
+       "title": "shipmentsDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "carrier"
+      },
+      {
+       "actor": false,
+       "text": " reports the parcel \"TRK-2\" delivered"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "carrier"
+      },
+      {
+       "actor": false,
+       "text": " receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the shipment \"s-2\" goes from \"HANDED_OVER\" to \"DELIVERED\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:shipments.shipments.updated",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"before\":{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"},\"after\":{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"DELIVERED\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}}"
+         ],
+         "system": "db:shipments.shipments.updated",
+         "systemKey": "db:shipments.shipments.updated"
+        }
+       ],
+       "sub": "shipments.updated",
+       "title": "shipments"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "shipping announces that the order \"o-2\" is delivered"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "bus:shipping",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"type\":\"OrderDelivered\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"alice@demo-shop.test\"}}"
+         ],
+         "system": "bus:shipping",
+         "systemKey": "bus:shipping"
+        }
+       ],
+       "sub": null,
+       "title": "shipping"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "shipping/delivery.feature:16|A call without the carrier's token changes nothing": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Report a parcel delivered",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /carrier-webhooks/delivered"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "401",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "shipmentsDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no shipment is changed",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "globe",
+       "kind": {
+        "key": "actorKind.webhook"
+       },
+       "name": "Carrier"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Report a parcel delivered"
+     },
+     "sub": {
+      "route": "POST /carrier-webhooks/delivered"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "shipmentsDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "401",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no shipment is changed",
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "webhook",
+       "name": "carrier"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a shipment \"s-2\" of the order \"o-2\" for \"alice@demo-shop.test\" is \"HANDED_OVER\" in \"Paris\" with \"TRK-2\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "shipmentsDb",
+       "payloads": [],
+       "sub": null,
+       "title": "shipmentsDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "carrier"
+      },
+      {
+       "actor": false,
+       "text": " presents no token"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "carrier"
+      },
+      {
+       "actor": false,
+       "text": " reports the parcel \"TRK-2\" delivered"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "carrier"
+      },
+      {
+       "actor": false,
+       "text": " receives 401"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no shipment is changed"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:shipments",
+       "payloads": [],
+       "sub": null,
+       "title": "shipments"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "shipping/hand-over.feature:11|The warehouse hands a parcel over": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Hand a parcel over to the carrier",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /shipments/s-1/dispatch"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "shipmentsDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.awaitingLabel / db:shipments.awaitingLabel.created",
+        "systemKey": "db:shipments.awaitingLabel",
+        "systemName": "db:shipments.awaitingLabel.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "event",
+      "kind": "tile",
+      "label": {
+       "key": "family.event"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"trackingNumber\":\"TRK-1\"}}"
+        ],
+        "system": "bus:shipping",
+        "systemKey": "bus:shipping"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "bus:shipping",
+      "title": "shipping",
+      "type": {
+       "key": "systemType.event"
+      }
+     },
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": "Create a parcel label",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-1\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Paris\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"trackingNumber\\\":\\\"TRK-1\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"reference\":\"o-1\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Paris\"}},\"responseBody\":{\"trackingNumber\":\"TRK-1\"}}"
+        ],
+        "system": "carrier:labels:createLabel",
+        "systemKey": "carrier:labels"
+       }
+      ],
+      "state": "plain",
+      "sub": "labels",
+      "system": "carrier:labels",
+      "title": "Carrier",
+      "type": {
+       "key": "systemType.partner"
+      }
+     },
+     {
+      "family": "database",
+      "key": "db:shipments.shipments.updated",
+      "kind": "tile",
+      "label": "shipments.updated",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null},\"after\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-1\"}}"
+        ],
+        "system": "db:shipments.shipments.updated",
+        "systemKey": "db:shipments.shipments.updated"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [
+     {
+      "label": "200",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-1\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Paris\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"trackingNumber\\\":\\\"TRK-1\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"reference\":\"o-1\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Paris\"}},\"responseBody\":{\"trackingNumber\":\"TRK-1\"}}"
+        ],
+        "system": "carrier:labels:createLabel",
+        "systemKey": "carrier:labels"
+       }
+      ],
+      "system": "carrier:labels",
+      "title": {
+       "key": "box.return.title"
+      },
+      "tone": "ok"
+     }
+    ],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Warehouse operator"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Hand a parcel over to the carrier"
+     },
+     "sub": {
+      "route": "POST /shipments/s-1/dispatch"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "shipmentsDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.awaitingLabel / db:shipments.awaitingLabel.created",
+        "systemKey": "db:shipments.awaitingLabel",
+        "systemName": "db:shipments.awaitingLabel.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "shipping"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Event"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"trackingNumber\":\"TRK-1\"}}"
+        ],
+        "system": "bus:shipping",
+        "systemKey": "bus:shipping"
+       }
+      ],
+      "state": "plain",
+      "system": "bus:shipping"
+     },
+     {
+      "family": "partner",
+      "heading": {
+       "backend": "carrier",
+       "sub": "labels"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Create a parcel label"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-1\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Paris\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"trackingNumber\\\":\\\"TRK-1\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"reference\":\"o-1\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Paris\"}},\"responseBody\":{\"trackingNumber\":\"TRK-1\"}}"
+        ],
+        "system": "carrier:labels:createLabel",
+        "systemKey": "carrier:labels"
+       }
+      ],
+      "state": "plain",
+      "system": "carrier:labels"
+     },
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "key": "db:shipments.shipments.updated",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "shipments.updated"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"before\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null},\"after\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-1\"}}"
+        ],
+        "system": "db:shipments.shipments.updated",
+        "systemKey": "db:shipments.shipments.updated"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [
+     {
+      "down": false,
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-1\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Paris\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"trackingNumber\\\":\\\"TRK-1\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"reference\":\"o-1\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Paris\"}},\"responseBody\":{\"trackingNumber\":\"TRK-1\"}}"
+        ],
+        "system": "carrier:labels:createLabel",
+        "systemKey": "carrier:labels"
+       }
+      ],
+      "status": 200,
+      "system": "carrier:labels"
+     }
+    ],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "warehouse operator"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will is a "
+      },
+      {
+       "actor": true,
+       "text": "warehouse operator"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a shipment \"s-1\" of the order \"o-1\" for \"alice@demo-shop.test\" is \"TO_PREPARE\" in \"Paris\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "shipmentsDb",
+       "payloads": [],
+       "sub": null,
+       "title": "shipmentsDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "carrier"
+      },
+      {
+       "actor": false,
+       "text": " labels the parcel \"TRK-1\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "carrier:labels:createLabel",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-1\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Paris\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"trackingNumber\\\":\\\"TRK-1\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"reference\":\"o-1\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Paris\"}},\"responseBody\":{\"trackingNumber\":\"TRK-1\"}}"
+         ],
+         "system": "carrier:labels:createLabel",
+         "systemKey": "carrier:labels"
+        }
+       ],
+       "sub": "labels",
+       "title": "Carrier"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will hands the shipment \"s-1\" over"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "carrier"
+      },
+      {
+       "actor": false,
+       "text": " is asked for a label for the order \"o-1\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "carrier:labels:createLabel",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-1\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Paris\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"trackingNumber\\\":\\\"TRK-1\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"93\"},\"body\":{\"reference\":\"o-1\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Paris\"}},\"responseBody\":{\"trackingNumber\":\"TRK-1\"}}"
+         ],
+         "system": "carrier:labels:createLabel",
+         "systemKey": "carrier:labels"
+        }
+       ],
+       "sub": "labels",
+       "title": "Carrier"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the shipment \"s-1\" goes from \"TO_PREPARE\" to \"HANDED_OVER\" with the tracking number \"TRK-1\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:shipments.shipments.updated",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"before\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null},\"after\":{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-1\"}}"
+         ],
+         "system": "db:shipments.shipments.updated",
+         "systemKey": "db:shipments.shipments.updated"
+        }
+       ],
+       "sub": "shipments.updated",
+       "title": "shipments"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "shipping announces that the order \"o-1\" is shipped with \"TRK-1\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "bus:shipping",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"type\":\"OrderShipped\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"trackingNumber\":\"TRK-1\"}}"
+         ],
+         "system": "bus:shipping",
+         "systemKey": "bus:shipping"
+        }
+       ],
+       "sub": null,
+       "title": "shipping"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "shipping/hand-over.feature:19|A customer cannot hand a parcel over": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Hand a parcel over to the carrier",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /shipments/s-1/dispatch"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "403",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "shipmentsDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.awaitingLabel / db:shipments.awaitingLabel.created",
+        "systemKey": "db:shipments.awaitingLabel",
+        "systemName": "db:shipments.awaitingLabel.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no shipment is changed",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Hand a parcel over to the carrier"
+     },
+     "sub": {
+      "route": "POST /shipments/s-1/dispatch"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "shipmentsDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.awaitingLabel / db:shipments.awaitingLabel.created",
+        "systemKey": "db:shipments.awaitingLabel",
+        "systemName": "db:shipments.awaitingLabel.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "403",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no shipment is changed",
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will is a "
+      },
+      {
+       "actor": true,
+       "text": "warehouse operator"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a shipment \"s-1\" of the order \"o-1\" for \"alice@demo-shop.test\" is \"TO_PREPARE\" in \"Paris\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "shipmentsDb",
+       "payloads": [],
+       "sub": null,
+       "title": "shipmentsDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice hands the shipment \"s-1\" over"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 403"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no shipment is changed"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:shipments",
+       "payloads": [],
+       "sub": null,
+       "title": "shipments"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "shipping/hand-over.feature:25|The carrier does not deliver to the city of the shipment": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Hand a parcel over to the carrier",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /shipments/s-2/dispatch"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "422",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": "Create a parcel label",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "kind": "command",
+        "samples": [
+         "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-2\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Ajaccio\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"95\"},\"body\":{\"reference\":\"o-2\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Ajaccio\"}}}"
+        ],
+        "system": "carrier:labels:createLabel",
+        "systemKey": "carrier:labels"
+       }
+      ],
+      "state": "plain",
+      "sub": "labels",
+      "system": "carrier:labels",
+      "title": "Carrier",
+      "type": {
+       "key": "systemType.partner"
+      }
+     },
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "shipmentsDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}",
+         "{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Ajaccio\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       },
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}",
+         "{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Ajaccio\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.awaitingLabel / db:shipments.awaitingLabel.created",
+        "systemKey": "db:shipments.awaitingLabel",
+        "systemName": "db:shipments.awaitingLabel.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": {
+       "key": "box.observedNotAsserted"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-2\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Ajaccio\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"95\"},\"body\":{\"reference\":\"o-2\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Ajaccio\"}}}"
+        ],
+        "system": "carrier:labels → createLabel",
+        "systemKey": "carrier:labels",
+        "systemName": "carrier:labels:createLabel"
+       }
+      ],
+      "state": "unasserted",
+      "sub": null,
+      "system": "carrier:labels → createLabel",
+      "title": "carrier:labels → createLabel",
+      "type": {
+       "key": "systemType.partner"
+      }
+     },
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no shipment is changed",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Warehouse operator"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Hand a parcel over to the carrier"
+     },
+     "sub": {
+      "route": "POST /shipments/s-2/dispatch"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "partner",
+      "heading": {
+       "backend": "carrier",
+       "sub": "labels"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "Create a parcel label"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "kind": "command",
+        "samples": [
+         "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-2\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Ajaccio\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"95\"},\"body\":{\"reference\":\"o-2\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Ajaccio\"}}}"
+        ],
+        "system": "carrier:labels:createLabel",
+        "systemKey": "carrier:labels"
+       }
+      ],
+      "state": "plain",
+      "system": "carrier:labels"
+     },
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "shipmentsDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}",
+         "{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Ajaccio\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       },
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}",
+         "{\"id\":\"s-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Ajaccio\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.awaitingLabel / db:shipments.awaitingLabel.created",
+        "systemKey": "db:shipments.awaitingLabel",
+        "systemName": "db:shipments.awaitingLabel.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "422",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "partner",
+      "heading": {
+       "sub": "",
+       "title": "carrier:labels → createLabel"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.observedNotAsserted"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-2\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Ajaccio\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"95\"},\"body\":{\"reference\":\"o-2\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Ajaccio\"}}}"
+        ],
+        "system": "carrier:labels → createLabel",
+        "systemKey": "carrier:labels",
+        "systemName": "carrier:labels:createLabel"
+       }
+      ],
+      "state": "unasserted",
+      "system": "carrier:labels → createLabel"
+     },
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no shipment is changed",
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "warehouse operator"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will is a "
+      },
+      {
+       "actor": true,
+       "text": "warehouse operator"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a shipment \"s-1\" of the order \"o-1\" for \"alice@demo-shop.test\" is \"TO_PREPARE\" in \"Paris\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "shipmentsDb",
+       "payloads": [],
+       "sub": null,
+       "title": "shipmentsDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a shipment \"s-2\" of the order \"o-2\" for \"alice@demo-shop.test\" is \"TO_PREPARE\" in \"Ajaccio\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "shipmentsDb",
+       "payloads": [],
+       "sub": null,
+       "title": "shipmentsDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the "
+      },
+      {
+       "actor": true,
+       "text": "carrier"
+      },
+      {
+       "actor": false,
+       "text": " does not deliver to \"Ajaccio\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "carrier:labels:createLabel",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "kind": "command",
+         "samples": [
+          "{\"url\":\"/labels\",\"method\":\"POST\",\"bodyText\":\"{\\\"reference\\\":\\\"o-2\\\",\\\"address\\\":{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Ajaccio\\\"}}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"carrier:labels:createLabel-scenario\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"95\"},\"body\":{\"reference\":\"o-2\",\"address\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Ajaccio\"}}}"
+         ],
+         "system": "carrier:labels:createLabel",
+         "systemKey": "carrier:labels"
+        }
+       ],
+       "sub": "labels",
+       "title": "Carrier"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will hands the shipment \"s-2\" over"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Will receives 422"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no shipment is changed"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:shipments",
+       "payloads": [],
+       "sub": null,
+       "title": "shipments"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "shipping/prepare-shipment.feature:15|A confirmation delivered twice ships the order once": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Prepare the shipment of a confirmed order",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": null,
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSo"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": {
+       "key": "box.unconsumed"
+      },
+      "operation": null,
+      "payloadBadge": null,
+      "payloads": [],
+      "state": "notProduced",
+      "sub": "delivery addresses",
+      "system": "customers:delivery addresses",
+      "title": "Customers",
+      "type": {
+       "key": "systemType.partner"
+      }
+     },
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "shipmentsDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.awaitingLabel / db:shipments.awaitingLabel.created",
+        "systemKey": "db:shipments.awaitingLabel",
+        "systemName": "db:shipments.awaitingLabel.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no shipment is created",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "event": "OrderConfirmed",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderConfirmed"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Prepare the shipment of a confirmed order"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [
+     {
+      "family": "partner",
+      "heading": {
+       "backend": "customers",
+       "sub": "delivery addresses"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.unconsumed"
+      },
+      "payloads": [],
+      "state": "notProduced",
+      "system": "customers:delivery addresses"
+     },
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "shipmentsDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       },
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-1\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.awaitingLabel / db:shipments.awaitingLabel.created",
+        "systemKey": "db:shipments.awaitingLabel",
+        "systemName": "db:shipments.awaitingLabel.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "outcomes": [],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no shipment is created",
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "OrderConfirmed",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderConfirmed"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": true,
+       "text": "customer"
+      },
+      {
+       "actor": false,
+       "text": "s delivers \"alice@demo-shop.test\" in \"Paris\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customers:delivery addresses:readDeliveryAddress",
+       "payloads": [],
+       "sub": "delivery addresses",
+       "title": "Customers"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a shipment \"s-1\" of the order \"o-1\" for \"alice@demo-shop.test\" is \"TO_PREPARE\" in \"Paris\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "shipmentsDb",
+       "payloads": [],
+       "sub": null,
+       "title": "shipmentsDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces that the order \"o-1\" of \"alice@demo-shop.test\" is confirmed"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no shipment is created"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:shipments",
+       "payloads": [],
+       "sub": null,
+       "title": "shipments"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "shipping/prepare-shipment.feature:21|A customer without address gets a shipment missing one": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Prepare the shipment of a confirmed order",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": null,
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSo"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": {
+       "key": "box.calledDuringTheEvent",
+       "params": {
+        "operations": "Read the delivery address of a customer"
+       }
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/delivery-addresses/bob%40demo-shop.test\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:delivery addresses:readDeliveryAddress-scenario-email=bob@demo-shop.test\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}"
+        ],
+        "system": "customers:delivery addresses:readDeliveryAddress",
+        "systemKey": "customers:delivery addresses"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": "delivery addresses",
+      "system": "customers:delivery addresses",
+      "title": "Customers",
+      "type": {
+       "key": "systemType.partner"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "database",
+      "key": "db:shipments.shipments.created",
+      "kind": "tile",
+      "label": "shipments.created",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"<uuid>\",\"order_id\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"status\":\"MISSING_ADDRESS\",\"address_line\":null,\"postal_code\":null,\"city\":null,\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "event": "OrderConfirmed",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderConfirmed"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Prepare the shipment of a confirmed order"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [
+     {
+      "family": "partner",
+      "heading": {
+       "backend": "customers",
+       "sub": "delivery addresses"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.calledDuringTheEvent",
+       "params": {
+        "operations": "Read the delivery address of a customer"
+       }
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/delivery-addresses/bob%40demo-shop.test\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:delivery addresses:readDeliveryAddress-scenario-email=bob@demo-shop.test\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}"
+        ],
+        "system": "customers:delivery addresses:readDeliveryAddress",
+        "systemKey": "customers:delivery addresses"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "customers:delivery addresses"
+     }
+    ],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "key": "db:shipments.shipments.created",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "shipments.created"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"<uuid>\",\"order_id\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"status\":\"MISSING_ADDRESS\",\"address_line\":null,\"postal_code\":null,\"city\":null,\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "OrderConfirmed",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderConfirmed"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": true,
+       "text": "customer"
+      },
+      {
+       "actor": false,
+       "text": "s knows no address for \"bob@demo-shop.test\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customers:delivery addresses:readDeliveryAddress",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/delivery-addresses/bob%40demo-shop.test\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:delivery addresses:readDeliveryAddress-scenario-email=bob@demo-shop.test\"},\"responseStatus\":404,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}"
+         ],
+         "system": "customers:delivery addresses:readDeliveryAddress",
+         "systemKey": "customers:delivery addresses"
+        }
+       ],
+       "sub": "delivery addresses",
+       "title": "Customers"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces that the order \"o-2\" of \"bob@demo-shop.test\" is confirmed"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a shipment of the order \"o-2\" is created \"MISSING_ADDRESS\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:shipments.shipments.created",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"id\":\"<uuid>\",\"order_id\":\"o-2\",\"customer\":\"bob@demo-shop.test\",\"status\":\"MISSING_ADDRESS\",\"address_line\":null,\"postal_code\":null,\"city\":null,\"tracking_number\":null}"
+         ],
+         "system": "db:shipments.shipments.created",
+         "systemKey": "db:shipments.shipments.created"
+        }
+       ],
+       "sub": "shipments.created",
+       "title": "shipments"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "shipping/prepare-shipment.feature:26|When the address cannot be read, the shipment awaits it": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Prepare the shipment of a confirmed order",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": null,
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSo"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": {
+       "key": "box.down"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/delivery-addresses/carol%40demo-shop.test\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:delivery addresses:readDeliveryAddress-scenario\"},\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}"
+        ],
+        "system": "customers:delivery addresses:readDeliveryAddress",
+        "systemKey": "customers:delivery addresses"
+       }
+      ],
+      "state": "down",
+      "sub": "delivery addresses",
+      "system": "customers:delivery addresses",
+      "title": "Customers",
+      "type": {
+       "key": "systemType.partner"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "database",
+      "key": "db:shipments.shipments.created",
+      "kind": "tile",
+      "label": "shipments.created",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"<uuid>\",\"order_id\":\"o-3\",\"customer\":\"carol@demo-shop.test\",\"status\":\"AWAITING_ADDRESS\",\"address_line\":null,\"postal_code\":null,\"city\":null,\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "event": "OrderConfirmed",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-3\",\"customer\":\"carol@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderConfirmed"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Prepare the shipment of a confirmed order"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [
+     {
+      "family": "partner",
+      "heading": {
+       "backend": "customers",
+       "sub": "delivery addresses"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.down"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/delivery-addresses/carol%40demo-shop.test\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:delivery addresses:readDeliveryAddress-scenario\"},\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}"
+        ],
+        "system": "customers:delivery addresses:readDeliveryAddress",
+        "systemKey": "customers:delivery addresses"
+       }
+      ],
+      "state": "down",
+      "system": "customers:delivery addresses"
+     }
+    ],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "key": "db:shipments.shipments.created",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "shipments.created"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"<uuid>\",\"order_id\":\"o-3\",\"customer\":\"carol@demo-shop.test\",\"status\":\"AWAITING_ADDRESS\",\"address_line\":null,\"postal_code\":null,\"city\":null,\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "OrderConfirmed",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-3\",\"customer\":\"carol@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderConfirmed"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": true,
+       "text": "customer"
+      },
+      {
+       "actor": false,
+       "text": "s is unavailable"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customers:delivery addresses:readDeliveryAddress",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/delivery-addresses/carol%40demo-shop.test\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:delivery addresses:readDeliveryAddress-scenario\"},\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"}}"
+         ],
+         "system": "customers:delivery addresses:readDeliveryAddress",
+         "systemKey": "customers:delivery addresses"
+        }
+       ],
+       "sub": "delivery addresses",
+       "title": "Customers"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces that the order \"o-3\" of \"carol@demo-shop.test\" is confirmed"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a shipment of the order \"o-3\" is created \"AWAITING_ADDRESS\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:shipments.shipments.created",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"id\":\"<uuid>\",\"order_id\":\"o-3\",\"customer\":\"carol@demo-shop.test\",\"status\":\"AWAITING_ADDRESS\",\"address_line\":null,\"postal_code\":null,\"city\":null,\"tracking_number\":null}"
+         ],
+         "system": "db:shipments.shipments.created",
+         "systemKey": "db:shipments.shipments.created"
+        }
+       ],
+       "sub": "shipments.created",
+       "title": "shipments"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "shipping/prepare-shipment.feature:9|A confirmed order gets a shipment to prepare": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Prepare the shipment of a confirmed order",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": null,
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSo"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": {
+       "key": "box.calledDuringTheEvent",
+       "params": {
+        "operations": "Read the delivery address of a customer"
+       }
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/delivery-addresses/alice%40demo-shop.test\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:delivery addresses:readDeliveryAddress-scenario-email=alice@demo-shop.test\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Paris\\\",\\\"preference\\\":\\\"DEFAULT\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"},\"responseBody\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}}"
+        ],
+        "system": "customers:delivery addresses:readDeliveryAddress",
+        "systemKey": "customers:delivery addresses"
+       }
+      ],
+      "state": "otherReaction",
+      "sub": "delivery addresses",
+      "system": "customers:delivery addresses",
+      "title": "Customers",
+      "type": {
+       "key": "systemType.partner"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "database",
+      "key": "db:shipments.awaitingLabel.created",
+      "kind": "tile",
+      "label": "awaitingLabel.created",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"<uuid>\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.awaitingLabel.created",
+        "systemKey": "db:shipments.awaitingLabel.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     },
+     {
+      "family": "database",
+      "key": "db:shipments.shipments.created",
+      "kind": "tile",
+      "label": "shipments.created",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"<uuid>\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "event": "OrderConfirmed",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderConfirmed"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Prepare the shipment of a confirmed order"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [
+     {
+      "family": "partner",
+      "heading": {
+       "backend": "customers",
+       "sub": "delivery addresses"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.calledDuringTheEvent",
+       "params": {
+        "operations": "Read the delivery address of a customer"
+       }
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/delivery-addresses/alice%40demo-shop.test\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:delivery addresses:readDeliveryAddress-scenario-email=alice@demo-shop.test\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Paris\\\",\\\"preference\\\":\\\"DEFAULT\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"},\"responseBody\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}}"
+        ],
+        "system": "customers:delivery addresses:readDeliveryAddress",
+        "systemKey": "customers:delivery addresses"
+       }
+      ],
+      "state": "otherReaction",
+      "system": "customers:delivery addresses"
+     }
+    ],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "key": "db:shipments.awaitingLabel.created",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "awaitingLabel.created"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"<uuid>\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.awaitingLabel.created",
+        "systemKey": "db:shipments.awaitingLabel.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     },
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "key": "db:shipments.shipments.created",
+      "kind": "tile",
+      "label": {
+       "systemLabel": "shipments.created"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"<uuid>\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+        ],
+        "system": "db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "OrderConfirmed",
+     "payloads": [
+      {
+       "samples": [
+        "{\"type\":\"OrderConfirmed\",\"payload\":{\"orderId\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "OrderConfirmed"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": true,
+       "text": "customer"
+      },
+      {
+       "actor": false,
+       "text": "s delivers \"alice@demo-shop.test\" in \"Paris\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "customers:delivery addresses:readDeliveryAddress",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/delivery-addresses/alice%40demo-shop.test\",\"method\":\"GET\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"customers:delivery addresses:readDeliveryAddress-scenario-email=alice@demo-shop.test\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Paris\\\",\\\"preference\\\":\\\"DEFAULT\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"},\"responseBody\":{\"line\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"city\":\"Paris\",\"preference\":\"DEFAULT\"}}"
+         ],
+         "system": "customers:delivery addresses:readDeliveryAddress",
+         "systemKey": "customers:delivery addresses"
+        }
+       ],
+       "sub": "delivery addresses",
+       "title": "Customers"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory announces that the order \"o-1\" of \"alice@demo-shop.test\" is confirmed"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "a shipment of the order \"o-1\" is created \"TO_PREPARE\" to \"Paris\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:shipments.shipments.created",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"id\":\"<uuid>\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+         ],
+         "system": "db:shipments.shipments.created",
+         "systemKey": "db:shipments.shipments.created"
+        }
+       ],
+       "sub": "shipments.created",
+       "title": "shipments"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the shipment of the order \"o-1\" awaits its label"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:shipments.awaitingLabel.created",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"id\":\"<uuid>\",\"order_id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"status\":\"TO_PREPARE\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":null}"
+         ],
+         "system": "db:shipments.awaitingLabel.created",
+         "systemKey": "db:shipments.awaitingLabel.created"
+        }
+       ],
+       "sub": "awaitingLabel.created",
+       "title": "shipments"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "shipping/track-parcel.feature:15|A customer cannot track the parcel of someone else": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Track the parcel of an order",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /orders/o-2/shipment"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "404",
+       "tone": "caution"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "shipmentsDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-o-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Track the parcel of an order"
+     },
+     "sub": {
+      "route": "GET /orders/o-2/shipment"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "shipmentsDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-o-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "404",
+      "tone": "caution"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the parcel of the order \"o-2\" of \"Alice\" left with \"TRK-2\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "shipmentsDb",
+       "payloads": [],
+       "sub": null,
+       "title": "shipmentsDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob tracks the parcel of the order \"o-2\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Bob receives 404"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "shipping/track-parcel.feature:9|A customer tracks the parcel of their order": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Track the parcel of an order",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /orders/o-2/shipment"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "shipmentsDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-o-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Track the parcel of an order"
+     },
+     "sub": {
+      "route": "GET /orders/o-2/shipment"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "shipmentsDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"s-o-2\",\"order_id\":\"o-2\",\"customer\":\"alice@demo-shop.test\",\"status\":\"HANDED_OVER\",\"address_line\":\"1 rue de la Paix\",\"postal_code\":\"75002\",\"city\":\"Paris\",\"tracking_number\":\"TRK-2\"}"
+        ],
+        "system": "db:shipments.shipments / db:shipments.shipments.created",
+        "systemKey": "db:shipments.shipments",
+        "systemName": "db:shipments.shipments.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:shipments"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the parcel of the order \"o-2\" of \"Alice\" left with \"TRK-2\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "shipmentsDb",
+       "payloads": [],
+       "sub": null,
+       "title": "shipmentsDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice tracks the parcel of the order \"o-2\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is shown the tracking number \"TRK-2\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ }
+}
