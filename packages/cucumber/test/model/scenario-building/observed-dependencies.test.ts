@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { scenarioKey } from '../../../src/vocabulary/scenario-identity';
-import { buildModels } from '../../../src/model/scenario-model';
+import { actorContextOf, buildModels } from '../../../src/model/scenario-model';
 import type { SystemFamily } from '../../../src/analysis/declarations/families';
 import type { StepDeclaration } from '../../../src/analysis/declarations/step-declarations';
 import type { StepOccurrence } from '../../../src/analysis/sources/feature-corpus';
@@ -52,12 +52,12 @@ describe('the authentications a scenario shows', () => {
   it('names a signed-out actor "no credentials", the label corpora gave it', () => {
     const model = modelOf(declarationOf('the {actor} is signed out', { operation: 'ActorSignedOut', role: 'context' }), occurrenceOf('the customer is signed out', 'context'));
 
-    expect(model?.authentications).toEqual(['no credentials']);
+    expect(actorContextOf(model!, 'customer').authentications).toEqual(['no credentials']);
   });
 
   it('names invalid credentials given no label by their phrase, its placeholders left out', () => {
     const model = modelOf(declarationOf('the {actor} token expired', { operation: 'ActorHasInvalidCredentials', role: 'context' }), occurrenceOf('the customer token expired', 'context'));
 
-    expect(model?.authentications).toEqual(['the token expired']);
+    expect(actorContextOf(model!, 'customer').authentications).toEqual(['the token expired']);
   });
 });

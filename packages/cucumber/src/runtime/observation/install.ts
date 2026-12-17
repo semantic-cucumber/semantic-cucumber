@@ -10,6 +10,7 @@ import type { AnyObservable, ConsumedMovement, Movement, ScenarioObservation } f
 import type { StaticMappings } from './static-mappings';
 import type { RecordedRequest } from '@semantic-cucumber/system';
 import type { UndeclaredWatch } from './undeclared/undeclared-watch';
+import { UNCALLED_GRACE_MS } from './undeclared/uncalled-stubs';
 import type { StepObserving } from './observed-steps';
 import { stepPlaceOf, type GherkinDocumentLike } from './step-place';
 import { ScenarioObservationState } from './scenario-observation-state';
@@ -177,8 +178,6 @@ async function beginStep(deps: ObservationDependencies, state: ScenarioObservati
   actsOf(deps).enterStep(isAction);
   currentScreenReads.enterStep(state.stepRank);
 
-  if (!state.actBaselined) await deps.observation.markNewStubs();
-
   if (state.needsSeedBaseline(type)) {
     await deps.observation.baselineSeed();
     state.seedBaselineTaken();
@@ -213,14 +212,21 @@ async function baselineTheAct(deps: ObservationDependencies, state: ScenarioObse
  */
 async function endStep(deps: ObservationDependencies, state: ScenarioObservationState, parameter: StepHookParameter): Promise<void> {
   const stepsLeft = state.stepEnded();
+  const isLastStep = stepsLeft === 0;
+  // A pickle that carries no step list leaves the count unknown, below zero.
+  const stepCountUnknown = stepsLeft < 0;
   // Only the last step waits: a step that follows reads later anyway. The page first, since what it still sends may publish.
-  if (stepsLeft === 0 && state.scenario !== undefined) {
+  if (isLastStep && state.scenario !== undefined) {
     await deps.settlePage?.();
     await deps.settleBuses?.(state.scenario);
   }
+  const stopsTheScenario = parameter.result?.status !== 'PASSED';
   // Only the last reading is kept: taken at the last step, or at the one that stops the scenario,
   // since Cucumber runs no hook for the steps after it. An unknown step count reads at each.
-  if (stepsLeft <= 0 || parameter.result?.status !== 'PASSED') await readTheLastGroup(deps, state);
+  if (isLastStep || stepCountUnknown || stopsTheScenario) await readTheLastGroup(deps, state);
+  // Before the project's After for the same reason as the last group: emptied there, the journal would hide a late
+  // call, or fail the re-read and leave a stub never called unnamed. An unknown step count leaves it to the After.
+  if (isLastStep || stopsTheScenario) await deps.observation.rereadUncalled(UNCALLED_GRACE_MS, deps.wait);
   await deps.observation.snapshotReaction();
   if (deps.observeSteps !== undefined) await endObservedStep(deps.observeSteps, state, parameter);
 }

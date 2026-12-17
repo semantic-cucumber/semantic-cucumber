@@ -22,10 +22,18 @@ const readingStatus = (db: typeof ordersDb): string => db.status('o-2');
 const refunded = (status: ReadText): void => status.should.equal('REFUNDED');
 const section = { name: 'dom:checkout::summary', form: 'state' as const, readsPresent: true as const, screen: { projection: {} }, mark: () => null, since: () => [] };
 
-/** What the observation hands each system: its own deltas, read in turn. */
-function deltasBySystem(bySystem: Record<string, unknown[]>): EffectDependencies & { reads: (name: string) => number } {
+interface EntriesNoted {
+  readonly system: string;
+  readonly delivered: unknown;
+  readonly read: unknown;
+}
+
+/** What the observation hands each system: its own deltas, read in turn, and what each phrase said it read of them. */
+function deltasBySystem(bySystem: Record<string, unknown[]>): EffectDependencies & { reads: (name: string) => number; noted: EntriesNoted[] } {
   const reads = new Map<string, number>();
+  const noted: EntriesNoted[] = [];
   return {
+    noted,
     effects: new EffectRegistry(),
     observation: () =>
       ({
@@ -36,6 +44,7 @@ function deltasBySystem(bySystem: Record<string, unknown[]>): EffectDependencies
           return values[Math.min(count, values.length - 1)];
         },
         noteRead: () => undefined,
+        noteEntriesRead: (system: { name: string }, delivered: unknown, read: unknown) => noted.push({ system: system.name, delivered, read }),
       }) as never,
     reads: (name) => reads.get(name) ?? 0,
   };
@@ -965,5 +974,126 @@ describe('a system read by a .holdsIn, then verified on what was read', () => {
     expect(() => Then.Fact('the summary shows the total').holdsIn(section, (rows: unknown) => rows, () => undefined)).toThrow(
       "Then.Fact('the summary shows the total').holdsIn(dom:checkout::summary, …): the library reads \"dom:checkout::summary\" itself, so its check takes one callback, which receives what was read.",
     );
+  });
+});
+
+describe('the entries a phrase tells the observation it read', () => {
+  it('are those its callback recognised, among what was delivered to it', async () => {
+    const delivered = [{ id: 'o-1' }, { id: 'o-2' }];
+    const effects = deltasBySystem({ 'db:orders.created': [delivered] });
+    const { Then, play } = then(effects);
+    Then.Fact('the order {orderId:string} is recorded').createdIn(ordersTable(), (rows: Rows, { orderId }: { orderId: string }) => rows.should.contain({ id: orderId }));
+
+    await play('the order "o-2" is recorded');
+
+    expect(effects.noted).toEqual([{ system: 'db:orders.created', delivered, read: [delivered[1]] }]);
+  });
+
+  it('are all of them when its callback stands on the whole of what was delivered', async () => {
+    const delivered = [{ id: 'o-1' }, { id: 'o-2' }];
+    const effects = deltasBySystem({ 'db:orders.created': [delivered] });
+    const { Then, play } = then(effects);
+    Then.Fact('two orders are recorded').createdIn(ordersTable(), (rows: Rows) => rows.should.haveCount(2));
+
+    await play('two orders are recorded');
+
+    expect(effects.noted).toEqual([{ system: 'db:orders.created', delivered, read: 'all' }]);
+  });
+
+  it('are those of the round that passed, under within', async () => {
+    const late = [{ id: 'o-1' }, { id: 'o-2' }];
+    const effects = deltasBySystem({ 'db:orders.created': [[], late] });
+    const { Then, play } = then(effects);
+    Then.Fact('the order is recorded').createdIn(ordersTable(), within('2s'), (rows: Rows) => rows.should.contain({ id: 'o-1' }));
+
+    await play('the order is recorded');
+
+    expect(effects.noted).toEqual([{ system: 'db:orders.created', delivered: late, read: [late[0]] }]);
+  });
+
+  it('are those of the last round, under throughout', async () => {
+    const [first, last] = [[{ orderId: 'o-1' }], [{ orderId: 'o-1' }, { orderId: 'o-3' }]];
+    const effects = deltasBySystem({ 'bus:orders': [first, last] });
+    const { Then, play } = then(effects);
+    Then.Fact('no mail is sent about the order {orderId:string}').not.changedIn(placed, throughout(20, 5), (sent: { orderId: string }[], { orderId }: { orderId: string }) =>
+      sent.filter((mail) => mail.orderId === orderId),
+    );
+
+    await play('no mail is sent about the order "o-2"');
+
+    expect(effects.noted.at(-1)).toEqual({ system: 'bus:orders', delivered: last, read: [] });
+    expect(effects.noted.filter((note) => note.delivered === first)).toEqual([]);
+  });
+
+  // The absence holds for what the filter kept: what it set aside, no phrase verified.
+  it('are what the filter of an absence kept', async () => {
+    const delivered = [{ orderId: 'o-1' }];
+    const effects = deltasBySystem({ 'bus:orders': [delivered] });
+    const { Then, play } = then(effects);
+    Then.Fact('no mail is sent about the order {orderId:string}').not.changedIn(placed, immediately(), (sent: { orderId: string }[], { orderId }: { orderId: string }) =>
+      sent.filter((mail) => mail.orderId === orderId),
+    );
+
+    await play('no mail is sent about the order "o-2"');
+
+    expect(effects.noted).toEqual([{ system: 'bus:orders', delivered, read: [] }]);
+  });
+
+  it('are all of them for an absence with no filter, which holds for everything', async () => {
+    const delivered: unknown[] = [];
+    const effects = deltasBySystem({ 'db:orders.updated': [delivered] });
+    const { Then, play } = then(effects);
+    Then.Fact('no order is changed').not.changedIn(updated, immediately());
+
+    await play('no order is changed');
+
+    expect(effects.noted).toEqual([{ system: 'db:orders.updated', delivered, read: 'all' }]);
+  });
+
+  // A verb with no callback says that something changed, never what: its content stays to verify.
+  it('are none for a verb on stored data with no callback', async () => {
+    const delivered = [{ id: 'o-1' }];
+    const effects = deltasBySystem({ 'db:orders.created': [delivered] });
+    const { Then, play } = then(effects);
+    Then.Fact('an order is recorded').createdIn(ordersTable());
+
+    await play('an order is recorded');
+
+    expect(effects.noted).toEqual([{ system: 'db:orders.created', delivered, read: [] }]);
+  });
+
+  it('are none for a message sent, with no callback', async () => {
+    const delivered = [{ type: 'OrderPlaced' }];
+    const effects = deltasBySystem({ 'bus:orders.topic': [delivered] });
+    const { Then, play } = then(effects);
+    Then.Fact('an order is announced').sent(ordersTopic, within('2s'));
+
+    await play('an order is announced');
+
+    expect(effects.noted).toEqual([{ system: 'bus:orders.topic', delivered, read: [] }]);
+  });
+
+  it('are none for an operation requested, with no callback', async () => {
+    const delivered = [recordedRequest({ url: '/orders', method: 'POST', bodyText: '{"sku":"mug"}' })];
+    const effects = deltasBySystem({ [PLACE_ORDER]: [delivered] });
+    const { Then, play } = then(effects);
+    Then.Fact('orders received an order').requested(placeOrder().operation);
+
+    await play('orders received an order');
+
+    expect(effects.noted).toEqual([{ system: PLACE_ORDER, delivered, read: [] }]);
+  });
+
+  // The callback is handed calls built from the requests: what it read is said of the requests the observation keeps.
+  it('are the requests behind the calls a callback recognised', async () => {
+    const [mug, pen] = [recordedRequest({ url: '/orders', method: 'POST', bodyText: '{"sku":"mug"}' }), recordedRequest({ url: '/orders', method: 'POST', bodyText: '{"sku":"pen"}' })];
+    const delivered = [mug, pen];
+    const effects = deltasBySystem({ [PLACE_ORDER]: [delivered] });
+    const { Then, play } = then(effects);
+    Then.Fact('orders received a {sku:string}').requested(placeOrder().operation, (calls: Rows, { sku }: { sku: string }) => calls.should.contain({ body: { sku } }));
+
+    await play('orders received a "pen"');
+
+    expect(effects.noted).toEqual([{ system: PLACE_ORDER, delivered, read: [pen] }]);
   });
 });

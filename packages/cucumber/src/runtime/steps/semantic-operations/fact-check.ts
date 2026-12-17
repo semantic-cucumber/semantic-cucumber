@@ -1,6 +1,8 @@
 import { writtenNameOf } from '../../../vocabulary/steps/convention';
 import type { SemanticFamily } from '@semantic-cucumber/system';
 import { assertNoChange, isImmediately, isThroughout, isWithin } from '@semantic-cucumber/system/internal';
+import { entriesRead } from '../../fact-checks/entries-read';
+import { dataOf } from '../../observed-values/read-only-view';
 import { HIDDEN_MARKER, isAssertMarker, NONE_MARKER, VISIBLE_MARKER } from '../../fact-checks/row-match';
 import { appearancesOf, departuresOf, noteChangeCheckedOn } from '../../fact-checks/screen-occurrences';
 import { requiringShownAtStart } from './disappearance';
@@ -299,7 +301,14 @@ function nothingKeptBy(step: PhraseStep, verb: string, filter: Callback): Callba
     // Counted as nothing, an undefined would make the absence true whatever happened.
     if (kept === undefined) throw filterReturnedNothing(step, verb);
     assertNoChange(kept);
+    // The absence holds for what the filter kept: what it set aside, no phrase verified.
+    entriesRead.report(delta, keptEntriesOf(dataOf(delta), dataOf(kept)));
   });
+}
+
+// Handed a view of the delta, the filter keeps views: their data are the entries the observation knows.
+function keptEntriesOf(delta: unknown, kept: unknown): readonly unknown[] | 'all' {
+  return Array.isArray(delta) && Array.isArray(kept) && kept.every((entry) => delta.includes(entry)) ? kept : 'all';
 }
 
 function filterReturnedNothing(step: PhraseStep, verb: string): Error {

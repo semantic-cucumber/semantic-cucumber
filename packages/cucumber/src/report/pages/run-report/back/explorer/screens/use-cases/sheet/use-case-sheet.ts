@@ -1,6 +1,7 @@
 import type { UnverifiedKind } from '../../../../../../../../model/facts/run/observed-run';
 import type { SuitePlayed } from '../../../../../../../../configuration/project/run-filter';
 import { runKeyOf } from '../../../../../../../../vocabulary/scenario-identity';
+import { hasScope } from '../../../../../../../../model/branch-scope';
 import { isOutageOwed } from '../../../../../../../../model/dependencies/dependency-outage';
 import { isUnwritten } from '../../../../../../../../model/judgements/project/cases/case-applicability';
 import { stacksLeavingOutOf, writtenUnprovenOf } from '../../../../../shared/cases/written-unproven';
@@ -97,7 +98,8 @@ export type ContextVerdict = 'possibleLeak' | 'neutralised' | 'unmeasured' | 'co
 export interface SheetContext {
   readonly actor: string;
   readonly roles: readonly string[];
-  readonly scope: { readonly kind: 'access' | 'resource'; readonly phrases: readonly string[] };
+  readonly access: readonly string[];
+  readonly resourceScope: readonly string[];
   readonly relation?: 'inScope' | 'outOfScope';
   /** When the context shows neither role, scope nor relation: « no role » for explicit roles, else a dash. */
   readonly empty?: 'noRole' | 'dash';
@@ -275,11 +277,12 @@ function failureOf(dependency: ActionDependency): DependencyFailure {
 }
 
 function sheetContextOf(context: PermissionContext): SheetContext {
-  const shown = context.roles.length > 0 || context.scope.length > 0 || context.scopeRelation !== undefined;
+  const shown = context.roles.length > 0 || hasScope(context) || context.scopeRelation !== undefined;
   return {
     actor: context.actor,
     roles: context.roles,
-    scope: { kind: context.scopeKind === 'access' ? 'access' : 'resource', phrases: context.scope },
+    access: context.access,
+    resourceScope: context.resourceScope,
     ...(context.scopeRelation ? { relation: context.scopeRelation } : {}),
     ...(shown ? {} : { empty: context.rolesExplicit ? 'noRole' : 'dash' }),
     outcomes: context.outcomes.map((outcome) => {

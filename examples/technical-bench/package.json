@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "A maintainer's bench without business meaning: what the library promises about its transports, proven through run (117).",
+  "description": "A maintainer's bench without business meaning: what the library promises about its transports, proven through run.",
   "scripts": {
     "start": "node service/main.ts",
     "ti:run": "semantic-cucumber run",

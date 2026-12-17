@@ -194,7 +194,7 @@ export class MutationHandle {
     if (this.playedAlone) {
       const control = plays.asWritten[0]!;
       return (plays.alone.get(this.id) ?? []).map((model, index) => ({
-        mutant: this.subject(model, this.name, `alone-${this.id}-${index + 1}`),
+        mutant: this.subject(model, this.name, this.aloneRunName(index + 1)),
         control: this.subject(control, this.scenario, 'as-written-1'),
       }));
     }
@@ -206,6 +206,16 @@ export class MutationHandle {
 
   private subject(model: Shown, scenario: string, runName: string): ScenarioInReport | ScenarioEverywhere {
     return this.readEverywhere ? { model, scenario, printed: this.suite.printedBy(runName) } : { model, scenario };
+  }
+
+  /** The report and the outputs of the first run of this mutation played alone. */
+  get firstAloneRun(): { readonly model: Shown; readonly printed: Printed } {
+    if (!this.playedAlone) throw new Error(`A run of its own is read on a mutation played alone: add .alone() to ${this.name}.`);
+    return { model: this.inRuns()[0]!.mutant.model, printed: this.suite.printedBy(this.aloneRunName(1)) };
+  }
+
+  private aloneRunName(round: number): string {
+    return `alone-${this.id}-${round}`;
   }
 
   /** How far a figure of the report moved with this mutation played alone; the same on every run, or an error. */
@@ -246,6 +256,11 @@ export class EditedSuite {
     const shown = this.play();
     if ('stopped' in shown) throw new Error(`The suite edited in ${this.file} stopped before its scenarios: ${shown.stopped}`);
     return shown;
+  }
+
+  /** What its run printed: the end of the run and `check`. */
+  get printed(): Printed {
+    return this.suite.printedBy(`edited-${this.id}`);
   }
 
   /** A scenario of this run, judged on it alone: `expect(edited.scenario('…')).toPass()`. */

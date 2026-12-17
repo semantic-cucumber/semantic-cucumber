@@ -1,4 +1,5 @@
 import type { AccessAttempt, PageVisit } from '../../facts/project/pages';
+import type { ScenarioEntry } from '../../facts/project/scenarios';
 import type { ActRecord } from '../../facts/run/observed-run';
 import type { PageAccess } from '../../../vocabulary/outcome-kind';
 
@@ -16,9 +17,7 @@ export interface AccessContext {
 }
 
 /** What the access matrix reads of a scenario. */
-export interface ContextualScenario {
-  readonly actors: readonly string[];
-  readonly roles?: readonly string[];
+export interface ContextualScenario extends Pick<ScenarioEntry, 'actors' | 'rolesByActor'> {
   readonly acts?: readonly ActRecord[];
   readonly visits?: readonly PageVisit[];
   readonly access?: readonly (Pick<AccessAttempt, 'target' | 'act'> & { readonly outcome: string })[];
@@ -34,7 +33,7 @@ export function contextKey(context: AccessContext): string {
 function contextOfAct(act: ActRecord, scenario: ContextualScenario): AccessContext | undefined {
   if (act.throughSignIn === true) return undefined;
   if (!act.authenticated) return ANONYMOUS_CONTEXT;
-  const identified: AccessContext = { actor: act.actor, roles: [...(scenario.roles ?? [])].sort() };
+  const identified: AccessContext = { actor: act.actor, roles: rolesOf(scenario, act.actor) };
   return act.invalid === undefined ? identified : { ...identified, invalid: act.invalid };
 }
 
@@ -42,9 +41,13 @@ function contextOfAct(act: ActRecord, scenario: ContextualScenario): AccessConte
 export function contextsOf(scenario: ContextualScenario): AccessContext[] {
   return scenario.actors.flatMap((actor): AccessContext[] => {
     const states = (scenario.acts ?? []).filter((act) => act.actor === actor);
-    if (states.length === 0) return [{ actor, roles: [...(scenario.roles ?? [])].sort() }];
+    if (states.length === 0) return [{ actor, roles: rolesOf(scenario, actor) }];
     return states.flatMap((act) => contextOfAct(act, scenario) ?? []);
   });
+}
+
+function rolesOf(scenario: ContextualScenario, actor: string): string[] {
+  return [...(scenario.rolesByActor?.[actor] ?? [])].sort();
 }
 
 function inContext(scenario: ContextualScenario, context: AccessContext): boolean {

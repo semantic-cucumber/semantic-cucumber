@@ -42,7 +42,7 @@ describe('packaging', () => {
   // The docs ship with the package so the installed version documents itself.
   // Source maps point at src/, which is not published: a stack trace named files that do not exist.
   it('publishes only the compiled output, the binary, the docs and the third-party notices, without the source maps', () => {
-    expect(manifest.files).toEqual(['dist', 'bin', 'docs', 'THIRD-PARTY-NOTICES', '!dist/**/*.map']);
+    expect(manifest.files).toEqual(['dist', 'bin', 'THIRD-PARTY-NOTICES', '!dist/**/*.map']);
   });
 
   // A CommonJS Cucumber project cannot import a pure ESM package (TS1479, and Node too). Types are declared PER

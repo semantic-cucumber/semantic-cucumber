@@ -1,144 +1,155 @@
-# demo-shop — le banc back multi-ms (évol 034, 084)
+# demo-shop — a multi-service back end and its semantic tests
 
-Les services fictifs d'une boutique en ligne, et leurs tests d'intégration **sémantiques** :
-les TIs de la lib côté back, sur un exemple qu'on maîtrise. Depuis 084, le banc sert aussi de vitrine :
-ses suites gardent quelques trous crédibles, choisis pour que le rapport ait quelque chose à montrer
-(liste dans [`docs/evolutions/084-demo-shop-vitrine.md`](../../docs/evolutions/084-demo-shop-vitrine.md) §3.5).
+The services of a fictional online shop, and their **semantic** integration tests. It is the example the library
+is tested against on the back end, and it also serves as its showcase. Its suites keep a few realistic gaps on
+purpose, so that the report has something to show.
 
 ```
-orders         POST /orders → GET catalog /products/:sku (le prix) → table orders → POST inventory /reservations
-               (giftWrap : la commande est emballée pour un cadeau)
-               GET /orders (l'historique du client connecté, la plus récente d'abord, sans les masquées)
-               POST /orders/:id/cancel (le client, le support) → POST inventory /releases si confirmée
-               → bus OrderCancelled (connexion au bus au premier envoi : le get started tourne sans bus)
-               POST /orders/:id/refund (le support seul)
-inventory      POST /reservations → table stock → bus OrderConfirmed | StockShortage
-               POST /releases → table stock (les unités d'une commande annulée reviennent)
-               GET /stock?skus=a,b (pour tous : les unités, et le jour du retour annoncé)
-               POST /restocks (l'entrepôt : unités arrivées, ou jour du retour) → bus StockReplenished
-               quand un produit épuisé revient
-notifications  consomme OrderConfirmed | StockShortage | OrderShipped | CustomerRegistered | CustomerDeleted
-               → POST /mailer/v1/messages (fournisseur)
-               → Redis notified:<template>:<orderId|customerId> (un event redélivré ne renvoie pas le mail)
-               POST /stock-alerts, DELETE /stock-alerts/:id (un visiteur, sans session) → Redis
-               stock-alert:<sku>:<id> ; consomme StockReplenished → un mail back-in-stock par alerte, oubliée ensuite
-               WebSocket /live (le jeton client en sous-protocole, après « bearer ») : relaie OrderShipped et
-               OrderDelivered au seul client qu'ils nomment, en trames orderShipped | orderDelivered ;
-               le client y envoie { type: mute, orderId } → trame muted, plus rien de la commande sur ce canal
-               GET /live/events (jeton client en Authorization Bearer) : les mêmes nouvelles en Server-Sent Events,
-               event: orderShipped | orderDelivered, data: le reste de la trame
-               socket.io (chemin par défaut, jeton en Authorization Bearer) : chaque nouvelle un événement de son
-               nom ; emit('mute', { orderId }) → muted
-customers      POST /customers (inscription) → tables customers → bus CustomerRegistered
-               POST /sessions (connexion, verrou après 5 échecs) → jeton client
-               /customers/me : profil, adresses, suppression (anonymise → bus CustomerDeleted)
-               GET /customers/:id (le support) · GET /delivery-addresses/:email (jeton de service)
-catalog        MongoDB : collections products, price_history et reviews (base catalog)
-               GET /products/:sku, GET /categories/:category/products (produits en vente, pour tous,
-               avec leurs photos et leur description)
-               GET /products/:sku/reviews (pour tous) · POST /products/:sku/reviews (le client ; son prénom
-               demandé à customers, GET /customers/me avec le jeton du client)
-               POST /products, /products/:sku/publish|withdraw, PUT /products/:sku/price (le merchandiser)
+orders         POST /orders → GET catalog /products/:sku (the price) → orders table → POST inventory /reservations
+               (giftWrap: the order is wrapped as a gift. An Idempotency-Key header places an order once)
+               POST /api/orders: the same order, on the route kept for older clients
+               GET /orders (the signed-in customer's history, latest first, hidden orders left out)
+               GET /orders/:id (the customer reads their own order, support reads any)
+               POST /orders/:id/hide (the customer hides an order from their history)
+               POST /orders/:id/cancel (the customer, or support) → POST inventory /releases if confirmed
+               → bus OrderCancelled (orders connects to the bus at start-up when it answers, otherwise
+               at the first event, so the get started runs without a bus)
+               POST /orders/:id/refund (support only) → POST payment provider /refunds
+inventory      POST /reservations → stock table → bus OrderConfirmed | StockShortage
+               POST /releases → stock table (the units of a cancelled order come back)
+               GET /stock?skus=a,b (for everyone: the units, and the day the next delivery is expected)
+               POST /restocks (the warehouse: units arrived, or the expected day) → bus StockReplenished
+               when a sold-out product comes back
+notifications  consumes OrderConfirmed | StockShortage | OrderShipped | CustomerRegistered | CustomerDeleted
+               → POST /mailer/v1/messages (the mail provider)
+               → Redis notified:<template>:<orderId|customerId> (a redelivered event does not send the mail again)
+               POST /stock-alerts, DELETE /stock-alerts/:id (a visitor, without a session) → Redis
+               stock-alert:<sku>:<id>. Consumes StockReplenished → one back-in-stock mail per alert, then the
+               alert is forgotten
+               WebSocket /live (the customer token as a subprotocol, after "bearer"): relays OrderShipped and
+               OrderDelivered to the one customer they name, as orderShipped | orderDelivered frames.
+               The customer sends { type: mute, orderId } → a muted frame, and nothing more about that order
+               on this channel
+               GET /live/events (customer token in an Authorization Bearer header): the same news as
+               Server-Sent Events, event: orderShipped | orderDelivered, data: the rest of the frame
+               socket.io (default path, token in an Authorization Bearer header): each piece of news is an
+               event of its own name. emit('mute', { orderId }) → muted
+customers      POST /customers (sign-up) → customers tables → bus CustomerRegistered
+               POST /sessions (sign-in, locked after 5 failures) → customer token
+               /customers/me: profile, addresses, deletion (anonymises → bus CustomerDeleted)
+               GET /customers/:id (support) · GET /delivery-addresses/:email (service token)
+catalog        MongoDB: products, price_history and reviews collections (catalog database)
+               GET /products/:sku, GET /categories/:category/products (products on sale, for everyone,
+               with their photos and description)
+               GET /products/:sku/reviews (for everyone) · POST /products/:sku/reviews (the customer, whose
+               first name is asked from customers, GET /customers/me with the customer's token)
+               POST /products, /products/:sku/publish|withdraw, PUT /products/:sku/price (the merchandiser)
                → bus PriceChanged | ProductWithdrawn
-shipping       consomme OrderConfirmed (→ expédition, adresse lue dans customers) | OrderCancelled (→ arrêtée)
-               POST /shipments/:id/dispatch (l'entrepôt) → POST transporteur /labels → bus OrderShipped
-               POST /carrier-webhooks/delivered (jeton du transporteur) → bus OrderDelivered
-               GET /orders/:orderId/shipment (le client suit son colis)
-shared/        le serveur HTTP JSON, la lecture d'env et les jetons, communs aux services
-get-started/   le get started du README de la lib, suivi à la lettre contre orders (évol 058)
+shipping       consumes OrderConfirmed (→ a shipment, its address read from customers) | OrderCancelled (→ stopped)
+               POST /shipments/:id/dispatch (the warehouse) → POST carrier /labels → bus OrderShipped
+               POST /carrier-webhooks/delivered (the carrier's token) → bus OrderDelivered
+               GET /orders/:orderId/shipment (the customer tracks their parcel) · GET /shipments/:id
+shared/        the JSON HTTP server, env reading, tokens and the stack lock, shared by the services
+storefront/    the shop's front end, in Angular and without a framework, and the suite played against both
+get-started/   the get started of the library's README, followed to the letter against orders
+get-started-front/  the documentation site's front tutorial, followed to the letter against the vanilla storefront
+tutorials/     the starting points and solutions of the documentation site's tutorials
 ```
 
-Chaque service : `src/` (logique pure + adaptateurs), `test/unit/` (Vitest, lancé par
-`npm run test:unit` à la racine), `test/integration/` (la suite semantic-cucumber, arborescence
-de [`project-structure.md`](../../packages/cucumber/docs/project-structure.md)).
+Each service has `src/` (pure logic and adapters), `test/unit/` (Vitest, run by `npm run test:unit` at the root)
+and `test/integration/` (the semantic-cucumber suite, laid out as described in
+[Project structure](https://semantic-cucumber.dev/docs/start/project-structure)).
 
-## Lancer
+## Running
 
 ```bash
-docker compose -f apps/demo-shop/docker-compose.yml up -d --build --wait   # la pile, en topologie TI
-npm run ti -w @demo-shop/orders          # ou inventory, notifications, customers, catalog, shipping
-npm run ti:dry -w @demo-shop/orders      # appariement des steps, sans pile
+docker compose -f apps/demo-shop/docker-compose.yml up -d --build --wait   # the stack, in the integration-test topology
+npm run ti -w @demo-shop/orders          # or inventory, notifications, customers, catalog, shipping
+npm run ti:dry -w @demo-shop/orders      # matches the steps, without a stack
 docker compose -f apps/demo-shop/docker-compose.yml down --volumes
 ```
 
-`npm run ti:run -w @demo-shop/orders` (ou inventory, notifications) fait tout d'un geste avec
-`semantic-cucumber run` : monte le service et ses moteurs, exécute, sert le rapport, démonte
-(`<service>/semantic-cucumber.json`). C'est le seul lanceur qui
-joue les **façons de faire** (040) : « Alice orders … » s'y fait par la route actuelle `POST /orders`
-et, une fois de plus, par l'ancienne `POST /api/orders` gardée pour les clients d'avant — une seule
-action, deux routes (`route: { current, legacy }`), et le même résultat exigé.
+`npm run ti:run -w @demo-shop/orders` (or any other service) does everything in one go with
+`semantic-cucumber run`. It brings up the service and its engines, runs the suite, serves the report and tears
+everything down (`<service>/semantic-cucumber.json`). It is the only launcher that plays the
+[ways of doing](https://semantic-cucumber.dev/docs/steps/ways-of-doing). "Alice orders …" goes through the current
+route `POST /orders` and, once more, through the old `POST /api/orders` kept for older clients. It is one use case
+with two routes (`http: { current, legacy }`), and the same result is required from both. Cucumber started
+otherwise plays the default way only.
 
-## Les moteurs — MySQL ou Postgres, Kafka ou RabbitMQ (047)
+## Engines — MySQL or Postgres, Kafka or RabbitMQ
 
-orders et inventory écrivent derrière un port (`OrderStore`, `StockStore`) ; l'adaptateur se choisit par le
-schéma de `DATABASE_URL` (`mysql://` ou `postgres://`), la même image tourne sur les deux. Un profil compose
-par moteur : `mysql` par défaut (`.env`), `postgres` à la demande.
+orders, inventory, customers and shipping write through a port (`OrderStore` and `StockStore`, for instance). The
+adapter is chosen by the scheme of `DATABASE_URL` (`mysql://` or `postgres://`), and the same image runs on both.
+There is one compose profile per engine. `mysql` is the default (`.env`), `postgres` is on demand.
 
 ```bash
 COMPOSE_PROFILES=postgres SHOP_DATABASE_URL=postgres://shop:shop@postgres:5432/shop \
-  docker compose -f apps/demo-shop/docker-compose.yml up -d --build --wait     # Postgres sur 5433
+  docker compose -f apps/demo-shop/docker-compose.yml up -d --build --wait     # Postgres on 5433
 ```
 
-`postgres/init.sql` reprend les tables de `mysql/init.sql` ; la base d'audit de MySQL y est un **schéma**
-(`audit.order_events` se lit pareil sur les deux). Les **tests de contrat** jouent la même suite contre chaque
-adaptateur et nomment celui qui casse le port, là où une TI ne verrait qu'un mauvais statut :
+`postgres/init.sql` repeats the tables of `mysql/init.sql`. The MySQL audit database is a **schema** there, so
+`audit.order_events` reads the same on both. The **contract tests** play the same suite against each adapter and
+name the one that breaks the port, where an integration test would only see a wrong status:
 
 ```bash
 COMPOSE_PROFILES=mysql,postgres docker compose -f apps/demo-shop/docker-compose.yml up -d --wait mysql postgres
-npm run test:contract -w @demo-shop/orders      # ou inventory
+npm run test:contract -w @demo-shop/orders      # or inventory, customers, shipping
+npm run test:contract -w @demo-shop/catalog     # against MongoDB, on 27018
 ```
 
-Le bus suit la même règle : inventory publie, notifications consomme derrière un port
-(`InventoryEventPublisher`, `InventoryFeed`), l'adaptateur se choisit par le schéma de `BROKER_URL`
-(`kafka://` ou `amqp://`). Profils `kafka` par défaut, `rabbitmq` à la demande ; en RabbitMQ, les services
-publient sur l'exchange topic `shop`, et la clé de routage est le nom du topic Kafka.
+The bus follows the same rule. Each service reaches it through a port. For instance, inventory publishes through
+`InventoryEventPublisher` and notifications consumes through `EventFeed`. The adapter is chosen by the scheme of `BROKER_URL` (`kafka://` or
+`amqp://`). The `kafka` profile is the default and `rabbitmq` is on demand. On RabbitMQ, the services publish to
+the `shop` topic exchange, and the routing key is the name of the Kafka topic.
 
-Une **pile** par axe, composées au lancement — les TIs ne changent pas d'une pile à l'autre :
+One **stack** per axis, composed at launch. The integration tests do not change from one stack to the other:
 
 ```bash
 npm run ti:run -w @demo-shop/orders -- --stack postgres
-npm run ti:run -w @demo-shop/inventory -- --stack postgres,rabbit     # défaut : mysql,kafka
-npm run ti:run -w @demo-shop/notifications -- --stack rabbit          # défaut : kafka
+npm run ti:run -w @demo-shop/inventory -- --stack postgres,rabbit     # default: mysql,kafka
+npm run ti:run -w @demo-shop/notifications -- --stack rabbit          # default: kafka
 ```
 
-inventory est **à moitié migré** vers RabbitMQ : sa pile `rabbit` ne joue que les scénarios marqués
-`@migrated` (`"tags": "@migrated"`), l'ancienne pile `kafka` joue tout. Le nom du tag est celui du corpus ;
-`--tags <expr>` resserre le filtre à la main. Le rapport le dit en tête : « sur postgres + rabbit ·
-@migrated · 3/5 ».
+inventory is **half migrated** to RabbitMQ. Its `rabbit` stack plays only the scenarios tagged `@migrated`
+(`"tags": "@migrated"`), while the old `kafka` stack plays them all. `--tags <expr>` narrows the filter by hand. The
+report header names the stack, the tag filter and how many of the declared scenarios were played.
 
-`--all-scenarios` joue la pile sans son filtre et dit où en est la migration : les 2 scénarios d'accès,
-non marqués, passent déjà sur RabbitMQ — « prêts à marquer ». Un scénario marqué qui échoue est une
-régression (sortie 1) ; un non marqué qui échoue est attendu (sortie 0).
+`--all-scenarios` plays the stack without its filter and shows where the migration stands. Untagged scenarios that
+already pass on RabbitMQ are listed as ready to tag. A tagged scenario that fails is a regression (exit code 1).
+An untagged scenario that fails is expected (exit code 0).
 
 ```bash
 npm run ti:run -w @demo-shop/inventory -- --stack postgres,rabbit --all-scenarios
 ```
 
-`--stack all` joue chaque entrée de `"matrix"` (inventory : `mysql + kafka`, puis `postgres + rabbit`), un run
-chacune, et fusionne le tout en un rapport « scénario × pile » qui désigne ce qui diverge d'une pile à l'autre.
-`--no-serve` écrit le rapport sans le servir, pour que la commande rende la main.
+`--stack all` plays each entry of `"matrix"` (for inventory, `mysql + kafka` then `postgres + rabbit`), one run
+each, and merges them into a "scenario × stack" report that points out what differs from one stack to the other.
+`--no-serve` writes the report without serving it, so the command returns.
 
 ```bash
 npm run ti:run -w @demo-shop/inventory -- --stack all --no-serve
 ```
 
-## La topologie TI — chaque service testé seul
+See [Stacks](https://semantic-cucumber.dev/docs/run/stacks) for the configuration behind these options.
 
-Un service n'est jamais branché à ses vrais pairs : tout pair HTTP est le WireMock `partners`
-(catalog et inventory pour orders, customers pour catalog, customers et le transporteur pour shipping, le fournisseur de mail pour
-notifications), et notifications comme shipping consomment
-des topics que seule leur suite alimente (`notifications-ti.*`, `shipping-ti.*`). Sans cet isolement, le vrai
-notifications réagirait aux events que la suite d'inventory fait émettre, et ses mails
-tomberaient dans les fenêtres d'observation d'une autre suite. Brancher les vrais pairs entre
-eux, c'est la topologie **e2e**, à venir avec l'instrumentation complète (017 étage 2).
+## The integration-test topology — each service tested alone
 
-## L'authentification
+A service is never wired to its real peers. Every HTTP peer is the `partners` WireMock (catalog, inventory and the
+payment provider for orders, customers for catalog, customers and the carrier for shipping, the mail provider for
+notifications). notifications and shipping consume topics that only their own suite feeds (`notifications-ti.*`,
+`shipping-ti.*`). Without this isolation, the real notifications would react to the events the inventory suite
+makes inventory emit, and its mails would land in the observation windows of another suite. Wiring the real peers
+together is the end-to-end topology, which this bench does not set up.
 
-`shared/src/tokens.ts` signe des JWT HS256 avec le secret commun du compose (`x-auth-secret`). orders
-exige un jeton **client** (le client est celui du jeton) ; inventory exige un jeton **de service** portant
-le droit `reserve` (401 sans jeton valide, 403 sans le droit). customers délivre le jeton client à la connexion
-(`POST /sessions`) et ne donne une adresse de livraison qu'à un jeton de service portant `read-addresses`. Les
-suites signent avec le même module.
+## Authentication
 
-Ports hôte décalés pour cohabiter avec la pile d'un autre corpus : MySQL 3307, Postgres 5433, Kafka 9095, RabbitMQ 5673,
-MongoDB 27018, WireMock 9091, services 3001-3006.
+`shared/src/tokens.ts` signs HS256 JWTs with the secret shared in the compose file (`x-auth-secret`). A token names
+its kind, one of customer, support, merchandiser, warehouse or service. orders requires a signed-in token, and the
+customer is whoever the token names. inventory reserves and releases stock only for a **service** token carrying the `reserve`
+right (401 without a valid token, 403 without the right). customers issues the customer token at sign-in (`POST /sessions`)
+and gives a delivery address only to a service token carrying `read-addresses`. The suites sign their tokens with
+the same module.
+
+Host ports are shifted from the usual ones, so the stack can run beside another one. They are MySQL 3307, Postgres 5433,
+Kafka 9095, RabbitMQ 5673, MongoDB 27018, Redis 6380, WireMock 9091, services 3001-3006.

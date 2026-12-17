@@ -21,6 +21,7 @@ export interface EnvironmentFacts {
   readonly runVariables: Readonly<Record<string, string>>;
   readonly fresh: boolean;
   readonly reuse: boolean;
+  readonly sequenceTrace: string | undefined;
 }
 
 export async function environmentPlanOf(

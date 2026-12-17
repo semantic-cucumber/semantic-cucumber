@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { everyJsonScriptIn } from '../../../script-data-reading';
 import type { CheckResult } from '../../../../../src/model/check';
 import type { ScenarioModel } from '../../../../../src/model/scenario-model';
+import { actorSetting } from '../../../../model/actor-setting';
 import { renderReportV2, renderFromModel } from '../../../../../src/report/pages/run-report/document/render-report';
 import { buildReportModel } from '../../../../../src/model/judgements/project/model';
 import { projectRail } from '../../../../../src/report/pages/shared/rail/project-rail';
@@ -24,13 +25,9 @@ const model: ScenarioModel = {
   actions: ['Lire une commande'],
   outcomes: ['200'],
   entities: [],
-  facts: [],
-  roles: [],
-  rolesExplicit: false,
-  scope: [],
-  scopeExplicit: false,
-  scopeKind: null,
-  authentications: [],
+  actorSettings: [],
+  resourceScope: [],
+  resourceScopeExplicit: false,
   writes: [],
   dependencies: [],
 };
@@ -55,8 +52,7 @@ describe('renderReportV2', () => {
       ...model,
       scenario: 'Compte restreint',
       outcomes: ['403'],
-      roles: ['emailUnconfirmed'],
-      rolesExplicit: true,
+      actorSettings: [actorSetting('customer', { roles: ['emailUnconfirmed'], rolesExplicit: true })],
     };
     const html = renderReportV2(resultOf([model, restricted]));
     const json = html.split('<script id="report" type="application/json">')[1]?.split('</script>')[0] ?? '';
@@ -65,10 +61,10 @@ describe('renderReportV2', () => {
     expect(action.contexts).toContainEqual({
       actor: 'customer',
       roles: ['emailUnconfirmed'],
-      scope: [],
+      access: [],
+      resourceScope: [],
       rolesExplicit: true,
       scopeExplicit: false,
-      scopeKind: null,
       outcomes: [{ code: '403', grant: 'refused', reason: 'role' }],
       scenarios: 1,
     });

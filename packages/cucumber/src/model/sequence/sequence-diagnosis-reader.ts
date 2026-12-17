@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { sequenceNotStartedReasonOf } from '@semantic-cucumber/sequence-format';
+import { lastSequenceStartOf, type SequenceStart } from '@semantic-cucumber/sequence-format';
+import { linesOfFile } from './file-lines';
 import { loadRunConfig } from '../../configuration/project/run-config';
 import {
   firstMissingStage,
@@ -35,7 +36,7 @@ export function readSequenceDiagnosis({ projectPath, runFile }: SequenceDiagnosi
     packageFound: packageManifest(projectPath, OTEL_PACKAGE) !== undefined,
     runWritten: since(runFile),
     traceWritten: traceFile !== undefined && since(traceFile) && hasContent(traceFile),
-    otherSdkStarted: traceFile !== undefined && since(traceFile) && sequenceNotStartedReasonOf(readText(traceFile)) === 'sdk-already-started',
+    otherSdkStarted: traceFile !== undefined && since(traceFile) && lastStartOf(traceFile) === 'sdk-already-started',
   };
   return {
     stage: firstMissingStage(facts),
@@ -106,11 +107,11 @@ function modifiedAt(file: string): number | undefined {
   }
 }
 
-function readText(file: string): string {
+function lastStartOf(file: string): SequenceStart | undefined {
   try {
-    return fs.readFileSync(file, 'utf8');
+    return lastSequenceStartOf(linesOfFile(file));
   } catch {
-    return '';
+    return undefined;
   }
 }
 

@@ -13,7 +13,7 @@ import { renderFromModel, type RenderOptions } from './render-report';
  * The report of a project's run of reference, rendered from its frozen model: its last complete run, else a partial
  * one saying so. Never the HTML file its last run wrote, which a partial run overwrites. None before a run.
  */
-export function referenceReportOf(runs: RunRepository, options: Pick<RenderOptions, 'locale' | 'projects'>): string | undefined {
+export function referenceReportOf(runs: RunRepository, options: Pick<RenderOptions, 'locale' | 'projects' | 'rail' | 'title'>): string | undefined {
   const { complete, partial } = runs.reference();
   const files = complete ?? partial?.files;
   const model = files === undefined ? undefined : readFrozenModel(files);
@@ -25,7 +25,7 @@ export function referenceReportOf(runs: RunRepository, options: Pick<RenderOptio
 }
 
 /** The report of the run kept for the branch and the stack an address names; none when none is kept there. */
-export function chosenReportOf(runs: RunRepository, address: RunAddress, options: Pick<RenderOptions, 'locale' | 'projects'>): string | undefined {
+export function chosenReportOf(runs: RunRepository, address: RunAddress, options: Pick<RenderOptions, 'locale' | 'projects' | 'rail' | 'title'>): string | undefined {
   const chosen = runs.keptByAddressNames(address.track, address.stack);
   if (chosen === undefined) return undefined;
   const model = readFrozenModel(chosen.files);

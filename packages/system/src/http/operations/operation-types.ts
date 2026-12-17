@@ -46,6 +46,12 @@ export interface OperationMatch {
    * a placing constraint: a received call is still recognised by route and body, so the diagnostic shows it.
    */
   readonly headers?: Readonly<Record<string, string>>;
+  /**
+   * Declare query parameters in the operation's `query`, beside `match`. Placed here they would be ignored, every
+   * call would read none, and a `.not.requested` filtered by query would pass. Typed `never` because the generic of
+   * `Operation.query` lets an unknown key through.
+   */
+  readonly query?: never;
 }
 
 export interface StubbedResponse {

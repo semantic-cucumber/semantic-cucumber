@@ -26,11 +26,9 @@
     "test": "npm run test:unit && npm run test:integration",
     "test:unit": "vitest run --exclude \"**/*.integration.test.ts\"",
     "test:timing": "SEMANTIC_TIMING=1 vitest run packages/cucumber/test/entry-points/lsp/reference-corpus-timing.test.ts",
-    "test:integration": "npm run build && vitest run integration.test",
+    "test:integration": "npm run build && vitest run integration.test --exclude \"**/*.wiremock.integration.test.ts\" && vitest run --no-file-parallelism wiremock.integration.test",
     "sizes:write": "tsx tools/size-guard/write-baselines.ts",
     "test:report": "vitest run --config tools/report-mutations/vitest.config.ts",
-    "release": "tsx tools/release/guide/cli.ts",
-    "release:links": "tsx tools/release/guide/apply-links.ts",
     "test:watch": "vitest --exclude \"**/*.integration.test.ts\"",
     "typecheck": "tsc -p packages/sequence-format/tsconfig.json --noEmit && tsc -p packages/system/tsconfig.json --noEmit && tsc -p packages/cucumber/tsconfig.json --noEmit && tsc -p packages/replay/tsconfig.json --noEmit && tsc -p packages/playwright/tsconfig.json --noEmit && tsc -p packages/otel/tsconfig.json --noEmit && tsc -p examples/access-requests/tsconfig.json --noEmit && tsc -p apps/demo-shop/orders/tsconfig.json --noEmit && tsc -p apps/demo-shop/inventory/tsconfig.json --noEmit && tsc -p apps/demo-shop/notifications/tsconfig.json --noEmit && tsc -p apps/demo-shop/customers/tsconfig.json --noEmit && tsc -p apps/demo-shop/catalog/tsconfig.json --noEmit && tsc -p apps/demo-shop/shipping/tsconfig.json --noEmit && tsc -p apps/demo-shop/get-started/tsconfig.json --noEmit && tsc -p apps/demo-shop/get-started-front/tsconfig.json --noEmit && tsc -p apps/demo-shop/storefront/tsconfig.json --noEmit && tsc -p apps/demo-shop/storefront/vanilla/tsconfig.json --noEmit && tsc -p examples/sqlite-engine/tsconfig.json --noEmit && tsc -p examples/technical-bench/tsconfig.json --noEmit && tsc -p tools/report-mutations/tsconfig.json"
   },

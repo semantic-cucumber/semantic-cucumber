@@ -163,6 +163,11 @@ function unreadHelperMocks({ unreadHelperMocks: unread }: CheckResult, translate
   return listedProblem(translate, { heading: 'check.unreadHelperMocks', remedy: 'check.unreadHelperMocks.remedy', summary: 'check.problem.unreadHelperMocks' }, lines);
 }
 
+function unresolvedMocks({ unresolvedMocks: unresolved }: CheckResult, translate: Translate<MessageKey>): Problem[] {
+  const lines = unresolved.map(({ file, line, expression }) => `    ${file}:${line}   ${expression}`);
+  return listedProblem(translate, { heading: 'check.unresolvedMocks', remedy: 'check.unresolvedMocks.remedy', summary: 'check.problem.unresolvedMocks' }, lines);
+}
+
 function unreadLocators({ unreadLocators: unread }: CheckResult, translate: Translate<MessageKey>): Problem[] {
   const lines = (unread ?? []).map(({ file, element, expression }) => `    ${file}   ${element}: ${expression}`);
   return listedProblem(translate, { heading: 'check.unreadLocators', remedy: 'check.unreadLocators.remedy', summary: 'check.problem.unreadLocators' }, lines);
@@ -271,6 +276,7 @@ const PROBLEM_RULES: readonly ProblemRule[] = [
   refusalsByRoute,
   unreadLocators,
   unreadHelperMocks,
+  unresolvedMocks,
   useCaseTags,
   triggers,
   undeclaredAccess,

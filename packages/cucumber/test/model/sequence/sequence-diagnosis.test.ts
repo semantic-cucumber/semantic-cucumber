@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { sequenceNotStartedLine } from '@semantic-cucumber/sequence-format';
+import { sequenceNotStartedLine, sequenceStartedLine } from '@semantic-cucumber/sequence-format';
 import { firstMissingStage, installCommandFor, instrumentedStartCommand, raisedByCompose, sequenceDeclarationLine, suggestedSequenceTrace, type SequenceFacts } from '../../../src/model/sequence/sequence-diagnosis';
 import { readSequenceDiagnosis, traceToJoin } from '../../../src/model/sequence/sequence-diagnosis-reader';
 
@@ -119,9 +119,17 @@ describe('the diagnosis read from a project folder', () => {
   it('reads the line the instrumentation writes when another SDK held the service', () => {
     declare();
     write('reports/semantic-exec.json', '[]');
-    write('reports/sequence.ndjson', sequenceNotStartedLine('sdk-already-started'));
+    write('reports/sequence.ndjson', sequenceNotStartedLine('sdk-already-started', 41));
 
     expect(readSequenceDiagnosis({ projectPath: project, runFile: runFile() }).stage).toBe('other-sdk');
+  });
+
+  it('forgets another SDK once the service restarted with its instrumentation', () => {
+    declare();
+    write('reports/semantic-exec.json', '[]');
+    write('reports/sequence.ndjson', `${sequenceNotStartedLine('sdk-already-started', 41)}${sequenceStartedLine(42)}`);
+
+    expect(readSequenceDiagnosis({ projectPath: project, runFile: runFile() }).stage).toBe('untraced');
   });
 
   it('asks for a run again when the run and the trace are older than the declaration', () => {

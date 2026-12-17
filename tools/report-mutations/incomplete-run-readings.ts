@@ -2,7 +2,7 @@ import { isDecidable } from '../../packages/cucumber/src/model/judgements/projec
 import type { ReportModel } from '../../packages/cucumber/src/model/judgements/project/model';
 import { scenariosWithOneActOf } from '../../packages/cucumber/src/model/judgements/project/migration/scenarios-of-one-act';
 import { apiMocksOf, apisInputOf } from '../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/apis/api-view';
-import { holeEffectKeyOf, useCaseHolesOf } from '../../packages/cucumber/src/report/pages/run-report/back/explorer/holes/use-case-holes';
+import { holeEffectKeyOf, useCaseHolesOf } from '../../packages/cucumber/src/model/judgements/project/migration/use-case-holes';
 
 /** What the APIs view says of the mocks of each scenario, by its key: read through the view, a command by its outputs, a query by its inputs. */
 export function evidenceByScenario(model: ReportModel): Map<string, Set<string>> {

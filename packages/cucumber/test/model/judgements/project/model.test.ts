@@ -3,6 +3,7 @@ import { scenarioKey } from '../../../../src/vocabulary/scenario-identity';
 import type { CheckResult } from '../../../../src/model/check';
 import type { SystemFamily } from '../../../../src/analysis/declarations/families';
 import type { OutboundEffect, ScenarioModel } from '../../../../src/model/scenario-model';
+import { actorSetting } from '../../actor-setting';
 import type { ScenarioRun } from '../../../../src/model/facts/run/execution';
 import { buildReportModel } from '../../../../src/model/judgements/project/model';
 import { variantName } from '../../../../src/configuration/project/variant-names';
@@ -17,13 +18,9 @@ function scenario(over: Partial<ScenarioModel>): ScenarioModel {
     actions: [],
     outcomes: [],
     entities: [],
-    facts: [],
-    roles: [],
-    rolesExplicit: false,
-    scope: [],
-    scopeExplicit: false,
-    scopeKind: null,
-    authentications: [],
+    actorSettings: [],
+    resourceScope: [],
+    resourceScopeExplicit: false,
     writes: [],
     dependencies: [],
     ...over,
@@ -58,8 +55,8 @@ describe('buildReportModel — three-state rights', () => {
 
   it('puts a refusal down to the role when it came under roles a scenario set on purpose, beside a conflict under the same roles by default', () => {
     const models = [
-      scenario({ scenario: 'refused as a reader', actors: ['clerk'], actions: ['Archive an order'], outcomes: ['403'], roles: ['reader'], rolesExplicit: true }),
-      scenario({ scenario: 'in conflict', line: 2, actors: ['clerk'], actions: ['Archive an order'], outcomes: ['409'], roles: ['reader'] }),
+      scenario({ scenario: 'refused as a reader', actors: ['clerk'], actions: ['Archive an order'], outcomes: ['403'], actorSettings: [actorSetting('clerk', { roles: ['reader'], rolesExplicit: true })] }),
+      scenario({ scenario: 'in conflict', line: 2, actors: ['clerk'], actions: ['Archive an order'], outcomes: ['409'], actorSettings: [actorSetting('clerk', { roles: ['reader'] })] }),
     ];
     expect(buildReportModel(resultOf(models)).actions[0]?.rights).toEqual([{ actor: 'clerk', grant: 'refused', reason: 'role' }]);
   });
@@ -67,7 +64,7 @@ describe('buildReportModel — three-state rights', () => {
   it('stays allowed despite a 403 when another state gives a 2xx', () => {
     const models = [
       scenario({ actors: ['merchandiser'], actions: ['Publier'], outcomes: ['200'] }),
-      scenario({ actors: ['merchandiser'], actions: ['Publier'], outcomes: ['403'], facts: ['restricted'] }),
+      scenario({ actors: ['merchandiser'], actions: ['Publier'], outcomes: ['403'], actorSettings: [actorSetting('merchandiser', { facts: ['restricted'] })] }),
     ];
     expect(buildReportModel(resultOf(models)).actions[0]?.rights[0]).toEqual({ actor: 'merchandiser', grant: 'allowed', reason: null });
   });
@@ -99,8 +96,7 @@ describe('buildReportModel — three-state rights', () => {
           actors: ['customer'],
           actions: ['Commenter'],
           outcomes: ['403'],
-          roles: ['emailUnconfirmed'],
-          rolesExplicit: true,
+          actorSettings: [actorSetting('customer', { roles: ['emailUnconfirmed'], rolesExplicit: true })],
         }),
       ]),
     );
@@ -111,7 +107,7 @@ describe('buildReportModel — three-state rights', () => {
   it('does not conclude a role refusal for a 403 under the default role alone', () => {
     const model = buildReportModel(
       resultOf([
-        scenario({ actors: ['customer'], actions: ['Commenter'], outcomes: ['403'], roles: ['account'] }),
+        scenario({ actors: ['customer'], actions: ['Commenter'], outcomes: ['403'], actorSettings: [actorSetting('customer', { roles: ['account'] })] }),
       ]),
     );
     expect(model.actions[0]?.rights[0]).toEqual({ actor: 'customer', grant: 'refused', reason: null });
@@ -121,7 +117,7 @@ describe('buildReportModel — three-state rights', () => {
 describe('buildReportModel — authorisation contexts', () => {
   it('classes a 5xx and a 400 as inconclusive, never as refusals', () => {
     const model = buildReportModel(
-      resultOf([scenario({ actors: ['customer'], actions: ['Commenter'], outcomes: ['400', '503'], roles: ['emailUnconfirmed'], rolesExplicit: true })]),
+      resultOf([scenario({ actors: ['customer'], actions: ['Commenter'], outcomes: ['400', '503'], actorSettings: [actorSetting('customer', { roles: ['emailUnconfirmed'], rolesExplicit: true })] })]),
     );
     expect(model.actions[0]?.contexts[0]?.outcomes).toEqual([
       { code: '400', grant: 'inconclusive', reason: null },
@@ -130,19 +126,18 @@ describe('buildReportModel — authorisation contexts', () => {
   });
 
   it('grounds a 401 on authentication in the contexts', () => {
-    const model = buildReportModel(resultOf([scenario({ actors: ['visitor'], actions: ['Commenter'], outcomes: ['401'], roles: ['none'], rolesExplicit: true })]));
+    const model = buildReportModel(resultOf([scenario({ actors: ['visitor'], actions: ['Commenter'], outcomes: ['401'], actorSettings: [actorSetting('visitor', { roles: ['none'], rolesExplicit: true })] })]));
     expect(model.actions[0]?.contexts[0]?.outcomes).toEqual([{ code: '401', grant: 'refused', reason: 'auth' }]);
   });
 
   it('lists the observed contexts and their codes, the explicit one grounded "role"', () => {
     const models = [
-      scenario({ actors: ['customer'], actions: ['Commenter'], outcomes: ['200'], roles: ['account'] }),
+      scenario({ actors: ['customer'], actions: ['Commenter'], outcomes: ['200'], actorSettings: [actorSetting('customer', { roles: ['account'] })] }),
       scenario({
         actors: ['customer'],
         actions: ['Commenter'],
         outcomes: ['403'],
-        roles: ['emailUnconfirmed'],
-        rolesExplicit: true,
+        actorSettings: [actorSetting('customer', { roles: ['emailUnconfirmed'], rolesExplicit: true })],
       }),
     ];
 
@@ -150,20 +145,20 @@ describe('buildReportModel — authorisation contexts', () => {
       {
         actor: 'customer',
         roles: ['account'],
-        scope: [],
+        access: [],
+        resourceScope: [],
         rolesExplicit: false,
         scopeExplicit: false,
-        scopeKind: null,
         outcomes: [{ code: '200', grant: 'allowed', reason: null }],
         scenarios: 1,
       },
       {
         actor: 'customer',
         roles: ['emailUnconfirmed'],
-        scope: [],
+        access: [],
+        resourceScope: [],
         rolesExplicit: true,
         scopeExplicit: false,
-        scopeKind: null,
         outcomes: [{ code: '403', grant: 'refused', reason: 'role' }],
         scenarios: 1,
       },
@@ -177,9 +172,8 @@ describe('buildReportModel — authorisation contexts', () => {
           actors: ['customer'],
           actions: ['Commenter'],
           outcomes: ['403'],
-          scope: ['another-customer'],
-          scopeExplicit: true,
-          scopeKind: null,
+          resourceScope: ['another-customer'],
+          resourceScopeExplicit: true,
         }),
       ]),
     );
@@ -188,10 +182,10 @@ describe('buildReportModel — authorisation contexts', () => {
       {
         actor: 'customer',
         roles: [],
-        scope: ['another-customer'],
+        access: [],
+        resourceScope: ['another-customer'],
         rolesExplicit: false,
         scopeExplicit: true,
-        scopeKind: null,
         outcomes: [{ code: '403', grant: 'refused', reason: 'scope' }],
         scenarios: 1,
       },
@@ -205,11 +199,9 @@ describe('buildReportModel — authorisation contexts', () => {
           actors: ['customer'],
           actions: ['Commenter'],
           outcomes: ['403'],
-          roles: ['emailUnconfirmed'],
-          rolesExplicit: true,
-          scope: ['another-customer'],
-          scopeExplicit: true,
-          scopeKind: null,
+          actorSettings: [actorSetting('customer', { roles: ['emailUnconfirmed'], rolesExplicit: true })],
+          resourceScope: ['another-customer'],
+          resourceScopeExplicit: true,
         }),
       ]),
     );
@@ -226,8 +218,7 @@ describe('buildReportModel — authorisation contexts', () => {
           actors: ['staff'],
           actions: ['Publier'],
           outcomes: ['200'],
-          roles: ['support', 'warehouse'],
-          rolesExplicit: true,
+          actorSettings: [actorSetting('staff', { roles: ['support', 'warehouse'], rolesExplicit: true })],
         }),
       ]),
     );
@@ -236,10 +227,10 @@ describe('buildReportModel — authorisation contexts', () => {
       {
         actor: 'staff',
         roles: ['support', 'warehouse'],
-        scope: [],
+        access: [],
+        resourceScope: [],
         rolesExplicit: true,
         scopeExplicit: false,
-        scopeKind: null,
         outcomes: [{ code: '200', grant: 'allowed', reason: null }],
         scenarios: 1,
       },
@@ -252,15 +243,13 @@ describe('buildReportModel — authorisation contexts', () => {
         actors: ['customer'],
         actions: ['Enregistrer'],
         outcomes: ['200'],
-        roles: ['emailUnconfirmed'],
-        rolesExplicit: true,
+        actorSettings: [actorSetting('customer', { roles: ['emailUnconfirmed'], rolesExplicit: true })],
       }),
       scenario({
         actors: ['customer'],
         actions: ['Enregistrer'],
         outcomes: ['403'],
-        roles: ['emailUnconfirmed'],
-        rolesExplicit: true,
+        actorSettings: [actorSetting('customer', { roles: ['emailUnconfirmed'], rolesExplicit: true })],
       }),
     ];
 
@@ -268,10 +257,10 @@ describe('buildReportModel — authorisation contexts', () => {
       {
         actor: 'customer',
         roles: ['emailUnconfirmed'],
-        scope: [],
+        access: [],
+        resourceScope: [],
         rolesExplicit: true,
         scopeExplicit: false,
-        scopeKind: null,
         outcomes: [
           { code: '200', grant: 'allowed', reason: null },
           { code: '403', grant: 'refused', reason: null },
@@ -283,8 +272,8 @@ describe('buildReportModel — authorisation contexts', () => {
 
   it('keeps the context of an actor whose roles a scenario withdrew, its refusal grounded "role"', () => {
     const models = [
-      scenario({ actors: ['customer'], actions: ['Commenter'], outcomes: ['200'], roles: ['merchandiser'], rolesExplicit: true }),
-      scenario({ actors: ['customer'], actions: ['Commenter'], outcomes: ['403'], roles: [], rolesExplicit: true }),
+      scenario({ actors: ['customer'], actions: ['Commenter'], outcomes: ['200'], actorSettings: [actorSetting('customer', { roles: ['merchandiser'], rolesExplicit: true })] }),
+      scenario({ actors: ['customer'], actions: ['Commenter'], outcomes: ['403'], actorSettings: [actorSetting('customer', { roles: [], rolesExplicit: true })] }),
     ];
 
     const contexts = buildReportModel(resultOf(models)).actions[0]?.contexts.map(({ roles, rolesExplicit, outcomes }) => ({ roles, rolesExplicit, outcomes }));
@@ -296,8 +285,8 @@ describe('buildReportModel — authorisation contexts', () => {
 
   it('gives each type of actor its own context, so that a role one type is refused under keeps its reason', () => {
     const models = [
-      scenario({ actors: ['client'], actions: ['Commenter'], outcomes: ['200'], roles: ['reader'], rolesExplicit: true }),
-      scenario({ scenario: 'refused partner', line: 2, actors: ['partner'], actions: ['Commenter'], outcomes: ['403'], roles: ['reader'], rolesExplicit: true }),
+      scenario({ actors: ['client'], actions: ['Commenter'], outcomes: ['200'], actorSettings: [actorSetting('client', { roles: ['reader'], rolesExplicit: true })] }),
+      scenario({ scenario: 'refused partner', line: 2, actors: ['partner'], actions: ['Commenter'], outcomes: ['403'], actorSettings: [actorSetting('partner', { roles: ['reader'], rolesExplicit: true })] }),
     ];
 
     expect(buildReportModel(resultOf(models)).actions[0]?.contexts.map(({ actor, roles, outcomes }) => ({ actor, roles, outcomes }))).toEqual([
@@ -308,8 +297,8 @@ describe('buildReportModel — authorisation contexts', () => {
 
   it('orders the contexts by type of actor first, then by role', () => {
     const models = [
-      scenario({ actors: ['zed'], actions: ['Commenter'], outcomes: ['200'], roles: ['a'], rolesExplicit: true }),
-      scenario({ scenario: 'amy', line: 2, actors: ['amy'], actions: ['Commenter'], outcomes: ['200'], roles: ['z'], rolesExplicit: true }),
+      scenario({ actors: ['zed'], actions: ['Commenter'], outcomes: ['200'], actorSettings: [actorSetting('zed', { roles: ['a'], rolesExplicit: true })] }),
+      scenario({ scenario: 'amy', line: 2, actors: ['amy'], actions: ['Commenter'], outcomes: ['200'], actorSettings: [actorSetting('amy', { roles: ['z'], rolesExplicit: true })] }),
     ];
 
     expect(buildReportModel(resultOf(models)).actions[0]?.contexts.map((context) => context.actor)).toEqual(['amy', 'zed']);
@@ -358,9 +347,38 @@ describe('buildReportModel — coverage checklist', () => {
 
   it('carries the established state into the covered case', () => {
     const cases = casesOf([
-      scenario({ actors: ['customer'], actions: ['Commenter'], outcomes: ['403'], facts: ['restricted'] }),
+      scenario({ actors: ['customer'], actions: ['Commenter'], outcomes: ['403'], actorSettings: [actorSetting('customer', { facts: ['restricted'] })] }),
     ]);
     expect(cases['forbidden']).toMatchObject({ covered: true, facts: ['restricted'] });
+  });
+
+  it('carries into the case the facts and the authentication of the actor who plays the use case, never those of another actor of the scenario', () => {
+    const cases = casesOf([
+      scenario({
+        actors: ['customer', 'merchant'],
+        actions: ['Commenter'],
+        outcomes: ['403'],
+        performances: [{ actor: 'customer', action: 'Commenter' }],
+        actorSettings: [actorSetting('customer', { facts: ['restricted'] }), actorSetting('merchant', { facts: ['on holiday'], authentications: ['no credentials'] })],
+      }),
+    ]);
+    expect(cases['forbidden']).toMatchObject({ covered: true, facts: ['restricted'], authentications: [] });
+  });
+
+  it('carries no fact nor authentication into the case of a use case an event triggers, which no actor plays', () => {
+    const cases = casesOf([
+      scenario({ actors: ['customer'], actions: ['Commenter'], outcomes: ['200'] }),
+      scenario({
+        actors: ['customer'],
+        actions: ['Commenter'],
+        outcomes: ['403'],
+        performances: [],
+        triggered: ['Commenter'],
+        events: ['comment.requested'],
+        actorSettings: [actorSetting('customer', { facts: ['restricted'], authentications: ['no credentials'] })],
+      }),
+    ]);
+    expect(cases['forbidden']).toMatchObject({ covered: true, facts: [], authentications: [] });
   });
 
   it('carries the authentication variation into the 401 case, apart from states such as "restricted"', () => {
@@ -369,7 +387,7 @@ describe('buildReportModel — coverage checklist', () => {
         actors: ['reminder'],
         actions: ['Envoyer les rappels'],
         outcomes: ['401'],
-        authentications: ['no credentials'],
+        actorSettings: [actorSetting('reminder', { authentications: ['no credentials'] })],
       }),
     ]);
     expect(cases['unauthenticated']).toMatchObject({
@@ -1341,9 +1359,8 @@ describe('buildReportModel — the declared scope read', () => {
       actors: ['customer'],
       actions: ['Remove a warehouse'],
       outcomes: ['204'],
-      scope: ['another account'],
-      scopeExplicit: true,
-      scopeKind: 'ownership',
+      resourceScope: ['another account'],
+      resourceScopeExplicit: true,
       ...over,
     });
   const runOf = (model: ReturnType<typeof scenario>, over: Partial<ScenarioRun>): ScenarioRun => ({
@@ -1370,22 +1387,22 @@ describe('buildReportModel — the declared scope read', () => {
 
   // A variable scope ({owner:scope}) shows no label: its context is named by the relation alone.
   it('keeps the contexts of a variable scope, named by their relation, neutralised included', () => {
-    const hideOthers = removing({ scenario: 'Hiding the order of another customer', scope: [] });
-    const hideOwn = removing({ scenario: 'Hiding their own order', scope: [], line: 9 });
+    const hideOthers = removing({ scenario: 'Hiding the order of another customer', resourceScope: [] });
+    const hideOwn = removing({ scenario: 'Hiding their own order', line: 9, resourceScope: [] });
     const built = modelOf(
       [hideOthers, hideOwn],
       [runOf(hideOthers, { scopedActs: outOfScope, measuredUnchanged: ['db:orders.orders'] }), runOf(hideOwn, { scopedActs: inScope })],
     );
 
     expect(built.actions[0]?.contexts).toEqual([
-      expect.objectContaining({ scope: [], scopeRelation: 'inScope', outcomes: [{ code: '204', grant: 'allowed', reason: null }] }),
-      expect.objectContaining({ scope: [], scopeRelation: 'outOfScope', outcomes: [{ code: '204', grant: 'neutralised', reason: null }] }),
+      expect.objectContaining({ access: [], resourceScope: [], scopeRelation: 'inScope', outcomes: [{ code: '204', grant: 'allowed', reason: null }] }),
+      expect.objectContaining({ access: [], resourceScope: [], scopeRelation: 'outOfScope', outcomes: [{ code: '204', grant: 'neutralised', reason: null }] }),
     ]);
   });
 
   it('allows the actor whose own resource it acted on, the out of scope attempt neutralised in its context alone', () => {
-    const hideOthers = removing({ scenario: 'Hiding the order of another customer', scope: [] });
-    const hideOwn = removing({ scenario: 'Hiding their own order', scope: [], line: 9 });
+    const hideOthers = removing({ scenario: 'Hiding the order of another customer', resourceScope: [] });
+    const hideOwn = removing({ scenario: 'Hiding their own order', line: 9, resourceScope: [] });
     const built = modelOf(
       [hideOthers, hideOwn],
       [runOf(hideOthers, { scopedActs: outOfScope, measuredUnchanged: ['db:orders.orders'] }), runOf(hideOwn, { scopedActs: inScope })],
@@ -1501,7 +1518,7 @@ describe('buildReportModel — the declared scope read', () => {
 
   it('shows the possible leak of an actor even when the same actor also succeeds on its own resource', () => {
     const removeOthers = removing();
-    const removeOwn = removing({ scenario: 'A warehouse of their own account is removed', scope: ["the customer's account"], line: 9 });
+    const removeOwn = removing({ scenario: 'A warehouse of their own account is removed', line: 9, resourceScope: ["the customer's account"] });
     const moved = [{ system: 'db:orders.orderHistory.removed', change: { kind: 'entries' as const, count: 1 }, samples: [] }];
     const built = modelOf(
       [removeOthers, removeOwn],
@@ -1581,7 +1598,7 @@ describe('buildReportModel — the declared scope read', () => {
   });
 
   it('gives the role as the cause of a refusal within the scope once a role was set, the scope ruled out', () => {
-    const refused = removing({ scenario: 'A viewer cannot remove an own warehouse', outcomes: ['403'], roles: ['viewer'], rolesExplicit: true });
+    const refused = removing({ scenario: 'A viewer cannot remove an own warehouse', outcomes: ['403'], actorSettings: [actorSetting('customer', { roles: ['viewer'], rolesExplicit: true })] });
     const built = modelOf([refused], [runOf(refused, { scopedActs: inScope })]);
 
     expect(built.actions[0]?.rights[0]).toEqual({ actor: 'customer', grant: 'refused', reason: 'role' });
@@ -1674,7 +1691,7 @@ describe('buildReportModel — cases that do not apply and ambiguous cases', () 
 
   it('keeps the total of cases when a scenario checks a 400: the refusal is covered, outside the count', () => {
     const placed = scenario({ actors: ['customer'], actions: ['Add a warehouse'], outcomes: ['201'] });
-    const refused = scenario({ actors: ['customer'], actions: ['Add a warehouse'], outcomes: ['400'], facts: ['the warehouse is open'] });
+    const refused = scenario({ actors: ['customer'], actions: ['Add a warehouse'], outcomes: ['400'], actorSettings: [actorSetting('customer', { facts: ['the warehouse is open'] })] });
     const withRefusal = buildReportModel(resultOf([placed, refused], addWarehouse));
     const withoutRefusal = buildReportModel(resultOf([placed], addWarehouse));
 
@@ -1781,7 +1798,7 @@ describe('buildReportModel — the access an action declares', () => {
   });
 
   it('asks for the access of a route a caller without a token possibly leaked through: a possible leak is a 2xx too', () => {
-    const removeOthers = scenario({ scenario: 'A visitor removes the warehouse of another account', actors: ['visitor'], actions: ['Remove a warehouse'], outcomes: ['204'], scope: ['another account'], scopeExplicit: true, scopeKind: 'ownership' });
+    const removeOthers = scenario({ scenario: 'A visitor removes the warehouse of another account', actors: ['visitor'], actions: ['Remove a warehouse'], outcomes: ['204'], resourceScope: ['another account'], resourceScopeExplicit: true });
     const outOfScope = [{ actor: 'visitor', actorScopes: ['their account'], targets: [{ resource: 'w-1', scopes: ['another account'] }] }];
     const moved = [{ system: 'db:warehouses.removed', change: { kind: 'entries' as const, count: 1 }, samples: [] }];
     const run: ScenarioRun = { feature: removeOthers.feature, scenario: removeOthers.scenario, line: removeOthers.line, status: 'passed', durationMs: 1, scopedActs: outOfScope, observedEffects: moved };
@@ -1830,7 +1847,7 @@ describe('buildReportModel — the access an action declares', () => {
     });
 
     it('shows in the contexts of the sheet no success its rights no longer credit', () => {
-      const reads = scenario({ actors: ['nina'], actions: ['Read the opening hours'], outcomes: ['200'], roles: ['reader'], rolesExplicit: true });
+      const reads = scenario({ actors: ['nina'], actions: ['Read the opening hours'], outcomes: ['200'], actorSettings: [actorSetting('nina', { roles: ['reader'], rolesExplicit: true })] });
 
       const model = built([reads], 'authenticated', [presentedNothing(reads)]);
 
@@ -1963,7 +1980,7 @@ describe('buildReportModel — the access an action declares', () => {
     });
 
     it('says not proven, code by code, in the contexts of the sheet', () => {
-      const failed = reads({ roles: ['reader'], rolesExplicit: true });
+      const failed = reads({ actorSettings: [actorSetting('customer', { roles: ['reader'], rolesExplicit: true })] });
 
       expect(built([failed], [runOf(failed, 'failed')]).actions[0]?.contexts[0]?.outcomes).toEqual([
         { code: '200', grant: 'unproven', reason: null, expected: { grant: 'allowed', reason: null }, unproven: 'failed' },
@@ -1982,7 +1999,7 @@ describe('buildReportModel — the access an action declares', () => {
     });
 
     it('expects nothing an effect measured of a success out of scope that no run proved', () => {
-      const outOfScope = reads({ scope: ['another account'], scopeExplicit: true, scopeKind: 'ownership' });
+      const outOfScope = reads({ resourceScope: ['another account'], resourceScopeExplicit: true });
       const scopedActs = [{ actor: 'customer', actorScopes: ['their account'], targets: [{ resource: 'o-1', scopes: ['another account'] }] }];
       const pass: ScenarioRun = runOf(outOfScope, 'passed', { scopedActs });
       const relation = buildReportModel({ ...resultOf([outOfScope], [declared('Read an order', 'GET /orders/:id', 'authenticated')] as unknown as CheckResult['actions']) } as CheckResult, { runs: [pass] }).actions[0]?.branches[0]?.scopeRelation;
@@ -1993,8 +2010,8 @@ describe('buildReportModel — the access an action declares', () => {
     });
 
     it('keeps in one context the code a passed scenario proved and says not proven the one only a failed scenario wrote', () => {
-      const refused = reads({ scenario: 'refused', outcomes: ['403'], roles: ['reader'], rolesExplicit: true });
-      const failed = reads({ scenario: 'reads, failed', line: 2, roles: ['reader'], rolesExplicit: true });
+      const refused = reads({ scenario: 'refused', outcomes: ['403'], actorSettings: [actorSetting('customer', { roles: ['reader'], rolesExplicit: true })] });
+      const failed = reads({ scenario: 'reads, failed', line: 2, actorSettings: [actorSetting('customer', { roles: ['reader'], rolesExplicit: true })] });
 
       expect(built([refused, failed], [runOf(refused), runOf(failed, 'failed')]).actions[0]?.contexts[0]?.outcomes).toEqual([
         { code: '200', grant: 'unproven', reason: null, expected: { grant: 'allowed', reason: null }, unproven: 'failed' },

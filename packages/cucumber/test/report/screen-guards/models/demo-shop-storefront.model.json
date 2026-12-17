@@ -65,9 +65,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 2,
           "played": [
@@ -89,9 +89,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -164,9 +164,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -249,9 +249,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -268,9 +268,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 3,
           "played": [
@@ -379,9 +379,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -483,9 +483,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 3,
           "played": [
@@ -598,9 +598,9 @@
             "merchandiser"
           ],
           "rolesExplicit": true,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -626,10 +626,10 @@
           "roles": [
             "merchandiser"
           ],
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "rolesExplicit": true,
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1
         }
@@ -703,9 +703,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -787,9 +787,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -863,9 +863,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -930,9 +930,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -1015,9 +1015,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 6,
           "played": [
@@ -1160,9 +1160,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 4,
           "played": [
@@ -1270,9 +1270,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -1339,9 +1339,9 @@
             "merchandiser"
           ],
           "rolesExplicit": true,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -1367,10 +1367,10 @@
           "roles": [
             "merchandiser"
           ],
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "rolesExplicit": true,
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1
         }
@@ -1455,9 +1455,9 @@
             "merchandiser"
           ],
           "rolesExplicit": true,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -1483,10 +1483,10 @@
           "roles": [
             "merchandiser"
           ],
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "rolesExplicit": true,
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1
         }
@@ -1560,9 +1560,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -1627,9 +1627,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -1738,9 +1738,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 2,
           "played": [
@@ -1834,9 +1834,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -1892,9 +1892,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -1913,9 +1913,9 @@
             "merchandiser"
           ],
           "rolesExplicit": true,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1,
           "played": [
@@ -1947,10 +1947,10 @@
           "roles": [
             "merchandiser"
           ],
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "rolesExplicit": true,
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [],
           "scenarios": 1
         }

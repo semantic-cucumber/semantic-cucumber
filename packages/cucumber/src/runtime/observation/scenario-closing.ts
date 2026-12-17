@@ -31,11 +31,12 @@ export const CLOSING_FINDINGS: readonly ClosingFinding[] = [
   ({ dependencies: d, scenario }) => reportIfAny(d.observation.measuredUnchanged(), d.reportUnchanged, scenario),
   // An input of the black box, not an effect.
   ({ dependencies: d, scenario }) => reportIfAny(d.observation.seededInputs(), d.reportSeeded, scenario),
-  ({ dependencies: d, scenario }) => reportIfAny(d.observation.consumedInputs(), d.reportConsumed, scenario),
+  // Before the consumed inputs: a call the re-read catches counts among them, as it does when the last step re-read.
   async ({ dependencies: d, scenario }) => {
     await d.observation.rereadUncalled(UNCALLED_GRACE_MS, d.wait);
     reportIfAny(d.observation.uncalledStubs(), d.reportUncalled, scenario);
   },
+  ({ dependencies: d, scenario }) => reportIfAny(d.observation.consumedInputs(), d.reportConsumed, scenario),
   ({ dependencies: d, scenario }) => reportIfAny(d.observation.outagesMet(), d.reportOutages, scenario),
   reportActBefore,
   ({ dependencies: d, scenario, received }) => reportIfAny(received, d.reportReceived, scenario),

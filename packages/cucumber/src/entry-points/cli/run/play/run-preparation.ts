@@ -81,7 +81,7 @@ export async function prepareRun(context: RunContext): Promise<PreparedRun | Run
   const givenPort = servedPort(options.port, userSettings());
   if (typeof givenPort !== 'number') return { refusal: describeProblem(givenPort, translate) };
   const reports = ReportsLayout.ofRun(host.cwd, options.sources.reports, config.reports);
-  prepareReportsFolder(reports.folder, config.sequenceTrace);
+  fs.mkdirSync(path.resolve(reports.folder), { recursive: true });
   const suiteConfiguration = suiteConfigurationFile(base);
   if (profilesWithoutConfiguration(cucumberProfilesOf(options.profile), suiteConfiguration)) {
     return {
@@ -105,6 +105,7 @@ export async function prepareRun(context: RunContext): Promise<PreparedRun | Run
     runVariables: variables.values,
     fresh: options.fresh,
     reuse: options.reuseEnv,
+    sequenceTrace: config.sequenceTrace,
   };
   return { project: { config, base, suiteConfiguration }, scope, output, environment, cucumber };
 }
@@ -166,8 +167,3 @@ function exportRunVariables(
   return variables;
 }
 
-function prepareReportsFolder(reports: string, sequenceTrace: string | undefined): void {
-  fs.mkdirSync(path.resolve(reports), { recursive: true });
-  // The sequence NDJSON is appended to: purged before the run, or past runs' spans would accumulate.
-  if (sequenceTrace !== undefined) fs.rmSync(path.resolve(sequenceTrace), { force: true });
-}

@@ -1,4 +1,4 @@
-import { balanced, IDENT } from './actions';
+import { balanced, IDENT, QUALIFIED_IDENT } from './actions';
 import { blankComments, lineAt } from '../sources/source-text';
 import { PAGE_SPELLING } from '../../vocabulary/page-spelling';
 
@@ -27,7 +27,7 @@ const PAGE = new RegExp(String.raw`(?:const|let|var)\s+([\p{L}_$][\p{L}\p{N}_$]*
 const EVENT = /(?:const|let|var)\s+([\p{L}_$][\p{L}\p{N}_$]*)\s*=\s*Events\.message\b/gu;
 const CLASS = /\bclass\s+([\p{L}_$][\p{L}\p{N}_$]*)\s+extends\b/gu;
 const ACTOR_ROSTER = /\b(actors)\s*:\s*\{/gu;
-const ACTOR_ENTRY = new RegExp(String.raw`('[^']+'|"[^"]+"|${IDENT})\s*:\s*${IDENT}(?:\.${IDENT})?`, 'gu');
+const ACTOR_ENTRY = new RegExp(String.raw`('[^']+'|"[^"]+"|${IDENT})\s*:\s*${QUALIFIED_IDENT}`, 'gu');
 /** The class of the actor injected by default, never a type a phrase names. */
 const RESERVED_DEFAULT = 'default';
 

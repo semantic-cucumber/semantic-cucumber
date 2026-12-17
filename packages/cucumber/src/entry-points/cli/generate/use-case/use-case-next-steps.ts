@@ -26,6 +26,7 @@ export function useCaseNextSteps(answers: UseCaseAnswers, translate: Translate<M
     translate(trigger.kind === 'event' ? 'generate.useCase.next.delivers' : 'generate.useCase.next.performs'),
     `  ${placeOfThePhrase(trigger.kind === 'event', stepsFile, translate)}`,
     ...phrases.flatMap(([phrase, callback]) => [`    ${phrase}`, `      ${callback}`]),
+    ...(isRestrictedOnANamedResource(trigger) ? [`  ${translate('generate.useCase.next.resourceScope')}`] : []),
     // An actor's performs names the use case it plays; an event triggers every handler, the tag names the one tested.
     ...(trigger.kind === 'event' ? [`  ${translate('generate.useCase.next.tag')}`, `    @use-case:${answers.name}`] : []),
     ...(trigger.kind === 'event' && trigger.newEvent !== undefined && eventsFile !== undefined
@@ -73,6 +74,12 @@ function performingPhrase(answers: UseCaseAnswers, trigger: PlayedTrigger): [str
   const words = [`(the ){${ANY_ACTOR}}`, ACT_TO_REWRITE, ...namedInThePhrase(parameters)].join(' ');
   const performed = parameters.length === 0 ? answers.name : `${answers.name}, { ${parameters.join(', ')} }`;
   return [`When.ActorPerforms('${words}',`, `({ ${[ANY_ACTOR, ...parameters].join(', ')} }) => ${ANY_ACTOR}.performs(${performed}));`];
+}
+
+// A restricted access may come from a role or from the scope of the resource, and only the author knows which: a resource placeholder on a role would flag every success as unjudged.
+// The scope judgement reads HTTP statuses only, and a use case of the screen is judged by the page it leads to: advice on scopes would lead nowhere.
+function isRestrictedOnANamedResource(trigger: UseCaseTrigger): boolean {
+  return trigger.kind === 'http' && trigger.access === 'restricted' && routeParameters(trigger.route).length > 0;
 }
 
 function namedInThePhrase(parameters: readonly string[]): string[] {

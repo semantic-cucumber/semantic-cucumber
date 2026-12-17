@@ -4,7 +4,7 @@ import { provenRefusalsOf } from '../../../../../src/model/judgements/project/us
 
 const outcome = (code: string, grant: ContextOutcome['grant'], reason: ContextOutcome['reason'] = null): ContextOutcome => ({ code, grant, reason });
 const context = (actor: string, ...outcomes: ContextOutcome[]): PermissionContext =>
-  ({ actor, roles: [], scope: [], rolesExplicit: false, scopeExplicit: true, scopeKind: 'ownership', outcomes, scenarios: outcomes.length }) as PermissionContext;
+  ({ actor, roles: [], access: [], resourceScope: [], rolesExplicit: false, scopeExplicit: true, outcomes, scenarios: outcomes.length });
 
 describe('the refusals a scenario proved for an actor, beside the success that grants the right', () => {
   it('are the refused outcomes of the contexts of that actor, each with its code and its reason', () => {

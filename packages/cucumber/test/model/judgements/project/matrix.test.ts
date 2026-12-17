@@ -3,7 +3,7 @@ import { scenarioKey } from '../../../../src/vocabulary/scenario-identity';
 import type { StepOccurrence } from '../../../../src/analysis/sources/feature-corpus';
 import type { StepDeclaration } from '../../../../src/analysis/declarations/step-declarations';
 import { buildMatrix, cellKey, formatMatrix } from '../../../../src/model/judgements/project/matrix';
-import { buildModels } from '../../../../src/model/scenario-model';
+import { actorContextOf, buildModels } from '../../../../src/model/scenario-model';
 import { CATALOGS, createTranslator } from '../../../../src/i18n';
 
 const fr = createTranslator(CATALOGS.fr, 'fr');
@@ -16,6 +16,16 @@ const CALL: StepDeclaration = {
   operation: 'ActorPerforms',
   file: 'steps/api.steps.ts',
   line: 3,
+};
+
+const REACHABLE: StepDeclaration = {
+  pattern: 'the {actor} can reach the head office',
+  source: 'the {actor} can reach the head office',
+  role: 'context',
+  operation: 'ActorHasAccessToScope',
+  scopeLabel: 'the head office',
+  file: 'steps/api.steps.ts',
+  line: 1,
 };
 
 const STATUS: StepDeclaration = {
@@ -172,8 +182,10 @@ describe('buildModels', () => {
       ACTORS,
     );
 
-    expect(models.map((m) => m.roles)).toEqual([['emailUnconfirmed'], ['emailUnconfirmed']]);
-    expect(models.map((m) => m.rolesExplicit)).toEqual([true, true]);
+    expect(models.map((model) => actorContextOf(model, 'customer'))).toMatchObject([
+      { roles: ['emailUnconfirmed'], rolesExplicit: true },
+      { roles: ['emailUnconfirmed'], rolesExplicit: true },
+    ]);
   });
 
   // This is what files nominal scenarios under « support ».
@@ -190,12 +202,10 @@ describe('buildModels', () => {
       new Map([['customer', ['support']]]),
     );
 
-    expect(models[0]?.roles).toEqual(['support']);
-    expect(models[0]?.rolesExplicit).toBe(false);
+    expect(actorContextOf(models[0]!, 'customer')).toMatchObject({ roles: ['support'], rolesExplicit: false });
   });
 
-  // 062: the scope holding a resource feeds the scope axis.
-  it('carries the scope of a ResourceInScope on the scope axis', () => {
+  it('places the resources of a ResourceInScope in the resource scope, not in the access of the actor', () => {
     const placed: StepDeclaration = {
       pattern: 'the order belongs to another',
       source: 'the order belongs to another',
@@ -216,9 +226,7 @@ describe('buildModels', () => {
       ACTORS,
     );
 
-    expect(models[0]?.scope).toEqual(['another-customer']);
-    expect(models[0]?.scopeExplicit).toBe(true);
-    expect(models[0]?.scopeKind).toBe('ownership');
+    expect(actorContextOf(models[0]!, 'customer')).toMatchObject({ access: [], resourceScope: ['another-customer'], scopeExplicit: true });
   });
 
   // The phrase of a variable ResourceInScope describes the resource; the relation says the rest.
@@ -251,23 +259,13 @@ describe('buildModels', () => {
       ACTORS,
     );
 
-    expect(models[0]?.scope).toEqual(['the {actor} has access to order {order}']);
-    expect(models[0]?.scopeKind).toBe('access');
+    expect(actorContextOf(models[0]!, 'customer')).toMatchObject({ access: ['the {actor} has access to order {order}'], resourceScope: [] });
   });
 
-  it('carries the scope granted by an ActorHasAccessToScope on the same axis', () => {
-    const reachable: StepDeclaration = {
-      pattern: 'the {actor} can reach the head office',
-      source: 'the {actor} can reach the head office',
-      role: 'context',
-      operation: 'ActorHasAccessToScope',
-      scopeLabel: 'the head office',
-      file: 'steps/api.steps.ts',
-      line: 1,
-    };
+  it('gives the scope granted by an ActorHasAccessToScope to the access of the actor', () => {
 
     const models = buildModels(
-      [reachable, CALL],
+      [REACHABLE, CALL],
       [
         step('the customer can reach the head office', 'S', 'context'),
         step('a customer calls GET /v1/order', 'S', 'action'),
@@ -276,8 +274,65 @@ describe('buildModels', () => {
       ACTORS,
     );
 
-    expect(models[0]?.scope).toEqual(['the head office']);
-    expect(models[0]?.scopeKind).toBe('access');
+    expect(actorContextOf(models[0]!, 'customer')).toMatchObject({ access: ['the head office'], resourceScope: [] });
+  });
+
+  it('keeps apart the access of the actor and the place of the resource when a scenario sets both', () => {
+    const placed: StepDeclaration = {
+      pattern: 'the order is kept in no store',
+      source: 'the order is kept in no store',
+      role: 'context',
+      operation: 'ResourceInScope',
+      scopeLabel: 'no store',
+      file: 'steps/api.steps.ts',
+      line: 2,
+    };
+
+    const models = buildModels(
+      [REACHABLE, placed, CALL],
+      [
+        step('the customer can reach the head office', 'S', 'context'),
+        step('the order is kept in no store', 'S', 'context'),
+        step('a customer calls GET /v1/order', 'S', 'action'),
+      ],
+      TYPES,
+      ACTORS,
+    );
+
+    expect(actorContextOf(models[0]!, 'customer')).toMatchObject({ access: ['the head office'], resourceScope: ['no store'], scopeExplicit: true });
+  });
+
+  it('grants a scope to the actor its phrase names, never to the actor who calls', () => {
+
+    const models = buildModels(
+      [REACHABLE, CALL],
+      [
+        step('the merchandiser can reach the head office', 'S', 'context'),
+        step('a customer calls GET /v1/order', 'S', 'action'),
+      ],
+      TYPES,
+      ACTORS,
+    );
+
+    expect(actorContextOf(models[0]!, 'customer')).toMatchObject({ access: [], scopeExplicit: false });
+    expect(actorContextOf(models[0]!, 'merchandiser')).toMatchObject({ access: ['the head office'], scopeExplicit: true });
+  });
+
+  it('gives each actor their own default roles', () => {
+    const models = buildModels(
+      [CALL],
+      [step('a customer calls GET /v1/order', 'S', 'action'), step('a merchandiser calls GET /v1/order', 'S', 'action')],
+      TYPES,
+      ACTORS,
+      [],
+      [],
+      [],
+      [],
+      new Map([['customer', ['support']], ['merchandiser', ['catalogue']]]),
+    );
+
+    expect(actorContextOf(models[0]!, 'customer').roles).toEqual(['support']);
+    expect(actorContextOf(models[0]!, 'merchandiser').roles).toEqual(['catalogue']);
   });
 
   // A branch gathers scenarios of different values, so a variable scope shows as its phrase.
@@ -301,8 +356,7 @@ describe('buildModels', () => {
       ACTORS,
     );
 
-    expect(models[0]?.scope).toEqual(['{who} may act in {country}']);
-    expect(models[0]?.scopeExplicit).toBe(true);
+    expect(actorContextOf(models[0]!, 'customer')).toMatchObject({ access: ['{who} may act in {country}'], scopeExplicit: true });
   });
 
   it('brings up a fact set by ActorProperty, resolved to its label, on the facts axis', () => {
@@ -332,7 +386,7 @@ describe('buildModels', () => {
       [{ name: 'notCompleted', label: 'inscription non terminée' }],
     );
 
-    expect(models[0]?.facts).toEqual(['inscription non terminée']);
+    expect(actorContextOf(models[0]!, 'customer').facts).toEqual(['inscription non terminée']);
   });
 
   it('brings up a fact declared in place under its own name', () => {
@@ -356,7 +410,7 @@ describe('buildModels', () => {
       ACTORS,
     );
 
-    expect(models[0]?.facts).toEqual(['unconfirmed email']);
+    expect(actorContextOf(models[0]!, 'customer').facts).toEqual(['unconfirmed email']);
   });
 
   it('keeps the name when no scenario establishes its type', () => {

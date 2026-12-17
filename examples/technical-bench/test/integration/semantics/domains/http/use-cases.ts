@@ -125,6 +125,15 @@ export const postNotice = UseCases.create({
   },
 });
 
+export const replaceNotice = UseCases.create({
+  description: 'Replace a notice of the catalog',
+  http: {
+    route: { method: 'POST', path: '/notices/replaced' },
+    access: 'authenticated',
+    exec: (http, { text, previous }: { text: string; previous?: string }) => http.call({ body: { text, previous } }),
+  },
+});
+
 export const readOpeningHours = UseCases.create({
   description: 'Read the opening hours',
   http: {

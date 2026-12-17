@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Montage C, infra built later (129 · 0): the form a CommonJS suite needs, which cannot await at the top of init.ts; played here on orders' ES modules.",
+  "description": "orders started inside the test process, in the form a CommonJS suite needs, since it cannot await at the top of init.ts. Played here on orders' ES modules.",
   "scripts": {
     "ti:run": "tsx ../../../apps/demo-shop/shared/src/stack-lock-cli.ts run setup-orders-infra-built-later -- npx semantic-cucumber run"
   }

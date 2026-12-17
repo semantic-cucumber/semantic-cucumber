@@ -796,6 +796,17 @@ describe('the projects of the store without a clone on this machine', () => {
     expect(page).not.toContain('No report');
   });
 
+  it('show their reports beside the rail of the home, the project marked, as a live project does', () => {
+    registered = [{ path: suite('back'), name: 'back' }];
+    const server = hub(undefined, stored());
+
+    for (const page of [server.render('/projects/customers/') ?? '', server.render('/projects/customers/execution') ?? '']) {
+      expect(page).toContain('<body class="with-rail">');
+      expect(page).toMatch(/<aside class="rail"[^>]*>[\s\S]*aria-current="page"[^>]*>[\s\S]*?customers/);
+      expect(page).toContain('<a class="frame-title" href="/projects/customers/home">customers</a>');
+    }
+  });
+
   it("show in a clone that never ran: the run a colleague published, once fetched", () => {
     const user = suite('customers');
     registered = [{ path: user, name: 'customers', application: 'Acme' }];

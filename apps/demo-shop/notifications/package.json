@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Service notifications du banc back multi-ms (\u00e9vol 034).",
+  "description": "The notifications service of the demo-shop back end: mails, stock alerts, live news to customers.",
   "scripts": {
     "start": "node src/main.ts",
     "ti": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config cucumber.mjs --exit",

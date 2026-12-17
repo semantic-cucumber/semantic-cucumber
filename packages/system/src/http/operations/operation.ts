@@ -138,9 +138,9 @@ export class Query<Params extends string = string, QueryNames extends string = n
     return { name: this.name, definition: this.definition, stubs: () => this.stubs };
   }
 
-  private noteStub(status: number, choice?: StubChoice): void {
-    if (isOutage(status)) noteOutageStub({ operation: this, system: this.systemKey, kind: 'query', whole: false, ...outageChoice(this.name, this.definition, choice) });
-    else noteStubbedQuery(this);
+  private noteStub(status: number, choice?: StubChoice): Promise<void> {
+    if (isOutage(status)) return noteOutageStub({ operation: this, system: this.systemKey, kind: 'query', whole: false, ...outageChoice(this.name, this.definition, choice) });
+    return noteStubbedQuery(this);
   }
 
   get expectedBody(): OperationMatch['body'] {
@@ -317,9 +317,9 @@ export class Operation<Params extends string = string, QueryNames extends string
     return { name: this.name, definition: this.definition, stubs: () => this.stubs };
   }
 
-  private noteStub(status: number, choice?: StubChoice): void {
-    if (isOutage(status)) noteOutageStub({ operation: this, system: this.systemKey, kind: 'command', whole: false, ...outageChoice(this.name, this.definition, choice) });
-    else noteStubbedCommand(this);
+  private noteStub(status: number, choice?: StubChoice): Promise<void> {
+    if (isOutage(status)) return noteOutageStub({ operation: this, system: this.systemKey, kind: 'command', whole: false, ...outageChoice(this.name, this.definition, choice) });
+    return noteStubbedCommand(this);
   }
 
   get expectedBody(): OperationMatch['body'] {

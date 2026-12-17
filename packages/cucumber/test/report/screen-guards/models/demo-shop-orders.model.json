@@ -37,9 +37,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "200",
             "403",
@@ -81,9 +81,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "200"
           ],
@@ -102,9 +102,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "401"
           ],
@@ -272,9 +272,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": true,
-          "scopeKind": null,
           "scopeRelation": "inScope",
           "outcomes": [
             "204"
@@ -294,9 +294,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": true,
-          "scopeKind": null,
           "scopeRelation": "outOfScope",
           "outcomes": [
             "204"
@@ -316,9 +316,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": true,
-          "scopeKind": null,
           "outcomes": [
             "401"
           ],
@@ -349,10 +349,10 @@
         {
           "actor": "customer",
           "roles": [],
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "rolesExplicit": false,
           "scopeExplicit": true,
-          "scopeKind": null,
           "scopeRelation": "inScope",
           "outcomes": [
             {
@@ -366,10 +366,10 @@
         {
           "actor": "customer",
           "roles": [],
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "rolesExplicit": false,
           "scopeExplicit": true,
-          "scopeKind": null,
           "scopeRelation": "outOfScope",
           "outcomes": [
             {
@@ -465,9 +465,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": true,
-          "scopeKind": null,
           "outcomes": [
             "200"
           ],
@@ -496,9 +496,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "403"
           ],
@@ -517,9 +517,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "401"
           ],
@@ -636,9 +636,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "200",
             "201",
@@ -696,9 +696,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "401"
           ],
@@ -719,9 +719,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "403"
           ],
@@ -740,9 +740,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "401"
           ],
@@ -1070,9 +1070,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "403"
           ],
@@ -1091,9 +1091,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "200",
             "404",
@@ -1130,9 +1130,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "401"
           ],

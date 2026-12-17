@@ -4,8 +4,13 @@ export interface MeasuredChange {
   readonly systemName?: string;
 }
 
+/** The real name of what changed: the label shown may shorten it (`inventory:reservations → reserveStock`). */
+export function changedPartOf(measured: MeasuredChange): string {
+  return measured.systemName ?? measured.system;
+}
+
 export function madeByOperation(measured: MeasuredChange, system: string, operation: string): boolean {
-  return (measured.systemName ?? measured.system) === `${system}:${operation}`;
+  return changedPartOf(measured) === `${system}:${operation}`;
 }
 
 /** A change no step checked, made to the part a key names or to one of its leaves: `db:orders.order.created` for `db:orders.order`. */
@@ -23,6 +28,6 @@ const PART_SEPARATORS = [':', '.', ' → ', ' / '];
 export function shownOnItsOutput(measured: MeasuredChange, output: { readonly system: string; readonly op?: string; readonly key?: string }): boolean {
   if (output.op !== undefined) return madeByOperation(measured, output.system, output.op);
   if (output.key !== undefined) return measured.system === output.key || madeUnderKey(measured, output.key);
-  const name = measured.systemName ?? measured.system;
+  const name = changedPartOf(measured);
   return name === output.system || PART_SEPARATORS.some((separator) => name.startsWith(`${output.system}${separator}`));
 }

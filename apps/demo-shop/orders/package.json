@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Service orders du banc back multi-ms (évol 034).",
+  "description": "The orders service of the demo-shop back end: placing, cancelling and refunding orders.",
   "scripts": {
     "start": "node src/main.ts",
     "ti": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config cucumber.mjs --exit",

@@ -53,14 +53,14 @@ async function holes() {
 }
 
 describe('an effect checked under the double name of a facet (d14)', () => {
-  it('is no hole, its system key telling which system was checked', async () => {
+  it('is no hole, its real name telling which table was checked', async () => {
     const CHECKED = 'A shipment starts and its rows are checked';
     const checker = { ...start, scenario: CHECKED, label: CHECKED, line: 9, key: scenarioKey('features/shipping.feature', 9, CHECKED) };
     const withChecker = {
       ...execution,
       byScenario: {
         [start.key]: { status: 'passed', durationMs: 1, silentEffects: [{ system: 'db:shipping.shipment', systemKey: 'db:shipping.shipment', change: { kind: 'entries', count: 2 } }] },
-        [checker.key]: { status: 'passed', durationMs: 1, observedEffects: [{ system: 'db:shipping.shipment / db:shipping.shipment.created', systemKey: 'db:shipping.shipment', change: { kind: 'entries', count: 1 } }] },
+        [checker.key]: { status: 'passed', durationMs: 1, observedEffects: [{ system: 'db:shipping.shipment / db:shipping.shipment.created', systemName: 'db:shipping.shipment.created', systemKey: 'db:shipping.shipment', change: { kind: 'entries', count: 1 } }] },
       },
     };
     const window = new Window({ url: 'http://localhost/report.html' });

@@ -24,8 +24,8 @@ export interface ScenarioEntry {
   readonly actors: readonly string[];
   /** Who starts it (`startedByOf`): what the Box, the head, the map and the sequence name. Absent when it names no one and receives nothing. */
   readonly startedBy?: StartedBy;
-  /** The roles a `Given.ActorHasRoles` set on purpose — the access context; absent when only the actor's default. */
-  readonly roles?: readonly string[];
+  /** The roles a `Given.ActorHasRoles` set on purpose, by actor type: the access context. Absent when every actor keeps their default. */
+  readonly rolesByActor?: Readonly<Record<string, readonly string[]>>;
   readonly actions: readonly string[];
   readonly triggerChoices?: readonly TriggerChoice[];
   /** Optional as on the model: test fixtures need not provide it. */
@@ -178,7 +178,7 @@ export function buildScenarios(
     line: model.line,
     actors: model.actors,
     ...startedByFactOf(model),
-    ...(model.rolesExplicit ? { roles: model.roles } : {}),
+    ...rolesSetOnPurposeOf(model),
     actions: model.actions,
     ...((model.triggerChoices ?? []).length > 0 ? { triggerChoices: model.triggerChoices } : {}),
     events: model.events ?? [],
@@ -269,4 +269,9 @@ function inputsOf(model: ScenarioModel): ScenarioInput[] {
     ...downOpsOf(downWhole.has(system) ? ops : downAlone),
     ...(tables.length > 0 ? { tables } : {}),
   }));
+}
+
+function rolesSetOnPurposeOf(model: ScenarioModel): Pick<ScenarioEntry, 'rolesByActor'> {
+  const explicit = model.actorSettings.filter((setting) => setting.rolesExplicit);
+  return explicit.length === 0 ? {} : { rolesByActor: Object.fromEntries(explicit.map((setting) => [setting.actor, setting.roles])) };
 }

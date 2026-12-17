@@ -24,11 +24,11 @@ The report groups the observed outcomes and effects by use case and identifies e
 optional `@semantic-cucumber/otel` instrumentation, it also shows the sequence of calls for each scenario.
 
 - [Get started](#get-started) — a first green scenario, then a real one
-- [Concepts](docs/concepts.md) — actors, use cases, systems, side effects and states
-- [Reference](docs/reference.md) — the whole back-end and transverse API, the CLI, `semantic-cucumber.json`
-- [Testing a front end](docs/front.md) — pages, elements, gestures, the browser
-- [Project structure](docs/project-structure.md) — where files go, what `init` and `generate` write
-- [Writing your own engine](docs/engines.md) — a database or a message bus the library does not ship
+- [Concepts](https://semantic-cucumber.dev/docs/concepts/from-sentences-to-meaning) — actors, use cases, systems, side effects and states
+- [Command line](https://semantic-cucumber.dev/docs/reference/command-line) and [configuration](https://semantic-cucumber.dev/docs/reference/configuration) — the CLI, `semantic-cucumber.json`
+- [Testing a front end](https://semantic-cucumber.dev/docs/test-a-front/wiring-the-browser) — pages, elements, gestures, the browser
+- [Project structure](https://semantic-cucumber.dev/docs/start/project-structure) — where files go, what `init` and `generate` write
+- [Writing your own engine](https://semantic-cucumber.dev/docs/extend/writing-an-engine) — a database or a message bus the library does not ship
 
 ## Get started
 
@@ -47,7 +47,7 @@ npm install --save-dev @semantic-cucumber/cucumber @semantic-cucumber/system @cu
 `@semantic-cucumber/system` is a required peer dependency, so install it alongside `@semantic-cucumber/cucumber` in
 the same command. If `npx` cannot find the local `semantic-cucumber` binary, use `npx --no-install semantic-cucumber
 …` to prevent it from installing an unrelated package of that name from the registry. To use a database or message
-bus, install its client as well (see the [full table](docs/reference.md#1-packages-and-installation)).
+bus, install its client as well (see the [full table](https://semantic-cucumber.dev/docs/start/installation)).
 
 The following `tsconfig.json` lets TypeScript check the generated files:
 
@@ -153,7 +153,7 @@ Each step is declared by **what it means**. `Given.ActorSignedOut` sets the acto
 `When.ActorPerforms` is the use case played, and `Then.HttpStatus` reads its outcome. When a
 step uses a callback, it receives the placeholder values in an object, with one key per name. The library creates
 the `customer` actor the first time a step names it, so no separate introduction is needed. See
-[placeholders](docs/reference.md#placeholders).
+[placeholders](https://semantic-cucumber.dev/docs/steps/placeholders).
 
 ```bash
 npx semantic-cucumber run
@@ -180,9 +180,9 @@ the cases covered by the run with those expected for the use case. This scenario
   records. The [Start from scratch](https://semantic-cucumber.dev/tutorials/start-from-scratch) tutorial follows it
   on a demo you clone.
 - Start and stop the service and its infrastructure from `run`, and play the same suite on several engines:
-  [`semantic-cucumber.json`](docs/reference.md#16-semantic-cucumberjson) and
-  [stacks](docs/reference.md#17-stacks-one-suite-several-engines).
-- Events, message buses, caches, mailboxes: [reference](docs/reference.md). A front end: [front.md](docs/front.md).
+  [`semantic-cucumber.json`](https://semantic-cucumber.dev/docs/reference/configuration) and
+  [stacks](https://semantic-cucumber.dev/docs/run/stacks).
+- Events, message buses, caches, mailboxes: [systems](https://semantic-cucumber.dev/docs/systems/message-buses). A front end: [testing a front end](https://semantic-cucumber.dev/docs/test-a-front/wiring-the-browser).
 
 ## You already have a Cucumber suite
 

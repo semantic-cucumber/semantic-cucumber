@@ -8,6 +8,7 @@ import { countOf } from './printed-lines';
 import {
   checkReadTheRun,
   missingCasesInRunConsole,
+  runConsoleNamesUnverifiedEffectsOf,
   scoreInRunConsole,
   uncalledStubsInCheck,
   uncalledStubsInRunConsole,
@@ -109,6 +110,13 @@ describe('the end of a run, read back', () => {
   it('names the scenarios that left an effect unchecked, without the scenarios not migrated said beside them', () => {
     const listing = unverifiedEffectsInRunConsole(endOfRun({ unverifiedEffects: { count: 1, places: ['A wrong password is refused'] }, effectsScope: SOME_SET_APART }));
     expect([...listing.named.keys()]).toEqual(['A wrong password is refused']);
+  });
+
+  it('tells a scenario whose name holds a comma among those that left an effect unchecked', () => {
+    const printed = endOfRun({ unverifiedEffects: { count: 2, places: ['The stock is reserved, the order is confirmed', 'An order is cancelled'] } });
+
+    expect(runConsoleNamesUnverifiedEffectsOf(printed, 'The stock is reserved, the order is confirmed')).toBe(true);
+    expect(runConsoleNamesUnverifiedEffectsOf(printed, 'A gift wrapped order is recorded as such')).toBe(false);
   });
 
   it('names nothing when the run says nothing of it', () => {

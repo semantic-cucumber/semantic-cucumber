@@ -37,10 +37,10 @@ const sheet: UseCaseSheet = {
     { actor: 'clerk', mark: 'forbidden', cause: 'rights.cause.role' },
   ],
   contexts: [
-    { actor: 'customer', roles: ['manager'], scope: { kind: 'access', phrases: ['the shop {shop}'] }, relation: 'inScope', outcomes: [{ code: '200', tone: 'ok', verdict: 'covers' }, { code: '200', tone: 'ok', verdict: 'possibleLeak' }] },
-    { actor: 'customer', roles: [], scope: { kind: 'resource', phrases: ['the order {order:int}'] }, relation: 'outOfScope', outcomes: [{ code: '404', tone: 'caution', verdict: 'outOfScope' }, { code: '200', tone: 'ok', verdict: 'neutralised' }] },
-    { actor: 'customer', roles: [], scope: { kind: 'access', phrases: [] }, empty: 'noRole', outcomes: [{ code: '403', tone: 'caution', verdict: 'role' }, { code: '200', tone: 'ok', verdict: 'unmeasured' }, { code: '409', tone: 'caution', verdict: 'inconclusive' }] },
-    { actor: 'customer', roles: [], scope: { kind: 'access', phrases: [] }, empty: 'dash', outcomes: [{ code: '403', tone: 'caution', verdict: 'forbidden' }] },
+    { actor: 'customer', roles: ['manager'], access: ['the shop {shop}'], resourceScope: [], relation: 'inScope', outcomes: [{ code: '200', tone: 'ok', verdict: 'covers' }, { code: '200', tone: 'ok', verdict: 'possibleLeak' }] },
+    { actor: 'customer', roles: [], access: ['the shop {shop}'], resourceScope: ['the order {order:int}'], relation: 'outOfScope', outcomes: [{ code: '404', tone: 'caution', verdict: 'outOfScope' }, { code: '200', tone: 'ok', verdict: 'neutralised' }] },
+    { actor: 'customer', roles: [], access: [], resourceScope: [], empty: 'noRole', outcomes: [{ code: '403', tone: 'caution', verdict: 'role' }, { code: '200', tone: 'ok', verdict: 'unmeasured' }, { code: '409', tone: 'caution', verdict: 'inconclusive' }] },
+    { actor: 'customer', roles: [], access: [], resourceScope: [], empty: 'dash', outcomes: [{ code: '403', tone: 'caution', verdict: 'forbidden' }] },
   ],
   effects: [
     { family: 'database', label: 'Database', system: 'db:orders', generic: true },
@@ -230,7 +230,7 @@ describe('the sheet of a use case, said', () => {
     expect(hints).not.toEqual(expect.arrayContaining(['context.leakHint.write']));
   });
 
-  it('says its rights and its contexts, each verdict with its tone', () => {
+  it('says its rights and its contexts, each verdict with its tone and each scope under the label of its side', () => {
     const screen = useCaseSheetScreenOf(sheet);
     expect({ rights: screen.rights, contexts: screen.contexts }).toEqual({
   rights: [
@@ -253,7 +253,10 @@ describe('the sheet of a use case, said', () => {
     {
       actor: 'customer',
       roles: [],
-      scopes: [{ key: 'context.resource', params: { phrase: 'the order ‹order›' } }],
+      scopes: [
+        { key: 'context.accessLimitedTo', params: { phrase: 'the shop ‹shop›' } },
+        { key: 'context.resource', params: { phrase: 'the order ‹order›' } },
+      ],
       relation: { key: 'context.beyondScope' },
       empty: null,
       outcomes: [

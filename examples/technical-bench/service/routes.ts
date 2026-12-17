@@ -129,6 +129,8 @@ export async function answer(request: BenchRequest, context: BenchContext): Prom
     case 'POST /notices':
       await fetch(`${context.partners.catalog}/notices`, { method: 'POST', body: request.body, headers: { 'content-type': 'application/json' } });
       return { status: 202 };
+    case 'POST /notices/replaced':
+      return replaceNotice(context, JSON.parse(request.body.toString('utf8')) as { text: string; previous?: string });
     case 'POST /tokens/carrier':
       return json(200, { carrier: await tokenFrom(context.partners.carrier) });
     case 'POST /tokens/carrier/if-any':
@@ -167,4 +169,10 @@ type UploadedFile = { field: string; name: string; type: string; text: string };
 
 function json(status: number, body: unknown): BenchResponse {
   return { status, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) };
+}
+
+async function replaceNotice(context: BenchContext, { text, previous }: { text: string; previous?: string }): Promise<BenchResponse> {
+  if (previous !== undefined) await fetch(`${context.partners.catalog}/notices/${encodeURIComponent(previous)}`, { method: 'DELETE' });
+  await fetch(`${context.partners.catalog}/notices`, { method: 'POST', body: JSON.stringify({ text }), headers: { 'content-type': 'application/json' } });
+  return { status: 202 };
 }

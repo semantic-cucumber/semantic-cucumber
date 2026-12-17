@@ -148,10 +148,16 @@ export function bodyStub(
   });
 }
 
+// The call the step makes next must come after the mark of the operation, which noting it takes. Placed first, so
+// that a stub refused synchronously throws before the operation is noted.
+export function placedAndNoted(placing: Promise<void>, note: () => Promise<unknown>): Promise<void> {
+  return Promise.all([placing, note()]).then(() => undefined);
+}
+
 type PlaceBody = (body: BodyConstraint, response: ResponseOrBuilder) => Promise<void>;
 
 /** Called by the verb that ends the chain: only then is it known whether the stub answers or puts the operation down. */
-type NoteBodyStub = (status: number, choice?: StubChoice) => void;
+type NoteBodyStub = (status: number, choice?: StubChoice) => Promise<void>;
 
 export class BodyStubber<Response = unknown> {
   /** @internal — built by `whenBody`. */
@@ -167,13 +173,11 @@ export class BodyStubber<Response = unknown> {
   succeeds(build: (prev: Response) => Response): Promise<void>;
   succeeds(body?: Response): Promise<void>;
   succeeds(body?: ResponseBuilder<Response>): Promise<void> {
-    this.note(200);
-    return this.place(this.body, (prev) => ({ status: 200, body: successBody(this.definition, body, prev) }));
+    return placedAndNoted(this.place(this.body, (prev) => ({ status: 200, body: successBody(this.definition, body, prev) })), () => this.note(200));
   }
   async succeedsWithFile(path: string, options?: ServedFileOptions): Promise<void> {
     const file = servedFileFrom(path, options);
-    this.note(200);
-    return this.place(this.body, { status: 200, file });
+    return placedAndNoted(this.place(this.body, { status: 200, file }), () => this.note(200));
   }
   /** As on the operation: builds on the response already placed for this request body, or else the base. */
   merges(partial: DeepPartial<Response>): Promise<void> {
@@ -182,8 +186,7 @@ export class BodyStubber<Response = unknown> {
   failsWith(status: number, body?: unknown): Promise<void>;
   failsWith(...given: unknown[]): Promise<void> {
     const status = statusGiven(this.operationName, given[0]);
-    this.note(status, { body: this.body });
-    return this.place(this.body, { status, body: given[1] });
+    return placedAndNoted(this.place(this.body, { status, body: given[1] }), () => this.note(status, { body: this.body }));
   }
   unavailable(): Promise<void> {
     return this.failsWith(503);

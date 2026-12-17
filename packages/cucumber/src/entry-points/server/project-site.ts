@@ -10,8 +10,7 @@ import { gitRunner } from '../../workspace/history/git-run';
 import { sourcesRevisionOf, sourcesUnchangedSince, suiteSourcesOf } from '../../workspace/history/sources-revision';
 import type { ProjectHistoryView } from '../../workspace/history/trends/project-history-view';
 import { projectAddresses, renderProjectHome } from '../../report/pages/project/project-home-page';
-import { projectRail, railProjects } from '../../report/pages/shared/rail/project-rail';
-import { frameTitle, projectTitle } from '../../report/pages/shared/frame/frame-bar';
+import { reportFrameOf } from '../../report/pages/shared/frame/report-frame';
 import { CATALOGS, createTranslator } from '../../i18n';
 import { declareDomainTag, type DeclaredDomainTag } from '../cli/commands/declare-domain-tag';
 import { declareSequenceTrace } from '../cli/commands/declare-sequence-trace';
@@ -169,15 +168,7 @@ export class ProjectSite {
 
   /** The rail of the server's home, this project marked, and the project's name for the bar: served, the report keeps the home's frame. */
   private frame(): { rail: string; title: string } {
-    const locale = this.locale();
-    const translate = createTranslator(CATALOGS[locale], locale);
-    const hint = this.surroundings.groupingHint?.();
-    const projects = railProjects(this.surroundings.choices(), this.launch.name, this.launch.path);
-    const current = projects.find((project) => project.current);
-    return {
-      rail: projectRail(projects, translate, locale, { besideReport: true, ...(hint === undefined ? {} : { hint }) }),
-      title: frameTitle(projectTitle(current, this.launch.name)),
-    };
+    return reportFrameOf(this.surroundings.choices(), { name: this.launch.name, path: this.launch.path }, this.locale(), this.surroundings.groupingHint?.());
   }
 
   /** What the report of the partial run says of itself, and where the complete one opens, if one was made. */

@@ -1,4 +1,5 @@
 import { assertionEvidence } from '../../fact-checks/assertion-evidence';
+import { entriesRead, type EntriesRead } from '../../fact-checks/entries-read';
 import { isPartialRecord } from '../../fact-checks/deep-subset';
 import type { Selector } from '../../front/elements/dom';
 import { refuseSeveralOnScreen } from '../../front/elements/one-on-screen';
@@ -78,7 +79,10 @@ function handing(code: Callback, source: string, handed: Handing, remedy: string
     const reading = readingOf(source);
     const seen = handed(read, reading);
     const { returned, checks } = await verifyingAttempt(reading, () => code.call(this, seen, namedArgument(input as StepInput)));
-    if (!isMadeByTheLibrary(code) && bearsChecks(seen)) refuseNothingVerified(checks, reading, remedy);
+    if (!isMadeByTheLibrary(code)) {
+      if (bearsChecks(seen)) refuseNothingVerified(checks, reading, remedy);
+      entriesRead.report(read, entriesReadBy(checks, read));
+    }
     const kept = elementsKeptBy(checks, read);
     if (kept.length > 0) assertionEvidence.report(read, [...new Set(kept)]);
     return returned;
@@ -89,4 +93,19 @@ function handing(code: Callback, source: string, handed: Handing, remedy: string
 function elementsKeptBy(checks: readonly Check[], read: unknown): readonly unknown[] {
   const rows: readonly unknown[] = Array.isArray(read) ? read : [];
   return checks.flatMap((check) => check.evidence ?? []).filter((element) => rows.includes(element));
+}
+
+/**
+ * The entries of the reading the checks stood on, in the order of the reading. Which entries a computed value or a
+ * function of the author looked at is unknown, and a part of an entry is no entry: the whole reading is then read,
+ * rather than an entry denounced on a guess.
+ */
+function entriesReadBy(checks: readonly Check[], read: unknown): EntriesRead {
+  if (!Array.isArray(read)) return 'all';
+  const stoodOn = new Set<unknown>();
+  for (const { provenance, elementsRead: elements } of checks) {
+    if (elements === undefined || provenance.nature !== 'selection' || !elements.every((element) => read.includes(element))) return 'all';
+    for (const element of elements) stoodOn.add(element);
+  }
+  return stoodOn.size === read.length ? 'all' : read.filter((entry) => stoodOn.has(entry));
 }

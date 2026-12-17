@@ -27,9 +27,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "201"
           ],
@@ -48,9 +48,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "401"
           ],

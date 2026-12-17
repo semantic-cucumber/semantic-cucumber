@@ -1,6 +1,15 @@
 {
   "name": "@semantic-cucumber/cucumber",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "description": "Cucumber tests that know what they test. It measures what each scenario changes in your systems and reports what no step checks.",
+  "keywords": [
+    "cucumber",
+    "bdd",
+    "gherkin",
+    "integration-testing",
+    "test-coverage",
+    "typescript"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -59,7 +68,6 @@
   "files": [
     "dist",
     "bin",
-    "docs",
     "THIRD-PARTY-NOTICES",
     "!dist/**/*.map"
   ],
@@ -68,7 +76,7 @@
   },
   "peerDependencies": {
     "@cucumber/cucumber": ">=10",
-    "@semantic-cucumber/system": "0.1.0",
+    "@semantic-cucumber/system": "0.1.1",
     "typescript": ">=5.4"
   },
   "devDependencies": {

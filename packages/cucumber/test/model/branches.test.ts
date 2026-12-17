@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { scenarioKey } from '../../src/vocabulary/scenario-identity';
 import { branchesPlayedThrough, buildBranches, formatBranches } from '../../src/model/branches';
 import type { ScenarioModel } from '../../src/model/scenario-model';
+import { actorSetting } from './actor-setting';
 import { CATALOGS, createTranslator } from '../../src/i18n';
 
 const fr = createTranslator(CATALOGS.fr, 'fr');
@@ -17,13 +18,9 @@ const scenario = (
   actions: [],
   outcomes: [],
   entities: [],
-  facts: [],
-  roles: [],
-  rolesExplicit: false,
-  scope: [],
-  scopeExplicit: false,
-  scopeKind: null,
-  authentications: [],
+  actorSettings: [],
+  resourceScope: [],
+  resourceScopeExplicit: false,
   writes: [],
   dependencies: [],
   ...parts,
@@ -40,13 +37,29 @@ const CORPUS: ScenarioModel[] = [
     actors: ['customer'],
     actions: ['Open a shipment'],
     outcomes: ['403'],
-    facts: ['account restricted'],
+    actorSettings: [actorSetting('customer', { facts: ['account restricted'] })],
   }),
   scenario('Session déjà ouverte', {
     actors: ['customer'],
     actions: ['Open a shipment'],
     outcomes: ['409'],
-    facts: ['an ongoing shipment on the order'],
+    actorSettings: [actorSetting('customer', { facts: ['an ongoing shipment on the order'] })],
+  }),
+];
+
+const SAME_SCOPE_ON_BOTH_SIDES = [
+  scenario('Granted the head office', {
+    actors: ['customer'],
+    actions: ['Open a shipment'],
+    outcomes: ['200'],
+    actorSettings: [actorSetting('customer', { access: ['the head office'] })],
+  }),
+  scenario('Placed in the head office', {
+    actors: ['customer'],
+    actions: ['Open a shipment'],
+    outcomes: ['403'],
+    resourceScope: ['the head office'],
+    resourceScopeExplicit: true,
   }),
 ];
 
@@ -76,9 +89,9 @@ describe('buildBranches', () => {
         facts: [],
         roles: [],
         rolesExplicit: false,
-        scope: [],
+        access: [],
+        resourceScope: [],
         scopeExplicit: false,
-        scopeKind: null,
         outcomes: ['200'],
         scenarios: 1,
         played: [{ feature: 'features/shipping.feature', scenario: 'Ouverture nominale', key: scenarioKey('features/shipping.feature', 1, 'Ouverture nominale') }],
@@ -89,9 +102,9 @@ describe('buildBranches', () => {
         facts: ['account restricted'],
         roles: [],
         rolesExplicit: false,
-        scope: [],
+        access: [],
+        resourceScope: [],
         scopeExplicit: false,
-        scopeKind: null,
         outcomes: ['403'],
         scenarios: 1,
         played: [{ feature: 'features/shipping.feature', scenario: 'Compte restreint', key: scenarioKey('features/shipping.feature', 1, 'Compte restreint') }],
@@ -102,9 +115,9 @@ describe('buildBranches', () => {
         facts: ['an ongoing shipment on the order'],
         roles: [],
         rolesExplicit: false,
-        scope: [],
+        access: [],
+        resourceScope: [],
         scopeExplicit: false,
-        scopeKind: null,
         outcomes: ['409'],
         scenarios: 1,
         played: [{ feature: 'features/shipping.feature', scenario: 'Session déjà ouverte', key: scenarioKey('features/shipping.feature', 1, 'Session déjà ouverte') }],
@@ -116,7 +129,7 @@ describe('buildBranches', () => {
   it('splits the 401s from the same signed-in actor’s responses, naming them by authentication state', () => {
     const [view] = buildBranches([
       scenario('Connecté', { actors: ['stock clerk'], actions: ['Restock the products'], outcomes: ['200'] }),
-      scenario('Sans identifiants', { actors: ['stock clerk'], actions: ['Restock the products'], outcomes: ['401'], authentications: ['signed out'] }),
+      scenario('Sans identifiants', { actors: ['stock clerk'], actions: ['Restock the products'], outcomes: ['401'], actorSettings: [actorSetting('stock clerk', { authentications: ['signed out'] })] }),
     ]);
 
     expect(view?.branches.map((branch) => [branch.authentications, branch.outcomes])).toEqual([
@@ -132,14 +145,13 @@ describe('buildBranches', () => {
         actors: ['customer'],
         actions: ['Open a shipment'],
         outcomes: ['200'],
-        roles: ['account'],
+        actorSettings: [actorSetting('customer', { roles: ['account'] })],
       }),
       scenario('Restreint', {
         actors: ['customer'],
         actions: ['Open a shipment'],
         outcomes: ['403'],
-        roles: ['emailUnconfirmed'],
-        rolesExplicit: true,
+        actorSettings: [actorSetting('customer', { roles: ['emailUnconfirmed'], rolesExplicit: true })],
       }),
     ]);
 
@@ -149,9 +161,9 @@ describe('buildBranches', () => {
         facts: [],
         roles: ['account'],
         rolesExplicit: false,
-        scope: [],
+        access: [],
+        resourceScope: [],
         scopeExplicit: false,
-        scopeKind: null,
         outcomes: ['200'],
         scenarios: 1,
         played: [{ feature: 'features/shipping.feature', scenario: 'Nominal', key: scenarioKey('features/shipping.feature', 1, 'Nominal') }],
@@ -162,14 +174,42 @@ describe('buildBranches', () => {
         facts: [],
         roles: ['emailUnconfirmed'],
         rolesExplicit: true,
-        scope: [],
+        access: [],
+        resourceScope: [],
         scopeExplicit: false,
-        scopeKind: null,
         outcomes: ['403'],
         scenarios: 1,
         played: [{ feature: 'features/shipping.feature', scenario: 'Restreint', key: scenarioKey('features/shipping.feature', 1, 'Restreint') }],
         authentications: [],
       },
+    ]);
+  });
+
+  it('puts the branch in the context of the actor who acts, never in the one another actor of the scenario was given', () => {
+    const [view] = buildBranches([
+      scenario('Le marchand agit', {
+        actors: ['customer', 'merchandiser'],
+        actions: ['Open a shipment'],
+        performances: [{ actor: 'merchandiser', action: 'Open a shipment' }],
+        outcomes: ['200'],
+        actorSettings: [
+          actorSetting('customer', { roles: ['emailUnconfirmed'], rolesExplicit: true, access: ['another account'], facts: ['account restricted'], authentications: ['no credentials'] }),
+          actorSetting('merchandiser', { roles: ['catalogue'], access: ['the head office'] }),
+        ],
+      }),
+    ]);
+
+    expect(view?.branches).toMatchObject([
+      { actor: 'merchandiser', roles: ['catalogue'], rolesExplicit: false, access: ['the head office'], resourceScope: [], scopeExplicit: true, facts: [], authentications: [] },
+    ]);
+  });
+
+  it('keeps in two branches a scope the actor is granted and the same scope a resource is placed in', () => {
+    const [view] = buildBranches(SAME_SCOPE_ON_BOTH_SIDES);
+
+    expect(view?.branches.map(({ access, resourceScope, outcomes }) => ({ access, resourceScope, outcomes }))).toEqual([
+      { access: ['the head office'], resourceScope: [], outcomes: ['200'] },
+      { access: [], resourceScope: ['the head office'], outcomes: ['403'] },
     ]);
   });
 
@@ -252,6 +292,18 @@ describe('formatBranches', () => {
   // Same rule as the matrix: what the corpus establishes, never what the system allows.
   it('says a missing branch is not a prohibition', () => {
     expect(formatBranches(buildBranches(CORPUS), fr)).toContain('aucun scénario ne l’écrit');
+  });
+
+  it('marks the access of the actor and the scope of the resource apart, and says what each mark means', () => {
+    const rendered = formatBranches(
+      buildBranches(SAME_SCOPE_ON_BOTH_SIDES),
+      fr,
+    );
+
+    expect(rendered).toMatch(/#the head office\s+→ 200/);
+    expect(rendered).toMatch(/~the head office\s+→ 403/);
+    expect(rendered).toContain('#  accès accordé à l’acteur');
+    expect(rendered).toContain('~  périmètre de la ressource');
   });
 
   it('says so when the corpus has no named action', () => {

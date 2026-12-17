@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { PUBLISHED, releasedManifest, strayFiles, unpublishedImports, versionOfTag } from './released-manifest';
-import { PACKAGE_HOMEPAGE, PACKAGE_REPOSITORY } from './guide/official-links';
+import { PACKAGE_HOMEPAGE, PACKAGE_REPOSITORY } from './official-links';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const manifestOf = (name: string): Record<string, unknown> => JSON.parse(fs.readFileSync(path.join(root, 'packages', name, 'package.json'), 'utf8'));

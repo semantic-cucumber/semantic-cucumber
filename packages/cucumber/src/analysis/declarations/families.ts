@@ -5,7 +5,7 @@
  * never a free string on the project side.
  */
 
-import { balanced, IDENT } from './actions';
+import { balanced, IDENT, QUALIFIED_IDENT } from './actions';
 import { readConstantValues, splitTopLevel } from '../sources/constant-values';
 import type { ProjectSources } from '../sources/project-sources';
 import { blankComments, callArguments, objectEntries } from '../sources/source-text';
@@ -115,7 +115,7 @@ export function readSystemFamilies(source: string, location?: SourceLocation): S
 
   // `class Mailbox extends Systems.Mailbox.with({ backend: 'mail', name: 'outbox', … })`: the key is the declaration's.
   const declaredClass = new RegExp(
-    String.raw`\bclass\s+(${IDENT})\s+extends\s+(${IDENT}(?:\.${IDENT})?)\.with\s*\(\s*\{`,
+    String.raw`\bclass\s+(${IDENT})\s+extends\s+(${QUALIFIED_IDENT})\.with\s*\(\s*\{`,
     'gu',
   );
   let declared: RegExpExecArray | null;
@@ -132,7 +132,7 @@ export function readSystemFamilies(source: string, location?: SourceLocation): S
 
   // A view without behaviour, created straight from its family: `const products = Systems.DocumentDatabase.create({ name, … })`.
   const createdFromFamily = new RegExp(
-    String.raw`(?:const|let|var)\s+(${IDENT})\s*=\s*(${IDENT}(?:\.${IDENT})?)\.create\s*\(\s*\{`,
+    String.raw`(?:const|let|var)\s+(${IDENT})\s*=\s*(${QUALIFIED_IDENT})\.create\s*\(\s*\{`,
     'gu',
   );
   const found: SystemFamily[] = [];

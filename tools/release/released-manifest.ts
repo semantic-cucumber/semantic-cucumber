@@ -40,7 +40,7 @@ export function versionOfTag(tag: string): string {
 }
 
 /** The entries a published package may hold at its root: anything else is a file that leaked into it. */
-export const SHIPPED = new Set(['package.json', 'README.md', 'LICENSE', 'THIRD-PARTY-NOTICES', 'dist', 'bin', 'docs']);
+export const SHIPPED = new Set(['package.json', 'README.md', 'LICENSE', 'THIRD-PARTY-NOTICES', 'dist', 'bin']);
 
 /** The files of a package's archive that have no business there, as `npm pack --json` lists them. */
 export function strayFiles(paths: readonly string[]): string[] {

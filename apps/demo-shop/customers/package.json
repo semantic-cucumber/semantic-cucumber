@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Service customers du banc back multi-ms (évol 084) : comptes, connexion, adresses.",
+  "description": "The customers service of the demo-shop back end: accounts, sign-in, addresses.",
   "scripts": {
     "start": "node src/main.ts",
     "ti": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config cucumber.mjs --exit",

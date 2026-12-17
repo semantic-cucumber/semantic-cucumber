@@ -3,7 +3,6 @@ import type { CheckResult } from "../../../../src/model/check";
 import { withDraftRequests } from "../../../../src/model/facts/run/draft-requests";
 import {
   scenarioTallyOf,
-  type Execution,
   type ScenarioRun,
 } from "../../../../src/model/facts/run/execution";
 import type { Incompleteness } from "../../../../src/model/judgements/project/migration/incomplete-scenarios";
@@ -11,7 +10,6 @@ import { buildReportModel, type ActionEntry } from "../../../../src/model/judgem
 import type { ScenarioEntry } from "../../../../src/model/facts/project/scenarios";
 import { stackMatrix } from "../../../../src/model/judgements/project/run/stack-matrix";
 import { nominalShareOf, scenariosPlayingNoUseCaseOf } from "../../../../src/model/judgements/project/synthesis";
-import { useCaseHolesOf } from "../../../../src/report/pages/run-report/back/explorer/holes/use-case-holes";
 import type { WayCoverage, WayRuns } from "../../../../src/model/judgements/project/coverage/way-coverage";
 import {
   failingWaysOf,
@@ -20,238 +18,6 @@ import {
 } from "../../../../src/model/judgements/project/coverage/way-judgements";
 
 // The judgements the home reads that had no direct test, their rules as the code applies them.
-
-const effect = (system: string, extra: Record<string, unknown> = {}) => ({
-  system,
-  change: "created",
-  samples: [],
-  ...extra,
-});
-
-describe("the holes of each use case", () => {
-  const scenarios = [
-    {
-      key: "orders/a.feature:3|Place",
-      feature: "test/features/orders/a.feature",
-      scenario: "Place",
-      label: "places",
-      actions: ["Place an order"],
-    },
-    {
-      key: "orders/a.feature:9|Place twice",
-      feature: "test/features/orders/a.feature",
-      scenario: "Place twice",
-      label: "places twice",
-      actions: ["Place an order", "GET /v1/stock"],
-    },
-    {
-      feature: "test/features/orders/b.feature",
-      scenario: "Cancel",
-      label: "cancels",
-      actions: ["Cancel an order"],
-    },
-  ];
-  const byScenario = {
-    "orders/a.feature:3|Place": {
-      status: "passed",
-      durationMs: 1,
-      silentEffects: [
-        effect("db:orders.created", { systemKey: "db:orders" }),
-        effect("mail → shop"),
-      ],
-      observedEffects: [effect("db:stock")],
-    },
-    "orders/a.feature:9|Place twice": {
-      status: "passed",
-      durationMs: 1,
-      silentEffects: [effect("db:orders.updated", { systemKey: "db:orders" })],
-      observedEffects: [effect("mail:shop")],
-    },
-    "b.feature|Cancel": {
-      status: "passed",
-      durationMs: 1,
-      silentEffects: [effect("db:orders.removed")],
-      observedEffects: [],
-    },
-  };
-
-  it("lists, for each action, the effects its scenarios produce and none of them checks, the most holed first", () => {
-    expect(
-      useCaseHolesOf(scenarios, { byScenario } as unknown as Execution),
-    ).toEqual([
-      {
-        action: "Place an order",
-        gaps: [
-          {
-            system: "db:orders.created",
-            change: "created",
-            samples: [],
-            systemKey: "db:orders",
-            example: {
-              scenario: "Place",
-              label: "places",
-              feature: "a.feature",
-            },
-            producers: [
-              { scenario: "Place", label: "places", feature: "a.feature" },
-              {
-                scenario: "Place twice",
-                label: "places twice",
-                feature: "a.feature",
-              },
-            ],
-          },
-        ],
-      },
-      {
-        action: "GET /v1/stock",
-        gaps: [
-          {
-            system: "db:orders.updated",
-            change: "created",
-            samples: [],
-            systemKey: "db:orders",
-            example: {
-              scenario: "Place twice",
-              label: "places twice",
-              feature: "a.feature",
-            },
-            producers: [
-              {
-                scenario: "Place twice",
-                label: "places twice",
-                feature: "a.feature",
-              },
-            ],
-          },
-        ],
-      },
-      {
-        action: "Cancel an order",
-        gaps: [
-          {
-            system: "db:orders.removed",
-            change: "created",
-            samples: [],
-            example: {
-              scenario: "Cancel",
-              label: "cancels",
-              feature: "b.feature",
-            },
-            producers: [
-              { scenario: "Cancel", label: "cancels", feature: "b.feature" },
-            ],
-          },
-        ],
-      },
-    ]);
-  });
-
-  it("has no hole without a run", () => {
-    expect(useCaseHolesOf(scenarios, null)).toEqual([]);
-  });
-
-  it("sees no hole in what a scenario that failed left: it stopped before the phrase that would have checked it", () => {
-    const failed = {
-      "orders/a.feature:3|Place": {
-        status: "failed",
-        durationMs: 1,
-        silentEffects: [effect("db:orders.created", { systemKey: "db:orders" })],
-        observedEffects: [],
-      },
-    };
-
-    expect(useCaseHolesOf(scenarios, { byScenario: failed } as unknown as Execution)).toEqual([]);
-  });
-});
-
-// A hole is told of the use case: an effect none of its scenarios checks. A scenario this run could not play its checks
-// in (left out, not started, failed before them) still writes them, and the analysis reads what they check: an effect
-// one of them writes a check of is no hole. A scenario the project skips by a hook checks nothing, at any run: its
-// checks clear nothing. Nor do those of a refusal, which produces no change: on a table they only deny one.
-describe("the holes of a use case some of whose scenarios could not play their checks", () => {
-  const checking = (key: string, extra: Record<string, unknown> = {}) => ({
-    text: "the order is recorded",
-    role: "outcome",
-    semantic: true,
-    systems: [{ key, family: "database", reading: "change", ...extra }],
-  });
-  const placing = {
-    key: "orders/a.feature:3|Place",
-    feature: "test/features/orders/a.feature",
-    scenario: "Place",
-    actions: ["Place an order"],
-    outcomes: ["201"],
-    gherkin: [],
-  };
-  const placingAndChecking = (outcomes: readonly string[], ...gherkin: readonly unknown[]) => ({
-    key: "orders/a.feature:9|Place and check",
-    feature: "test/features/orders/a.feature",
-    scenario: "Place and check",
-    actions: ["Place an order"],
-    outcomes,
-    gherkin,
-  });
-  const placed = {
-    "orders/a.feature:3|Place": {
-      status: "passed",
-      durationMs: 1,
-      silentEffects: [effect("db:orders.created", { systemKey: "db:orders" })],
-      observedEffects: [],
-    },
-  };
-  const holesWith = (other: unknown, otherRun?: Record<string, unknown>) =>
-    useCaseHolesOf([placing, other] as never, {
-      byScenario: { ...placed, ...(otherRun === undefined ? {} : { "orders/a.feature:9|Place and check": otherRun }) },
-    } as unknown as Execution).map((holes) => [holes.action, holes.gaps.map((gap) => gap.systemKey ?? gap.system)]);
-
-  it("sees no hole in an effect a scenario left out of the run checks: the whole suite checks it", () => {
-    expect(holesWith(placingAndChecking(["201"], checking("db:orders.created")))).toEqual([]);
-  });
-
-  it("sees no hole in an effect a scenario Cucumber never started checks, nor one a scenario that failed before its checks does", () => {
-    expect(holesWith(placingAndChecking(["201"], checking("db:orders.created")), { status: "skipped", durationMs: 0, notStarted: true })).toEqual([]);
-    expect(holesWith(placingAndChecking(["201"], checking("db:orders.created")), { status: "failed", durationMs: 1, observedEffects: [] })).toEqual([]);
-  });
-
-  it("keeps the hole when the scenario that checks it was skipped by a hook of the project: no run checks it", () => {
-    expect(holesWith(placingAndChecking(["201"], checking("db:orders.created")), { status: "skipped", durationMs: 1 })).toEqual([["Place an order", ["db:orders"]]]);
-  });
-
-  it("reads a check of a table as a check of its facets, and a check of a facet as one of its table", () => {
-    const facetCreated = { "orders/a.feature:3|Place": { status: "passed", durationMs: 1, silentEffects: [effect("db:orders.lines.created", { systemKey: "db:orders.lines" })], observedEffects: [] } };
-    const facetHolesWith = (other: unknown) =>
-      useCaseHolesOf([placing, other] as never, { byScenario: facetCreated } as unknown as Execution).map((holes) => holes.gaps.map((gap) => gap.systemKey));
-
-    expect(facetHolesWith(placingAndChecking(["201"], checking("db:orders")))).toEqual([]);
-    expect(holesWith(placingAndChecking(["201"], checking("db:orders.lines.created")))).toEqual([]);
-  });
-
-  it("keeps the hole when the scenario that could not play is a refusal: its check only denies a change", () => {
-    expect(holesWith(placingAndChecking(["403"], checking("db:orders.created")))).toEqual([["Place an order", ["db:orders"]]]);
-    expect(holesWith(placingAndChecking(["503"], checking("db:orders.created")))).toEqual([["Place an order", ["db:orders"]]]);
-    expect(holesWith(placingAndChecking([], { ...checking("db:orders.created"), expectsRefusal: true }))).toEqual([["Place an order", ["db:orders"]]]);
-    expect(holesWith(placingAndChecking([], { ...checking("db:orders.created"), businessRefusal: true }))).toEqual([["Place an order", ["db:orders"]]]);
-  });
-
-  it("keeps the hole when that scenario checks another system, reads a state, or checks an absence", () => {
-    expect(holesWith(placingAndChecking(["201"], checking("db:stock.created")))).toEqual([["Place an order", ["db:orders"]]]);
-    expect(holesWith(placingAndChecking(["201"], checking("db:orders", { reading: "state" })))).toEqual([["Place an order", ["db:orders"]]]);
-    expect(holesWith(placingAndChecking(["201"], checking("db:orders.created", { absent: true })))).toEqual([["Place an order", ["db:orders"]]]);
-  });
-
-  it("keeps the hole when that scenario played and passed: its check saw no such effect", () => {
-    expect(holesWith(placingAndChecking(["201"], checking("db:orders.created")), { status: "passed", durationMs: 1, observedEffects: [] })).toEqual([
-      ["Place an order", ["db:orders"]],
-    ]);
-  });
-
-  it("keeps the hole of another use case the scenario does not play", () => {
-    const cancelling = { ...placingAndChecking(["200"], checking("db:orders.created")), actions: ["Cancel an order"] };
-
-    expect(holesWith(cancelling)).toEqual([["Place an order", ["db:orders"]]]);
-  });
-});
 
 const way = (
   name: string,
@@ -484,13 +250,9 @@ describe("the coverage by domain and the routes left out", () => {
       actions: ["Read an order"],
       outcomes: ["200"],
       entities: [],
-      facts: [],
-      roles: [],
-      rolesExplicit: false,
-      scope: [],
-      scopeExplicit: false,
-      scopeKind: null,
-      authentications: [],
+      actorSettings: [],
+      resourceScope: [],
+      resourceScopeExplicit: false,
       writes: [],
       dependencies: [],
       steps: 2,

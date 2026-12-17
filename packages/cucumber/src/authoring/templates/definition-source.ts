@@ -150,7 +150,7 @@ export interface GeneratedSource {
 const CURSOR = '\u0000';
 
 /**
- * A `Given` definition as the library expects it (`docs/reference.md`, the operations table): the phrase, the system
+ * A `Given` definition as the library expects it (the operations of the documentation): the phrase, the system
  * set up or the scope's label, and a callback receiving the named slots. An external operation is stubbed with
  * `.succeeds({})`; anything else is left for the author to write, the cursor there.
  */

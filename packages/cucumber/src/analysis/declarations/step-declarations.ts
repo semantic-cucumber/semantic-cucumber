@@ -100,6 +100,10 @@ export interface StepDeclaration {
   readonly line: number;
 }
 
+export function isSemanticDeclaration(declaration: StepDeclaration): boolean {
+  return declaration.operation !== undefined;
+}
+
 export interface OpDependency {
   readonly op: string;
   readonly failing: boolean;

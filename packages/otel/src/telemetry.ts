@@ -20,6 +20,8 @@ export interface StartSequenceTelemetryOptions {
   isTracingTaken?: () => boolean;
   /** Called instead of starting, with the trace file, so the service's output and the report can say why. */
   onTracingTaken?: (traceFilePath: string) => void;
+  /** Called once started, with the trace file, so the report knows the service is instrumented before any span. */
+  onStarted?: (traceFilePath: string) => void;
   env?: Record<string, string | undefined>;
   registerShutdown?: (shutdown: () => Promise<void>) => void;
 }
@@ -43,6 +45,7 @@ export function startSequenceTelemetry(
 
   const sdk = options.createSdk(traceFilePath);
   sdk.start();
+  options.onStarted?.(traceFilePath);
 
   const registerShutdown = options.registerShutdown ?? registerFlushOnExit;
   registerShutdown(() => sdk.shutdown());

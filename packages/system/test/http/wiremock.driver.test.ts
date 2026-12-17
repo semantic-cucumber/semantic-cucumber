@@ -398,6 +398,43 @@ describe('the stub a scenario sets', () => {
   });
 });
 
+describe('the calls a scenario leaves in the journal', () => {
+  const journalReads = (asked: readonly string[]): number => asked.filter((path) => path === '/__admin/requests').length;
+
+  it('are emptied from the server', async () => {
+    const { client, deleted } = fakeWiremock({});
+
+    await new WiremockDriver(client).forgetCalls();
+
+    expect(deleted).toEqual(['/__admin/requests']);
+  });
+
+  it('are read afresh once forgotten, never from an answer fetched before', async () => {
+    const { client, asked } = fakeWiremock({});
+    const driver = new WiremockDriver(client);
+
+    const before = driver.everything();
+    await driver.forgetCalls();
+    await Promise.all([before, driver.everything()]);
+
+    expect(journalReads(asked)).toBe(2);
+  });
+
+  it('leave the read that replaced them shared until its own release', async () => {
+    const { client, asked } = fakeWiremock({});
+    const driver = new WiremockDriver(client);
+    await driver.everything();
+    await driver.forgetCalls();
+
+    const replacing = driver.everything();
+    // Queued after the release of the read fetched before, and before the release of the one that replaced it.
+    const sharedMeanwhile = await new Promise<boolean>((resolve) => setTimeout(() => resolve(driver.everything() === replacing), 0));
+
+    expect(sharedMeanwhile).toBe(true);
+    expect(journalReads(asked)).toBe(2);
+  });
+});
+
 describe('the static baseline', () => {
   // Without a configured reader the library touches nothing: a corpus loading its mappings otherwise stays in control.
   it('does nothing when no baseline is configured', async () => {

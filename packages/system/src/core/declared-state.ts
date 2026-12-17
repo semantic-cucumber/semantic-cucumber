@@ -1,6 +1,7 @@
 import { withNamedParts, type CompositeDelta } from './composite';
+import { withEntryIdentity } from './entry-identity';
 import type { RowsDelta } from './row-diff';
-import type { StateObservable } from './state';
+import { ROW_IDENTITY, type StateObservable } from './state';
 import type { Observable, SemanticFamily, StoredTable } from './system';
 import { SharedRead, SharedReads } from './shared-read';
 
@@ -84,14 +85,16 @@ class DeclaredSlice<R> {
     return withNamedParts(parts, Object.fromEntries(genres.map((genre) => [genre, `${this.name}.${genre}`])));
   }
 
-  facet<D>(facetName: string, part: (delta: RowsDelta<R>) => D): Observable<readonly R[], D> {
-    return {
-      name: `${this.name}.${facetName}`,
+  facet<D>(genre: ChangeGenre, part: (delta: RowsDelta<R>) => D): Observable<readonly R[], D> {
+    const facet: Observable<readonly R[], D> = {
+      name: `${this.name}.${genre}`,
       form: 'state',
       semanticFamily: STORED,
       mark: () => this.mark(),
       since: async (mark: readonly R[]) => part(await this.delta(mark)),
     };
+    // A row keeps its key when it changes again before the end of the act: read then modified, it is still the row read.
+    return withEntryIdentity(facet, (entry) => this.slice()[ROW_IDENTITY](rowOf<R>(genre, entry)));
   }
 
   mark(): Promise<readonly R[]> {
@@ -103,3 +106,6 @@ class DeclaredSlice<R> {
   }
 }
 
+function rowOf<R>(genre: ChangeGenre, entry: unknown): R {
+  return genre === 'updated' ? (entry as RowsDelta<R>['updated'][number]).after : (entry as R);
+}

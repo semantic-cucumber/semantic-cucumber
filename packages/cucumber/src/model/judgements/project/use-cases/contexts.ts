@@ -1,4 +1,5 @@
 import { httpCodeMeaning } from '../http-answers/http-code-meaning';
+import { hasScope, scopeKeyOf } from '../../../branch-scope';
 import type { Branch, ScenarioReference } from '../../../branches';
 import type { ContextOutcome, PermissionContext } from '../model';
 import { refusalOfCode, type GrantOf } from './rights';
@@ -6,8 +7,8 @@ import { refusalOfCode, type GrantOf } from './rights';
 interface ContextBucket {
   readonly actor: string;
   readonly roles: readonly string[];
-  readonly scope: readonly string[];
-  readonly scopeKind: 'access' | 'ownership' | null;
+  readonly access: readonly string[];
+  readonly resourceScope: readonly string[];
   readonly scopeRelation: Branch['scopeRelation'];
   readonly outcomes: Set<string>;
   readonly played: ScenarioReference[];
@@ -29,26 +30,27 @@ export function buildContexts(branches: readonly Branch[], grantOf: GrantOf): Pe
 }
 
 function orderOf(context: PermissionContext): string {
-  return `${context.actor}|${context.roles.join(' · ')}|${context.scope.join(' · ')}|${context.scopeRelation === 'outOfScope' ? 1 : 0}`;
+  const scopes = [...context.access, ...context.resourceScope].sort().join(' · ');
+  return `${context.actor}|${context.roles.join(' · ')}|${scopes}|${context.scopeRelation === 'outOfScope' ? 1 : 0}|${scopeKeyOf(context)}`;
 }
 
 /** The row a branch falls in, and the row a context is: one key, so that a context finds its branches again. */
-export function contextKeyOf(setting: Pick<Branch, 'actor' | 'roles' | 'scope' | 'scopeRelation'>): string {
-  return `${setting.actor}|${setting.roles.join(' · ')}|${setting.scope.join(' · ')}|${setting.scopeRelation ?? ''}`;
+export function contextKeyOf(setting: Pick<Branch, 'actor' | 'roles' | 'access' | 'resourceScope' | 'scopeRelation'>): string {
+  return `${setting.actor}|${setting.roles.join(' · ')}|${scopeKeyOf(setting)}|${setting.scopeRelation ?? ''}`;
 }
 
 function contextBucketsOf(branches: readonly Branch[]): ContextBucket[] {
   const buckets = new Map<string, ContextBucket>();
   for (const branch of branches) {
-    if (branch.roles.length === 0 && !branch.rolesExplicit && branch.scope.length === 0 && branch.scopeRelation === undefined) continue;
+    if (branch.roles.length === 0 && !branch.rolesExplicit && !hasScope(branch) && branch.scopeRelation === undefined) continue;
     const key = contextKeyOf(branch);
     const bucket =
       buckets.get(key) ??
       {
         actor: branch.actor,
         roles: branch.roles,
-        scope: branch.scope,
-        scopeKind: branch.scopeKind,
+        access: branch.access,
+        resourceScope: branch.resourceScope,
         scopeRelation: branch.scopeRelation,
         outcomes: new Set<string>(),
         played: [],
@@ -81,10 +83,10 @@ function contextOf(bucket: ContextBucket, grantOf: GrantOf): PermissionContext {
   return {
     actor: bucket.actor,
     roles: bucket.roles,
-    scope: bucket.scope,
+    access: bucket.access,
+    resourceScope: bucket.resourceScope,
     rolesExplicit: bucket.rolesExplicit,
     scopeExplicit: bucket.scopeExplicit,
-    scopeKind: bucket.scopeKind,
     ...(bucket.scopeRelation === undefined ? {} : { scopeRelation: bucket.scopeRelation }),
     outcomes: [...bucket.outcomes].sort().map((code) => ({ code, grant: grantOfCode(code), reason: reasonOf(code) })),
     scenarios: bucket.scenarios,

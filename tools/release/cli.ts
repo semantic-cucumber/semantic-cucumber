@@ -7,9 +7,9 @@ const root = path.resolve(import.meta.dirname, '../..');
 const manifestOf = (name: string): string => path.join(root, 'packages', name, 'package.json');
 
 /**
- * The release's steps the Action runs:
+ * The steps of a release, run from the root with `npx tsx tools/release/cli.ts <command>`:
  *   version <tag>   writes the tag's version in the published manifests, and their ranges to one another;
- *   check-pack      fails when an archive would carry a file outside dist, bin, docs and the notices, or types that
+ *   check-pack      fails when an archive would carry a file outside dist, bin and the notices, or types that
  *                   import a package of the lib that is never published;
  *   order           prints the published packages in the order to publish them.
  */

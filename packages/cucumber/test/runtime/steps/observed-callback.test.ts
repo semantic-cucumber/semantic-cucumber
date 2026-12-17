@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { assertionEvidence } from '../../../src/runtime/fact-checks/assertion-evidence';
+import { entriesRead } from '../../../src/runtime/fact-checks/entries-read';
 import type { CollectionVocabulary, ObjectVocabulary } from '../../../src/runtime/observed-values/vocabulary';
 import { madeByTheLibrary } from '../../../src/runtime/steps/semantic-operations/callbacks';
 import { takingHandedOverThenNamed, takingKeptThenNamed, takingObservedThenNamed } from '../../../src/runtime/steps/semantic-operations/observed-callback';
@@ -180,5 +181,130 @@ describe('the rows the replay shows as kept', () => {
     await code.call(undefined, last, said({ id: 'o-3' }));
 
     expect(assertionEvidence.matchedIn(last)).toEqual([last[2]]);
+  });
+});
+
+describe('the entries of the reading a callback read', () => {
+  it('are all of them when a check stands on the whole reading', async () => {
+    const read = someOrders();
+
+    await playing((orders) => orders.should.haveCount(3), read);
+
+    expect(entriesRead.takenFrom(read)).toBe('all');
+  });
+
+  it('are those a where kept, for the check that follows it', async () => {
+    const read = someOrders();
+
+    await playing((orders, { sku }) => orders.where({ sku: sku as string }).should.haveCount(2), read);
+
+    expect(entriesRead.takenFrom(read)).toEqual([read[0], read[2]]);
+  });
+
+  it('are those contain recognised, the others being left unread', async () => {
+    const read = someOrders();
+
+    await playing((orders) => orders.should.contain({ id: 'o-2' }), read);
+
+    expect(entriesRead.takenFrom(read)).toEqual([read[1]]);
+  });
+
+  it('are none when the check stands on a selection that kept nothing', async () => {
+    const read = someOrders();
+
+    await playing((orders) => orders.where({ sku: 'KETTLE-09' }).should.beEmpty(), read);
+
+    expect(entriesRead.takenFrom(read)).toEqual([]);
+  });
+
+  it('are those a filter of the author kept, as a where would', async () => {
+    const read = someOrders();
+
+    await playing((orders) => (orders.filter((order) => order.status === 'CANCELLED') as unknown as SeenAll<Order>).should.haveCount(1), read);
+
+    expect(entriesRead.takenFrom(read)).toEqual([read[2]]);
+  });
+
+  it('are the element a check stands on', async () => {
+    const read = someOrders();
+
+    await playing((orders) => orders[1]!.should.match({ sku: 'LAMP-03' }), read);
+
+    expect(entriesRead.takenFrom(read)).toEqual([read[1]]);
+  });
+
+  it('are those of every check of the callback together', async () => {
+    const read = someOrders();
+
+    await playing((orders) => {
+      orders.should.contain({ id: 'o-1' });
+      orders.where({ sku: 'LAMP-03' }).should.haveCount(1);
+    }, read);
+
+    expect(entriesRead.takenFrom(read)).toEqual([read[0], read[1]]);
+  });
+
+  it('are all of them as soon as one check stands on the whole reading', async () => {
+    const read = someOrders();
+
+    await playing((orders) => {
+      orders.should.contain({ id: 'o-1' });
+      orders.should.haveCount(3);
+    }, read);
+
+    expect(entriesRead.takenFrom(read)).toBe('all');
+  });
+
+  // Which entries a computed value or a function of the author looked at is unknown: none is denounced on a guess.
+  it('are all of them when the check stands on what the callback computed', async () => {
+    const read = someOrders();
+
+    await playing((orders) => (orders.map((order) => order.sku) as unknown as { should: CollectionVocabulary<string> }).should.contain('LAMP-03'), read);
+
+    expect(entriesRead.takenFrom(read)).toBe('all');
+  });
+
+  it('are all of them when the check is a function of the author', async () => {
+    const read = someOrders();
+
+    await playing((orders) => orders.should.satisfy(() => undefined), read);
+
+    expect(entriesRead.takenFrom(read)).toBe('all');
+  });
+
+  it('are all of them when the check stands on a part of an entry, not on an entry', async () => {
+    const read = [{ id: 'o-1', lines: [{ sku: 'MUG-01' }] }];
+    const code = takingObservedThenNamed(((orders: { lines: { should: CollectionVocabulary } }[]) => orders[0]!.lines.should.contain({ sku: 'MUG-01' })) as never, 'db:orders.created');
+
+    await code.call(undefined, read, said({}));
+
+    expect(entriesRead.takenFrom(read)).toBe('all');
+  });
+
+  it('are all of them when the reading is no list of entries', async () => {
+    const read = { id: 'o-1', status: 'PAID' };
+    const code = takingObservedThenNamed(((order: Seen<Order>) => order.should.match({ status: 'PAID' })) as never, 'db:orders.created');
+
+    await code.call(undefined, read, said({}));
+
+    expect(entriesRead.takenFrom(read)).toBe('all');
+  });
+
+  it('are taken once: the step that took them leaves nothing to the next one', async () => {
+    const read = someOrders();
+
+    await playing((orders) => orders.should.contain({ id: 'o-2' }), read);
+    entriesRead.takenFrom(read);
+
+    expect(entriesRead.takenFrom(read)).toBeUndefined();
+  });
+
+  it('are not said by a callback the library made, which says them itself', async () => {
+    const read = someOrders();
+    const code = takingObservedThenNamed(madeByTheLibrary(() => undefined), 'db:orders.created');
+
+    await code.call(undefined, read, said({}));
+
+    expect(entriesRead.takenFrom(read)).toBeUndefined();
   });
 });

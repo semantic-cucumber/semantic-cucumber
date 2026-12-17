@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Montage C (129 · 0): orders starts inside the test process, its dependencies started by Testcontainers on random ports.",
+  "description": "orders starts inside the test process, its dependencies started by Testcontainers on random ports.",
   "scripts": {
     "ti:run": "tsx ../../../apps/demo-shop/shared/src/stack-lock-cli.ts run setup-orders-in-process -- npx semantic-cucumber run"
   },

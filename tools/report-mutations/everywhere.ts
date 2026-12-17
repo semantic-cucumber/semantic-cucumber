@@ -1,5 +1,5 @@
 import type { ReportModel } from '../../packages/cucumber/src/model/judgements/project/model';
-import { caseShown, holeShown, namesSystem, uncalledStubShown, noUnmockedQueryGapShown, unmockedQueryGapShown, type CaseState, type ScenarioInReport, type Verdict } from './expectations';
+import { caseShown, holeShown, showsSystem, uncalledStubShown, noUnmockedQueryGapShown, unmockedQueryGapShown, type CaseState, type ScenarioInReport, type Verdict } from './expectations';
 import {
   checkReadTheRun,
   missingCasesInRunConsole,
@@ -140,6 +140,6 @@ function scenarioInListing(listing: Listing, scenario: string, where: string): J
 function namedInListing(listing: Listing, scenario: string, system: string, how: string): Judged {
   const names = listing.named.get(scenario);
   if (names === undefined) return listing.cut ? CUT : `"${scenario}" is not named ${how} anything.`;
-  if (names.some((name) => namesSystem(system, name) || namesSystem(system, name.replace(' → ', ':')))) return undefined;
+  if (names.some((name) => showsSystem(system, name))) return undefined;
   return `"${scenario}" is named ${how} ${names.join(', ')}, not ${system}.`;
 }

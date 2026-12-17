@@ -1,5 +1,5 @@
 import type { ScenarioRun } from '../../../facts/run/execution';
-import type { ScenarioModel } from '../../../scenario-model';
+import { actorContextOf, performancesOf, type ActorContext, type ScenarioModel } from '../../../scenario-model';
 import { expectedCasesFor, OUTCOME_KINDS, UNREAD_ACCESS, type HttpAccess, type OutcomeKind } from '../../../../vocabulary/outcome-kind';
 import type { CaseEntry, EventCaseEntry } from '../model';
 import type { RunsOf } from '../run/run-reading';
@@ -139,6 +139,7 @@ function caseBucketsOf(
     if (model.actors.length === 0 || model.actions.length === 0) continue;
     const reading = scopes.get(model.key)?.reading;
     for (const action of model.actions) {
+      const performers = performerContextsOf(model, action);
       for (const { subject, proofKey, way } of subjects.played(model, action)) {
         const byKind = perSubject.get(subject) ?? new Map<OutcomeKind, CaseBucket>();
         perSubject.set(subject, byKind);
@@ -155,8 +156,10 @@ function caseBucketsOf(
             else bucket.scenarioNotPlayed = true;
           }
           for (const code of model.outcomes) if (caseKindUnderScope(code, reading, access) === kind) bucket.outcomes.add(code);
-          for (const fact of model.facts) bucket.facts.add(fact);
-          for (const auth of model.authentications) bucket.authentications.add(auth);
+          for (const performer of performers) {
+            for (const fact of performer.facts) bucket.facts.add(fact);
+            for (const authentication of performer.authentications) bucket.authentications.add(authentication);
+          }
           bucket.scenarios += 1;
           byKind.set(kind, bucket);
         }
@@ -164,6 +167,13 @@ function caseBucketsOf(
     }
   }
   return perSubject;
+}
+
+// Only the actors who play the use case: one the Background signs out beside them does not make its 401.
+function performerContextsOf(model: ScenarioModel, action: string): ActorContext[] {
+  return performancesOf(model)
+    .filter((performance) => performance.action === action)
+    .map((performance) => actorContextOf(model, performance.actor));
 }
 
 function caseOf(kind: OutcomeKind, expected: boolean, bucket: CaseBucket | undefined, shape: ActionShape, access: HttpAccess | undefined): CaseEntry {

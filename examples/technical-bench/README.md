@@ -1,37 +1,46 @@
-# technical-bench — ce que la lib promet de ses transports, prouvé par `run` (117)
+# technical-bench — what the library promises about its transports, proven through `run`
 
-Un banc de mainteneur, sans cohérence métier : ce que la vitrine demo-shop ne doit pas porter. Chaque scénario
-nomme la promesse qu'il prouve, et s'est vu échouer contre le défaut qu'il garde
-([fiche 117](../../docs/evolutions/117-un-banc-technique.md)).
+A maintainer's bench without business consistency. It carries what the demo-shop showcase should not. Each scenario
+names the promise it proves, and was seen failing against the defect it guards against.
 
 ```
-service/                un service Node (node:http) : une route par chose à éprouver, joint sur un vrai port
-schemas/                le schéma Avro, lu par le service et par la suite
-docker-compose.yml      sa pile à lui, ports à part de demo-shop (service 3910, Kafka 9196, mocks 9197 et 9198)
+service/                a Node service (node:http): one route per thing to check, reached on a real port
+schemas/                the Avro schemas, read by the service and by the suite
+docker-compose.yml      its own stack, on ports apart from demo-shop's (service 3910, Kafka 9196, mocks 9197 and 9198)
 test/integration/
-  features/http/        la query et les en-têtes d'un acteur et d'un appel, les réponses par type, les corps ;
-                        trois API externes, deux sous un même serveur de mocks, une sur le sien
-                        une feature en `# language: fr`, jouée par `run`, lue par l'éditeur et par l'analyse comme l'anglaise ;
-                        un bouchon du décor relu par son nom après que la suite a rechargé ses mappings
-                        une façon de faire qui échoue exprès (@failing-way), jouée seule
-  features/bus/         un message Avro, cadré à la Confluent, lu par son decode avec sa clé et ses en-têtes ;
-                        un event Avro publié par la suite (fabrique qui rend des octets), sa clé gardant l'ordre (115) ;
-                        une tranche qui lit les deux topics du bus ensemble, un message dit une seule fois
-  features/push/        une alerte poussée sur un flux SSE ; la coupure (@cut), jouée seule
-  report/               la suite du rapport du banc service (test:report) : les tranches du bus, la feature en français
-browser/                la suite front, projet à part : un login en sessionStorage, deux acteurs qui alternent ;
-                        ce que le navigateur garde (onglet, cookie, IndexedDB) posé puis relu (156 · 2) ;
-                        les conditions du navigateur, heure, réseau, écran, permission (156 · 3) ;
-                        une route appelée à deux moments, comptée une fois (test:report dans test/report)
+  features/http/        the query and headers of an actor and of a call, responses by type, request bodies.
+                        Three external APIs, two under one mock server and one on its own, and two external APIs
+                        on one route told apart by their mount points.
+                        A feature in `# language: fr`, played by `run`, read by the editor and by the analysis
+                        like the English ones.
+                        A mock of the baseline found again by its name after the suite reloaded its mappings.
+                        A way of doing that fails on purpose (@failing-way), played alone.
+                        Two commands of one API in one use case, each checked by its own phrase.
+                        A call no mock answers, reported as an input not mocked.
+                        A reserved route the service forgot to guard, passed by an actor presenting nothing.
+  features/bus/         an Avro message, framed the Confluent way, read by its decode with its key and headers.
+                        An Avro event published by the suite (a factory that returns bytes), its key keeping the order.
+                        A slice that reads both topics of the bus together, a message reported once.
+  features/push/        an alert pushed on an SSE stream. The cut (@cut) and the refused channel (@refused-channel),
+                        each played alone
+test/report/            the report suite of the service bench (run by npm run test:report): the bus slices, the
+                        feature in French, the holes screen facing two operations of one API
+browser/                the front suite, a project of its own: a sign-in in sessionStorage, two actors taking turns,
+                        what the browser keeps (tab, cookie, IndexedDB) set then read back, the browser conditions
+                        (time, network, screen, permission), dialogs, forms, frames, captures, and a route called
+                        at two moments, counted once (its report suite in browser/test/report)
 ```
 
 ```bash
 npm run ti:run -w @examples/technical-bench
-npm run ti:cut -w @examples/technical-bench   # le service coupe son canal push : le scénario doit échouer en le nommant
-npm run ti:calls -w @examples/technical-bench # chaque scénario garde les appels qu'il a faits, sur chaque serveur de mocks
-npm run ti:failing-way -w @examples/technical-bench # la façon par défaut passe, l'autre échoue : le rapport doit le dire
+npm run ti:dry -w @examples/technical-bench            # matches the steps, without a stack
+npm run ti:cut -w @examples/technical-bench            # the service cuts its push channel: the scenario must fail and name it
+npm run ti:refused-channel -w @examples/technical-bench # the service refuses its push channel: only the check on it fails
+npm run ti:calls -w @examples/technical-bench          # each scenario keeps the calls it made, on each mock server
+npm run ti:failing-way -w @examples/technical-bench    # the default way passes, the other fails, and the report must show it
 npm run ti:browser -w @examples/technical-bench
 ```
 
-À jouer quand un lot touche le transport HTTP (puis le bus, le push, le client navigateur), et une fois avant une
-livraison. Hors du site et de `npm run test:report` : il vérifie ce que la lib envoie et lit, pas le rapport.
+Run it when a change touches the HTTP transport (or the bus, push, or the browser client), and once before a
+release. The `ti:*` scripts check what the library sends and reads. The report suites in `test/report` and
+`browser/test/report` run with `npm run test:report` at the root of the repository.

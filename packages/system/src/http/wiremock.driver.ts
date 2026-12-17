@@ -18,7 +18,7 @@ export interface BaselineData {
 /** Called when the baseline loads, not at import. */
 export type BaselineReader = () => BaselineData;
 
-/** A journal by nature: a mock never forgets what it received, so the delta of a When costs a counter and stays exact. */
+/** A journal by nature: within a scenario a mock never forgets what it received, so the delta of a When costs a counter and stays exact. */
 export class WiremockDriver implements ExternalApiDriver {
   private readonly ids = new Map<string, string>();
 
@@ -39,7 +39,7 @@ export class WiremockDriver implements ExternalApiDriver {
     private readonly readBaseline?: BaselineReader,
   ) {
     // The library owns the lifecycle of the mocks it placed, so the project never writes a `deleteDynamicMappings()`.
-    rememberCache(() => this.resetPlaced());
+    rememberCache(() => this.forgetScenario());
   }
 
   /**
@@ -62,7 +62,7 @@ export class WiremockDriver implements ExternalApiDriver {
     );
 
     // WireMock returns newest first, but a `JournalObservable` is append-only (`since` = `slice(mark)`): without this
-    // `reverse`, `since` returns the old tail, a payload of an earlier scenario, instead of the new call.
+    // `reverse`, `since` returns the old tail, an earlier call, instead of the new one.
     return (journal.requests ?? []).map((entry) => this.recordedOf(entry)).reverse();
   }
 
@@ -71,12 +71,17 @@ export class WiremockDriver implements ExternalApiDriver {
    * marks at the start of a `When` block, and thirty would otherwise make thirty round trips for the same answer.
    */
   everything(): Promise<RecordedRequest[]> {
-    this.pending ??= this.fetchEverything().finally(() => {
-      // Released on the next tick: otherwise a Then waiting for async processing would always see the same answer.
-      setTimeout(() => (this.pending = undefined), 0);
-    });
+    if (this.pending !== undefined) return this.pending;
 
-    return this.pending;
+    const shared = this.fetchEverything().finally(() => {
+      // Released on the next tick: otherwise a Then waiting for async processing would always see the same answer.
+      // Only itself: a read fetched before the calls were forgotten must not release the one that replaced it.
+      setTimeout(() => {
+        if (this.pending === shared) this.pending = undefined;
+      }, 0);
+    });
+    this.pending = shared;
+    return shared;
   }
 
   private pending?: Promise<RecordedRequest[]>;
@@ -199,6 +204,17 @@ export class WiremockDriver implements ExternalApiDriver {
     const usedStates = [...this.placedStubs.values()].some((stub) => stub.after !== undefined);
     this.placedStubs.clear();
     if (usedStates) await this.client.postJson('/__admin/scenarios/reset', {});
+  }
+
+  private async forgetScenario(): Promise<void> {
+    await this.resetPlaced();
+    // Every reading scans the whole journal: kept across scenarios, it would make each one slower than the last.
+    await this.forgetCalls();
+  }
+
+  async forgetCalls(): Promise<void> {
+    await this.client.deleteJson('/__admin/requests');
+    this.pending = undefined;
   }
 
   private recordedOf(entry: JournalEntry): RecordedRequest {

@@ -1,4 +1,4 @@
-import { balanced, IDENT } from './actions';
+import { balanced, IDENT, QUALIFIED_IDENT } from './actions';
 import { blankComments } from '../sources/source-text';
 
 /**
@@ -106,7 +106,10 @@ export function readActorTypeByClass(sources: readonly string[]): Map<string, st
  */
 function classRoles(source: string): [string, string[]][] {
   const content = blankComments(source);
-  const header = new RegExp(String.raw`\bclass\s+(${IDENT})\s+extends\s+${IDENT}\s*\{`, 'gu');
+  const header = new RegExp(
+    String.raw`\bclass\s+(${IDENT})\s+extends\s+${QUALIFIED_IDENT}(?:\s+implements\s+[^{]+)?\s*\{`,
+    'gu',
+  );
   const found: [string, string[]][] = [];
   let match: RegExpExecArray | null;
   while ((match = header.exec(content)) !== null) {
@@ -124,8 +127,7 @@ function classRoles(source: string): [string, string[]][] {
 /** `class X extends Y` → [X, Y], any base. */
 function classExtends(source: string): [string, string][] {
   const content = blankComments(source);
-  // The parent may be dotted (`extends Actors.Human`): without the second segment, `Actors` alone was captured.
-  const re = new RegExp(String.raw`\bclass\s+(${IDENT})\s+extends\s+(${IDENT}(?:\.${IDENT})?)`, 'gu');
+  const re = new RegExp(String.raw`\bclass\s+(${IDENT})\s+extends\s+(${QUALIFIED_IDENT})`, 'gu');
   const found: [string, string][] = [];
   let match: RegExpExecArray | null;
   while ((match = re.exec(content)) !== null) {
@@ -138,8 +140,7 @@ function classExtends(source: string): [string, string][] {
 function actorPairs(source: string): [string, string][] {
   const content = blankComments(source);
   const anchor = /\bactors\s*:\s*\{|\bdefineActors\s*\(\s*\{/g;
-  // The value may be qualified: `visitor: Actors.Anonymous` has no corpus class.
-  const pair = new RegExp(String.raw`('[^']+'|"[^"]+"|${IDENT})\s*:\s*(${IDENT}(?:\.${IDENT})?)`, 'gu');
+  const pair = new RegExp(String.raw`('[^']+'|"[^"]+"|${IDENT})\s*:\s*(${QUALIFIED_IDENT})`, 'gu');
   const found: [string, string][] = [];
   while (anchor.exec(content) !== null) {
     const body = balanced(content, anchor.lastIndex - 1);

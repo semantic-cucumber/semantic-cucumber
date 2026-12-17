@@ -6,7 +6,7 @@ import { systemKey } from '../../core/system';
 import type { Observable, ObservableForm, System } from '../../core/system';
 import { declarationSeal, declareView, type DeclarationSeal } from '../../core/view-declaration';
 import type { StubsResolver, CommandDeclaration, QueryDeclaration, OperationDeclaration, OutboundFamily, OperationDeclarations, SystemDeclaration } from './operation-types';
-import { failsWithStub } from './stubs';
+import { failsWithStub, placedAndNoted } from './stubs';
 import { undeclaredCallsOf } from './recorded-calls';
 import { Operation, Query } from './operation';
 
@@ -198,11 +198,23 @@ export abstract class OperationComposite implements System, Observable<Composite
    * run tells which of them it met (d27).
    */
   protected async failEveryOperation(status: number, body?: unknown): Promise<void> {
-    const bound = this as unknown as Record<string, Observable<unknown, unknown>>;
+    await placedAndNoted(this.placeEveryFailure(status, body), () => this.noteEveryOutage());
+  }
+
+  private async placeEveryFailure(status: number, body: unknown): Promise<void> {
     for (const [key, declared] of Object.entries(this.#operations)) {
       await failsWithStub({ name: `${this.name}:${key}`, definition: declared.definition, stubs: () => this.driver }, {}, status, body);
-      noteOutageStub({ operation: bound[key]!, system: this.name, kind: declared.kind === 'query' ? 'query' : 'command', whole: true });
     }
+  }
+
+  // Noted together: their marks then share a single read of the journal.
+  private noteEveryOutage(): Promise<unknown> {
+    const bound = this as unknown as Record<string, Observable<unknown, unknown>>;
+    return Promise.all(
+      Object.entries(this.#operations).map(([key, declared]) =>
+        noteOutageStub({ operation: bound[key]!, system: this.name, kind: declared.kind === 'query' ? 'query' : 'command', whole: true }),
+      ),
+    );
   }
 
   /** The whole, reduced to the parts the report flags. */

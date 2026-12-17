@@ -7,10 +7,11 @@ export { closeDeclaredViews, declaredViews, forgetDeclaredViews, viewsBuiltLate 
 export { unwiredViews } from './drivers/unwired-views';
 export { countOf, hasMoved, assertNoChange, describeDelta, KeptNow } from './core/delta';
 export { readsWatchedSource, sourceOf } from './core/derived';
+export { entryIdentityOf } from './core/entry-identity';
 export { isWithin } from './combinators/within';
 export { isThroughout, sustaining } from './combinators/throughout';
 export { isImmediately } from './combinators/immediately';
-export { noteStubbedQuery, stubbedQueries, noteStubbedCommand, stubbedCommands, noteOutageStub, outageStubs, forgetStubbedQueries, assertAwaitedWritesStubbed, noteAwaitedWrite } from './http/stubbed-queries';
+export { noteStubbedQuery, stubbedQueries, noteStubbedCommand, stubbedCommands, noteOutageStub, outageStubs, stubMarkOf, forgetStubbedQueries, assertAwaitedWritesStubbed, noteAwaitedWrite } from './http/stubbed-queries';
 export { forgetCaches } from './http/caches';
 export { nextReadTurn } from './core/shared-read';
 export { compileWhere } from './sql/where';

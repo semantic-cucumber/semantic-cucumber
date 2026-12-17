@@ -3,7 +3,8 @@ import { FAILURE_OWED_FAMILIES } from '../../packages/cucumber/src/model/depende
 import type { ReportModel } from '../../packages/cucumber/src/model/judgements/project/model';
 import { isFrontCorpus, pageLabel } from '../../packages/cucumber/src/model/judgements/project/front-facet';
 import { glanceOf } from '../../packages/cucumber/src/model/judgements/project/project-glance';
-import { useCaseHolesOf, holesScreenOf } from '../../packages/cucumber/src/report/pages/run-report/back/explorer/holes/use-case-holes';
+import { useCaseHolesOf } from '../../packages/cucumber/src/model/judgements/project/migration/use-case-holes';
+import { holesScreenOf } from '../../packages/cucumber/src/report/pages/run-report/back/explorer/holes/use-case-holes';
 import { apisInputOf, apisScreenOf } from '../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/apis/api-view';
 import { eventSheetScreenOf, eventsInputOf, eventsScreenOf } from '../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/events/event-view';
 import { failuresScreenOf } from '../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/failures/failures-view';

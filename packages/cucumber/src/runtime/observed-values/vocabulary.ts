@@ -131,21 +131,21 @@ function assertMatchedBy(value: unknown, expected: unknown): void {
 
 function collectionVocabulary(elements: readonly unknown[], { view, provenance }: Subject): CollectionVocabulary {
   return refusingTheOtherNature(provenance, A_LIST, {
-    contain: (expected) => check(provenance, 'contain', () => assertContains(elements, verifyingSomething(expected))),
-    containExactly: (expected) => check(provenance, 'containExactly', () => assertExactly(elements, expectedList(expected))),
-    containExactlyInOrder: (expected) => check(provenance, 'containExactlyInOrder', () => assertExactlyInOrder(elements, expectedList(expected))),
-    allMatch: (expected) => check(provenance, 'allMatch', () => assertAllCarry(elements, expected)),
-    haveCount: (expected) => check(provenance, 'haveCount', () => ofASelection(provenance, assertCount(elements, expected, provenance.selection))),
-    haveAtLeast: (minimum) => check(provenance, 'haveAtLeast', () => ofASelection(provenance, assertAtLeast(elements, oneAtLeast(minimum), provenance.selection))),
-    beEmpty: () => check(provenance, 'beEmpty', () => assertEmpty(elements)),
+    contain: (expected) => check(provenance, 'contain', () => assertContains(elements, verifyingSomething(expected)), 'kept'),
+    containExactly: (expected) => check(provenance, 'containExactly', () => assertExactly(elements, expectedList(expected)), elements),
+    containExactlyInOrder: (expected) => check(provenance, 'containExactlyInOrder', () => assertExactlyInOrder(elements, expectedList(expected)), elements),
+    allMatch: (expected) => check(provenance, 'allMatch', () => assertAllCarry(elements, expected), elements),
+    haveCount: (expected) => check(provenance, 'haveCount', () => ofASelection(provenance, assertCount(elements, expected, provenance.selection)), elements),
+    haveAtLeast: (minimum) => check(provenance, 'haveAtLeast', () => ofASelection(provenance, assertAtLeast(elements, oneAtLeast(minimum), provenance.selection)), elements),
+    beEmpty: () => check(provenance, 'beEmpty', () => assertEmpty(elements), elements),
     satisfy: (verify) => check(provenance, 'satisfy', () => refusingAVerdict(verify(view as readonly unknown[]))),
   });
 }
 
 export function objectVocabulary({ data, view, provenance }: Subject): ObjectVocabulary {
   return refusingTheOtherNature(provenance, ONE_OBJECT, {
-    match: (expected) => check(provenance, 'match', () => assertCarries(data, expected)),
-    equal: (expected) => check(provenance, 'equal', () => assertIs(data, expected)),
+    match: (expected) => check(provenance, 'match', () => assertCarries(data, expected), [data]),
+    equal: (expected) => check(provenance, 'equal', () => assertIs(data, expected), [data]),
     satisfy: (verify) => check(provenance, 'satisfy', () => refusingAVerdict(verify(view))),
   });
 }

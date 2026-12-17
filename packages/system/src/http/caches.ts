@@ -1,7 +1,8 @@
 /**
- * What the library remembers for itself (ids a driver keeps, dynamic mocks it set), forgotten between scenarios. Never
- * the project's memory (table rows, baseline mocks): erasing a fixture someone believed stable is not a favor. Drivers
- * register themselves, the only way for the library to know its instances without the project declaring them.
+ * What the library forgets between scenarios: what it remembers for itself (ids a driver keeps, dynamic mocks it set)
+ * and the trace a scenario leaves on a server it drives (the WireMock journal of calls). Never the project's memory
+ * (table rows, baseline mocks): erasing a fixture someone believed stable is not a favor. Drivers register themselves,
+ * the only way for the library to know its instances without the project declaring them.
  */
 const caches = new Set<() => void | Promise<void>>();
 

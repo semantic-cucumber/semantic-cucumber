@@ -14,13 +14,9 @@ function scenario(over: Partial<ScenarioModel>): ScenarioModel {
     actions: [],
     outcomes: [],
     entities: [],
-    facts: [],
-    roles: [],
-    rolesExplicit: false,
-    scope: [],
-    scopeExplicit: false,
-    scopeKind: null,
-    authentications: [],
+    actorSettings: [],
+    resourceScope: [],
+    resourceScopeExplicit: false,
     writes: [],
     dependencies: [],
     ...over,
@@ -81,9 +77,8 @@ describe('the contexts of a read beyond the declared scope', () => {
       actors: ['customer'],
       actions: ['Show a warehouse'],
       outcomes: ['200'],
-      scope: ['another account'],
-      scopeExplicit: true,
-      scopeKind: 'ownership',
+      resourceScope: ['another account'],
+      resourceScopeExplicit: true,
     });
     const showWarehouse = { name: 'showWarehouse', description: 'Show a warehouse', routes: [{ method: 'GET', path: '/warehouses/:id' }] };
     const outOfScope: ScenarioRun['scopedActs'] = [

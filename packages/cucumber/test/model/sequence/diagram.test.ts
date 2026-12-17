@@ -156,7 +156,7 @@ describe('isWorthShowing', () => {
 
 describe('on a real back-service trace (fixture)', () => {
   const ndjson = readFileSync(join(__dirname, 'fixtures/orders-health.ndjson'), 'utf8');
-  const { spans } = readTrace(ndjson);
+  const { spans } = readTrace(ndjson.split('\n'));
   const diagrams = buildSequenceDiagrams(spans);
 
   it('rebuilds one diagram per distinct trace', () => {

@@ -1,4 +1,5 @@
 import type { AnyObservable, ScenarioObservation } from '../observation/observation';
+import { entriesRead, type EntriesRead } from './entries-read';
 import { isKeptByTheBrowser } from './kept-by-the-browser';
 import { currentScreenReads } from './screen-reads';
 import { stepPatternKey, type StepPattern } from '../../vocabulary/steps/step-pattern';
@@ -155,11 +156,20 @@ export function deliveringDelta(
   repetition?: Repetition,
 ): (...args: unknown[]) => unknown {
   const wrapper = async function (this: unknown, ...args: unknown[]): Promise<unknown> {
-    const once = async (): Promise<unknown> =>
-      code.apply(this, [await observation().delta(system), ...args]);
+    let lastPassingRound: { readonly delivered: unknown; readonly read: EntriesRead } | undefined;
+    const once = async (): Promise<unknown> => {
+      const delivered = await observation().delta(system);
+      const returned = await code.apply(this, [delivered, ...args]);
+      // A step that tells nothing of what it read, a plain one for instance, stood on all of it.
+      lastPassingRound = { delivered, read: entriesRead.takenFrom(delivered) ?? 'all' };
+      return returned;
+    };
 
     // Read again on each round from the same mark: replaying on a frozen delta would always give the same answer.
-    return repetition === undefined ? once() : repetition(once);
+    const returned = await (repetition === undefined ? once() : repetition(once));
+    // The round that passed last is the one the step stands on: under within the one that passed, under throughout the last.
+    if (lastPassingRound !== undefined) observation().noteEntriesRead(system, lastPassingRound.delivered, lastPassingRound.read);
+    return returned;
   };
 
   Object.defineProperty(wrapper, 'length', { value: Math.max(code.length - 1, 0) });

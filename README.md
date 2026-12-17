@@ -148,7 +148,7 @@ Choose a tutorial to continue with a working example:
 - [Test a first screen](https://semantic-cucumber.dev/tutorials/test-a-front) with Playwright.
 
 The [main package README](packages/cucumber/README.md) walks through the order example up to a first green scenario. The
-[reference](packages/cucumber/docs/reference.md) covers the API and command line.
+[documentation](https://semantic-cucumber.dev/docs) covers the API and command line.
 
 ## Adopt it in an existing suite
 
@@ -178,7 +178,7 @@ A back-end suite calls your service over HTTP or sends it messages. The library 
 | Push to clients | WebSocket, Server-Sent Events, socket.io |
 
 The library loads an engine client only when its URL scheme is used. To add another engine, follow the contract described
-in [writing your own engine](packages/cucumber/docs/engines.md).
+in [writing your own engine](https://semantic-cucumber.dev/docs/extend/writing-an-engine).
 
 For front-end suites, the library drives a browser with [Playwright](https://playwright.dev). You declare pages and
 their contents, then mock API calls in the browser, or point the app at a WireMock server. You can also push WebSocket
@@ -237,11 +237,13 @@ npm run test:integration
 Unit tests run without a build or child process. Integration tests end in `*.integration.test.ts` and use the built
 output or run Cucumber in a child process. The integration test command builds first.
 
-The README images come from the report for the `orders` service shown on the website and the report produced by
-`npm run ti` in `apps/demo-shop/get-started`. To capture them again after a report change:
+The README images come from two reports. The first is the report of `apps/demo-shop/orders` played with its service
+traced, so that it holds the sequence diagrams. The second is the one `npm run ti` produces in
+`apps/demo-shop/get-started`. To capture them again after a report change:
 
 ```bash
-node tools/readme-captures/capture.mjs <report of orders.html> apps/demo-shop/get-started/reports/semantic-report.html
+npx tsx tools/report-mutations/traced-run.ts apps/demo-shop/orders
+node tools/readme-captures/capture.mjs apps/demo-shop/orders/reports/semantic-report.html apps/demo-shop/get-started/reports/semantic-report.html
 ```
 
 ## License

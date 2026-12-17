@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { scenarioKey } from '../../src/vocabulary/scenario-identity';
-import { buildModels, operationFamily } from '../../src/model/scenario-model';
+import { actorContextOf, buildModels, operationFamily } from '../../src/model/scenario-model';
 import type { SystemFamily } from '../../src/analysis/declarations/families';
 import type { StepDeclaration } from '../../src/analysis/declarations/step-declarations';
 import type { StepOccurrence } from '../../src/analysis/sources/feature-corpus';
@@ -282,6 +282,32 @@ describe('buildModels — Then.State on an unclassified system', () => {
       [],
     );
     expect((model?.stateChanges ?? []).map((s) => s.system)).toContain('stockCache');
+  });
+});
+
+describe('buildModels — the use case a phrase plays by its name', () => {
+  const occurrenceOf = (text: string, line: number): StepOccurrence => ({ text, role: 'action', feature: 'f.feature', scenario: 's', line, scenarioLine: 1, key: scenarioKey('f.feature', 1, 's') });
+  const performing = (pattern: string, performs: string, line: number): StepDeclaration => ({ pattern, source: pattern, role: 'action', operation: 'ActorPerforms', performs, file: 'steps.ts', line });
+  const openWebform = { name: 'openWebform', description: 'Open the B2B webform', routes: [], domain: 'ordering' };
+  const payInstalment = { name: 'payInstalment', description: 'Pay instalment 2/3?', routes: [], domain: 'ordering' };
+
+  it('keeps its description as declared, a digit, a slash or a question mark in it included, and two such use cases apart', () => {
+    const [model] = buildModels(
+      [performing('the customer opens the webform', 'openWebform', 1), performing('the customer pays the instalment', 'payInstalment', 2)],
+      [occurrenceOf('the customer opens the webform', 1), occurrenceOf('the customer pays the instalment', 2)],
+      [],
+      ['customer'],
+      [openWebform, payInstalment],
+    );
+
+    expect(model?.actions).toEqual(['Open the B2B webform', 'Pay instalment 2/3?']);
+  });
+
+  it('still groups the raw route a phrase names by the identifiers it holds', () => {
+    const raw: StepDeclaration = { pattern: 'the {actor} calls {verb} {action}', source: 'the {actor} calls {verb} {action}', role: 'action', operation: 'ActorPerforms', file: 'steps.ts', line: 1 };
+    const [model] = buildModels([raw], [occurrenceOf('the customer calls GET /v1/orders/o-12?limit=2', 1)], [], ['customer']);
+
+    expect(model?.actions).toEqual(['GET /v1/orders/:id']);
   });
 });
 
@@ -648,7 +674,7 @@ describe('buildModels — internal state writes (database)', () => {
       { name: 'shippingDb', system: 'db:shipping', failing: false, description: undefined, family: 'database' },
     ]);
     expect(model?.stateChanges).toEqual([]);
-    expect(model?.scope).toEqual(['another account']);
+    expect(model?.resourceScope).toEqual(['another account']);
   });
 
   // 065: a fact in two systems is two inputs of the action.
@@ -798,7 +824,7 @@ describe('buildModels — a former body played', () => {
   it('gives its meaning to a scenario whose every step is semantic', () => {
     const [model] = buildModels([restricted, plain], [occurrence('the customer email is unconfirmed', 'migrated')], [], ['customer']);
 
-    expect(model?.roles).toEqual(['email_unconfirmed']);
+    expect(actorContextOf(model!, 'customer').roles).toEqual(['email_unconfirmed']);
     expect(model?.gherkin?.[0]).toMatchObject({ semantic: true });
     expect(model?.dependencies).toEqual([]);
   });
@@ -808,14 +834,40 @@ describe('buildModels — a former body played', () => {
     const withoutRights: StepDeclaration = { ...restricted, pattern: 'the {actor} acts without merchandiser rights', source: 'the {actor} acts without merchandiser rights', roleLabels: [], line: 3 };
     const [model] = buildModels([asMerchandiser, withoutRights], [occurrence('the customer acts as a merchandiser', 'refused'), occurrence('the customer acts without merchandiser rights', 'refused')], [], ['customer']);
 
-    expect(model?.roles).toEqual([]);
+    expect(actorContextOf(model!, 'customer')).toMatchObject({ roles: [], rolesExplicit: true });
   });
 
   it('keeps the roles of each actor when two are given theirs', () => {
     const asMerchandiser: StepDeclaration = { ...restricted, pattern: 'the {actor} acts as a merchandiser', source: 'the {actor} acts as a merchandiser', roleLabels: ['merchandiser'] };
     const [model] = buildModels([restricted, asMerchandiser], [occurrence('the customer email is unconfirmed', 'two'), occurrence('the merchant acts as a merchandiser', 'two')], [], ['customer', 'merchant']);
 
-    expect(model?.roles).toEqual(['email_unconfirmed', 'merchandiser']);
+    expect(actorContextOf(model!, 'customer')).toMatchObject({ roles: ['email_unconfirmed'], rolesExplicit: true });
+    expect(actorContextOf(model!, 'merchant')).toMatchObject({ roles: ['merchandiser'], rolesExplicit: true });
+  });
+
+  it('leaves an actor given no roles their default ones while another actor is given theirs', () => {
+    const signedIn: StepDeclaration = { pattern: 'the {actor} is signed in', source: 'the {actor} is signed in', role: 'context', operation: 'ActorSignedIn', file: 'steps.ts', line: 4 };
+    const defaultRoles = new Map([['merchant', ['merchandiser']]]);
+    const [model] = buildModels([restricted, signedIn], [occurrence('the customer email is unconfirmed', 'two'), occurrence('the merchant is signed in', 'two')], [], ['customer', 'merchant'], [], [], [], [], defaultRoles);
+
+    expect(actorContextOf(model!, 'merchant')).toMatchObject({ roles: ['merchandiser'], rolesExplicit: false });
+  });
+
+  it('signs out only the actor the phrase names, as the run does', () => {
+    const signedOut: StepDeclaration = { pattern: 'the {actor} is not signed in', source: 'the {actor} is not signed in', role: 'context', operation: 'ActorSignedOut', file: 'steps.ts', line: 4 };
+    const expired: StepDeclaration = { pattern: 'the {actor} session has expired', source: 'the {actor} session has expired', role: 'context', operation: 'ActorHasInvalidCredentials', authLabel: 'expired session', file: 'steps.ts', line: 5 };
+    const [model] = buildModels([signedOut, expired], [occurrence('the customer is not signed in', 'two'), occurrence('the customer session has expired', 'two'), occurrence('the merchant session has expired', 'two')], [], ['customer', 'merchant']);
+
+    expect(actorContextOf(model!, 'customer').authentications).toEqual(['expired session', 'no credentials']);
+    expect(actorContextOf(model!, 'merchant').authentications).toEqual(['expired session']);
+  });
+
+  it('gives a business fact only to the actor the phrase names', () => {
+    const premium: StepDeclaration = { pattern: 'the {actor} holds a premium account', source: 'the {actor} holds a premium account', role: 'context', operation: 'ActorProperty', propertyName: 'premium account', file: 'steps.ts', line: 4 };
+    const [model] = buildModels([premium], [occurrence('the customer holds a premium account', 'two')], [], ['customer', 'merchant']);
+
+    expect(actorContextOf(model!, 'customer').facts).toEqual(['premium account']);
+    expect(actorContextOf(model!, 'merchant').facts).toEqual([]);
   });
 
   it('attributes nothing in a scenario that keeps a plain step, and keeps the stubs of the former body', () => {
@@ -826,7 +878,7 @@ describe('buildModels — a former body played', () => {
       ['customer'],
     );
 
-    expect(model?.rolesExplicit).toBe(false);
+    expect(actorContextOf(model!, 'customer').rolesExplicit).toBe(false);
     expect(model?.semanticSteps).toBe(0);
     expect(model?.gherkin?.[0]).toMatchObject({ semantic: false, legacy: true });
     expect(model?.dependencies.map((dependency) => dependency.system)).toEqual(['customers']);
@@ -838,6 +890,20 @@ describe('buildModels — a command a Given mocks', () => {
   const bindings = [{ variable: 'payments', system: 'payments:payments', backend: 'payments', view: 'payments', operations: { refundPayment: 'refundPayment' } }];
   const mocked: StepDeclaration = { pattern: 'the payment provider accepts refunds', source: 'the payment provider accepts refunds', role: 'context', operation: 'State', observes: 'payments.refundPayment', file: 'steps.ts', line: 1 };
   const given: StepOccurrence = { text: 'the payment provider accepts refunds', role: 'context', feature: 'f.feature', scenario: 's', line: 2, scenarioLine: 1, key: scenarioKey('f.feature', 1, 's') };
+
+  it('names no system after a variable a semantic step mocks, which no declared system or operation bears', () => {
+    const throughVariable: StepDeclaration = { ...mocked, deps: [{ op: 'lookup', failing: true }, { op: 'payments.refundPayment', failing: false }] };
+    const [model] = buildModels([throughVariable], [given], [], [], [], operations, bindings, []);
+
+    expect(model?.dependencies.map((dependency) => dependency.system)).toEqual(['payments:payments']);
+  });
+
+  it('keeps the undeclared dependencies of a plain step by their name', () => {
+    const plainMock: StepDeclaration = { pattern: /^the payment provider accepts refunds$/, source: 'the payment provider accepts refunds', role: 'context', deps: [{ op: 'refunds.accept', failing: false }], file: 'steps.ts', line: 1 };
+    const [model] = buildModels([plainMock], [given], [], [], [], operations, bindings, []);
+
+    expect(model?.dependencies.map((dependency) => dependency.system)).toEqual(['refunds']);
+  });
 
   it('is a preparation, not an effect the scenario verifies: it stays a dependency and keeps its step', () => {
     const [model] = buildModels([mocked], [given], [], [], [], operations, bindings, []);

@@ -58,7 +58,17 @@ describe('what the library remembers for itself', () => {
     await driver.stub(stub);
     await forgetCaches();
 
-    expect(deleted).toEqual(['/__admin/mappings/posé-1']);
+    expect(deleted).toContain('/__admin/mappings/posé-1');
+  });
+
+  // Every reading scans the whole journal: kept across scenarios, it would make each one slower than the last.
+  it('empties the journal of calls, once the stubs it set are gone', async () => {
+    const { driver, deleted } = fakeWiremock();
+
+    await driver.stub(stub);
+    await forgetCaches();
+
+    expect(deleted).toEqual(['/__admin/mappings/posé-1', '/__admin/requests']);
   });
 
   // Re-fetching the background ids every scenario would cost a full mapping list per stub: deliberately narrower

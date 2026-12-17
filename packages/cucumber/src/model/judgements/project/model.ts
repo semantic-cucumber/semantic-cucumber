@@ -47,8 +47,8 @@ import { UseCaseIndex, incomingRoutesOf } from './use-cases/use-case-index';
 
 /**
  * The report's data contract: one entry per action, its scenarios nested as proof. It renders nothing; the views read
- * it without ever querying the corpus again. `right.reason` waits for the relational scope state (docs/rapport-2.0),
- * and `effect.tested` knows only what was observed.
+ * it without ever querying the corpus again. `right.reason` waits for the relational scope state, and `effect.tested`
+ * knows only what was observed.
  */
 export interface ReportModel {
   readonly project: string | null;
@@ -292,18 +292,17 @@ export interface ContextOutcome {
 }
 
 /**
- * `roles` and `scope` are opaque sets, never split. `rolesExplicit` / `scopeExplicit` tell a context set by
- * `ActorHasRoles`, `ActorHasAccessTo`, `ResourceOwnedBy` from the default.
+ * `roles`, `access` and `resourceScope` are opaque sets, never split. `rolesExplicit` / `scopeExplicit` tell a context
+ * set by `ActorHasRoles`, `ActorHasAccessToScope`, `ResourceInScope` from the default.
  */
 export interface PermissionContext {
   /** The type of actor: two types under one role may be answered apart, and the row must not blend them. */
   readonly actor: string;
   readonly roles: readonly string[];
-  readonly scope: readonly string[];
+  readonly access: readonly string[];
+  readonly resourceScope: readonly string[];
   readonly rolesExplicit: boolean;
   readonly scopeExplicit: boolean;
-  /** Gives the label its direction, lest an access value read as « forbidden » rather than a perimeter. */
-  readonly scopeKind: 'access' | 'ownership' | null;
   /** In or out of the declared scope, as the runs judged it — absent when nothing was judged. */
   readonly scopeRelation?: 'inScope' | 'outOfScope';
   readonly outcomes: readonly ContextOutcome[];

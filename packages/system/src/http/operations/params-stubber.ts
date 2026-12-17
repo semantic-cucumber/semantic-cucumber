@@ -2,10 +2,10 @@ import type { DeepPartial } from '../deep-merge';
 import type { ServedFileOptions } from '../served-file';
 import type { Operation } from './operation';
 import type { ResponseBuilder } from './operation-types';
-import { failsWithStub, mergesStub, statusGiven, succeedsStub, succeedsWithFileStub, type BoundParams, type StubChoice, type StubTarget } from './stubs';
+import { failsWithStub, placedAndNoted, mergesStub, statusGiven, succeedsStub, succeedsWithFileStub, type BoundParams, type StubChoice, type StubTarget } from './stubs';
 
 /** Called by the verb that places the stub: only then is it known whether it answers or puts the operation down. */
-export type NoteStub = (status: number, choice?: StubChoice) => void;
+export type NoteStub = (status: number, choice?: StubChoice) => Promise<void>;
 
 /**
  * The requests a stub answers, chosen by their params before the verb says the answer: two objects in a row, the
@@ -26,30 +26,26 @@ export class ParamsStubber<Params extends string, Response> {
   succeeds(body?: Response): Promise<void>;
   succeeds(...given: unknown[]): Promise<void> {
     if (given.length > 1) throw secondAnswer(this.target.name, 'succeeds');
-    this.note(200);
-    return succeedsStub(this.target, this.params, given[0] as ResponseBuilder<unknown> | undefined);
+    return placedAndNoted(succeedsStub(this.target, this.params, given[0] as ResponseBuilder<unknown> | undefined), () => this.note(200));
   }
 
   /** A file in place of a body: its path from the root of the project, its type told by its extension. */
   succeedsWithFile(path: string, options?: ServedFileOptions): Promise<void> {
-    this.note(200);
-    return succeedsWithFileStub(this.target, this.params, path, options);
+    return placedAndNoted(succeedsWithFileStub(this.target, this.params, path, options), () => this.note(200));
   }
 
   /** Builds on the response already placed for the same params, or else the base. */
   merges(partial: DeepPartial<Response>): Promise<void>;
   merges(...given: unknown[]): Promise<void> {
     if (given.length > 1) throw secondAnswer(this.target.name, 'merges');
-    this.note(200);
-    return mergesStub(this.target, this.params, given[0] as DeepPartial<unknown>);
+    return placedAndNoted(mergesStub(this.target, this.params, given[0] as DeepPartial<unknown>), () => this.note(200));
   }
 
   failsWith(status: number, body?: unknown): Promise<void>;
   failsWith(...given: unknown[]): Promise<void> {
     const status = statusGiven(this.target.name, given[0]);
     // Every request of the route chosen: an outage of the whole operation, met by any of its calls.
-    this.note(status, Object.keys(this.params).length === 0 ? undefined : { where: this.params });
-    return failsWithStub(this.target, this.params, status, given[1]);
+    return placedAndNoted(failsWithStub(this.target, this.params, status, given[1]), () => this.note(status, Object.keys(this.params).length === 0 ? undefined : { where: this.params }));
   }
 
   unknownResource(): Promise<void> {

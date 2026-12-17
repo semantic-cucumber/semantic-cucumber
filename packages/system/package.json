@@ -1,6 +1,15 @@
 {
   "name": "@semantic-cucumber/system",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "description": "The systems side of semantic-cucumber. It describes the databases, message buses, caches and external APIs a suite tests against, and measures what each act changes in them.",
+  "keywords": [
+    "cucumber",
+    "bdd",
+    "gherkin",
+    "integration-testing",
+    "test-coverage",
+    "typescript"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",

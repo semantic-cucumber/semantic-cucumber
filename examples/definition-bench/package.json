@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "A maintainer's bench without business meaning: every definition the assistant writes, played against effects that happen or are withheld (181).",
+  "description": "A maintainer's bench without business meaning: every definition the editor's definition assistant writes, played against effects that happen or are withheld.",
   "scripts": {
     "start": "node service/main.ts",
     "ti:run": "semantic-cucumber run",

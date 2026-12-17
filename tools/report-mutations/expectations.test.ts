@@ -23,6 +23,7 @@ import {
   playedThrough,
   questionAsked,
   rightShown,
+  showsSystem,
   stoppedEarly,
   uncalledStubShown,
   undeclaredEverywhere,
@@ -303,8 +304,8 @@ describe('what an expectation reads of the Context section of an action', () => 
         dependencies: [],
         rights: [],
         contexts: [
-          { roles: ['customer'], scope: [], scopeRelation: 'inScope', outcomes: [{ code: '200', grant: 'allowed', reason: null }] },
-          { roles: ['customer'], scope: [], scopeRelation: 'outOfScope', outcomes: [{ code: '404', grant: 'refused', reason: null }] },
+          { roles: ['customer'], access: [], resourceScope: [], scopeRelation: 'inScope', outcomes: [{ code: '200', grant: 'allowed', reason: null }] },
+          { roles: ['customer'], access: [], resourceScope: [], scopeRelation: 'outOfScope', outcomes: [{ code: '404', grant: 'refused', reason: null }] },
         ],
       },
     ],
@@ -378,5 +379,16 @@ describe('what the run saw that nothing declares', () => {
 
   it('lists across the suite every scenario with what it touched that nothing declares', () => {
     expect(undeclaredEverywhere(touched)).toEqual(['Support refunds a cancelled order: POST /refunds, refund_log']);
+  });
+});
+
+describe('a system named as the report shows it', () => {
+  it('is the table of a facet shown beside it, as a table some of whose facets a phrase read is', () => {
+    expect(showsSystem('db:audit.events', 'db:audit.events / db:audit.events.created')).toBe(true);
+    expect(showsSystem('db:orders', 'db:audit.events / db:audit.events.created')).toBe(false);
+  });
+
+  it('is the operation of an API shown with its arrow', () => {
+    expect(showsSystem('inventory:reservations:reserveStock', 'inventory:reservations → reserveStock')).toBe(true);
   });
 });

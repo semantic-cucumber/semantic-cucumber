@@ -73,6 +73,12 @@ export function unmockedQueriesInCheck(check: string): Listing {
   return checkBlock(check, 'check.lastRun.unmocked', 'check.lastRun.unmocked.remedy');
 }
 
+/** Whether the run console names that scenario among those that left an effect unchecked: a name may hold the comma that separates them. */
+export function runConsoleNamesUnverifiedEffectsOf(runConsole: string, scenario: string): boolean {
+  const found = firstLineSaying(runConsole.split('\n'), 'run.summary.unverifiedEffects');
+  return found !== undefined && `, ${found.said['places'] ?? ''}, `.includes(`, ${scenario}, `);
+}
+
 /** The scenarios the run console says left an effect unchecked; it names no system, only the scenario. */
 export function unverifiedEffectsInRunConsole(runConsole: string): Listing {
   return placesListing(runConsole, 'run.summary.unverifiedEffects');

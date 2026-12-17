@@ -7,5 +7,7 @@ export const CATALOG_NOTICE_STUB = 'catalog-notice';
 
 const postANotice = Operation.command({ description: 'Post a notice', match: { method: 'POST', path: '/notices' }, stub: CATALOG_NOTICE_STUB });
 
-/** The catalog, as the service asks it for a token: the same route as the payment provider's. */
-export const catalog = Systems.ExternalAPI.create({ backend: 'catalog', name: 'tokens', operations: { getToken: getAToken, postNotice: postANotice } });
+const withdrawANotice = Operation.command({ description: 'Withdraw a notice', match: { method: 'DELETE', path: '/notices/:text' } });
+
+/** The catalog: a token on the same route as the payment provider's, and the notices the service posts and withdraws. */
+export const catalog = Systems.ExternalAPI.create({ backend: 'catalog', name: 'tokens', operations: { getToken: getAToken, postNotice: postANotice, withdrawNotice: withdrawANotice } });

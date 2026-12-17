@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Service inventory du banc back multi-ms (\u00e9vol 034).",
+  "description": "The inventory service of the demo-shop back end: stock, reservations, restocks.",
   "scripts": {
     "start": "node src/main.ts",
     "ti": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config cucumber.mjs --exit",

@@ -17,6 +17,7 @@ const clean = {
   placeholders: { unknown: [], malformed: [], known: [] },
   unusedLegacyBodies: [],
   unreadValues: [],
+  unresolvedMocks: [],
   accessProblems: [],
   shapeProblems: [],
   uiStartsUnread: [],
@@ -152,6 +153,16 @@ describe('reportCheck', () => {
     expect(report.text).toContain('semantics/pages/orders.page.ts   OrdersPage.notices: UI.by.css(noticeRow)');
     expect(report.text).toContain(en('check.unreadLocators', { count: 1 }));
     expect(report.text).toContain(en('check.unreadLocators.remedy'));
+  });
+
+  it('warns of a mock a semantic step sets on what no declared system bears, with what the report then loses', () => {
+    const unresolvedMocks = [{ file: 'steps/ordering.steps.ts', line: 62, expression: 'lookup' }];
+    const report = reportCheck({ ...clean, unresolvedMocks } as unknown as CheckResult, en);
+
+    expect(report.problems).toBe(1);
+    expect(report.text).toContain('steps/ordering.steps.ts:62   lookup');
+    expect(report.text).toContain(en('check.unresolvedMocks', { count: 1 }));
+    expect(report.text).toContain(en('check.unresolvedMocks.remedy'));
   });
 
   it('refuses an event declared twice, with both places', () => {

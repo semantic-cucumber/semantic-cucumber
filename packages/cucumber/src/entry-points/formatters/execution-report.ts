@@ -16,6 +16,8 @@ import { traceToJoin } from '../../model/sequence/sequence-diagnosis-reader';
 import { withReferenceFeatures, type ScenarioRun } from '../../model/facts/run/execution';
 import { executionLog } from '../../runtime/observation/execution-log';
 import { buildSequenceDiagrams, readTrace } from '../../model/sequence';
+import { emptyTraceBeforeRun } from '../../model/sequence/trace-file';
+import { linesOfFile } from '../../model/sequence/file-lines';
 import { writeRunFile } from '../../model/facts/run/run-file';
 import { serveReport, openInBrowser } from '../server/serve';
 import { recordWrittenRun } from '../../workspace/registry/written-run';
@@ -103,6 +105,7 @@ export default class ExecutionReportFormatter extends Formatter {
     this.translate = projectTranslator(options.cwd, process.env);
     useDeclaredSecretNames(options.cwd);
     this.settings = (options.parsedArgvOptions ?? {}) as ExecutionReportSettings;
+    emptyTraceBeforeRun(this.settings.trace, options.cwd, process.argv);
 
     attachExecutionReport();
     // A run file is what the summary is read from, under `run` as under the project's own command.
@@ -352,7 +355,7 @@ export default class ExecutionReportFormatter extends Formatter {
       return runs;
     }
 
-    const { spans } = readTrace(fs.readFileSync(resolved, 'utf8'));
+    const { spans } = readTrace(linesOfFile(resolved));
     const byTraceId = new Map(buildSequenceDiagrams(spans).map((diagram) => [diagram.traceId, diagram]));
 
     return runs.map((run) => {

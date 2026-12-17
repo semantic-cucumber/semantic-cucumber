@@ -58,6 +58,20 @@ export interface SequenceTraceLine {
 /** Why the instrumentation wrote no span: another OpenTelemetry SDK already holds the process. */
 export type SequenceNotStartedReason = 'sdk-already-started';
 
+/** What a service said of its instrumentation when it started. */
+export type SequenceStart = 'started' | SequenceNotStartedReason;
+
+/**
+ * The line a service writes when its instrumentation started. The trace is emptied before each run while the service
+ * may already be up: without it, a restart that succeeded could not replace a start another SDK refused.
+ */
+export interface SequenceStartedLine {
+  formatVersion: typeof SEQUENCE_FORMAT_VERSION;
+  started: true;
+  /** Which process started, for a trace several processes write to. */
+  pid: number;
+}
+
 /**
  * The line the instrumentation writes instead of spans when it could not start. Without it the report sees an empty
  * trace, and sends the reader to instrument a service that already is.
@@ -65,22 +79,34 @@ export type SequenceNotStartedReason = 'sdk-already-started';
 export interface SequenceNotStartedLine {
   formatVersion: typeof SEQUENCE_FORMAT_VERSION;
   notStarted: SequenceNotStartedReason;
+  pid: number;
 }
 
-export function sequenceNotStartedLine(reason: SequenceNotStartedReason): string {
-  const line: SequenceNotStartedLine = { formatVersion: SEQUENCE_FORMAT_VERSION, notStarted: reason };
+export function sequenceStartedLine(pid: number): string {
+  const line: SequenceStartedLine = { formatVersion: SEQUENCE_FORMAT_VERSION, started: true, pid };
   return `${JSON.stringify(line)}\n`;
 }
 
-export function sequenceNotStartedReasonOf(ndjson: string): SequenceNotStartedReason | undefined {
-  for (const line of ndjson.split('\n')) {
-    if (!line.includes('"notStarted"')) continue;
-    try {
-      const parsed = JSON.parse(line) as Partial<SequenceNotStartedLine>;
-      if (parsed.formatVersion === SEQUENCE_FORMAT_VERSION && parsed.notStarted === 'sdk-already-started') return parsed.notStarted;
-    } catch {
-      // A line cut short by the service's exit is no statement.
-    }
+export function sequenceNotStartedLine(reason: SequenceNotStartedReason, pid: number): string {
+  const line: SequenceNotStartedLine = { formatVersion: SEQUENCE_FORMAT_VERSION, notStarted: reason, pid };
+  return `${JSON.stringify(line)}\n`;
+}
+
+export function sequenceStartOf(line: string): SequenceStart | undefined {
+  if (!line.includes('"started"') && !line.includes('"notStarted"')) return undefined;
+  try {
+    const parsed = JSON.parse(line) as Partial<SequenceStartedLine & SequenceNotStartedLine>;
+    if (parsed.formatVersion !== SEQUENCE_FORMAT_VERSION) return undefined;
+    if (parsed.started === true) return 'started';
+    return parsed.notStarted === 'sdk-already-started' ? parsed.notStarted : undefined;
+  } catch {
+    // A line cut short by the service's exit is no statement.
+    return undefined;
   }
-  return undefined;
+}
+
+export function lastSequenceStartOf(lines: Iterable<string>): SequenceStart | undefined {
+  let last: SequenceStart | undefined;
+  for (const line of lines) last = sequenceStartOf(line) ?? last;
+  return last;
 }

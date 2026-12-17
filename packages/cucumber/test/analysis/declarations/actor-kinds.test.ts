@@ -190,6 +190,28 @@ describe('readActorRoles', () => {
     expect(readActorRoles([source]).has('customer')).toBe(false);
   });
 
+  it('reads the default role of an actor declared with the namespace form Actors.Human', () => {
+    const source = `
+      class Customer extends Actors.Human {
+        roles = ['support'];
+      }
+      initSemantics({ actors: { customer: Customer } });
+    `;
+
+    expect(readActorRoles([source]).get('customer')).toEqual(['support']);
+  });
+
+  it('reads the default role of a class that also implements an interface', () => {
+    const source = `
+      class Customer extends Actors.Human implements Auditable {
+        roles = ['support'];
+      }
+      initSemantics({ actors: { customer: Customer } });
+    `;
+
+    expect(readActorRoles([source]).get('customer')).toEqual(['support']);
+  });
+
   it('does not mistake a neighbouring field for the actor’s default', () => {
     const source = `
       const stub = { customerRoles: ['emailUnconfirmed'] };

@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Service catalog du banc back multi-ms (évol 084) : produits et prix, sur MongoDB.",
+  "description": "The catalog service of the demo-shop back end: products, prices and reviews, on MongoDB.",
   "scripts": {
     "start": "node src/main.ts",
     "ti": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config cucumber.mjs --exit",

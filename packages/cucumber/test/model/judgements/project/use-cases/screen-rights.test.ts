@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CheckResult } from '../../../../../src/model/check';
 import type { ScenarioRun } from '../../../../../src/model/facts/run/execution';
+import { actorSetting } from '../../../actor-setting';
 import { buildReportModel } from '../../../../../src/model/judgements/project/model';
 import type { ScenarioModel } from '../../../../../src/model/scenario-model';
 import { scenarioKey } from '../../../../../src/vocabulary/scenario-identity';
@@ -14,13 +15,9 @@ function scenario(over: Partial<ScenarioModel> & { readonly scenario: string; re
     actions: [],
     outcomes: [],
     entities: [],
-    facts: [],
-    roles: [],
-    rolesExplicit: false,
-    scope: [],
-    scopeExplicit: false,
-    scopeKind: null,
-    authentications: [],
+    actorSettings: [],
+    resourceScope: [],
+    resourceScopeExplicit: false,
     writes: [],
     dependencies: [],
     ...over,
@@ -80,7 +77,7 @@ describe('the rights of a use case of the screen', () => {
 
   it('puts a forbidden refusal down to the role only when the scenario set the roles on purpose', () => {
     const bare = scenario({ scenario: 'no role', line: 1, actors: ['customer'], actions: ['Cancel an order'], gherkin: refusing });
-    const withRoles = scenario({ scenario: 'reader', line: 2, actors: ['clerk'], actions: ['Cancel an order'], gherkin: refusing, roles: ['reader'], rolesExplicit: true });
+    const withRoles = scenario({ scenario: 'reader', line: 2, actors: ['clerk'], actions: ['Cancel an order'], gherkin: refusing, actorSettings: [actorSetting('clerk', { roles: ['reader'], rolesExplicit: true })] });
     const forbidden = { refusal: { kind: 'forbidden' as const } };
 
     const report = reportOf([bare, withRoles], [cancelOrder], [runOf(bare, forbidden), runOf(withRoles, forbidden)]);
@@ -93,7 +90,7 @@ describe('the rights of a use case of the screen', () => {
 
   it('stays allowed despite a refusal when another state of the same actor got through, and keeps the refusal beside the right', () => {
     const nominal = scenario({ scenario: 'cancels', line: 1, actors: ['customer'], actions: ['Cancel an order'] });
-    const refused = scenario({ scenario: 'shipped', line: 2, actors: ['customer'], actions: ['Cancel an order'], gherkin: refusing, facts: ['shipped'] });
+    const refused = scenario({ scenario: 'shipped', line: 2, actors: ['customer'], actions: ['Cancel an order'], gherkin: refusing, actorSettings: [actorSetting('customer', { facts: ['shipped'] })] });
 
     const report = reportOf([nominal, refused], [cancelOrder], [runOf(nominal), runOf(refused, { refusal: { kind: 'forbidden' } })]);
 
@@ -102,7 +99,7 @@ describe('the rights of a use case of the screen', () => {
 
   it('keeps beside an allowed right no refusal a scenario wrote and no run proved', () => {
     const nominal = scenario({ scenario: 'cancels', line: 1, actors: ['customer'], actions: ['Cancel an order'] });
-    const refused = scenario({ scenario: 'shipped', line: 2, actors: ['customer'], actions: ['Cancel an order'], gherkin: refusing, facts: ['shipped'] });
+    const refused = scenario({ scenario: 'shipped', line: 2, actors: ['customer'], actions: ['Cancel an order'], gherkin: refusing, actorSettings: [actorSetting('customer', { facts: ['shipped'] })] });
 
     const report = reportOf([nominal, refused], [cancelOrder], [runOf(nominal), runOf(refused, { status: 'failed' })]);
 
@@ -208,7 +205,7 @@ describe('the rights of a use case of the screen', () => {
 
   it('tells on the sheet what the cases of the use case prove: a refusal proven, a nominal play that failed', () => {
     const failed = scenario({ scenario: 'cancels', line: 1, actors: ['customer'], actions: ['Cancel an order'] });
-    const refused = scenario({ scenario: 'shipped', line: 2, actors: ['customer'], actions: ['Cancel an order'], gherkin: refusing, facts: ['shipped'] });
+    const refused = scenario({ scenario: 'shipped', line: 2, actors: ['customer'], actions: ['Cancel an order'], gherkin: refusing, actorSettings: [actorSetting('customer', { facts: ['shipped'] })] });
 
     const report = reportOf([failed, refused], [cancelOrder], [runOf(failed, { status: 'failed' }), runOf(refused, { refusal: { kind: 'forbidden' } })]);
     const covered = (kind: string) => entryOf(report, 'Cancel an order')?.uiCases?.find((entry) => entry.kind === kind)?.covered;

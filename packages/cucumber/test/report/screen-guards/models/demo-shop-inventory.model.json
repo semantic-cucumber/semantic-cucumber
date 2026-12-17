@@ -27,9 +27,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "200"
           ],
@@ -130,9 +130,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "403"
           ],
@@ -153,9 +153,9 @@
             "reserve"
           ],
           "rolesExplicit": true,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "204",
             "400"
@@ -182,9 +182,9 @@
             "reserve"
           ],
           "rolesExplicit": true,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "401"
           ],
@@ -214,10 +214,10 @@
           "roles": [
             "reserve"
           ],
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "rolesExplicit": true,
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             {
               "code": "204",
@@ -338,9 +338,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "403"
           ],
@@ -361,9 +361,9 @@
             "reserve"
           ],
           "rolesExplicit": true,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "200",
             "400",
@@ -397,9 +397,9 @@
             "reserve"
           ],
           "rolesExplicit": true,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "401"
           ],
@@ -429,10 +429,10 @@
           "roles": [
             "reserve"
           ],
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "rolesExplicit": true,
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             {
               "code": "200",
@@ -597,9 +597,9 @@
             "reserve"
           ],
           "rolesExplicit": true,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "403"
           ],
@@ -618,9 +618,9 @@
           "facts": [],
           "roles": [],
           "rolesExplicit": false,
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             "200",
             "404"
@@ -669,10 +669,10 @@
           "roles": [
             "reserve"
           ],
-          "scope": [],
+          "access": [],
+          "resourceScope": [],
           "rolesExplicit": true,
           "scopeExplicit": false,
-          "scopeKind": null,
           "outcomes": [
             {
               "code": "403",

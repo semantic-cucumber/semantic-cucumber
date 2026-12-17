@@ -27,9 +27,11 @@ export class SystemResolver {
 
   // Resolving the system is what groups two operations of the same third party under one line.
   systemOf(observes: string): string {
-    const resolved = this.operation(observes);
-    if (resolved !== undefined) return resolved.system;
-    return this.familyNamedBy(observes)?.system ?? this.wholeSystemOf(observes) ?? observes.split('.')[0] ?? observes;
+    return this.declaredSystemOf(observes) ?? observes.split('.')[0] ?? observes;
+  }
+
+  isDeclared(observes: string): boolean {
+    return this.declaredSystemOf(observes) !== undefined;
   }
 
   // Unresolved, the raw identifier is matched by the report on the operation name (its last segment).
@@ -49,6 +51,10 @@ export class SystemResolver {
 
   emits(system: string): boolean {
     return this.families.some((family) => family.system === system && family.outbound);
+  }
+
+  private declaredSystemOf(observes: string): string | undefined {
+    return this.operation(observes)?.system ?? this.familyNamedBy(observes)?.system ?? this.wholeSystemOf(observes);
   }
 
   // A system given whole (`Given.Fact(…, carrierApi, …)`) is named as declared, never by its variable.

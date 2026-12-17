@@ -57,7 +57,7 @@ function deltas(...values: unknown[]): EffectDependencies & { reads: () => numbe
   let reads = 0;
   return {
     effects: new EffectRegistry(),
-    observation: () => ({ delta: async () => values[Math.min(reads++, values.length - 1)] }) as never,
+    observation: () => ({ delta: async () => values[Math.min(reads++, values.length - 1)], noteEntriesRead: () => undefined }) as never,
     reads: () => reads,
   };
 }
@@ -1125,7 +1125,7 @@ describe('Then.SideEffect', () => {
 
     await expect(play('the following order has been created', dataTable([{ id: 'o-1' }]))).rejects.toThrow(
       "Step.Fact('the following order has been created') is played with a DataTable, but its definition has no callback to compare it. " +
-        'Write it: .changedIn(db:orders, (observed, { table }) => observed.should.contain(table))',
+        'Write it: .changedIn(db:orders, (observed, { table }) => observed.should.containExactly(table))',
     );
   });
 

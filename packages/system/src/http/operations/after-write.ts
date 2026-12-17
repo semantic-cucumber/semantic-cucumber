@@ -3,7 +3,7 @@ import { deepMerged, type DeepPartial } from '../deep-merge';
 import type { AfterWrite, ExternalApiDriver, RecordedRequest, StubDefinition } from '../external-api.driver';
 import { servedFileFrom, type ServedFileOptions } from '../served-file';
 import type { BodyConstraint, OperationDefinition } from './operation-types';
-import { baseResponse, bodyStubName, statusGiven, stubName } from './stubs';
+import { baseResponse, bodyStubName, placedAndNoted, statusGiven, stubName } from './stubs';
 import { checkedParams, formerParamsForm, secondAnswer } from './params-stubber';
 
 /** What the API does with a write: the next answer of the read, from the one it served and the write accepted. */
@@ -14,7 +14,7 @@ export interface FollowingRead {
   readonly name: string;
   readonly definition: OperationDefinition;
   readonly stubs: () => ExternalApiDriver;
-  readonly note: (status: number) => void;
+  readonly note: (status: number) => Promise<void>;
 }
 
 /** @internal — the write that brings the answer in. */
@@ -52,9 +52,11 @@ export class AfterWriteStubber<Params extends string, Response> {
   succeeds(...given: unknown[]): Promise<void> {
     if (given.length > 1) throw this.secondAnswer('succeeds');
     const [answer] = given;
-    this.read.note(200);
-    if (typeof answer === 'function') return this.place({ status: 200 }, answer as ReadRule<unknown>);
-    return this.place({ status: 200, body: answer === undefined ? baseResponse(this.read.definition) : answer });
+    const placing =
+      typeof answer === 'function'
+        ? this.place({ status: 200 }, answer as ReadRule<unknown>)
+        : this.place({ status: 200, body: answer === undefined ? baseResponse(this.read.definition) : answer });
+    return placedAndNoted(placing, () => this.read.note(200));
   }
 
   /**
@@ -71,16 +73,15 @@ export class AfterWriteStubber<Params extends string, Response> {
 
   succeedsWithFile(path: string, options?: ServedFileOptions): Promise<void>;
   succeedsWithFile(...given: unknown[]): Promise<void> {
-    if (typeof given[0] !== 'string') throw formerParamsForm(this.read.name, 'succeedsWithFile');
-    this.read.note(200);
-    return this.place({ status: 200, file: servedFileFrom(given[0], given[1] as ServedFileOptions | undefined) });
+    const [path, options] = given;
+    if (typeof path !== 'string') throw formerParamsForm(this.read.name, 'succeedsWithFile');
+    return placedAndNoted(this.place({ status: 200, file: servedFileFrom(path, options as ServedFileOptions | undefined) }), () => this.read.note(200));
   }
 
   failsWith(status: number, body?: unknown): Promise<void>;
   failsWith(...given: unknown[]): Promise<void> {
     const status = statusGiven(this.read.name, given[0]);
-    this.read.note(status);
-    return this.place({ status, body: given[1] });
+    return placedAndNoted(this.place({ status, body: given[1] }), () => this.read.note(status));
   }
 
   unavailable(): Promise<void>;

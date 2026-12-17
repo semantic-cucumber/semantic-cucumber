@@ -5,7 +5,7 @@ import { capitalizeFirst } from '../../support/text/capitalize-first';
 
 export type { HttpAccess };
 
-/** A use case triggered over HTTP, as `docs/reference.md` declares one: no actor in it, whoever performs it the application decides. */
+/** A use case triggered over HTTP, as the documentation declares one: no actor in it, whoever performs it the application decides. */
 export interface UseCaseSpec {
   readonly name: string;
   readonly description: string;
@@ -46,7 +46,7 @@ export interface OpenedPage {
   readonly route: string;
 }
 
-/** A use case played on the screen, as `docs/reference.md` declares one. */
+/** A use case played on the screen, as the documentation declares one. */
 export interface UiUseCaseSpec {
   readonly name: string;
   readonly description: string;

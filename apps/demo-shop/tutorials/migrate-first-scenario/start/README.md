@@ -46,12 +46,3 @@ npm install
 npm run test:integration
 npm run test:integration:semantic
 ```
-
-## Pre-release
-
-The `@semantic-cucumber/*` packages are not published on npm yet. Until they are, install the library from the package
-archives you were given, in place of the tutorial's command:
-
-```bash
-npm install --save-dev <archives>/semantic-cucumber-cucumber-*.tgz <archives>/semantic-cucumber-system-*.tgz
-```

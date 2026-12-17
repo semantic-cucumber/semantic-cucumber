@@ -7,6 +7,12 @@
 /** `\w` stops at the first non-ASCII character: a constant named `démarrer` was invisible, and a French corpus with it. */
 export const IDENT = String.raw`[\p{L}\p{N}_$]+`;
 
+/**
+ * A name may be qualified by its namespace (`Actors.Human`, `Systems.Mailbox`): the first segment alone yields the
+ * namespace, which no class bears.
+ */
+export const QUALIFIED_IDENT = String.raw`${IDENT}(?:\.${IDENT})?`;
+
 import { readConstantValues, splitTopLevel } from '../sources/constant-values';
 import type { ProjectSources } from '../sources/project-sources';
 import { blankComments, blankEveryComment, callArguments, lineAt, literalField, literalOf, objectEntries } from '../sources/source-text';

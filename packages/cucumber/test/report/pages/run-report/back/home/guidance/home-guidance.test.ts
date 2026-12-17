@@ -5,7 +5,7 @@ import type { HttpCoverage } from '../../../../../../../src/model/judgements/pro
 import type { Incompleteness } from '../../../../../../../src/model/judgements/project/migration/incomplete-scenarios';
 import type { SourcesReading } from '../../../../../../../src/report/pages/run-report/back/home/guidance/missing-sources';
 import type { CoverageScore } from '../../../../../../../src/model/judgements/project/synthesis';
-import type { UseCaseHoles } from '../../../../../../../src/report/pages/run-report/back/explorer/holes/use-case-holes';
+import type { UseCaseHoles } from '../../../../../../../src/model/judgements/project/migration/use-case-holes';
 import type { WayCoverage } from '../../../../../../../src/model/judgements/project/coverage/way-coverage';
 import { inEnglish } from '../in-english';
 

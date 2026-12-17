@@ -45,6 +45,28 @@ describe('the next step once a use case is declared', () => {
     expect(text).toContain("When.ActorPerforms('(the ){actor} does something very important with {shopId:string} and {id:string}',\n      ({ actor, shopId, id }) => actor.performs(cancelOrder, { shopId, id }));");
   });
 
+  it('says, for a restricted use case whose route names a resource, how to have its scope judged', () => {
+    const text = useCaseNextSteps({ ...CANCEL_ORDER, trigger: { ...CANCEL_ORDER.trigger, access: 'restricted' } as UseCaseAnswers['trigger'] }, translate);
+
+    expect(text).toContain(
+      [
+        '      ({ actor, id }) => actor.performs(cancelOrder, { id }));',
+        '  If the access depends on the scope of the targeted resource, write the placeholder that names it {x:resource} rather than {x:string}, place the resource in its scope with Given.ResourceInScope, and give the actor its scope with Given.ActorHasAccessToScope or scopes() on its class.',
+      ].join('\n'),
+    );
+  });
+
+  it('gives only the phrase for a restricted use case whose route names nothing', () => {
+    expect(useCaseNextSteps({ ...CANCEL_ORDER, name: 'pickOrder', trigger: { kind: 'http', route: 'POST /orders', access: 'restricted' } }, translate)).toBe(
+      [
+        '➜ Next step: play this use case in a scenario, with When.ActorPerforms',
+        '  in a steps file, rewriting the phrase with what the actor really does:',
+        "    When.ActorPerforms('(the ){actor} does something very important',",
+        '      ({ actor }) => actor.performs(pickOrder));',
+      ].join('\n'),
+    );
+  });
+
   it('says to deliver its event with When.EventReceived, for a use case an event triggers', () => {
     const text = useCaseNextSteps({ description: 'Reorder the missing stock', name: 'reorderStock', domain: 'catalog', trigger: { kind: 'event', event: 'stockShortage' } }, translate);
 
@@ -97,6 +119,18 @@ describe('the next step once a use case of the screen is declared', () => {
       [
         '➜ Next step: play this use case in a scenario, with When.ActorPerforms',
         '  in steps/ordering.steps.ts, rewriting the phrase with what the actor really does:',
+        "    When.ActorPerforms('(the ){actor} does something very important with {orderId:string}',",
+        '      ({ actor, orderId }) => actor.performs(cancelOrder, { orderId }));',
+        '  then write its gestures after the open of OrderPage, in semantics/domains/ordering/use-cases.ts.',
+      ].join('\n'),
+    );
+  });
+
+  it('gives no advice on scopes for a restricted use case of the screen', () => {
+    expect(useCaseNextSteps({ ...CANCEL_ON_SCREEN, trigger: { ...CANCEL_ON_SCREEN.trigger, access: 'restricted' } as UseCaseAnswers['trigger'] }, translate, { useCasesFile: 'semantics/domains/ordering/use-cases.ts' })).toBe(
+      [
+        '➜ Next step: play this use case in a scenario, with When.ActorPerforms',
+        '  in a steps file, rewriting the phrase with what the actor really does:',
         "    When.ActorPerforms('(the ){actor} does something very important with {orderId:string}',",
         '      ({ actor, orderId }) => actor.performs(cancelOrder, { orderId }));',
         '  then write its gestures after the open of OrderPage, in semantics/domains/ordering/use-cases.ts.',

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { scenarioKey } from '../../../../src/vocabulary/scenario-identity';
 import type { ScenarioModel } from '../../../../src/model/scenario-model';
+import { actorSetting } from '../../actor-setting';
 import { buildScenarios } from '../../../../src/model/facts/project/scenarios';
 
 function model(over: Partial<ScenarioModel> & Pick<ScenarioModel, 'feature' | 'scenario' | 'line'>): ScenarioModel {
@@ -9,13 +10,9 @@ function model(over: Partial<ScenarioModel> & Pick<ScenarioModel, 'feature' | 's
     actions: [],
     outcomes: [],
     entities: [],
-    facts: [],
-    roles: [],
-    rolesExplicit: false,
-    scope: [],
-    scopeExplicit: false,
-    scopeKind: null,
-    authentications: [],
+    actorSettings: [],
+    resourceScope: [],
+    resourceScopeExplicit: false,
     writes: [],
     dependencies: [],
     ...over,
@@ -37,6 +34,32 @@ describe('buildScenarios', () => {
       domain: 'shipping',
       actions: ['Faire X'],
     });
+  });
+
+  it('keeps, by actor, the roles a scenario set on purpose, and leaves out an actor under their default roles', () => {
+    const [entry] = buildScenarios(
+      [
+        model({
+          feature: 'stock/restock.feature',
+          scenario: 'The warehouse restocks beside a service',
+          line: 4,
+          actors: ['internal service', 'warehouse operator'],
+          actorSettings: [actorSetting('internal service', { roles: ['reserve'], rolesExplicit: true }), actorSetting('warehouse operator', { roles: ['restock'] })],
+        }),
+      ],
+      domainOf,
+    );
+
+    expect(entry?.rolesByActor).toEqual({ 'internal service': ['reserve'] });
+  });
+
+  it('names no role for a scenario whose actors all keep their default roles', () => {
+    const [entry] = buildScenarios(
+      [model({ feature: 'stock/restock.feature', scenario: 'The warehouse restocks', line: 4, actors: ['warehouse operator'], actorSettings: [actorSetting('warehouse operator', { roles: ['restock'] })] })],
+      domainOf,
+    );
+
+    expect(entry).not.toHaveProperty('rolesByActor');
   });
 
   it('says the trigger it plays of each use case several routes serve, and the way of doing that plays it', () => {

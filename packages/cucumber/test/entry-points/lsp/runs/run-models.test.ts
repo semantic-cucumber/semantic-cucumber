@@ -27,8 +27,8 @@ describe('a run model, as an editor reads it', () => {
     const act = (text: string, line: number) => ({ text, role: 'action', semantic: true, line, operation: 'ActorPerforms' });
     const twoActs = {
       feature: 'features/a.feature', scenario: 'Two', line: 3, key: 'features/a.feature:3|Two',
-      actors: ['customer'], actions: ['Cancel an order', 'Read an order'], outcomes: [], entities: [], facts: [], roles: [], rolesExplicit: false,
-      scope: [], scopeExplicit: false, scopeKind: null, authentications: [], writes: [], dependencies: [],
+      actors: ['customer'], actions: ['Cancel an order', 'Read an order'], outcomes: [], entities: [],
+      actorSettings: [], resourceScope: [], resourceScopeExplicit: false, writes: [], dependencies: [],
       gherkin: [act('the customer cancels the order', 5), act('the customer reads the order', 6)],
     };
     const analysis = { models: [twoActs], actions: [], events: [], featureFiles: 1, stepFiles: 1, editor: {} } as unknown as CheckResult;

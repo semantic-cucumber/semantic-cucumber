@@ -17,6 +17,7 @@ import { freeze, startedModel, type ModelInProgress } from './scenario-building/
 import { recordObservations, recordStubbedDependencies } from './scenario-building/observation-recording';
 import { OPERATION_RECORDERS, recordPlayedAction, type CorpusNames, type SemanticReading } from './scenario-building/operation-recorders';
 import { SystemResolver } from './scenario-building/system-resolver';
+import { countedMocksOf, mocks } from './scenario-building/unresolved-mocks';
 import type { StartedBy } from './scenario-start';
 import type { StepPattern } from '../vocabulary/steps/step-pattern';
 
@@ -46,20 +47,12 @@ export interface ScenarioModel {
   readonly triggerRefusal?: TriggerRefusal;
   readonly outcomes: readonly string[];
   readonly entities: readonly string[];
-  /** Business preconditions set by `Given.ActorHasProperty`: a named context, never a reason for a refusal. */
-  readonly facts: readonly string[];
-  /** Set by `Given.ActorHasRoles`, otherwise the actor's default roles. Sorted, never interpreted. */
-  readonly roles: readonly string[];
-  /** Tells a 403 caused by a role set on purpose from a business 403 under the nominal role. */
-  readonly rolesExplicit: boolean;
-  /** Empty when no scope restriction is declared. */
-  readonly scope: readonly string[];
-  /** `access`: the actor's perimeter; `ownership`: the resource's owner. It gives the scope label its meaning. */
-  readonly scopeKind: 'access' | 'ownership' | null;
-  /** A 403 under an explicit scope that never succeeds is a scope refusal. */
-  readonly scopeExplicit: boolean;
-  /** Kept apart from `roles`: authentication belongs to the request (401), a role to the actor (403). */
-  readonly authentications: readonly string[];
+  /** What the scenario sets for each of its actors, one entry per actor type. */
+  readonly actorSettings: readonly ActorSetting[];
+  /** The scope `Given.ResourceInScope` places the resources in, whoever acts. */
+  readonly resourceScope: readonly string[];
+  /** Set by any `Given.ResourceInScope`, even one whose scope is a placeholder that shows no label. */
+  readonly resourceScopeExplicit: boolean;
   /** Commands and emissions towards third parties, resolved statically from the identifiers the analysis caught. */
   readonly writes: readonly OutboundEffect[];
   /** Internal state writes (database, cache) the scenario asserts. */
@@ -84,6 +77,44 @@ export interface ScenarioModel {
   readonly steps?: number;
   /** The scenario's steps as written, each flagged semantic (matched a definition) or not. */
   readonly gherkin?: readonly GherkinStep[];
+}
+
+/** The roles, the scope, the business facts and the authentication state a scenario gives one actor type. */
+export interface ActorSetting {
+  readonly actor: string;
+  /** Set by `Given.ActorHasRoles`, otherwise the actor's default roles. Sorted, never interpreted. */
+  readonly roles: readonly string[];
+  /** Tells a 403 caused by a role set on purpose from a business 403 under the nominal role. */
+  readonly rolesExplicit: boolean;
+  /** The scopes `Given.ActorHasAccessToScope` grants the actor. */
+  readonly access: readonly string[];
+  /** Business preconditions set by `Given.ActorHasProperty`: a named context, never a reason for a refusal. */
+  readonly facts: readonly string[];
+  /** Kept apart from the roles: authentication belongs to the request (401), a role to the actor (403). */
+  readonly authentications: readonly string[];
+}
+
+/** The context an actor acts in: their own setting, and the scope the resources sit in. */
+export interface ActorContext extends Omit<ActorSetting, 'actor'> {
+  /** Kept apart from `access`: the actor's perimeter and the place of a resource read as different labels. */
+  readonly resourceScope: readonly string[];
+  /** A 403 under an explicit scope that never succeeds is a scope refusal. */
+  readonly scopeExplicit: boolean;
+}
+
+const NOTHING_SET: Omit<ActorSetting, 'actor'> = { roles: [], rolesExplicit: false, access: [], facts: [], authentications: [] };
+
+export function actorContextOf(model: Pick<ScenarioModel, 'actorSettings' | 'resourceScope' | 'resourceScopeExplicit'>, actor: string): ActorContext {
+  const setting: Omit<ActorSetting, 'actor'> = model.actorSettings.find((candidate) => candidate.actor === actor) ?? NOTHING_SET;
+  return {
+    roles: setting.roles,
+    rolesExplicit: setting.rolesExplicit,
+    access: setting.access,
+    facts: setting.facts,
+    authentications: setting.authentications,
+    resourceScope: model.resourceScope,
+    scopeExplicit: setting.access.length > 0 || model.resourceScopeExplicit,
+  };
 }
 
 /** A step as written in the .feature, with its narrative role and whether it carries meaning. */
@@ -276,14 +307,15 @@ interface MatchedStep {
   readonly dependencies: StepDeclaration['deps'];
 }
 
-function matchedStep(occurrence: StepOccurrence, { declarations, semantic, matcher, legacyScenarios }: CorpusReading): MatchedStep {
+function matchedStep(occurrence: StepOccurrence, { declarations, semantic, matcher, legacyScenarios, resolver }: CorpusReading): MatchedStep {
   // A plain definition may mock dependencies too, hence a search apart from the semantic one.
-  const withDeps = declarations.find((candidate) => candidate.deps !== undefined && matcher.matches(occurrence.text, candidate.pattern));
+  const withDeps = declarations.filter(mocks).find((candidate) => matcher.matches(occurrence.text, candidate.pattern));
   const declaration = semantic.find((candidate) => matcher.matches(occurrence.text, candidate.pattern));
   // In a scenario that keeps a plain step, the former body plays, and it carries no meaning.
   const legacy = legacyScenarios.has(occurrence.key) ? declaration?.legacy : undefined;
   const played = declaration !== undefined && legacy === undefined && isExpression(declaration) ? declaration : undefined;
-  return { declaration, semantic: played, legacy, dependencies: legacy === undefined ? withDeps?.deps : legacy.deps };
+  const dependencies = legacy?.deps ?? (withDeps && countedMocksOf(withDeps, resolver));
+  return { declaration, semantic: played, legacy, dependencies };
 }
 
 type SemanticDeclaration = StepDeclaration & { readonly pattern: Exclude<StepPattern, RegExp> };

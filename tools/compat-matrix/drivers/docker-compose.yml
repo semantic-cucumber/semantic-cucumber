@@ -1,5 +1,5 @@
-# The engines the driver cells check the installed library against (050). Ports shifted from the bench's,
-# so that both can run; nothing bind-mounted, Docker Desktop being denied ~/Documents at times.
+# The engines the driver cells check the installed library against. Ports shifted from the bench's,
+# so that both can run; nothing bind-mounted, so the matrix runs even where Docker cannot read the working folder.
 name: semantic-cucumber-compat
 
 x-healthcheck-timing: &healthcheck-timing

@@ -31,5 +31,4 @@ service's output, and the report says it in place of the sequences. Until the tw
 the tests with the service's own SDK not started — not through `OTEL_SDK_DISABLED`, which turns off this
 one too.
 
-Documentation, installed with `@semantic-cucumber/cucumber`:
-`node_modules/@semantic-cucumber/cucumber/docs/reference.md` (§19).
+Documentation: [sequence diagrams](https://semantic-cucumber.dev/docs/run/sequence-diagrams).

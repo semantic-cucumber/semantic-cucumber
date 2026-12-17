@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Service shipping du banc back multi-ms (évol 084) : expéditions, transporteur, suivi.",
+  "description": "The shipping service of the demo-shop back end: shipments, carrier, tracking.",
   "scripts": {
     "start": "node src/main.ts",
     "ti": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config cucumber.mjs --exit",

@@ -13,7 +13,6 @@ function played(key: string, over: Partial<ScenarioModel> = {}): ScenarioModel {
     actions: ['Cancel an order'],
     dependencies: [],
     writes: [],
-    facts: [],
     gherkin: [],
     ...over,
   } as unknown as ScenarioModel;

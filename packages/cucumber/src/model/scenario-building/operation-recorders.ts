@@ -2,10 +2,10 @@ import type { ActionDeclaration } from '../../analysis/declarations/actions';
 import type { StepDeclaration } from '../../analysis/declarations/step-declarations';
 import type { StepOccurrence } from '../../analysis/sources/feature-corpus';
 import type { phraseSlots } from '../../analysis/phrases/matcher';
-import type { SemanticFacts, SemanticOperation } from '../../vocabulary/steps/convention';
+import { composeAction, type SemanticFacts, type SemanticOperation } from '../../vocabulary/steps/convention';
 import { resolveEventUseCase } from '../events/event-use-case';
 import { triggerChoicesOf } from '../triggers/trigger-choice';
-import { absorb, type ModelInProgress } from './model-in-progress';
+import { absorb, designatedActorOf, type ModelInProgress } from './model-in-progress';
 import { derivedLabel, shownScopeLabel } from './step-labels';
 
 /** The label corpora gave `AuthenticatedBy('…', 'no credentials')`, so that a 401 case keeps its name when migrated. */
@@ -35,23 +35,19 @@ export const OPERATION_RECORDERS: Partial<Record<SemanticOperation, OperationRec
   HttpStatus: recordHttpStatus,
   EventReceived: recordEventReceived,
   ActorHasRoles: recordRoles,
-  ActorHasAccessToScope: recordScope,
-  ResourceInScope: recordScope,
+  ActorHasAccessToScope: recordAccess,
+  ResourceInScope: recordResourceScope,
   ActorProperty: recordActorProperty,
-  ActorSignedOut: (model) => {
-    model.authentications.add(SIGNED_OUT);
-  },
-  ActorHasInvalidCredentials: (model, { declaration }) => {
-    model.authentications.add(declaration.authLabel ?? derivedLabel(declaration.pattern));
-  },
+  ActorSignedOut: (model, { facts }) => recordAuthentication(model, facts, SIGNED_OUT),
+  ActorHasInvalidCredentials: (model, { declaration, facts }) => recordAuthentication(model, facts, declaration.authLabel ?? derivedLabel(declaration.pattern)),
 };
 
 /** The actor and the action a step plays, and the trigger it chooses of a use case several endpoints serve. */
 export function recordPlayedAction(model: ModelInProgress, { declaration, occurrence, slots, values, facts }: SemanticReading, names: CorpusNames): void {
-  // A named action's description replaces verb and path: « Book a shipment », not « POST /v1/… ».
   const namedAction = declaration.performs === undefined ? undefined : names.actionByName.get(declaration.performs);
-  const played = declaration.role === 'outcome' ? { ...facts, verb: undefined, action: undefined } : facts;
-  absorb(model, namedAction === undefined ? played : { ...played, verb: undefined, action: namedAction.description });
+  // A use case's description is a name, not a route: normalised, « Open the B2B webform » would read « :id ».
+  const action = namedAction?.description ?? (declaration.role === 'outcome' ? undefined : composeAction(facts));
+  absorb(model, facts, action);
   if (namedAction?.triggers === undefined) return;
   const valueOf = (placeholder: string): string | undefined => values[slots.findIndex((slot) => slot.name === placeholder)];
   const { choices, refusal } = triggerChoicesOf(namedAction, declaration, valueOf, occurrence.line);
@@ -80,22 +76,36 @@ function recordEventReceived(model: ModelInProgress, { declaration, occurrence }
 
 function recordRoles(model: ModelInProgress, { declaration, facts }: SemanticReading): void {
   if (declaration.roleLabels === undefined) return;
+  const actor = designatedActorOf(facts);
+  if (actor === undefined) return;
   // Replaced, as the run replaces them: a scenario withdrawing the Background's roles is refused without them.
-  model.rolesByActor.set(facts.actorName ?? facts.actor ?? '', declaration.roleLabels);
-  model.rolesExplicit = true;
+  model.rolesByActor.set(actor, declaration.roleLabels);
 }
 
-// The scope, declared from both sides: granted to the actor, or holding the resource. A
-// variable scope shows as its phrase, never its value: a branch gathers scenarios of different values.
-function recordScope(model: ModelInProgress, { declaration }: SemanticReading): void {
-  model.scopeExplicit = true;
+function recordAccess(model: ModelInProgress, { declaration, facts }: SemanticReading): void {
+  const actor = designatedActorOf(facts);
   const label = shownScopeLabel(declaration);
-  if (label === undefined) return;
-  model.declaredScope.add(label);
-  model.scopeKind = declaration.operation === 'ActorHasAccessToScope' ? 'access' : 'ownership';
+  if (actor === undefined || label === undefined) return;
+  addActorLabel(model.accessByActor, actor, label);
 }
 
-function recordActorProperty(model: ModelInProgress, { declaration }: SemanticReading, { factByRef }: CorpusNames): void {
+function recordResourceScope(model: ModelInProgress, { declaration }: SemanticReading): void {
+  model.resourceScopeExplicit = true;
+  const label = shownScopeLabel(declaration);
+  if (label !== undefined) model.resourceScope.add(label);
+}
+
+function recordActorProperty(model: ModelInProgress, { declaration, facts }: SemanticReading, { factByRef }: CorpusNames): void {
+  const actor = designatedActorOf(facts);
   const label = declaration.propertyName ?? (declaration.propertyRef === undefined ? undefined : factByRef.get(declaration.propertyRef));
-  if (label !== undefined) model.facts.add(label);
+  if (actor !== undefined && label !== undefined) addActorLabel(model.factsByActor, actor, label);
+}
+
+function recordAuthentication(model: ModelInProgress, facts: SemanticFacts, label: string): void {
+  const actor = designatedActorOf(facts);
+  if (actor !== undefined) addActorLabel(model.authenticationsByActor, actor, label);
+}
+
+function addActorLabel(labelsByActor: Map<string, Set<string>>, actor: string, label: string): void {
+  labelsByActor.set(actor, (labelsByActor.get(actor) ?? new Set()).add(label));
 }

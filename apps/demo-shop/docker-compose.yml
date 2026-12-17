@@ -1,6 +1,6 @@
-# The multi-ms bench (docs/evolutions/034, 084): the shop's services and the smallest real
-# infra that exercises the lib's back drivers. Host ports are shifted from the
-# usual ones so the bench can run beside another corpus stack.
+# The demo-shop back end: the shop's services and the smallest real infra that
+# exercises the lib's back drivers. Host ports are shifted from the usual ones so
+# the stack can run beside another one.
 #
 # Integration-test topology: each service is tested alone. Every peer it calls
 # over HTTP is the `partners` WireMock (catalog, inventory and payments for orders, the mail provider
@@ -8,7 +8,7 @@
 # publishes to — otherwise it would also react to the events the inventory suite
 # makes inventory emit. Wiring the real peers together is the later e2e topology.
 #
-# One profile per engine (047): `mysql` and `kafka` by default (.env); `postgres`
+# One profile per engine: `mysql` and `kafka` by default (.env); `postgres`
 # with SHOP_DATABASE_URL pointing at it, `rabbitmq` with SHOP_BROKER_URL. The services
 # pick their adapters by the scheme of those URLs; the same images run on all of them.
 # A suite starts only its service (`up … <service>`), so it needs only its engines.

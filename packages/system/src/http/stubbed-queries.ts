@@ -7,9 +7,30 @@ import type { Observable } from '../core/system';
  */
 const stubbed = new Set<Observable<unknown, unknown>>();
 const stubbedCommandsSet = new Set<Observable<unknown, unknown>>();
+const stubMarks = new Map<Observable<unknown, unknown>, Promise<unknown>>();
 
-export function noteStubbedQuery(query: Observable<unknown, unknown>): void {
+// Marked as its first stub is set up, not at the next step: a Given that sets up a stub and then makes the call
+// it answers would otherwise call it before the mark, and the stub be named never called.
+function markOnce(operation: Observable<unknown, unknown>): Promise<void> {
+  const known = stubMarks.get(operation);
+  if (known !== undefined) return known.then(() => undefined);
+  const mark = operation.mark();
+  stubMarks.set(operation, mark);
+  // A read of the journal that failed is not kept: the next stub of the operation marks it again.
+  mark.catch(() => {
+    if (stubMarks.get(operation) === mark) stubMarks.delete(operation);
+  });
+  return mark.then(() => undefined);
+}
+
+/** Where the journal of the operation stood when the scenario first stubbed it. */
+export async function stubMarkOf<Mark>(operation: Observable<Mark, unknown>): Promise<Mark | undefined> {
+  return (await stubMarks.get(operation as Observable<unknown, unknown>)) as Mark | undefined;
+}
+
+export function noteStubbedQuery(query: Observable<unknown, unknown>): Promise<void> {
   stubbed.add(query);
+  return markOnce(query);
 }
 
 export function stubbedQueries(): readonly Observable<unknown, unknown>[] {
@@ -20,8 +41,9 @@ export function stubbedQueries(): readonly Observable<unknown, unknown>[] {
  * Signals a command just stubbed. Not an input — the application sends it, it does not
  * read it — but a stub the act may never call, which the scenario would then believe in for nothing.
  */
-export function noteStubbedCommand(command: Observable<unknown, unknown>): void {
+export function noteStubbedCommand(command: Observable<unknown, unknown>): Promise<void> {
   stubbedCommandsSet.add(command);
+  return markOnce(command);
 }
 
 /** The commands stubbed this scenario, watched only to tell one the act never called. */
@@ -58,6 +80,7 @@ export function assertAwaitedWritesStubbed(): void {
 export function forgetStubbedQueries(): void {
   stubbed.clear();
   stubbedCommandsSet.clear();
+  stubMarks.clear();
   outages.length = 0;
   awaitedWrites.length = 0;
 }
@@ -79,7 +102,12 @@ const outages: OutageStub[] = [];
  * Signals an operation put down, alone or with its whole system (d27). Kept apart from the stubs the act must call: a
  * failure the act never meets is a test that proves nothing, not a stub to remove, and the run must tell which it met.
  */
-export function noteOutageStub(outage: OutageStub): void {
+export function noteOutageStub(outage: OutageStub): Promise<void> {
+  keepOutage(outage);
+  return markOnce(outage.operation);
+}
+
+function keepOutage(outage: OutageStub): void {
   const ofTheOperation = outages.filter((noted) => noted.operation === outage.operation);
   if (outage.whole) {
     for (const noted of ofTheOperation) outages.splice(outages.indexOf(noted), 1);

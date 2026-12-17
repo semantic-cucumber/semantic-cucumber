@@ -59,7 +59,7 @@ describe('the environment of a run, from up to down', () => {
     answers: async (url) => answering.has(url),
   };
 
-  const lifecycleOf = (env: RunEnv, plan: EnvironmentPlan = START) => {
+  const lifecycleOf = (env: RunEnv, plan: EnvironmentPlan = START, sequenceTrace: string | undefined = undefined) => {
     const host = fakeHost({ cwd: reports });
     const context = {
       options: new RunOptions(readCheckedCommandLine([], RUN_SPECIFICATION)),
@@ -76,6 +76,7 @@ describe('the environment of a run, from up to down', () => {
       runVariables: {},
       fresh: false,
       reuse: false,
+      sequenceTrace,
     };
     return EnvironmentLifecycle.planned(facts, plan, context, LiveEvents.of(host), {
       commands,
@@ -91,6 +92,26 @@ describe('the environment of a run, from up to down', () => {
     await lifecycle.raise();
 
     expect(journal).toEqual(['run compose up', 'start npm start', 'await http://app/health']);
+  });
+
+  it('deletes the trace before starting the environment', async () => {
+    const trace = path.join(reports, 'sequence.ndjson');
+    fs.writeFileSync(trace, '{"formatVersion":1,"started":true,"pid":7}\n');
+    const lifecycle = lifecycleOf({ up: 'compose up' }, START, trace);
+
+    await lifecycle.raise();
+
+    expect(fs.existsSync(trace)).toBe(false);
+  });
+
+  it('keeps the trace of a service the project started itself, the run starting nothing', async () => {
+    const trace = path.join(reports, 'sequence.ndjson');
+    fs.writeFileSync(trace, '{"formatVersion":1,"started":true,"pid":7}\n');
+    const lifecycle = lifecycleOf({}, START, trace);
+
+    await lifecycle.raise();
+
+    expect(fs.readFileSync(trace, 'utf8')).toBe('{"formatVersion":1,"started":true,"pid":7}\n');
   });
 
   it('stops the background command, then runs down, when the run is over', async () => {

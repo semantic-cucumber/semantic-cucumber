@@ -1,4 +1,4 @@
-import { sequenceNotStartedReasonOf } from '@semantic-cucumber/sequence-format';
+import { lastSequenceStartOf } from '@semantic-cucumber/sequence-format';
 import { LOADED_MARK, copiesOf, loadedFiles } from './probe';
 
 /** The line drivers.check.ts writes: each engine, its passed cases and its failures. */
@@ -131,7 +131,7 @@ function scenarioRunsOf(model: string): [string, ScenarioExecution][] {
  */
 export function sequenceVerdict(model: string, trace = ''): StepVerdict {
   // Said by the instrumentation itself: the sequences are missing for a cause it named, not for one to guess.
-  if (sequenceNotStartedReasonOf(trace) === 'sdk-already-started') return failed('sequence', 'the instrumentation did not start: another OpenTelemetry SDK holds the service');
+  if (lastSequenceStartOf(trace.split('\n')) === 'sdk-already-started') return failed('sequence', 'the instrumentation did not start: another OpenTelemetry SDK holds the service');
   if (model === '') return failed('sequence', 'the run wrote no model');
   const scenarios = scenarioRunsOf(model);
   if (scenarios.length !== EXPECTED_SCENARIOS) return failed('sequence', `${scenarios.length} scenarios in the model instead of ${EXPECTED_SCENARIOS}`);

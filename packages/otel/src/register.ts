@@ -5,7 +5,7 @@ import { ProxyTracerProvider, trace } from '@opentelemetry/api';
 import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentations-node';
 import { NodeSDK } from '@opentelemetry/sdk-node';
 import { SimpleSpanProcessor } from '@opentelemetry/sdk-trace-base';
-import { sequenceNotStartedLine } from '@semantic-cucumber/sequence-format';
+import { sequenceNotStartedLine, sequenceStartedLine } from '@semantic-cucumber/sequence-format';
 import { FileExporter } from './file-exporter';
 import { KafkaConsumerInstrumentation } from './kafka-consumer';
 import { KafkaProducerInstrumentation } from './kafka-producer';
@@ -68,8 +68,9 @@ if (!globalHost[MOUNTED]) {
       console.warn(
         '[semantic-cucumber/otel] An OpenTelemetry SDK is already started in this process, and OpenTelemetry takes one per process: no sequence trace will be written. See the README of @semantic-cucumber/otel.',
       );
-      appendFileSync(traceFilePath, sequenceNotStartedLine('sdk-already-started'));
+      appendFileSync(traceFilePath, sequenceNotStartedLine('sdk-already-started', process.pid));
     },
+    onStarted: (traceFilePath) => appendFileSync(traceFilePath, sequenceStartedLine(process.pid)),
     onMissingTraceFile: () => {
       // No target file: mount nothing and say so, rather than run empty.
       console.warn(

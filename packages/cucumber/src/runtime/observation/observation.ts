@@ -2,13 +2,15 @@ import { type Observable, type OutageStub } from '@semantic-cucumber/system';
 import { OpenedPageScreen } from '../fact-checks/opened-page-screen';
 import { isKeptByTheBrowser } from '../fact-checks/kept-by-the-browser';
 import { movedLeavesBesides } from '../fact-checks/neighbour-facets';
-import { descendantsOf, hasMoved, isChannelNotObserved, isComposite, outageStubs, readsWatchedSource, sourceOf, stubbedCommands, stubbedQueries } from '@semantic-cucumber/system/internal';
+import { descendantsOf, hasMoved, isComposite, outageStubs, stubbedCommands, stubbedQueries, stubMarkOf } from '@semantic-cucumber/system/internal';
 import type { ReceivedMessage } from '../systems/event-transport';
 import type { WatchCost } from './watch-cost';
 import type { OutageMet } from '../../model/facts/run/observed-run';
 import { fingerprintOf, holeDeltaOf, SentinelFingerprints } from './sentinel-fingerprints';
-
-const NOT_OBSERVED = Symbol('not observed');
+import type { EntriesRead } from '../fact-checks/entries-read';
+import { PhraseReadings } from './reading/phrase-readings';
+import { unreadMovements } from './reading/unread-movements';
+import { isSliceOf, withoutSlicesOfReportedTables } from './touches/whole-tables';
 
 interface FollowedOutage {
   readonly operation: AnyObservable;
@@ -44,7 +46,7 @@ export class ScenarioObservation {
   private watched: readonly AnyObservable[] = [];
   private marks = new Map<AnyObservable, unknown>();
   readonly openedPage = new OpenedPageScreen();
-  private consulted = new Set<AnyObservable>();
+  private readonly readings = new PhraseReadings();
   private movements: Movement[] = [];
 
   /**
@@ -52,6 +54,9 @@ export class ScenarioObservation {
    * per group: the report speaks of the whole scenario.
    */
   private served = new Map<AnyObservable, unknown>();
+
+  /** Apart from `served`: a delta read in part has still moved, and is no absence asserted. */
+  private readonly shownAsChecked = new Map<AnyObservable, unknown>();
 
   /** Told of every read, with what it returned — how the replay learns what a step looked at. */
   private readonly readListeners: ((system: AnyObservable, result: unknown) => void)[] = [];
@@ -87,9 +92,8 @@ export class ScenarioObservation {
   private consumedDeltas = new Map<AnyObservable, unknown>();
   /** Stubbed commands, marked and re-read like the queries: to tell one never called, and keep its answer. */
   private stubbedCommands = new Set<AnyObservable>();
-  /** Each stubbed query marked at the step after the one that stubbed it, to see a `Given` read it. */
-  private stubMarks = new Map<AnyObservable, unknown>();
   private calledBeforeAct = new Set<AnyObservable>();
+  private uncalledReread = false;
   /** Stubs whose re-read failed: whether the act called them is unknown, so they are not named uncalled. */
   private unreadable = new Set<AnyObservable>();
   /**
@@ -97,15 +101,6 @@ export class ScenarioObservation {
    * named uncalled one by one: the act calls only what it needs of a system down.
    */
   private outages: FollowedOutage[] = [];
-
-  /**
-   * Every name a phrase consulted this scenario — the table AND its facets.
-   *
-   * A sentinel is a table (`db:shipping.shipment`), a phrase asserts a facet
-   * (`db:shipping.shipment.created`). Kept for the whole scenario so a facet
-   * asserted in any arc covers its table's write; `consulted` is cleared per group.
-   */
-  private consultedNames = new Set<string>();
 
   /**
    * Read at each `AfterStep`, before the project's `After` hooks: Cucumber runs `After` hooks in reverse, so a project
@@ -167,7 +162,7 @@ export class ScenarioObservation {
 
   /** A read the phrase does by itself (`.holdsIn` on a system): no delta; a state read as it stands counts as checked. */
   noteRead(system: AnyObservable, result?: unknown, checked = false): void {
-    if (checked) this.consult(system);
+    if (checked) this.readings.consult(system);
     for (const listener of this.readListeners) listener(system, result);
   }
 
@@ -187,14 +182,20 @@ export class ScenarioObservation {
    * wait in a loop. The mark does not move, so asking again measures from the same point and waiting makes sense.
    */
   async delta<D>(system: AnyObservable): Promise<D> {
-    this.consult(system);
+    this.readings.consult(system);
 
     const result = await this.measureConsulted(system);
     // Rewritten on each re-read (a waiting `Then` asks again): the last one seen holds.
     this.served.set(system, result);
+    this.shownAsChecked.delete(system);
     for (const listener of this.readListeners) listener(system, result);
 
     return result as D;
+  }
+
+  noteEntriesRead(system: AnyObservable, delivered: unknown, read: EntriesRead): void {
+    this.readings.noteEntries(system, delivered, read);
+    if (this.served.has(system)) this.shownAsChecked.set(system, this.readings.readOf(system, delivered));
   }
 
   /**
@@ -220,22 +221,6 @@ export class ScenarioObservation {
     return this.partOf(owner, system.name);
   }
 
-  /**
-   * Consults the descendants too: otherwise a `Then` asserting the whole (« inventory is never called ») would leave each
-   * leaf reported one by one, for an effect the phrase had just measured.
-   */
-  private consult(system: AnyObservable): void {
-    this.consulted.add(system);
-    this.consultedNames.add(system.name);
-    for (const descendant of descendantsOf(system)) {
-      this.consulted.add(descendant);
-      this.consultedNames.add(descendant.name);
-    }
-    // A derived slice is its source decoded: reading it measures the source.
-    const source = sourceOf(system);
-    if (source !== undefined) this.consult(source);
-  }
-
   private async partOf(owner: AnyObservable, name: string): Promise<unknown> {
     if (!this.marks.has(owner)) {
       const grandParent = this.owner.get(owner);
@@ -254,7 +239,7 @@ export class ScenarioObservation {
     this.movements.push(...(await this.measure()));
     this.openGroup = [];
     this.marks.clear();
-    this.consulted.clear();
+    this.readings.closeGroup();
   }
 
   /**
@@ -266,53 +251,10 @@ export class ScenarioObservation {
     this.openGroup = await this.measure();
   }
 
-  /**
-   * A composite reports only the leaves nobody looked at: otherwise an effect asserted by the neighbouring phrase
-   * would be reported unmeasured, a false accusation in a diagnostic only worth anything if it can be believed.
-   */
-  private async measure(): Promise<Movement[]> {
-    const found: Movement[] = [];
-    for (const [system, mark] of this.marks) {
-      // A read (a query whose answer the app consumes) is a dependency shown as input, never an effect. Still watched
-      // so `none()` can assert it; without this skip, a GET also showed as « observed · not asserted » on the output.
-      if (isRead(system)) continue;
-      // A derived slice and its watched source are one movement: denouncing both named the same mail twice.
-      if (readsWatchedSource(system, (observable) => this.marks.has(observable) || this.owner.has(observable))) continue;
-
-      const delta = await system.since(mark).catch((error: unknown) => {
-        // A channel nobody listened to: a phrase that reads it fails on the cause, the silent effects leave it out.
-        if (isChannelNotObserved(error)) return NOT_OBSERVED;
-        throw error;
-      });
-      if (delta === NOT_OBSERVED) continue;
-
-      if (isComposite(delta)) {
-        // Unconsulted and moved: an empty leaf is the effect of nothing, and would drown the real finding.
-        const reported = [...this.unconsultedLeaves(system)].filter((name) =>
-          hasMoved(delta.byLeaf[name]),
-        );
-        if (reported.length === 0) continue;
-
-        const names = new Set(reported);
-        found.push({
-          system: restrict(system, names),
-          delta: { byLeaf: Object.fromEntries(reported.map((name) => [name, delta.byLeaf[name]])) },
-        });
-        continue;
-      }
-
-      if (this.consulted.has(system)) continue;
-
-      found.push({ system, delta });
-    }
-
-    return found;
+  private measure(): Promise<Movement[]> {
+    return unreadMovements(this.marks, this.readings, (observable) => this.marks.has(observable) || this.owner.has(observable));
   }
 
-  /**
-   * Coarse on purpose: it names the system, not the entry, since naming the entry would need the observer to return
-   * what it recognised and risk a false accusation.
-   */
   unconsulted(moved: (delta: unknown) => boolean = hasMoved): Movement[] {
     return [...this.movements, ...this.openGroup].filter((movement) => moved(movement.delta));
   }
@@ -320,14 +262,14 @@ export class ScenarioObservation {
   /** The mirror of `unconsulted`, for the black box. Only what moved: an assertion of absence has no payload. */
   observed(moved: (delta: unknown) => boolean = hasMoved): Movement[] {
     return [...this.served]
-      .map(([system, delta]) => ({ system, delta }))
+      .map(([system, delta]) => ({ system, delta: this.shownAsChecked.has(system) ? this.shownAsChecked.get(system) : delta }))
       .filter((movement) => moved(movement.delta));
   }
 
   /**
    * The queries and commands the scenario stubbed that the act never called: the scenario
    * believes in a dependency that is not one, or prepares a path the act does not take. Left out: a query a `Given`
-   * already called (marked by `markNewStubs`), and one whose absence a phrase asserted — there the stub
+   * already called (marked as the scenario stubbed it), and one whose absence a phrase asserted — there the stub
    * is the proof of the non-dependency.
    */
   uncalledStubs(moved: (delta: unknown) => boolean = hasMoved): string[] {
@@ -337,7 +279,7 @@ export class ScenarioObservation {
           !moved(delta) &&
           !this.calledBeforeAct.has(query) &&
           !this.unreadable.has(query) &&
-          !this.consultedNames.has(query.name) &&
+          !this.readings.wasConsulted(query.name) &&
           !this.isDown(query),
       )
       .map(([query]) => query.name);
@@ -416,21 +358,20 @@ export class ScenarioObservation {
     for (const command of commands) this.stubbedCommands.add(command);
     for (const outage of outageStubs()) this.noteOutage(outage);
     for (const query of new Set([...queries, ...commands, ...this.outages.map((outage) => outage.operation)])) {
-      const stubMark = this.stubMarks.get(query);
-      if (stubMark !== undefined && hasMoved(await query.since(stubMark))) this.calledBeforeAct.add(query);
+      await this.noteCalledBeforeAct(query);
       this.consumedBaseline.set(query, await query.mark());
     }
     return queries;
   }
 
-  /**
-   * Marks the queries stubbed since the previous step. A `Given` that needs a stub (a socket opened under
-   * an authenticated actor) uses it before the act: that stub is not one the scenario posed for nothing.
-   * The journal is not cleared between scenarios, so only a mark taken after the stub tells this scenario's calls.
-   */
-  async markNewStubs(): Promise<void> {
-    for (const query of [...stubbedQueries(), ...stubbedCommands(), ...outageStubs().map((outage) => outage.operation)]) {
-      if (!this.stubMarks.has(query)) this.stubMarks.set(query, await query.mark());
+  // The Given itself may have emptied the journal after setting up its stub: whether it called the stub is then
+  // unknown, and the stub must not be named uncalled.
+  private async noteCalledBeforeAct(query: AnyObservable): Promise<void> {
+    try {
+      const stubMark = await stubMarkOf(query);
+      if (stubMark !== undefined && hasMoved(await query.since(stubMark))) this.calledBeforeAct.add(query);
+    } catch {
+      this.unreadable.add(query);
     }
   }
 
@@ -452,6 +393,8 @@ export class ScenarioObservation {
    * Only scenarios with such a stub wait; a re-read only adds calls, it never removes one.
    */
   async rereadUncalled(graceMs: number, wait: (ms: number) => Promise<void> = sleep): Promise<void> {
+    if (this.uncalledReread) return;
+    this.uncalledReread = true;
     const metSystems = new Set(this.outagesMet().filter((outage) => outage.met.length > 0).map((outage) => outage.system));
     const metWhole = (query: AnyObservable): boolean => this.outages.some((outage) => outage.operation === query && outage.whole && metSystems.has(outage.system));
     // An outage the act called only for other params may still be met by a call that comes late.
@@ -463,8 +406,8 @@ export class ScenarioObservation {
     for (const [query, firstRead] of uncalled) {
       const mark = this.consumedBaseline.get(query);
       if (mark === undefined) continue;
-      // A project `After` may have reset the stub server before ours: the call may have come and been wiped. A first
-      // read that saw calls still stands, a re-read only adding to it.
+      // A project `AfterStep` may still empty the journal before the re-read, or its `After` when the step count is
+      // unknown, and the read itself may fail. A first read that saw calls still stands, a re-read only adding to it.
       const delta = await query.since(mark).catch(() => undefined);
       if (delta === undefined) {
         if (!hasMoved(firstRead)) this.unreadable.add(query);
@@ -577,19 +520,21 @@ export class ScenarioObservation {
    *
    * A phrase covers a table by asserting it or one of its facets: a table one of whose
    * facets a phrase names is watched whole, and reports its unread facets itself.
+   * A slice whose whole table is a hole too gives none of its own.
    * The payload is the current rows, read once, only for a real hole: a fingerprint
    * said it moved, the rows say what is there now.
    */
   async holes(): Promise<Movement[]> {
-    const found: Movement[] = [];
-    for (const { sentinel, before, after } of this.sentinels.moved()) {
+    const unread = this.sentinels.moved().filter(({ sentinel }) => {
       // Written by an act, asserted or not: the state earns its watch.
       this.watchCost?.written(sentinel);
-      if (this.covered(sentinel)) continue;
-
-      found.push({ system: sentinel, delta: await holeDeltaOf(sentinel, before, after) });
+      return !this.covered(sentinel);
+    });
+    const reported = new Set(withoutSlicesOfReportedTables(unread.map(({ sentinel }) => sentinel)));
+    const found: Movement[] = [];
+    for (const { sentinel, before, after } of unread) {
+      if (reported.has(sentinel)) found.push({ system: sentinel, delta: await holeDeltaOf(sentinel, before, after) });
     }
-
     return found;
   }
 
@@ -602,31 +547,10 @@ export class ScenarioObservation {
    * assertion on its whole table, which saw every row of it; a slice never covers its table.
    */
   private covered(sentinel: AnyObservable): boolean {
-    if (this.assertedByName(sentinel.name)) return true;
+    if (this.readings.consultedItOrAFacet(sentinel.name)) return true;
     const slice = sentinel.storedTable;
-    if (slice === undefined || !slice.sliced) return false;
-    return this.seedStates.some((state) => {
-      const table = state.storedTable;
-      return table !== undefined && !table.sliced && table.database === slice.database && table.table === slice.table && this.assertedByName(state.name);
-    });
-  }
-
-  private assertedByName(name: string): boolean {
-    const facet = `${name}.`;
-    for (const consulted of this.consultedNames) {
-      if (consulted === name || consulted.startsWith(facet)) return true;
-    }
-
-    return false;
-  }
-
-  private unconsultedLeaves(composite: AnyObservable): ReadonlySet<string> {
-    const unread = new Set<string>();
-    for (const leaf of descendantsOf(composite)) {
-      if (!this.consulted.has(leaf)) unread.add(leaf.name);
-    }
-
-    return unread;
+    if (slice === undefined) return false;
+    return this.seedStates.some((state) => state.storedTable !== undefined && isSliceOf(slice, state.storedTable) && this.readings.consultedItOrAFacet(state.name));
   }
 
   private notMarked(system: AnyObservable): Error {
@@ -640,10 +564,11 @@ export class ScenarioObservation {
     this.owner = new Map();
     this.marks.clear();
     this.openedPage.forget();
-    this.consulted.clear();
+    this.readings.forget();
     this.movements = [];
     this.openGroup = [];
     this.served.clear();
+    this.shownAsChecked.clear();
     this.sentinels.forget();
     this.seedStates = [];
     this.seedBaseline.clear();
@@ -657,30 +582,12 @@ export class ScenarioObservation {
     this.consumedBaseline.clear();
     this.consumedDeltas.clear();
     this.stubbedCommands.clear();
-    this.stubMarks.clear();
+    this.uncalledReread = false;
     this.calledBeforeAct.clear();
     this.unreadable.clear();
     this.outages = [];
-    this.consultedNames.clear();
     this.receivedEventsBuffer = [];
   }
-}
-
-/**
- * A query (`kind: 'ResponseReceived'`), as opposed to an outbound command (`'RequestSent'`): a dependency, never a
- * silent effect. `kind` lives on `Query`/`Operation`, not on `Observable`, hence the widening.
- */
-function isRead(system: AnyObservable): boolean {
-  return (system as { readonly kind?: unknown }).kind === 'ResponseReceived';
-}
-
-
-/** Narrowed to what it reports. */
-function restrict(composite: AnyObservable, names: ReadonlySet<string>): AnyObservable {
-  const restrictedTo = (composite as { restrictedTo?: (n: ReadonlySet<string>) => AnyObservable })
-    .restrictedTo;
-
-  return typeof restrictedTo === 'function' ? restrictedTo.call(composite, names) : composite;
 }
 
 function watchedNames(watched: readonly AnyObservable[]): string {

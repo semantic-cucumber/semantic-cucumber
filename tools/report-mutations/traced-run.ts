@@ -4,7 +4,7 @@ import { integrationRootOf, playSuite } from './suite-run';
 
 /**
  * Plays a demo-shop suite once with its service instrumented, its report in the service's own `reports/`:
- * what the site's captures read for the sequence diagrams. `tsx traced-run.ts apps/demo-shop/orders [--stack mysql,kafka]`.
+ * its sequence diagrams included. `tsx traced-run.ts apps/demo-shop/orders [--stack mysql,kafka]`.
  */
 const [folder, flag, stack] = process.argv.slice(2);
 if (folder === undefined || (flag !== undefined && (flag !== '--stack' || stack === undefined))) {

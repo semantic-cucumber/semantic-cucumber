@@ -30,10 +30,10 @@ const placeOrder = useCase({
   contexts: [
     {
       roles: ['clerk'],
-      scope: [],
+      access: [],
+      resourceScope: [],
       rolesExplicit: true,
       scopeExplicit: false,
-      scopeKind: null,
       outcomes: [
         { code: '201', grant: 'allowed', reason: null },
         { code: '403', grant: 'refused', reason: 'role' },
@@ -42,10 +42,10 @@ const placeOrder = useCase({
     },
     {
       roles: [],
-      scope: ['the order {id} of {owner}'],
+      access: [],
+      resourceScope: ['the order {id} of {owner}'],
       rolesExplicit: false,
       scopeExplicit: true,
-      scopeKind: 'ownership',
       scopeRelation: 'outOfScope',
       outcomes: [
         { code: '200', grant: 'possibleLeak', reason: null },
@@ -56,10 +56,10 @@ const placeOrder = useCase({
     },
     {
       roles: [],
-      scope: ['warehouse A'],
+      access: ['warehouse A'],
+      resourceScope: [],
       rolesExplicit: false,
       scopeExplicit: true,
-      scopeKind: 'access',
       scopeRelation: 'inScope',
       outcomes: [
         { code: '200', grant: 'unmeasured', reason: null },
@@ -68,8 +68,8 @@ const placeOrder = useCase({
       ],
       scenarios: 1,
     },
-    { roles: [], scope: [], rolesExplicit: true, scopeExplicit: false, scopeKind: null, outcomes: [{ code: '500', grant: 'refused', reason: null }], scenarios: 1 },
-    { roles: [], scope: [], rolesExplicit: false, scopeExplicit: false, scopeKind: null, outcomes: [{ code: '201', grant: 'allowed', reason: null }], scenarios: 1 },
+    { roles: [], access: [], resourceScope: [], rolesExplicit: true, scopeExplicit: false, outcomes: [{ code: '500', grant: 'refused', reason: null }], scenarios: 1 },
+    { roles: [], access: [], resourceScope: [], rolesExplicit: false, scopeExplicit: false, outcomes: [{ code: '201', grant: 'allowed', reason: null }], scenarios: 1 },
   ],
   effects: [
     { family: 'mail', label: 'Mail', system: 'mail:outbox', generic: false },
@@ -319,7 +319,8 @@ describe('the dependencies, the rights and the contexts of the sheet of a use ca
     expect(useCaseSheetOf(placeOrder, model).contexts).toEqual([
       {
         roles: ['clerk'],
-        scope: { kind: 'resource', phrases: [] },
+        access: [],
+        resourceScope: [],
         outcomes: [
           { code: '201', tone: 'ok', verdict: 'covers' },
           { code: '403', tone: 'caution', verdict: 'role' },
@@ -327,7 +328,8 @@ describe('the dependencies, the rights and the contexts of the sheet of a use ca
       },
       {
         roles: [],
-        scope: { kind: 'resource', phrases: ['the order {id} of {owner}'] },
+        access: [],
+        resourceScope: ['the order {id} of {owner}'],
         relation: 'outOfScope',
         outcomes: [
           { code: '200', tone: 'ok', verdict: 'possibleLeak' },
@@ -337,7 +339,8 @@ describe('the dependencies, the rights and the contexts of the sheet of a use ca
       },
       {
         roles: [],
-        scope: { kind: 'access', phrases: ['warehouse A'] },
+        access: ['warehouse A'],
+        resourceScope: [],
         relation: 'inScope',
         outcomes: [
           { code: '200', tone: 'ok', verdict: 'unmeasured' },
@@ -345,8 +348,8 @@ describe('the dependencies, the rights and the contexts of the sheet of a use ca
           { code: '409', tone: 'caution', verdict: 'inconclusive' },
         ],
       },
-      { roles: [], scope: { kind: 'resource', phrases: [] }, empty: 'noRole', outcomes: [{ code: '500', tone: 'caution', verdict: 'forbidden' }] },
-      { roles: [], scope: { kind: 'resource', phrases: [] }, empty: 'dash', outcomes: [{ code: '201', tone: 'ok', verdict: 'covers' }] },
+      { roles: [], access: [], resourceScope: [], empty: 'noRole', outcomes: [{ code: '500', tone: 'caution', verdict: 'forbidden' }] },
+      { roles: [], access: [], resourceScope: [], empty: 'dash', outcomes: [{ code: '201', tone: 'ok', verdict: 'covers' }] },
     ]);
   });
 
@@ -431,7 +434,7 @@ describe('a right and a context code no run proved, on the sheet', () => {
   const cancel = useCase({
     name: 'Cancel an order',
     rights: [{ actor: 'clerk', ...unproven }],
-    contexts: [{ actor: 'clerk', roles: ['reader'], scope: [], rolesExplicit: true, scopeExplicit: false, scopeKind: null, outcomes: [{ code: '403', ...unproven }], scenarios: 1 }],
+    contexts: [{ actor: 'clerk', roles: ['reader'], access: [], resourceScope: [], rolesExplicit: true, scopeExplicit: false, outcomes: [{ code: '403', ...unproven }], scenarios: 1 }],
   });
 
   it('reads the verdict and the cause the right expects, and why it is not proven', () => {

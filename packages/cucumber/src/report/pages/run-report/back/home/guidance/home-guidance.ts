@@ -7,7 +7,7 @@ import { testGapText } from './test-gap-text';
 import { scenariosToMigrate } from '../../../../../../model/judgements/project/migration/scenarios-to-migrate';
 import { missingSources, type ReportSource, type SourcesReading } from './missing-sources';
 import type { CoverageScore } from '../../../../../../model/judgements/project/synthesis';
-import type { UseCaseHoles } from '../../explorer/holes/use-case-holes';
+import type { UseCaseHoles } from '../../../../../../model/judgements/project/migration/use-case-holes';
 import type { WayCoverage } from '../../../../../../model/judgements/project/coverage/way-coverage';
 import { failingWaysOf, unprovenWaysOf } from '../../../../../../model/judgements/project/coverage/way-judgements';
 import type { BlindSource, HomeBlindView, HomeTracksView, TrackCard } from './home-guidance-view';

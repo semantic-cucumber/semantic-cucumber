@@ -10,7 +10,7 @@ const commenting = (line: number) => {
   const scenario = `A customer comments ${line}`;
   return {
     feature, scenario, line, key: scenarioKey(feature, line, scenario), actors: ['customer'], actions: ['Comment the checkout of an order'], outcomes: ['200'],
-    entities: [], facts: [], roles: [], rolesExplicit: false, scope: [], scopeExplicit: false, scopeKind: null, authentications: [], writes: [], dependencies: [],
+    entities: [], actorSettings: [], resourceScope: [], resourceScopeExplicit: false, writes: [], dependencies: [],
     steps: 2, semanticSteps: 2,
   };
 };
@@ -288,7 +288,7 @@ describe('what the scenarios of a use case touch that nothing declares', () => {
 
 describe('the context of a use case, on its sheet (d17)', () => {
   it('names the parameters of a variable scope, never the braces of its Cucumber expression', async () => {
-    const contexts = [{ roles: [], scope: ['a {customer} with access to the shop {shopId}'], rolesExplicit: false, scopeExplicit: true, scopeKind: 'access', outcomes: [{ code: '200', grant: 'allowed', reason: null }], scenarios: 1 }];
+    const contexts = [{ roles: [], access: ['a {customer} with access to the shop {shopId}'], resourceScope: [], rolesExplicit: false, scopeExplicit: true, outcomes: [{ code: '200', grant: 'allowed', reason: null }], scenarios: 1 }];
     const { window, document, clean, card } = await explorer('actions', { actions: [{ ...comment, contexts }] });
     card('Comment the checkout of an order')?.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter' }));
 
@@ -429,7 +429,7 @@ describe('the count under an endpoint of the APIs view (d20)', () => {
 
 describe('the contexts of a use case sheet', () => {
   it('names a context whose roles a scenario withdrew, rather than leaving it blank', async () => {
-    const context = (roles: string[], code: string, grant: string, reason: string | null) => ({ actor: 'merchandiser', roles, scope: [], rolesExplicit: true, scopeExplicit: false, scopeKind: null, outcomes: [{ code, grant, reason }], scenarios: 1 });
+    const context = (roles: string[], code: string, grant: string, reason: string | null) => ({ actor: 'merchandiser', roles, access: [], resourceScope: [], rolesExplicit: true, scopeExplicit: false, outcomes: [{ code, grant, reason }], scenarios: 1 });
     const withContexts = { ...comment, contexts: [context(['merchandiser'], '200', 'allowed', null), context([], '403', 'refused', 'role')] };
     const { window, document, clean, card } = await explorer('actions', { actions: [withContexts] });
     card('Comment the checkout of an order')?.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter' }));
@@ -438,7 +438,7 @@ describe('the contexts of a use case sheet', () => {
   });
 
   it('names on each context the type of actor its codes were answered to', async () => {
-    const context = (actor: string, code: string, grant: string, reason: string | null) => ({ actor, roles: ['reader'], scope: [], rolesExplicit: true, scopeExplicit: false, scopeKind: null, outcomes: [{ code, grant, reason }], scenarios: 1 });
+    const context = (actor: string, code: string, grant: string, reason: string | null) => ({ actor, roles: ['reader'], access: [], resourceScope: [], rolesExplicit: true, scopeExplicit: false, outcomes: [{ code, grant, reason }], scenarios: 1 });
     const withContexts = { ...comment, contexts: [context('client', '200', 'allowed', null), context('partner', '403', 'refused', 'role')] };
     const { window, document, clean, card } = await explorer('actions', { actions: [withContexts] });
     card('Comment the checkout of an order')?.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter' }));

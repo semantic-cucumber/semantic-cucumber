@@ -206,7 +206,10 @@ function contextOf(context: SheetContext, access: 'read' | 'write'): ContextShow
   return {
     actor: context.actor,
     roles: context.roles,
-    scopes: context.scope.phrases.map((phrase) => catalogText(context.scope.kind === 'access' ? 'context.accessLimitedTo' : 'context.resource', { phrase: phraseWithNamedParameters(phrase) })),
+    scopes: [
+      ...context.access.map((phrase) => catalogText('context.accessLimitedTo', { phrase: phraseWithNamedParameters(phrase) })),
+      ...context.resourceScope.map((phrase) => catalogText('context.resource', { phrase: phraseWithNamedParameters(phrase) })),
+    ],
     relation: context.relation === undefined ? null : { key: context.relation === 'inScope' ? 'context.withinScope' : 'context.beyondScope' },
     empty: context.empty === undefined ? null : context.empty === 'noRole' ? { key: 'context.noRole' } : 'dash',
     outcomes: context.outcomes.map((outcome) => {

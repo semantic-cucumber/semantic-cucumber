@@ -25,6 +25,14 @@ export function namesSystem(expected: string, actual: string): boolean {
 }
 
 /**
+ * A name as the report shows it, `inventory:reservations → reserveStock` being `inventory:reservations:reserveStock`,
+ * and `db:audit.events / db:audit.events.created` the facet of a table some of whose facets a phrase read.
+ */
+export function showsSystem(expected: string, shown: string): boolean {
+  return shown.split(' / ').some((part) => namesSystem(expected, part) || namesSystem(expected, part.replace(' → ', ':')));
+}
+
+/**
  * The holes of a scenario, each by the names the report gives it: `inventory:reservations → reserveStock` is
  * also `inventory:reservations:reserveStock`, the key a step of the analysis names it by.
  */
@@ -113,11 +121,16 @@ export function noHoleShown(subject: ScenarioInReport, system: string): Verdict 
 
 /** The way forward « Fill the holes » of the home: its main reason and count, then the others in the order they are said; none, no way forward. */
 export function testGapsOffered(model: ReportModel, expected: readonly (readonly [reason: string, count: number])[]): Verdict {
-  const { tracks } = reportScreensOf(model, new Date(0)).home as { readonly tracks: { readonly shown: readonly TestGapsCard[]; readonly folded: readonly TestGapsCard[] } };
-  const card = [...tracks.shown, ...tracks.folded].find(({ kind }) => kind === 'holes');
-  const offered = card === undefined ? [] : [[reasonNamedBy(card.unit.key), card.n] as const, ...(card.others ?? []).map(({ key, params }) => [reasonNamedBy(key), params?.['count']] as const)];
+  const offered = testGapsOfferedOn(model);
   if (JSON.stringify(offered) === JSON.stringify(expected)) return undefined;
   return `The home offers to fill ${listed(offered.map((reason) => reason.join(' ')))}, not ${listed(expected.map((reason) => reason.join(' ')))}.`;
+}
+
+/** The reasons the way forward « Fill the holes » of the home gives, each with its count, the main one first. */
+export function testGapsOfferedOn(model: ReportModel): (readonly [reason: string, count: unknown])[] {
+  const { tracks } = reportScreensOf(model, new Date(0)).home as { readonly tracks: { readonly shown: readonly TestGapsCard[]; readonly folded: readonly TestGapsCard[] } };
+  const card = [...tracks.shown, ...tracks.folded].find(({ kind }) => kind === 'holes');
+  return card === undefined ? [] : [[reasonNamedBy(card.unit.key), card.n] as const, ...(card.others ?? []).map(({ key, params }) => [reasonNamedBy(key), params?.['count']] as const)];
 }
 
 interface TestGapsCard {
@@ -204,7 +217,7 @@ export function inputTileShown(subject: ScenarioInReport, system: string, state:
 
 /** The calls of the run the Box hangs on the input tile of a system, by the name the run gives each. */
 export function inputTileCalls(subject: ScenarioInReport, system: string, calls: readonly string[]): Verdict {
-  const tile = tilesDrawn(subject, 'inputs').find((drawn) => namesSystem(system, drawn.system.replace(' → ', ':')));
+  const tile = tilesDrawn(subject, 'inputs').find((drawn) => showsSystem(system, drawn.system));
   if (tile === undefined) return `The Box of "${subject.scenario}" draws no ${system} among its inputs.`;
   const hung = (tile.payloads ?? []).map((payload) => payload.system ?? '(unnamed)');
   return [...hung].sort().join() === [...calls].sort().join() ? undefined : `The input ${system} of "${subject.scenario}" carries ${listed(hung)}, not ${listed(calls)}.`;
@@ -212,7 +225,7 @@ export function inputTileCalls(subject: ScenarioInReport, system: string, calls:
 
 /** A tile names the kind of its system after its family: a storage drawn as a partner reads as an external API. */
 export function outputTilesFamily(subject: ScenarioInReport, system: string, family: string): Verdict {
-  const tiles = tilesDrawn(subject, 'outputs').filter((drawn) => namesSystem(system, drawn.system.replace(' → ', ':')));
+  const tiles = tilesDrawn(subject, 'outputs').filter((drawn) => showsSystem(system, drawn.system));
   if (tiles.length === 0) return `The Box of "${subject.scenario}" draws no ${system} among its outputs.`;
   const others = tiles.filter((tile) => tile.family !== family);
   return others.length === 0 ? undefined : `The Box of "${subject.scenario}" draws ${system} as ${listed(others.map((tile) => `${tile.family} (${tile.state})`))}, not as ${family}.`;
@@ -225,7 +238,7 @@ function tilesDrawn(subject: ScenarioInReport, side: 'inputs' | 'outputs'): read
 
 function tileShown(subject: ScenarioInReport, side: 'inputs' | 'outputs', system: string, state: string): Verdict {
   const tiles = tilesDrawn(subject, side);
-  if (tiles.some((tile) => namesSystem(system, tile.system.replace(' → ', ':')) && tile.state === state)) return undefined;
+  if (tiles.some((tile) => showsSystem(system, tile.system) && tile.state === state)) return undefined;
   return `The Box of "${subject.scenario}" draws among its ${side} no ${system} in the state ${state}; its ${side} are ${listed(tiles.map((tile) => `${tile.system} (${tile.state})`))}.`;
 }
 

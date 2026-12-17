@@ -1,6 +1,15 @@
 {
   "name": "@semantic-cucumber/replay",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "description": "Captures a front-end scenario as DOM keyframes and their assets, for its replay in the semantic-cucumber report, whatever drives the browser.",
+  "keywords": [
+    "cucumber",
+    "bdd",
+    "gherkin",
+    "integration-testing",
+    "test-coverage",
+    "typescript"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -11,7 +20,6 @@
   "bugs": {
     "url": "https://github.com/semantic-cucumber/semantic-cucumber/issues"
   },
-  "description": "Replay capture of a front scenario (evolution 028): DOM keyframes and their assets, independent of the browser automation tool.",
   "type": "module",
   "main": "./dist/index.cjs",
   "types": "./dist/index.d.ts",
@@ -47,7 +55,7 @@
     "build": "tsup"
   },
   "peerDependencies": {
-    "@semantic-cucumber/system": "0.1.0"
+    "@semantic-cucumber/system": "0.1.1"
   },
   "peerDependenciesMeta": {
     "@semantic-cucumber/system": {

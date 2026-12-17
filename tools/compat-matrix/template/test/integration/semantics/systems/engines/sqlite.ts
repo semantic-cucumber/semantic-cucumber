@@ -4,7 +4,7 @@ import { Engines, type Row, type SqlClient, type SqlDialect, type SqlValue } fro
 
 /**
  * A SQLite engine for semantic-cucumber, written outside the library by following
- * packages/cucumber/docs/engines.md only. The driver is Node's own `node:sqlite`: nothing to install.
+ * the documentation's engine guide only. The driver is Node's own `node:sqlite`: nothing to install.
  *
  * `sqlite:///tmp/shop.db` opens that file; `sqlite://:memory:` a database of its own.
  */

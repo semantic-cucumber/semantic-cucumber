@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { assertedStripOf, holeEffectKeyOf, holeScenariosOf, holeScenariosScreenOf, holesScreenOf, openableGapOf, type HoleRunReading, type UseCaseHoles } from '../../../../../../../src/report/pages/run-report/back/explorer/holes/use-case-holes';
+import type { HoleRunReading, UseCaseHoles } from '../../../../../../../src/model/judgements/project/migration/use-case-holes';
+import { assertedStripOf, holeScenariosScreenOf, holesScreenOf, openableGapOf } from '../../../../../../../src/report/pages/run-report/back/explorer/holes/use-case-holes';
 import { statusSaidOf } from '../../../../../../../src/report/ui/text/case-labels';
 
 describe('the strip of a scenario in a hole', () => {
@@ -28,70 +29,7 @@ describe('the strip of a scenario in a hole', () => {
   });
 });
 
-describe('the scenarios of a hole', () => {
-  it('keys an effect by its system key, else by its name joined by colons, without its change suffix', () => {
-    expect([
-      holeEffectKeyOf({ system: 'db:orders.order.created', systemKey: 'db:orders.order' }),
-      holeEffectKeyOf({ system: 'mail:outbox → orderShare' }),
-      holeEffectKeyOf({ system: 'db:stock.item.updated' }),
-      holeEffectKeyOf({ system: 'db:stock.removed.item' }),
-      holeEffectKeyOf({ system: 'a → b → c' }),
-    ]).toEqual(['db:orders.order', 'mail:outbox:orderShare', 'db:stock.item', 'db:stock.removed.item', 'a:b → c']);
-  });
-
-  it('does not flag a scenario that failed for what it left: nothing judges it unverified', () => {
-    const holes = [{ action: 'Place an order', gaps: [{ system: 'db:audit.created' }] }] as unknown as UseCaseHoles[];
-    const scenarios = [
-      { name: 'places', actions: ['Place an order'] },
-      { name: 'places and fails', actions: ['Place an order'] },
-    ];
-    const runs: Record<string, HoleRunReading> = {
-      places: { status: 'passed', silentEffects: [{ system: 'db:audit.created' }] },
-      'places and fails': { status: 'failed', silentEffects: [{ system: 'db:audit.created' }] },
-    };
-
-    expect(holeScenariosOf('Place an order', holes, scenarios, (scenario) => runs[scenario.name]).map((each) => [each.scenario.name, each.produces])).toEqual([
-      ['places', true],
-      ['places and fails', false],
-    ]);
-  });
-
-  it('lists the scenarios of the use case and flags those that produce one of its gaps', () => {
-    const holes = [
-      { action: 'Place an order', gaps: [{ system: 'mail:outbox → orderShare' }, { system: 'db:audit.created' }] },
-      { action: 'Cancel an order', gaps: [{ system: 'db:ledger' }] },
-    ] as unknown as UseCaseHoles[];
-    const scenarios = [
-      { name: 'places', actions: ['Place an order'] },
-      { name: 'places twice', actions: ['Place an order', 'Cancel an order'] },
-      { name: 'cancels', actions: ['Cancel an order'] },
-      { name: 'places quietly', actions: ['Place an order'] },
-      { name: 'reads', actions: [] },
-    ];
-    const runs: Record<string, HoleRunReading> = {
-      places: { status: 'passed', silentEffects: [{ system: 'mail:outbox:orderShare' }] },
-      'places twice': { status: 'passed', observedEffects: [{ system: 'db:audit', systemKey: 'db:audit' }] },
-      cancels: { status: 'passed', silentEffects: [{ system: 'db:ledger.updated' }] },
-    };
-    const runOf = (scenario: { name: string }) => runs[scenario.name];
-    expect([
-      holeScenariosOf('Place an order', holes, scenarios, runOf).map((each) => [each.scenario.name, each.produces]),
-      holeScenariosOf('Cancel an order', holes, scenarios, runOf).map((each) => [each.scenario.name, each.produces]),
-      holeScenariosOf('Ship a parcel', holes, scenarios, runOf).map((each) => [each.scenario.name, each.produces]),
-    ]).toEqual([
-      [
-        ['places', true],
-        ['places twice', true],
-        ['places quietly', false],
-      ],
-      [
-        ['places twice', false],
-        ['cancels', true],
-      ],
-      [],
-    ]);
-  });
-
+describe('a gap of a hole', () => {
   it('opens a gap only when it has samples', () => {
     expect([openableGapOf({ samples: ['row'] }), openableGapOf({ samples: [] }), openableGapOf({})]).toEqual([true, false, false]);
   });
@@ -101,7 +39,7 @@ const placeHoles = [
   {
     action: 'Place an order',
     gaps: [
-      { system: 'mail:outbox → orderShare', change: { kind: 'entries', count: 1 }, samples: ['{"to":"ada@example.com"}'] },
+      { system: 'mail:outbox → orderShare', systemName: 'mail:outbox:orderShare', change: { kind: 'entries', count: 1 }, samples: ['{"to":"ada@example.com"}'] },
       { system: 'db:audit.created', change: { kind: 'countChange', delta: 2 } },
     ],
   },
@@ -125,7 +63,7 @@ describe('the screen of the holes', () => {
           system: 'mail:outbox → orderShare',
           family: 'family(mail:outbox → orderShare)',
           change: 'change(mail:outbox → orderShare)',
-          payload: { system: 'mail:outbox → orderShare', change: { kind: 'entries', count: 1 }, samples: ['{"to":"ada@example.com"}'] },
+          payload: { system: 'mail:outbox → orderShare', systemName: 'mail:outbox:orderShare', change: { kind: 'entries', count: 1 }, samples: ['{"to":"ada@example.com"}'] },
         },
         {
           system: 'db:audit.created',
@@ -165,7 +103,7 @@ describe('the screen of the scenarios of a hole', () => {
     { name: 'places oddly', actions: ['Place an order'], effects: [{ family: 'queue', system: 'jobs' }] },
     { name: 'cancels', actions: ['Cancel an order'] },
   ];
-  const runs: Record<string, HoleRunReading> = { places: { status: 'passed', silentEffects: [{ system: 'mail:outbox:orderShare' }] } };
+  const runs: Record<string, HoleRunReading> = { places: { status: 'passed', silentEffects: [{ system: 'mail:outbox → orderShare', systemName: 'mail:outbox:orderShare' }] } };
   const statuses: Record<string, string> = { places: 'passed', 'places oddly': 'flaky' };
   const labels = {
     typeSaid: (family: string) => `type(${family})`,

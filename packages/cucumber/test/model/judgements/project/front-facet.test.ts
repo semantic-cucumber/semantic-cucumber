@@ -143,7 +143,7 @@ describe('frontSynthesis — rights', () => {
     { kind: 'page', route: '/forbidden', role: 'FORBIDDEN', scenarios: ['denied'] },
   ];
   const scenarios = [
-    { key: 'admin', actors: ['member'], roles: ['admin'], domain: 'access', access: [{ target: '/admin', outcome: 'reached' }] },
+    { key: 'admin', actors: ['member'], rolesByActor: { member: ['admin'] }, domain: 'access', access: [{ target: '/admin', outcome: 'reached' }] },
     { key: 'denied', actors: ['member'], domain: 'access', access: [{ target: '/admin', outcome: 'FORBIDDEN' }] },
     { key: 'member', actors: ['member'], domain: 'tasks' },
     { key: 'anonymous', actors: ['visitor'], domain: 'access', access: [{ target: '/tasks', outcome: 'UNAUTHENTICATED' }] },

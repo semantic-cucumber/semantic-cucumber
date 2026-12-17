@@ -96,10 +96,19 @@ export class EnvironmentLifecycle {
   }
 
   async raise(): Promise<void> {
+    this.deleteTraceOfAnEarlierService();
     await this.runUp();
     this.startBackground();
     await this.awaitHealth();
     if (this.plan.kind === 'start' && this.plan.keep) this.keepForNextRuns();
+  }
+
+  // A service the run starts writes its own start, and one left by an earlier service would speak for it. A service
+  // the project started itself has already written its start: its trace is emptied by the formatter, which keeps it.
+  private deleteTraceOfAnEarlierService(): void {
+    const { env, sequenceTrace } = this.facts;
+    if (sequenceTrace === undefined || (env?.up === undefined && env?.start === undefined)) return;
+    fs.rmSync(path.resolve(this.host.cwd, sequenceTrace), { force: true });
   }
 
   stoppedAt(): FailurePoint | undefined {

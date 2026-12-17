@@ -41,13 +41,3 @@ git switch solution
 npm install
 npx semantic-cucumber run
 ```
-
-## Pre-release
-
-The `@semantic-cucumber/*` packages are not published on npm yet. Until they are, install the library from the package
-archives you were given, in place of the tutorial's command:
-
-```bash
-npm install --save-dev <archives>/semantic-cucumber-cucumber-*.tgz <archives>/semantic-cucumber-system-*.tgz \
-  @cucumber/cucumber tsx typescript @types/node
-```

@@ -19,6 +19,7 @@ Feature: Place an order
     And Alice is given the address of the order placed
     And an order of 2 "mug-blue" is recorded for Alice as "CONFIRMED"
     And the order is recorded at 12.90 per unit
+    And the audit trail records the order as "PLACED"
     And the audit trail records the order as "CONFIRMED"
     And inventory is asked to reserve 2 "mug-blue" for Alice
 
@@ -29,6 +30,7 @@ Feature: Place an order
     Then Alice receives 201
     And an order of 1 "mug-blue" is recorded for Alice as "CONFIRMED"
     And the order is recorded gift wrapped
+    And the audit trail records the order as "PLACED"
     And the audit trail records the order as "CONFIRMED"
     And inventory is asked to reserve 1 "mug-blue" for Alice
 
@@ -40,6 +42,7 @@ Feature: Place an order
     And the following order is recorded:
       | sku     | quantity | status         |
       | mug-red | 3        | AWAITING_STOCK |
+    And the audit trail records the order as "PLACED"
     And the audit trail records the order as "AWAITING_STOCK"
     And inventory is asked to reserve 3 "mug-red" for Alice
 

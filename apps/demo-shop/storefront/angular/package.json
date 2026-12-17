@@ -2,7 +2,7 @@
   "name": "@demo-shop/storefront-angular",
   "version": "0.0.0",
   "private": true,
-  "description": "The demo-shop storefront in Angular (evol 089): it serves the DOM contract the storefront suite plays.",
+  "description": "The demo-shop storefront in Angular: it serves the DOM contract the storefront suite plays.",
   "scripts": {
     "start": "ng serve",
     "demo": "ng serve --configuration demo",

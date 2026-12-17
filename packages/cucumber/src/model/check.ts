@@ -29,6 +29,8 @@ import { parameterTypeCoincidences, registryOwner, staticRegistry, type Paramete
 import { readActorTypes, readParameterTypes } from '../analysis/phrases/parameter-types';
 import { readDeclarations, readStubHelpers, type StepDeclaration } from '../analysis/declarations/step-declarations';
 import type { UnreadHelperMock } from '../analysis/declarations/helper-calls/helper-calls';
+import { SystemResolver } from './scenario-building/system-resolver';
+import { unresolvedMocksOf, type UnresolvedMock } from './scenario-building/unresolved-mocks';
 import { unusedLegacyBodies, type UnusedLegacyBody } from '../analysis/declarations/legacy-bodies';
 import { refusalsByRoute, type RefusalByRoute } from '../analysis/checks/refusal-by-route';
 import type { UnreadValue } from '../analysis/sources/written-values';
@@ -75,6 +77,8 @@ export interface CheckResult extends Analysis, MessageFactoryProblems {
   /** The roles, reasons, scopes and ways the analysis could not read to their value. */
   readonly unreadValues: readonly UnreadValue[];
   readonly unreadHelperMocks: readonly (UnreadHelperMock & { readonly file: string; readonly line: number })[];
+  /** The mocks of semantic steps that no declared system or operation bears, which the report does not count. */
+  readonly unresolvedMocks: readonly UnresolvedMock[];
   /** The HTTP actions whose access is missing or not read. */
   readonly accessProblems: readonly ActionAccessProblem[];
   /** The actions nothing triggers, or whose route lacks its method or path. */
@@ -318,6 +322,10 @@ function declaredOf(reading: ProjectReading): Pick<CheckResult, 'actions' | 'eve
 
 type CheckProblems = Omit<CheckResult, keyof Analysis | keyof ReturnType<typeof declaredOf> | 'models' | 'featureFiles' | 'stepFiles' | 'editor'>;
 
+function resolverOf({ systems }: ProjectReading): SystemResolver {
+  return new SystemResolver(systems.operations, systems.operationBindings, systems.families);
+}
+
 function problemsOf(reading: ProjectReading, models: readonly ScenarioModel[], mountPoints: CheckOptions['mountPoints']): CheckProblems {
   const { declarations, occurrences, types, eventsByFile, declarationFiles } = reading;
   const matcher = StepMatcher.shared(types.parameterTypes, types.actorTypes);
@@ -328,6 +336,7 @@ function problemsOf(reading: ProjectReading, models: readonly ScenarioModel[], m
     unusedLegacyBodies: unusedLegacyBodies(declarations, occurrences, matcher),
     unreadValues: [...declarations.flatMap((declaration) => declaration.unreadValues ?? []), ...reading.propertyReadings.flatMap(({ unread }) => unread)],
     unreadHelperMocks: declarations.flatMap(({ file, line, unreadHelperMocks }) => (unreadHelperMocks ?? []).map((mock) => ({ file, line, ...mock }))),
+    unresolvedMocks: unresolvedMocksOf(declarations, resolverOf(reading)),
     accessProblems: actionProblemsOf(reading.actionsByFile, 'accessProblem'),
     shapeProblems: actionProblemsOf(reading.actionsByFile, 'shapeProblem'),
     uiStartsUnread: uiStartsUnread(reading.actionsByFile),

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Branch } from '../../../src/model/branches';
 import type { ScenarioRun } from '../../../src/model/facts/run/execution';
 import type { ActionEntry, Right } from '../../../src/model/judgements/project/model';
+import { contextKeyOf } from '../../../src/model/judgements/project/use-cases/contexts';
 import type { ScenarioModel } from '../../../src/model/scenario-model';
 import { playedBenchModels, withScenarioStatus, type BenchModel } from './bench-models';
 
@@ -144,8 +145,8 @@ describe('what a failed scenario leaves elsewhere on the sheet, on the real benc
           if (action.accessSignal === undefined) expect(now.accessSignal, action.name).toBeUndefined();
           const soleBranches = action.branches.filter((branch) => branch.played.length === 1 && branch.played[0]!.key === sole.key);
           for (const branch of soleBranches) {
-            const row = now.contexts.find((context) => context.actor === branch.actor && context.roles.join() === branch.roles.join() && context.scope.join() === branch.scope.join() && context.scopeRelation === branch.scopeRelation);
-            const alone = action.branches.filter((each) => each !== branch && each.actor === branch.actor && each.roles.join() === branch.roles.join() && each.scope.join() === branch.scope.join() && each.scopeRelation === branch.scopeRelation);
+            const row = now.contexts.find((context) => contextKeyOf(context) === contextKeyOf(branch));
+            const alone = action.branches.filter((each) => each !== branch && contextKeyOf(each) === contextKeyOf(branch));
             for (const outcome of alone.length === 0 ? (row?.outcomes ?? []) : []) expect(outcome.grant, `${action.name} · ${outcome.code}`).toBe('unproven');
           }
           const cases = [...(action.uiCases ?? []), ...action.cases];

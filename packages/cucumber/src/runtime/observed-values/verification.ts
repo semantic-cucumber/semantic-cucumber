@@ -7,7 +7,11 @@ export interface Check {
   readonly kind: string;
   /** The elements that made the check pass. Absent when the check points at none: the whole reading is then what it stood on. */
   readonly evidence?: readonly unknown[];
+  /** Absent when it cannot be told: a function of the author's, a value. */
+  readonly elementsRead?: readonly unknown[];
 }
+
+export type StandsOn = readonly unknown[] | 'kept' | undefined;
 
 export interface Attempt<Returned> {
   readonly returned: Returned;
@@ -35,7 +39,7 @@ export async function verifyingAttempt<Returned>(reading: AttemptReading, callba
 }
 
 // A check that fails is not kept: a callback that swallows the failure has verified nothing.
-export function check(provenance: Provenance, kind: string, verify: () => readonly unknown[] | void): void {
+export function check(provenance: Provenance, kind: string, verify: () => readonly unknown[] | void, standsOn?: StandsOn): void {
   const attempt = attemptInProgress.getStore();
   const called = `should.${kind} was called on ${describeProvenance(provenance)}`;
   if (attempt === undefined || attempt.over) throw new Error(`${called}, outside the Then where it was observed.`);
@@ -46,7 +50,8 @@ export function check(provenance: Provenance, kind: string, verify: () => readon
   const kept = failingAs(`should.${kind} failed on ${describeProvenance(provenance)}.`, verify) ?? [];
   // What was computed points at no element observed, and so does a check that kept none.
   const pointsAtElements = kept.length > 0 && provenance.nature !== 'derived';
-  attempt.checks.push({ provenance, kind, ...(pointsAtElements ? { evidence: [...kept] } : {}) });
+  const read = standsOn === 'kept' ? kept : standsOn;
+  attempt.checks.push({ provenance, kind, ...(pointsAtElements ? { evidence: [...kept] } : {}), ...(read === undefined ? {} : { elementsRead: [...read] }) });
 }
 
 const toldFailures = new WeakSet<Error>();

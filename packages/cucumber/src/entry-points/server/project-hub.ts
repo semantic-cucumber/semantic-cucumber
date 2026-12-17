@@ -38,6 +38,7 @@ import { readFrozenModel, readGlance, type FrozenFiles } from '../../model/judge
 import { SERVED_APART_CACHE, servedApartAt } from '../../report/shell/served/served-apart';
 import { referenceDateOf, RunRepository, storedProjectPath, type RunAddress, type ShownRuns } from '../../workspace/history/run-repository';
 import { chosenReportOf, referenceReportOf } from '../../report/pages/run-report/document/reference-report';
+import { reportFrameOf } from '../../report/pages/shared/frame/report-frame';
 import { messagePage, noBranchRunPage } from './message-page';
 import { branchRunGlimpsesOf } from '../../workspace/history/branches/branch-run-glimpses';
 import type { ReportModel } from '../../model/judgements/project/model';
@@ -185,9 +186,11 @@ export class ProjectHub {
     if (site !== undefined) return site.page(target.view, target.chosen);
     const known = this.known().find((project) => project.path === target.choice.path);
     if (known?.stored === true && target.view === 'home') return this.storedHome(known, target.choice);
-    const options = { locale: this.surroundings.locale(), projects: this.choices(target.choice.path) };
-    if (known !== undefined && target.chosen !== undefined) return chosenReportOf(this.repositoryOf(known), target.chosen, options) ?? noBranchRunPage(this.surroundings.translate, target.choice.name, target.chosen);
     if (known !== undefined) {
+      const locale = this.surroundings.locale();
+      const choices = this.choices(target.choice.path);
+      const options = { locale, projects: choices, ...reportFrameOf(choices, target.choice, locale, this.groupingHint(choices, target.choice.path)) };
+      if (target.chosen !== undefined) return chosenReportOf(this.repositoryOf(known), target.chosen, options) ?? noBranchRunPage(this.surroundings.translate, target.choice.name, target.chosen);
       const page = referenceReportOf(this.repositoryOf(known), options);
       if (page !== undefined) return page;
     }

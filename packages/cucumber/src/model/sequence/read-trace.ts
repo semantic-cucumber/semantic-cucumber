@@ -1,4 +1,4 @@
-import { SEQUENCE_FORMAT_VERSION, type SequenceSpanRecord } from '@semantic-cucumber/sequence-format';
+import { SEQUENCE_FORMAT_VERSION, sequenceStartOf, type SequenceSpanRecord } from '@semantic-cucumber/sequence-format';
 
 /**
  * Reads the NDJSON the `@semantic-cucumber/otel` producer writes. A line of another format version is skipped,
@@ -8,16 +8,16 @@ import { SEQUENCE_FORMAT_VERSION, type SequenceSpanRecord } from '@semantic-cucu
 
 export interface TraceReadResult {
   spans: SequenceSpanRecord[];
-  /** Non-empty lines that were invalid JSON or of an unknown version. */
+  /** Lines neither a span nor a start of the service: invalid JSON, or of an unknown version. */
   skipped: number;
 }
 
-export function readTrace(ndjson: string): TraceReadResult {
+export function readTrace(lines: Iterable<string>): TraceReadResult {
   const spans: SequenceSpanRecord[] = [];
   let skipped = 0;
 
-  for (const line of ndjson.split('\n')) {
-    if (line.trim().length === 0) continue;
+  for (const line of lines) {
+    if (line.trim().length === 0 || sequenceStartOf(line) !== undefined) continue;
 
     const span = parseLine(line);
     if (span === undefined) {

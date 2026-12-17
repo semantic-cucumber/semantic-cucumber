@@ -1,5 +1,6 @@
 import type { MessageKey, Translate } from '../i18n';
-import { performancesOf, type ScenarioModel } from './scenario-model';
+import { scopeKeyOf } from './branch-scope';
+import { actorContextOf, performancesOf, type ScenarioModel } from './scenario-model';
 
 /** A path the corpus establishes: in this state, this action gives that. */
 export interface Branch {
@@ -13,11 +14,12 @@ export interface Branch {
   readonly roles: readonly string[];
   /** Set by an explicit `ActorHasRoles`: with a 403, it names the refusal "role" rather than "business/unknown". */
   readonly rolesExplicit: boolean;
-  readonly scope: readonly string[];
+  /** Sorted. */
+  readonly access: readonly string[];
+  /** Sorted. */
+  readonly resourceScope: readonly string[];
   /** With a 403, an explicit scope names the refusal "scope". */
   readonly scopeExplicit: boolean;
-  /** `access` is on the actor's side, `ownership` on the resource's. */
-  readonly scopeKind: 'access' | 'ownership' | null;
   /**
    * In or out of the declared scope, as the runs judged the scenarios: two branches, without a phrase
    * written for each. Absent without a run, or when nothing was judged.
@@ -63,26 +65,27 @@ export function buildBranches(
       branchesByAction.set(action, branches);
 
       const relation = relationOf(model.key);
-      const key = `${actor}|${model.facts.join(' · ')}|${model.roles.join(' · ')}|${model.scope.join(' · ')}|${relation ?? ''}|${model.authentications.join(' · ')}`;
+      const context = actorContextOf(model, actor);
+      const key = `${actor}|${context.facts.join(' · ')}|${context.roles.join(' · ')}|${scopeKeyOf(context)}|${relation ?? ''}|${context.authentications.join(' · ')}`;
       const branch = branches.get(key) ?? {
         actor,
-        facts: [...model.facts],
-        roles: [...model.roles],
+        facts: [...context.facts],
+        roles: [...context.roles],
         rolesExplicit: false,
-        scope: [...model.scope],
+        access: [...context.access],
+        resourceScope: [...context.resourceScope],
         scopeExplicit: false,
-        scopeKind: model.scopeKind,
         scopeRelation: relation,
         outcomes: new Set<string>(),
         scenarios: 0,
         played: [],
-        authentications: [...model.authentications],
+        authentications: [...context.authentications],
       };
 
       branch.scenarios += 1;
       branch.played.push({ feature: model.feature, scenario: model.scenario, key: model.key });
-      branch.rolesExplicit = branch.rolesExplicit || model.rolesExplicit;
-      branch.scopeExplicit = branch.scopeExplicit || model.scopeExplicit;
+      branch.rolesExplicit = branch.rolesExplicit || context.rolesExplicit;
+      branch.scopeExplicit = branch.scopeExplicit || context.scopeExplicit;
       for (const outcome of model.outcomes) branch.outcomes.add(outcome);
       branches.set(key, branch);
     }
@@ -139,9 +142,9 @@ interface Mutable {
   facts: string[];
   roles: string[];
   rolesExplicit: boolean;
-  scope: string[];
+  access: string[];
+  resourceScope: string[];
   scopeExplicit: boolean;
-  scopeKind: 'access' | 'ownership' | null;
   scopeRelation: 'inScope' | 'outOfScope' | undefined;
   outcomes: Set<string>;
   scenarios: number;
@@ -155,9 +158,9 @@ function freeze(branch: Mutable): Branch {
     facts: [...branch.facts].sort(),
     roles: [...branch.roles].sort(),
     rolesExplicit: branch.rolesExplicit,
-    scope: [...branch.scope].sort(),
+    access: [...branch.access].sort(),
+    resourceScope: [...branch.resourceScope].sort(),
     scopeExplicit: branch.scopeExplicit,
-    scopeKind: branch.scopeKind,
     ...(branch.scopeRelation === undefined ? {} : { scopeRelation: branch.scopeRelation }),
     outcomes: [...branch.outcomes].sort(),
     scenarios: branch.scenarios,
@@ -169,15 +172,18 @@ function freeze(branch: Mutable): Branch {
 /** The nominal case first: it is the one read first. */
 function byState(a: Branch, b: Branch): number {
   if (a.actor !== b.actor) return a.actor.localeCompare(b.actor);
-  const preconditions = (branch: Branch) => [...branch.facts, ...branch.roles, ...branch.scope, ...branch.authentications];
+  const preconditions = (branch: Branch) => [...branch.facts, ...branch.roles, ...branch.access, ...branch.resourceScope, ...branch.authentications];
   const aPre = preconditions(a);
   const bPre = preconditions(b);
   if (aPre.length !== bPre.length) return aPre.length - bPre.length;
 
-  return aPre.join(' ').localeCompare(bPre.join(' '));
+  return aPre.join(' ').localeCompare(bPre.join(' ')) || label(a).localeCompare(label(b));
 }
 
 const NOMINAL = '·';
+const ROLE = '@';
+const ACCESS = '#';
+const RESOURCE_SCOPE = '~';
 
 export function formatBranches(views: readonly ActionBranches[], translate: Translate<MessageKey>): string {
   if (views.length === 0) return translate('branches.none');
@@ -203,7 +209,7 @@ export function formatBranches(views: readonly ActionBranches[], translate: Tran
     lines.push('');
   }
 
-  lines.push(translate('branches.legend', { nominal: NOMINAL }));
+  lines.push(translate('branches.legend', { nominal: NOMINAL, role: ROLE, access: ACCESS, resourceScope: RESOURCE_SCOPE }));
 
   return lines.join('\n');
 }
@@ -211,8 +217,9 @@ export function formatBranches(views: readonly ActionBranches[], translate: Tran
 function label(branch: Branch): string {
   const parts = [
     ...branch.facts,
-    ...branch.roles.map((role) => `@${role}`),
-    ...branch.scope.map((resource) => `#${resource}`),
+    ...branch.roles.map((role) => `${ROLE}${role}`),
+    ...branch.access.map((access) => `${ACCESS}${access}`),
+    ...branch.resourceScope.map((resourceScope) => `${RESOURCE_SCOPE}${resourceScope}`),
     ...branch.authentications,
   ];
   return parts.length === 0 ? NOMINAL : parts.join(' · ');

@@ -13,7 +13,7 @@ files import `@semantic-cucumber/cucumber`, which re-exports what they need.
 Database and bus clients are optional peer dependencies, installed by the suite according to the URL it
 uses: `mysql2`, `pg`, `mongodb`, `redis`, `@confluentinc/kafka-javascript`, `amqplib`.
 
-Documentation, installed with `@semantic-cucumber/cucumber`:
+Documentation:
 [get started](https://www.npmjs.com/package/@semantic-cucumber/cucumber) ·
-`node_modules/@semantic-cucumber/cucumber/docs/reference.md` (systems and views, §10) ·
-`docs/engines.md` (writing your own engine).
+[systems and views](https://semantic-cucumber.dev/docs/concepts/systems-and-views) ·
+[writing your own engine](https://semantic-cucumber.dev/docs/extend/writing-an-engine).

@@ -11,7 +11,7 @@ import { migrationViewOf, questionsViewOf, stackMatrixViewOf, uncoveredViewOf, t
 import type { GapQuestion } from '../../../../../model/judgements/project/synthesis';
 import type { MigrationView, QuestionView, StackMatrixView, UncoveredView } from './sections/home-sections-view';
 import type { SourcesReading } from './guidance/missing-sources';
-import { useCaseHolesOf } from '../explorer/holes/use-case-holes';
+import { useCaseHolesOf } from '../../../../../model/judgements/project/migration/use-case-holes';
 import type { ReportModel } from '../../../../../model/judgements/project/model';
 import { homeHeaderOf, type HomeHeaderFacts } from './header/home-header';
 import { waysScreenOf, type WaysScreen } from '../../shared/way/way-view';

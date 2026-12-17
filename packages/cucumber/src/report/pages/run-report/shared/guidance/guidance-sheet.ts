@@ -4,7 +4,7 @@ import { onlyNominalUseCasesOf, unwrittenCasesOf } from '../../../../../model/ju
 import { actionLabel, pageLabel } from '../../../../../model/judgements/project/front-facet';
 import { runKeyOf } from '../../../../../vocabulary/scenario-identity';
 import { capitalizeFirst } from '../../../../../support/text/capitalize-first';
-import { useCaseHolesOf } from '../../back/explorer/holes/use-case-holes';
+import { useCaseHolesOf } from '../../../../../model/judgements/project/migration/use-case-holes';
 import { backGuidanceSheetOf, type BackGuidanceReading } from '../../back/home/guidance/back-guidance';
 import { frontSynthesisOf } from '../../front/home/front-home-input';
 import { frontGuidanceSheetOf, type FrontGuidanceReading } from '../../front/home/front-guidance';

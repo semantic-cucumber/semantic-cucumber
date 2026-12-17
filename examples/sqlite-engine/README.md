@@ -1,23 +1,28 @@
-# sqlite-engine — un moteur écrit hors de la lib (047 lot 6)
+# sqlite-engine — an engine written outside the library
 
-La preuve que [`engines.md`](../../packages/cucumber/docs/engines.md) suffit : un moteur SQLite écrit en ne suivant
-que ce guide, sans rien changer à la lib, et qui n'importe que l'API publique de `@semantic-cucumber/system`.
+The proof that the engine guide ([Writing an engine](https://semantic-cucumber.dev/docs/extend/writing-an-engine)
+and [The engine contract](https://semantic-cucumber.dev/docs/extend/engine-contract)) is enough. It is a SQLite
+engine written by following that guide alone, without changing anything in the library, and it imports only the
+public API of `@semantic-cucumber/system`.
 
 ```
-service/library.ts      le service testé : un guichet de prêt qui écrit ses prêts dans SQLite
-test/integration/       la suite semantic-cucumber : une vue Systems.SqlDatabase, inchangée d'un moteur à l'autre
+service/library.ts      the service under test, a lending desk that writes its loans to SQLite
+test/integration/       the semantic-cucumber suite, with a Systems.SqlDatabase view that stays the same from one engine to another
   semantics/systems/engines/
-    sqlite.ts                 le moteur : dialecte, client sur node:sqlite (rien à installer), Engines.sql(…)
-    sqlite.contract.test.ts   le contrat SQL de la lib joué sur ce moteur (Vitest, dans npm run test:unit)
-    sqlite.test.ts            ses tests propres
-                              (la suite charge semantics/**/!(*.test).ts : Cucumber ne les charge pas)
+    sqlite.ts                 the engine: dialect, client on node:sqlite (nothing to install), Engines.sql(…)
+    sqlite.contract.test.ts   the library's SQL contract played on this engine (Vitest, in npm run test:unit)
+    sqlite.test.ts            its own tests
+                              (the suite loads semantics/**/!(*.test).ts, so Cucumber does not load them)
 ```
 
 ```bash
-npm run ti:run -w @examples/sqlite-engine     # 3 scénarios, le rapport montre la base « library »
-npx vitest run examples/sqlite-engine          # le contrat SQL : 7 cas (sans empreinte : SQLite n'a pas de hachage)
+npm run ti:run -w @examples/sqlite-engine     # 3 scenarios, the report shows the "library" database
+npx vitest run examples/sqlite-engine          # the SQL contract and the engine's own tests
 ```
 
-Le service tourne dans le processus de la suite, derrière le transport (`back({ send })`) : l'exemple n'a besoin
-ni de port ni de conteneur. La base est un fichier (`.data/library.db`), lu par le moteur comme un service distant
-l'écrirait. `DATABASE_URL` en choisit un autre.
+The contract leaves out its fingerprint cases, because SQLite has no hash function and the dialect declares no
+fingerprint.
+
+The service runs inside the suite's process, behind the transport (`back({ send })`), so the example needs neither
+a port nor a container. The database is a file (`.data/library.db`), read by the engine as a remote service would
+write it. `DATABASE_URL` picks another one.

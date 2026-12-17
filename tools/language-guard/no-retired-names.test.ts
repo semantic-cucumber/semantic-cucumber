@@ -37,7 +37,7 @@ describe('what the library prints and publishes', () => {
   });
 
   it('offers no retired name in its published pages', () => {
-    const pages = trackedFiles('packages/*/README.md', 'packages/*/docs/*.md');
+    const pages = trackedFiles('packages/*/README.md');
     expect(pages.flatMap(offendingParagraphs)).toEqual([]);
   });
 });

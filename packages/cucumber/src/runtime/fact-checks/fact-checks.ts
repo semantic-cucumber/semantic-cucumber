@@ -76,7 +76,7 @@ export class FactChecks {
     const [first] = this.checks as [FactCheck];
     return new Error(
       `${this.describedAs} is played with a ${attachment.kind}, but its definition ${why}. ` +
-        `Write it: ${first.writtenAs}, (observed, { ${attachment.key} }) => observed.should.contain(${attachment.key}))`,
+        `Write it: ${first.writtenAs}, (observed, { ${attachment.key} }) => observed.should.${comparisonOf(attachment)}(${attachment.key}))`,
     );
   }
 }
@@ -84,6 +84,11 @@ export class FactChecks {
 interface Attachment {
   readonly kind: 'DataTable' | 'DocString';
   readonly key: 'table' | 'docString';
+}
+
+// Each row of a table names an entry: containExactly reads them all, where contain would leave the others unverified.
+function comparisonOf(attachment: Attachment): string {
+  return attachment.key === 'table' ? 'containExactly' : 'contain';
 }
 
 function attachmentOf(input: StepInput): Attachment | undefined {

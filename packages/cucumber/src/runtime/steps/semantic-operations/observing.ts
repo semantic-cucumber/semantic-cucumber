@@ -1,4 +1,5 @@
 import { deliveringDelta, deliveringPresent, notingRead } from '../../fact-checks/effects';
+import { entriesRead } from '../../fact-checks/entries-read';
 import { type CompositeDelta, type ReceivedCall, type RecordedRequest } from '@semantic-cucumber/system';
 import { assertNoChange, descendantsOf, hasMoved, isComposite, type KeptNow } from '@semantic-cucumber/system/internal';
 import type { AnyObservable } from '../../observation/observation';
@@ -198,7 +199,9 @@ function readingCalls(code: Callback, target: unknown): Callback {
   return async function (this: unknown, delta: unknown, input: unknown): Promise<unknown> {
     const calls = callsOf(delta, target);
     try {
-      return await code.call(this, calls, input);
+      const returned = await code.call(this, calls, input);
+      reportCallsReadAsRequests(calls, delta);
+      return returned;
     } catch (error) {
       if (Array.isArray(calls) && calls.length === 0 && error instanceof Error) Object.assign(error, { [FAILED_WITHOUT_CALL]: true });
       throw error;
@@ -224,8 +227,9 @@ function notingNearMisses(code: StepBody, target: CallTarget): StepBody {
 // whole system would pass with nothing in it.
 function somethingHappenedIn(system: string, verb: string): Callback {
   return (delta: unknown) => {
-    if (Array.isArray(delta) || delta === undefined || delta === null) return refuseNothingObserved(delta);
-    if (!hasMoved(delta)) throw new Error(`${NOTHING_HAPPENED[verb] ?? 'Nothing changed in'} "${system}" during this When.`);
+    if (Array.isArray(delta) || delta === undefined || delta === null) refuseNothingObserved(delta);
+    else if (!hasMoved(delta)) throw new Error(`${NOTHING_HAPPENED[verb] ?? 'Nothing changed in'} "${system}" during this When.`);
+    readNothingOf(delta);
   };
 }
 
@@ -234,7 +238,13 @@ const NOTHING_HAPPENED: Readonly<Record<string, string>> = { sent: 'Nothing was 
 function somethingCalled(target: CallTarget): Callback {
   return (calls: unknown) => {
     if (Array.isArray(calls) && calls.length === 0) throw new Error(`"${target.description ?? target.name}" was not requested during this When.`);
+    readNothingOf(calls);
   };
+}
+
+// A verb with no callback says that something changed, never what: its content stays to verify.
+function readNothingOf(delivered: unknown): void {
+  entriesRead.report(delivered, []);
 }
 
 /** The marker is for the library, not for Cucumber. */
@@ -288,4 +298,11 @@ function requiresActivationError(pattern: unknown): Error {
     `Then.Fact('${String(pattern)}') requires the library to be activated by initSemantics: without it, ` +
       'no delta is measured. Call initSemantics.',
   );
+}
+
+// The observation keeps the requests the calls were built from, one call per request in the same order.
+function reportCallsReadAsRequests(calls: unknown, requests: unknown): void {
+  const read = entriesRead.takenFrom(calls);
+  if (read === undefined || !Array.isArray(calls) || !Array.isArray(requests)) return;
+  entriesRead.report(requests, read === 'all' ? 'all' : read.map((call) => requests[calls.indexOf(call)]));
 }

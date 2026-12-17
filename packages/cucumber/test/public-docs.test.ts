@@ -2,9 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
-import { CATALOGS, createTranslator } from '../src/i18n';
-import { CLI_COMMANDS } from '../src/entry-points/cli/dispatch/cli-commands';
-import { commandHelpText, generalHelpText, shownCommands } from '../src/entry-points/cli/help/help-text';
 import { escapeRegExp } from '../src/support/escape-regexp';
 
 const packageRoot = path.resolve(__dirname, '..');
@@ -26,11 +23,7 @@ interface DocumentedImport {
 }
 
 function publicDocuments(): string[] {
-  const docs = path.join(packageRoot, 'docs');
-  return [
-    path.join(packageRoot, 'README.md'),
-    ...fs.readdirSync(docs).filter((file) => file.endsWith('.md')).map((file) => path.join(docs, file)),
-  ];
+  return [path.join(packageRoot, 'README.md')];
 }
 
 function typeScriptBlocks(markdown: string): string[] {
@@ -178,25 +171,5 @@ describe('the published documentation', () => {
     );
 
     expect(claims).toEqual([]);
-  });
-});
-
-// `--stack all`, the `matrix` key and seven options shown by --help were missing
-// from the reference. Every command and option of the help must have its line there.
-describe('the reference documents what --help shows', () => {
-  const translate = createTranslator(CATALOGS.en, 'en');
-  const usage = [generalHelpText(CLI_COMMANDS, translate), ...shownCommands(CLI_COMMANDS).map((command) => commandHelpText(command.help, translate))].join('\n');
-  const reference = fs.readFileSync(path.join(packageRoot, 'docs/reference.md'), 'utf8');
-  const commandLine = reference.slice(reference.indexOf('## 15.'), reference.indexOf('## 16.'));
-
-  it('lists every command of the help in the command table', () => {
-    const commands = shownCommands(CLI_COMMANDS).map((command) => command.name);
-    expect(commands.length).toBeGreaterThan(9);
-    for (const command of commands) expect(commandLine, command).toContain(`\`${command}`);
-  });
-
-  it('documents every option of the help', () => {
-    const options = [...usage.matchAll(/^ {2}(--[a-z-]+(?: all)?)/gm)].map((match) => match[1]!);
-    for (const option of options) expect(commandLine, option).toContain(`\`${option}`);
   });
 });

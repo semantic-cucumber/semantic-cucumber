@@ -52,6 +52,20 @@ describe('startSequenceTelemetry', () => {
     expect(createSdk).toHaveBeenCalledWith('/tmp/trace.ndjson');
   });
 
+  it('tells the trace file once the SDK has started, so the report knows the service is instrumented', () => {
+    const sdk = fakeSdk();
+    const startedSeen: boolean[] = [];
+
+    startSequenceTelemetry({
+      createSdk: () => sdk,
+      onStarted: (traceFilePath) => startedSeen.push(sdk.started && traceFilePath === '/tmp/trace.ndjson'),
+      env: { [TRACE_FILE_ENV]: '/tmp/trace.ndjson' },
+      registerShutdown: () => {},
+    });
+
+    expect(startedSeen).toEqual([true]);
+  });
+
   it('starts nothing when another SDK holds the process, and hands the trace file to say why', () => {
     const createSdk = vi.fn();
     const onTracingTaken = vi.fn();

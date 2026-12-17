@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "The integration tests of the demo-shop storefront (evol 089): the same features played against the Angular and the vanilla implementations, the services answered by the browser.",
+  "description": "The integration tests of the demo-shop storefront: the same features played against the Angular and the vanilla implementations, the services answered by the browser.",
   "scripts": {
     "ti": "semantic-cucumber run",
     "ti:angular": "APP_BASE_URL=http://localhost:4320 NODE_OPTIONS=\"--import tsx\" cucumber-js --config cucumber.mjs --exit",

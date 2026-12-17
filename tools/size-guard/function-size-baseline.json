@@ -10,7 +10,6 @@
   "cucumber/src/entry-points/server/serve.ts › serveReport": 88,
   "cucumber/src/model/judgements/project/coverage/action-coverage.ts › buildActionCoverage": 68,
   "cucumber/src/model/judgements/project/front-facet.ts › pageElementCards": 81,
-  "cucumber/src/model/scenario-building/model-in-progress.ts › freeze": 84,
   "cucumber/src/report/pages/application/map/drawing/exchange-geometry.ts › exchangeGeometry": 201,
   "cucumber/src/report/pages/application/map/drawing/map-data.ts › mapDataOf": 86,
   "cucumber/src/report/pages/application/map/gestures/use-map-gestures.ts › useMapGestures": 79,

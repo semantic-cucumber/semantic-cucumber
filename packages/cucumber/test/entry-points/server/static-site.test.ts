@@ -67,6 +67,19 @@ describe('the pages of a repository of results, exported for Pages', () => {
     expect(home).not.toContain('id="runTile"');
   });
 
+  it("keeps the rail and the project's bar on each report, as on the project's home", () => {
+    const clone = repositoryOf('api', 'catalog');
+
+    writeHubSite(clone, { kind: 'application', name: 'Marketplace' }, surroundings);
+
+    for (const [file, up] of [['projects/api/index.html', '../../'], ['projects/api/execution/main.html', '../../../']] as const) {
+      const report = read(clone, file);
+      expect(report).toContain('<body class="with-rail">');
+      expect(report).toContain(`class="rail-project" href="${up}projects/catalog/home.html"`);
+      expect(report).toContain(`<a class="frame-title" href="${up}projects/api/home.html">api</a>`);
+    }
+  });
+
   it("opens a project's repository on its report, and leaves out the pages of a former export", () => {
     const clone = repositoryOf('api');
     fs.mkdirSync(path.join(clone, 'public', 'gone'), { recursive: true });

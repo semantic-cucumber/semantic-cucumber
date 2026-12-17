@@ -15,7 +15,8 @@ import { usePageContext } from '../../../../../shell/start/page-context';
 import { GherkinScript } from '../screens/scenario/script/GherkinScript';
 import { FamilyIcon } from '../../../../../ui/components/FamilyIcon';
 import { shownAt } from '../../../../../ui/text/shown';
-import { holeScenariosScreenOf, holesScreenOf, useCaseHolesOf, type HoleScenariosScreen } from './use-case-holes';
+import { useCaseHolesOf } from '../../../../../../model/judgements/project/migration/use-case-holes';
+import { holeScenariosScreenOf, holesScreenOf, type HoleScenariosScreen } from './use-case-holes';
 import { scenariosWithOneActOf } from '../../../../../../model/judgements/project/migration/scenarios-of-one-act';
 import { scenarioStatusOf } from '../../../../../../model/judgements/project/run/scenario-status';
 

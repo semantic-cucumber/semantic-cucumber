@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { ScenarioObservation } from '../../../src/runtime/observation/observation';
 import { WatchCost } from '../../../src/runtime/observation/watch-cost';
-import { Operation, Systems, type ExternalApiDriver, type RecordedRequest, together, derived, type Observable, type StoredTable, useDrivers } from '@semantic-cucumber/system';
-import { channelNotObserved, forgetDrivers, forgetStubbedQueries, noteStubbedCommand, noteStubbedQuery, noteOutageStub, recordedRequest } from '@semantic-cucumber/system/internal';
+import { changeOf } from '../../../src/runtime/observation/effect-change';
+import { departuresOf } from '../../../src/runtime/fact-checks/screen-occurrences';
+import { Operation, Systems, SqlDriver, mysqlDialect, table, type ExternalApiDriver, type RecordedRequest, type SqlClient, together, derived, type Observable, type StoredTable, useDrivers } from '@semantic-cucumber/system';
+import { channelNotObserved, forgetDrivers, nextReadTurn, forgetStubbedQueries, noteStubbedCommand, noteStubbedQuery, noteOutageStub, recordedRequest } from '@semantic-cucumber/system/internal';
 
 function journal(name: string) {
   const entries: string[] = [];
@@ -678,6 +680,24 @@ describe('untested state writes', () => {
     expect(await observation.holes()).toEqual([]);
   });
 
+  // Denounced twice otherwise: once by its unread rows, once by the fingerprint of its table.
+  it('leaves the table of a facet read in part covered for its fingerprint', async () => {
+    const table = sentinel('db:shipping.shipment');
+    const facet = journal('db:shipping.shipment.created');
+    const observation = new ScenarioObservation();
+    observation.watch([facet.system]);
+    observation.watchForHoles([table.system]);
+
+    await observation.baselineSentinels();
+    await observation.enterActionGroup();
+    table.wrote();
+    facet.add('POST');
+    observation.noteEntriesRead(facet.system, (await observation.delta(facet.system)) as readonly unknown[], []);
+    await observation.snapshotSentinels();
+
+    expect(await observation.holes()).toEqual([]);
+  });
+
   // The docs promise a table without a cheap fingerprint is read in full, slower but right.
   describe('a table whose engine has no fingerprint', () => {
     function unfingerprinted(name: string, storedTable?: StoredTable) {
@@ -777,6 +797,26 @@ describe('untested state writes', () => {
       const observation = await written(whole.system, [whole, awaitingLabel]);
 
       expect((await observation.holes()).map((hole) => hole.system.name)).toEqual(['db:shipments.awaitingLabel']);
+    });
+
+    it('denounces only the whole table when neither it nor its slice was asserted', async () => {
+      const orders = sentinel('db:orders.orders', { database: 'db:orders', instance: 'default', table: 'orders', sliced: false });
+      const whole = sentinel('db:shipments.shipments', { ...shipments, sliced: false });
+      const awaitingLabel = sentinel('db:shipments.awaitingLabel', { ...shipments, sliced: true });
+
+      const observation = await written(orders.system, [whole, awaitingLabel]);
+
+      expect((await observation.holes()).map((hole) => hole.system.name)).toEqual(['db:shipments.shipments']);
+    });
+
+    it('keeps the slice when the table that moved beside it is one of the same name in another database', async () => {
+      const orders = sentinel('db:orders.orders', { database: 'db:orders', instance: 'default', table: 'orders', sliced: false });
+      const elsewhere = sentinel('db:orders.shipments', { database: 'db:orders', instance: 'default', table: 'shipments', sliced: false });
+      const awaitingLabel = sentinel('db:shipments.awaitingLabel', { ...shipments, sliced: true });
+
+      const observation = await written(orders.system, [elsewhere, awaitingLabel]);
+
+      expect((await observation.holes()).map((hole) => hole.system.name)).toEqual(['db:orders.shipments', 'db:shipments.awaitingLabel']);
     });
   });
 });
@@ -1003,6 +1043,20 @@ describe('the queries consumed during the When', () => {
       expect(waited).toEqual([]);
     });
 
+    it('waits once, the closing asking again after the last step re-read', async () => {
+      const uncalled = journal('query:sessions.me');
+      await noteStubbedQuery(uncalled.system);
+      const observation = new ScenarioObservation();
+      await observation.baselineConsumed();
+      await observation.snapshotConsumed();
+      const waited: number[] = [];
+
+      await observation.rereadUncalled(500, async (ms) => void waited.push(ms));
+      await observation.rereadUncalled(500, async (ms) => void waited.push(ms));
+
+      expect(waited).toEqual([500]);
+    });
+
     // The project's `After` purged the WireMock journal before our re-read.
     it('does not name uncalled a stub it could not read again, its call being unknown', async () => {
       let serverReset = false;
@@ -1023,14 +1077,13 @@ describe('the queries consumed during the When', () => {
     });
   });
 
-  it('does not name a stub a Given already used before the act', async () => {
+  it('does not name a stub the Given that set it up already called, in that same step', async () => {
     const me = journal('query:sessions.me');
     me.add('called by a previous scenario');
-    noteStubbedQuery(me.system);
+    await noteStubbedQuery(me.system);
     const observation = new ScenarioObservation();
 
-    await observation.markNewStubs();
-    me.add('the socket of a Given authenticates');
+    me.add('the socket of the Given authenticates');
     await observation.baselineConsumed();
     await observation.snapshotConsumed();
 
@@ -1040,14 +1093,34 @@ describe('the queries consumed during the When', () => {
   it('still names a stub only an earlier scenario called', async () => {
     const me = journal('query:sessions.me');
     me.add('called by a previous scenario');
-    noteStubbedQuery(me.system);
+    await noteStubbedQuery(me.system);
     const observation = new ScenarioObservation();
 
-    await observation.markNewStubs();
     await observation.baselineConsumed();
     await observation.snapshotConsumed();
 
     expect(observation.uncalledStubs()).toEqual(['query:sessions.me']);
+  });
+
+  it('does not name a stub whose journal the Given emptied after setting it up', async () => {
+    const entries = ['called by a previous scenario'];
+    const me: Observable<number, string[]> = {
+      name: 'query:sessions.me',
+      form: 'journal',
+      mark: async () => entries.length,
+      since: async (mark: number) => {
+        if (entries.length < mark) throw new Error('the journal was emptied');
+        return entries.slice(mark);
+      },
+    };
+    await noteStubbedQuery(me);
+    entries.length = 0;
+    const observation = new ScenarioObservation();
+
+    await observation.baselineConsumed();
+    await observation.snapshotConsumed();
+
+    expect(observation.uncalledStubs()).toEqual([]);
   });
 
   it('does not name a stubbed query whose absence a phrase asserted', async () => {
@@ -1439,5 +1512,326 @@ describe('a whole system down', () => {
     await observation.rereadUncalled(500, async () => void releaseStock.add('503'));
 
     expect(observation.outagesMet()).toEqual([{ system: 'inventory:reservations', met: ['inventory:reservations:releaseStock'] }]);
+  });
+});
+
+describe('the entries a phrase read of what it measured', () => {
+  async function measuredBy(observation: ScenarioObservation, system: Observable<unknown, unknown>): Promise<readonly unknown[]> {
+    return (await observation.delta(system)) as readonly unknown[];
+  }
+
+  it('leaves the entries the phrase did not read denounced, and only those', async () => {
+    const box = journal('mail:outbox');
+    const observation = new ScenarioObservation();
+    observation.watch([box.system]);
+
+    await observation.enterActionGroup();
+    box.add('order confirmed');
+    box.add('invoice');
+    const measured = await measuredBy(observation, box.system);
+    observation.noteEntriesRead(box.system, measured, [measured[0]]);
+    await observation.closeGroup();
+
+    expect(observation.unconsulted()).toEqual([{ system: box.system, delta: ['invoice'] }]);
+  });
+
+  it('denounces nothing when the phrase read every entry', async () => {
+    const box = journal('mail:outbox');
+    const observation = new ScenarioObservation();
+    observation.watch([box.system]);
+
+    await observation.enterActionGroup();
+    box.add('order confirmed');
+    observation.noteEntriesRead(box.system, await measuredBy(observation, box.system), 'all');
+    await observation.closeGroup();
+
+    expect(observation.unconsulted()).toEqual([]);
+  });
+
+  it('denounces every entry when the phrase read none, as a verb with no callback', async () => {
+    const box = journal('mail:outbox');
+    const observation = new ScenarioObservation();
+    observation.watch([box.system]);
+
+    await observation.enterActionGroup();
+    box.add('order confirmed');
+    observation.noteEntriesRead(box.system, await measuredBy(observation, box.system), []);
+    await observation.closeGroup();
+
+    expect(observation.unconsulted()).toEqual([{ system: box.system, delta: ['order confirmed'] }]);
+  });
+
+  it('counts what each phrase read, two phrases reading one entry each leaving nothing', async () => {
+    const box = journal('mail:outbox');
+    const observation = new ScenarioObservation();
+    observation.watch([box.system]);
+
+    await observation.enterActionGroup();
+    box.add('order confirmed');
+    box.add('invoice');
+    const first = await measuredBy(observation, box.system);
+    observation.noteEntriesRead(box.system, first, [first[0]]);
+    const second = await measuredBy(observation, box.system);
+    observation.noteEntriesRead(box.system, second, [second[1]]);
+    await observation.closeGroup();
+
+    expect(observation.unconsulted()).toEqual([]);
+  });
+
+  it('denounces nothing once a phrase read every entry, whatever another one read', async () => {
+    const box = journal('mail:outbox');
+    const observation = new ScenarioObservation();
+    observation.watch([box.system]);
+
+    await observation.enterActionGroup();
+    box.add('order confirmed');
+    box.add('invoice');
+    observation.noteEntriesRead(box.system, await measuredBy(observation, box.system), 'all');
+    const later = await measuredBy(observation, box.system);
+    observation.noteEntriesRead(box.system, later, [later[0]]);
+    await observation.closeGroup();
+
+    expect(observation.unconsulted()).toEqual([]);
+  });
+
+  it('denounces an entry that came after the phrase read, which no phrase verified', async () => {
+    const box = journal('mail:outbox');
+    const observation = new ScenarioObservation();
+    observation.watch([box.system]);
+
+    await observation.enterActionGroup();
+    box.add('order confirmed');
+    observation.noteEntriesRead(box.system, await measuredBy(observation, box.system), 'all');
+    box.add('order confirmed again');
+    await observation.closeGroup();
+
+    expect(observation.unconsulted()).toEqual([{ system: box.system, delta: ['order confirmed again'] }]);
+  });
+
+  it('denounces the unread entries of a leaf with the leaves nobody read, on the whole', async () => {
+    const grants = journal('customers:addAddress');
+    const reads = journal('customers:readCustomer');
+    const composite = together('customers', grants.system, reads.system);
+    const observation = new ScenarioObservation();
+    observation.watch([composite, grants.system]);
+
+    await observation.enterActionGroup();
+    grants.add('POST /addresses/home');
+    grants.add('POST /addresses/work');
+    reads.add('GET /customers/1');
+    const measured = await measuredBy(observation, grants.system);
+    observation.noteEntriesRead(grants.system, measured, [measured[0]]);
+    await observation.closeGroup();
+
+    const [movement] = observation.unconsulted();
+
+    expect(movement?.system.name).toBe('customers');
+    expect(movement?.delta).toEqual({ byLeaf: { 'customers:addAddress': ['POST /addresses/work'], 'customers:readCustomer': ['GET /customers/1'] } });
+  });
+
+  it('denounces every leaf that moved when a phrase read none of a whole, as a verb with no callback', async () => {
+    const grants = journal('customers:addAddress');
+    const reads = journal('customers:readCustomer');
+    const composite = together('customers', grants.system, reads.system);
+    const observation = new ScenarioObservation();
+    observation.watch([composite]);
+
+    await observation.enterActionGroup();
+    grants.add('POST /addresses/home');
+    observation.noteEntriesRead(composite, await observation.delta(composite), []);
+    await observation.closeGroup();
+
+    const [movement] = observation.unconsulted();
+
+    expect(movement?.delta).toEqual({ byLeaf: { 'customers:addAddress': ['POST /addresses/home'] } });
+    expect(observation.observed()).toEqual([]);
+  });
+
+  it.each([
+    ['before', true],
+    ['after', false],
+  ])('denounces no entry of a leaf when a phrase read the whole %s another read part of the leaf', async (_order, wholeFirst) => {
+    const grants = journal('customers:addAddress');
+    const reads = journal('customers:readCustomer');
+    const composite = together('customers', grants.system, reads.system);
+    const observation = new ScenarioObservation();
+    observation.watch([composite]);
+
+    await observation.enterActionGroup();
+    grants.add('POST /addresses/home');
+    grants.add('POST /addresses/work');
+    const readWhole = async () => observation.noteEntriesRead(composite, await observation.delta(composite), 'all');
+    const readPart = async () => {
+      const measured = await measuredBy(observation, grants.system);
+      observation.noteEntriesRead(grants.system, measured, [measured[0]]);
+    };
+    if (wholeFirst) {
+      await readWhole();
+      await readPart();
+    } else {
+      await readPart();
+      await readWhole();
+    }
+    await observation.closeGroup();
+
+    expect(observation.unconsulted()).toEqual([]);
+  });
+
+  it('denounces no entry of a source a phrase read in part when another read a slice derived from it', async () => {
+    const outbox = journal('mailer:shipmentRequest');
+    const mails = derived(outbox.system, 'mails', (entries) => entries);
+    const observation = new ScenarioObservation();
+    observation.watch([outbox.system, mails]);
+
+    await observation.enterActionGroup();
+    outbox.add('a request mail');
+    outbox.add('a reminder mail');
+    const measured = await measuredBy(observation, outbox.system);
+    observation.noteEntriesRead(outbox.system, measured, [measured[0]]);
+    observation.noteEntriesRead(mails, await observation.delta(mails), 'all');
+    await observation.closeGroup();
+
+    expect(observation.unconsulted()).toEqual([]);
+  });
+
+  it('denounces a state whose change is no list when the phrase read nothing of it', async () => {
+    let stock = 3;
+    const inventory: Observable<number, { readonly from: number; readonly to: number }> = {
+      name: 'cache:stock',
+      form: 'state',
+      mark: async () => stock,
+      since: async (mark) => ({ from: mark, to: stock }),
+    };
+    const observation = new ScenarioObservation();
+    observation.watch([inventory]);
+
+    await observation.enterActionGroup();
+    stock = 1;
+    observation.noteEntriesRead(inventory, await observation.delta(inventory), []);
+    await observation.closeGroup();
+
+    expect(observation.unconsulted().map((movement) => movement.delta)).toEqual([{ from: 3, to: 1 }]);
+  });
+
+  // history.feature: hiding an order takes its line off the list, and a phrase that reads that line alone leaves the others.
+  it('keeps the occurrences gone from the screen as removals, for the black box and among what stays unread', async () => {
+    let shown: readonly unknown[] = [{ id: 'o-1003' }, { id: 'o-1002' }, { id: 'o-1001' }];
+    const orders = { name: 'OrdersPage.orders', form: 'state', readsPresent: true, mark: async () => shown, since: async () => shown };
+    const gone = departuresOf(orders as never) as unknown as Observable<unknown, unknown>;
+    const observation = new ScenarioObservation();
+    observation.watch([gone]);
+    const removedOne = { kind: 'state', created: 0, updated: 0, removed: 1 };
+
+    await observation.enterActionGroup();
+    shown = [{ id: 'o-1003' }];
+    const measured = await measuredBy(observation, gone);
+    observation.noteEntriesRead(gone, measured, [measured[0]]);
+
+    expect(observation.observed().map((movement) => changeOf(movement.delta))).toEqual([removedOne]);
+    await observation.closeGroup();
+    expect(observation.unconsulted().map((movement) => changeOf(movement.delta))).toEqual([removedOne]);
+  });
+
+  it('keeps for the black box only the entries the phrase read', async () => {
+    const box = journal('mail:outbox');
+    const observation = new ScenarioObservation();
+    observation.watch([box.system]);
+
+    await observation.enterActionGroup();
+    box.add('order confirmed');
+    box.add('invoice');
+    const measured = await measuredBy(observation, box.system);
+    observation.noteEntriesRead(box.system, measured, [measured[1]]);
+
+    expect(observation.observed()).toEqual([{ system: box.system, delta: ['invoice'] }]);
+  });
+
+  it('keeps nothing for the black box when the phrase read no entry', async () => {
+    const box = journal('mail:outbox');
+    const observation = new ScenarioObservation();
+    observation.watch([box.system]);
+
+    await observation.enterActionGroup();
+    box.add('order confirmed');
+    observation.noteEntriesRead(box.system, await measuredBy(observation, box.system), []);
+
+    expect(observation.observed()).toEqual([]);
+  });
+
+  it('does not take a system that moved for an absence asserted when the phrase read no entry of it', async () => {
+    const box = journal('mail:outbox');
+    const observation = new ScenarioObservation();
+    observation.watch([box.system]);
+
+    await observation.enterActionGroup();
+    box.add('order confirmed');
+    observation.noteEntriesRead(box.system, await measuredBy(observation, box.system), []);
+
+    expect(observation.measuredUnchanged()).toEqual([]);
+  });
+
+  it('forgets between two groups what a phrase read', async () => {
+    const box = journal('mail:outbox');
+    const observation = new ScenarioObservation();
+    observation.watch([box.system]);
+
+    await observation.enterActionGroup();
+    box.add('order confirmed');
+    const first = await measuredBy(observation, box.system);
+    observation.noteEntriesRead(box.system, first, []);
+    await observation.enterActionGroup();
+    box.add('invoice');
+    await measuredBy(observation, box.system);
+    await observation.closeGroup();
+
+    expect(observation.unconsulted()).toEqual([{ system: box.system, delta: ['order confirmed'] }]);
+  });
+
+  describe('of a declared table', () => {
+    type Shipment = { id: number; status: string };
+
+    afterEach(() => forgetDrivers());
+
+    function shipments() {
+      const rows: Shipment[] = [];
+      const client: SqlClient = { query: async () => rows.map((row) => ({ ...row })), close: async () => undefined };
+      useDrivers({ sql: { default: new SqlDriver(client, mysqlDialect) } });
+      const database = new (Systems.SqlDatabase.with({ name: 'db:shipping', tables: { shipments: table<Shipment>('shipments', { key: 'id' }) } }))();
+      return { rows, state: database.tables.shipments, created: database.tables.shipments.created };
+    }
+
+    it('takes a row read then modified before the end of the act for the row that was read', async () => {
+      const { rows, state, created } = shipments();
+      const observation = new ScenarioObservation();
+      observation.watch([state, created]);
+
+      await observation.enterActionGroup();
+      rows.push({ id: 1, status: 'AWAITING_LABEL' });
+      const measured = await measuredBy(observation, created);
+      observation.noteEntriesRead(created, measured, [measured[0]]);
+      rows[0]!.status = 'LABELLED';
+      nextReadTurn();
+      await observation.closeGroup();
+
+      expect(observation.unconsulted()).toEqual([]);
+    });
+
+    it('denounces, on the table, the rows of a facet the phrase did not read', async () => {
+      const { rows, state, created } = shipments();
+      const observation = new ScenarioObservation();
+      observation.watch([state, created]);
+
+      await observation.enterActionGroup();
+      rows.push({ id: 1, status: 'AWAITING_LABEL' }, { id: 2, status: 'AWAITING_LABEL' });
+      const measured = await measuredBy(observation, created);
+      observation.noteEntriesRead(created, measured, [measured[0]]);
+      nextReadTurn();
+      await observation.closeGroup();
+
+      const [movement] = observation.unconsulted();
+
+      expect(movement?.system.name).toBe('db:shipping.shipments');
+      expect(movement?.delta).toEqual({ byLeaf: { 'db:shipping.shipments.created': [{ id: 2, status: 'AWAITING_LABEL' }] } });
+    });
   });
 });

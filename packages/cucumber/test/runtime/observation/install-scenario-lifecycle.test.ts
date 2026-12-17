@@ -69,7 +69,6 @@ function observedRun(findings: Findings) {
     watch: () => undefined,
     watchForHoles: () => undefined,
     openedPage: { checkTheScreenOf: () => undefined },
-    markNewStubs: async () => undefined,
     baselineSeed: logged('baselineSeed'),
     captureSeeded: logged('captureSeeded'),
     baselineSentinels: async () => undefined,
@@ -145,12 +144,14 @@ function observedRun(findings: Findings) {
     reports,
     phases,
     /** Plays a scenario of these steps to its end; the log then holds its closing alone when `closingOnly`. */
-    play: async (types: readonly StepType[], closingOnly = false) => {
-      const scenario = { pickle: { name: 'A scenario', steps: types.map((type) => ({ text: 'a step', type })) } };
+    play: async (types: readonly StepType[], closingOnly = false, { failingAt, stepsUnknown = false }: { failingAt?: number; stepsUnknown?: boolean } = {}) => {
+      const steps = types.map((type) => ({ text: 'a step', type }));
+      const scenario = { pickle: { name: 'A scenario', ...(stepsUnknown ? {} : { steps }) } };
       await before?.(scenario);
-      for (const type of types) {
+      for (const [index, type] of types.entries()) {
         await beforeStep?.({ pickleStep: { type } });
-        await afterStep?.({ pickleStep: { type }, result: { status: 'PASSED' } });
+        await afterStep?.({ pickleStep: { type }, result: { status: index === failingAt ? 'FAILED' : 'PASSED' } });
+        if (index === failingAt) break;
       }
       if (closingOnly) log.length = 0;
       await after?.(scenario);
@@ -206,6 +207,40 @@ describe('the end of an observed scenario', () => {
     expect(at('uncalledStubs')).toBeLessThan(at('reportUncalled'));
     expect(at('rereadUncalled')).toBeLessThan(at('snapshotReaction'));
     expect(at('snapshotReaction')).toBeLessThan(at('stubsOfTheActBefore'));
+  });
+
+  it('re-reads the stubs still uncalled at the last step, before an After of the project can empty the journal', async () => {
+    const run = observedRun(EVERYTHING);
+    await run.play(['Context', 'Action', 'Outcome']);
+    const at = (name: string) => run.log.indexOf(name);
+
+    expect(at('rereadUncalled')).toBeGreaterThanOrEqual(0);
+    expect(at('rereadUncalled')).toBeLessThan(at('receivedEvents'));
+  });
+
+  it('re-reads the stubs still uncalled at the step that stops the scenario, before the After', async () => {
+    const run = observedRun(EVERYTHING);
+    await run.play(['Context', 'Action', 'Outcome', 'Outcome'], false, { failingAt: 2 });
+    const at = (name: string) => run.log.indexOf(name);
+
+    expect(at('rereadUncalled')).toBeGreaterThanOrEqual(0);
+    expect(at('rereadUncalled')).toBeLessThan(at('receivedEvents'));
+  });
+
+  it('leaves the re-read to the After when the step count is unknown', async () => {
+    const run = observedRun(EVERYTHING);
+    await run.play(['Context', 'Action', 'Outcome'], false, { stepsUnknown: true });
+    const at = (name: string) => run.log.indexOf(name);
+
+    expect(at('rereadUncalled')).toBeGreaterThan(at('receivedEvents'));
+  });
+
+  it('re-reads the uncalled stubs before reading the consumed inputs, when the step count is unknown', async () => {
+    const run = observedRun(EVERYTHING);
+    await run.play(['Context', 'Action', 'Outcome'], false, { stepsUnknown: true });
+    const at = (name: string) => run.log.indexOf(name);
+
+    expect(at('rereadUncalled')).toBeLessThan(at('consumedInputs'));
   });
 
   it('ends the scenario last, its observation reset first', async () => {

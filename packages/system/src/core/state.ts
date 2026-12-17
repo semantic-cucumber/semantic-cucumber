@@ -1,6 +1,8 @@
 import { diffRows, type RowsDelta } from './row-diff';
 import type { Observable, ObservableForm, SemanticFamily } from './system';
 
+export const ROW_IDENTITY = Symbol('row identity');
+
 /**
  * A store keeps no history, so the mark is the state itself and the delta a comparison. The subclass says which rows
  * to look at: "the database" cannot be snapshotted, "this order's shipments" can.
@@ -28,6 +30,11 @@ export abstract class StateObservable<R> implements Observable<readonly R[], Row
   /** The whole content by default, so a modified row counts as a removal and an addition; a keyed view overrides it. */
   protected identity(row: R): string {
     return JSON.stringify(row);
+  }
+
+  /** For the library alone: an engine overrides `identity`, protected, and a public one would break its override. */
+  [ROW_IDENTITY](row: R): string {
+    return this.identity(row);
   }
 
   mark(): Promise<readonly R[]> {

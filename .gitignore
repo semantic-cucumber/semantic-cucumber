@@ -29,15 +29,15 @@ scratch-*
 !packages/cucumber/test/cli-scenarios/scratch-project.ts
 .generated-*
 
-# Left by a killed play of tools/report-mutations (087), cleaned at the next one
+# Left by a killed play of tools/report-mutations, cleaned at the next one
 **/__mutation-*.feature
 **/*.feature.before-mutation
 
 # The demo-shop stack lock (apps/demo-shop/shared/src/stack-lock.ts).
 apps/demo-shop/.stack-lock/
 
-# Projects the CLI scenarios play in (149), removed after each test
+# Projects the CLI scenarios play in, removed after each test
 packages/cucumber/test/.cli-scenarios/
 
-# progress of the release guide, its rehearsal and its release
+# progress of the release guide, kept for each version
 .release/
