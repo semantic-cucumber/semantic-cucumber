@@ -3,9 +3,11 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { ActionCases, ProjectSnapshot } from '../../../../src/workspace/history/trends/project-snapshot';
 import { ProjectStore } from '../../../../src/workspace/history/project-store';
-import { casesNews } from '../../../../src/workspace/sharing/publication/hub-news';
+import { gitWithoutPrompt } from '../../../../src/workspace/sharing/git-runner';
+import { publishToHub } from '../../../../src/workspace/sharing/publication/hub-publication';
+import { casesNews, readCasesNews } from '../../../../src/workspace/sharing/publication/hub-news';
 import { snapshot } from '../../history/history-fixtures';
-import { scratch } from '../hub-fixtures';
+import { bareRepository, pushLink, scratch } from '../hub-fixtures';
 
 let root: string;
 
@@ -74,5 +76,17 @@ describe('the cases a repository brings beyond what this machine holds of it', (
     const postgresSince = { ...measured('2026-10-08T19:58:00.000Z', 'a0c909f', [cancel(['nominal'])]), stack: 'postgres + rabbit', stackTags: '@migrated' };
 
     expect(casesNews(storeOf('hub', [mysqlBefore, postgresSince]), storeOf('machine', [mysqlBefore]))).toEqual([]);
+  });
+});
+
+describe('the news of a repository that holds a symbolic link', () => {
+  it('is none: nothing is read through the link', () => {
+    const repository = bareRepository(root);
+    const machine = storeOf('machine', [fetchedBefore]);
+    publishToHub({ url: repository, descriptor: { kind: 'project', name: 'demo-shop-inventory' }, projects: ['inventory'], store: storeOf('other', [fetchedBefore, publishedSince]) }, gitWithoutPrompt);
+    expect(readCasesNews(repository, machine, gitWithoutPrompt)).not.toBeUndefined();
+    pushLink(repository, root, 'projects/inventory/history/main.jsonl', path.join(root, 'elsewhere.jsonl'));
+
+    expect(readCasesNews(repository, machine, gitWithoutPrompt)).toBeUndefined();
   });
 });

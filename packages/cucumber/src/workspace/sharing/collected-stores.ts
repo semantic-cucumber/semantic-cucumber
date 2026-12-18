@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ProjectStore, type StoredProject } from '../history/project-store';
 import type { HubDescriptor } from './hub-descriptor';
+import { HubRefused } from './hub-refused';
 import { mergeProject } from './store-merge';
 
 const SKIPPED = new Set(['node_modules', '.git']);
@@ -32,9 +33,11 @@ export interface Gathered {
 
 /**
  * Merges the stores into one, keeping only the projects the repository is for: a pipeline that triggers the
- * collection by mistake cannot write another application's results into it.
+ * collection by mistake cannot write another application's results into it. Stores holding a symbolic link are refused
+ * whole: through a link, the merge would carry a file of the runner into the repository.
  */
 export function gatherStores(roots: readonly string[], descriptor: HubDescriptor, into: ProjectStore): Gathered {
+  if (roots.some(folderHoldsLinks)) throw new HubRefused('holds-links', '');
   const projects = new Set<string>();
   const foreign = new Set<string>();
   for (const root of roots) {
@@ -49,4 +52,8 @@ export function gatherStores(roots: readonly string[], descriptor: HubDescriptor
     }
   }
   return { projects: [...projects].sort(), foreign: [...foreign].sort() };
+}
+
+function folderHoldsLinks(folder: string): boolean {
+  return fs.readdirSync(folder, { withFileTypes: true }).some((entry) => entry.isSymbolicLink() || (entry.isDirectory() && folderHoldsLinks(path.join(folder, entry.name))));
 }

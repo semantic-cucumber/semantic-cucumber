@@ -1,6 +1,6 @@
 {
   "name": "@semantic-cucumber/system",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "The systems side of semantic-cucumber. It describes the databases, message buses, caches and external APIs a suite tests against, and measures what each act changes in them.",
   "keywords": [
     "cucumber",

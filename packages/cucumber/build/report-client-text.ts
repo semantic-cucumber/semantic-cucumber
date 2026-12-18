@@ -11,9 +11,17 @@ const BUNDLES: Readonly<Record<string, string>> = {
   'virtual:server-page-client-bundle': '../src/report/shell/start/server-page-entry.ts',
 };
 
+function entryFileOf(module: string): string {
+  return fileURLToPath(new URL(BUNDLES[module]!, import.meta.url));
+}
+
+export function clientBundleEntryFiles(): string[] {
+  return Object.keys(BUNDLES).map(entryFileOf);
+}
+
 function bundleOf(module: string): string {
   const result = buildSync({
-    entryPoints: [fileURLToPath(new URL(BUNDLES[module]!, import.meta.url))],
+    entryPoints: [entryFileOf(module)],
     bundle: true,
     format: 'iife',
     platform: 'browser',

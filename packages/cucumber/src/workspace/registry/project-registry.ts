@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { ProjectLaunch } from './project-launch';
+import { isLaunch, type ProjectLaunch } from './project-launch';
 import { frontOfModel } from './applications/front-model';
 import { KNOWN_FORMAT, formatWrittenIn, jsonIn, unknownFieldsOf } from '../history/store-format';
 
@@ -241,19 +241,6 @@ function withReadableLaunch(project: RegisteredProject): RegisteredProject {
   if (project.launch === undefined || isLaunch(project.launch)) return project;
   const { launch: _unreadable, ...rest } = project;
   return rest;
-}
-
-function isLaunch(value: unknown): value is ProjectLaunch {
-  const candidate = value as Partial<ProjectLaunch> | null;
-  return (
-    typeof candidate?.path === 'string' &&
-    typeof candidate.name === 'string' &&
-    typeof candidate.root === 'string' &&
-    typeof candidate.runFile === 'string' &&
-    typeof candidate.node === 'string' &&
-    Array.isArray(candidate.runArguments) &&
-    candidate.runArguments.every((argument) => typeof argument === 'string')
-  );
 }
 
 function withoutUndefined<T extends object>(value: T): Partial<T> {

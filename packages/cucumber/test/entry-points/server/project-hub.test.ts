@@ -417,6 +417,18 @@ describe('the one server', () => {
     expect(identity).toMatchObject({ product: 'semantic-cucumber', version: '1.2.0', projects: [back] });
     expect(server.control('/projects/back/', 'GET')).toBeUndefined();
   });
+
+  it('takes nothing that is not a launch, answering 400', () => {
+    const server = hub();
+    const back = suite('back');
+    const { runArguments: _arguments, ...withoutArguments } = launchOf(back, { root: '.', rootGiven: false });
+
+    const answer = server.control('/__semantic-cucumber/projects', 'POST')?.(JSON.stringify({ ...withoutArguments, runArguments: [1] }));
+    const identity = JSON.parse(server.control('/__semantic-cucumber', 'GET')?.('').body ?? '{}');
+
+    expect(answer?.status).toBe(400);
+    expect(identity.projects).toEqual([]);
+  });
 });
 
 describe('projects arranged into an application from the rail', () => {

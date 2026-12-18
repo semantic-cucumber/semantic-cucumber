@@ -7,7 +7,7 @@ import { gitWithoutPrompt } from '../../../src/workspace/sharing/git-runner';
 import { fetchFromHub } from '../../../src/workspace/sharing/hub-fetch';
 import { publishToHub } from '../../../src/workspace/sharing/publication/hub-publication';
 import { HubRefused } from '../../../src/workspace/sharing/hub-refused';
-import { bareRepository, scratch, storeWith } from './hub-fixtures';
+import { bareRepository, pushLink, scratch, storeWith } from './hub-fixtures';
 
 let root: string;
 
@@ -85,6 +85,21 @@ describe('fetching a repository written by a later version of the library', () =
     const fetch = () => fetchFromHub({ url: repository, descriptor: acme, projects: ['api', 'catalog'] }, store, gitWithoutPrompt);
 
     expect(fetch).toThrowError(expect.objectContaining({ refusal: 'newer-format' }));
+    expect(store.projects()).toEqual([]);
+  });
+});
+
+describe('fetching a repository that holds a symbolic link', () => {
+  it('is refused, nothing of what the link points to taken into the store', () => {
+    const repository = sharedRepository();
+    const secret = path.join(root, 'secret.txt');
+    fs.writeFileSync(secret, 'a secret of this machine');
+    pushLink(repository, root, 'projects/api/latest/main/run.json', secret);
+    const store = new ProjectStore(path.join(root, 'fresh-machine'));
+
+    const fetch = () => fetchFromHub({ url: repository, descriptor: acme, projects: ['api', 'catalog'] }, store, gitWithoutPrompt);
+
+    expect(fetch).toThrowError(expect.objectContaining({ refusal: 'holds-links' }));
     expect(store.projects()).toEqual([]);
   });
 });

@@ -1,5 +1,5 @@
 import type { Locale, MessageKey, Translate } from '../../i18n';
-import type { KnownProject } from '../../workspace/registry/applications/project-choices';
+import { registeredLaunchOf, type KnownProject } from '../../workspace/registry/applications/project-choices';
 import type { Browser, ServeOptions } from './serve';
 import type { ReportSettings } from '../../report/pages/run-report/document/render-report';
 import { delegatedRunner } from './runs/delegated-run';
@@ -66,7 +66,7 @@ export async function serveProject(launch: ProjectLaunch, page: ProjectView, ope
         // The most recent version serves everyone: it reads what an older one writes, not the other way round.
         const launches = (await stop(compatible.at)) ?? [];
         await start(compatible.at, dependencies.logFile);
-        for (const former of launches) if (former.path !== launch.path) await confide(compatible.at, former);
+        for (const former of registeredLaunches(launches, launch, dependencies.registered())) await confide(compatible.at, former);
         dependencies.note(translate('cli.serverTakenOver', { former: compatible.identity.version, version }));
       }
       const id = await confide(compatible.at, launch);
@@ -106,6 +106,15 @@ export async function serveProject(launch: ProjectLaunch, page: ProjectView, ope
       listening: { port, onPortTaken: dependencies.onPortTaken },
     },
   );
+}
+
+// Only the folders are taken from what the stopped server answers: any program listening on its port may answer with
+// a launch of its own, naming the program to run.
+function registeredLaunches(served: readonly ProjectLaunch[], launch: ProjectLaunch, registered: readonly KnownProject[]): ProjectLaunch[] {
+  return served.flatMap((former) => {
+    const kept = registeredLaunchOf(registered, former.path);
+    return kept === undefined || kept.path === launch.path ? [] : [kept];
+  });
 }
 
 /**

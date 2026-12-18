@@ -1,11 +1,10 @@
-import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import type { MessageKey, Translate } from '../../../i18n';
 import { withoutCredentials } from '../../../workspace/history/ci-environment';
 import type { Git } from '../../../workspace/sharing/git-runner';
+import { withFreshClone } from '../../../workspace/sharing/hub-clone';
 import { collectIntoHub, HUB_TOKEN_VARIABLE, missingPushing, pushingUrl, type Collected, type Collection } from '../../../workspace/sharing/hub-collect';
-import { HubRefused } from '../../../workspace/sharing/hub-refused';
+import { HubRefused, type HubRefusal } from '../../../workspace/sharing/hub-refused';
 import { refusalKey } from '../../../workspace/sharing/hub-target';
 import { readCheckedCommandLine } from '../command-line/command-line';
 import { COLLECT_SPECIFICATION } from './history-options';
@@ -42,23 +41,27 @@ export function runCollect(args: readonly string[], console: CollectConsole, dep
     return 1;
   }
   const shown = withoutCredentials(url);
-  // Cloned first for what the repository holds: its descriptor turns away the stores of other projects.
-  const checkout = fs.mkdtempSync(path.join(os.tmpdir(), 'semantic-results-'));
+  const sources = folders.length > 0 ? folders.map((folder) => path.resolve(cwd, folder)) : [cwd];
   try {
-    const cloned = git(['clone', '--depth', '1', '--quiet', url, checkout]);
-    if (!cloned.ok) {
-      console.err(translate('history.collect.cloneRefused', { url: shown, reason: withoutCredentials(cloned.stderr.trim()) }));
+    // Cloned first for what the repository holds: its descriptor turns away the stores of other projects.
+    const collected = withFreshClone(url, git, 'last-commit', (checkout) =>
+      collectIntoHub({ folders: sources, repository: checkout, url, ...(dependencies.site !== undefined ? { site: dependencies.site } : {}) }, git),
+    );
+    if ('refusal' in collected) {
+      const { refusal, said } = collected;
+      console.err(refusal === 'holds-links' ? refusedLine(translate, refusal, said) : translate('history.collect.cloneRefused', { url: shown, reason: withoutCredentials(said) }));
       return 1;
     }
-    const sources = folders.length > 0 ? folders.map((folder) => path.resolve(cwd, folder)) : [cwd];
-    return published(collectIntoHub({ folders: sources, repository: checkout, url, ...(dependencies.site !== undefined ? { site: dependencies.site } : {}) }, git), shown, console, dependencies);
+    return published(collected.result, shown, console, dependencies);
   } catch (error) {
     if (!(error instanceof HubRefused)) throw error;
-    console.err(translate('history.publish.refused', { reason: translate(refusalKey(error.refusal), { holds: error.said, name: '' }) }));
+    console.err(refusedLine(translate, error.refusal, error.said));
     return 1;
-  } finally {
-    fs.rmSync(checkout, { recursive: true, force: true });
   }
+}
+
+function refusedLine(translate: Translate<MessageKey>, refusal: HubRefusal, said: string): string {
+  return translate('history.publish.refused', { reason: translate(refusalKey(refusal), { holds: said, name: '' }) });
 }
 
 function collectArguments(args: readonly string[]): { readonly into?: string; readonly folders: readonly string[] } {

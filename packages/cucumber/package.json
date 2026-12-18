@@ -1,6 +1,6 @@
 {
   "name": "@semantic-cucumber/cucumber",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Cucumber tests that know what they test. It measures what each scenario changes in your systems and reports what no step checks.",
   "keywords": [
     "cucumber",
@@ -76,7 +76,7 @@
   },
   "peerDependencies": {
     "@cucumber/cucumber": ">=10",
-    "@semantic-cucumber/system": "0.1.1",
+    "@semantic-cucumber/system": "0.1.2",
     "typescript": ">=5.4"
   },
   "devDependencies": {

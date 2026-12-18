@@ -1,10 +1,8 @@
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { ProjectStore } from '../../history/project-store';
 import { storeIsNewer } from '../../history/store-format';
 import { changesBetween, type ActionCasesMove } from '../../history/trends/what-changed';
 import type { Git } from '../git-runner';
+import { withFreshClone } from '../hub-clone';
 import { snapshotIdentity } from '../store-merge';
 
 /** The cases a project gained or lost in what a repository holds beyond what this machine has of it. */
@@ -44,13 +42,8 @@ function trackMoves(hub: ProjectStore, machine: ProjectStore, projectId: string,
   return cases?.kind === 'cases' ? { gained: cases.gained, lost: cases.lost } : { gained: [], lost: [] };
 }
 
-/** What a repository brings in cases, read from a shallow clone thrown away after; none when git cannot clone it, nor from one a later version of the library wrote. */
+/** What a repository brings in cases; none from one this machine may not read, nor from one a later version of the library wrote. */
 export function readCasesNews(url: string, machine: ProjectStore, git: Git): ProjectCasesNews[] | undefined {
-  const clone = fs.mkdtempSync(path.join(os.tmpdir(), 'semantic-hub-news-'));
-  try {
-    if (!git(['clone', '--depth', '1', '--quiet', url, clone]).ok || storeIsNewer(clone)) return undefined;
-    return casesNews(new ProjectStore(clone), machine);
-  } finally {
-    fs.rmSync(clone, { recursive: true, force: true });
-  }
+  const cloned = withFreshClone(url, git, 'last-commit', (clone) => (storeIsNewer(clone) ? undefined : casesNews(new ProjectStore(clone), machine)));
+  return 'refusal' in cloned ? undefined : cloned.result;
 }

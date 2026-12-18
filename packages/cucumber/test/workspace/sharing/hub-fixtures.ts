@@ -36,3 +36,15 @@ export function cloned(repository: string, root: string): string {
   execFileSync('git', ['clone', '--quiet', repository, clone]);
   return clone;
 }
+
+/**
+ * Pushes to a repository a symbolic link at `link`, pointing to `target`: recorded straight in git's index, so it
+ * needs no right to create links on this machine.
+ */
+export function pushLink(repository: string, root: string, link: string, target: string): void {
+  const clone = cloned(repository, root);
+  const blob = execFileSync('git', ['hash-object', '-w', '--stdin'], { cwd: clone, input: target }).toString().trim();
+  execFileSync('git', ['update-index', '--add', '--cacheinfo', `120000,${blob},${link}`], { cwd: clone });
+  execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '--quiet', '-m', 'a link'], { cwd: clone });
+  execFileSync('git', ['push', '--quiet', 'origin', 'HEAD'], { cwd: clone });
+}

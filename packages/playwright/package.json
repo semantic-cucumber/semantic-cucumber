@@ -1,6 +1,6 @@
 {
   "name": "@semantic-cucumber/playwright",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "The front-end infrastructure of semantic-cucumber, on Playwright. It drives a browser for the suite, intercepts or forwards the app's API calls and captures each scenario for its replay in the report.",
   "keywords": [
     "cucumber",
@@ -47,7 +47,7 @@
   },
   "peerDependencies": {
     "@playwright/test": ">=1.42",
-    "@semantic-cucumber/system": "0.1.1"
+    "@semantic-cucumber/system": "0.1.2"
   },
   "devDependencies": {
     "@playwright/test": "^1.48.0",

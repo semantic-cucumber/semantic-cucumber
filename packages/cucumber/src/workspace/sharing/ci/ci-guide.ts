@@ -1,7 +1,8 @@
 import path from 'node:path';
 import { ReportsLayout } from '../../../configuration/project/reports-layout';
 import { loadRunConfig } from '../../../configuration/project/run-config';
-import { forgeOf, hostedProjectOf, PIPELINE_FILE, pipelineStateOf, type CiForge, type ForgeProject, type HostedProject, type PipelineState } from './ci-wiring';
+import { forgeOf, PIPELINE_FILE, pipelineStateOf, type CiForge, type ForgeProject, type PipelineState } from './ci-wiring';
+import { hostedProjectOf, type HostedProject } from '../hub-url';
 import { githubPipelineStateOf, RESULTS_WORKFLOW_FILE, resultsWorkflowOf } from './github-wiring';
 import type { Git } from '../git-runner';
 

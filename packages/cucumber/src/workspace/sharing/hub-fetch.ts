@@ -1,10 +1,8 @@
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { ProjectStore } from '../history/project-store';
 import { storeIsNewer } from '../history/store-format';
 import type { Git } from './git-runner';
-import { occupiedBy, refusalOf } from './hub-access';
+import { occupiedBy } from './hub-access';
+import { withFreshClone } from './hub-clone';
 import { headOf } from './hub-head';
 import { hubTakes, readHubDescriptor } from './hub-descriptor';
 import { HubRefused } from './hub-refused';
@@ -24,22 +22,21 @@ export interface Fetched {
  * ran stays, and what it already has is not doubled. Only on demand; the server never fetches of itself.
  */
 export function fetchFromHub(target: HubTarget, store: ProjectStore, git: Git): Fetched {
-  const clone = fs.mkdtempSync(path.join(os.tmpdir(), 'semantic-hub-'));
-  try {
-    const cloned = git(['clone', '--depth', '1', '--quiet', target.url, clone]);
-    if (!cloned.ok) throw new HubRefused(refusalOf(cloned.stderr), cloned.stderr.trim());
-    if (storeIsNewer(clone)) throw new HubRefused('newer-format', '');
-    const found = readHubDescriptor(clone);
-    const commit = headOf(clone, git);
-    const at = commit === undefined ? {} : { commit };
-    if (found === undefined) return { added: 0, projects: 0, ...at };
-    const names = store.projects().filter((project) => target.projects.includes(project.id)).map((project) => project.name);
-    if (!hubTakes(found, target.descriptor, names)) throw new HubRefused(...occupiedBy(found));
-    const hub = new ProjectStore(clone);
-    const projects = hub.projects();
-    const added = projects.reduce((sum, project) => sum + mergeProject(hub, store, project.id), 0);
-    return { added, projects: projects.length, ...at };
-  } finally {
-    fs.rmSync(clone, { recursive: true, force: true });
-  }
+  const cloned = withFreshClone(target.url, git, 'last-commit', (clone) => mergeClone(clone, target, store, git));
+  if ('refusal' in cloned) throw new HubRefused(cloned.refusal, cloned.said);
+  return cloned.result;
+}
+
+function mergeClone(clone: string, target: HubTarget, store: ProjectStore, git: Git): Fetched {
+  if (storeIsNewer(clone)) throw new HubRefused('newer-format', '');
+  const found = readHubDescriptor(clone);
+  const commit = headOf(clone, git);
+  const at = commit === undefined ? {} : { commit };
+  if (found === undefined) return { added: 0, projects: 0, ...at };
+  const names = store.projects().filter((project) => target.projects.includes(project.id)).map((project) => project.name);
+  if (!hubTakes(found, target.descriptor, names)) throw new HubRefused(...occupiedBy(found));
+  const hub = new ProjectStore(clone);
+  const projects = hub.projects();
+  const added = projects.reduce((sum, project) => sum + mergeProject(hub, store, project.id), 0);
+  return { added, projects: projects.length, ...at };
 }

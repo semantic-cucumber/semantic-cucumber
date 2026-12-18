@@ -65,8 +65,10 @@ describe('the results workflow', () => {
     expect(packagesVariableOf(root)).toBeUndefined();
   });
 
-  it('uploads a reports folder under a name of its own, failed runs too', () => {
-    expect(reportsUpload('orders/reports/')).toBe('      - uses: actions/upload-artifact@v4\n        if: always()\n        with:\n          name: semantic-cucumber-orders-reports\n          path: orders/reports/\n');
+  it('uploads a reports folder under a name of its own, failed runs too, without the logs the run wrote raw', () => {
+    expect(reportsUpload('orders/reports/')).toBe(
+      '      - uses: actions/upload-artifact@v4\n        if: always()\n        with:\n          name: semantic-cucumber-orders-reports\n          path: |\n            orders/reports/\n            !orders/reports/*.log\n            !orders/reports/**/*.log\n',
+    );
   });
 });
 

@@ -3,10 +3,8 @@ import type {
   SequenceSpanRecord,
   SequenceSpanStatus,
 } from '@semantic-cucumber/sequence-format';
-import { isSensitiveName, REDACTED } from '@semantic-cucumber/system/internal';
+import { withoutBoundSecrets } from './published-span';
 import { sqlVerb } from './sql-statement';
-
-const BOUND_VALUES = 'db.query.parameters';
 
 /**
  * Raw OTel spans include internal noise (middlewares, dns, tcp: category `other`); the diagram shows only exchanges,
@@ -162,13 +160,6 @@ function toStep(span: SequenceSpanRecord, depth: number): SequenceStep {
   };
   if (span.target !== undefined) step.target = span.target;
   return step;
-}
-
-// The values bound to a statement are positional: only the statement tells that one of them is a secret.
-function withoutBoundSecrets(attributes: SequenceStep['attributes']): SequenceStep['attributes'] {
-  if (attributes[BOUND_VALUES] === undefined) return attributes;
-  const identifiers = String(attributes['db.query.text'] ?? '').match(/[A-Za-z_]\w*/g) ?? [];
-  return identifiers.some(isSensitiveName) ? { ...attributes, [BOUND_VALUES]: REDACTED } : attributes;
 }
 
 function orderByStart(a: SequenceSpanRecord, b: SequenceSpanRecord): number {

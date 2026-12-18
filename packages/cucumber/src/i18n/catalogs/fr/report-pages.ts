@@ -189,6 +189,7 @@ export const reportPages: Catalog<keyof typeof reference> = {
   "hub.offer.title": "Passez à l'étape supérieure",
   "hub.offer.application": "Déposez les résultats des tests de {name} sur votre dépôt GitLab ou GitHub, pour en faire une documentation accessible à toutes les personnes qui y travaillent : les rapports de ses services, leurs courbes, la carte de leurs échanges.",
   "hub.offer.project": "Déposez les résultats des tests de {name} sur votre dépôt GitLab ou GitHub, pour en faire une documentation accessible à toutes les personnes qui y travaillent.",
+  "hub.offer.refused": "Le semantic-cucumber.json de {names} déclare le dépôt {address}, qui n'est pas une adresse git acceptée par la bibliothèque. Rien n'y est envoyé. Associez un dépôt pour la remplacer.",
   "hub.offer.ci": "Ce dépôt pourra ensuite être alimenté par votre CI, à chaque exécution des tests de votre pipeline.",
   "hub.offer.later": "Non, je reste en local pour le moment",
   "hub.offer.create": "Créer un dépôt",

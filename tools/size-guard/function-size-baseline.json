@@ -7,7 +7,6 @@
   "cucumber/src/entry-points/formatters/execution-report.ts › ExecutionReportFormatter.finished": 97,
   "cucumber/src/entry-points/lsp/composer/composer-observation.ts › composerObservation": 64,
   "cucumber/src/entry-points/lsp/server.ts › startServer": 207,
-  "cucumber/src/entry-points/server/serve.ts › serveReport": 88,
   "cucumber/src/model/judgements/project/coverage/action-coverage.ts › buildActionCoverage": 68,
   "cucumber/src/model/judgements/project/front-facet.ts › pageElementCards": 81,
   "cucumber/src/report/pages/application/map/drawing/exchange-geometry.ts › exchangeGeometry": 201,

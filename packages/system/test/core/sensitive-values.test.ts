@@ -4,13 +4,13 @@ import { REDACTED, declareSecretNames, isMaskedField, isSensitiveName, secretNam
 const aToken = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjLTEifQ.c2lnbmF0dXJl';
 
 describe('the names whose value a run never publishes', () => {
-  it.each(['password', 'newPassword', 'password_hash', 'passwd', 'pwd', 'passphrase', 'motDePasse', 'mdp', 'pin', 'otp', 'clientSecret', 'X-Api-Key', 'api_key', 'accessKey', 'Ocp-Apim-Subscription-Key', 'credentials', 'private-key', 'auth', 'token', 'accessToken', 'refresh_token', 'Authorization', 'proxy-authorization', 'http.request.header.authorization', 'Cookie', 'Set-Cookie', 'http.response.header.set-cookie'])(
+  it.each(['password', 'newPassword', 'password_hash', 'passwd', 'pwd', 'passphrase', 'motDePasse', 'mdp', 'pin', 'otp', 'clientSecret', 'X-Api-Key', 'api_key', 'accessKey', 'Ocp-Apim-Subscription-Key', 'credentials', 'private-key', 'auth', 'token', 'accessToken', 'refresh_token', 'Authorization', 'proxy-authorization', 'http.request.header.authorization', 'Cookie', 'Set-Cookie', 'http.response.header.set-cookie', 'JSESSIONID', 'connect.sid', '_csrf', 'code_verifier'])(
     'include %s',
     (name) => expect(isSensitiveName(name)).toBe(true),
   );
 
   // Met in real suites: a business session, a rate limiter's counter, a CORS header.
-  it.each(['email', 'name', 'tokenType', 'tokens', 'max_tokens', 'status', 'orderId', 'accept', 'value', 'key', 'session', 'sessionId', 'id_session', 'access-control-allow-credentials', 'cookieConsent', 'author', 'pinned', 'authorization_endpoint'])('leave %s shown', (name) =>
+  it.each(['email', 'name', 'tokenType', 'tokens', 'max_tokens', 'status', 'orderId', 'accept', 'value', 'key', 'session', 'sessionId', 'id_session', 'access-control-allow-credentials', 'cookieConsent', 'author', 'pinned', 'authorization_endpoint', 'code', 'postalCode', 'signature', 'signatureType'])('leave %s shown', (name) =>
     expect(isSensitiveName(name)).toBe(false),
   );
 });
@@ -27,6 +27,10 @@ describe('the field of an object', () => {
     expect(isMaskedField({ name: 'x-api-key', value: 'v' }, 'value', 'v')).toBe(true);
     expect(isMaskedField({ name: 'theme', value: 'dark' }, 'value', 'dark')).toBe(false);
     expect(isMaskedField({ name: 'session', value: 'v' }, 'name', 'session')).toBe(false);
+  });
+
+  it('is masked as a session cookie among the cookies, and kept as a session elsewhere', () => {
+    expect(withoutSecrets({ cookies: { session: 'opaque', theme: 'dark' }, session: 'S-42' })).toEqual({ cookies: { session: REDACTED, theme: 'dark' }, session: 'S-42' });
   });
 
   it('is kept as the value of a message or of a cache entry, whose key is no name', () => {
@@ -117,6 +121,47 @@ describe('a text', () => {
     expect(withoutSecrets('page=2&sort=price')).toBe('page=2&sort=price');
   });
 
+  it('loses the user and the password an address carries before its host, and keeps its scheme and its host', () => {
+    expect(withoutSecrets('mysql://shop:s3cret-pass@db:3306/orders')).toBe(`mysql://${REDACTED}@db:3306/orders`);
+    expect(withoutSecrets('called https://alice:pa55@payments.test/charge then retried')).toBe(`called https://${REDACTED}@payments.test/charge then retried`);
+    expect(withoutSecrets('ssh://git@forge.test/shop.git')).toBe('ssh://git@forge.test/shop.git');
+  });
+
+  it('loses a basic credential, which a field of any name may carry', () => {
+    const credential = btoa('alice:correct horse');
+
+    expect(withoutSecrets(`Basic ${credential}`)).toBe(`Basic ${REDACTED}`);
+    expect(withoutSecrets(`retried with Basic ${credential}, refused`)).toBe(`retried with Basic ${REDACTED}, refused`);
+  });
+
+  it('keeps a word after Basic, which encodes no user and password', () => {
+    expect(withoutSecrets('Refuses a call without Basic authentication')).toBe('Refuses a call without Basic authentication');
+    expect(withoutSecrets('Basic Auth credentials')).toBe('Basic Auth credentials');
+  });
+
+  it('loses the signature and the code of an address or a form, which are business words elsewhere', () => {
+    expect(withoutSecrets('/assets/cart.png?X-Amz-Credential=AKIA1&X-Amz-Signature=9f8e&w=200')).toBe(`/assets/cart.png?X-Amz-Credential=${REDACTED}&X-Amz-Signature=${REDACTED}&w=200`);
+    expect(withoutSecrets('/download?sv=2024&sig=Zx9%2B&se=2027')).toBe(`/download?sv=2024&sig=${REDACTED}&se=2027`);
+    expect(withoutSecrets('/callback?code=a1b2c3&state=xyz')).toBe(`/callback?code=${REDACTED}&state=xyz`);
+    expect(withoutSecrets('grant_type=authorization_code&code=a1b2c3&code_verifier=v3r1f13r')).toBe(`grant_type=authorization_code&code=${REDACTED}&code_verifier=${REDACTED}`);
+    expect(withoutSecrets({ code: 'SUMMER10', signature: 'Alice Martin', postalCode: '75011' })).toEqual({ code: 'SUMMER10', signature: 'Alice Martin', postalCode: '75011' });
+  });
+
+  it('loses the quoted value written after a sensitive name, as a diff or a cut body shows it', () => {
+    expect(withoutSecrets(`expected { email: 'a@demo-shop.test', password: 'correct horse' } to deeply equal {}`)).toBe(
+      `expected { email: 'a@demo-shop.test', password: '${REDACTED}' } to deeply equal {}`,
+    );
+    expect(withoutSecrets('-   "password": "correct horse",\n+   "password": "wrong horse",')).toBe(`-   "password": "${REDACTED}",\n+   "password": "${REDACTED}",`);
+    expect(withoutSecrets('{"email":"a@demo-shop.test","accessToken":"opaque-1","items":[{"sku":"MUG-01","qu')).toBe(`{"email":"a@demo-shop.test","accessToken":"${REDACTED}","items":[{"sku":"MUG-01","qu`);
+  });
+
+  it('loses the literal a statement assigns to a sensitive column, and keeps the others and an emptied one', () => {
+    expect(withoutSecrets("UPDATE customers SET password_hash = 'scrypt$salt$hash', status = 'ACTIVE' WHERE id = 42")).toBe(
+      `UPDATE customers SET password_hash = '${REDACTED}', status = 'ACTIVE' WHERE id = 42`,
+    );
+    expect(withoutSecrets("UPDATE customers SET password_hash = '', status = 'DELETED' WHERE id = ?")).toBe("UPDATE customers SET password_hash = '', status = 'DELETED' WHERE id = ?");
+  });
+
   it('is kept as written when it carries none', () => {
     expect(withoutSecrets('The bearer of this order is Alice')).toBe('The bearer of this order is Alice');
     expect(withoutSecrets('Refuses a call without Bearer authentication')).toBe('Refuses a call without Bearer authentication');
@@ -145,6 +190,12 @@ describe('the names a project declares', () => {
     declareSecretNames({ show: ['searchToken'] });
 
     expect(withoutSecrets({ searchToken: aToken, note: 'Bearer service-credential-0001' })).toEqual({ searchToken: REDACTED, note: `Bearer ${REDACTED}` });
+  });
+
+  it('show the code of an address the project names', () => {
+    declareSecretNames({ show: ['code'] });
+
+    expect(withoutSecrets('/callback?code=a1b2c3&sig=Zx9')).toBe(`/callback?code=a1b2c3&sig=${REDACTED}`);
   });
 
   it('show the cookie of a session the project names', () => {

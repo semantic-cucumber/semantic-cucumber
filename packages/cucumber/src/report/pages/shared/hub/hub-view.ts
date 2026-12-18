@@ -22,9 +22,10 @@ export interface HubLine {
 export type NewsLine = { readonly name: string; readonly folded?: boolean } | { readonly said: string; readonly down: boolean; readonly folded: boolean };
 
 export function hubBannerOf(panel: HubPanel, onGuide: boolean): HubBanner {
-  if (panel.view.url === undefined)
-    return { kind: 'offer', said: catalogText(panel.owner.kind === 'application' ? 'hub.offer.application' : 'hub.offer.project', { name: panel.name }) };
-  return onGuide ? { kind: 'nothing' } : { kind: 'line' };
+  const { url, refused } = panel.view;
+  if (url !== undefined) return onGuide ? { kind: 'nothing' } : { kind: 'line' };
+  if (refused !== undefined) return { kind: 'offer', said: catalogText('hub.offer.refused', { names: refused.names.join(', '), address: JSON.stringify(refused.address) }) };
+  return { kind: 'offer', said: catalogText(panel.owner.kind === 'application' ? 'hub.offer.application' : 'hub.offer.project', { name: panel.name }) };
 }
 
 export function hubLineOf(view: HubView, momentOf: (at: Date) => string): HubLine {

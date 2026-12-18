@@ -436,6 +436,7 @@ export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
     const replay = this.browserReplay;
     if (replay === undefined) return;
     page.on('response', (response) => {
+      replay.reached(response.url());
       if (!['stylesheet', 'font', 'image'].includes(response.request().resourceType())) return;
       replay.acceptResponse(response.url(), response.headers()['content-type'] ?? 'application/octet-stream', response.body());
     });

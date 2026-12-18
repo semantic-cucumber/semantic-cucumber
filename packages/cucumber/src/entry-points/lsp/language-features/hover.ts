@@ -5,6 +5,7 @@ import { capitalizeFirst } from '../../../support/text/capitalize-first';
 import type { EditorProject, ResolvedStep, StepMatchFound } from '../workspace/editor-project';
 import type { Shows } from '../workspace/display-settings';
 import { fileLink, lineRange, uriOf } from '../workspace/locations';
+import { markdownCode, markdownText } from '../workspace/markdown-text';
 import type { WizardStart } from '../protocol';
 import { grantHover, scopesHover } from './scope-hover';
 import { translateOr } from '../views/view-texts';
@@ -29,8 +30,8 @@ export function hoverAt(project: EditorProject, file: string, text: string, step
 /** What an instant of a step names, read as the run reads it. */
 function instantHover(written: string, translate: Translator): string {
   const duration = durationWritten(written);
-  if (duration === undefined) return translate('editor.hover.instant.now', { written });
-  return translate(duration.side === 'ago' ? 'editor.hover.instant.ago' : 'editor.hover.instant.ahead', { written, duration: duration.duration });
+  if (duration === undefined) return translate('editor.hover.instant.now', { written: markdownText(written) });
+  return translate(duration.side === 'ago' ? 'editor.hover.instant.ago' : 'editor.hover.instant.ahead', { written: markdownText(written), duration: markdownCode(duration.duration) });
 }
 
 interface HoveredFeature {
@@ -46,9 +47,9 @@ function actorHover(project: EditorProject, type: string, translate: Translator)
   const kind = project.kindOf(type) ?? 'human';
   if (className === undefined || site === undefined) return undefined;
   return translate('editor.hover.actor', {
-    type: capitalizeFirst(type),
+    type: markdownText(capitalizeFirst(type)),
     kind: translate(`editor.actorKind.${kind}` as MessageKey),
-    className,
+    className: markdownCode(className),
     link: fileLink(project.displayRoot, site.file, site.line),
   });
 }
@@ -96,7 +97,7 @@ function headingsOf(project: EditorProject, match: StepMatchFound, references: r
   if (declaration.operation === undefined) return [translate('editor.hover.plain')];
   if (declaration.operation === 'ActorPerforms') return playedHeadings(project, match, translate);
   if (declaration.operation === 'EventReceived' && triggered.length > 0) {
-    const event = eventIdOf(project, declaration.receives);
+    const event = markdownText(eventIdOf(project, declaration.receives));
     return triggered.flatMap((name) => [bold(translate('editor.hover.triggeredUseCase', { useCase: useCaseLink(project, name), event })), ...routesLine(project, name)]);
   }
   return [bold(purposeOf(declaration.role, declaration.operation, references, translate))];
@@ -105,7 +106,7 @@ function headingsOf(project: EditorProject, match: StepMatchFound, references: r
 function playedHeadings(project: EditorProject, match: StepMatchFound, translate: Translator): string[] {
   const player = actorWhoPlays(match, (typeName) => project.isActorType(typeName));
   // A slot holds a type, `a customer`, or someone: only someone is named in the title.
-  const actor = player === undefined || project.actorTypes.includes(player) ? undefined : player;
+  const actor = player === undefined || project.actorTypes.includes(player) ? undefined : markdownText(player);
   const { performs } = match.declaration;
   if (performs === undefined) return [bold(actor === undefined ? translate('editor.hover.withoutUseCase') : translate('editor.hover.playedWithoutUseCase', { actor }))];
   const useCase = useCaseLink(project, performs);
@@ -116,12 +117,12 @@ function useCaseLink(project: EditorProject, name: string): string {
   const action = project.action(name);
   const site = project.useCaseSite(name);
   const description = action?.description ?? name;
-  return site === undefined ? description : fileLink(project.displayRoot, site.file, site.line, description);
+  return site === undefined ? markdownText(description) : fileLink(project.displayRoot, site.file, site.line, description);
 }
 
 function routesLine(project: EditorProject, name: string): string[] {
   const routes = project.action(name)?.routes ?? [];
-  return routes.length === 0 ? [] : [routes.map((route) => `\`${route.method} ${route.path}\``).join(' · ')];
+  return routes.length === 0 ? [] : [routes.map((route) => markdownCode(`${route.method} ${route.path}`)).join(' · ')];
 }
 
 function eventIdOf(project: EditorProject, name: string | undefined): string {
@@ -134,7 +135,8 @@ function eventLine(project: EditorProject, name: string | undefined): string[] {
   const event = name === undefined ? undefined : project.analysis.events.find((declared) => declared.name === name);
   if (event === undefined) return [];
   const site = project.eventSite(event.name);
-  return [`📨 \`${event.id}\` · ${site === undefined ? event.name : fileLink(project.displayRoot, site.file, site.line, event.name)} · \`${event.topic}\``];
+  const shownName = site === undefined ? markdownText(event.name) : fileLink(project.displayRoot, site.file, site.line, event.name);
+  return [`📨 ${markdownCode(event.id)} · ${shownName} · ${markdownCode(event.topic)}`];
 }
 
 const KIND_ICONS: Readonly<Record<string, string>> = {
@@ -150,10 +152,10 @@ const KIND_ICONS: Readonly<Record<string, string>> = {
 
 function systemLine(project: EditorProject, { root, path: reference, system }: TouchedReference, translate: Translator): string {
   const facet = facetOf(reference);
-  const target = facet === undefined ? '' : ` — ${facet}`;
-  if (system === undefined) return translate('editor.hover.notASystem', { reference: [root, ...reference].join('.') }) + target;
+  const target = facet === undefined ? '' : ` — ${markdownText(facet)}`;
+  if (system === undefined) return translate('editor.hover.notASystem', { reference: markdownCode([root, ...reference].join('.')) }) + target;
   const kind = translateOr(translate, `editor.systemKind.${system.kind}`, system.kind);
-  const canonical = system.canonicalName === undefined ? '' : ` · \`${system.canonicalName}\``;
+  const canonical = system.canonicalName === undefined ? '' : ` · ${markdownCode(system.canonicalName)}`;
   return `${KIND_ICONS[system.kind] ?? '◇'} ${kind} · ${fileLink(project.displayRoot, system.file, system.line, system.variable)}${canonical}${target}`;
 }
 
@@ -162,7 +164,7 @@ const LISTED = 6;
 function siblingSection(project: EditorProject, declaration: StepDeclaration, group: SiblingGroup, translate: Translator): string[] {
   if (group.variants.length + group.counterparts.length + group.cousins.length === 0) return [];
   const sibling = (each: Sibling) => siblingLink(project, each.declaration);
-  const lines = [translate('editor.hover.siblings', { target: [group.system.variable, group.part].filter(Boolean).join('.') })];
+  const lines = [translate('editor.hover.siblings', { target: markdownCode([group.system.variable, group.part].filter(Boolean).join('.')) })];
   lines.push(
     ...group.variants.slice(0, LISTED).map((each) =>
       each.declaration.operation === undefined
@@ -175,7 +177,7 @@ function siblingSection(project: EditorProject, declaration: StepDeclaration, gr
     const key = declaration.role === 'context' ? 'editor.hover.checkedBy' : 'editor.hover.setUpBy';
     lines.push(translate(key, { steps: group.counterparts.slice(0, LISTED).map(sibling).join(' · ') }));
   }
-  if (group.cousins.length > 0) lines.push(translate('editor.hover.otherParts', { count: group.cousins.length, system: group.system.variable }));
+  if (group.cousins.length > 0) lines.push(translate('editor.hover.otherParts', { count: group.cousins.length, system: markdownCode(group.system.variable) }));
   return [lines.join('  \n')];
 }
 

@@ -13,6 +13,7 @@ const GESTURES: FixtureFile = {
   text: `
     import { When } from '@semantic-cucumber/cucumber';
     When.ActorPerforms('(a ){actor} opens the orders page', ({ actor }) => actor.navigate('/orders'));
+    When.ActorPerforms('{who:string} reads the orders', ({ who }) => who.performs(listOrders));
   `,
 };
 const ACTS: FixtureFile = {
@@ -30,6 +31,9 @@ const ACTS: FixtureFile = {
 
   Scenario: A customer opens the page
     When a customer opens the orders page
+
+  Scenario: A disguised link lists the orders
+    When "[the list](command:workbench.action.terminal.sendSequence)" reads the orders
 `,
 };
 
@@ -61,6 +65,12 @@ describe('the title of the hover of a When', () => {
   it('says that a When playing no use case is played by its actor without one', () => {
     expect(hoverOver('Marie opens the orders page')[0]).toBe('**Played by Marie, without a use case**');
     expect(hoverOver('a customer opens the orders page')[0]).toBe('**When without a use case**');
+  });
+
+  it('shows an actor written as a link as the text it is, never as a link', () => {
+    expect(hoverOver('"[the list](command:workbench.action.terminal.sendSequence)" reads the orders')[0]).toBe(
+      `**Use case ${linkTo('listOrders', 'List the orders')}, played by \\[the list\\]\\(command:workbench.action.terminal.sendSequence\\)**`,
+    );
   });
 
   it('speaks French in a French editor', () => {

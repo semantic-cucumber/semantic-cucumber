@@ -204,6 +204,17 @@ describe('the secrets a run handles', () => {
   });
 });
 
+describe('the trace the instrumented service writes', () => {
+  // customers/src/passwords.ts stores a password as `scrypt$<salt>$<hash>`, bound to the statement that creates an account.
+  customers.scenario('A visitor creates an account').traced();
+  const trace = () => fs.readFileSync(path.join(customers.reportsOf('traced-1'), 'sequence.ndjson'), 'utf8');
+
+  it('keeps no hash of a password once the run has read it, the statement that wrote it kept', () => {
+    expect(trace()).toContain('INSERT INTO customers');
+    expect(trace()).not.toContain('scrypt$');
+  });
+});
+
 describe('the names of secrets a project declares in semantic-cucumber.json', () => {
   // semantics/domains/accounts/views/customers.db.ts: a row of the customers table holds `email` and `password_hash`,
   // the second never empty for an account that has a password.

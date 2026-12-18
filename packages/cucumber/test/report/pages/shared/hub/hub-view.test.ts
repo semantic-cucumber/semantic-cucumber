@@ -43,6 +43,16 @@ describe('what shows under the title', () => {
   });
 });
 
+describe('what shows under the title when the address declared is refused', () => {
+  it('says which file declares it and that nothing is sent there, and still offers to associate one', () => {
+    const refused: HubView = { ...bare, refused: { address: 'git@x:shop;id', names: ['api', 'web'] } };
+    expect(hubBannerOf({ ...application, view: refused }, false)).toEqual({
+      kind: 'offer',
+      said: 'The semantic-cucumber.json of api, web declares the repository "git@x:shop;id", which is not a git address the library accepts. Nothing is sent there. Associate a repository to replace it.',
+    });
+  });
+});
+
 describe("the repository's line", () => {
   it('says what this machine exchanged with it, then what to warn of', () => {
     expect([

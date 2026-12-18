@@ -1,18 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-
-/** A project on a GitLab or GitHub server, as its address names it: where its settings pages are. */
-export interface HostedProject {
-  readonly host: string;
-  readonly path: string;
-}
-
-/** The host and the project path an SSH or HTTPS address names, whatever the host; none for a path on disk. */
-export function hostedProjectOf(url: string): HostedProject | undefined {
-  const found = /^(?:git@([^:]+):|ssh:\/\/git@([^/:]+)(?::\d+)?\/|https?:\/\/(?:[^@/]*@)?([^/]+)\/)(.+?)(?:\.git)?\/?$/.exec(url.trim());
-  if (found === null) return undefined;
-  return { host: found[1] ?? found[2] ?? found[3] ?? '', path: found[4]! };
-}
+import { hostedProjectOf, type HostedProject } from '../hub-url';
 
 /** Where the results repository lives, which decides how a pipeline reaches it. */
 export type CiForge = 'gitlab' | 'github';
@@ -86,7 +74,16 @@ export function reportsArtifacts(reports: string): string {
     when: always
     paths:
       - ${reports}
-`;
+    exclude:
+${rawLogGlobsOf(reports).map((glob) => `      - ${glob}\n`).join('')}`;
+}
+
+// Logs are written unmasked and the results repository reads only the stores: kept as artifacts, they would show
+// secrets to anyone who can download them. The folder's own logs get a glob of their own, GitLab's documentation
+// promising `**` only for files in subfolders.
+export function rawLogGlobsOf(reports: string): readonly string[] {
+  const folder = reports.replace(/\/+$/, '');
+  return [`${folder}/*.log`, `${folder}/**/*.log`];
 }
 
 /** What a repository's files say of its pipeline, read again at each look: the user edits them meanwhile. */

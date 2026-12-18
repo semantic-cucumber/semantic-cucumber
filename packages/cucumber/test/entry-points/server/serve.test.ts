@@ -1,6 +1,7 @@
+import * as http from 'node:http';
 import type { Server } from 'node:http';
 import { afterEach, describe, expect, it } from 'vitest';
-import { serveReport } from '../../../src/entry-points/server/serve';
+import { MAX_BODY_BYTES, serveReport, type ServeOptions } from '../../../src/entry-points/server/serve';
 import { SERVER_PAGE_MARK } from '../../../src/report/shell/served/served-page';
 
 let server: Server | undefined;
@@ -124,5 +125,79 @@ describe('serveReport', () => {
       expect(await response.text()).toBe('the registry is unreadable');
       expect(await (await fetch(`${url}__semantic-cucumber/alive`)).text()).toBe('alive');
     });
+  });
+
+  // Any page the developer opens may point an image at the server: a request it cannot handle must not end it.
+  describe('a request it cannot handle', () => {
+    const throwing = (reason: string): never => {
+      throw new Error(reason);
+    };
+    const recordingControl = (handed: string[]): ServeOptions['control'] => (route) =>
+      route === '/__semantic-cucumber/settings-like' ? (body) => (handed.push(body), { status: 200 }) : undefined;
+    const serving = (options: ServeOptions) =>
+      new Promise<string>((resolve) => {
+        server = serveReport(() => 'page', resolve, options);
+      });
+
+    it('answers 400 to an address that does not decode, and still answers', async () => {
+      const url = await serving({ data: (route) => (decodeURIComponent(route).endsWith('/holes') ? '{}' : undefined) });
+
+      expect((await fetch(`${url}applications/%ZZ/holes`)).status).toBe(400);
+      expect(await (await fetch(url)).text()).toContain('page');
+    });
+
+    it.each([
+      { route: 'applications/shop/holes', options: { data: (asked: string) => (asked === '/' ? undefined : throwing('the model is unreadable')) } },
+      { route: 'projects/shop/run-stream', options: { runs: () => throwing('the registry is unreadable') } },
+    ])('answers 500 when reading $route fails, and still answers', async ({ route, options }) => {
+      const url = await serving(options);
+
+      expect((await fetch(`${url}${route}`)).status).toBe(500);
+      expect(await (await fetch(url)).text()).toContain('page');
+    });
+
+    it('answers 413 to a body past the size it reads, without handing it on', async () => {
+      const handed: string[] = [];
+      const url = await serving({ control: recordingControl(handed) });
+
+      const tooLarge = await fetch(`${url}__semantic-cucumber/settings-like`, { method: 'POST', body: 'x'.repeat(MAX_BODY_BYTES + 1) });
+      const largest = await fetch(`${url}__semantic-cucumber/settings-like`, { method: 'POST', body: 'x'.repeat(MAX_BODY_BYTES) });
+
+      expect([tooLarge.status, largest.status, handed.map((body) => body.length)]).toEqual([413, 200, [MAX_BODY_BYTES]]);
+    });
+
+    it('hands nothing on when the body is cut short, and still answers', async () => {
+      const handed: string[] = [];
+      const url = await serving({ control: recordingControl(handed) });
+
+      await new Promise<void>((resolve) => {
+        const request = http.request(`${url}__semantic-cucumber/settings-like`, { method: 'POST', headers: { 'content-length': '1000' } });
+        request.on('error', () => resolve());
+        request.write('x'.repeat(10), () => setTimeout(() => (request.destroy(), resolve()), 50));
+      });
+
+      expect(await (await fetch(url)).text()).toContain('page');
+      expect(handed).toEqual([]);
+    });
+  });
+
+  it('refuses to be framed by another site and to have its answers sniffed, whatever it answers', async () => {
+    const url = await new Promise<string>((resolve) => {
+      server = serveReport(() => 'page', resolve, { control: (route) => (route === '/__semantic-cucumber/settings' ? () => ({ status: 200, body: '{}' }) : undefined) });
+    });
+
+    const answers = await Promise.all([
+      fetch(url),
+      fetch(`${url}__semantic-cucumber/settings`),
+      fetch(`${url}projects/shop/run`, { method: 'POST' }),
+      fetch(`${url}projects/shop/run`, { method: 'POST', headers: { origin: 'http://evil.example' } }),
+    ]);
+
+    expect(answers.map((answer) => answer.status)).toEqual([200, 200, 404, 403]);
+    for (const answer of answers) {
+      expect(answer.headers.get('content-security-policy')).toBe("frame-ancestors 'self'");
+      expect(answer.headers.get('x-frame-options')).toBe('SAMEORIGIN');
+      expect(answer.headers.get('x-content-type-options')).toBe('nosniff');
+    }
   });
 });

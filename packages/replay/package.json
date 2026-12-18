@@ -1,6 +1,6 @@
 {
   "name": "@semantic-cucumber/replay",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Captures a front-end scenario as DOM keyframes and their assets, for its replay in the semantic-cucumber report, whatever drives the browser.",
   "keywords": [
     "cucumber",
@@ -55,7 +55,7 @@
     "build": "tsup"
   },
   "peerDependencies": {
-    "@semantic-cucumber/system": "0.1.1"
+    "@semantic-cucumber/system": "0.1.2"
   },
   "peerDependenciesMeta": {
     "@semantic-cucumber/system": {

@@ -19,7 +19,7 @@ import { publishToHub } from '../../workspace/sharing/publication/hub-publicatio
 import type { HubDescriptor } from '../../workspace/sharing/hub-descriptor';
 import { writeHubSite } from '../server/static-site';
 import { hubTargetOf, type HubCandidate, type HubTarget } from '../../workspace/sharing/hub-target';
-import { projectHub } from '../../workspace/registry/declared-hub';
+import { projectHubDeclaration } from '../../workspace/registry/declared-hub';
 import { gitRunner } from '../../workspace/history/git-run';
 import { ProjectRegistry } from '../../workspace/registry/project-registry';
 import { registryAllowed } from '../../workspace/registry/registration';
@@ -148,14 +148,15 @@ export function hubSiteWriter(translate: Translate<MessageKey>): (clone: string,
 }
 
 /** Where the project here publishes: its application's repository with its services, or its own. */
-function hubTargetInPlace(project: { readonly path: string; readonly name: string } | undefined, projects: ProjectsAccess): { target?: HubTarget } {
+function hubTargetInPlace(project: { readonly path: string; readonly name: string } | undefined, projects: ProjectsAccess): { target?: HubTarget; refusedAddress?: string } {
   if (project === undefined) return {};
   const candidate = (projectPath: string, name: string): HubCandidate => {
     const application = projectApplication(projectPath);
-    const hub = projectHub(projectPath);
-    return { name, ...(application !== undefined ? { application } : {}), ...(hub !== undefined ? { hub } : {}) };
+    return { name, ...(application !== undefined ? { application } : {}), ...projectHubDeclaration(projectPath) };
   };
   const peers = new ProjectRegistry(projects.file).list().map((peer) => candidate(peer.path, peer.name));
-  const target = hubTargetOf(candidate(project.path, project.name), peers);
-  return target === undefined ? {} : { target };
+  const here = candidate(project.path, project.name);
+  const target = hubTargetOf(here, peers);
+  if (target !== undefined) return { target };
+  return here.refusedAddress === undefined ? {} : { refusedAddress: here.refusedAddress };
 }

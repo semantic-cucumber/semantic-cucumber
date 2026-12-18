@@ -26,7 +26,7 @@ export interface HistoryDependencies {
   readonly analyse: Analyse;
   readonly now: Date;
   /** Where the project's results go, and how; none where no history is kept. */
-  readonly hub?: { readonly target?: HubTarget; readonly publish: (target: HubTarget) => Published };
+  readonly hub?: { readonly target?: HubTarget; readonly refusedAddress?: string; readonly publish: (target: HubTarget) => Published };
 }
 
 const DEFAULT_DAYS = 90;
@@ -103,7 +103,11 @@ function publish(console: HistoryConsole, { translate, project, hub }: HistoryDe
     console.err(translate('history.noProject'));
     return 1;
   }
-  const { target } = hub;
+  const { target, refusedAddress } = hub;
+  if (target === undefined && refusedAddress !== undefined) {
+    console.err(translate('history.publish.refusedAddress', { project: project.name, address: JSON.stringify(refusedAddress) }));
+    return 1;
+  }
   if (target === undefined) {
     console.err(translate('history.publish.noHub', { project: project.name }));
     return 1;

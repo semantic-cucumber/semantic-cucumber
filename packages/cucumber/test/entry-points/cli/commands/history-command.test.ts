@@ -92,6 +92,15 @@ describe('semantic-cucumber history publish', () => {
     expect(err).toEqual(['Nothing published. This repository holds something else (application Billing): nothing was written. Create an empty repository, or choose the one meant for Marketplace.']);
   });
 
+  it('says the address the project declares is refused, and what to write instead', () => {
+    const { code, err } = played(['publish'], { hub: { refusedAddress: 'git@gitlab.com:team/shop;id', publish: () => ({ pushed: true, projects: 0 }) } });
+
+    expect(code).toBe(1);
+    expect(err).toEqual([
+      'shop declares in semantic-cucumber.json the repository "git@gitlab.com:team/shop;id", which is not a git address the library accepts. Write an SSH or HTTPS address, such as git@gitlab.com:team/shop-semantic.git, or associate a repository from the report.',
+    ]);
+  });
+
   it('says where to associate a repository when the project declares none', () => {
     const { code, err } = played(['publish'], { hub: { publish: () => ({ pushed: true, projects: 0 }) } });
 

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { addResultsJob, forgeOf, gitlabProjectOf, hostedProjectOf, jobTokenSettings, pipelineJobsOf, pipelineStateOf, resultsJob } from '../../../../src/workspace/sharing/ci/ci-wiring';
+import { addResultsJob, forgeOf, gitlabProjectOf, jobTokenSettings, pipelineJobsOf, pipelineStateOf, reportsArtifacts, resultsJob } from '../../../../src/workspace/sharing/ci/ci-wiring';
 import { scratch } from '../hub-fixtures';
 
 let root: string;
@@ -26,10 +26,6 @@ describe('the GitLab project an address names', () => {
   it('is none for GitHub or a path on disk, which the guide does not wire yet', () => {
     expect(gitlabProjectOf('git@github.com:team/shop.git')).toBeUndefined();
     expect(gitlabProjectOf('/srv/git/shop.git')).toBeUndefined();
-  });
-
-  it('names a repository of another host by its path all the same', () => {
-    expect(hostedProjectOf('git@github.com:semantic-cucumber/semantic-cucumber.git')).toEqual({ host: 'github.com', path: 'semantic-cucumber/semantic-cucumber' });
   });
 
   it('leads to the settings where job tokens are let in', () => {
@@ -87,6 +83,18 @@ lint:
     expect(pipeline.startsWith('tests:\n  script: npm test\n')).toBe(true);
     expect(pipeline).toMatch(/^lint:\n  script: npm run lint$/m);
     expect(pipeline.match(/# Written by semantic-cucumber/g)).toHaveLength(1);
+  });
+});
+
+describe("the artifacts a suite's job keeps", () => {
+  it('keeps the reports folder, failed runs too, without the logs the run wrote raw, at any depth', () => {
+    expect(reportsArtifacts('orders/reports/')).toBe(
+      '  artifacts:\n    when: always\n    paths:\n      - orders/reports/\n    exclude:\n      - orders/reports/*.log\n      - orders/reports/**/*.log\n',
+    );
+  });
+
+  it('writes the same exclusion whether the folder ends with a slash or not', () => {
+    expect(reportsArtifacts('reports')).toBe('  artifacts:\n    when: always\n    paths:\n      - reports\n    exclude:\n      - reports/*.log\n      - reports/**/*.log\n');
   });
 });
 

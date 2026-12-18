@@ -3,7 +3,7 @@ import { CATALOGS, createTranslator, type Locale, type MessageKey, type Translat
 import { arrangementChanges, writeArrangement } from '../../workspace/registry/applications/application-arrangement';
 import { DeclarationRefused } from '../../workspace/registry/declaration-writing';
 import { applicationMembersOf, foldersSetAside } from '../../workspace/registry/applications/application-members';
-import { choicesAmong, hashedProjectId, type KnownProject, type ProjectChoice } from '../../workspace/registry/applications/project-choices';
+import { choicesAmong, hashedProjectId, registeredLaunchOf, type KnownProject, type ProjectChoice } from '../../workspace/registry/applications/project-choices';
 import { RunChannel, writtenSince, type Runner } from './runs/run-channel';
 import { jsonAnswer, withFields, type BodyFields, type ControlAnswer } from './control-answer';
 import type { ReportSettings } from '../../report/pages/run-report/document/render-report';
@@ -16,7 +16,7 @@ import { groupingHintOf, serviceExchangesOf, type GroupingHint } from '../../mod
 import { hintedProjectsOf } from './runs/hinted-projects';
 import { declaredRoutesOf } from '../../model/facts/project/route-inventory';
 import type { RegisteredProject } from '../../workspace/registry/project-registry';
-import type { ProjectLaunch } from '../../workspace/registry/project-launch';
+import { isLaunch, type ProjectLaunch } from '../../workspace/registry/project-launch';
 import { resolveIntegrationBase } from '../../configuration/project/integration-base';
 import { ProjectSite, projectViewOf, type ProjectView } from './project-site';
 import type { HistoryDirectory } from '../../workspace/history/history-directory';
@@ -334,8 +334,9 @@ export class ProjectHub {
     if (route === `${CONTROL_ROUTE}/projects/remember` && method === 'POST') return withFields((fields) => this.remember(idIn(fields)));
     if (route === `${CONTROL_ROUTE}/projects` && method === 'POST') {
       return withFields((fields) => {
+        if (!isLaunch(fields)) return { status: 400, body: 'not a launch' };
         try {
-          return jsonAnswer({ id: this.confide(fields as unknown as ProjectLaunch) });
+          return jsonAnswer({ id: this.confide(fields) });
         } catch (error) {
           return { status: 400, body: error instanceof Error ? error.message : String(error) };
         }
@@ -350,7 +351,7 @@ export class ProjectHub {
    */
   private siteOf(projectPath: string): ProjectSite | undefined {
     if (!this.sites.has(projectPath)) {
-      const launch = this.surroundings.registered().find((project) => project.path === projectPath)?.launch;
+      const launch = registeredLaunchOf(this.surroundings.registered(), projectPath);
       if (launch !== undefined) this.confide(launch);
     }
     return this.sites.get(projectPath);

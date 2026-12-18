@@ -587,7 +587,10 @@ export interface SuiteOptions {
  * The report mutations of a service, its folder named from the repository root. The plays write their reports
  * under the system's temporary folder, one folder per run, which `cleanUp` removes.
  */
-export function reportMutations(service: string, options: SuiteOptions = {}): ReportSuite & { readonly asPlayed: PlayedProject; playNarrowedTo(feature: string): PlayedProject; pageOf(runName: string): string; cleanUp(): Promise<void> } {
+export function reportMutations(
+  service: string,
+  options: SuiteOptions = {},
+): ReportSuite & { readonly asPlayed: PlayedProject; playNarrowedTo(feature: string): PlayedProject; pageOf(runName: string): string; reportsOf(runName: string): string; cleanUp(): Promise<void> } {
   // REPORT_MUTATIONS_STACK=all plays every suite on all its stacks; a suite written for one stack keeps it.
   const serviceFolder = path.resolve(service);
   const stack = stackOf(options, process.env, declaresStacks(serviceFolder));
@@ -624,6 +627,10 @@ export function reportMutations(service: string, options: SuiteOptions = {}): Re
     /** The report page a run of the suite wrote, by the name of the run: `edited-e1`, `alone-m1-1`. */
     pageOf(runName: string): string {
       return fs.readFileSync(path.join(reportsRoot, runName, 'semantic-report.html'), 'utf8');
+    },
+    /** The folder a run of the suite wrote its reports in, by the name of the run: `traced-1`, `edited-e1`. */
+    reportsOf(runName: string): string {
+      return path.join(reportsRoot, runName);
     },
     /** Closes the server and removes the reports of the plays; `REPORT_MUTATIONS_KEEP=1` keeps them, to open the one of a failed expectation. */
     async cleanUp(): Promise<void> {

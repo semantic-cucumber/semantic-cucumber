@@ -192,6 +192,20 @@ describe('publishing from the pages', () => {
   });
 });
 
+describe('a repository address its file declares and the rule refuses', () => {
+  const marketplace = { owner: { kind: 'application', name: 'Marketplace' } } as const;
+
+  it('is never given to git: the page hears of no news, and publishing there is refused', () => {
+    const api = project('api', { application: 'Marketplace', hub: '--upload-pack=touch /tmp/marker; false #' });
+    const calls: (readonly string[])[] = [];
+    const hubs = new HubControl({ ...surroundingsOf([api], storeWith(root, 'api', ['a1'])), git: (args, cwd) => (calls.push(args), gitWithoutPrompt(args, cwd)) });
+
+    expect(answer(hubs.news(marketplace)).news).toBe('none');
+    expect(answer(hubs.publish(marketplace)).status).toBe(409);
+    expect(calls).toEqual([]);
+  });
+});
+
 describe("telling a page the repository holds results this machine has not seen", () => {
   const marketplace = { owner: { kind: 'application', name: 'Marketplace' } };
   const news = (hubs: HubControl): string => answer(hubs.news(marketplace)).news;

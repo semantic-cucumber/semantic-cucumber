@@ -40,7 +40,7 @@ export class BrowserReplay<Element> implements ReplayCapture {
     options: BrowserReplayOptions = {},
   ) {
     this.assetDeadlineMs = options.assetDeadlineMs ?? ASSET_DEADLINE_MS;
-    this.refetcher = new AssetRefetcher(this.assetStore, options.fetchAsset, this.assetDeadlineMs);
+    this.refetcher = new AssetRefetcher(this.assetStore, { ...(options.fetchAsset !== undefined ? { fetchAsset: options.fetchAsset } : {}), deadlineMs: this.assetDeadlineMs });
     this.capturer = new KeyframeCapturer(scripting, options.rrwebBundle ?? rrwebBundle);
   }
 
@@ -106,6 +106,7 @@ export class BrowserReplay<Element> implements ReplayCapture {
    * it declares, which the page may not have requested yet.
    */
   acceptResponse(url: string, contentType: string, body: Promise<Uint8Array>): void {
+    this.reached(url);
     // Known at once, before the body arrives: the next keyframe already links to it.
     if (contentType.includes('text/css')) this.servedStylesheets.add(url);
     // A body can stay pending forever — a response cut short by the next navigation.
@@ -119,6 +120,10 @@ export class BrowserReplay<Element> implements ReplayCapture {
       .catch(() => undefined)
       .finally(() => this.pendingResponses.delete(reading));
     this.pendingResponses.add(reading);
+  }
+
+  reached(url: string): void {
+    this.refetcher.reached(url);
   }
 
   async assets(): Promise<ReplayAssets> {
@@ -143,6 +148,7 @@ export class BrowserReplay<Element> implements ReplayCapture {
    * and images a sheet points to are only visible in its text.
    */
   private withStylesheetsStored(keyframe: DomKeyframe): DomKeyframe {
+    this.reached(keyframe.url);
     this.refetcher.collect(assetUrlsOf(keyframe.snapshot, keyframe.url));
     const linked = linkServedStylesheets(keyframe.snapshot, keyframe.url, (url) => this.servedStylesheets.has(url));
     const snapshot = extractStylesheets(linked, keyframe.url, (cssText) =>

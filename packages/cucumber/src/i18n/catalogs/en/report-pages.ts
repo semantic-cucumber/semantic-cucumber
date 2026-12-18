@@ -186,6 +186,7 @@ export const reportPages = {
   "hub.offer.title": "Take the next step",
   "hub.offer.application": "Put the test results of {name} in your GitLab or GitHub repository, as documentation everyone who works on it can read: the reports of its services, their curves, the map of their exchanges.",
   "hub.offer.project": "Put the test results of {name} in your GitLab or GitHub repository, as documentation everyone who works on it can read.",
+  "hub.offer.refused": "The semantic-cucumber.json of {names} declares the repository {address}, which is not a git address the library accepts. Nothing is sent there. Associate a repository to replace it.",
   "hub.offer.ci": "Your CI can then feed this repository each time the tests run in your pipeline.",
   "hub.offer.later": "No, I stay local for now",
   "hub.offer.create": "Create a repository",

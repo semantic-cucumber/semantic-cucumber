@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Location, Range } from '../protocol';
+import { markdownText } from './markdown-text';
 
 export const uriOf = (file: string): string => pathToFileURL(file).href;
 
@@ -16,10 +17,6 @@ export const locationAt = (file: string, line: number): Location => ({ uri: uriO
 
 /** A Markdown link any IDE opens: the file at its 1-based line. */
 export function fileLink(root: string, file: string, line: number, label = path.relative(root, file)): string {
-  return `[${escapeMarkdown(label)}](${uriOf(file)}#L${line + 1})`;
-}
-
-/** What would break a link's text; a path's dots and dashes stay as they are written. */
-export function escapeMarkdown(text: string): string {
-  return text.replace(/[\\`*_[\]]/g, '\\$&');
+  // A parenthesis left in the address would end the link there, on another file.
+  return `[${markdownText(label)}](${uriOf(file).replace(/\(/g, '%28').replace(/\)/g, '%29')}#L${line + 1})`;
 }

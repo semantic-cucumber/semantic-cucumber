@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { launchOf } from '../../../src/workspace/registry/project-launch';
+import { isLaunch, launchOf } from '../../../src/workspace/registry/project-launch';
 
 let repository: string;
 
@@ -48,5 +48,21 @@ describe('what a launch confides to the server', () => {
 
   it('replays a run with no option when the launch gave none', () => {
     expect(launchOf(repository, { root: repository, rootGiven: false }).runArguments).toEqual([]);
+  });
+});
+
+describe('what is taken for a launch', () => {
+  const launch = () => launchOf(repository, { root: 'test/integration', rootGiven: true }, '/usr/local/bin/node22');
+
+  it('is a launch with the node and the arguments it is replayed with', () => {
+    expect(isLaunch(launch())).toBe(true);
+  });
+
+  it('is nothing that lacks them, or holds anything else than words for arguments', () => {
+    const { node: _node, ...withoutNode } = launch();
+
+    expect(isLaunch(withoutNode)).toBe(false);
+    expect(isLaunch({ ...launch(), runArguments: ['run', 1] })).toBe(false);
+    expect(isLaunch(null)).toBe(false);
   });
 });

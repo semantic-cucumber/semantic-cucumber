@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { canSymlink } from '../../fixtures/symlinks';
 import { gitWithoutPrompt } from '../../../src/workspace/sharing/git-runner';
 import { belongsTo, storesUnder } from '../../../src/workspace/sharing/collected-stores';
 import { collectIntoHub, missingPushing, pushingUrl } from '../../../src/workspace/sharing/hub-collect';
@@ -85,6 +87,28 @@ describe('collecting into the results repository', () => {
     fs.writeFileSync(path.join(elsewhere, 'package.json'), '{}');
 
     expect(collectIntoHub({ folders: [folder], repository: elsewhere, url: '/nowhere' }, gitWithoutPrompt)).toEqual({ outcome: 'not-a-hub' });
+  });
+
+  it('refuses a repository whose name would lead its pages out of their folder', () => {
+    const { repository, checkout } = resultsRepository();
+    fs.writeFileSync(path.join(checkout, 'hub.json'), JSON.stringify({ kind: 'application', name: '../../outside' }));
+    const folder = artifacts({ name: 'orders', commits: ['o2'], application: '../../outside' });
+
+    expect(collectIntoHub({ folders: [folder], repository: checkout, url: repository }, gitWithoutPrompt)).toEqual({ outcome: 'not-a-hub' });
+  });
+
+  it.skipIf(!canSymlink)('refuses results a job left with a symbolic link, writing nothing', () => {
+    const { repository, checkout } = resultsRepository();
+    const folder = artifacts({ name: 'orders', commits: ['o2'], application: 'shop' });
+    const run = path.join(folder, '0', 'orders', 'reports', 'store', 'projects', 'orders', 'latest', 'main', 'run.json');
+    const secret = path.join(root, 'secret.txt');
+    fs.writeFileSync(secret, 'a secret of the runner');
+    fs.rmSync(run);
+    fs.symlinkSync(secret, run);
+    const before = execFileSync('git', ['ls-remote', repository]).toString();
+
+    expect(() => collectIntoHub({ folders: [folder], repository: checkout, url: repository }, gitWithoutPrompt)).toThrowError(expect.objectContaining({ refusal: 'holds-links' }));
+    expect(execFileSync('git', ['ls-remote', repository]).toString()).toBe(before);
   });
 });
 

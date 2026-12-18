@@ -37,12 +37,16 @@ const FILES: Record<string, { contentType: string; body: string }> = {
     contentType: 'text/css',
     body: "@font-face { font-family: Bold; src: url(bold.woff2) } body { font-family: Bold }",
   },
-  '/app.css': { contentType: 'text/css', body: '.badge { mask: var(--badge-path) no-repeat center; mask-size: contain }' },
+  // A rule no element uses: the browser never fetches its image, and never reaches the server that holds it.
+  '/app.css': { contentType: 'text/css', body: '.badge { mask: var(--badge-path) no-repeat center; mask-size: contain } .unused { background: url(http://127.0.0.1:ELSEWHERE/tracker.png) }' },
   '/bold.woff2': { contentType: 'font/woff2', body: 'not-a-real-font' },
 };
 
 let server: http.Server;
 let port: number;
+let elsewhere: http.Server;
+let elsewherePort: number;
+const elsewhereHits: string[] = [];
 let keyframes: DomKeyframe[];
 let outcome: DomKeyframe | undefined;
 let checked: DomKeyframe | undefined;
@@ -58,10 +62,16 @@ beforeAll(async () => {
       response.writeHead(404).end();
       return;
     }
-    response.writeHead(200, { 'content-type': file.contentType }).end(file.body.replace('PORT', String(port)));
+    response.writeHead(200, { 'content-type': file.contentType }).end(file.body.replace('PORT', String(port)).replace('ELSEWHERE', String(elsewherePort)));
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   port = (server.address() as AddressInfo).port;
+  elsewhere = http.createServer((request, response) => {
+    elsewhereHits.push(request.url ?? '');
+    response.writeHead(200, { 'content-type': 'image/png' }).end();
+  });
+  await new Promise<void>((resolve) => elsewhere.listen(0, '127.0.0.1', resolve));
+  elsewherePort = (elsewhere.address() as AddressInfo).port;
 
   const client = new PlaywrightBrowserClient({ baseUrl: `http://localhost:${port}`, replay: true });
   keyframes = [];
@@ -94,7 +104,10 @@ beforeAll(async () => {
   await leaving.close();
 }, 60_000);
 
-afterAll(() => new Promise<void>((resolve) => server.close(() => resolve())));
+afterAll(async () => {
+  await new Promise<void>((resolve) => server.close(() => resolve()));
+  await new Promise<void>((resolve) => elsewhere.close(() => resolve()));
+});
 
 /** The serialized node with this id, searched through the snapshot tree. */
 function nodeById(node: unknown, id: number): Record<string, unknown> | undefined {
@@ -203,7 +216,11 @@ describe('replay capture through the Playwright client', () => {
       `http://localhost:${port}/app.css`,
       `http://localhost:${port}/logo.svg`,
     ]);
-    expect(assets.missing).toEqual([]);
+  });
+
+  // From the machine that runs the tests, Node reaches what the page only names: a cloud's metadata, an internal service.
+  it('downloads nothing from a server the browser never reached, and reports what it names missing', () => {
+    expect([elsewhereHits, assets.missing]).toEqual([[], [`http://127.0.0.1:${elsewherePort}/tracker.png`]]);
   });
 
   it('highlights the one element the assertion matched, leaving no mark in the page', () => {

@@ -50,7 +50,7 @@ describe('the guide on GitHub', () => {
   it('shows the upload each test job lacks, and offers to write the workflow', () => {
     const html = ciGuideView(guideOf(repository({ reports: ['orders/reports/', 'stock/reports/'] }, { reportsMissing: ['stock/reports/'] })), translate);
 
-    expect(stepOf(html, 'pipeline')).toContain('path: stock/reports/');
+    expect(stepOf(html, 'pipeline')).toContain('path: |\n            stock/reports/\n            !stock/reports/*.log\n            !stock/reports/**/*.log');
     expect(stepOf(html, 'pipeline')).toContain('data-guide-write="/work/shop"');
     expect(stepOf(html, 'pipeline')).not.toContain('guide-step done');
   });

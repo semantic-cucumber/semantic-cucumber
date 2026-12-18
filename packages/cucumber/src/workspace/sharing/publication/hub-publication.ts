@@ -1,12 +1,10 @@
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { ProjectStore } from '../../history/project-store';
 import { storeIsNewer } from '../../history/store-format';
 import type { Git } from '../git-runner';
-import { occupiedBy, refusalOf } from '../hub-access';
+import { occupiedBy } from '../hub-access';
+import { withFreshClone } from '../hub-clone';
 import { hubTakes, readHubDescriptor, writeHubDescriptor, type HubDescriptor } from '../hub-descriptor';
-import { HubRefused } from '../hub-refused';
+import { HubRefused, refusalOf } from '../hub-refused';
 import { headOf } from '../hub-head';
 import { writeHubPipeline } from '../ci/pages-pipeline';
 import { mergeProject } from '../store-merge';
@@ -44,20 +42,14 @@ const IDENTITY = ['-c', 'user.name=semantic-cucumber', '-c', 'user.email=semanti
  */
 export function publishToHub(publication: Publication, git: Git, now: Date = new Date()): Published {
   for (let attempt = 1; ; attempt += 1) {
-    const clone = fs.mkdtempSync(path.join(os.tmpdir(), 'semantic-hub-'));
-    try {
-      const outcome = publishOnce(publication, clone, git, now);
-      if (outcome !== 'rejected') return outcome;
-      if (attempt === ATTEMPTS) throw new HubRefused('kept-moving', '');
-    } finally {
-      fs.rmSync(clone, { recursive: true, force: true });
-    }
+    const cloned = withFreshClone(publication.url, git, 'whole-history', (clone) => publishOnce(publication, clone, git, now));
+    if ('refusal' in cloned) throw new HubRefused(cloned.refusal, cloned.said);
+    if (cloned.result !== 'rejected') return cloned.result;
+    if (attempt === ATTEMPTS) throw new HubRefused('kept-moving', '');
   }
 }
 
 function publishOnce({ url, descriptor, projects, store, site }: Publication, clone: string, git: Git, now: Date): Published | 'rejected' {
-  const cloned = git(['clone', '--quiet', url, clone]);
-  if (!cloned.ok) throw new HubRefused(refusalOf(cloned.stderr), cloned.stderr.trim());
   if (storeIsNewer(clone)) throw new HubRefused('newer-format', '');
   const found = readHubDescriptor(clone);
   const names = store.projects().filter((project) => projects.includes(project.id)).map((project) => project.name);

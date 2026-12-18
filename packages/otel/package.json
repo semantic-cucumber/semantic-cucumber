@@ -1,6 +1,6 @@
 {
   "name": "@semantic-cucumber/otel",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Optional instrumentation of the service under test. It records the calls the service makes during each scenario, shown as a sequence diagram in the semantic-cucumber report.",
   "keywords": [
     "cucumber",

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { forgeOf, type HostedProject, type PipelineState } from './ci-wiring';
+import { forgeOf, rawLogGlobsOf, type PipelineState } from './ci-wiring';
+import type { HostedProject } from '../hub-url';
 import { HUB_TOKEN_VARIABLE } from '../hub-collect';
 
 const WORKFLOWS_FOLDER = path.join('.github', 'workflows');
@@ -91,8 +92,9 @@ export function reportsUpload(folder: string): string {
         if: always()
         with:
           name: semantic-cucumber-${folder.replace(/\/+$/, '').replace(/[^A-Za-z0-9._-]+/g, '-')}
-          path: ${folder}
-`;
+          path: |
+            ${folder}
+${rawLogGlobsOf(folder).map((glob) => `            !${glob}\n`).join('')}`;
 }
 
 /** A workflow of the team's: the name `workflow_run` knows it by, and its text. */

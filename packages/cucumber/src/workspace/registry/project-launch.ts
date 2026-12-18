@@ -36,6 +36,19 @@ export interface ProjectLaunch {
   readonly node: string;
 }
 
+export function isLaunch(value: unknown): value is ProjectLaunch {
+  const candidate = value as Partial<ProjectLaunch> | null;
+  return (
+    typeof candidate?.path === 'string' &&
+    typeof candidate.name === 'string' &&
+    typeof candidate.root === 'string' &&
+    typeof candidate.runFile === 'string' &&
+    typeof candidate.node === 'string' &&
+    Array.isArray(candidate.runArguments) &&
+    candidate.runArguments.every((argument) => typeof argument === 'string')
+  );
+}
+
 export function launchOf(cwd: string, options: LaunchOptions, node: string = process.execPath): ProjectLaunch {
   const config = loadRunConfig(cwd);
   const givenRoot = path.resolve(cwd, options.root);

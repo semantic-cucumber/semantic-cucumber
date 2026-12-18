@@ -61,6 +61,15 @@ export interface Listening {
 
 /** How many ports after the one asked for are tried before the system picks one. */
 const PORT_ATTEMPTS = 20;
+// Far above any body a page or a command sends, a CI log pasted whole included: only a body sent to harm reaches it.
+export const MAX_BODY_BYTES = 16 * 1024 * 1024;
+// A page framed by another site can be clicked through, and its buttons start a run, publish, forget a project.
+// The report's own frames load addresses of this server, so the same origin stays allowed.
+const DEFENCE_HEADERS = {
+  'content-security-policy': "frame-ancestors 'self'",
+  'x-frame-options': 'SAMEORIGIN',
+  'x-content-type-options': 'nosniff',
+} as const;
 
 /**
  * Whether a request that acts (runs the tests, writes a setting) comes from the report itself. Any page open in
@@ -109,72 +118,37 @@ export function serveReport(
   };
 
   const server = createServer((request, response) => {
+    for (const [name, value] of Object.entries(DEFENCE_HEADERS)) response.setHeader(name, value);
+    try {
+      answerRequest(request, response);
+    } catch (error) {
+      answerUnexpectedFailure(response, error);
+    }
+  });
+
+  const answerRequest = (request: IncomingMessage, response: ServerResponse): void => {
     const route = (request.url ?? '/').split('?')[0] ?? '/';
 
     if (refusedAsForeign(request, response, listeningPort())) return;
+    if (!isDecodable(route)) {
+      response.writeHead(400).end('malformed address');
+      return;
+    }
 
     const answer = route === '/settings' && request.method === 'POST' ? settingsWriting(settings) : control?.(route, request.method ?? 'GET');
     if (answer !== undefined) {
-      readBody(request)
-        .then((body) => answer(body))
-        .catch(answerToFailure)
-        .then(({ status, body, contentType, cacheControl }) => {
-          response.writeHead(status, { 'content-type': contentType ?? 'text/plain; charset=utf-8', 'cache-control': cacheControl ?? 'no-store' }).end(body ?? '');
-        });
+      answerWithBody(request, response, answer);
       return;
     }
-
-    // Starts a run — once at a time (409 while one goes on).
-    if (route.endsWith('/run') && request.method === 'POST') {
-      const channel = runs?.(route.slice(0, -'/run'.length));
-      if (channel === undefined) response.writeHead(404).end('no runner');
-      else if (channel.start() === 'running') response.writeHead(409).end('already running');
-      else response.writeHead(202).end('started');
-      return;
-    }
-
-    // Stops the run going on: gently, then forced if asked again (409 when none goes on).
-    if (route.endsWith('/stop') && request.method === 'POST') {
-      const channel = runs?.(route.slice(0, -'/stop'.length));
-      if (channel === undefined) response.writeHead(404).end('no runner');
-      else if (channel.stop() === 'idle') response.writeHead(409).end('not running');
-      else response.writeHead(202).end('stopping');
-      return;
-    }
-
-    // Server-sent events: replays the output already written (a late reader), then follows live.
-    if (route.endsWith('/run-stream')) {
-      const channel = runs?.(route.slice(0, -'/run-stream'.length));
-      if (channel === undefined) response.writeHead(404).end('no runner');
-      else channel.follow(request, response);
-      return;
-    }
+    if (answeredAboutRuns(route, request, response, runs)) return;
 
     const answered = data?.(route);
     if (answered !== undefined) {
       response.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }).end(answered);
       return;
     }
-
-    let page: string;
-
-    // Render before writing the head: an analysis failing after a 200 could no longer report it, and the client would
-    // get a truncated page without knowing.
-    try {
-      page = render(route);
-    } catch (error) {
-      // Most often a half-written file: saying so beats a dropped connection, and the next refresh retries.
-      response.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' });
-      response.end(error instanceof Error ? error.message : String(error));
-      return;
-    }
-
-    response.writeHead(200, {
-      'content-type': 'text/html; charset=utf-8',
-      'cache-control': 'no-store',
-    });
-    response.end(withPageMark(page, SERVER_PAGE_MARK));
-  });
+    answerPage(route, response, render);
+  };
 
   listenFrom(server, listening?.port ?? 0, PORT_ATTEMPTS, (port) => {
     if (listening !== undefined && listening.port !== 0 && port !== listening.port) listening.onPortTaken?.(listening.port, port);
@@ -184,12 +158,93 @@ export function serveReport(
   return server;
 }
 
-function readBody(request: import('node:http').IncomingMessage): Promise<string> {
-  return new Promise((resolve) => {
+function answerWithBody(request: IncomingMessage, response: ServerResponse, answer: (body: string) => ControlAnswer | Promise<ControlAnswer>): void {
+  readBody(request)
+    .then((body) => answer(body))
+    .catch(answerToFailedExchange)
+    .then((answered) => writeAnswer(response, answered))
+    .catch((error: unknown) => answerUnexpectedFailure(response, error));
+}
+
+/** Starts, stops or follows the run of the page at the route's prefix; false for a route about no run. */
+function answeredAboutRuns(route: string, request: IncomingMessage, response: ServerResponse, runs: ServeOptions['runs']): boolean {
+  // Starts a run — once at a time (409 while one goes on).
+  if (route.endsWith('/run') && request.method === 'POST') {
+    const channel = runs?.(route.slice(0, -'/run'.length));
+    if (channel === undefined) response.writeHead(404).end('no runner');
+    else if (channel.start() === 'running') response.writeHead(409).end('already running');
+    else response.writeHead(202).end('started');
+    return true;
+  }
+  // Stops the run going on: gently, then forced if asked again (409 when none goes on).
+  if (route.endsWith('/stop') && request.method === 'POST') {
+    const channel = runs?.(route.slice(0, -'/stop'.length));
+    if (channel === undefined) response.writeHead(404).end('no runner');
+    else if (channel.stop() === 'idle') response.writeHead(409).end('not running');
+    else response.writeHead(202).end('stopping');
+    return true;
+  }
+  // Server-sent events: replays the output already written (a late reader), then follows live.
+  if (route.endsWith('/run-stream')) {
+    const channel = runs?.(route.slice(0, -'/run-stream'.length));
+    if (channel === undefined) response.writeHead(404).end('no runner');
+    else channel.follow(request, response);
+    return true;
+  }
+  return false;
+}
+
+// Rendered before the head is written: an analysis failing after a 200 could no longer say so, and the client would get
+// a truncated page without knowing.
+function answerPage(route: string, response: ServerResponse, render: (route: string) => string): void {
+  const page = render(route);
+  response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+  response.end(withPageMark(page, SERVER_PAGE_MARK));
+}
+
+class BodyTooLarge extends Error {}
+
+/**
+ * The body as text, refused past `MAX_BODY_BYTES`. The rest of a body too large is read and dropped rather than cut:
+ * a client still sending would miss the answer on a closed connection.
+ */
+function readBody(request: IncomingMessage): Promise<string> {
+  return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
-    request.on('data', (chunk: Buffer) => chunks.push(chunk));
-    request.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    let size = 0;
+    request.on('data', (chunk: Buffer) => {
+      size += chunk.length;
+      if (size <= MAX_BODY_BYTES) chunks.push(chunk);
+    });
+    request.on('end', () => (size > MAX_BODY_BYTES ? reject(new BodyTooLarge('body too large')) : resolve(Buffer.concat(chunks).toString('utf8'))));
+    request.on('error', reject);
+    request.on('close', () => {
+      if (!request.complete) reject(new Error('request cut short'));
+    });
   });
+}
+
+function answerToFailedExchange(error: unknown): ControlAnswer {
+  return error instanceof BodyTooLarge ? { status: 413, body: error.message } : answerToFailure(error);
+}
+
+function answerUnexpectedFailure(response: ServerResponse, error: unknown): void {
+  if (response.headersSent) response.end();
+  else writeAnswer(response, answerToFailure(error));
+}
+
+function writeAnswer(response: ServerResponse, { status, body, contentType, cacheControl }: ControlAnswer): void {
+  response.writeHead(status, { 'content-type': contentType ?? 'text/plain; charset=utf-8', 'cache-control': cacheControl ?? 'no-store' }).end(body ?? '');
+}
+
+// Every name in an address is decoded on its way: one that does not decode is the address's fault, said once here.
+function isDecodable(route: string): boolean {
+  try {
+    decodeURIComponent(route);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /** Listens on `port`, else on the next free one, `attempts` times, then where the system says. */

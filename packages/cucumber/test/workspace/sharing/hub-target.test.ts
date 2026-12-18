@@ -1,6 +1,6 @@
 import { CATALOGS } from '../../../src/i18n';
 import { describe, expect, it } from 'vitest';
-import type { HubRefusal } from '../../../src/workspace/sharing/hub-access';
+import type { HubRefusal } from '../../../src/workspace/sharing/hub-refused';
 import { hubTargetOf, refusalKey } from '../../../src/workspace/sharing/hub-target';
 
 const url = 'git@gitlab.com:team/shop-semantic.git';

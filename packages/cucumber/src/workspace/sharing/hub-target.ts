@@ -1,12 +1,12 @@
 import { storeIdOf } from '../history/project-store';
-import type { HubRefusal } from './hub-access';
+import type { HubRefusal } from './hub-refused';
 import type { HubDescriptor } from './hub-descriptor';
+import type { HubDeclaration } from '../registry/declared-hub';
 
 /** A project as publishing reads it: its name, the application it declares, the repository it declares. */
-export interface HubCandidate {
+export interface HubCandidate extends HubDeclaration {
   readonly name: string;
   readonly application?: string;
-  readonly hub?: string;
 }
 
 /** Where a project's results go, as what, and the projects of the store that go with them. */
@@ -38,6 +38,7 @@ const REFUSAL_KEYS = {
   'commit-failed': 'hub.refusal.commitFailed',
   'kept-moving': 'hub.refusal.keptMoving',
   'newer-format': 'hub.refusal.newerFormat',
+  'holds-links': 'hub.refusal.holdsLinks',
 } as const satisfies Record<HubRefusal, string>;
 
 /** The catalog's words for a refusal: each tells the user something different to do. */

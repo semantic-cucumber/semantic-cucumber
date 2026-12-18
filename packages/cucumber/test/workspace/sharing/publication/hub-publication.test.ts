@@ -8,7 +8,7 @@ import { inspectHub } from '../../../../src/workspace/sharing/hub-access';
 import { publishToHub } from '../../../../src/workspace/sharing/publication/hub-publication';
 import { HubRefused } from '../../../../src/workspace/sharing/hub-refused';
 import { snapshot } from '../../history/history-fixtures';
-import { bareRepository, cloned, scratch, storeWith } from '../hub-fixtures';
+import { bareRepository, cloned, pushLink, scratch, storeWith } from '../hub-fixtures';
 
 let root: string;
 
@@ -226,5 +226,28 @@ describe('a repository written by a later version of the library', () => {
     expect(publish).toThrowError(HubRefused);
     expect(publish).toThrowError(expect.objectContaining({ refusal: 'newer-format' }));
     expect(fs.existsSync(path.join(cloned(repository, root), 'projects'))).toBe(false);
+  });
+});
+
+describe('publishing to a repository that holds a symbolic link', () => {
+  it('is refused, the file the link points to left as it was', () => {
+    const repository = bareRepository(root);
+    publishToHub({ url: repository, descriptor: marketplace, projects: ['orders'], store: storeWith(root, 'orders', ['a1']) }, gitWithoutPrompt);
+    const target = path.join(root, 'profile.sh');
+    fs.writeFileSync(target, 'export PATH=/usr/bin\n');
+    pushLink(repository, root, 'projects/orders/history/main.jsonl', target);
+
+    const publish = () => publishToHub({ url: repository, descriptor: marketplace, projects: ['orders'], store: storeWith(root, 'orders', ['a1', 'a2']) }, gitWithoutPrompt);
+
+    expect(publish).toThrowError(expect.objectContaining({ refusal: 'holds-links' }));
+    expect(fs.readFileSync(target, 'utf8')).toBe('export PATH=/usr/bin\n');
+  });
+
+  it('is refused as soon as the repository is chosen on the page', () => {
+    const repository = bareRepository(root);
+    publishToHub({ url: repository, descriptor: marketplace, projects: ['orders'], store: storeWith(root, 'orders', ['a1']) }, gitWithoutPrompt);
+    pushLink(repository, root, 'hub.json', path.join(root, 'elsewhere.json'));
+
+    expect(inspectHub(repository, gitWithoutPrompt)).toMatchObject({ reachable: false, refusal: 'holds-links' });
   });
 });

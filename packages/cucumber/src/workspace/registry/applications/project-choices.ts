@@ -2,14 +2,14 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import type { ProjectLaunch } from '../project-launch';
 import { storeIdOf } from '../../history/project-store';
-import { projectHub } from '../declared-hub';
+import { projectHubDeclaration, type HubDeclaration } from '../declared-hub';
 import { projectApplication } from './project-application';
 import { ProjectRegistry } from '../project-registry';
 import { registryAllowed } from '../registration';
 import { userProjects, type ProjectsAccess } from '../user-registry';
 
 /** A project the report's title offers to switch to. */
-export interface ProjectChoice {
+export interface ProjectChoice extends HubDeclaration {
   /** Its segment in `/projects/<id>/`. */
   readonly id: string;
   readonly name: string;
@@ -23,8 +23,6 @@ export interface ProjectChoice {
   readonly running?: boolean;
   /** The application it declares itself part of. */
   readonly application?: string;
-  /** The repository its results are shared in, as it declares it. */
-  readonly hub?: string;
   /** Known from the store only, without a clone on this machine: shown from its last run kept, to read. */
   readonly stored?: boolean;
   /** It lists pages and serves no API: where its application's users come in. */
@@ -69,6 +67,11 @@ export interface KnownProject extends NamedProject {
   readonly front?: boolean;
 }
 
+/** The launch the registry kept for a project folder, if it kept one. */
+export function registeredLaunchOf(registered: readonly KnownProject[], projectPath: string): ProjectLaunch | undefined {
+  return registered.find((project) => project.path === projectPath)?.launch;
+}
+
 /** The choices among `projects`, in their order, `currentPath` marked; a report gone from disk is none. */
 export function choicesAmong(projects: readonly KnownProject[], currentPath: string | undefined): ProjectChoice[] {
   const ids = projectIds(projects);
@@ -86,10 +89,9 @@ export function choicesAmong(projects: readonly KnownProject[], currentPath: str
 }
 
 /** What the project declares in its own file, read anew at each listing: its application, its repository. */
-function declarationsOf(projectPath: string): { application?: string; hub?: string } {
+function declarationsOf(projectPath: string): { application?: string } & HubDeclaration {
   const application = projectApplication(projectPath);
-  const hub = projectHub(projectPath);
-  return { ...(application !== undefined ? { application } : {}), ...(hub !== undefined ? { hub } : {}) };
+  return { ...(application !== undefined ? { application } : {}), ...projectHubDeclaration(projectPath) };
 }
 
 /** Each project's id: its name made safe for a URL, followed by a short hash of its path only when the name is shared. */

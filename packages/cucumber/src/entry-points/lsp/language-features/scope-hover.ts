@@ -1,6 +1,7 @@
 import type { Translator } from '../../../i18n';
 import type { EditorProject, ResolvedStep } from '../workspace/editor-project';
-import { escapeMarkdown, fileLink } from '../workspace/locations';
+import { fileLink } from '../workspace/locations';
+import { markdownText } from '../workspace/markdown-text';
 import { exampleRowsOf, readActorScope, scenarioHolding, scopeTree, type ActorScopeReading, type ScopeFolder, type TargetReach } from '../workspace/scopes';
 
 /** The scopes of the scenario holding a `ResourceInScope` step, its own resources standing out; nothing when it places none. */
@@ -20,7 +21,7 @@ export function grantHover(project: EditorProject, file: string, steps: readonly
 }
 
 function folderLines(project: EditorProject, file: string, folder: ScopeFolder, translate: Translator): string[] {
-  const scope = escapeMarkdown(folder.scope ?? translate('editor.scopes.unnamed'));
+  const scope = markdownText(folder.scope ?? translate('editor.scopes.unnamed'));
   const title = folder.placedByHoveredStep ? `- 📂 **${scope}**` : `- 📁 ${scope}`;
   const resources = folder.resources.map((resource) => {
     const link = fileLink(project.displayRoot, file, resource.line, resource.value);
@@ -30,7 +31,7 @@ function folderLines(project: EditorProject, file: string, folder: ScopeFolder, 
 }
 
 function verdictOf(reading: ActorScopeReading, translate: Translator): string {
-  const values = { actor: escapeMarkdown(reading.actor ?? translate('editor.grant.theActor')), scope: escapeMarkdown(reading.scope) };
+  const values = { actor: markdownText(reading.actor ?? translate('editor.grant.theActor')), scope: markdownText(reading.scope) };
   const reaches = new Set(reading.targets.map((target) => target.reach));
   if (reaches.has('outOfReach')) return translate('editor.grant.leaves', values);
   if (reaches.has('granted')) return translate('editor.grant.puts', values);
@@ -40,7 +41,7 @@ function verdictOf(reading: ActorScopeReading, translate: Translator): string {
 
 function targetLine(project: EditorProject, file: string, target: TargetReach, translate: Translator): string {
   const resource = fileLink(project.displayRoot, file, target.line, target.resource);
-  const scopes = target.scopes.map((scope) => `"${escapeMarkdown(scope)}"`).join(', ');
+  const scopes = target.scopes.map((scope) => `"${markdownText(scope)}"`).join(', ');
   switch (target.reach) {
     case 'granted':
       return `- ${translate('editor.reach.granted', { resource, scopes })}`;

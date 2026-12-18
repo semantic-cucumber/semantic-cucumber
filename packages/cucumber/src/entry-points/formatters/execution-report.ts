@@ -1,7 +1,7 @@
 import { markedLine } from '../../support/run-stream';
 import type { MessageKey, Translate } from '../../i18n';
 import type { ReplayAssets } from '@semantic-cucumber/system';
-import { withoutSecrets } from '@semantic-cucumber/system/internal';
+import { publishedRun } from './published-run';
 import { loadRunConfig, projectLocale, projectTranslator } from '../../configuration/project/run-config';
 import { checkPointerOf, type CheckPointer } from '../../report/generation/check-pointer';
 import { httpRoutesInput } from '../cli/options';
@@ -16,7 +16,7 @@ import { traceToJoin } from '../../model/sequence/sequence-diagnosis-reader';
 import { withReferenceFeatures, type ScenarioRun } from '../../model/facts/run/execution';
 import { executionLog } from '../../runtime/observation/execution-log';
 import { buildSequenceDiagrams, readTrace } from '../../model/sequence';
-import { emptyTraceBeforeRun } from '../../model/sequence/trace-file';
+import { emptyTraceBeforeRun, maskTraceInPlace } from '../../model/sequence/trace-file';
 import { linesOfFile } from '../../model/sequence/file-lines';
 import { writeRunFile } from '../../model/facts/run/run-file';
 import { serveReport, openInBrowser } from '../server/serve';
@@ -356,6 +356,8 @@ export default class ExecutionReportFormatter extends Formatter {
     }
 
     const { spans } = readTrace(linesOfFile(resolved));
+    const { unmaskedBecause } = maskTraceInPlace(resolved);
+    if (unmaskedBecause !== undefined) process.stderr.write(`\n${this.translate('run.traceUnmasked', { path: resolved, reason: unmaskedBecause })}\n`);
     const byTraceId = new Map(buildSequenceDiagrams(spans).map((diagram) => [diagram.traceId, diagram]));
 
     return runs.map((run) => {
@@ -363,14 +365,6 @@ export default class ExecutionReportFormatter extends Formatter {
       return sequence !== undefined ? { ...run, sequence } : run;
     });
   }
-}
-
-/**
- * A run as it is written, printed and rendered: whatever fact it carries, a recorder that forgot the rule included.
- * Its feature and its scenario are the Gherkin as written, which joins it to its analysis.
- */
-function publishedRun(run: ScenarioRun): ScenarioRun {
-  return { ...withoutSecrets(run), feature: run.feature, scenario: run.scenario };
 }
 
 /** The attempts that decide each scenario: under --retry, an attempt played again does not count, only its last one. */

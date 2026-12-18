@@ -2,25 +2,28 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'tsup';
 import { rrwebBundleEsbuildPlugin } from '../replay/build/rrweb-bundle-text';
 import { reportClientBundleEsbuildPlugin } from './build/report-client-text';
 
+// Resolved from this file rather than from the working folder: the third-party notices test imports it from the root.
+const PACKAGE_FOLDER = path.dirname(fileURLToPath(import.meta.url));
 /**
  * ESM and CommonJS both: many Cucumber suites are CommonJS, and a refused `import` is an immediate dropout. Cucumber
  * itself publishes a dual map. `@cucumber/cucumber` stays external: only one instance may exist, the project's.
  */
-const MANIFEST = JSON.parse(readFileSync('package.json', 'utf8')) as { version: string; peerDependencies?: Record<string, string> };
+const MANIFEST = JSON.parse(readFileSync(path.join(PACKAGE_FOLDER, 'package.json'), 'utf8')) as { version: string; peerDependencies?: Record<string, string> };
 const VERSION = MANIFEST.version;
 
 /** A digest of every file below the folders, in a stable order: the same sources give the same build. */
 function digestOf(folders: readonly string[]): string {
   const hash = createHash('sha256');
   const files = (folder: string): string[] =>
-    readdirSync(folder, { withFileTypes: true })
+    readdirSync(path.join(PACKAGE_FOLDER, folder), { withFileTypes: true })
       .sort((left, right) => left.name.localeCompare(right.name))
       .flatMap((entry) => (entry.isDirectory() ? files(path.join(folder, entry.name)) : [path.join(folder, entry.name)]));
-  for (const file of folders.flatMap(files)) hash.update(file).update(readFileSync(file));
+  for (const file of folders.flatMap(files)) hash.update(file).update(readFileSync(path.join(PACKAGE_FOLDER, file)));
   return hash.digest('hex').slice(0, 12);
 }
 

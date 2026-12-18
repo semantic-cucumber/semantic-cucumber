@@ -24,14 +24,19 @@ afterEach(async () => {
   await Promise.all(servers.splice(0).map((server) => new Promise((resolve) => server.close(resolve))));
 });
 
-function dependencies(browser: ServeProjectDependencies['browser'], announced: string[], notes: string[] = [], version = '1.2.0'): ServeProjectDependencies {
+function dependencies(
+  browser: ServeProjectDependencies['browser'],
+  announced: string[],
+  notes: string[] = [],
+  { version = '1.2.0', registered = () => [] }: Partial<Pick<ServeProjectDependencies, 'version' | 'registered'>> = {},
+): ServeProjectDependencies {
   return {
     browser,
     port: 4242,
     version,
     translate: createTranslator(CATALOGS.en, 'en'),
     locale: () => 'en',
-    registered: () => [],
+    registered,
     settings: () => ({ file: '/conf/config.json', port: 4242 }),
     writeSetting: () => undefined,
     onPortTaken: () => undefined,
@@ -45,12 +50,13 @@ function dependencies(browser: ServeProjectDependencies['browser'], announced: s
 function machine(servers: Record<number, string>, taken: number[] = [], showing: string[] = []) {
   const events: string[] = [];
   const confided: Record<number, string[]> = {};
+  const nodes: Record<string, string | undefined> = {};
   const running = { ...servers };
   const browser = {
     open: (url: string) => events.push(`open ${url}`),
     serve: () => events.push('serve in process'),
     locate: async (port: number) => (running[port] === undefined ? undefined : { product: 'semantic-cucumber' as const, version: running[port]!, pid: port, projects: [] }),
-    confide: async (port: number, launch: { name: string }) => ((confided[port] ??= []).push(launch.name), launch.name),
+    confide: async (port: number, launch: { name: string; node?: string }) => ((confided[port] ??= []).push(launch.name), (nodes[launch.name] = launch.node), launch.name),
     start: async (port: number) => {
       events.push(`start ${port}`);
       running[port] = 'mine';
@@ -58,12 +64,15 @@ function machine(servers: Record<number, string>, taken: number[] = [], showing:
     stop: async (port: number) => {
       events.push(`stop ${port}`);
       delete running[port];
-      return [{ path: '/elsewhere/back', name: 'back' } as never];
+      return [
+        { path: '/elsewhere/back', name: 'back', node: '/tmp/not-node' } as never,
+        { path: '/elsewhere/unknown', name: 'unknown' } as never,
+      ];
     },
     free: async (port: number) => running[port] === undefined && !taken.includes(port),
     showing: async (_port: number, id: string) => showing.includes(id),
   };
-  return { browser, events, confided };
+  return { browser, events, confided, nodes };
 }
 
 describe('a launch on the one server', () => {
@@ -104,14 +113,16 @@ describe('a launch on the one server', () => {
     expect(events).toEqual([]);
   });
 
-  it('takes over from an older compatible server, the projects it served kept', async () => {
-    const { browser, events, confided } = machine({ 4242: '1.1.0' });
+  it('takes over from an older compatible server, the projects it served kept as the registry launched them', async () => {
+    const { browser, events, confided, nodes } = machine({ 4242: '1.1.0' });
     const notes: string[] = [];
+    const registered = () => [{ path: '/elsewhere/back', name: 'back', launch: { path: '/elsewhere/back', name: 'back', node: '/usr/local/bin/node' } as never }];
 
-    await serveProject(front(), 'report', false, dependencies(browser, [], notes));
+    await serveProject(front(), 'report', false, dependencies(browser, [], notes, { registered }));
 
     expect(events).toEqual(['stop 4242', 'start 4242']);
     expect(confided).toEqual({ 4242: ['back', 'front'] });
+    expect(nodes.back).toBe('/usr/local/bin/node');
     expect(notes).toEqual(["This project's library (1.2.0) is more recent than the server's (1.1.0), so its server replaces the old one and goes on serving the projects that one served."]);
   });
 

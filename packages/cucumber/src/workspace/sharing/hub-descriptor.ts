@@ -22,10 +22,15 @@ export function readHubDescriptor(clone: string): HubDescriptor | 'unreadable' |
   if (!fs.existsSync(file)) return fs.readdirSync(clone).every((entry) => HOST_STARTER.test(entry)) ? undefined : 'unreadable';
   try {
     const found = JSON.parse(fs.readFileSync(file, 'utf8')) as Partial<HubDescriptor>;
-    return (found.kind === 'application' || found.kind === 'project') && typeof found.name === 'string' ? { kind: found.kind, name: found.name } : 'unreadable';
+    return (found.kind === 'application' || found.kind === 'project') && typeof found.name === 'string' && staysInItsFolder(found.name) ? { kind: found.kind, name: found.name } : 'unreadable';
   } catch {
     return 'unreadable';
   }
+}
+
+// The name becomes the folder of the application's pages: an empty, `.` or `..` segment would write them elsewhere.
+function staysInItsFolder(name: string): boolean {
+  return !name.includes('\\') && name.split('/').every((segment) => segment !== '' && segment !== '.' && segment !== '..');
 }
 
 export function writeHubDescriptor(clone: string, descriptor: HubDescriptor): void {
