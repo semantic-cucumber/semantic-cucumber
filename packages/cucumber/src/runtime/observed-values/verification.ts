@@ -1,6 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { inspect } from 'node:util';
 import { describeProvenance, type AttemptReading, type Provenance } from './provenance';
+import { showDataInMessage } from './read-only-view';
 
 export interface Check {
   readonly provenance: Provenance;
@@ -31,6 +32,10 @@ export async function verifyingAttempt<Returned>(reading: AttemptReading, callba
   try {
     const returned = await attemptInProgress.run(attempt, callback);
     return { returned, checks: attempt.checks };
+  } catch (failure) {
+    // One told by a check has its message already written, from the data.
+    if (!(failure instanceof Error && toldFailures.has(failure))) showDataInMessage(failure);
+    throw failure;
   } finally {
     // A timer the callback started keeps the context of the attempt: a check it makes later would prove a step
     // that has already passed, or the next attempt of one that failed.
@@ -62,6 +67,7 @@ function failingAs<Returned>(told: string, verify: () => Returned): Returned {
   try {
     return verify();
   } catch (failure) {
+    if (!(failure instanceof Error && toldFailures.has(failure))) showDataInMessage(failure);
     if (!(failure instanceof Error)) throw new Error(`${told} ${inspect(failure)}`, { cause: failure });
     if (!toldFailures.has(failure) && Reflect.set(failure, 'message', `${told} ${failure.message}`)) toldFailures.add(failure);
     throw failure;

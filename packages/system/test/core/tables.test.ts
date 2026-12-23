@@ -634,7 +634,7 @@ describe('a seed from a DataTable', () => {
   // Guessing a type from the cell would read "007" as 7, a falsified identifier without a word.
   it('writes, on an engine that does not tell its columns, the headers whose types the table declares', async () => {
     const writes: (readonly unknown[])[] = [];
-    const client: SqlClient = { query: async (_sql, params) => void writes.push(params) ?? [], close: async () => {} };
+    const client: SqlClient = { query: async (_sql, params) => (writes.push(params), []), close: async () => {} };
     const { catalog: _none, fingerprint: _hash, ...withoutCatalog } = mysqlDialect;
     useDrivers({ sql: { default: new SqlDriver(client, withoutCatalog) } });
 

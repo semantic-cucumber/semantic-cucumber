@@ -106,12 +106,19 @@ describe('a text', () => {
   });
 
   it('is searched for tokens in a time that follows its length', () => {
-    const started = Date.now();
+    // Compared with one another and in processor time: a duration would tell how busy the machine is.
+    const costOf = (text: string): number => {
+      const before = process.cpuUsage();
+      withoutSecrets(text);
+      const { user, system } = process.cpuUsage(before);
+      return user + system;
+    };
+    const short = costOf(`${'eyJ'.repeat(25_000)}.eyJ`);
+    const fourTimesLonger = costOf(`${'eyJ'.repeat(100_000)}.eyJ`);
 
-    withoutSecrets('eyJ'.repeat(400_000));
-    withoutSecrets(`${'eyJ'.repeat(100_000)}.eyJ`);
-
-    expect(Date.now() - started).toBeLessThan(2_000);
+    // Four times the cost when it follows the length, sixteen when it follows its square.
+    expect(fourTimesLonger / short).toBeLessThan(8);
+    expect(costOf('eyJ'.repeat(400_000))).toBeLessThan(fourTimesLonger);
   });
 
   it('loses the sensitive values of a body sent as a form, the others kept', () => {

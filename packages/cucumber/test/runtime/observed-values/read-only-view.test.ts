@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { inspect, isDeepStrictEqual } from 'node:util';
 import { describe, expect, it } from 'vitest';
-import { dataOf, readOnlyView } from '../../../src/runtime/observed-values/read-only-view';
+import { dataOf, readOnlyView, showDataInMessage } from '../../../src/runtime/observed-values/read-only-view';
 import { frozenDeep, someOrders, type Order } from './orders';
 
 function viewOf<T extends object>(data: T): T {
@@ -53,6 +53,7 @@ describe.each([
         verify();
         return 'passed';
       } catch (error) {
+        showDataInMessage(error);
         return (error as Error).message;
       }
     };

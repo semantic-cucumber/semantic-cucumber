@@ -1,5 +1,7 @@
+import assert from 'node:assert/strict';
 import { describe, expect, it } from 'vitest';
 import { readingOf, rootProvenance, stepInto, weakened, type Provenance } from '../../../src/runtime/observed-values/provenance';
+import { readOnlyView } from '../../../src/runtime/observed-values/read-only-view';
 import { check, refuseNothingVerified, verifyingAttempt } from '../../../src/runtime/observed-values/verification';
 
 const created = readingOf('the orders created');
@@ -29,6 +31,22 @@ describe('an attempt of a Then', () => {
 
     expect(failure).toBe(thrown);
     expect(thrown).toMatchObject({ message: 'should.satisfy failed on the orders created. 2 is not 3', actual: 2, expected: 3 });
+  });
+
+  it.each<[string, string, (verify: () => void) => void]>([
+    ['inside a check', 'should.satisfy failed on the orders created. ', (verify) => check(orders, 'satisfy', verify)],
+    ['outside any check', '', (verify) => verify()],
+  ])('shows the data in the difference an assertion of Node found %s, never the view', async (_where, told, played) => {
+    const data = { sku: 'MUG-01', quantity: 2 };
+    const seen = readOnlyView(data, { read: (key) => Reflect.get(data, key), name: () => 'the order' });
+    const failureOn = (order: object) =>
+      verifyingAttempt(created, () => played(() => assert.deepEqual(order, { sku: 'MUG-01', quantity: 3 }))).catch((error: Error) => error) as Promise<Error>;
+
+    const failure = await failureOn(seen);
+
+    expect(failure.message).toBe((await failureOn(data)).message);
+    expect(failure.message.startsWith(`${told}Expected values`)).toBe(true);
+    expect(`${failure.message}${failure.stack}`).not.toContain('Proxy(');
   });
 
   it('tells a failure once, when the check that failed was made inside another one', async () => {

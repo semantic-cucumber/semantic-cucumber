@@ -369,7 +369,7 @@ describe('installObservation', () => {
 
   it('opens a new read turn before the marks of each step', async () => {
     const order: string[] = [];
-    const table: AnyObservable = { name: 'db:t', form: 'journal', mark: async () => void order.push('mark') ?? 0, since: async () => [] };
+    const table: AnyObservable = { name: 'db:t', form: 'journal', mark: async () => (order.push('mark'), 0), since: async () => [] };
     const effects = new EffectRegistry();
     effects.record({ pattern: 'a row is written', system: table });
     const h = harness();

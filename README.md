@@ -225,7 +225,7 @@ tools                    Maintainer tools
 
 ## Development
 
-Use Node.js 22 or 24, the versions the tests run on. Run these commands from the repository root:
+Use Node.js 22, 24 or 26, the versions the tests run on. Run these commands from the repository root:
 
 ```bash
 npm install
