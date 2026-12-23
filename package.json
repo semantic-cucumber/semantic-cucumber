@@ -4,8 +4,16 @@
   "license": "MIT",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22 <26"
+  },
   "workspaces": [
-    "packages/*",
+    "packages/sequence-format",
+    "packages/system",
+    "packages/replay",
+    "packages/otel",
+    "packages/cucumber",
+    "packages/playwright",
     "apps/*",
     "apps/demo-shop/orders",
     "apps/demo-shop/inventory",
@@ -24,7 +32,7 @@
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test:unit && npm run test:integration",
-    "test:unit": "vitest run --exclude \"**/*.integration.test.ts\"",
+    "test:unit": "vitest run --exclude \"**/*.integration.test.ts\" --reporter=dot",
     "test:timing": "SEMANTIC_TIMING=1 vitest run packages/cucumber/test/entry-points/lsp/reference-corpus-timing.test.ts",
     "test:integration": "npm run build && vitest run integration.test --exclude \"**/*.wiremock.integration.test.ts\" && vitest run --no-file-parallelism wiremock.integration.test",
     "sizes:write": "tsx tools/size-guard/write-baselines.ts",
@@ -60,5 +68,19 @@
     "@angular/platform-server": "18.2.14",
     "@angular/router": "18.2.14",
     "@angular/service-worker": "18.2.14"
+  },
+  "allowScripts": {
+    "@confluentinc/kafka-javascript@1.10.0": true,
+    "cpu-features@0.0.10": true,
+    "esbuild@0.23.0": true,
+    "esbuild@0.27.7": true,
+    "esbuild@0.28.2": true,
+    "esbuild@0.21.5": true,
+    "fsevents@2.3.3": true,
+    "lmdb@3.0.13": true,
+    "msgpackr-extract@3.0.4": true,
+    "nice-napi@1.0.2": true,
+    "protobufjs@7.6.6": true,
+    "ssh2@1.17.0": true
   }
 }
