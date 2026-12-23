@@ -50,7 +50,7 @@
     "@semantic-cucumber/system": "0.1.2"
   },
   "devDependencies": {
-    "@playwright/test": "^1.48.0",
+    "@playwright/test": "^1.66.1",
     "@semantic-cucumber/replay": "*",
     "@semantic-cucumber/system": "*"
   },

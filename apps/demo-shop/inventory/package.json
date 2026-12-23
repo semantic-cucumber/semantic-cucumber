@@ -15,14 +15,14 @@
     "ti:classic:dry": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config test/classic/cucumber.mjs --dry-run"
   },
   "dependencies": {
-    "amqplib": "^2.2.0",
+    "amqplib": "^2.4.4",
     "kafkajs": "^2.2.4",
-    "mysql2": "^3.11.0",
+    "mysql2": "^3.27.0",
     "pg": "^8.23.1"
   },
   "devDependencies": {
-    "@confluentinc/kafka-javascript": "1.10.0",
+    "@confluentinc/kafka-javascript": "1.11.1",
     "@cucumber/cucumber": "11.3.0",
-    "@types/pg": "^8.15.6"
+    "@types/pg": "^8.23.1"
   }
 }

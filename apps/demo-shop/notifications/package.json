@@ -14,15 +14,15 @@
     "ti:classic:dry": "NODE_OPTIONS=\"--import tsx\" cucumber-js --config test/classic/cucumber.mjs --dry-run"
   },
   "dependencies": {
-    "amqplib": "^2.2.0",
+    "amqplib": "^2.4.4",
     "kafkajs": "^2.2.4",
-    "redis": "^5.12.1",
-    "socket.io": "4.8.3",
-    "ws": "8.21.3"
+    "redis": "^5.12.5",
+    "socket.io": "4.8.4",
+    "ws": "8.23.4"
   },
   "devDependencies": {
-    "@confluentinc/kafka-javascript": "1.10.0",
+    "@confluentinc/kafka-javascript": "1.11.1",
     "@cucumber/cucumber": "11.3.0",
-    "socket.io-client": "4.8.3"
+    "socket.io-client": "4.8.4"
   }
 }

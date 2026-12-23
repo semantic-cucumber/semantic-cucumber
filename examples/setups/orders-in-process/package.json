@@ -8,7 +8,7 @@
     "ti:run": "tsx ../../../apps/demo-shop/shared/src/stack-lock-cli.ts run setup-orders-in-process -- npx semantic-cucumber run"
   },
   "devDependencies": {
-    "@testcontainers/kafka": "12.2.0",
-    "testcontainers": "12.2.0"
+    "@testcontainers/kafka": "12.2.3",
+    "testcontainers": "12.2.3"
   }
 }

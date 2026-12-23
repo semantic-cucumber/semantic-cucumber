@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATALOGS, createTranslator } from '../../../../../../src/i18n';
 import { Window } from 'happy-dom';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ReportModel } from '../../../../../../src/model/judgements/project/model';
 import { reportDocumentOf } from '../../../../../../src/report/pages/run-report/document/ReportDocument';
 import { reportPagePartsOf } from '../../../../../../src/report/pages/run-report/document/report-page-parts';
@@ -27,10 +27,14 @@ function pageReadIn(locale: 'en' | 'fr'): Document {
   const window = new Window({ settings: { disableJavaScriptEvaluation: true, disableJavaScriptFileLoading: true, disableCSSFileLoading: true } });
   window.document.write(reportDocumentOf(reportPagePartsOf(model, { locale: 'en' })));
   const document = window.document as unknown as Document;
+  // Preact compares what it draws in with the document of the page.
+  vi.stubGlobal('document', document);
   const context = pageContextOf(locale, createTranslator(CATALOGS[locale], locale) as Translate, {}, undefined, { navigation: NO_NAVIGATION, commands: {} });
   takeOverScreens(STATIC_SCREENS, document, context, model);
   return document;
 }
+
+afterEach(() => vi.unstubAllGlobals());
 
 const text = (document: Document, selector: string) => (document.querySelector(selector)?.textContent ?? '').trim();
 

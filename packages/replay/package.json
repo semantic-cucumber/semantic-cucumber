@@ -64,7 +64,7 @@
   },
   "devDependencies": {
     "@semantic-cucumber/system": "*",
-    "rrweb-snapshot": "2.1.6"
+    "rrweb-snapshot": "2.4.1"
   },
   "engines": {
     "node": ">=22"

@@ -9,7 +9,7 @@ export default defineConfig({
     ...root.test,
     include: ['apps/demo-shop/*/test/report/**/*.mutations.test.ts', 'examples/technical-bench/browser/test/report/**/*.mutations.test.ts', 'examples/technical-bench/test/report/**/*.mutations.test.ts'],
     pool: 'forks',
-    poolOptions: { forks: { singleFork: true } },
+    poolOptions: { forks: { ...root.test?.poolOptions?.forks, singleFork: true } },
     fileParallelism: false,
   },
 });

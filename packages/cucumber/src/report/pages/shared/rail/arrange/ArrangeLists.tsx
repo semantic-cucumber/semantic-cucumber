@@ -19,7 +19,7 @@ export function ArrangeRows({ groups }: { readonly groups: readonly ArrangeGroup
               return (
                 <label class={`arr-row${row.on ? ' on' : ''}`} key={row.id}>
                   {/* A ticked box carries its attribute too: the box's state alone, which Preact sets, would leave it out. */}
-                  <input type="checkbox" data-id={row.id} checked={row.on} ref={(box) => box?.toggleAttribute('checked', row.on)} />
+                  <input type="checkbox" data-id={row.id} checked={row.on} ref={(box) => void box?.toggleAttribute('checked', row.on)} />
                   <ProjectMark mark={row.mark} path={`${path}.mark.letters`} />
                   <span class="arr-text">
                     <b {...shownAt(`${path}.name`)}>{row.name}</b>

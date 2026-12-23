@@ -10,9 +10,9 @@
     "@cucumber/cucumber": "11.3.0",
     "@semantic-cucumber/cucumber": "*",
     "@semantic-cucumber/system": "*",
-    "@types/node": "^22.10.0",
-    "mysql2": "^3.11.0",
-    "tsx": "^4.23.13",
+    "@types/node": "^22.20.8",
+    "mysql2": "^3.27.0",
+    "tsx": "^4.23.16",
     "typescript": "5.5.4"
   }
 }

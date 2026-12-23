@@ -188,7 +188,7 @@ function IncompleteProblem({
 /** The steps around a problem's line, its own marked: a view of its own, which the guard reads on it. */
 function StepsPeek({ steps }: { readonly steps: readonly PeekStep[] }) {
   return (
-    <ul class="inc-peek" role="tooltip" ref={(element) => element && Object.assign(element, { shownView: { steps } })}>
+    <ul class="inc-peek" role="tooltip" ref={(element) => void (element && Object.assign(element, { shownView: { steps } }))}>
       {steps.map((step, index) => (
         <li class={step.current ? 'inc-peek-on' : undefined}>
           <span class="inc-peek-n" {...shownAt(`steps.${index}.line`)}>

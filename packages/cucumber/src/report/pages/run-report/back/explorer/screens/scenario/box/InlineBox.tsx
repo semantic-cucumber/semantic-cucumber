@@ -127,7 +127,7 @@ function InlineBox(props: {
   const zoom = zoomScreenOf(props.scenarios, shown, props.host.project, props.target.service, scene);
   useLayoutEffect(props.onDrawn);
   return (
-    <div class="uc-inline" ref={(element) => element !== null && ((element as Viewed).shownView = zoom)}>
+    <div class="uc-inline" ref={(element) => void (element !== null && ((element as Viewed).shownView = zoom))}>
       <div class="uc-inline-bar" key={shown}>
         <div class="uc-inline-crumb" {...shownAt('crumb.project crumb.service')}>
           {`${zoom.crumb.project} › `}
@@ -137,7 +137,7 @@ function InlineBox(props: {
           {`${translate(zoom.chooser.label)} `}
           <select class="uc-inline-scn" onChange={(event) => setShown(Number((event.currentTarget as HTMLSelectElement).value))}>
             {zoom.chooser.options.map((option, i) => (
-              <option value={String(i)} ref={(element) => element?.toggleAttribute('selected', option.on)} {...shownAt(`chooser.options.${i}.label`)}>
+              <option value={String(i)} ref={(element) => void element?.toggleAttribute('selected', option.on)} {...shownAt(`chooser.options.${i}.label`)}>
                 {`${translate(option.label)}${option.best ? ' ★' : ''}`}
               </option>
             ))}

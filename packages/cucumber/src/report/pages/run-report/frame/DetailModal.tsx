@@ -18,7 +18,7 @@ export function DetailModal({
   return (
     <article ref={frame}>
       <header>
-        <button data-i18n-aria-label="dialog.close" rel="prev" id={ids.close} class="sheet-close" aria-label={translateKey('dialog.close')} onClick={onClose}></button>
+        <button data-i18n-aria-label="dialog.close" {...{ rel: 'prev' }} id={ids.close} class="sheet-close" aria-label={translateKey('dialog.close')} onClick={onClose}></button>
         <div id={ids.body}>{children}</div>
       </header>
     </article>
