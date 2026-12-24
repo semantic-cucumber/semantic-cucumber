@@ -4,7 +4,7 @@
   "type": "module",
   "devDependencies": {
     "@confluentinc/kafka-javascript": "1.10.0",
-    "@cucumber/cucumber": "11.3.0",
+    "@cucumber/cucumber": "13.3.0",
     "@semantic-cucumber/cucumber": "file:packs/cucumber.tgz",
     "@semantic-cucumber/system": "file:packs/system.tgz",
     "mysql2": "^3.11.0",

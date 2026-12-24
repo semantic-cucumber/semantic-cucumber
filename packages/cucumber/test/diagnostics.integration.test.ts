@@ -91,11 +91,12 @@ describe('narrative role diagnostic, in a real Cucumber run', () => {
     expect(withoutEnabling).toContain('3 scenarios (3 passed)');
   });
 
-  // This invariant does not depend on the Cucumber version: enabling the diagnostics adds a block and nothing else.
-  it('leaves the Cucumber summary unchanged', () => {
+  // Enabling the diagnostics adds a block, and from Cucumber 13 on the count of the hook that writes it.
+  it('leaves the scenarios and the steps of the Cucumber summary unchanged', () => {
     const summaryLines = (output: string) =>
-      output.split('\n').filter((line) => /\d+ (scenarios?|steps?|hooks?) \(/.test(line));
+      output.split('\n').filter((line) => /\d+ (scenarios?|steps?) \(/.test(line));
 
+    expect(summaryLines(withoutEnabling)).toHaveLength(2);
     expect(summaryLines(withEnabling)).toEqual(summaryLines(withoutEnabling));
   });
 

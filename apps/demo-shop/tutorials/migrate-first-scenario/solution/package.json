@@ -7,7 +7,7 @@
     "test:integration:semantic": "npm run test:integration -- --tags @semantic --format-options \"{\\\"run\\\":\\\"reports/semantic/semantic-exec.json\\\",\\\"out\\\":\\\"reports/semantic/semantic-report.html\\\"}\""
   },
   "devDependencies": {
-    "@cucumber/cucumber": "11.3.0",
+    "@cucumber/cucumber": "13.3.0",
     "@semantic-cucumber/cucumber": "*",
     "@semantic-cucumber/system": "*",
     "@types/node": "^22.20.8",

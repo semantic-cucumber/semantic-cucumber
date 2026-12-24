@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@cucumber/cucumber": "11.3.0",
+    "@cucumber/cucumber": "13.3.0",
     "@semantic-cucumber/cucumber": "*",
     "@semantic-cucumber/system": "*",
     "@types/node": "^22.20.8",
