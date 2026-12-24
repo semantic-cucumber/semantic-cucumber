@@ -75,7 +75,7 @@ describe('fetching a repository written by a later version of the library', () =
   it('is refused, the store left as it was', () => {
     const repository = sharedRepository();
     const clone = path.join(root, 'later');
-    execFileSync('git', ['clone', '--quiet', repository, clone]);
+    execFileSync('git', ['clone', '--quiet', repository, clone], { stdio: 'pipe' });
     fs.writeFileSync(path.join(clone, 'format.json'), JSON.stringify({ format: 2 }));
     execFileSync('git', ['add', '--all'], { cwd: clone });
     execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '--quiet', '-m', 'later version'], { cwd: clone });

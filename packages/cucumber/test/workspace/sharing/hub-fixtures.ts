@@ -33,7 +33,7 @@ export function storeWith(root: string, name: string, commits: readonly string[]
 /** The files a repository holds on its default branch, read from a fresh clone. */
 export function cloned(repository: string, root: string): string {
   const clone = path.join(root, `clone-${Math.random().toString(36).slice(2)}`);
-  execFileSync('git', ['clone', '--quiet', repository, clone]);
+  execFileSync('git', ['clone', '--quiet', repository, clone], { stdio: 'pipe' });
   return clone;
 }
 

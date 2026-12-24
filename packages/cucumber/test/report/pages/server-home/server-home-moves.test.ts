@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import type { ServerMoves } from '../../../../src/workspace/history/trends/project-moves';
 import type { ProjectChoice } from '../../../../src/workspace/registry/applications/project-choices';
 import { renderServerHome } from '../../../../src/report/pages/server-home/server-home-page';
+import { withServedScriptsInlined } from '../../shell/served/served-scripts-inlined';
 
 let window: Window;
 
@@ -17,7 +18,7 @@ const projects = ['front', 'shop', 'catalog', 'stock'].map(project);
 async function home(moves: ServerMoves<ProjectChoice> | undefined, locale: 'en' | 'fr' = 'en'): Promise<Document> {
   window = new Window({ url: 'http://localhost/' });
   Object.assign(window, { fetch: () => new Promise(() => undefined) });
-  window.document.write(renderServerHome(projects, locale, moves, now));
+  window.document.write(withServedScriptsInlined(renderServerHome(projects, locale, moves, now)));
   await window.happyDOM.waitUntilComplete();
   return window.document as unknown as Document;
 }
