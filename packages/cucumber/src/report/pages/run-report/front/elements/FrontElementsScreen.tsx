@@ -131,10 +131,10 @@ function mountShotsInView(body: HTMLElement, elements: FrontElements, captures: 
 }
 
 interface FrameRefs {
-  readonly head: RefObject<HTMLDivElement>;
-  readonly families: RefObject<HTMLDivElement>;
-  readonly count: RefObject<HTMLSpanElement>;
-  readonly body: RefObject<HTMLDivElement>;
+  readonly head: RefObject<HTMLDivElement | null>;
+  readonly families: RefObject<HTMLDivElement | null>;
+  readonly count: RefObject<HTMLSpanElement | null>;
+  readonly body: RefObject<HTMLDivElement | null>;
 }
 
 /** The tab as the page laid it out: its head, its families and its search, its body; empty until it is first drawn. */

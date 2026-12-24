@@ -72,7 +72,7 @@ interface Filter {
 }
 
 /** The head of the view, its filters and its count, all silent while the view is not offered. */
-function SystemsHead({ filter, head }: { readonly filter: Filter | null; readonly head?: RefObject<HTMLDivElement> }) {
+function SystemsHead({ filter, head }: { readonly filter: Filter | null; readonly head?: RefObject<HTMLDivElement | null> }) {
   const { translateKey, translate } = usePageContext();
   const nature = useRef<HTMLSelectElement>(null);
   const text = useRef<HTMLInputElement>(null);
