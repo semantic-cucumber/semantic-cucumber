@@ -232,14 +232,16 @@ npm install
 npm run build
 npm run typecheck
 npm run test:unit
+npm run test:guards
 npm run test:integration
 ```
 
 The packages import each other through their built output in `dist/`, which is not committed: build them once after
 installing, and again after changing a package another one imports. `npm run build` builds the packages in the order
-they depend on each other, the order of `workspaces` in `package.json`. Unit tests run without a child process.
-Integration tests end in `*.integration.test.ts` and use the built output or run Cucumber in a child process. The
-integration test command builds first.
+they depend on each other, the order of `workspaces` in `package.json`. Unit tests run without a child process. The
+guards of the report's screens, which walk whole reports and take the longest, run apart from them. Integration tests
+end in `*.integration.test.ts` and use the built output or run Cucumber in a child process. The integration test command
+builds first.
 
 The README images come from two reports. The first is the report of `apps/demo-shop/orders` played with its service
 traced, so that it holds the sequence diagrams. The second is the one `npm run ti` produces in
