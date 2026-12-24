@@ -266,6 +266,7 @@ export const console: Catalog<keyof typeof reference> = {
   "run.pageOfAPart": "La page {page} et la trace {trace} sont celles de ce run partiel.",
   "run.suiteModelKept": "Le modèle {path} est laissé tel quel.",
   "run.nothingExecuted": "Aucun step n'a été exécuté, comme sous --dry-run : le rapport, le modèle et l'historique restent ceux du dernier run.",
+  "run.stoppedBeforeScenarios": "Un BeforeAll a échoué, aucun scénario n'a donc été joué : le rapport, le modèle et l'historique restent ceux du dernier run.",
   "run.storeNewer": "Run non ajouté à l'historique du projet : une version plus récente de semantic-cucumber a écrit les résultats gardés sur ce poste. Mettez à jour semantic-cucumber dans ce projet.",
   "run.partialLeftOutOfHistory": { one: "Run partiel ({played} scénario joué sur {total}) : aucun point ajouté à l'historique du projet.", other: "Run partiel ({played} scénarios joués sur {total}) : aucun point ajouté à l'historique du projet." },
   "run.interruptedLeftOutOfHistory": { one: "Run interrompu, {started} scénario lancé sur {total}. Aucun point n'est ajouté à l'historique du projet.", other: "Run interrompu, {started} scénarios lancés sur {total}. Aucun point n'est ajouté à l'historique du projet." },

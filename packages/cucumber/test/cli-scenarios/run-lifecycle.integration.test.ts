@@ -168,6 +168,69 @@ describe('a run that stops once its environment is up', () => {
   );
 });
 
+describe('a run that a BeforeAll of the suite stops before its scenarios', () => {
+  const STOPPING_HOOK = `import { BeforeAll } from '@cucumber/cucumber';
+
+BeforeAll(() => {
+  if (process.env.STOPS === '1') throw new Error('The broker is unreachable.');
+});
+`;
+  const WRITTEN = ['reports/semantic-exec.json', 'reports/semantic-report.html'];
+
+  it(
+    'says why, writes no report of a run that played nothing, and tears the environment down',
+    async () => {
+      const project = runs.project({ env: RAISED_AND_TORN_DOWN }, { 'steps/support/stopping-hook.ts': STOPPING_HOOK });
+
+      const outcome = await run(project, [], { STOPS: '1' });
+
+      expect(outcome.exitCode).toBe(1);
+      expect(eventsOf(project)).toEqual(['up', 'scenarios', 'down']);
+      expect(everythingPrinted(outcome)).toContain('The broker is unreachable.');
+      expect(WRITTEN.filter((file) => project.has(file))).toEqual([]);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
+  it(
+    'keeps the report of the last run, and does not give its scenarios as those of this one',
+    async () => {
+      const project = runs.project({ env: RAISED_AND_TORN_DOWN }, { 'steps/support/stopping-hook.ts': STOPPING_HOOK });
+      await run(project);
+      const before = WRITTEN.map((file) => project.read(file));
+
+      const outcome = await run(project, [], { STOPS: '1' });
+
+      expect(outcome.exitCode).toBe(1);
+      expect(WRITTEN.map((file) => project.read(file))).toEqual(before);
+      expect(everythingPrinted(outcome)).toContain('The broker is unreachable.');
+      expect(everythingPrinted(outcome)).not.toMatch(/scenarios? passed/);
+      expect(everythingPrinted(outcome)).not.toContain('semantic-report.html');
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+});
+
+describe('a run whose AfterAll fails once its scenarios have passed', () => {
+  it(
+    'fails, says why, and keeps the report of what it played',
+    async () => {
+      const project = runs.project(
+        { env: RAISED_AND_TORN_DOWN },
+        { 'steps/support/closing-hook.ts': "import { AfterAll } from '@cucumber/cucumber';\n\nAfterAll(() => {\n  throw new Error('The pool did not close.');\n});\n" },
+      );
+
+      const outcome = await run(project);
+
+      expect(outcome.exitCode).toBe(1);
+      expect(everythingPrinted(outcome)).toContain('The pool did not close.');
+      expect(everythingPrinted(outcome)).toContain('failed outside its scenarios');
+      expect(project.has('reports/semantic-exec.json')).toBe(true);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+});
+
 describe('a run whose environment does not come up', () => {
   it(
     'tears down what up left, names its command and plays nothing when up fails',

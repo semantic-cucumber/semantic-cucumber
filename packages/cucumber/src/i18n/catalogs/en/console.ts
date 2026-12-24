@@ -263,6 +263,7 @@ export const console = {
   "run.pageOfAPart": "The page {page} and the trace {trace} are those of this partial run.",
   "run.suiteModelKept": "The model {path} is left as it was.",
   "run.nothingExecuted": "No step was executed, as under --dry-run: the report, the model and the history stay those of the last run.",
+  "run.stoppedBeforeScenarios": "A BeforeAll failed, so no scenario was played: the report, the model and the history stay those of the last run.",
   "run.storeNewer": "Run not added to the project's history: a more recent version of semantic-cucumber wrote the results kept on this machine. Update semantic-cucumber in this project.",
   "run.partialLeftOutOfHistory": { one: "Partial run ({played} of {total} scenarios played): no point added to the project's history.", other: "Partial run ({played} of {total} scenarios played): no point added to the project's history." },
   "run.interruptedLeftOutOfHistory": { one: "Interrupted run, {started} of {total} scenarios started. No point is added to the project's history.", other: "Interrupted run, {started} of {total} scenarios started. No point is added to the project's history." },
