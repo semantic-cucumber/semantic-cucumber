@@ -64,7 +64,7 @@ interface Filter {
 }
 
 /** The head of the view, its filter and its count, both silent while the view is not offered. */
-function EventsHead({ filter, head }: { readonly filter: Filter | null; readonly head?: RefObject<HTMLDivElement> }) {
+function EventsHead({ filter, head }: { readonly filter: Filter | null; readonly head?: RefObject<HTMLDivElement | null> }) {
   const { translateKey } = usePageContext();
   return (
     <div class="view-head" ref={head}>

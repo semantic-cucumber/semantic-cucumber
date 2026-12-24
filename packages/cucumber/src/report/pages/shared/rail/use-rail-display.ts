@@ -24,7 +24,7 @@ function keep(value: string | null): void {
  * Shows or hides the rail that holds `inside`: as the reader left it on a page of the same kind in this tab, else as
  * `page` would have it. The state is written on the rail (`data-rail`), which the style reads.
  */
-export function useRailDisplay(inside: RefObject<HTMLElement>, page: RailPage): { readonly display: RailDisplay; readonly toggle: () => void } {
+export function useRailDisplay(inside: RefObject<HTMLElement | null>, page: RailPage): { readonly display: RailDisplay; readonly toggle: () => void } {
   const [start] = useState(() => railDisplayAtLoad(stored(), page));
   const [display, setDisplay] = useState<RailDisplay>(start.display);
 

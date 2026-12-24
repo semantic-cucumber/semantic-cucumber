@@ -77,7 +77,7 @@ export function GuidanceSheetScreen({ view: model }: { readonly view: ReportMode
 }
 
 // Another sheet takes the place of the one open: read from its top, the button that led to it being gone.
-function useReadFromItsTop(frame: RefObject<HTMLElement>, card: string | null): void {
+function useReadFromItsTop(frame: RefObject<HTMLElement | null>, card: string | null): void {
   useLayoutEffect(() => {
     const dialog = frame.current?.parentElement;
     if (!dialog || card === null) return;

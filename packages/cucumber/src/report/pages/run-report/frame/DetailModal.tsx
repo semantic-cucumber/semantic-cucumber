@@ -8,7 +8,7 @@ export function DetailModal({
   ids = { close: 'closeDetail', body: 'detailBody' },
   children,
 }: {
-  readonly frame: RefObject<HTMLElement>;
+  readonly frame: RefObject<HTMLElement | null>;
   readonly onClose: () => void;
   /** Each dialog framed so names its button and body apart: two of them are in the page at once. */
   readonly ids?: { readonly close: string; readonly body: string };

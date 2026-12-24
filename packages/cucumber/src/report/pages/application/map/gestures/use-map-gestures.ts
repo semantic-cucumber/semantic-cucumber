@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState, type MutableRef } from 'preact/hooks';
+import type { RefObject } from 'preact';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { MapFacts, MapElement } from './map-facts';
 import { FIRST_STATE, MapGestures, type MapScreenState, type ShownMapView } from './map-gestures';
 import { MapLighting } from './map-lighting';
@@ -6,14 +7,14 @@ import { MapViewport } from './map-viewport';
 
 /** The elements of the map's section its gestures reach, once drawn. */
 export interface MapRefs {
-  readonly board: MutableRef<HTMLDivElement | null>;
-  readonly viewport: MutableRef<HTMLDivElement | null>;
-  readonly canvas: MutableRef<HTMLDivElement | null>;
-  readonly panel: MutableRef<HTMLDivElement | null>;
-  readonly routeList: MutableRef<HTMLDivElement | null>;
-  readonly frame: MutableRef<HTMLIFrameElement | null>;
-  readonly closer: MutableRef<HTMLButtonElement | null>;
-  readonly section: MutableRef<HTMLElement | null>;
+  readonly board: RefObject<HTMLDivElement | null>;
+  readonly viewport: RefObject<HTMLDivElement | null>;
+  readonly canvas: RefObject<HTMLDivElement | null>;
+  readonly panel: RefObject<HTMLDivElement | null>;
+  readonly routeList: RefObject<HTMLDivElement | null>;
+  readonly frame: RefObject<HTMLIFrameElement | null>;
+  readonly closer: RefObject<HTMLButtonElement | null>;
+  readonly section: RefObject<HTMLElement | null>;
 }
 
 // The drawing says its arrows are buttons (`role="button"`): Enter and Space press them, as a click does.
@@ -56,7 +57,7 @@ export function useMapGestures(
   facts: MapFacts | null,
   shown: ShownMapView,
   refs: MapRefs,
-): { readonly state: MapScreenState; readonly gestures: MutableRef<MapGestures | null> } {
+): { readonly state: MapScreenState; readonly gestures: RefObject<MapGestures | null> } {
   const [state, setState] = useState<MapScreenState>(FIRST_STATE);
   const made = useRef<MapGestures | null>(null);
   useLayoutEffect(() => {
