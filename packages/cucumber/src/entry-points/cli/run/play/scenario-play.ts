@@ -5,6 +5,9 @@ import { writeRunVariables } from '../../../../configuration/project/run-variabl
 import type { ScenarioRun } from '../../../../model/facts/run/execution';
 import { fetchServedRoutes, servedRoutesNotice } from '../../../../model/facts/project/route-inventory';
 import { readRunFile, readTestRunHookFailed } from '../../../../model/facts/run/run-file';
+import { libraryPackageRoot } from '../../../../support/library-root';
+import { trimFailureMessage } from '../../../formatters/failure-trim';
+import { TestRunHooks } from '../../../formatters/test-run-hooks';
 import { announceRunEnd, migrationOutcome, prepareTypeScript, suiteAnalysis, withWayVariants } from '../run-configuration';
 
 type PlayedConfiguration = Awaited<ReturnType<typeof withWayVariants>>['configuration'];
@@ -33,8 +36,17 @@ export async function playScenarios(prepared: PreparedRun, loaded: LoadedScenari
   // Read before the run replaces it: the last durations weigh this run's scenarios.
   const previousRuns = previousRunsOf(prepared.output.reports.runFile);
   const planned = await plannedScenarioNames(prepared.cucumber.loadSources, configuration.sources);
-  const success = await session.playScenarios(planned, previousRuns, async () => (await prepared.cucumber.runCucumber(configuration)).success);
+  const success = await session.playScenarios(planned, previousRuns, () => playUnlessAHookStopsIt(prepared, configuration, context.host.cwd));
   return runOutcomeOf(prepared, loaded, { ...context, console: session.closingConsole }, success);
+}
+
+/** A BeforeAll that fails throws before Cucumber 12, and only reports itself from then on: the run stops the same. */
+async function playUnlessAHookStopsIt({ cucumber }: PreparedRun, configuration: PlayedConfiguration, cwd: string): Promise<boolean> {
+  const testRunHooks = new TestRunHooks();
+  const { success } = await cucumber.runCucumber(configuration, {}, testRunHooks.listen);
+  if (!testRunHooks.stoppedTheRun) return success;
+  const libraryRoot = libraryPackageRoot();
+  throw new Error(testRunHooks.failures.map((message) => (libraryRoot === undefined ? message : trimFailureMessage(message, libraryRoot, cwd))).join('\n'));
 }
 
 /** Read while the application runs: the report and the server read the kept copy once it is stopped. */

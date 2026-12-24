@@ -207,10 +207,12 @@ export default class ExecutionReportFormatter extends Formatter {
 
   /**
    * Why this run writes nothing, when it does not. Played in workers, its measures stayed in their processes. Having
-   * executed nothing, it proved nothing: written, it would replace the last run by one of no proven case.
+   * executed nothing, or stopped by a BeforeAll, it proved nothing: written, it would replace the last run by one of
+   * no proven case.
    */
-  private whyUnreported(): 'run.parallelNoReport' | 'run.nothingExecuted' | undefined {
+  private whyUnreported(): 'run.parallelNoReport' | 'run.stoppedBeforeScenarios' | 'run.nothingExecuted' | undefined {
     if (this.playedInWorkers) return 'run.parallelNoReport';
+    if (this.testRunHooks.stoppedTheRun) return 'run.stoppedBeforeScenarios';
     return this.executedSteps.none ? 'run.nothingExecuted' : undefined;
   }
 
