@@ -80,7 +80,7 @@
     "typescript": ">=5.4"
   },
   "devDependencies": {
-    "@cucumber/cucumber": "^11.3.0",
+    "@cucumber/cucumber": "^13.3.0",
     "@semantic-cucumber/sequence-format": "*",
     "@semantic-cucumber/replay": "*",
     "@semantic-cucumber/system": "*",

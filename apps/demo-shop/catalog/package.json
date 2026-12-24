@@ -21,6 +21,6 @@
   },
   "devDependencies": {
     "@confluentinc/kafka-javascript": "1.11.1",
-    "@cucumber/cucumber": "11.3.0"
+    "@cucumber/cucumber": "13.3.0"
   }
 }

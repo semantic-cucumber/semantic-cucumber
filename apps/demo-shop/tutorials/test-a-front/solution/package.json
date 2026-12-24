@@ -6,7 +6,7 @@
     "start": "vite app/vanilla --port 4200"
   },
   "devDependencies": {
-    "@cucumber/cucumber": "11.3.0",
+    "@cucumber/cucumber": "13.3.0",
     "@playwright/test": "^1.66.1",
     "@semantic-cucumber/cucumber": "*",
     "@semantic-cucumber/playwright": "*",

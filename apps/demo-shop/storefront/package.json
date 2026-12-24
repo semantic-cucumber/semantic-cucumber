@@ -14,7 +14,7 @@
     "demo:vanilla": "npm --prefix vanilla run demo"
   },
   "devDependencies": {
-    "@cucumber/cucumber": "11.3.0",
+    "@cucumber/cucumber": "13.3.0",
     "@playwright/test": "^1.66.1"
   }
 }
