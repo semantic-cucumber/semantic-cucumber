@@ -24,7 +24,7 @@ const STATIC_SCREENS = { scenarioTouches: ScenarioTouches, holesBack: HolesBack,
 
 /** The page Node wrote in English, its static texts taken over in the reader's language. */
 function pageReadIn(locale: 'en' | 'fr'): Document {
-  const window = new Window({ settings: { disableJavaScriptEvaluation: true, disableJavaScriptFileLoading: true, disableCSSFileLoading: true } });
+  const window = new Window({ settings: { disableJavaScriptFileLoading: true, disableCSSFileLoading: true } });
   window.document.write(reportDocumentOf(reportPagePartsOf(model, { locale: 'en' })));
   const document = window.document as unknown as Document;
   // Preact compares what it draws in with the document of the page.

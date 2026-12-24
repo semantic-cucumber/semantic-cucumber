@@ -1,5 +1,5 @@
 import { CATALOGS } from '../../../../src/i18n';
-import { Window } from 'happy-dom';
+import { Window } from '../../page-window';
 import { describe, expect, it } from 'vitest';
 import { clientScript, inlinedScript } from '../../../../src/report/shell/served/client-script';
 
@@ -23,7 +23,7 @@ describe('the script of the report components', () => {
   });
 
   it('reads, in a page parsed by happy-dom, exactly as it is written', async () => {
-    const window = new Window({ settings: { disableJavaScriptEvaluation: true } });
+    const window = new Window({ settings: { enableJavaScriptEvaluation: false } });
     const written = clientScript().slice('<script>'.length, -'</script>'.length);
     window.document.write(`<!doctype html><html><body><script>${written}</script></body></html>`);
 

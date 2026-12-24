@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Window } from 'happy-dom';
+import { Window } from '../../../page-window';
 import { describe, expect, it } from 'vitest';
 import type { ReportModel } from '../../../../../src/model/judgements/project/model';
 import { renderFromModel } from '../../../../../src/report/pages/run-report/document/render-report';

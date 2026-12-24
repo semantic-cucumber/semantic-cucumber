@@ -8,7 +8,7 @@ import { buildReportModel } from '../../../../../src/model/judgements/project/mo
 import { projectRail } from '../../../../../src/report/pages/shared/rail/project-rail';
 import { serverPagesScriptAddress } from '../../../../../src/report/shell/served/served-apart';
 import { clientScript } from '../../../../../src/report/shell/served/client-script';
-import { Window } from 'happy-dom';
+import { Window } from '../../../page-window';
 import { withServedScriptsInlined } from '../../../shell/served/served-scripts-inlined';
 import { pageFactsIn } from '../../run-report/document/page-facts-in';
 import { CATALOGS, createTranslator } from '../../../../../src/i18n';

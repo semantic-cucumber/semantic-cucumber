@@ -1,4 +1,4 @@
-import { Window } from 'happy-dom';
+import { Window } from '../../../page-window';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { ProjectChoice } from '../../../../../src/workspace/registry/applications/project-choices';
 import { renderApplicationHome, type ApplicationExtras, type ApplicationService } from '../../../../../src/report/pages/application/home/application-home-page';

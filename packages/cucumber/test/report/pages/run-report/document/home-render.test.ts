@@ -1,4 +1,4 @@
-import { Window } from 'happy-dom';
+import { Window } from '../../../page-window';
 import { describe, expect, it } from 'vitest';
 import type { CheckResult } from '../../../../../src/model/check';
 import type { ScenarioRun } from '../../../../../src/model/facts/run/execution';
@@ -170,11 +170,11 @@ describe('the summary page in the editorial style', () => {
   // The expected cases left untested come before the routes, whatever each counts.
   it('lays each card in their written order, under the number of them', async () => {
     const { document, close } = await homeDocument(result, [run]);
-    const cards = Array.from(document.querySelectorAll('#homeCta .home-cta-card'));
+    const verbs = Array.from(document.querySelectorAll('#homeCta .home-cta-card')).map((card) => card.querySelector('.home-cta-verb')?.textContent);
     const count = document.querySelector('#homeCta .home-cta-count')?.textContent;
     await close();
 
-    expect(cards.map((card) => card.querySelector('.home-cta-verb')?.textContent)).toEqual(['Cover the expected cases', 'Attach the missing routes', 'Deepen the edge cases']);
+    expect(verbs).toEqual(['Cover the expected cases', 'Attach the missing routes', 'Deepen the edge cases']);
     expect(count).toBe('3');
   });
 
@@ -621,9 +621,10 @@ describe('the incomplete scenarios in the report', () => {
       where: row.querySelector('.inc-where')?.textContent,
       problems: Array.from(row.querySelectorAll('.inc-problem'), (problem) => problem.textContent?.replace(/\s+/gu, ' ').trim()),
     }));
+    const counted = card?.querySelector('.home-cta-n')?.textContent;
     await close();
 
-    expect(card?.querySelector('.home-cta-n')?.textContent).toBe('1 scenario');
+    expect(counted).toBe('1 scenario');
     expect(view?.hidden).toBe(false);
     expect(rows).toEqual([{ where: `${feature}:3`, problems: ['Classic Given :4 the order "o1" exists', 'Classic Then :6 the order response is:'] }]);
   });
@@ -977,9 +978,10 @@ describe('the stats band of the home', () => {
     const { stats, label, close } = await band([{ ...run, endedAt: ended }]);
     const complete = [stats[2]?.querySelector('.hh-pct')?.textContent, stats[2]?.querySelector('.hh-frac')?.textContent];
     const lastRun = stats[3]?.textContent?.replace(/\s+/gu, ' ');
+    const labels = stats.map((_, index) => label(index));
     await close();
 
-    expect(stats.map((_, index) => label(index))).toEqual(['Case coverage', 'Covered routes', 'Semantic scenarios', 'Last run']);
+    expect(labels).toEqual(['Case coverage', 'Covered routes', 'Semantic scenarios', 'Last run']);
     expect(complete).toEqual(['0/1', '1 to migrate']);
     expect(lastRun).toContain('1 passed');
     expect(lastRun).not.toContain('undefined');
@@ -995,11 +997,12 @@ describe('the stats band of the home', () => {
     const linkText = link?.textContent;
     link?.click();
     const shownAfter = !(document.querySelector('#exploreIncomplete') as HTMLElement | null)?.hidden;
+    const defined = { hidden: definition?.hidden, text: definition?.textContent };
     await close();
 
-    expect(definition?.hidden).toBe(false);
-    expect(definition?.textContent).toContain('The library can analyse these scenarios in full');
-    expect(definition?.textContent).toContain('The gaps in their tests, such as a stub never called or an outage never met, are counted in the way forward Fill the holes.');
+    expect(defined.hidden).toBe(false);
+    expect(defined.text).toContain('The library can analyse these scenarios in full');
+    expect(defined.text).toContain('The gaps in their tests, such as a stub never called or an outage never met, are counted in the way forward Fill the holes.');
     expect(shownBefore).toBe(false);
     expect(linkText).toBe('See the 1 scenario to migrate');
     expect(shownAfter).toBe(true);

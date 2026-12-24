@@ -1,5 +1,5 @@
 import type { Locale } from '../../../../../../src/i18n';
-import { Window } from 'happy-dom';
+import { Window } from '../../../../page-window';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { ApplicationExchanges } from '../../../../../../src/model/judgements/application/application-exchanges';
 import type { ApplicationHttp, ExpectedRoute } from '../../../../../../src/model/judgements/application/http-links';

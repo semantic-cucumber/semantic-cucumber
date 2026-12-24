@@ -1,5 +1,5 @@
 import { CATALOGS, createTranslator } from '../../../../../src/i18n';
-import { Window } from 'happy-dom';
+import { Window } from '../../../page-window';
 import { h } from 'preact';
 import { describe, expect, it } from 'vitest';
 import { GlanceGauge } from '../../../../../src/report/pages/shared/glance/GlanceGauge';

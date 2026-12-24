@@ -1,4 +1,4 @@
-import { Window } from 'happy-dom';
+import { Window } from '../../../page-window';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { historyPanelOf } from '../../../../../src/workspace/history/trends/history-panel';
 import type { ProjectHistoryView } from '../../../../../src/workspace/history/trends/project-history-view';

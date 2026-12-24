@@ -1,4 +1,4 @@
-import { Window } from 'happy-dom';
+import { Window } from '../../page-window';
 import { describe, expect, it } from 'vitest';
 import { SERVED_BY_SERVER, SERVER_PAGE_MARK, STATIC_SITE_MARK, withPageMark } from '../../../../src/report/shell/served/served-page';
 

@@ -12,7 +12,7 @@ const page: ServedPage = {
 };
 
 function documentOf(served: ServedPage): Document {
-  const window = new Window({ settings: { disableJavaScriptFileLoading: true, disableJavaScriptEvaluation: true, disableCSSFileLoading: true } });
+  const window = new Window({ settings: { disableJavaScriptFileLoading: true, disableCSSFileLoading: true } });
   return new window.DOMParser().parseFromString(servedPageDocumentOf(served), 'text/html') as unknown as Document;
 }
 

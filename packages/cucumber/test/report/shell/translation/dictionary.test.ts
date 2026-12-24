@@ -1,5 +1,5 @@
 import { CATALOGS, createTranslator } from '../../../../src/i18n';
-import { Window } from 'happy-dom';
+import { Window } from '../../page-window';
 import { describe, expect, it } from 'vitest';
 import { dictionaryAddress, dictionaryAt } from '../../../../src/report/shell/translation/dictionary';
 import { serverPageClient } from '../../../../src/report/shell/served/server-page-client';

@@ -1,4 +1,4 @@
-import { Window } from 'happy-dom';
+import { Window } from '../../../page-window';
 import { CATALOGS, createTranslator } from '../../../../../src/i18n';
 import { diagnoseRunFailure } from '../../../../../src/entry-points/cli/run/failure/run-diagnosis';
 import { afterEach, describe, expect, it } from 'vitest';

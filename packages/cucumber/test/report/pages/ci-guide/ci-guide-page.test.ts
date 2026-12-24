@@ -1,4 +1,4 @@
-import { Window } from 'happy-dom';
+import { Window } from '../../page-window';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { CiGuide } from '../../../../src/workspace/sharing/ci/ci-guide';
 import { renderCiGuidePage, type CiGuidePage } from '../../../../src/report/pages/ci-guide/ci-guide-page';

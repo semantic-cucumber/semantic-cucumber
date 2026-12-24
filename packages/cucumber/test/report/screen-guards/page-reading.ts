@@ -1,4 +1,4 @@
-import { Window } from 'happy-dom';
+import { Window } from '../page-window';
 import { withServedScriptsInlined } from '../shell/served/served-scripts-inlined';
 
 const TIERS = /\bt-(low|mid|high)\b/;
@@ -37,6 +37,7 @@ export function teachFrameElement(window: Window): void {
   const probe = window.document.createElement('iframe');
   window.document.body.appendChild(probe);
   const framePrototype = Object.getPrototypeOf(probe.contentWindow);
+  emptyOnOpen(probe.contentDocument as unknown as Document);
   probe.remove();
   Object.defineProperty(framePrototype, 'frameElement', {
     configurable: true,
@@ -45,6 +46,33 @@ export function teachFrameElement(window: Window): void {
       return frames.find((frame) => frame.contentWindow === this) ?? null;
     },
   });
+}
+
+/**
+ * A document opened is empty in a browser. happy-dom writes an `<html>` there at once, then refuses the one of the
+ * capture rrweb rebuilds: the document of an iframe is emptied again, unless `write` opened it, which needs its elements.
+ */
+function emptyOnOpen(document: Document): void {
+  // Each window has a class of document of its own: what opens them all is on the one they extend.
+  let shared = Object.getPrototypeOf(document) as Document;
+  while (!Object.hasOwn(shared, 'open')) shared = Object.getPrototypeOf(shared) as Document;
+  const open = shared.open as () => Document;
+  const { write } = shared;
+  let writing = false;
+  shared.open = function (this: Document) {
+    const opened = open.call(this);
+    if (!writing && this.defaultView?.parent !== this.defaultView) this.replaceChildren();
+    return opened as never;
+  };
+  shared.write = function (this: Document, ...text: string[]) {
+    const outer = writing;
+    writing = true;
+    try {
+      write.apply(this, text);
+    } finally {
+      writing = outer;
+    }
+  };
 }
 
 /**
