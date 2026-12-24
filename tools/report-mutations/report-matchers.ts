@@ -120,11 +120,9 @@ interface ReportMatchers<Result = unknown> {
 }
 
 declare module 'vitest' {
-  // Declaration merging with Vitest's own interfaces: the type parameter must keep its name.
+  // Declaration merging with Vitest's own interface: the type parameters must keep their names and their bounds.
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type, @typescript-eslint/no-unused-vars
-  interface Assertion<T = any> extends ReportMatchers<T> {}
-  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
-  interface AsymmetricMatchersContaining extends ReportMatchers {}
+  interface Matchers<R extends void | Promise<void> = void | Promise<void>, T = unknown> extends ReportMatchers<R> {}
 }
 
 type SubjectJudge = (subject: ScenarioInReport) => Verdict;

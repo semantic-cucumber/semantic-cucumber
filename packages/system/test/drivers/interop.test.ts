@@ -83,7 +83,7 @@ describe('a client of a major newer than the matrix played', () => {
     await loadOptional('vitest', 'describe' as never, 'npm i -D vitest', {}, { vitest: '1' });
 
     const warnings = written.mock.calls.map(([text]) => String(text)).filter((text) => text.includes('tested up to'));
-    expect(warnings).toEqual([expect.stringMatching(/^vitest 2\.\S+ is installed; semantic-cucumber is tested up to vitest 1\.x\./)]);
+    expect(warnings).toEqual([expect.stringMatching(/^vitest \d+\.\S+ is installed; semantic-cucumber is tested up to vitest 1\.x\./)]);
   });
 });
 

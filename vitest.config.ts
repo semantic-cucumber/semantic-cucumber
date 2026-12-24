@@ -28,15 +28,26 @@ const cssAsText = (): Plugin => ({
   },
 });
 
+// Vitest keeps on disk what a module became, under a key made of its own text: a bundle made here, of files the key does
+// not know, would be served as it was before one of them changed.
+const virtualModulesNeverKept: Plugin = {
+  name: 'virtual-modules-never-kept',
+  configureVitest({ defineCacheKeyGenerator }) {
+    defineCacheKeyGenerator(({ id }) => (id.startsWith('\0') ? false : undefined));
+  },
+};
+
 // Since Node 25 a `localStorage` stands in every process, undefined without a file to keep it in, and Vitest leaves it
 // before the one of happy-dom.
 const WITHOUT_NODE_STORAGE = Number(process.versions.node.split('.')[0]) >= 25 ? ['--no-experimental-webstorage'] : [];
 
 export default defineConfig({
-  plugins: [htmlAsText(), cssAsText(), rrwebBundleVitePlugin, reportClientBundleVitePlugin],
+  plugins: [virtualModulesNeverKept, htmlAsText(), cssAsText(), rrwebBundleVitePlugin, reportClientBundleVitePlugin],
   test: {
     reporters: ['dot'],
-    poolOptions: { forks: { execArgv: WITHOUT_NODE_STORAGE } },
+    // The heaviest tests compute for two seconds alone, and three times that among the others.
+    testTimeout: 15_000,
+    execArgv: WITHOUT_NODE_STORAGE,
     // A test that plays the CLI must never write into the developer's own registry of projects, nor read their
     // own settings: a preferred language would change every message a test expects.
     env: { SEMANTIC_CUCUMBER_NO_REGISTRY: '1', SEMANTIC_CUCUMBER_CONFIG_FILE: '/nonexistent/semantic-cucumber-tests/config.json' },
