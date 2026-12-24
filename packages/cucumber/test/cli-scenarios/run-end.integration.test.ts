@@ -4,10 +4,9 @@ import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { registryFile } from '../../src/configuration/user/registry-location';
 import { CONTROL_ROUTE } from '../../src/entry-points/server/project-hub';
-import { LIBRARY_VERSION } from '../../src/support/library-version';
 import { RAISED_AND_TORN_DOWN, SCENARIO_TIMEOUT_MS, ScratchRuns, freePort, run, semanticCucumber } from './run-environment-project';
 import type { ScratchProject } from './scratch-project';
-import { settingsFileOf } from './semantic-cucumber';
+import { BUILT_VERSION, settingsFileOf } from './semantic-cucumber';
 
 const TWO_STACKS = { mysql: { vars: { DB: 'mysql' } }, postgres: { vars: { DB: 'postgres' } } };
 
@@ -40,7 +39,7 @@ async function serverRecordingConfidences(port: number): Promise<string[]> {
   const server = http.createServer((request, response) => {
     if (request.method === 'GET' && request.url === CONTROL_ROUTE) {
       response.setHeader('content-type', 'application/json');
-      response.end(JSON.stringify({ product: 'semantic-cucumber', version: LIBRARY_VERSION, pid: 1, projects: [] }));
+      response.end(JSON.stringify({ product: 'semantic-cucumber', version: BUILT_VERSION, pid: 1, projects: [] }));
       return;
     }
     let body = '';
