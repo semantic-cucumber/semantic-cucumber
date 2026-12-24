@@ -22,7 +22,7 @@ export type BenchRequest = {
   readonly method: string;
   readonly url: URL;
   readonly headers: IncomingHttpHeaders;
-  readonly body: Buffer;
+  readonly body: Buffer<ArrayBuffer>;
 };
 
 export type BenchResponse = {

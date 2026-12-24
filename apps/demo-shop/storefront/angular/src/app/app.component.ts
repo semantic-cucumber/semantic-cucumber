@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { deliveryOfferClosed, deliveryOfferClosedCookie } from '../../../common/src/delivery-offer';
 import { AccountMenuComponent } from './account-menu.component';
@@ -7,6 +7,7 @@ import { ToasterComponent } from './toaster.component';
 
 /** The chrome: the tabs are routes and follow the session; the toaster is global. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-root',
   standalone: true,
   imports: [AccountMenuComponent, RouterOutlet, RouterLink, RouterLinkActive, ToasterComponent],

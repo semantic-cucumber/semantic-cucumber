@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CATEGORIES, offeredCategory, productsIn, type Product } from '../../../../common/src/catalog-api';
@@ -11,6 +11,7 @@ import { CartStore } from '../cart.store';
 import { Toaster } from '../toaster.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-catalog',
   standalone: true,
   imports: [FormsModule, PhotoDirective, RouterLink],

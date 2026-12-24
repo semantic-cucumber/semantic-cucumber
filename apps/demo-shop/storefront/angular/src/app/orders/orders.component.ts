@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { orderStatusLabel } from '../../../../common/src/labels';
 import { hideOrder, myOrders, type Order } from '../../../../common/src/orders-api';
@@ -6,6 +6,7 @@ import { Session } from '../session.service';
 import { Toaster } from '../toaster.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-orders',
   standalone: true,
   imports: [RouterLink],

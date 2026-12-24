@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CATEGORIES, createProduct, productsIn, publish, reprice, withdraw, type ManagedProduct, type ProductStatus } from '../../../../common/src/catalog-api';
 import { BOARD_COLUMNS, centsFromEuros, eurosFromCents, moveTowards, statusLabel, withProduct } from '../../../../common/src/catalog-board';
@@ -12,6 +12,7 @@ const SKU_TAKEN = 409;
  * catalog lists only what is on sale: the board shows those, and the products created or moved during the visit.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-management',
   standalone: true,
   imports: [FormsModule],

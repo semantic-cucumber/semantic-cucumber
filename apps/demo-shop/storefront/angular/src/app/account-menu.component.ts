@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, ElementRef, HostListener, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { accountMenuEntries } from '../../../common/src/account-menu';
 import type { SignedIn } from '../../../common/src/session';
@@ -7,6 +7,7 @@ import { Toaster } from './toaster.service';
 
 /** Who is signed in, as a button that opens the menu of their account. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'div.account-menu',
   standalone: true,
   imports: [RouterLink],

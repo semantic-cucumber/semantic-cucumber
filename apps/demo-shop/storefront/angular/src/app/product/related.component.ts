@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { Product } from '../../../../common/src/catalog-api';
 import { formatPrice } from '../../../../common/src/money';
@@ -9,6 +9,7 @@ import { Toaster } from '../toaster.service';
 
 /** Other products of the same category, under the reviews. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'section[data-testid=also]',
   standalone: true,
   imports: [PhotoDirective, RouterLink],

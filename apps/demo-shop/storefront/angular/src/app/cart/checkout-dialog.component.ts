@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, inject, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, inject, OnInit, output, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { lineTotal } from '../../../../common/src/cart';
 import { checkoutFailureMessage, placeEachLine } from '../../../../common/src/checkout';
@@ -11,6 +11,7 @@ import { Session } from '../session.service';
 import { Toaster } from '../toaster.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-checkout-dialog',
   standalone: true,
   template: `
