@@ -22,11 +22,14 @@ const FRENCH_EXAMPLE_COMMENTS = new Set([
   'packages/cucumber/src/authoring/planning/use-case-name.ts',
 ]);
 
+// `.cli-scenarios`: the scratch projects of other tests, removed while this one reads.
+const UNREAD_FOLDERS = new Set(['node_modules', '.cli-scenarios']);
+
 function typescriptFiles(directory: string): string[] {
   if (!fs.existsSync(directory)) return [];
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const full = path.join(directory, entry.name);
-    if (entry.isDirectory()) return full.endsWith(CATALOGS) || entry.name === 'node_modules' ? [] : typescriptFiles(full);
+    if (entry.isDirectory()) return full.endsWith(CATALOGS) || UNREAD_FOLDERS.has(entry.name) ? [] : typescriptFiles(full);
     return /\.tsx?$/.test(entry.name) && !entry.name.endsWith('.d.ts') ? [full] : [];
   });
 }

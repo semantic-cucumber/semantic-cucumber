@@ -203,7 +203,7 @@ export function startServer(reader: MessageReader, writer: MessageWriter): Conne
       };
       const textOf = (uri: string) => documents.get(uri)?.getText() ?? workspace!.project().textOf(fileURLToPath(uri));
       const observedOf = (uri: string, line: number) => runAtLine(workspace!.runs, workspace!.project().root, fileURLToPath(uri), textOf(uri), line)?.execution?.observed;
-      return wizards.start(wizardAt(start, workspace.project(), { featureOf, textOf, observedOf }, translate), start.answers ?? []);
+      return wizards.start(wizardAt(start, caughtUp(workspace).project(), { featureOf, textOf, observedOf }, translate), start.answers ?? []);
     }),
   );
   const composed = (scenario: ComposedScenario) => {
