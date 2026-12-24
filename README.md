@@ -234,6 +234,7 @@ npm run typecheck
 npm run test:unit
 npm run test:guards
 npm run test:integration
+npm run test:services
 ```
 
 The packages import each other through their built output in `dist/`, which is not committed: build them once after
@@ -242,6 +243,10 @@ they depend on each other, the order of `workspaces` in `package.json`. Unit tes
 guards of the report's screens, which walk whole reports and take the longest, run apart from them. Integration tests
 end in `*.integration.test.ts` and use the built output or run Cucumber in a child process. The integration test command
 builds first.
+
+The integration tests that need a real database, broker or mock server are skipped by that command.
+`npm run test:services` plays them: with Docker started, it raises the containers, runs the tests, then removes the
+containers and their data.
 
 The README images come from two reports. The first is the report of `apps/demo-shop/orders` played with its service
 traced, so that it holds the sequence diagrams. The second is the one `npm run ti` produces in

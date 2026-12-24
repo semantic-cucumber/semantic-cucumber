@@ -86,3 +86,12 @@ services:
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
       <<: *healthcheck-timing
+
+  # Only for `npm run test:services`: no cell of the matrix calls a mock server.
+  wiremock:
+    profiles: [mocks]
+    image: wiremock/wiremock:3.13.2
+    ports: ["18089:8080"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/__admin/health"]
+      <<: *healthcheck-timing
