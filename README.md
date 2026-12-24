@@ -225,7 +225,7 @@ tools                    Maintainer tools
 
 ## Development
 
-Use Node.js 22, 24 or 26, the versions the tests run on. Run these commands from the repository root:
+Use Node.js 22.22.3, 24.15 or 26, or a later version of one of these lines: the tests run on them, and Angular takes nothing older. Run these commands from the repository root:
 
 ```bash
 npm install
