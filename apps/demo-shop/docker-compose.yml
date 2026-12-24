@@ -60,7 +60,9 @@ services:
     healthcheck:
       # Querying a table of init.sql, not a bare ping: the ping already answers
       # during the entrypoint's temporary server, before the schema exists.
-      test: ["CMD", "mysql", "-uroot", "-proot", "-e", "SELECT 1 FROM shop.stock"]
+      # Over TCP, hence TLS: MySQL then holds the password in its cache, and takes it from the clients
+      # without TLS. mysql2 refuses to ask a server for its public key, which it would otherwise need.
+      test: ["CMD", "mysql", "-h", "127.0.0.1", "-uroot", "-proot", "-e", "SELECT 1 FROM shop.stock"]
       <<: *healthcheck-timing
 
   postgres:
