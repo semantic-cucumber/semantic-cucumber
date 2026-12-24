@@ -36,6 +36,7 @@
     "test:guards": "vitest run screen-guards/ --exclude \"**/*.integration.test.ts\"",
     "test:timing": "SEMANTIC_TIMING=1 vitest run packages/cucumber/test/entry-points/lsp/reference-corpus-timing.test.ts",
     "test:integration": "npm run build && vitest run integration.test --exclude \"**/*.wiremock.integration.test.ts\" && vitest run --no-file-parallelism wiremock.integration.test",
+    "test:services": "npm run build && tsx tools/service-tests/cli.ts",
     "sizes:write": "tsx tools/size-guard/write-baselines.ts",
     "test:report": "vitest run --config tools/report-mutations/vitest.config.ts",
     "test:watch": "vitest --exclude \"**/*.integration.test.ts\"",
