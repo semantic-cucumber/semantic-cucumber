@@ -9,6 +9,7 @@ import { projectRail } from '../../../../../src/report/pages/shared/rail/project
 import { serverPagesScriptAddress } from '../../../../../src/report/shell/served/served-apart';
 import { clientScript } from '../../../../../src/report/shell/served/client-script';
 import { Window } from 'happy-dom';
+import { withServedScriptsInlined } from '../../../shell/served/served-scripts-inlined';
 import { pageFactsIn } from '../../run-report/document/page-facts-in';
 import { CATALOGS, createTranslator } from '../../../../../src/i18n';
 
@@ -115,7 +116,7 @@ describe('the rail of a served report', () => {
   it('draws the arranging dialog of its rail as the home does, its buttons styled and its closing part hidden', async () => {
     const rail = projectRail([{ id: 'shop', name: 'shop', path: '/work/shop', live: true, current: true }], createTranslator(CATALOGS.en, 'en'), 'en');
     const window = new Window({ url: 'http://localhost/projects/shop/execution' });
-    window.document.write(renderFromModel(built, { rail }));
+    window.document.write(withServedScriptsInlined(renderFromModel(built, { rail })));
     await window.happyDOM.waitUntilComplete();
     const styleOf = (selector: string) => window.getComputedStyle(window.document.querySelector(selector)!);
 

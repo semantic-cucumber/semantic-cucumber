@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { CATALOGS, createTranslator } from '../../../../src/i18n';
 import { h } from 'preact';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BRIDGE_NAME, type PageBridge } from '../../../../src/report/shell/navigation/page-bridge';
 import { takeOverPage } from '../../../../src/report/shell/start/page-entry';
 import { useAddress, useCommand, type ReportAddress } from '../../../../src/report/shell/navigation/page-link';
@@ -15,6 +15,7 @@ function Addressed() {
 }
 
 afterEach(() => {
+  vi.restoreAllMocks();
   delete (window as unknown as Record<string, unknown>)[BRIDGE_NAME];
   document.body.innerHTML = '';
 });
@@ -62,6 +63,7 @@ describe('the navigation of the page and its screens in components', () => {
   });
 
   it('starts though a screen fails, as the template went on past a block that failed', () => {
+    const reported = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     let started = false;
     const bridge: PageBridge = {
       locale: 'en',
@@ -71,13 +73,15 @@ describe('the navigation of the page and its screens in components', () => {
     };
     (window as unknown as Record<string, unknown>)[BRIDGE_NAME] = bridge;
     document.body.innerHTML = '<section data-screen="failing"></section><script type="application/json" id="failingView">{}</script>';
+    const failure = new Error('a screen that cannot be said');
     const failing = () => {
-      throw new Error('a screen that cannot be said');
+      throw failure;
     };
 
     takeOverPage({ failing: failing as never });
 
     expect(started).toBe(true);
+    expect(reported.mock.calls).toEqual([[failure]]);
   });
 
   it('reaches a command a screen lends on a page without navigation, as a page of the server', () => {
