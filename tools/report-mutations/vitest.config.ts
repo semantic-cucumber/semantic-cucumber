@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitest/config';
 
-import root from '../../vitest.config';
+import root from '../../vitest.config.ts';
 
 // The plays raise the services' containers on fixed ports: one file at a time.
 export default defineConfig({

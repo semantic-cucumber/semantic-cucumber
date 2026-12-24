@@ -1,8 +1,8 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { defineConfig, type Plugin } from 'vitest/config';
-import { reportClientBundleVitePlugin } from './packages/cucumber/build/report-client-text';
-import { rrwebBundleVitePlugin } from './packages/replay/build/rrweb-bundle-text';
+import { reportClientBundleVitePlugin } from './packages/cucumber/build/report-client-text.ts';
+import { rrwebBundleVitePlugin } from './packages/replay/build/rrweb-bundle-text.ts';
 
 // The comparisons load a library from before the template left, whose page is an .html import: read
 // as text, as its build did, rather than as a page.
@@ -48,8 +48,9 @@ export default defineConfig({
     // The heaviest tests compute for two seconds alone, and three times that among the others.
     testTimeout: 15_000,
     execArgv: WITHOUT_NODE_STORAGE,
-    // A capture is rebuilt in an iframe, which happy-dom leaves without a page unless asked.
-    environmentOptions: { happyDOM: { settings: { enableIframePageLoading: true } } },
+    // A capture is rebuilt in an iframe, which happy-dom leaves without a page unless asked. Its stylesheets are not
+    // loaded, and happy-dom would write an error for each.
+    environmentOptions: { happyDOM: { settings: { enableIframePageLoading: true, handleDisabledFileLoadingAsSuccess: true } } },
     // A test that plays the CLI must never write into the developer's own registry of projects, nor read their
     // own settings: a preferred language would change every message a test expects.
     env: { SEMANTIC_CUCUMBER_NO_REGISTRY: '1', SEMANTIC_CUCUMBER_CONFIG_FILE: '/nonexistent/semantic-cucumber-tests/config.json' },
