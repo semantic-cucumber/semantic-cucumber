@@ -33,7 +33,7 @@ import { runOutcomes } from './runs/run-outcomes';
 import { parseRunModel, reportsOf, RunModels, type RunModel } from './runs/run-models';
 import { actorTokens } from './language-features/semantic-tokens';
 import { usageLenses } from './language-features/usage-lenses';
-import { PROTOCOL_VERSION, SEMANTIC_TOKEN_TYPES, type ComposedScenario, type Range, type ScenarioQuery, type StepDiagnosticCode, type WizardLabels, type WizardMove, type WizardStart } from './protocol';
+import { PROTOCOL_VERSION, SEMANTIC_TOKEN_TYPES, type ActorView, type BoxView, type ComposedScenario, type Range, type ScenarioOutcome, type ScenarioQuery, type SequenceView, type StepDiagnosticCode, type WizardLabels, type WizardMove, type WizardStart } from './protocol';
 import { indexScenarios } from './scenarios/scenario-index';
 import { searchScenarios } from './scenarios/scenario-search';
 import { scenarioTree } from './scenarios/scenario-tree';
@@ -173,10 +173,10 @@ export function startServer(reader: MessageReader, writer: MessageWriter): Conne
     return files.map((file) => scenarioTree(file, documents.get(uriOf(file))?.getText() ?? workspace!.read(file), workspace!.root, translate));
   });
 
-  connection.onRequest('semanticCucumber/actorView', ({ target }: { target: string }) => (workspace === undefined ? null : actorView(workspace.project(), target, translate)));
+  connection.onRequest<ActorView | null, void>('semanticCucumber/actorView', ({ target }: { target: string }) => (workspace === undefined ? null : actorView(workspace.project(), target, translate)));
 
   // A view opens from a lens drawn on the text as typed: the analysis a keystroke left behind would join an older line.
-  connection.onRequest('semanticCucumber/box', ({ target }: { target: string }) => (workspace === undefined ? null : boxView(caughtUp(workspace).project(), target, workspace.runs, translate)));
+  connection.onRequest<BoxView | null, void>('semanticCucumber/box', ({ target }: { target: string }) => (workspace === undefined ? null : boxView(caughtUp(workspace).project(), target, workspace.runs, translate)));
 
   connection.onRequest('semanticCucumber/scenarioSearch', (query: ScenarioQuery) => {
     if (workspace === undefined) return null;
@@ -184,7 +184,7 @@ export function startServer(reader: MessageReader, writer: MessageWriter): Conne
     return searchScenarios(indexScenarios(project, workspace.featureFiles(), workspace.runs, translate), query, translate);
   });
 
-  connection.onRequest('semanticCucumber/sequence', ({ target }: { target: string }) => (workspace === undefined ? null : sequenceView(caughtUp(workspace).project(), target, workspace.runs, translate)));
+  connection.onRequest<SequenceView | null, void>('semanticCucumber/sequence', ({ target }: { target: string }) => (workspace === undefined ? null : sequenceView(caughtUp(workspace).project(), target, workspace.runs, translate)));
 
   connection.onRequest('semanticCucumber/settings', () => settingsView(translate));
 
@@ -220,7 +220,7 @@ export function startServer(reader: MessageReader, writer: MessageWriter): Conne
     }),
   );
   connection.onRequest('semanticCucumber/composer/write', (scenario: ComposedScenario) => refusedAsInvalid(() => composerWrite(composed(scenario).feature)));
-  connection.onRequest('semanticCucumber/runOutcomes', ({ model, targets }: { model: string; targets: readonly string[] }) => {
+  connection.onRequest('semanticCucumber/runOutcomes', ({ model, targets }: { model: string; targets: readonly string[] }): { target: string; outcome: ScenarioOutcome }[] => {
     if (workspace === undefined) return targets.map((target) => ({ target, outcome: { kind: 'errored', message: translate('editor.run.notPlayed') } }));
     return runOutcomes(caughtUp(workspace).project(), readModel(fileURLToPath(model)), targets, translate);
   });

@@ -87,7 +87,7 @@
     "esbuild": "0.28.2",
     "preact": "10.29.8",
     "preact-render-to-string": "6.8.4",
-    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver": "^11.0.2",
     "vscode-languageserver-protocol": "^3.18.7",
     "vscode-languageserver-textdocument": "^1.0.16",
     "yaml": "^2.9.1"
@@ -100,10 +100,10 @@
     "@cucumber/cucumber-expressions": "^20.2.0",
     "@cucumber/gherkin": "^42.0.1",
     "@cucumber/messages": "^34.2.1",
-    "@cucumber/tag-expressions": "^6.2.0",
+    "@cucumber/tag-expressions": "^11.2.0",
     "@inquirer/core": "^12.1.2",
     "@inquirer/prompts": "^8.8.2",
-    "elkjs": "0.13.0"
+    "elkjs": "0.12.2"
   },
   "engines": {
     "node": ">=22"
