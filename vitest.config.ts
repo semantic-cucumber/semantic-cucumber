@@ -48,6 +48,8 @@ export default defineConfig({
     // The heaviest tests compute for two seconds alone, and three times that among the others.
     testTimeout: 15_000,
     execArgv: WITHOUT_NODE_STORAGE,
+    // A capture is rebuilt in an iframe, which happy-dom leaves without a page unless asked.
+    environmentOptions: { happyDOM: { settings: { enableIframePageLoading: true } } },
     // A test that plays the CLI must never write into the developer's own registry of projects, nor read their
     // own settings: a preferred language would change every message a test expects.
     env: { SEMANTIC_CUCUMBER_NO_REGISTRY: '1', SEMANTIC_CUCUMBER_CONFIG_FILE: '/nonexistent/semantic-cucumber-tests/config.json' },

@@ -1,4 +1,4 @@
-import { Window } from 'happy-dom';
+import { Window } from '../../../page-window';
 import { afterEach, describe, expect, it } from 'vitest';
 import { applicationPanelOf } from '../../../../../src/workspace/history/trends/application-panel';
 import { applicationTrendsOf } from '../../../../../src/workspace/history/trends/application-trends';

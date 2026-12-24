@@ -1,4 +1,4 @@
-import { Window } from 'happy-dom';
+import { Window } from '../../../../../../page-window';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { CheckResult } from '../../../../../../../../src/model/check';
 import { buildReportModel } from '../../../../../../../../src/model/judgements/project/model';

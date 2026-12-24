@@ -1,4 +1,4 @@
-import { Window } from 'happy-dom';
+import { Window } from '../../../page-window';
 import { h } from 'preact';
 import { render } from 'preact-render-to-string';
 import { afterEach, describe, expect, it } from 'vitest';

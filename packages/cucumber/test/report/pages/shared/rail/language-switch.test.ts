@@ -1,4 +1,4 @@
-import { Window } from 'happy-dom';
+import { Window } from '../../../page-window';
 import { afterEach, describe, expect, it } from 'vitest';
 import { renderServerHome } from '../../../../../src/report/pages/server-home/server-home-page';
 import { renderProjectHome } from '../../../../../src/report/pages/project/project-home-page';

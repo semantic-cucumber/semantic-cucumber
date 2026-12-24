@@ -9,7 +9,7 @@ const result = { models: [], actions: [], featureFiles: 1, stepFiles: 1 } as unk
 
 /** The page as a reader's browser parses it, no script run. */
 function documentOf(page: string): Document {
-  const window = new Window({ settings: { disableJavaScriptEvaluation: true, disableJavaScriptFileLoading: true, disableCSSFileLoading: true } });
+  const window = new Window({ settings: { disableJavaScriptFileLoading: true, disableCSSFileLoading: true } });
   window.document.write(page);
   return window.document as unknown as Document;
 }

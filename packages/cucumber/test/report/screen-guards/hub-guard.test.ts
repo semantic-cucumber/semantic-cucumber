@@ -1,4 +1,4 @@
-import { Window } from "happy-dom";
+import { Window } from "../page-window";
 import { describe, expect, it } from "vitest";
 import type { HubPanel } from "../../../src/report/pages/shared/hub/hub-offer";
 import { hubPanelPageOf } from "../pages/shared/hub/hub-panel-page";

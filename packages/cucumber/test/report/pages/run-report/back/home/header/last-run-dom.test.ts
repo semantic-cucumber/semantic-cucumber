@@ -1,4 +1,4 @@
-import { Window } from 'happy-dom';
+import { Window } from '../../../../../page-window';
 import { afterEach, describe, expect, it } from 'vitest';
 import { renderFromModel } from '../../../../../../../src/report/pages/run-report/document/render-report';
 import { benchModelOf, frozenFactsNamed, oneStackFailing, secondStackFailingOneScenario } from '../../../../../invariants/bench-models';

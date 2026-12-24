@@ -1,5 +1,5 @@
 import { CATALOGS, createTranslator } from '../../../../../../src/i18n';
-import { Window } from 'happy-dom';
+import { Window } from '../../../../page-window';
 import { h } from 'preact';
 import { describe, expect, it } from 'vitest';
 import { FrontRights } from '../../../../../../src/report/pages/run-report/front/home/FrontRights';
