@@ -31,8 +31,9 @@
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
-    "test": "npm run test:unit && npm run test:integration",
-    "test:unit": "vitest run --exclude \"**/*.integration.test.ts\"",
+    "test": "npm run test:unit && npm run test:guards && npm run test:integration",
+    "test:unit": "vitest run --exclude \"**/*.integration.test.ts\" --exclude \"**/screen-guards/**\"",
+    "test:guards": "vitest run screen-guards/ --exclude \"**/*.integration.test.ts\"",
     "test:timing": "SEMANTIC_TIMING=1 vitest run packages/cucumber/test/entry-points/lsp/reference-corpus-timing.test.ts",
     "test:integration": "npm run build && vitest run integration.test --exclude \"**/*.wiremock.integration.test.ts\" && vitest run --no-file-parallelism wiremock.integration.test",
     "sizes:write": "tsx tools/size-guard/write-baselines.ts",
