@@ -35,6 +35,7 @@ const WITHOUT_NODE_STORAGE = Number(process.versions.node.split('.')[0]) >= 25 ?
 export default defineConfig({
   plugins: [htmlAsText(), cssAsText(), rrwebBundleVitePlugin, reportClientBundleVitePlugin],
   test: {
+    reporters: ['dot'],
     poolOptions: { forks: { execArgv: WITHOUT_NODE_STORAGE } },
     // A test that plays the CLI must never write into the developer's own registry of projects, nor read their
     // own settings: a preferred language would change every message a test expects.
