@@ -1,4 +1,4 @@
-import { Component, OnChanges, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, OnChanges, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { productBySku, productsIn, relatedProducts, type Product } from '../../../../common/src/catalog-api';
 import { formatPrice } from '../../../../common/src/money';
@@ -17,6 +17,7 @@ import { Toaster } from '../toaster.service';
 const NOT_ON_SALE = 404;
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-product',
   standalone: true,
   imports: [GalleryComponent, RelatedComponent, ReviewsComponent, RouterLink, StarsComponent, StockAlertComponent],

@@ -1,31 +1,31 @@
 {
-  "$schema": "../../../../node_modules/@angular/cli/lib/config/schema.json",
+  "$schema": "../../../node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
     "storefront": {
       "projectType": "application",
-      "root": "",
-      "sourceRoot": "src",
+      "root": "angular",
+      "sourceRoot": "angular/src",
       "prefix": "app",
       "architect": {
         "build": {
-          "builder": "@angular-devkit/build-angular:browser",
+          "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist",
-            "index": "src/index.html",
-            "main": "src/main.ts",
+            "outputPath": { "base": "angular/dist", "browser": "" },
+            "index": "angular/src/index.html",
+            "browser": "angular/src/main.ts",
             "polyfills": ["zone.js"],
-            "tsConfig": "tsconfig.json",
-            "styles": ["../common/styles.css"],
-            "assets": [{ "glob": "**/*", "input": "../common/public", "output": "/" }]
+            "tsConfig": "angular/tsconfig.json",
+            "styles": ["common/styles.css"],
+            "assets": [{ "glob": "**/*", "input": "common/public", "output": "/" }]
           },
           "configurations": {
-            "demo": { "fileReplacements": [{ "replace": "src/demo-mode.ts", "with": "src/demo-mode.demo.ts" }] }
+            "demo": { "fileReplacements": [{ "replace": "angular/src/demo-mode.ts", "with": "angular/src/demo-mode.demo.ts" }] }
           }
         },
         "serve": {
-          "builder": "@angular-devkit/build-angular:dev-server",
+          "builder": "@angular/build:dev-server",
           "options": {
             "buildTarget": "storefront:build",
             "port": 4320,

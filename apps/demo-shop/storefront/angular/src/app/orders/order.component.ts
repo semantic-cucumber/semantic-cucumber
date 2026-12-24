@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, HostListener, inject, input, OnInit, signal } from '@angular/core';
 import { NOT_SHIPPED_YET, orderStatusLabel, shipmentStatusLabel } from '../../../../common/src/labels';
 import { parcelNewsText } from '../../../../common/src/live';
 import { productBySku } from '../../../../common/src/catalog-api';
@@ -15,6 +15,7 @@ import { Toaster } from '../toaster.service';
 const NOT_CANCELLABLE = 409;
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-order',
   standalone: true,
   imports: [PhotoDirective, RouterLink],

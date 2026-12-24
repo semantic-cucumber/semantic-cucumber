@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, effect, inject, input, output, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { Product } from '../../../../common/src/catalog-api';
 import { isStars, postedOn, postReview, ratingSummary, reviewCountLabel, STAR_VALUES, withPostedReview, type ProductReviews } from '../../../../common/src/reviews-api';
@@ -12,6 +12,7 @@ import { StarsComponent } from './stars.component';
  * not give them: the page says so and offers no form, a rating would land nowhere.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'section[data-testid=reviews]',
   standalone: true,
   imports: [RouterLink, StarsComponent],

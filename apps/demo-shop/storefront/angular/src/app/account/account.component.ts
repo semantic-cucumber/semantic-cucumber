@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { addAddress, closeAccount, formatAddress, makeDefaultAddress, myProfile, withDefault, type Address, type Profile } from '../../../../common/src/customers-api';
@@ -6,6 +6,7 @@ import { Session } from '../session.service';
 import { Toaster } from '../toaster.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-account',
   standalone: true,
   imports: [FormsModule],

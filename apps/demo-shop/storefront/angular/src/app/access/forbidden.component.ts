@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 // 403: no remedy as this person, so no sign-in link.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-forbidden',
   standalone: true,
   imports: [RouterLink],

@@ -1,3 +1,4 @@
+import { provideZoneChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { AppComponent } from './app/app.component';
@@ -8,5 +9,5 @@ import { installDemoBackend } from '../../common/src/demo/install';
 if (DEMO_BACKEND) installDemoBackend();
 
 void bootstrapApplication(AppComponent, {
-  providers: [provideRouter(routes, withComponentInputBinding())],
+  providers: [provideZoneChangeDetection(), provideRouter(routes, withComponentInputBinding())],
 });

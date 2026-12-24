@@ -132,7 +132,7 @@ describe('enrich, never capture', () => {
     write('features/steps.ts', stepsAfterAttach);
     expect(await main(['detach', '--root', project], { out: () => undefined, err: (line) => errors.push(line) })).toBe(0);
     afterDetach = await execute();
-    await run(...packageBin('typescript', 'tsc', ['--noEmit', '--strict', '--module', 'esnext', '--moduleResolution', 'bundler', '--target', 'es2022', '--skipLibCheck', '--types', 'node', 'features/steps.ts']), { cwd: project });
+    await run(...packageBin('typescript', 'tsc', ['--noEmit', '--ignoreConfig', '--strict', '--module', 'esnext', '--moduleResolution', 'bundler', '--target', 'es2022', '--skipLibCheck', '--types', 'node', 'features/steps.ts']), { cwd: project });
   }, 120_000);
 
   afterAll(() => {

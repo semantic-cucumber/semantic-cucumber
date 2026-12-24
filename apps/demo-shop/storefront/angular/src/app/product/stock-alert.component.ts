@@ -1,4 +1,4 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import type { Product } from '../../../../common/src/catalog-api';
 import { cancelStockAlert, createStockAlert, isEmailAddress } from '../../../../common/src/notifications-api';
 import { Session } from '../session.service';
@@ -6,6 +6,7 @@ import { Toaster } from '../toaster.service';
 
 /** The box of a product out of stock: leave an e-mail, be told the day it is back, change one's mind. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'section[data-testid=back-in-stock]',
   standalone: true,
   host: { class: 'back-in-stock', 'aria-labelledby': 'back-in-stock-title' },

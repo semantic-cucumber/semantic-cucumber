@@ -1,10 +1,11 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import type { Product } from '../../../../common/src/catalog-api';
 import { productGallery, visualVariant } from '../../../../common/src/visual';
 import { PhotoDirective } from '../photo.directive';
 
 /** The photos of a product: the one chosen shown large, a thumbnail for each when there are several. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'div.gallery',
   standalone: true,
   imports: [PhotoDirective],

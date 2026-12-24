@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { cartTotal, lineTotal, type CartLine } from '../../../../common/src/cart';
 import { formatPrice } from '../../../../common/src/money';
@@ -12,6 +12,7 @@ import { NetworkStatus } from '../network-status.service';
 type Zone = 'cart' | 'later';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-cart',
   standalone: true,
   imports: [CheckoutDialogComponent, PhotoDirective, RouterLink],

@@ -1,8 +1,9 @@
-import { Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { starsLabel, starsOf } from '../../../../common/src/reviews-api';
 
 /** A rating drawn in stars, read out in words. */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'span.stars',
   standalone: true,
   host: { role: 'img', '[attr.aria-label]': 'label()' },

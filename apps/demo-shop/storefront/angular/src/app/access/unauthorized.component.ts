@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 // 401: the remedy exists, so the page links to it.
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-unauthorized',
   standalone: true,
   imports: [RouterLink],

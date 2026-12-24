@@ -35,12 +35,12 @@ function compile(files: readonly string[]): string[] {
     module: ts.ModuleKind.ESNext,
     moduleResolution: ts.ModuleResolutionKind.Bundler,
     skipLibCheck: true,
-    baseUrl: repository,
+    types: ['node'],
     paths: {
-      '@semantic-cucumber/cucumber': ['packages/cucumber/src/index.ts'],
-      '@semantic-cucumber/system': ['packages/system/src/index.ts'],
-      '@semantic-cucumber/sequence-format': ['packages/sequence-format/src/index.ts'],
-      '@semantic-cucumber/playwright': ['packages/playwright/src/index.ts'],
+      '@semantic-cucumber/cucumber': [path.join(repository, 'packages/cucumber/src/index.ts')],
+      '@semantic-cucumber/system': [path.join(repository, 'packages/system/src/index.ts')],
+      '@semantic-cucumber/sequence-format': [path.join(repository, 'packages/sequence-format/src/index.ts')],
+      '@semantic-cucumber/playwright': [path.join(repository, 'packages/playwright/src/index.ts')],
     },
   });
   return ts

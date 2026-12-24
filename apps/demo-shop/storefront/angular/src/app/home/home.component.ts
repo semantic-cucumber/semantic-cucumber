@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HOME_PHOTO, HOME_TILES } from '../../../../common/src/home';
 import { recentlyViewed } from '../../../../common/src/recently-viewed';
 import { PhotoDirective } from '../photo.directive';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-home',
   standalone: true,
   imports: [PhotoDirective, RouterLink],
