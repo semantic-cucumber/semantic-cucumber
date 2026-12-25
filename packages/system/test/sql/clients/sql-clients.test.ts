@@ -4,12 +4,13 @@ import { mysql2Client } from '../../../src/sql/clients/mysql2.client';
 import { pgClient } from '../../../src/sql/clients/pg.client';
 
 /** A database server whose connections the test can lose, as a stack torn down under them. */
-const server = vi.hoisted(() => ({ opened: [] as Array<{ url: string; connection: unknown }>, failNextConnect: false }));
+const server = vi.hoisted(() => ({ opened: [] as Array<{ url: string; connection: unknown }>, failNextConnect: false, refusal: undefined as Error | undefined }));
 
 vi.mock('../../../src/drivers/interop', async () => {
   const { EventEmitter: Emitter } = await import('node:events');
   class FakeConnection extends Emitter {
     async connect(): Promise<void> {
+      if (server.refusal !== undefined) throw server.refusal;
       if (server.failNextConnect) {
         server.failNextConnect = false;
         throw new Error('ECONNREFUSED');
@@ -48,6 +49,7 @@ vi.mock('../../../src/drivers/interop', async () => {
 afterEach(() => {
   server.opened.length = 0;
   server.failNextConnect = false;
+  server.refusal = undefined;
 });
 
 const lose = (index: number): void => {
@@ -92,5 +94,25 @@ describe.each([
 
     await expect(sql.query('SELECT 1', [])).rejects.toThrow('ECONNREFUSED');
     await expect(sql.query('SELECT 1', [])).resolves.toEqual([{ ok: 1 }]);
+  });
+});
+
+describe('a MySQL that mysql2 refuses to ask for its public key', () => {
+  it('says what to add to the URL, keeping the error of mysql2 as its cause', async () => {
+    const refusal = Object.assign(new Error('Retrieving that key over a connection without TLS is disabled'), { code: 'PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED' });
+    server.refusal = refusal;
+
+    const error = await mysql2Client('mysql://root:secret@db:3306/shop')
+      .query('SELECT 1', [])
+      .catch((thrown: unknown) => thrown);
+
+    expect(error).toMatchObject({ message: expect.stringContaining('?allowPublicKeyRetrieval=true'), cause: refusal });
+    expect((error as Error).message).not.toContain('secret');
+  });
+
+  it('leaves any other failure as mysql2 gives it', async () => {
+    server.refusal = Object.assign(new Error('Access denied'), { code: 'ER_ACCESS_DENIED_ERROR' });
+
+    await expect(mysql2Client('mysql://root:secret@db:3306/shop').query('SELECT 1', [])).rejects.toBe(server.refusal);
   });
 });

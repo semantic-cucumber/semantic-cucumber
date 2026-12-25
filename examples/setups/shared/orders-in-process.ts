@@ -21,8 +21,9 @@ export async function startOrdersDependencies(): Promise<OrdersDependencies> {
       .withEnvironment({ MYSQL_ROOT_PASSWORD: 'root', MYSQL_DATABASE: 'shop' })
       .withCopyFilesToContainer([{ source: path.join(demoShop, 'mysql/init.sql'), target: '/docker-entrypoint-initdb.d/init.sql' }])
       .withExposedPorts(3306)
-      // The entrypoint's temporary server answers before the schema exists: wait for a table of init.sql.
-      .withHealthCheck({ test: ['CMD', 'mysql', '-uroot', '-proot', '-e', 'SELECT 1 FROM shop.stock'], interval: 2_000, retries: 60 })
+      // The entrypoint's temporary server answers before the schema exists: wait for a table of init.sql. Over TCP, so that
+      // MySQL keeps the password in its cache: mysql2 signs in without TLS only then.
+      .withHealthCheck({ test: ['CMD', 'mysql', '-h', '127.0.0.1', '-uroot', '-proot', '-e', 'SELECT 1 FROM shop.stock'], interval: 2_000, retries: 60 })
       .withWaitStrategy(Wait.forHealthCheck())
       .start(),
     // 7.9.0 is declared ready, then stops: Testcontainers 12.2 advertises it 0.0.0.0, which that broker refuses.

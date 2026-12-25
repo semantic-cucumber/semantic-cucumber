@@ -26,6 +26,7 @@ const TESTS = [
   'packages/system/test/drivers/engines.integration.test.ts',
   'packages/system/test/bus/clients/kafka.client.integration.test.ts',
   'packages/system/test/sql/clients/sql-dates.integration.test.ts',
+  'packages/system/test/sql/clients/mysql-sign-in.integration.test.ts',
   'packages/system/test/http/body-match.integration.test.ts',
   'wiremock.integration.test',
 ];
