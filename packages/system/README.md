@@ -13,6 +13,11 @@ files import `@semantic-cucumber/cucumber`, which re-exports what they need.
 Database and bus clients are optional peer dependencies, installed by the suite according to the URL it
 uses: `mysql2`, `pg`, `mongodb`, `redis`, `@confluentinc/kafka-javascript`, `amqplib`.
 
+Recent versions of `mysql2` refuse to sign in to MySQL 8 with a password when the connection has no TLS
+(`PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED`). For a local test database, allow it in the URL:
+`mysql://user:password@localhost:3306/shop?allowPublicKeyRetrieval=true`. For a remote one, connect over TLS: the
+refusal protects the password from anyone on the network.
+
 Documentation:
 [get started](https://www.npmjs.com/package/@semantic-cucumber/cucumber) ·
 [systems and views](https://semantic-cucumber.dev/docs/concepts/systems-and-views) ·

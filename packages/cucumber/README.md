@@ -256,6 +256,11 @@ to break, only nothing has been checked; if that system fails where it should no
 yet and installing it compiles one, which takes minutes and a C++ toolchain. With pnpm, allow its build as for
 esbuild.
 
+Recent versions of `mysql2` refuse to sign in to MySQL 8 with a password when the connection has no TLS
+(`PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED`). For a local test database, allow it in the URL:
+`mysql://user:password@localhost:3306/shop?allowPublicKeyRetrieval=true`. For a remote one, connect over TLS: the
+refusal protects the password from anyone on the network.
+
 The instrumentation and the browser client are checked the same way, on each Node and package manager, from ES
 modules and from CommonJS, at the lowest and the newest versions of what they take:
 

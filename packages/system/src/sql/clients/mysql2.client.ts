@@ -61,7 +61,24 @@ async function createConnection(url: string): Promise<Mysql2Connection> {
   const mysql = await loadOptional<Mysql2Module>('mysql2/promise', 'createConnection', 'npm i -D mysql2');
   // A DATETIME holds no zone. Read and written as UTC, it means the same on every machine, not the local time of the
   // one running the tests. The session in UTC does the same for a TIMESTAMP, which the server converts by its own zone.
-  const connection = await mysql.createConnection({ uri: url, timezone: 'Z' });
+  const connection = await mysql.createConnection({ uri: url, timezone: 'Z' }).catch((error: unknown) => {
+    throw explained(error);
+  });
   await connection.query("SET time_zone = '+00:00'");
   return connection;
+}
+
+/**
+ * Recent versions of mysql2 no longer ask MySQL 8 for its public key without TLS, and name an option of their own: said
+ * here with what the author of a suite holds, the URL. Nothing is turned on for them: the refusal protects a password
+ * sent to a remote database.
+ */
+function explained(error: unknown): unknown {
+  if ((error as { code?: unknown } | null)?.code !== 'PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED') return error;
+  return new Error(
+    'MySQL could not sign the suite in: over a connection without TLS, mysql2 refuses to ask the server for the public key that protects the password. ' +
+      'For a local test database, allow it in the URL given to withDatabase: mysql://user:password@localhost:3306/shop?allowPublicKeyRetrieval=true. ' +
+      'For a remote one, connect over TLS instead: someone on the network could pass their own key off as the server\'s, and read the password.',
+    { cause: error },
+  );
 }
