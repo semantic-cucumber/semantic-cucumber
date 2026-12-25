@@ -2,6 +2,7 @@ import path from 'node:path';
 import ts from 'typescript';
 import type { EditorProject, FeatureStepAt } from '../../../../../../src/entry-points/lsp/workspace/editor-project';
 import type { WizardStep } from '../../../../../../src/entry-points/lsp/protocol';
+import type { Walk } from '../../../../../../src/entry-points/lsp/wizards/wizard-walk';
 import type { Translator } from '../../../../../../src/i18n';
 import { definitionWizardOn, textSamples, type ExploredStart } from './explored-starts';
 import { compileErrorsApart, cursorLineOf } from './path-checks';
@@ -80,6 +81,7 @@ export function writtenAgain(
       reason: error instanceof Error ? error.message : String(error),
     };
   }
+  let baseline: ReadonlySet<string> | undefined;
   const trips: RoundTrip[] = [];
   for (const bounds of boundsFor(expected)) {
     trips.push(walkedWithin(bounds));
@@ -88,59 +90,37 @@ export function writtenAgain(
   return verdictAcross(trips);
 
   function walkedWithin(bounds: Bounds): RoundTrip {
-    const { paths } = explore(wizard!, samplesTaking(), bounds);
-    const capped = paths.length > bounds.paths ? { capped: true as const } : {};
-    const finished = paths.filter((found): found is WizardPath & { end: { kind: 'finished' } } => found.end.kind === 'finished');
-    const compared = finished.map((found) => {
-      const code = found.end.walk.preview?.code ?? '';
-      const signature = signatureOf(code);
-      return {
-        found,
-        code,
-        differences: signature === undefined ? ['code unreadable'] : signatureDifferences(signature, expected, project.actorTypes),
-      };
+    const compared: ComparedPath[] = [];
+    const checked = new Map<string, CheckedPath>();
+    // Compiled as it is met: the first sound path is the answer, and the thousands after it have nothing to add.
+    const { paths } = explore(wizard!, samplesTaking(), bounds, (found) => {
+      if (found.end.kind !== 'finished') return false;
+      const candidate = comparedWith(found.answers, found.end.walk);
+      compared.push(candidate);
+      if (candidate.differences.length > 0 || checked.has(candidate.code)) return false;
+      const check = checkedOnceWritten(candidate);
+      checked.set(candidate.code, check);
+      return isSound(check);
     });
-    const same = compared.filter((candidate) => candidate.differences.length === 0);
-    const closest = (candidates: typeof compared) => {
-      const best = [...candidates].sort((first, second) => first.differences.length - second.differences.length)[0];
-      return best === undefined
-        ? undefined
-        : {
-            answers: best.found.answers.map(([id, value]) => `${id}=${value}`).join(' '),
-            code: best.code,
-            differences: best.differences,
-          };
-    };
-    if (same.length === 0)
+    const capped = paths.length > bounds.paths ? { capped: true as const } : {};
+    const checks = [...checked.values()];
+    if (checks.length === 0)
       return {
         verdict: 'not reached',
         expected: statement.text,
         replayed: shown,
         paths: paths.length,
         ...capped,
-        ...optional('closest', closest(compared)),
+        ...optional('closest', closestOf(compared)),
       };
-
-    const baseline = new Set(compiler.errorsWith(removed).map(messageOf));
-    const checked = uniqueByCode(same).map((candidate) => {
-      const written = new Map([...removed, ...writtenTexts(candidate.found.end.walk.files ?? [])]);
-      const errors = compiler.errorsWith(written).filter((error) => !baseline.has(messageOf(error)));
-      const { compileErrors } = compileErrorsApart(errors, cursorLineOf(candidate.found.end.walk.result?.reveal, written));
-      return {
-        candidate,
-        compileErrors,
-        unread: unreadSteps(project, written, readers),
-      };
-    });
-    const sound = checked.find((check) => check.compileErrors.length === 0 && check.unread.length === 0);
-    if (sound !== undefined)
+    if (checks.some(isSound))
       return {
         verdict: 'written again',
         expected: statement.text,
         replayed: shown,
         paths: paths.length,
       };
-    const best = checked.find((check) => check.compileErrors.length === 0) ?? checked[0]!;
+    const best = checks.find((check) => check.compileErrors.length === 0) ?? checks[0]!;
     return {
       verdict: best.compileErrors.length > 0 ? 'does not compile' : 'reads fewer steps',
       expected: statement.text,
@@ -148,7 +128,7 @@ export function writtenAgain(
       paths: paths.length,
       ...capped,
       closest: {
-        answers: best.candidate.found.answers.map(([id, value]) => `${id}=${value}`).join(' '),
+        answers: best.candidate.answers.map(([id, value]) => `${id}=${value}`).join(' '),
         code: best.candidate.code,
         differences: [],
       },
@@ -156,6 +136,45 @@ export function writtenAgain(
       unread: best.unread,
     };
   }
+
+  function comparedWith(answers: WizardPath['answers'], walk: Walk): ComparedPath {
+    const code = walk.preview?.code ?? '';
+    const signature = signatureOf(code);
+    return { answers, walk, code, differences: signature === undefined ? ['code unreadable'] : signatureDifferences(signature, expected, project.actorTypes) };
+  }
+
+  function checkedOnceWritten(candidate: ComparedPath): CheckedPath {
+    baseline ??= new Set(compiler.errorsWith(removed).map(messageOf));
+    const known = baseline;
+    const written = new Map([...removed, ...writtenTexts(candidate.walk.files ?? [])]);
+    const errors = compiler.errorsWith(written).filter((error) => !known.has(messageOf(error)));
+    const { compileErrors } = compileErrorsApart(errors, cursorLineOf(candidate.walk.result?.reveal, written));
+    return { candidate, compileErrors, unread: unreadSteps(project, written, readers) };
+  }
+}
+
+/** A finished path, with what it wrote and how that differs from the definition taken out. */
+interface ComparedPath {
+  readonly answers: WizardPath['answers'];
+  readonly walk: Walk;
+  readonly code: string;
+  readonly differences: readonly string[];
+}
+
+interface CheckedPath {
+  readonly candidate: ComparedPath;
+  readonly compileErrors: readonly string[];
+  readonly unread: readonly string[];
+}
+
+function isSound(check: CheckedPath): boolean {
+  return check.compileErrors.length === 0 && check.unread.length === 0;
+}
+
+function closestOf(compared: readonly ComparedPath[]): RoundTrip['closest'] {
+  const best = [...compared].sort((first, second) => first.differences.length - second.differences.length)[0];
+  if (best === undefined) return undefined;
+  return { answers: best.answers.map(([id, value]) => `${id}=${value}`).join(' '), code: best.code, differences: best.differences };
 }
 
 /** A walk that wrote the definition again wins, then one that wrote its shape, and a wider walk stopped short cannot tell. */
@@ -242,10 +261,6 @@ function unreadSteps(project: EditorProject, written: ReadonlyMap<string, string
     const status = after.stepsOf(reader.file).find((candidate) => candidate.line === reader.step.line)?.status ?? 'missing';
     return status === 'semantic' ? [] : [`${path.basename(reader.file)}:${reader.step.line + 1} ${reader.step.text} (${status})`];
   });
-}
-
-function uniqueByCode<Candidate extends { readonly code: string }>(candidates: readonly Candidate[]): Candidate[] {
-  return [...new Map(candidates.map((candidate) => [candidate.code, candidate])).values()];
 }
 
 function messageOf(error: string): string {
