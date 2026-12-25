@@ -52,9 +52,10 @@ export type TextSamples = (step: Extract<WizardStep, { kind: 'text' }>) => reado
 
 /**
  * Every path of the walk from its first question: each option of a choice, the boxes of a checks question ticked all,
- * none or one at a time, a text the assistant accepts. A path ends finished, blocked, or on a defect.
+ * none or one at a time, a text the assistant accepts. A path ends finished, blocked, or on a defect. The walk stops at
+ * the first path `found` accepts, the last of those returned.
  */
-export function explore(wizard: Wizard, samples: TextSamples, bounds: Bounds = DEFAULT_BOUNDS): Exploration {
+export function explore(wizard: Wizard, samples: TextSamples, bounds: Bounds = DEFAULT_BOUNDS, found: (path: WizardPath) => boolean = () => false): Exploration {
   const paths: WizardPath[] = [];
   const remarks: StepRemark[] = [];
   const pending: WizardAnswers[] = [[...(wizard.answered ?? [])]];
@@ -76,7 +77,9 @@ export function explore(wizard: Wizard, samples: TextSamples, bounds: Bounds = D
     const { walk } = walked;
     const ended = endOf(walk, answers, bounds);
     if (ended !== undefined) {
-      paths.push({ answers, end: ended });
+      const path = { answers, end: ended };
+      paths.push(path);
+      if (found(path)) break;
       continue;
     }
     const step = walk.current!;

@@ -55,6 +55,14 @@ const ends = (wizard: Wizard) =>
   explore(wizard, () => ['typed']).paths.map((path) => [path.answers.map(([id, value]) => `${id}=${value}`).join(' '), path.end.kind]);
 
 describe('exploring the paths of an assistant', () => {
+  it('stops at the first path it was sent to find', () => {
+    const wizard = wizardOf((given) => (given.has('what') ? 'finished' : choice('what', ['a', 'b', 'c'])));
+
+    const { paths } = explore(wizard, () => ['typed'], DEFAULT_BOUNDS, (path) => path.answers.some(([, value]) => value === 'b'));
+
+    expect(paths.map((path) => path.answers)).toEqual([[['what', 'a']], [['what', 'b']]]);
+  });
+
   it('walks each option of a choice to its end', () => {
     const wizard = wizardOf((given) => (given.has('what') ? 'finished' : choice('what', ['a', 'b'], ['new'])));
 
