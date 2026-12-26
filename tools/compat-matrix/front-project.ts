@@ -6,7 +6,7 @@ import type { Packs, Step } from './project';
  * no upper bound, so the newest is promised too.
  */
 export const FRONT_VERSIONS = {
-  lowest: { '@playwright/test': '1.42.0' },
+  lowest: { '@playwright/test': '1.51.0' },
   highest: { '@playwright/test': 'latest' },
 } as const;
 

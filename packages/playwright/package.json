@@ -46,7 +46,7 @@
     "build": "tsup"
   },
   "peerDependencies": {
-    "@playwright/test": ">=1.42",
+    "@playwright/test": ">=1.51",
     "@semantic-cucumber/system": "1.0.0"
   },
   "devDependencies": {

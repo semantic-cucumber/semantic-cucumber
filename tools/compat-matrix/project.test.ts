@@ -200,7 +200,7 @@ describe('a front cell', () => {
   const devDependencies = (values: Partial<Cell>): Record<string, string> => json(manifestFor(cell(values), packs).content)['devDependencies'] as Record<string, string>;
 
   it('installs the browser client from its archive, with Playwright at its floor or its newest', () => {
-    expect(devDependencies({ front: 'lowest' })).toMatchObject({ '@semantic-cucumber/playwright': 'file:/packs/playwright.tgz', '@playwright/test': '1.42.0' });
+    expect(devDependencies({ front: 'lowest' })).toMatchObject({ '@semantic-cucumber/playwright': 'file:/packs/playwright.tgz', '@playwright/test': '1.51.0' });
     expect(devDependencies({ front: 'highest' })['@playwright/test']).toBe('latest');
     expect(devDependencies({})['@semantic-cucumber/playwright']).toBeUndefined();
   });

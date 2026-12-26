@@ -12,4 +12,4 @@ import { front } from '@semantic-cucumber/system';
 initSemantics({ infra: front({ baseUrl: 'http://localhost:4200' }).withExternalApis('interception'), pages: [/* … */] });
 ```
 
-Requires `@playwright/test` 1.42 or later (peer dependency). Documentation: [testing a front end](https://semantic-cucumber.dev/docs/test-a-front/wiring-the-browser).
+Requires `@playwright/test` 1.51 or later (peer dependency). Documentation: [testing a front end](https://semantic-cucumber.dev/docs/test-a-front/wiring-the-browser).
