@@ -137,3 +137,37 @@ describe('patchCucumberCommand, for an npm script', () => {
     ]);
   });
 });
+
+describe('a Cucumber command among others', () => {
+  const REPORT = ` --format @semantic-cucumber/cucumber/execution-report:reports/.semantic-report.stream --format-options '{"root":"test/integration","run":"reports/semantic-exec.json","out":"reports/semantic-report.html"}'`;
+  const patchedOptions = (options: string) => `cucumber-js --require 'test/integration/semantics/**/*.ts' --require ${options}${REPORT}`;
+
+  it.each([
+    ' && npm run clean',
+    ' || exit 1',
+    '; npm run clean',
+    ' | tee run.log',
+    ' &',
+    ' # the whole suite',
+    ' && node report.js --exit --require other.js',
+  ])('gets the report, and not what follows it: %s', (rest) => {
+    expect(patchCucumberCommand(`cucumber-js --require steps/a.ts${rest}`, patch)).toBe(`${patchedOptions('steps/a.ts')}${rest}`);
+  });
+
+  it('gets the report inside its subshell', () => {
+    expect(patchCucumberCommand('(cd back && cucumber-js --require steps/a.ts) && npm run clean', patch)).toBe(`(cd back && ${patchedOptions('steps/a.ts')}) && npm run clean`);
+  });
+
+  it.each([`--name "a && b; c"`, `--name 'a | b'`, String.raw`--name a\;b`, '--name "$(cat name | head -1)"', '--name $(cat name | head -1)', '2>&1'])('keeps %s among its options', (option) => {
+    expect(patchCucumberCommand(`cucumber-js --require steps/a.ts ${option} && npm run clean`, patch)).toBe(`${patchedOptions(`steps/a.ts ${option}`)} && npm run clean`);
+  });
+
+  it('is not given the --require of the command after it for its own', () => {
+    expect(patchCucumberCommand('cucumber-js && mocha --require setup.js', patch)).toBe(`cucumber-js${REPORT} && mocha --require setup.js`);
+  });
+
+  it('is patched once', () => {
+    const once = patchCucumberCommand('cucumber-js --require steps/a.ts && npm run clean', patch);
+    expect(isPatched(once, patch)).toBe(true);
+  });
+});

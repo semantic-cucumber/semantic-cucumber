@@ -47,14 +47,14 @@ export function patchCucumberCommand(command: string, patch: CommandPatch, confi
   if (parts === undefined) return command;
 
   const withSemantics = `${parts.launcher}${loadingSemantics(quotingGlobs(parts.options, quoting), patch, configurationFlag, quoting)}`;
-  return writingReport(withSemantics, patch, quoting);
+  return `${writingReport(withSemantics, patch, quoting)}${parts.rest}`;
 }
 
 /** The command with `semantics/` loaded before its steps, as `init --existing` writes it. */
 export function withSemanticsLoaded(command: string, semanticsGlob: string, configurationFlag?: LoadFlag, quoting: ShellQuoting = 'posix'): string {
   const parts = splitAtCucumber(command);
   if (parts === undefined) return command;
-  return `${parts.launcher}${loadingSemantics(parts.options, { semanticsGlob, root: '', reports: '' }, configurationFlag, quoting)}`;
+  return `${parts.launcher}${loadingSemantics(parts.options, { semanticsGlob, root: '', reports: '' }, configurationFlag, quoting)}${parts.rest}`;
 }
 
 interface CucumberCommandParts {
@@ -62,13 +62,31 @@ interface CucumberCommandParts {
   readonly launcher: string;
   /** What Cucumber itself receives. */
   readonly options: string;
+  /** From the space before what ends the command on (` && npm run clean`): another command, given nothing. */
+  readonly rest: string;
 }
 
 function splitAtCucumber(command: string): CucumberCommandParts | undefined {
   const cucumber = CUCUMBER_RUNNER.exec(command);
   if (cucumber === null) return undefined;
   const end = cucumber.index + cucumber[0].length;
-  return { launcher: command.slice(0, end), options: command.slice(end) };
+  const optionsEnd = end + endOfOptions(command.slice(end));
+  return { launcher: command.slice(0, end), options: command.slice(end, optionsEnd), rest: command.slice(optionsEnd) };
+}
+
+/**
+ * Where the shell stops giving arguments to the command: at `&&`, `||`, `;`, `|`, `&`, at the parenthesis that closes a
+ * subshell or at a comment. Quoted or escaped, they are text; the `&` of `2>&1` belongs to a redirection.
+ */
+function endOfOptions(options: string): number {
+  const token = /\\[\s\S]|'[^']*'|"(?:\\[\s\S]|[^"\\])*"|\$?\(|[<>]&|&>|\s*(?:[;|&)]|\s#)/g;
+  let depth = 0;
+  for (const { 0: read, index } of options.matchAll(token)) {
+    if (read.endsWith('(')) depth += 1;
+    else if (/^\s*\)$/.test(read) && depth > 0) depth -= 1;
+    else if (depth === 0 && /^\s*(?:[;|&)]|\s#)$/.test(read)) return index;
+  }
+  return options.length;
 }
 
 function loadingSemantics(options: string, patch: CommandPatch, configurationFlag: LoadFlag | undefined, quoting: ShellQuoting): string {
