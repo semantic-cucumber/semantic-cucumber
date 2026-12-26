@@ -228,7 +228,7 @@ covered, not every possible combination of them:
 |---|---|
 | Node.js | 22, 24, 26 |
 | Project | ES modules or CommonJS: the packages ship both builds |
-| TypeScript | 5.4 or later, through tsx, ts-node (CommonJS), Node's own type stripping, or compiled to JavaScript |
+| TypeScript | 5.4 or later, TypeScript 7 included, through tsx, ts-node (CommonJS), Node's own type stripping, or compiled to JavaScript |
 | `moduleResolution` | `nodenext`, `bundler`, `node10` |
 | Package manager | npm, pnpm |
 | Cucumber | 10 and later |
