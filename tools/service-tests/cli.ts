@@ -40,14 +40,17 @@ function played(command: string, args: readonly string[], env: NodeJS.ProcessEnv
 function main(options: readonly string[]): number {
   // Ctrl+C reaches the command being played; this process stays, to remove the containers.
   process.on('SIGINT', () => undefined);
-  try {
-    const raised = played('docker', [...COMPOSE, 'up', '-d', '--wait']);
-    if (raised !== 0) return raised;
-    // One file after another: they share the engines, and each empties the journal of WireMock.
-    return played('npx', ['vitest', 'run', '--no-file-parallelism', ...TESTS, ...options], { ...process.env, ...URLS });
-  } finally {
-    played('docker', [...COMPOSE, 'down', '--volumes']);
-  }
+  const outcome = playedOnServices(options);
+  const removed = played('docker', [...COMPOSE, 'down', '--volumes']);
+  if (removed !== 0) console.error(`The containers could not be removed: they may still hold their ports and data. To remove them: docker ${COMPOSE.join(' ')} down --volumes`);
+  return outcome !== 0 ? outcome : removed;
+}
+
+function playedOnServices(options: readonly string[]): number {
+  const raised = played('docker', [...COMPOSE, 'up', '-d', '--wait']);
+  if (raised !== 0) return raised;
+  // One file after another: they share the engines, and each empties the journal of WireMock.
+  return played('npx', ['vitest', 'run', '--no-file-parallelism', ...TESTS, ...options], { ...process.env, ...URLS });
 }
 
 process.exitCode = main(process.argv.slice(2));
