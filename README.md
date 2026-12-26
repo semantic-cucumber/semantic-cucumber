@@ -229,30 +229,38 @@ Use Node.js 22.22.3, 24.15 or 26, or a later version of one of these lines: the 
 
 ```bash
 npm install
-npm run build
-npm run typecheck
-npm run test:unit
-npm run test:guards
-npm run test:integration
-npm run test:services
+npm test
 ```
+
+`npm test` builds the packages, checks their types, then plays the unit tests, the guards and the integration tests.
+Before a release, with Docker started, `npm run test:release` plays everything. Each part also runs alone:
+
+| Command | What it checks | In `npm test` | In `test:release` |
+|---|---|---|---|
+| `npm run typecheck` | The types of every project, four at the same time | yes | yes |
+| `npm run test:unit` | The code, without a child process | yes | yes |
+| `npm run test:guards` | The screens of the report, on whole reports | yes | yes |
+| `npm run test:integration` | The built output, and Cucumber run in a child process: `*.integration.test.ts` | yes | yes |
+| `npm run test:paths` | Every answer given to the editor's assistant that writes step definitions: `*.paths.test.ts` | a sample | yes |
+| `npm run test:paths:gaps` | That no answers lead to the definitions the assistant is known not to write: `*.gaps.test.ts` | the closest answers | yes |
+| `npm run test:services` | The integration tests that need a real database, broker or mock server | no | yes |
+| `npm run test:report` | The report of the demo and bench suites, played with their containers | no | yes |
+| `npm run test:timing` | The time the editor takes to answer on a large suite of yours, named by `SEMANTIC_REFERENCE_CORPUS` and `SEMANTIC_REFERENCE_FEATURE`; skipped without them | no | no |
 
 The packages import each other through their built output in `dist/`, which is not committed: build them once after
 installing, and again after changing a package another one imports. `npm run build` builds the packages in the order
-they depend on each other, the order of `workspaces` in `package.json`. Unit tests run without a child process. The
-guards of the report's screens, which walk whole reports and take the longest, run apart from them. Integration tests
-end in `*.integration.test.ts` and use the built output or run Cucumber in a child process. The integration test command
-builds first.
+they depend on each other, the order of `workspaces` in `package.json`. `test:integration`, `test:paths`,
+`test:paths:gaps` and `test:services` build first; `typecheck`, `test:unit`, `test:guards` and `test:report` use the last
+build.
 
-The editor's assistant that writes step definitions is walked through all its answers by `npm run test:paths`, in tests
-that end in `*.paths.test.ts`. They take minutes, so the commands above play only a sample of them: run them before a
-release, and after changing the assistant or the steps of `apps/demo-shop`. The definitions of demo-shop the assistant
-is known not to write are listed in `known-gaps.ts`: `npm run test:paths:gaps` checks, just as slowly, that no answers
-lead to them. Run it when that list changes.
+The tests of the assistant take minutes. Run `test:paths` after changing the assistant or the steps of `apps/demo-shop`,
+and `test:paths:gaps` after changing the list of what it does not write, in `known-gaps.ts`.
 
-The integration tests that need a real database, broker or mock server are skipped by that command.
-`npm run test:services` plays them: with Docker started, it raises the containers, runs the tests, then removes the
-containers and their data.
+`test:services` raises the containers, runs the tests, then removes the containers and their data.
+
+Vitest already shares the test files among the cores: playing several of these commands at the same time gains little.
+Never do so with two that build, which write the same `dist/`, nor with `test:services` and `test:report`, which use
+containers on fixed ports.
 
 The README images come from two reports. The first is the report of `apps/demo-shop/orders` played with its service
 traced, so that it holds the sequence diagrams. The second is the one `npm run ti` produces in
