@@ -34,6 +34,37 @@ describe('readOpenApiRoutes', () => {
     ]);
   });
 
+  it.each([
+    ['an absolute URL', { url: 'https://api.example.com/v1' }, '/v1/orders'],
+    ['an absolute URL with a port and a trailing slash', { url: 'http://localhost:3000/v1/' }, '/v1/orders'],
+    ['an absolute URL without a path', { url: 'https://api.example.com' }, '/orders'],
+    ['a URL without its scheme', { url: '//api.example.com/v1' }, '/v1/orders'],
+    ['a path relative to the document', { url: './v1' }, '/v1/orders'],
+    ['the root', { url: '/' }, '/orders'],
+    ['variables', { url: 'https://{host}/{version}', variables: { host: { default: 'api.example.com' }, version: { default: 'v2' } } }, '/v2/orders'],
+    ['a variable without a default', { url: 'https://api.example.com/{tenant}' }, '/{tenant}/orders'],
+  ])('keeps only the path of a server given as %s', (_, server, path) => {
+    expect(readOpenApiRoutes({ servers: [server], paths: { '/orders': { get: {} } } })).toEqual([{ method: 'GET', path }]);
+  });
+
+  it("prefers an operation's server to its path's, and its path's to the document's", () => {
+    const spec = {
+      servers: [{ url: 'https://api.example.com/v1' }],
+      paths: {
+        '/orders': { get: {} },
+        '/refunds': { servers: [{ url: 'https://api.example.com/v2' }], get: {}, post: { servers: [{ url: 'https://pay.example.com' }] } },
+      },
+    };
+
+    expect(readOpenApiRoutes(spec).map((read) => `${read.method} ${read.path}`)).toEqual(['GET /v1/orders', 'GET /v2/refunds', 'POST /refunds']);
+  });
+
+  it('joins a call to the route of an absolute server', () => {
+    const routes = readOpenApiRoutes({ servers: [{ url: 'https://api.example.com/v1' }], paths: { '/orders/{id}': { get: {} } } });
+
+    expect(routeOfCall({ method: 'GET', path: '/v1/orders/o-1' }, routes)?.path).toBe('/v1/orders/{id}');
+  });
+
   it('prefixes with basePath in Swagger 2', () => {
     const spec = { basePath: '/v1', paths: { '/orders': { get: {} } } };
 
