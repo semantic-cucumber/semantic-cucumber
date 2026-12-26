@@ -50,18 +50,23 @@ export const DEFAULT_BOUNDS: Bounds = {
 /** Texts tried for a text question, the first one the assistant accepts being kept. */
 export type TextSamples = (step: Extract<WizardStep, { kind: 'text' }>) => readonly string[];
 
+/** How far a walk stands from what is looked for, 0 when nothing tells them apart; none when the walk does not tell yet. */
+export type Guide = (walk: Walk) => number | undefined;
+
 /**
  * Every path of the walk from its first question: each option of a choice, the boxes of a checks question ticked all,
  * none or one at a time, a text the assistant accepts. A path ends finished, blocked, or on a defect. The walk stops at
- * the first path `found` accepts, the last of those returned.
+ * the first path `found` accepts, the last of those returned. A `guide` changes the order alone: the answers it says the
+ * closest are walked first, and all of them are walked when none is accepted.
  */
-export function explore(wizard: Wizard, samples: TextSamples, bounds: Bounds = DEFAULT_BOUNDS, found: (path: WizardPath) => boolean = () => false): Exploration {
+export function explore(wizard: Wizard, samples: TextSamples, bounds: Bounds = DEFAULT_BOUNDS, found: (path: WizardPath) => boolean = () => false, guide?: Guide): Exploration {
   const paths: WizardPath[] = [];
   const remarks: StepRemark[] = [];
-  const pending: WizardAnswers[] = [[...(wizard.answered ?? [])]];
+  const pending = new PendingAnswers();
+  pending.push({ answers: [...(wizard.answered ?? [])], distance: 0 });
   const walkedOnce = new Set<string>();
-  while (pending.length > 0) {
-    const answers = pending.pop()!;
+  for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
+    const { answers, distance } = next;
     if (paths.length >= bounds.paths) {
       paths.push({
         answers,
@@ -69,7 +74,7 @@ export function explore(wizard: Wizard, samples: TextSamples, bounds: Bounds = D
       });
       break;
     }
-    const walked = walkedSafely(wizard, answers);
+    const walked = next.walked ?? walkedSafely(wizard, answers);
     if ('error' in walked) {
       paths.push({ answers, end: { kind: 'thrown', error: walked.error } });
       continue;
@@ -97,9 +102,41 @@ export function explore(wizard: Wizard, samples: TextSamples, bounds: Bounds = D
       continue;
     }
     const values = onceOnly(step.id, offered.values, bounds, walkedOnce);
-    for (const value of [...values].reverse()) pending.push([...answers, [step.id, value]]);
+    for (const value of [...values].reverse()) {
+      const further: WizardAnswers = [...answers, [step.id, value]];
+      if (guide === undefined) {
+        pending.push({ answers: further, distance });
+        continue;
+      }
+      const ahead = walkedSafely(wizard, further);
+      pending.push({ answers: further, walked: ahead, distance: 'error' in ahead ? distance : (guide(ahead.walk) ?? distance) });
+    }
   }
   return { paths, remarks };
+}
+
+interface Awaiting {
+  readonly answers: WizardAnswers;
+  readonly distance: number;
+  /** Where they lead, when a guide already had to know. */
+  readonly walked?: Walked;
+}
+
+/** The answers still to walk: the closest first, the last pushed among them, which goes on with the path begun. */
+class PendingAnswers {
+  private readonly byDistance = new Map<number, Awaiting[]>();
+
+  push(awaiting: Awaiting): void {
+    const alike = this.byDistance.get(awaiting.distance);
+    if (alike === undefined) this.byDistance.set(awaiting.distance, [awaiting]);
+    else alike.push(awaiting);
+  }
+
+  pop(): Awaiting | undefined {
+    const left = [...this.byDistance].filter(([, alike]) => alike.length > 0);
+    if (left.length === 0) return undefined;
+    return left.reduce((closest, other) => (other[0] < closest[0] ? other : closest))[1].pop();
+  }
 }
 
 function onceOnly(stepId: string, values: readonly string[], bounds: Bounds, walkedOnce: Set<string>): readonly string[] {
@@ -110,7 +147,9 @@ function onceOnly(stepId: string, values: readonly string[], bounds: Bounds, wal
   return values;
 }
 
-function walkedSafely(wizard: Wizard, answers: WizardAnswers): { readonly walk: Walk } | { readonly error: string } {
+type Walked = { readonly walk: Walk } | { readonly error: string };
+
+function walkedSafely(wizard: Wizard, answers: WizardAnswers): Walked {
   try {
     return { walk: wizard.walk(answers) };
   } catch (error) {

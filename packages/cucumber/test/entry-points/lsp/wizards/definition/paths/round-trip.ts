@@ -6,7 +6,7 @@ import type { Walk } from '../../../../../../src/entry-points/lsp/wizards/wizard
 import type { Translator } from '../../../../../../src/i18n';
 import { definitionWizardOn, textSamples, type ExploredStart } from './explored-starts';
 import { compileErrorsApart, cursorLineOf } from './path-checks';
-import { signatureDifferences, signatureOf, type WritingSignature } from './round-trip-shape';
+import { signatureDifferences, signatureDistance, signatureOf, type WritingSignature } from './round-trip-shape';
 import { DEFAULT_BOUNDS, explore, type Bounds, type WizardPath } from './wizard-paths';
 import { projectWith, writtenTexts, type ProjectCompiler } from './written-project';
 
@@ -48,13 +48,16 @@ export interface RoundTrip {
 
 /**
  * The definition taken out of its file, the assistant explored on the first step it read, with the steps that step
- * follows: one of its paths has to write the same definition again, compile, and read every step it read.
+ * follows: one of its paths has to write the same definition again, compile, and read every step it read. The answers
+ * whose preview comes closest to the definition are walked first, so that one the assistant can write is found within a
+ * few paths. At `most` that many are walked.
  */
 export function writtenAgain(
   project: EditorProject,
   compiler: ProjectCompiler,
   handWritten: HandWritten,
   translate: Translator,
+  most: number = DEFAULT_BOUNDS.paths,
 ): RoundTrip {
   const declaration = project.declarations.find((candidate) => candidate.file === handWritten.file && candidate.line === handWritten.line);
   if (declaration === undefined) throw new Error(`No definition at ${handWritten.file}:${handWritten.line}`);
@@ -84,7 +87,7 @@ export function writtenAgain(
   let baseline: ReadonlySet<string> | undefined;
   const trips: RoundTrip[] = [];
   for (const bounds of boundsFor(expected)) {
-    trips.push(walkedWithin(bounds));
+    trips.push(walkedWithin({ ...bounds, paths: most }));
     if (trips.at(-1)!.verdict === 'written again') break;
   }
   return verdictAcross(trips);
@@ -93,15 +96,16 @@ export function writtenAgain(
     const compared: ComparedPath[] = [];
     const checked = new Map<string, CheckedPath>();
     // Compiled as it is met: the first sound path is the answer, and the thousands after it have nothing to add.
-    const { paths } = explore(wizard!, samplesTaking(), bounds, (found) => {
-      if (found.end.kind !== 'finished') return false;
-      const candidate = comparedWith(found.answers, found.end.walk);
+    const found = (path: WizardPath): boolean => {
+      if (path.end.kind !== 'finished') return false;
+      const candidate = comparedWith(path.answers, path.end.walk);
       compared.push(candidate);
       if (candidate.differences.length > 0 || checked.has(candidate.code)) return false;
       const check = checkedOnceWritten(candidate);
       checked.set(candidate.code, check);
       return isSound(check);
-    });
+    };
+    const { paths } = explore(wizard!, samplesTaking(), bounds, found, (walk) => signatureDistance(walk.preview?.code, expected, project.actorTypes));
     const capped = paths.length > bounds.paths ? { capped: true as const } : {};
     const checks = [...checked.values()];
     if (checks.length === 0)

@@ -58,3 +58,24 @@ export function signatureDifferences(written: WritingSignature, expected: Writin
   compare('event delivered', written.delivers, expected.delivers);
   return differing;
 }
+
+/** Farther than any definition: what is being written is a page, an actor, a system, which a definition of the project already has. */
+const NOT_A_DEFINITION = 100;
+
+/**
+ * How far a definition half written stands from the one expected: each part it has and the expected has not counts more
+ * than one it still misses. None while nothing is written.
+ */
+export function signatureDistance(code: string | undefined, expected: WritingSignature, actorTypes: readonly string[]): number | undefined {
+  if (code === undefined || code.trim() === '') return undefined;
+  const written = signatureOf(code);
+  if (written === undefined) return NOT_A_DEFINITION;
+  const wanted = [...expected.chain];
+  const beyond = written.chain.filter((call) => {
+    const at = wanted.indexOf(call);
+    if (at !== -1) wanted.splice(at, 1);
+    return at === -1;
+  });
+  const others = signatureDifferences({ ...written, chain: [] }, { ...expected, chain: [] }, actorTypes);
+  return 2 * beyond.length + wanted.length + others.length;
+}
