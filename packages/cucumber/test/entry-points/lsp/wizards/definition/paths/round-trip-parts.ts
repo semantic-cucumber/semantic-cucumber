@@ -32,7 +32,15 @@ export const PARTS = 8;
 
 /** The definitions of one part, from 1 to `PARTS`. */
 export function replayPart(part: number): void {
-  const representatives = listedDefinitions.filter((_, index) => index % PARTS === part - 1);
+  replay(listedDefinitions.filter((_, index) => index % PARTS === part - 1));
+}
+
+/** The definitions of the projects given alone. */
+export function replayProjects(names: readonly string[]): void {
+  replay(listedDefinitions.filter((representative) => names.includes(representative.project)));
+}
+
+function replay(representatives: readonly Representative[]): void {
   // ROUND_TRIP_ONLY may leave a part without any: a test file without tests is an error to Vitest.
   if (representatives.length === 0) it.skip('has no definition to write again', () => undefined);
 

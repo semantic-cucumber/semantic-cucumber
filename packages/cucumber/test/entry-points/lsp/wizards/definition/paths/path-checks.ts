@@ -2,6 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { EditorProject } from '../../../../../../src/entry-points/lsp/workspace/editor-project';
 import type { Walk } from '../../../../../../src/entry-points/lsp/wizards/wizard-walk';
+import type { BatchCompiler } from './batch-compiler';
 import type { ExploredFeature } from './explored-starts';
 import { appliedEdit, projectWith, writtenTexts, type ProjectCompiler } from './written-project';
 
@@ -31,8 +32,17 @@ export interface CursorLine {
 }
 
 export function defectsOf(project: EditorProject, compiler: ProjectCompiler, feature: ExploredFeature, walk: Walk): PathDefects {
-  const files = walk.files ?? [];
-  const written = writtenTexts(files);
+  return defectsGiven(compiler.errorsWith(writtenTexts(walk.files ?? [])), project, feature, walk);
+}
+
+/** The defects of each walk of one step, compiled together. */
+export function defectsOfEach(project: EditorProject, compiler: BatchCompiler, feature: ExploredFeature, walks: readonly Walk[]): PathDefects[] {
+  const errors = compiler.errorsOfEach(walks.map((walk) => writtenTexts(walk.files ?? [])));
+  return walks.map((walk, index) => defectsGiven(errors[index]!, project, feature, walk));
+}
+
+function defectsGiven(errors: readonly string[], project: EditorProject, feature: ExploredFeature, walk: Walk): PathDefects {
+  const written = writtenTexts(walk.files ?? []);
   const textOf = (file: string) => (file === feature.file ? feature.text : project.textOf(file));
   const edited = appliedEdit(walk.result?.edit, textOf);
   const editShowsOtherwise = [...new Set([...written.keys(), ...edited.keys()])].filter((file) => written.get(file) !== edited.get(file));
@@ -44,7 +54,7 @@ export function defectsOf(project: EditorProject, compiler: ProjectCompiler, fea
     editShowsOtherwise,
     stepRead: step === undefined ? 'missing' : step.status,
     ambiguous: steps.filter((candidate) => candidate.status === 'ambiguous').map((candidate) => candidate.text),
-    ...compileErrorsApart(compiler.errorsWith(written), cursorLineOf(walk.result?.reveal, written)),
+    ...compileErrorsApart(errors, cursorLineOf(walk.result?.reveal, written)),
   };
 }
 

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { EVERYDAY_STEPS } from './definition-paths-parts';
 import { PATHS_GAPS, ROUND_TRIP_GAPS, pathsKey, roundTripKey, showsOneOf } from './known-gaps';
 import type { Representative } from './round-trip-representatives';
 import { EXPLORED_PROJECTS } from './starts';
@@ -21,6 +22,12 @@ describe('the known gaps of the paths bench', () => {
 
     expect(Object.keys(PATHS_GAPS).filter((key) => !started.has(key))).toEqual([]);
   });
+});
+
+it('starts the everyday run from steps the bench has', () => {
+  const started = new Set(EXPLORED_PROJECTS.flatMap((explored) => explored.starts.map((start) => pathsKey(explored.name, start.step))));
+
+  expect(EVERYDAY_STEPS.filter((key) => !started.has(key))).toEqual([]);
 });
 
 describe('a path the bench finds unsound', () => {

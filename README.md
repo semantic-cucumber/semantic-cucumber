@@ -244,6 +244,10 @@ guards of the report's screens, which walk whole reports and take the longest, r
 end in `*.integration.test.ts` and use the built output or run Cucumber in a child process. The integration test command
 builds first.
 
+The editor's assistant that writes step definitions is walked through all its answers by `npm run test:paths`, in tests
+that end in `*.paths.test.ts`. They take minutes, so the commands above play only a sample of them: run them before a
+release, and after changing the assistant or the steps of `apps/demo-shop`.
+
 The integration tests that need a real database, broker or mock server are skipped by that command.
 `npm run test:services` plays them: with Docker started, it raises the containers, runs the tests, then removes the
 containers and their data.
