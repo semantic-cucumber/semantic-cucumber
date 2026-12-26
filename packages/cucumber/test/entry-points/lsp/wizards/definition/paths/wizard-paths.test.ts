@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { WizardStep } from '../../../../../../src/entry-points/lsp/protocol';
 import type { Walk, Wizard, WizardAnswers } from '../../../../../../src/entry-points/lsp/wizards/wizard-walk';
-import { DEFAULT_BOUNDS, explore } from './wizard-paths';
+import { DEFAULT_BOUNDS, explore, type WizardPath } from './wizard-paths';
 
 const choice = (id: string, options: readonly string[], pinned: readonly string[] = []): WizardStep => ({
   kind: 'choice',
@@ -61,6 +61,40 @@ describe('exploring the paths of an assistant', () => {
     const { paths } = explore(wizard, () => ['typed'], DEFAULT_BOUNDS, (path) => path.answers.some(([, value]) => value === 'b'));
 
     expect(paths.map((path) => path.answers)).toEqual([[['what', 'a']], [['what', 'b']]]);
+  });
+
+  describe('with a guide', () => {
+    // Closest to « b » then « y », which the walk tells by its preview, as the assistant does.
+    const previewing: Wizard = {
+      ...wizardOf(() => 'finished'),
+      walk: (answers) => {
+        const given = new Map(answers);
+        const preview = { title: '', file: '', code: answers.map(([, value]) => value).join('') };
+        if (!given.has('what')) return { trail: [], current: choice('what', ['a', 'b', 'c']) };
+        if (!given.has('which')) return { trail: [], current: choice('which', ['x', 'y']), preview };
+        return { ...finished, preview };
+      },
+    };
+    const guide = ({ preview }: Walk) => (preview === undefined ? undefined : [...preview.code].filter((letter, index) => letter !== 'by'[index]).length);
+    const codes = (paths: readonly WizardPath[]) => paths.map((path) => path.answers.map(([, value]) => value).join(''));
+
+    it('walks first the answers it says the closest', () => {
+      const { paths } = explore(previewing, () => [], DEFAULT_BOUNDS, (path) => codes([path])[0] === 'by', guide);
+
+      expect(codes(paths)).toEqual(['by']);
+    });
+
+    it('still walks every path when none is the one looked for', () => {
+      const { paths } = explore(previewing, () => [], DEFAULT_BOUNDS, () => false, guide);
+
+      expect(codes(paths).sort()).toEqual(['ax', 'ay', 'bx', 'by', 'cx', 'cy']);
+    });
+
+    it('keeps what the assistant throws as the end of its path', () => {
+      const wizard = wizardOf((given) => (given.has('what') ? 'throw' : choice('what', ['a'])));
+
+      expect(explore(wizard, () => [], DEFAULT_BOUNDS, () => false, guide).paths.map((path) => path.end.kind)).toEqual(['thrown']);
+    });
   });
 
   it('walks each option of a choice to its end', () => {

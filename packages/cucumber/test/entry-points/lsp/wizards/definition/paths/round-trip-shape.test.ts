@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { signatureDifferences, signatureOf } from './round-trip-shape';
+import { signatureDifferences, signatureDistance, signatureOf } from './round-trip-shape';
 
 const HAND_WRITTEN_STATE = `Given.Fact('{customer} has an order {orderId:string} that is {status:string}')
   .applyIn(ordersDb, async (db, { customer, orderId, status }) => {
@@ -69,5 +69,27 @@ describe('the choices a definition is made of, compared with the ones its author
     const received = "When.EventReceived('shipping announces it:', (incoming, docString) => incoming.deliver(orderDelivered, docString));";
 
     expect(signatureDifferences(signatureOf(received.replace('orderDelivered', 'orderShipped'))!, signatureOf(received)!, [])).toEqual(['event delivered: orderShipped ≠ expected orderDelivered']);
+  });
+});
+
+describe('how far a definition half written stands from the one expected', () => {
+  const expected = signatureOf("Then.Fact('the order {orderId:string} is refunded').updatedIn(ordersDb.tables.orders).requested(payments.refund);")!;
+  const distance = (code: string | undefined) => signatureDistance(code, expected, []);
+
+  it('is told by nothing while nothing is written, and is none once it is the one expected', () => {
+    expect(distance(undefined)).toBeUndefined();
+    expect(distance("Then.Fact('the order {id:string} is refunded').requested(payments.refund).updatedIn(ordersDb.tables.orders);")).toBe(0);
+  });
+
+  it('is shorter for a part still missing than for one the expected has not', () => {
+    const missing = distance("Then.Fact('the order {id:string} is refunded').updatedIn(ordersDb.tables.orders);")!;
+    const beyond = distance("Then.Fact('the order {id:string} is refunded').updatedIn(ordersDb.tables.orders).createdIn(ordersDb.tables.refunds);")!;
+
+    expect(missing).toBeGreaterThan(0);
+    expect(beyond).toBeGreaterThan(missing);
+  });
+
+  it('is the longest for a declaration of something else', () => {
+    expect(distance('export const refundsPage = Page.create({});')!).toBeGreaterThan(distance("Given.Fact('other').applyIn(cache);")!);
   });
 });
