@@ -70,7 +70,9 @@ async function embeddedPackagesOf(name: string): Promise<string[]> {
     logLevel: 'silent',
     plugins: [externalizedLikeTsup(manifestOf(folder), config)],
   });
-  return [...new Set(Object.keys(result.metafile.inputs).map(packageNameOf).filter((found): found is string => found !== undefined))].sort();
+  const bundled = Object.keys(result.metafile.inputs).map(packageNameOf).filter((found): found is string => found !== undefined);
+  // The parser of TypeScript is embedded as a file of its own, which no bundle imports.
+  return [...new Set([...bundled, ...(name === 'cucumber' ? ['typescript'] : [])])].sort();
 }
 
 function noticesOf(name: string): string {

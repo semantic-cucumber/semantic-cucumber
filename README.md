@@ -189,7 +189,7 @@ messages to the page.
 | | |
 |---|---|
 | Node.js | 22, 24, 26 |
-| TypeScript | 5.4 or later, through tsx, ts-node (CommonJS), Node's own type stripping, or compiled to JavaScript |
+| TypeScript | 5.4 or later, TypeScript 7 included, through tsx, ts-node (CommonJS), Node's own type stripping, or compiled to JavaScript |
 | Cucumber | 10 or later |
 | Modules | ES modules or CommonJS |
 | Package manager | npm, pnpm |

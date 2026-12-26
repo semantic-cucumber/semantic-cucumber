@@ -58,6 +58,23 @@ async function askedFactoryOfNewEvent(terminal: CliTerminal): Promise<void> {
   await terminal.waitFor('Which factory builds its message');
 }
 
+describe('generate use-case, in a project on TypeScript 7', () => {
+  // Its `typescript` exports a version and no parser: what `generate` writes with must be its own.
+  it('writes the use case and its import', async () => {
+    const project = ScratchProject.create('typescript-7', shop(), { typescript: { version: '7.1.2', main: 'version.cjs' } });
+    try {
+      project.write('node_modules/typescript/version.cjs', "module.exports = { version: '7.1.2' };\n");
+
+      const outcome = await semanticCucumber(project, 'generate', 'use-case', '--description', 'Cancel an order', '--route', 'DELETE /orders/{id}', '--access', 'authenticated', '--domain', 'ordering');
+
+      expect(outcome.exitCode, everythingPrinted(outcome)).toBe(0);
+      expect(project.read(ORDERING_FILE)).toContain('Cancel an order');
+    } finally {
+      project.remove();
+    }
+  }, SCENARIO_TIMEOUT_MS);
+});
+
 describe('generate use-case, in a terminal', () => {
   let project: ScratchProject | undefined;
   let terminal: CliTerminal | undefined;

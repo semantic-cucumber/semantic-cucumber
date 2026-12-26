@@ -1,5 +1,5 @@
 import type ts from 'typescript';
-import { loadedTypeScript, type TypeScript } from './typescript-of-the-project';
+import { loadedTypeScript, type TypeScript } from './loaded-typescript';
 
 export interface ImportedName {
   readonly importedName: string;

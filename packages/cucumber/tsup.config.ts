@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'tsup';
 import { rrwebBundleEsbuildPlugin } from '../replay/build/rrweb-bundle-text';
+import { EMBEDDED_TYPESCRIPT, embedTypeScript } from './build/embedded-typescript';
 import { reportClientBundleEsbuildPlugin } from './build/report-client-text';
 
 // Resolved from this file rather than from the working folder: the third-party notices test imports it from the root.
@@ -50,6 +51,7 @@ export default defineConfig({
   external: ['@cucumber/cucumber', '@semantic-cucumber/system'],
   // `@semantic-cucumber/replay` (a dev dependency, like sequence-format) is bundled with the rrweb text it embeds.
   esbuildPlugins: [rrwebBundleEsbuildPlugin, reportClientBundleEsbuildPlugin],
+  onSuccess: async () => embedTypeScript(PACKAGE_FOLDER),
   // yaml's Node build is CommonJS and requires `process`, which the ESM bundle cannot do: its ESM build is bundled.
   esbuildOptions(options) {
     options.alias = { ...options.alias, yaml: path.join(path.dirname(createRequire(import.meta.url).resolve('yaml/package.json')), 'browser/index.js') };
@@ -59,6 +61,7 @@ export default defineConfig({
   // The one server tells its version to the commands that look for it.
   define: {
     __SEMANTIC_CUCUMBER_VERSION__: JSON.stringify(VERSION),
+    __SEMANTIC_CUCUMBER_TYPESCRIPT__: JSON.stringify(EMBEDDED_TYPESCRIPT),
     // The system a release requires exactly: the run refuses another one, which pnpm installs on a warning.
     __SEMANTIC_CUCUMBER_SYSTEM_RANGE__: JSON.stringify(MANIFEST.peerDependencies?.['@semantic-cucumber/system'] ?? '*'),
     // A repository's pages are generated again when the build that rendered them changes.

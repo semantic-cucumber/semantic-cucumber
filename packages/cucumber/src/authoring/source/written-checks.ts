@@ -1,5 +1,5 @@
 import type ts from 'typescript';
-import { loadedTypeScript, type TypeScript } from './typescript-of-the-project';
+import { loadedTypeScript, type TypeScript } from './loaded-typescript';
 
 /** A check of a definition: the phrase of its definition, its verb, and the place it reads, each as written. */
 export interface WrittenCheck {
