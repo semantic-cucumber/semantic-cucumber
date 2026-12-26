@@ -125,14 +125,16 @@ function mapAttributes(
   return mapped;
 }
 
+// As HTML reads it: an address runs to the next space, its commas included (`w_100,h_100/a.png`, a data URL), and only
+// one that ends it, or that follows its descriptors, starts the next candidate.
+const SRCSET_CANDIDATE = /[\s,]*(\S*[^\s,])(?:,+(?=\s|$)|((?:\([^)]*\)|[^,(])*))/g;
+
 function mapSrcset(srcset: string, pageUrl: string, map: MapAssetUrl): string {
-  return srcset
-    .split(',')
-    .map((candidate) => {
-      const [url = '', ...descriptors] = candidate.trim().split(/\s+/);
+  return [...srcset.matchAll(SRCSET_CANDIDATE)]
+    .map(([, url = '', descriptors = '']) => {
       const absolute = resolve(url, pageUrl);
       const replacement = absolute === undefined ? undefined : map(absolute);
-      return [replacement ?? url, ...descriptors].join(' ');
+      return [replacement ?? url, ...descriptors.split(/\s+/).filter((descriptor) => descriptor !== '')].join(' ');
     })
     .join(', ');
 }
