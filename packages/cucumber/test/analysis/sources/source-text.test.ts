@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { blankEveryComment, callArguments, endOfCallChain, literalField } from '../../../src/analysis/sources/source-text';
+import { blankComments, blankEveryComment, callArguments, endOfCallChain, literalField } from '../../../src/analysis/sources/source-text';
 
 describe('the string literal a field holds', () => {
   it("keeps an apostrophe inside double quotes", () => {
@@ -22,6 +22,41 @@ describe('the string literal a field holds', () => {
   it('reads nothing when the field holds no literal', () => {
     expect(literalField('{ description: DESCRIPTION }', 'description')).toBeUndefined();
     expect(literalField('{ route: "GET /x" }', 'description')).toBeUndefined();
+  });
+});
+
+describe('a source read without its whole-line and block comments', () => {
+  const spacesFor = (comment: string) => comment.replace(/[^\n]/g, ' ');
+
+  it('blanks both, and leaves a trailing comment', () => {
+    const block = '/* c\nd */';
+    expect(blankComments(`a(); // b\n  // e\n${block} f();`)).toBe(`a(); // b\n  ${spacesFor('// e')}\n${spacesFor(block)} f();`);
+  });
+
+  it.each([
+    ['a single-quoted string', "'/orders/*'"],
+    ['a double-quoted string', '"/orders/*"'],
+    ['a template', '`/orders/*`'],
+    ['a template past a hole that holds one', '`${f(`a`)}/orders/*`'],
+    ['a regular expression', String.raw`/^\/orders[/*]'/`],
+    ['a trailing comment', "b); // don't serve /orders/*"],
+  ])('keeps the steps between %s that holds a slash and a star and the next comment', (_, written) => {
+    const comment = '/* later */';
+    const code = `route(${written});\nGiven('a cart', add);\n`;
+    expect(blankComments(`${code}${comment}\nb();`)).toBe(`${code}${spacesFor(comment)}\nb();`);
+  });
+
+  it('opens nothing with the slash and star of a whole-line comment', () => {
+    const line = '// serves /orders/*';
+    expect(blankComments(`${line}\nGiven('a cart', add); /* x */`)).toBe(`${spacesFor(line)}\nGiven('a cart', add); ${spacesFor('/* x */')}`);
+  });
+
+  it('blanks a comment past the apostrophe of a text no quote closes', () => {
+    expect(blankComments("<p>don't</p>\n/* it's */")).toBe(`<p>don't</p>\n${spacesFor("/* it's */")}`);
+  });
+
+  it('hides nothing behind a comment left open', () => {
+    expect(blankComments("/* a\nGiven('b', c);")).toBe("/* a\nGiven('b', c);");
   });
 });
 

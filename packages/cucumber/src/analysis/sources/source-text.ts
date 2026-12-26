@@ -1,16 +1,42 @@
-import { closingBracket, endOfString, endOfComment } from '../../support/text/source-tokens';
+import { closingBracket, endOfComment, endOfString, endOfTokenAt } from '../../support/text/source-tokens';
 export { blankTokens, blankCommentTokens, endOfRegularExpression } from '../../support/text/source-tokens';
 /**
  * Preserves lengths and line breaks, otherwise a commented-out declaration would count as live. Only whole-line and
- * block comments: a trailing `//` is left alone because an unescaped slash may belong to a regular expression.
+ * block comments: a trailing `//` is left as it is. Strings, templates, regular expressions and those trailing comments
+ * are passed over: the slash and star of `'/orders/*'` open no comment, which would hide the steps up to the next close.
  *
  * Reading actions depends on it too: an apostrophe in a comment (« l'effet ») is taken for an opening quote and brace
  * balancing drifts.
  */
 export function blankComments(content: string): string {
-  const blank = (match: string) => match.replace(/[^\n]/g, ' ');
+  const opening = /['"`/]/g;
+  let read = '';
+  let from = 0;
+  for (let found = opening.exec(content); found !== null; found = opening.exec(content)) {
+    const end = endOfPassedOver(content, found.index);
+    if (end === undefined) continue;
+    read += content.slice(from, found.index);
+    const passed = content.slice(found.index, end + 1);
+    const isBlanked = passed.startsWith('/*') || (passed.startsWith('//') && read.slice(read.lastIndexOf('\n') + 1).trim() === '');
+    read += isBlanked ? passed.replace(/[^\r\n]/g, ' ') : passed;
+    from = end + 1;
+    opening.lastIndex = from;
+  }
+  return read + content.slice(from);
+}
 
-  return content.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/^[ \t]*\/\/.*$/gm, blank);
+/** Where what opens at `index` ends; undefined for a division and for a block comment left open, which hides nothing. */
+function endOfPassedOver(content: string, index: number): number | undefined {
+  const character = content[index];
+  // A quote left open ends with its line: an apostrophe in the text of a JSX element opens no string.
+  if (character === "'" || character === '"') {
+    const literal = /(['"])(?:\\[\s\S]|(?!\1)[^\\\n])*/y;
+    literal.lastIndex = index;
+    const length = literal.exec(content)?.[0].length ?? 1;
+    return content[index + length] === character ? index + length : index + length - 1;
+  }
+  if (content.startsWith('/*', index) && !content.includes('*/', index + 2)) return undefined;
+  return endOfTokenAt(content, index);
 }
 
 const COMMENT_OR_WHAT_HIDES_ONE = /\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*|'(?:\\[\s\S]|[^'\\\n])*'?|"(?:\\[\s\S]|[^"\\\n])*"?|`(?:\\[\s\S]|[^`\\])*`?|\\[\s\S]/g;

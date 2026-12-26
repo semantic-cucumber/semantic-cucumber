@@ -31,7 +31,7 @@ function rewriteTokens(content: string, rewrite: (token: string, isComment: bool
   return kept;
 }
 
-function endOfTokenAt(text: string, index: number, codeBefore = text): number | undefined {
+export function endOfTokenAt(text: string, index: number, codeBefore = text): number | undefined {
   const char = text[index];
   if (char === "'" || char === '"') return endOfString(text, index);
   if (char === '`') return endOfTemplate(text, index);
