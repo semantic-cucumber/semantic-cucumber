@@ -21,6 +21,12 @@ describe('cellMatches — the type comes from the observed value', () => {
     expect(cellMatches('true', true)).toBe(true);
     expect(cellMatches('false', false)).toBe(true);
     expect(cellMatches('true', false)).toBe(false);
+    expect(cellMatches('false', true)).toBe(false);
+  });
+
+  it.each(['banana', '', 'flase', '0', 'TRUE'])('takes the cell "%s" for neither boolean', (cell) => {
+    expect(cellMatches(cell, false)).toBe(false);
+    expect(cellMatches(cell, true)).toBe(false);
   });
 
   it('compares a JSON column deeply, whatever the key order', () => {
