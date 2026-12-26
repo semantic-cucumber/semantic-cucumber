@@ -67,7 +67,8 @@ beforeAll(async () => {
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   port = (server.address() as AddressInfo).port;
   elsewhere = http.createServer((request, response) => {
-    elsewhereHits.push(request.url ?? '');
+    // `semantic-cucumber run`, played by a test beside this one, asks the ports after its own whether a report server stands there.
+    if (request.url !== '/__semantic-cucumber') elsewhereHits.push(request.url ?? '');
     response.writeHead(200, { 'content-type': 'image/png' }).end();
   });
   await new Promise<void>((resolve) => elsewhere.listen(0, '127.0.0.1', resolve));
