@@ -11,8 +11,8 @@ export interface WiremockAdminClient {
   putJson<T>(path: string, body: unknown): Promise<T>;
   /** Lets the library remove only its own dynamic mocks between scenarios, without reloading the baseline each time. */
   deleteJson<T>(path: string): Promise<T>;
-  /** Raw body for `PUT /__admin/files/<name>`, which a mapping's `bodyFileName` references: `putJson` would double-encode it. */
-  putText(path: string, body: string): Promise<void>;
+  /** Raw body, text or bytes, for `PUT /__admin/files/<name>`, which a mapping's `bodyFileName` references: `putJson` would double-encode it. */
+  putText(path: string, body: string | Uint8Array<ArrayBuffer>): Promise<void>;
 }
 
 export function fetchWiremockAdminClient(baseUrl: string): WiremockAdminClient {
@@ -41,6 +41,6 @@ export function fetchWiremockAdminClient(baseUrl: string): WiremockAdminClient {
     postJson: <T>(path: string, body: unknown) => write<T>('POST', path, body),
     putJson: <T>(path: string, body: unknown) => write<T>('PUT', path, body),
     deleteJson: <T>(path: string) => call<T>(path, { method: 'DELETE' }),
-    putText: (path: string, body: string) => call<void>(path, { method: 'PUT', body }),
+    putText: (path: string, body: string | Uint8Array<ArrayBuffer>) => call<void>(path, { method: 'PUT', body }),
   };
 }

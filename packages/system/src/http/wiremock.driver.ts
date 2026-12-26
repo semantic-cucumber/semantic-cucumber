@@ -14,7 +14,7 @@ import { JournalObservable } from '../core/journal';
  */
 export interface BaselineData {
   readonly mappings: readonly unknown[];
-  readonly files: readonly { readonly name: string; readonly content: string }[];
+  readonly files: readonly { readonly name: string; readonly content: string | Uint8Array<ArrayBuffer> }[];
 }
 
 /** Called when the baseline loads, not at import. */

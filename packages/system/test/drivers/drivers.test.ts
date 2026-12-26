@@ -114,6 +114,25 @@ describe('the Drivers factories', () => {
     ]);
   });
 
+  it('wiremock sends a body file byte for byte, as an image needs', async () => {
+    const image = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0xff, 0x00]);
+    let sent: unknown;
+    vi.stubGlobal('fetch', async (address: string, request: { body?: unknown }) => {
+      if (address.endsWith('/logo.png')) sent = request.body;
+      return new Response('');
+    });
+    const { folders, remove } = mockFolders();
+    writeFileSync(join(folders.files, 'logo.png'), image);
+
+    try {
+      await Drivers.wiremock('http://mocks:9090', { baseline: folders }).loadBaseline();
+    } finally {
+      remove();
+    }
+
+    expect(sent).toEqual(image);
+  });
+
   it('wiremock refuses a folder of mocks that does not exist, before it removes the mappings of the server', async () => {
     const calls: string[] = [];
     vi.stubGlobal('fetch', async (address: string) => {
