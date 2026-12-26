@@ -52,7 +52,7 @@ describe('the OpenTelemetry versions otel takes as peers', () => {
       '@opentelemetry/core': OTEL_VERSIONS.highest['@opentelemetry/core'],
     });
     expect(OTEL_VERSIONS.highest['@opentelemetry/api']).toMatch(new RegExp(`^>=${OTEL_VERSIONS.lowest['@opentelemetry/api'].replaceAll('.', '\\.')}\\b`));
-    expect(OTEL_VERSIONS.highest['@opentelemetry/core']).toBe(`^${OTEL_VERSIONS.lowest['@opentelemetry/core']}`);
+    expect(OTEL_VERSIONS.highest['@opentelemetry/core'].split(' || ')[0]).toBe(`^${OTEL_VERSIONS.lowest['@opentelemetry/core']}`);
   });
 });
 

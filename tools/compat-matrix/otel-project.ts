@@ -14,8 +14,9 @@ const SERVICE_ENTRY = 'service/server.js';
  */
 export const OTEL_VERSIONS = {
   lowest: { '@opentelemetry/api': '1.4.1', '@opentelemetry/core': '2.0.0', express: '^4', mysql2: '3.0.0' },
-  highest: { '@opentelemetry/api': '>=1.4.1 <1.10.0', '@opentelemetry/core': '^2.0.0', express: 'latest', mysql2: 'latest' },
-  // The service's own SDK, a few minors behind the library's: in 0.x, each side keeps its own copy.
+  highest: { '@opentelemetry/api': '>=1.4.1 <1.11.0', '@opentelemetry/core': '^2.0.0 || ^3.0.0', express: 'latest', mysql2: 'latest' },
+  // The service's own SDK, a few minors behind the library's: in 0.x, each side keeps its own copy. It is of OpenTelemetry
+  // 2, whose SDK takes no API past 1.9: the newest of that major, which `highest` no longer installs.
   alongside: {
     '@opentelemetry/api': '>=1.4.1 <1.10.0',
     '@opentelemetry/core': '^2.0.0',

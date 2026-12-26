@@ -160,7 +160,7 @@ describe('an otel cell', () => {
 
   it('installs the instrumentation from its archive, with OpenTelemetry at its floor or anywhere in its range', () => {
     expect(devDependencies({ otel: 'lowest' })).toMatchObject({ '@semantic-cucumber/otel': 'file:/packs/otel.tgz', '@opentelemetry/api': '1.4.1', '@opentelemetry/core': '2.0.0' });
-    expect(devDependencies({ otel: 'highest' })['@opentelemetry/api']).toBe('>=1.4.1 <1.10.0');
+    expect(devDependencies({ otel: 'highest' })['@opentelemetry/api']).toBe('>=1.4.1 <1.11.0');
     expect(devDependencies({})['@semantic-cucumber/otel']).toBeUndefined();
   });
 

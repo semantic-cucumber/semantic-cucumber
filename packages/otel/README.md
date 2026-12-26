@@ -21,9 +21,12 @@ allowBuilds:
 ```
 
 It takes `@opentelemetry/api` and `@opentelemetry/core` from your project, as peer dependencies
-(`api` from 1.4.1 to below 1.10, `core` 2.x): it adapts to the versions your service already uses
+(`api` from 1.4.1 to 1.10, `core` 2.x or 3.x): it adapts to the versions your service already uses
 instead of imposing its own, so installing it changes no production entry of your `package-lock.json`.
 Its own SDK packages stay in its subtree.
+
+Its SDK is OpenTelemetry's 2.x. Beside `api` 1.10, npm warns that it overrides a peer dependency (`ERESOLVE overriding peer
+dependency`): the install succeeds, and the service is traced all the same.
 
 A service that starts its own OpenTelemetry SDK cannot be traced by it yet: OpenTelemetry takes one SDK
 per process, and the service's own holds it. The instrumentation then starts nothing, says so in the
