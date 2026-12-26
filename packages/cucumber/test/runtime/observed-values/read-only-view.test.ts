@@ -148,3 +148,41 @@ describe('a view of an object whose field is computed when read', () => {
     expect(() => seen.body).toThrow('The body is no JSON.');
   });
 });
+
+describe('a failed assertion on a view, whose error cannot be written', () => {
+  const failureOnAView = (): assert.AssertionError => {
+    try {
+      assert.deepStrictEqual(viewOf(someOrders()), []);
+    } catch (error) {
+      return error as assert.AssertionError;
+    }
+    throw new Error('The assertion passed.');
+  };
+
+  it('is left as it is when the error is frozen', () => {
+    const failure = Object.freeze(failureOnAView());
+    const { message, stack } = failure;
+
+    expect(() => showDataInMessage(failure)).not.toThrow();
+    expect([failure.message, failure.stack]).toEqual([message, stack]);
+  });
+
+  it('is left as it is when its message alone is read-only', () => {
+    const failure = failureOnAView();
+    const { message, stack } = failure;
+    Object.defineProperty(failure, 'message', { value: message, writable: false });
+
+    expect(() => showDataInMessage(failure)).not.toThrow();
+    expect([failure.message, failure.stack]).toEqual([message, stack]);
+  });
+
+  it('shows the data in its message when its stack alone is read-only', () => {
+    const failure = failureOnAView();
+    const { stack } = failure;
+    Object.defineProperty(failure, 'stack', { value: stack, writable: false });
+
+    expect(() => showDataInMessage(failure)).not.toThrow();
+    expect(failure.message).toBe(new assert.AssertionError({ actual: someOrders(), expected: [], operator: 'deepStrictEqual' }).message);
+    expect(failure.stack).toBe(stack);
+  });
+});

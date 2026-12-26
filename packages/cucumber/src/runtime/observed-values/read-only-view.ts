@@ -71,6 +71,7 @@ export function showDataInMessage(failure: unknown): void {
   if (actual === failure.actual && expected === failure.expected) return;
   const written = failure.message;
   const { message } = new AssertionError({ actual, expected, operator: failure.operator });
-  failure.message = message;
-  failure.stack = failure.stack?.replace(written, () => message);
+  // An error may be frozen: assigning to it would throw, and hide the failure of the author's assertion.
+  if (!Reflect.set(failure, 'message', message)) return;
+  if (typeof failure.stack === 'string') Reflect.set(failure, 'stack', failure.stack.replace(written, () => message));
 }
