@@ -18,14 +18,18 @@ export function commentsOf(source: string): SourceComment[] {
 
 const WORD = /[\p{L}\p{N}_$]+/uy;
 const TAG_NAME = /[\p{L}_$][\p{L}\p{N}_$.:-]*/uy;
+const CLOSING_TAG = /<\/([\p{L}_$][\p{L}\p{N}_$.:-]*)?/gu;
 const BLANKS = /\s*/y;
 const KEYWORDS_BEFORE_AN_EXPRESSION = new Set(['return', 'typeof', 'case', 'do', 'else', 'in', 'of', 'new', 'delete', 'void', 'throw', 'instanceof', 'yield', 'await']);
+// After one of these, or a keyword a value follows but `do` and `else`, a brace opens an object; elsewhere it opens a block.
+const SIGNS_BEFORE_AN_OBJECT = '(,=:[&|?+-*/%^~<!';
 const KEYWORDS_BEFORE_A_CONDITION = new Set(['if', 'while', 'for', 'with']);
 
 class CommentReader {
   private readonly comments: SourceComment[] = [];
   // Tried once: an element read again within one that failed would otherwise be tried at each level.
   private readonly notElements = new Set<number>();
+  private lastClosingTags: ReadonlyMap<string, number> | undefined;
 
   constructor(private readonly text: string) {}
 
@@ -40,7 +44,8 @@ class CommentReader {
     // What tells a regular expression from a division, and an element from a comparison: whether a value may start here.
     let startsValue = true;
     let afterCondition = false;
-    let openBraces = 0;
+    let previous = '';
+    const isObject: boolean[] = [];
     const conditions: boolean[] = [];
     let index = from;
     while (index < text.length) {
@@ -60,14 +65,18 @@ class CommentReader {
         startsValue = !isProperty && KEYWORDS_BEFORE_AN_EXPRESSION.has(word);
         // `for await (…)`: the parenthesis still opens a condition.
         afterCondition = !isProperty && (KEYWORDS_BEFORE_A_CONDITION.has(word) || (word === 'await' && afterCondition));
+        previous = isProperty ? '' : word;
         index += word.length;
         continue;
       }
-      if (character === '}' && isHole && openBraces === 0) return index;
-      if (character === '{') openBraces += 1;
-      else if (character === '}') openBraces -= 1;
+      if (character === '}' && isHole && isObject.length === 0) return index;
+      if (character === '{') isObject.push(opensObject(previous));
       else if (character === '(') conditions.push(afterCondition);
-      const token = character === ')' ? { next: index + 1, startsValue: conditions.pop() ?? false } : this.tokenAt(index, startsValue);
+      let token = this.tokenAt(index, startsValue);
+      if (character === ')') token = { ...token, startsValue: conditions.pop() ?? false };
+      // `{} / 2` divides an object; what follows a block is a statement of its own.
+      else if (character === '}') token = { ...token, startsValue: isObject.pop() !== true };
+      previous = character === '>' && text[index - 1] === '=' ? '=>' : character;
       startsValue = token.startsValue;
       afterCondition = false;
       index = token.next;
@@ -86,7 +95,6 @@ class CommentReader {
     // `x! / 2` divides a value asserted non-null, `!/re/.test(s)` negates a test: a `!` changes nothing.
     if (character === '!') return { next: index + 1, startsValue };
     if (text.startsWith('...', index)) return { next: index + 3, startsValue: true };
-    if (character === '>') return { next: index + 1, startsValue: text[index - 1] === '=' };
     return { next: index + 1, startsValue: character !== '.' && character !== ']' };
   }
 
@@ -173,7 +181,8 @@ class CommentReader {
   private pastChildren(from: number, name: string): number | undefined {
     const { text } = this;
     // Most `<T>` that are no element are never closed: said at once, without reading the rest of the file as text.
-    if (!text.includes(`</${name}`, from)) return undefined;
+    this.lastClosingTags ??= new Map([...text.matchAll(CLOSING_TAG)].map((tag) => [tag[1] ?? '', tag.index]));
+    if ((this.lastClosingTags.get(name) ?? -1) < from) return undefined;
     let index = from;
     while (index < text.length) {
       if (text[index] === '{') index = this.readCode(index + 1, true) + 1;
@@ -189,6 +198,11 @@ class CommentReader {
     }
     return undefined;
   }
+}
+
+function opensObject(previous: string): boolean {
+  if (previous.length === 1 && SIGNS_BEFORE_AN_OBJECT.includes(previous)) return true;
+  return KEYWORDS_BEFORE_AN_EXPRESSION.has(previous) && previous !== 'do' && previous !== 'else';
 }
 
 /** Past a string; one left open ends with its line. */

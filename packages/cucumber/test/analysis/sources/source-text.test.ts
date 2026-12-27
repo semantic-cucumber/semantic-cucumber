@@ -61,6 +61,11 @@ describe('a source read without its whole-line and block comments', () => {
     ['past an element that closes itself', (comment: string) => `const x = <Foo a={x} />; ${comment}`],
     ['past a regular expression that follows a comment', (comment: string) => `const r = /* note */ /"/; ${comment}`],
     ['past a regular expression that follows a condition', (comment: string) => `if (ready(now)) /["]/.test(s); ${comment}`],
+    ['past a regular expression a value is compared to', (comment: string) => `const r = a > /"/.test(s); ${comment}`],
+    ['past a regular expression a value is shifted by', (comment: string) => `const r = a >> /"/.test(s); ${comment}`],
+    ['past an object divided', (comment: string) => `const ratio = {} / 2; ${comment}`],
+    ['past an object returned and divided', (comment: string) => `return { a: { b: 1 } } / 2; ${comment}`],
+    ['past a regular expression that follows a block', (comment: string) => `if (a) { b(); } /["]/.test(s); ${comment}`],
     ['past a division that follows a call', (comment: string) => `f(a) / 2; ${comment} g('/');`],
     ['past the type parameters of an arrow', (comment: string) => `const same = <T>(it: T) => it; ${comment}`],
   ])('blanks a comment %s', (_, around) => {
@@ -75,6 +80,12 @@ describe('a source read without its whole-line and block comments', () => {
 
   it('blanks a line comment that only a block comment precedes on its line', () => {
     expect(blankComments('/* a */ // b')).toBe(' '.repeat(12));
+  });
+
+  it('reads a source of many type parameters in a time that grows with its length', () => {
+    const start = performance.now();
+    blankComments('const id = <T>(it: T) => it;\n'.repeat(40_000));
+    expect(performance.now() - start).toBeLessThan(1500);
   });
 
   it('reads a source of many comments in a time that grows with its length', () => {
