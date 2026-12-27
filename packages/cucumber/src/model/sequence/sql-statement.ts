@@ -13,10 +13,21 @@ export function sqlVerb(attributes: SpanAttributes, spanName: string): string {
   return String(source).trimStart().split(/\s+/, 1)[0]?.toLowerCase() ?? '';
 }
 
+// As each engine quotes a name: `orders`, "orders", [orders], or bare.
+const NAME = String.raw`(?:\x60[^\x60]+\x60|"(?:[^"]|"")+"|\[[^\]]+\]|[\p{L}\p{N}_$#]+)`;
+const QUALIFIED_NAME = String.raw`${NAME}(?:\s*\.\s*${NAME})*`;
+const TARGET_TABLE = new RegExp(String.raw`\b(?:from|into|update|join)\s+(${QUALIFIED_NAME})`, 'iu');
+const INSERTED_COLUMNS = new RegExp(String.raw`\binsert\s+into\s+${QUALIFIED_NAME}\s*\(([^)]*)\)`, 'iu');
+
+/** A name as its table or its column bears it, out of its quotes; a qualified one keeps its dots. */
+function unquoted(name: string): string {
+  return (name.match(new RegExp(NAME, 'gu')) ?? []).map((part) => part.replace(/^[`"[]|[`"\]]$/g, '').replace(/""/g, '"')).join('.');
+}
+
 export function sqlTable(attributes: SpanAttributes): string | undefined {
-  const sql = String(attributes['db.query.text'] ?? '').toLowerCase();
   // A table qualified by its base (`audit.order_events`) keeps it: cut at the dot, two bases would read alike.
-  return /\b(?:from|into|update|join)\s+`?([a-z0-9_.]+)`?/.exec(sql)?.[1];
+  const table = TARGET_TABLE.exec(String(attributes['db.query.text'] ?? ''))?.[1];
+  return table === undefined ? undefined : unquoted(table).toLowerCase();
 }
 
 /**
@@ -36,11 +47,11 @@ export function insertedRows(
     return undefined;
   }
   if (!Array.isArray(values) || values.length === 0) return undefined;
-  const columnList = /insert\s+into\s+`?[a-z0-9_.]+`?\s*\(([^)]*)\)/i.exec(String(attributes['db.query.text'] ?? ''));
+  const columnList = INSERTED_COLUMNS.exec(String(attributes['db.query.text'] ?? ''));
   if (!columnList?.[1]) return undefined;
   const columns = columnList[1]
     .split(',')
-    .map((column) => column.trim().replace(/`/g, ''))
+    .map((column) => unquoted(column.trim()))
     .filter(Boolean);
   // A multiple of the column count is a batch insert; anything else cannot be zipped safely.
   if (columns.length === 0 || values.length % columns.length !== 0) return undefined;

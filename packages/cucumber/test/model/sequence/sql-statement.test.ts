@@ -16,6 +16,24 @@ describe('reading an SQL statement', () => {
     expect(sqlTable({})).toBeUndefined();
   });
 
+  it.each([
+    ['INSERT INTO "orders" ("id") VALUES ($1)', 'orders'],
+    ['INSERT INTO "public"."order_events" ("id") VALUES ($1)', 'public.order_events'],
+    ['update "Orders" set "status" = $1', 'orders'],
+    ['SELECT * FROM [dbo].[orders]', 'dbo.orders'],
+    ['DELETE FROM `shop`.`orders`', 'shop.orders'],
+    ['DELETE FROM "order-lines"', 'order-lines'],
+    ['select * from (select id from "orders") t', 'orders'],
+  ])('finds the table however its engine quotes it: %s', (statement, table) => {
+    expect(sqlTable({ 'db.query.text': statement })).toBe(table);
+  });
+
+  it('rebuilds the rows of an INSERT whose names are in double quotes', () => {
+    const attributes = { 'db.query.text': 'INSERT INTO "public"."orders" ("id", "status") VALUES ($1, $2)', 'db.query.parameters': '[1,"paid"]' };
+
+    expect(insertedRows(attributes, 'INSERT')).toEqual([{ id: 1, status: 'paid' }]);
+  });
+
   it('rebuilds the rows an INSERT wrote from the bound values', () => {
     const rows = insertedRows(
       { 'db.query.text': 'INSERT INTO `t` (`a`, b) VALUES (?, ?), (?, ?)', 'db.query.parameters': '[1,"x",2,"y"]' },
