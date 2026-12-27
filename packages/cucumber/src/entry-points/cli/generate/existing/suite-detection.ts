@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { TYPE_ARGUMENTS } from '../../../../analysis/sources/source-text';
 import { directoryEntries, type DirectoryEntry } from '../../../../support/directory-entries';
 import { readSuiteVariables, type SuiteVariable } from './connections';
 import { configurationFileOf } from './cucumber-configuration';
@@ -120,11 +121,13 @@ function shellScriptsIn(command: string): string[] {
   );
 }
 
+const STEP_DEFINITION = new RegExp(String.raw`\b(?:Given|When|Then)${TYPE_ARGUMENTS}\s*\(`);
+
 /** The folder holding the most step definitions — `Given(`/`When(`/`Then(` calls. */
 function stepsFolder(testsRoot: string, sources: readonly string[]): string | undefined {
   const counts = new Map<string, number>();
   for (const file of sources) {
-    if (!/\b(Given|When|Then)\s*\(/.test(fs.readFileSync(file, 'utf8'))) continue;
+    if (!STEP_DEFINITION.test(fs.readFileSync(file, 'utf8'))) continue;
     const folder = path.relative(testsRoot, path.dirname(file)).split(path.sep)[0] ?? '.';
     counts.set(folder, (counts.get(folder) ?? 0) + 1);
   }

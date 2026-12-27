@@ -32,6 +32,16 @@ Then('it is gone', () => {});
     expect(found.map((d) => d.source)).toEqual(['an order exists', 'the user deletes it', 'it is gone']);
   });
 
+  it.each([
+    ['a name', 'Given<MyWorld>'],
+    ['several, over lines', 'Given<\n  MyWorld,\n  string\n>'],
+    ['nested ones and an arrow', 'Given<World<Map<string, () => void>>>'],
+  ])('reads a step written with type arguments: %s', (_, opening) => {
+    const found = readSteps(`${opening}('an order exists', function () {});\nThen('it is gone', () => {});\n`);
+
+    expect(found.map((d) => d.source)).toEqual(['an order exists', 'it is gone']);
+  });
+
   it('reads a Given.BrowserIs as a semantic set-up that observes no system, whether its conditions are written or computed', () => {
     const found = readSteps(`
 Given.BrowserIs('the browser is offline', { online: false });

@@ -1,5 +1,5 @@
 import { balanced, IDENT, QUALIFIED_IDENT } from './actions';
-import { blankComments, lineAt } from '../sources/source-text';
+import { blankComments, lineAt, TYPE_ARGUMENTS } from '../sources/source-text';
 import { PAGE_SPELLING } from '../../vocabulary/page-spelling';
 
 export interface DeclarationSite {
@@ -22,7 +22,7 @@ export interface DeclarationSites {
   readonly events: readonly DeclarationSite[];
 }
 
-const USE_CASE = /(?:const|let|var)\s+([\p{L}_$][\p{L}\p{N}_$]*)\s*=\s*UseCases\.create\s*\(/gu;
+const USE_CASE = new RegExp(String.raw`(?:const|let|var)\s+([\p{L}_$][\p{L}\p{N}_$]*)\s*=\s*UseCases\.create${TYPE_ARGUMENTS}\s*\(`, 'gu');
 const PAGE = new RegExp(String.raw`(?:const|let|var)\s+([\p{L}_$][\p{L}\p{N}_$]*)\s*=\s*${PAGE_SPELLING}(?:page|layout)\s*\(`, 'gu');
 const EVENT = /(?:const|let|var)\s+([\p{L}_$][\p{L}\p{N}_$]*)\s*=\s*Messages\.create\b/gu;
 const CLASS = /\bclass\s+([\p{L}_$][\p{L}\p{N}_$]*)\s+extends\b/gu;

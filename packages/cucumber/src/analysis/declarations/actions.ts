@@ -15,7 +15,7 @@ export const QUALIFIED_IDENT = String.raw`${IDENT}(?:\.${IDENT})?`;
 
 import { readConstantValues, splitTopLevel } from '../sources/constant-values';
 import type { ProjectSources } from '../sources/project-sources';
-import { blankComments, blankCommentsAndStrings, blankEveryComment, callArguments, lineAt, literalField, literalOf, objectEntries } from '../sources/source-text';
+import { blankComments, blankCommentsAndStrings, blankEveryComment, callArguments, lineAt, literalField, literalOf, objectEntries, TYPE_ARGUMENTS } from '../sources/source-text';
 import { HTTP_ACCESSES, type HttpAccess } from '../../vocabulary/outcome-kind';
 
 export interface HttpRoute {
@@ -93,7 +93,7 @@ export interface AccessProblem {
  */
 export function readActions(source: string, folderDomain?: string, file?: string, sources?: ProjectSources): ActionDeclaration[] {
   const content = blankComments(source);
-  const calls = new RegExp(String.raw`(?:const|let|var)\s+(${IDENT})\s*=\s*UseCases\.create\s*\(\s*\{`, 'gu');
+  const calls = new RegExp(String.raw`(?:const|let|var)\s+(${IDENT})\s*=\s*UseCases\.create${TYPE_ARGUMENTS}\s*\(\s*\{`, 'gu');
   const found: ActionDeclaration[] = [];
 
   let call: RegExpExecArray | null;

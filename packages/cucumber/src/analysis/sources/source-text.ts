@@ -125,6 +125,16 @@ function afterBlanks(text: string, from: number): number {
   }
 }
 
+// `=>` reads one way only, as an arrow: read as an equals sign and a close too, a long text would be tried in every way.
+const WITHIN_TYPE_ARGUMENTS = String.raw`=>|=(?!>)|[^<>=]`;
+const nestedOnce = (inside: string): string => String.raw`(?:${WITHIN_TYPE_ARGUMENTS}|<${inside}>)*`;
+
+/**
+ * The type arguments a call may be written with, `Given<MyWorld>(…)` or `UseCases.create<{ sku: string }, Order>(…)`,
+ * for the pattern that looks for the call: none, or those it holds up to three levels deep. The `>` of an arrow closes none.
+ */
+export const TYPE_ARGUMENTS = String.raw`(?:\s*<${nestedOnce(nestedOnce(nestedOnce(`(?:${WITHIN_TYPE_ARGUMENTS})*`)))}>)?`;
+
 /** The 1-based line of an offset in a text. */
 export function lineAt(content: string, offset: number): number {
   let line = 1;

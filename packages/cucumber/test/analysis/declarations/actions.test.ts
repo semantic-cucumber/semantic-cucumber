@@ -4,6 +4,8 @@ import {
   domainOfPath,
   readActions,
 } from '../../../src/analysis/declarations/actions';
+import { readDeclarationSites } from '../../../src/analysis/declarations/declaration-sites';
+import { readEvents } from '../../../src/analysis/declarations/events';
 import { execParametersOf } from '../../../src/analysis/declarations/exec-parameters';
 import { readActorProperties } from '../../../src/analysis/declarations/actor-properties';
 
@@ -63,6 +65,29 @@ const openSession = UseCases.create({
         access: 'authenticated',
       },
     ]);
+  });
+
+  it.each([
+    ['its result alone', '<Order>'],
+    ['its result and its input, over lines', '<\n  Order,\n  { sku: string; quantity?: number }\n>'],
+    ['nested types and an arrow', '<Map<string, Array<Order>>, { onSold: () => void }>'],
+  ])('reads a use case whose call types %s', (_, types) => {
+    const source = `export const buy = UseCases.create${types}({
+  description: 'Buy a product',
+  http: { route: { method: 'POST', path: '/orders' }, access: 'authenticated', exec: (http, { sku }: { sku: string }) => http.post('/orders', { sku }) },
+});
+`;
+
+    expect(readActions(source)).toMatchObject([{ name: 'buy', description: 'Buy a product', routes: [{ method: 'POST', path: '/orders' }] }]);
+    expect(execParametersOf(source, 'buy')?.own).toEqual({ taken: true, required: ['sku'] });
+    expect(readDeclarationSites('use-cases.ts', source).useCases).toEqual([{ name: 'buy', file: 'use-cases.ts', line: 0 }]);
+  });
+
+  it('gives an event declared in a use case whose call is typed the name of that use case', () => {
+    const source = `const settle = UseCases.create<void, Paid>({ description: 'Settle', message: Messages.create({ topic: 'paid', name: 'order.paid' }) });`;
+
+    expect(readActions(source)).toMatchObject([{ name: 'settle', message: 'settle' }]);
+    expect(readEvents(source).map((event) => event.name)).toEqual(['settle']);
   });
 
   it("keeps two descriptions apart that share their words up to an apostrophe", () => {
