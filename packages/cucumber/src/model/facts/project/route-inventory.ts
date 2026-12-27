@@ -60,6 +60,8 @@ export function declaredRoutesOf(projectPath: string): readonly HttpRoute[] | un
 interface ServedRoutes {
   readonly url: string;
   readonly document: string;
+  /** Where the document was read once the redirections were followed, when it is not at `url`. */
+  readonly documentUrl?: string;
 }
 
 export type ServedRoutesOutcome =
@@ -84,8 +86,9 @@ export async function fetchServedRoutes(cwd: string, option?: string, timeoutMil
     const parsed = openApiDocumentIn(document, url);
     if (parsed === undefined) return failed('not an OpenAPI document');
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify({ url, document } satisfies ServedRoutes));
-    return { status: 'read', url, routes: readOpenApiRoutes(parsed).length };
+    const documentUrl = response.url === '' ? url : response.url;
+    fs.writeFileSync(file, JSON.stringify({ url, document, ...(documentUrl === url ? {} : { documentUrl }) } satisfies ServedRoutes));
+    return { status: 'read', url, routes: readOpenApiRoutes(parsed, { url: documentUrl }).length };
   } catch (error) {
     return failed(reasonOf(error));
   }
@@ -175,7 +178,7 @@ function readingOf(source: string): SourceReading | undefined {
   if (!fs.existsSync(source)) return undefined;
   if (isServedRoutesFile(source)) {
     const served = parsedJson(fs.readFileSync(source, 'utf8'), source) as ServedRoutes;
-    return { format: 'OpenAPI', routes: readOpenApiRoutes(openApiDocumentIn(served.document, served.url)), origin: served.url };
+    return { format: 'OpenAPI', routes: readOpenApiRoutes(openApiDocumentIn(served.document, served.url), { url: served.documentUrl ?? served.url }), origin: served.url };
   }
   const content = fs.readFileSync(source, 'utf8');
   const document = openApiDocumentIn(content, source);

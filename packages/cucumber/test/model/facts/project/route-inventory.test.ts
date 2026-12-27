@@ -201,6 +201,19 @@ describe('the route inventory', () => {
       expect(httpRoutesFrom(routesSourceOf(project, root))?.routes).toEqual([{ method: 'GET', path: '/orders' }]);
     });
 
+    it('reads a relative server from where the document was found, redirections followed', async () => {
+      const server = http.createServer((request, response) =>
+        request.url === '/docs' ? response.writeHead(302, { location: '/api/openapi.yaml' }).end() : response.end(`servers:\n  - url: ./v1\n${document}`),
+      );
+      await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+      const { project, root } = projectDeclaring(`http://127.0.0.1:${(server.address() as AddressInfo).port}/docs`);
+
+      await fetchServedRoutes(project);
+      await new Promise((resolve) => server.close(resolve));
+
+      expect(httpRoutesFrom(routesSourceOf(project, root))?.routes).toEqual([{ method: 'GET', path: '/api/v1/orders' }]);
+    });
+
     it('names the URL as the source of the routes', async () => {
       const application = await serving(200, document);
       const { project, root } = projectDeclaring(application.url);

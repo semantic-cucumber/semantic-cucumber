@@ -83,26 +83,31 @@ export function readTsoaRoutes(source: string): HttpRoute[] {
   return dedupe(routes);
 }
 
+export interface OpenApiReading {
+  /** Where the document was served: what a relative server is relative to. Without it, the root. */
+  readonly url?: string;
+}
+
 /**
  * Full path = base + path; the base is the path of the first `servers[].url` in OpenAPI 3 — the operation's, else its
  * path's, else the document's —, `basePath` in Swagger 2. Tolerates a partial document.
  */
-export function readOpenApiRoutes(spec: unknown): HttpRoute[] {
+export function readOpenApiRoutes(spec: unknown, { url }: OpenApiReading = {}): HttpRoute[] {
   if (spec === null || typeof spec !== 'object') return [];
   const doc = spec as Record<string, unknown>;
   const paths = doc['paths'];
   if (paths === null || typeof paths !== 'object') return [];
 
-  const documentBase = serverPath(doc) ?? swaggerBase(doc);
+  const documentBase = serverPath(doc, url) ?? swaggerBase(doc);
   const routes: HttpRoute[] = [];
   for (const [path, item] of Object.entries(paths as Record<string, unknown>)) {
     if (item === null || typeof item !== 'object') continue;
-    const pathBase = serverPath(item) ?? documentBase;
+    const pathBase = serverPath(item, url) ?? documentBase;
     for (const method of HTTP_METHODS) {
       const op = (item as Record<string, unknown>)[method];
       if (op === undefined) continue;
       const tag = firstTag(op);
-      routes.push({ method: method.toUpperCase(), path: join(serverPath(op) ?? pathBase, path), ...(tag === undefined ? {} : { tag }) });
+      routes.push({ method: method.toUpperCase(), path: join(serverPath(op, url) ?? pathBase, path), ...(tag === undefined ? {} : { tag }) });
     }
   }
   return dedupe(routes);
@@ -115,14 +120,28 @@ function firstTag(op: unknown): string | undefined {
 }
 
 /** The path the first server of a document, a path or an operation serves under; undefined when it names none. */
-function serverPath(described: unknown): string | undefined {
+function serverPath(described: unknown, documentUrl: string | undefined): string | undefined {
   const servers = (described as { readonly servers?: unknown } | null)?.servers;
   const server = Array.isArray(servers) ? (servers[0] as { readonly url?: unknown; readonly variables?: unknown } | null | undefined) : undefined;
   if (typeof server?.url !== 'string') return undefined;
-  const path = withDefaults(server.url, server.variables)
-    .replace(/^(?:[a-z][a-z\d+.-]*:)?\/\/[^/?#]*/i, '')
-    .replace(/[?#].*$/, '');
-  const served = path.split('/').filter((segment) => segment !== '' && segment !== '.');
+  const written = withDefaults(server.url, server.variables);
+  const path = pathOfUrl(written);
+  const isRelative = written !== '' && path === written.replace(/[?#].*$/, '') && !path.startsWith('/');
+  const folder = isRelative && documentUrl !== undefined ? pathOfUrl(documentUrl).replace(/[^/]*$/, '') : '';
+  return withoutDotSegments(`${folder}/${path}`);
+}
+
+// Not through `URL`, which would encode the braces of a parameter.
+function pathOfUrl(url: string): string {
+  return url.replace(/[?#].*$/, '').replace(/^(?:[a-z][a-z\d+.-]*:)?\/\/[^/]*/i, '');
+}
+
+function withoutDotSegments(path: string): string {
+  const served: string[] = [];
+  for (const segment of path.split('/')) {
+    if (segment === '..') served.pop();
+    else if (segment !== '' && segment !== '.') served.push(segment);
+  }
   return served.map((segment) => `/${segment}`).join('');
 }
 

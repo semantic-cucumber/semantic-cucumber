@@ -47,6 +47,24 @@ describe('readOpenApiRoutes', () => {
     expect(readOpenApiRoutes({ servers: [server], paths: { '/orders': { get: {} } } })).toEqual([{ method: 'GET', path }]);
   });
 
+  it.each([
+    ['./v1', '/docs/v1/orders'],
+    ['v1', '/docs/v1/orders'],
+    ['../v1', '/v1/orders'],
+    ['/v1', '/v1/orders'],
+    ['https://eu.example.com/v1', '/v1/orders'],
+  ])('reads the server %s from where the document was served', (server, path) => {
+    const spec = { servers: [{ url: server }], paths: { '/orders': { get: {} } } };
+
+    expect(readOpenApiRoutes(spec, { url: 'https://api.example.com/docs/openapi.json?v=2' })).toEqual([{ method: 'GET', path }]);
+  });
+
+  it('goes up the parent segments of a server', () => {
+    const spec = { servers: [{ url: 'https://api.example.com/v1/../v2/./' }], paths: { '/orders': { get: {} } } };
+
+    expect(readOpenApiRoutes(spec)).toEqual([{ method: 'GET', path: '/v2/orders' }]);
+  });
+
   it("prefers an operation's server to its path's, and its path's to the document's", () => {
     const spec = {
       servers: [{ url: 'https://api.example.com/v1' }],
