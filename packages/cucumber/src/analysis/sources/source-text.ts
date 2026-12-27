@@ -1,5 +1,7 @@
-import { closingBracket, endOfComment, endOfString, endOfTokenAt } from '../../support/text/source-tokens';
+import { closingBracket, endOfComment, endOfString } from '../../support/text/source-tokens';
+import { commentsOf } from './comments-of-source';
 export { blankTokens, blankCommentTokens, endOfRegularExpression } from '../../support/text/source-tokens';
+
 /**
  * Preserves lengths and line breaks, otherwise a commented-out declaration would count as live. Only whole-line and
  * block comments: a trailing `//` is left as it is. Strings, templates, regular expressions and those trailing comments
@@ -9,34 +11,22 @@ export { blankTokens, blankCommentTokens, endOfRegularExpression } from '../../s
  * balancing drifts.
  */
 export function blankComments(content: string): string {
-  const opening = /['"`/]/g;
-  let read = '';
+  const read: string[] = [];
   let from = 0;
-  for (let found = opening.exec(content); found !== null; found = opening.exec(content)) {
-    const end = endOfPassedOver(content, found.index);
-    if (end === undefined) continue;
-    read += content.slice(from, found.index);
-    const passed = content.slice(found.index, end + 1);
-    const isBlanked = passed.startsWith('/*') || (passed.startsWith('//') && read.slice(read.lastIndexOf('\n') + 1).trim() === '');
-    read += isBlanked ? passed.replace(/[^\r\n]/g, ' ') : passed;
-    from = end + 1;
-    opening.lastIndex = from;
+  let isCodeOnLine = false;
+  const keep = (text: string) => {
+    const lineStart = text.lastIndexOf('\n') + 1;
+    isCodeOnLine = (lineStart === 0 && isCodeOnLine) || text.slice(lineStart).trim() !== '';
+    read.push(text);
+  };
+  for (const { kind, start, end } of commentsOf(content)) {
+    keep(content.slice(from, start));
+    const comment = content.slice(start, end);
+    keep(kind === 'line' && isCodeOnLine ? comment : comment.replace(/[^\r\n]/g, ' '));
+    from = end;
   }
-  return read + content.slice(from);
-}
-
-/** Where what opens at `index` ends; undefined for a division and for a block comment left open, which hides nothing. */
-function endOfPassedOver(content: string, index: number): number | undefined {
-  const character = content[index];
-  // A quote left open ends with its line: an apostrophe in the text of a JSX element opens no string.
-  if (character === "'" || character === '"') {
-    const literal = /(['"])(?:\\[\s\S]|(?!\1)[^\\\n])*/y;
-    literal.lastIndex = index;
-    const length = literal.exec(content)?.[0].length ?? 1;
-    return content[index + length] === character ? index + length : index + length - 1;
-  }
-  if (content.startsWith('/*', index) && !content.includes('*/', index + 2)) return undefined;
-  return endOfTokenAt(content, index);
+  read.push(content.slice(from));
+  return read.join('');
 }
 
 const COMMENT_OR_WHAT_HIDES_ONE = /\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*|'(?:\\[\s\S]|[^'\\\n])*'?|"(?:\\[\s\S]|[^"\\\n])*"?|`(?:\\[\s\S]|[^`\\])*`?|\\[\s\S]/g;

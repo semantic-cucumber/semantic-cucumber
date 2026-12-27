@@ -31,7 +31,7 @@ function rewriteTokens(content: string, rewrite: (token: string, isComment: bool
   return kept;
 }
 
-export function endOfTokenAt(text: string, index: number, codeBefore = text): number | undefined {
+function endOfTokenAt(text: string, index: number, codeBefore = text): number | undefined {
   const char = text[index];
   if (char === "'" || char === '"') return endOfString(text, index);
   if (char === '`') return endOfTemplate(text, index);
@@ -61,6 +61,11 @@ const KEYWORDS_BEFORE_AN_EXPRESSION = /(?:^|[^\w$.#])(?:return|typeof|case|do|el
  */
 export function endOfRegularExpression(text: string, opening: number, codeBefore = text): number | undefined {
   if (text[opening] !== '/' || '/*'.includes(text[opening + 1] ?? '') || !opensAnExpression(codeBefore, opening)) return undefined;
+  return closingSlashOf(text, opening);
+}
+
+/** Where the regular expression opened by the slash at `opening` closes, its flags left out; undefined when its line ends first. */
+export function closingSlashOf(text: string, opening: number): number | undefined {
   let inClass = false;
   for (let index = opening + 1; index < text.length; index += 1) {
     const character = text[index];

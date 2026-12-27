@@ -55,6 +55,34 @@ describe('a source read without its whole-line and block comments', () => {
     expect(blankComments("<p>don't</p>\n/* it's */")).toBe(`<p>don't</p>\n${spacesFor("/* it's */")}`);
   });
 
+  it.each([
+    ['in the hole of a template', (comment: string) => `f(\`a \${${comment} 1} /* text */\`);`],
+    ['past an apostrophe in the text of an element', (comment: string) => `const x = <p>don't {${comment}}</p>;`],
+    ['past an element that closes itself', (comment: string) => `const x = <Foo a={x} />; ${comment}`],
+    ['past a regular expression that follows a comment', (comment: string) => `const r = /* note */ /"/; ${comment}`],
+    ['past a regular expression that follows a condition', (comment: string) => `if (ready(now)) /["]/.test(s); ${comment}`],
+    ['past a division that follows a call', (comment: string) => `f(a) / 2; ${comment} g('/');`],
+    ['past the type parameters of an arrow', (comment: string) => `const same = <T>(it: T) => it; ${comment}`],
+  ])('blanks a comment %s', (_, around) => {
+    const comment = "/* Given('ghost', cb); */";
+    expect(blankComments(around(comment)).replace('/* note */', spacesFor('/* note */'))).toBe(around(spacesFor(comment)).replace('/* note */', spacesFor('/* note */')));
+  });
+
+  it('keeps the text of an element that reads as a comment', () => {
+    const source = `const x = <a href='//shop.test'>see // here and /* there */</a>;`;
+    expect(blankComments(source)).toBe(source);
+  });
+
+  it('blanks a line comment that only a block comment precedes on its line', () => {
+    expect(blankComments('/* a */ // b')).toBe(' '.repeat(12));
+  });
+
+  it('reads a source of many comments in a time that grows with its length', () => {
+    const start = performance.now();
+    blankComments('a();\n// b\n'.repeat(55_000));
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
   it('hides nothing behind a comment left open', () => {
     expect(blankComments("/* a\nGiven('b', c);")).toBe("/* a\nGiven('b', c);");
   });
