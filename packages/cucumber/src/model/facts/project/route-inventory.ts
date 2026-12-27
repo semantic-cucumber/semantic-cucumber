@@ -9,6 +9,7 @@ import { projectRootOf } from '../../../support/project-root';
 import type { HttpRoute } from '../../../analysis/declarations/actions';
 import { withOpenApiTags } from './domain-tags';
 import { readOpenApiRoutes, readTsoaRoutes } from '../../judgements/project/coverage/http-coverage';
+import type { ReferencedDocuments } from './openapi-references';
 import type { HttpRoutesInput } from '../../judgements/project/route-reading';
 
 /**
@@ -188,7 +189,23 @@ function readingOf(source: string): SourceReading | undefined {
   }
   const content = fs.readFileSync(source, 'utf8');
   const document = openApiDocumentIn(content, source);
-  return document === undefined ? { format: 'tsoa', routes: readTsoaRoutes(content) } : { format: 'OpenAPI', routes: readOpenApiRoutes(document) };
+  return document === undefined ? { format: 'tsoa', routes: readTsoaRoutes(content) } : { format: 'OpenAPI', routes: readOpenApiRoutes(document, undefined, filesReferencedFrom(source)) };
+}
+
+/** An OpenAPI document may keep its paths in files beside it, `$ref: ./paths/orders.yaml`; a file that does not read gives none. */
+function filesReferencedFrom(source: string): ReferencedDocuments {
+  return {
+    location: path.resolve(source),
+    open: (reference, from) => {
+      if (/^(?:[a-z][a-z\d+.-]+:)?\/\//i.test(reference)) return undefined;
+      const location = path.resolve(path.dirname(from), reference);
+      try {
+        return { content: parseYaml(fs.readFileSync(location, 'utf8')) as unknown, location };
+      } catch {
+        return undefined;
+      }
+    },
+  };
 }
 
 function isServedRoutesFile(source: string): boolean {

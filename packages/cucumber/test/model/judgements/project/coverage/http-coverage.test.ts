@@ -91,6 +91,27 @@ describe('readOpenApiRoutes', () => {
     expect(routeOfCall({ method: 'GET', path: '/v1/orders/o-1' }, routes)?.path).toBe('/v1/orders/{id}');
   });
 
+  it('follows a path written as a reference, with what is written beside it', () => {
+    const spec = {
+      paths: {
+        '/orders': { $ref: '#/components/pathItems/Orders' },
+        '/v2/orders': { $ref: '#/paths/~1orders', delete: {} },
+        '/loop': { $ref: '#/paths/~1loop' },
+        '/nowhere': { $ref: '#/components/pathItems/Gone' },
+        '/elsewhere': { $ref: './elsewhere.yaml' },
+      },
+      components: { pathItems: { Orders: { get: { tags: ['order'] }, post: {} } } },
+    };
+
+    expect(readOpenApiRoutes(spec)).toEqual([
+      { method: 'GET', path: '/orders', tag: 'order' },
+      { method: 'POST', path: '/orders' },
+      { method: 'GET', path: '/v2/orders', tag: 'order' },
+      { method: 'POST', path: '/v2/orders' },
+      { method: 'DELETE', path: '/v2/orders' },
+    ]);
+  });
+
   it('prefixes with basePath in Swagger 2', () => {
     const spec = { basePath: '/v1', paths: { '/orders': { get: {} } } };
 

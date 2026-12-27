@@ -1,3 +1,4 @@
+import { referencedContent, type LocatedDocument, type ReferencedDocuments } from '../../../facts/project/openapi-references';
 import type { HttpRoute } from '../../../../analysis/declarations/actions';
 import { percentOf } from './percent';
 import { unknownDomainTagKeys, type UnknownDomainTagKey } from './domain-tag-keys';
@@ -86,21 +87,24 @@ export function readTsoaRoutes(source: string): HttpRoute[] {
 /**
  * Full path = base + path; the base is the path of the first `servers[].url` in OpenAPI 3 — the operation's, else its
  * path's, else the document's —, `basePath` in Swagger 2. A relative server is relative to `documentUrl`, where the
- * document was served, else to the root. Tolerates a partial document.
+ * document was served, else to the root. A path written as a `$ref` is read where it is, in another file when
+ * `documents` can open it. Tolerates a partial document.
  */
-export function readOpenApiRoutes(spec: unknown, documentUrl?: string): HttpRoute[] {
+export function readOpenApiRoutes(spec: unknown, documentUrl?: string, documents?: ReferencedDocuments): HttpRoute[] {
   if (spec === null || typeof spec !== 'object') return [];
   const doc = spec as Record<string, unknown>;
-  const paths = doc['paths'];
-  if (paths === null || typeof paths !== 'object') return [];
+  const whole: LocatedDocument = { content: doc, location: documents?.location ?? '' };
+  const paths = referencedContent(doc['paths'], whole, documents);
+  if (paths === undefined) return [];
 
   const documentBase = serverPath(doc, documentUrl) ?? swaggerBase(doc);
   const routes: HttpRoute[] = [];
-  for (const [path, item] of Object.entries(paths as Record<string, unknown>)) {
-    if (item === null || typeof item !== 'object') continue;
+  for (const [path, written] of Object.entries(paths.content)) {
+    const item = referencedContent(written, paths.document, documents)?.content;
+    if (item === undefined) continue;
     const pathBase = serverPath(item, documentUrl) ?? documentBase;
     for (const method of HTTP_METHODS) {
-      const op = (item as Record<string, unknown>)[method];
+      const op = item[method];
       if (op === undefined) continue;
       const tag = firstTag(op);
       routes.push({ method: method.toUpperCase(), path: join(serverPath(op, documentUrl) ?? pathBase, path), ...(tag === undefined ? {} : { tag }) });

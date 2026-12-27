@@ -32,6 +32,23 @@ describe('the route inventory', () => {
     ]);
   });
 
+  it('reads the paths an OpenAPI document keeps in other files, each reference from the file that writes it', () => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'openapi-'));
+    const write = (name: string, lines: readonly string[]) => {
+      fs.mkdirSync(path.dirname(path.join(folder, name)), { recursive: true });
+      fs.writeFileSync(path.join(folder, name), lines.join('\n'));
+    };
+    write('openapi.yaml', ['openapi: 3.0.3', 'paths:', '  /orders:', '    $ref: ./paths/orders.yaml', '  /refunds:', "    $ref: 'paths/refunds.json#/all'", '  /gone:', '    $ref: ./paths/gone.yaml', '']);
+    write('paths/orders.yaml', ['$ref: ../shared/order-paths.yaml#/collection', '']);
+    write('shared/order-paths.yaml', ['collection:', '  get: {}', '']);
+    write('paths/refunds.json', [JSON.stringify({ all: { post: {} } })]);
+
+    expect(httpRoutesFrom(path.join(folder, 'openapi.yaml'))?.routes).toEqual([
+      { method: 'GET', path: '/orders' },
+      { method: 'POST', path: '/refunds' },
+    ]);
+  });
+
   it('reads an OpenAPI document by its content, whatever its file is called', () => {
     const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'openapi-'));
     const yaml = path.join(folder, 'api-docs');
