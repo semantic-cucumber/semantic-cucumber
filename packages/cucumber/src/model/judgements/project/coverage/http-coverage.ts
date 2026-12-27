@@ -126,9 +126,9 @@ function serverPath(described: unknown, documentUrl: string | undefined): string
   if (typeof server?.url !== 'string') return undefined;
   const written = withDefaults(server.url, server.variables);
   const path = pathOfUrl(written);
-  const isRelative = written !== '' && path === written.replace(/[?#].*$/, '') && !path.startsWith('/');
-  const folder = isRelative && documentUrl !== undefined ? pathOfUrl(documentUrl).replace(/[^/]*$/, '') : '';
-  return withoutDotSegments(`${folder}/${path}`);
+  if (path === '' || path.startsWith('/')) return withoutDotSegments(path);
+  const folder = documentUrl === undefined ? '/' : pathOfUrl(documentUrl).replace(/[^/]*$/, '') || '/';
+  return withoutDotSegments(`${folder}${path}`);
 }
 
 // Not through `URL`, which would encode the braces of a parameter.
@@ -136,13 +136,14 @@ function pathOfUrl(url: string): string {
   return url.replace(/[?#].*$/, '').replace(/^(?:[a-z][a-z\d+.-]*:)?\/\/[^/]*/i, '');
 }
 
+/** An absolute path once its `.` and `..` are followed, without its last slash; an empty segment is one like another. */
 function withoutDotSegments(path: string): string {
   const served: string[] = [];
-  for (const segment of path.split('/')) {
+  for (const segment of path.split('/').slice(1)) {
     if (segment === '..') served.pop();
-    else if (segment !== '' && segment !== '.') served.push(segment);
+    else if (segment !== '.') served.push(segment);
   }
-  return served.map((segment) => `/${segment}`).join('');
+  return stripTrailingSlash(served.map((segment) => `/${segment}`).join(''));
 }
 
 /** `{version}` reads the default the server declares for it; one without a default stays, as a parameter of the path. */

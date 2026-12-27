@@ -59,6 +59,12 @@ describe('readOpenApiRoutes', () => {
     expect(readOpenApiRoutes(spec, { url: 'https://api.example.com/docs/openapi.json?v=2' })).toEqual([{ method: 'GET', path }]);
   });
 
+  it('keeps an empty segment inside the path of a server, which the application serves as written', () => {
+    const spec = { servers: [{ url: 'https://api.example.com/api//v1/' }], paths: { '/orders': { get: {} } } };
+
+    expect(readOpenApiRoutes(spec)).toEqual([{ method: 'GET', path: '/api//v1/orders' }]);
+  });
+
   it('goes up the parent segments of a server', () => {
     const spec = { servers: [{ url: 'https://api.example.com/v1/../v2/./' }], paths: { '/orders': { get: {} } } };
 
