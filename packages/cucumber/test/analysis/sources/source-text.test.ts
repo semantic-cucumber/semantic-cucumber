@@ -34,8 +34,9 @@ describe('a source read without its whole-line and block comments', () => {
   });
 
   it.each([
-    ['a single-quoted string', "'/orders/*'"],
-    ['a double-quoted string', '"/orders/*"'],
+    ['a single-quoted string', "'GET /orders/*'"],
+    ['a double-quoted string', '"GET /orders/*"'],
+    ['a string that escapes its quote', String.raw`'the cart\'s /orders/*'`],
     ['a template', '`/orders/*`'],
     ['a template past a hole that holds one', '`${f(`a`)}/orders/*`'],
     ['a regular expression', String.raw`/^\/orders[/*]'/`],
@@ -58,8 +59,10 @@ describe('a source read without its whole-line and block comments', () => {
   it.each([
     ['in the hole of a template', (comment: string) => `f(\`a \${${comment} 1} /* text */\`);`],
     ['past an apostrophe in the text of an element', (comment: string) => `const x = <p>don't {${comment}}</p>;`],
-    ['past an element that closes itself', (comment: string) => `const x = <Foo a={x} />; ${comment}`],
-    ['past a regular expression that follows a comment', (comment: string) => `const r = /* note */ /"/; ${comment}`],
+    ['past an apostrophe that follows an element that closes itself', (comment: string) => `const x = <p><Total of={cart} /> don't</p>; ${comment}`],
+    ['past an apostrophe in an element within another', (comment: string) => `const x = <ul><li>don't</li></ul>; ${comment}`],
+    ['past a division that follows an index', (comment: string) => `const half = prices[0] / 2; ${comment} g('/');`],
+    ['between the type parameters of an arrow', (comment: string) => `const pick = <T ${comment} extends 'cart' | 'order'>(it: T) => it;`],
     ['past a regular expression that follows a condition', (comment: string) => `if (ready(now)) /["]/.test(s); ${comment}`],
     ['past a regular expression a value is compared to', (comment: string) => `const r = a > /"/.test(s); ${comment}`],
     ['past a regular expression a value is shifted by', (comment: string) => `const r = a >> /"/.test(s); ${comment}`],
@@ -70,7 +73,16 @@ describe('a source read without its whole-line and block comments', () => {
     ['past the type parameters of an arrow', (comment: string) => `const same = <T>(it: T) => it; ${comment}`],
   ])('blanks a comment %s', (_, around) => {
     const comment = "/* Given('ghost', cb); */";
-    expect(blankComments(around(comment)).replace('/* note */', spacesFor('/* note */'))).toBe(around(spacesFor(comment)).replace('/* note */', spacesFor('/* note */')));
+    expect(blankComments(around(comment))).toBe(around(spacesFor(comment)));
+  });
+
+  it('blanks a comment before a regular expression and the one past it', () => {
+    const [before, after] = ['/* note */', '/* later */'];
+    expect(blankComments(`const r = ${before} /"/; ${after}`)).toBe(`const r = ${spacesFor(before)} /"/; ${spacesFor(after)}`);
+  });
+
+  it('keeps the line breaks of a Windows source', () => {
+    expect(blankComments('/* a\r\nb */\r\nc();')).toBe('    \r\n    \r\nc();');
   });
 
   it('keeps the text of an element that reads as a comment', () => {
