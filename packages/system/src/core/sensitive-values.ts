@@ -13,7 +13,7 @@ const ADDRESS_SECRET_NAMES = new Set(['code', 'sig', 'signature', 'xamzsignature
 const SESSION_COOKIES = new Set(['session', 'sessionid', 'sid']);
 const COOKIE_NAME_PREFIXES = /^__(?:host|secure)-/i;
 const JSON_WEB_TOKENS = /eyJ[\w-]{1,4096}\.eyJ[\w-]{1,8192}\.[\w-]{0,1024}/g;
-// The name of a scheme is written in any case: `bearer`, as HTTP/2 clients send it, is `Bearer`.
+// The name of a scheme is case-insensitive: some clients send `bearer`.
 const BEARER_CREDENTIALS = /\b(Bearer)\s+(?!<redacted>)[\w.~+/=-]{20,}/gi;
 // In a form body or the query of an address only: a statement (`SET password_hash=?`) is no value to mask.
 // The comma before a space separates two images of a list.
