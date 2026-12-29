@@ -17,30 +17,56 @@ export interface ReferencedContent {
   readonly document: LocatedDocument;
 }
 
+/** Where a reference leads. Two references to one place share its `address`. */
+interface ReferenceTarget {
+  readonly address: string;
+  readonly content: unknown;
+  readonly document: LocatedDocument;
+}
+
 /**
  * An object of a document, or the one its `$ref` leads to, whatever the number of references on the way. What is
  * written beside a `$ref` is kept, and wins. None when it leads nowhere, or back to itself.
  */
-export function referencedContent(written: unknown, document: LocatedDocument, documents: ReferencedDocuments | undefined, followed: readonly string[] = []): ReferencedContent | undefined {
-  if (written === null || typeof written !== 'object') return undefined;
-  const { $ref: reference, ...beside } = written as Record<string, unknown>;
-  if (typeof reference !== 'string') return { content: written as Record<string, unknown>, document };
+export function referencedContent(written: unknown, document: LocatedDocument, documents?: ReferencedDocuments, followed: readonly string[] = []): ReferencedContent | undefined {
+  if (!isObject(written)) return undefined;
+  const { $ref: reference, ...beside } = written;
+  if (typeof reference !== 'string') return { content: written, document };
 
-  const [address = '', pointer = ''] = reference.split('#', 2);
-  const target = address === '' ? document : documents?.open(decoded(address), document.location);
-  const step = `${target?.location}#${pointer}`;
-  if (target === undefined || followed.includes(step)) return undefined;
-  const found = referencedContent(pointed(target.content, pointer), target, documents, [...followed, step]);
+  const target = targetOf(reference, document, documents);
+  if (target === undefined || followed.includes(target.address)) return undefined;
+  const found = referencedContent(target.content, target.document, documents, [...followed, target.address]);
   return found === undefined ? undefined : { ...found, content: { ...found.content, ...beside } };
 }
 
-/** What a JSON pointer names in a document: `/components/pathItems/Orders`, `~1` standing for a slash and `~0` for a tilde. */
-function pointed(content: unknown, pointer: string): unknown {
-  return pointer
-    .split('/')
-    .slice(1)
-    .map((key) => decoded(key).replace(/~1/g, '/').replace(/~0/g, '~'))
-    .reduce<unknown>((inside, key) => (inside !== null && typeof inside === 'object' && Object.hasOwn(inside, key) ? (inside as Record<string, unknown>)[key] : undefined), content);
+function targetOf(reference: string, referringDocument: LocatedDocument, documents?: ReferencedDocuments): ReferenceTarget | undefined {
+  const [file = '', pointer = ''] = reference.split('#', 2);
+  const document = file === '' ? referringDocument : documents?.open(decoded(file), referringDocument.location);
+  if (document === undefined) return undefined;
+  return { address: `${document.location}#${pointer}`, content: contentAt(pointer, document.content), document };
+}
+
+/** What a JSON pointer names in a document: `/components/pathItems/Orders`. */
+function contentAt(pointer: string, content: unknown): unknown {
+  let inside = content;
+  for (const key of pointerSegments(pointer)) {
+    if (!isObject(inside) || !Object.hasOwn(inside, key)) return undefined;
+    inside = inside[key];
+  }
+  return inside;
+}
+
+function pointerSegments(pointer: string): string[] {
+  return pointer.split('/').slice(1).map(unescapedSegment);
+}
+
+/** In a JSON pointer, `~1` stands for a slash and `~0` for a tilde. */
+function unescapedSegment(segment: string): string {
+  return decoded(segment).replace(/~1/g, '/').replace(/~0/g, '~');
+}
+
+function isObject(value: unknown): value is Readonly<Record<string, unknown>> {
+  return value !== null && typeof value === 'object';
 }
 
 function decoded(text: string): string {
