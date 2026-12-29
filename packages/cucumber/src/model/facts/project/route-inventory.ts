@@ -208,8 +208,13 @@ function filesReferencedFrom(source: string): ReferencedDocuments {
 }
 
 function documentAt(location: string): LocatedDocument | undefined {
+  const text = readableText(location);
+  return text === undefined ? undefined : { content: parsedYaml(text, location), location };
+}
+
+function readableText(file: string): string | undefined {
   try {
-    return { content: parseYaml(fs.readFileSync(location, 'utf8')) as unknown, location };
+    return fs.readFileSync(file, 'utf8');
   } catch {
     return undefined;
   }
@@ -222,7 +227,10 @@ function isServedRoutesFile(source: string): boolean {
 /** Recognised by its content: an application serves its document under any name, `api-docs` as often as `openapi.yaml`. */
 function openApiDocumentIn(content: string, source: string): unknown {
   if (content.trimStart().startsWith('{')) return parsedJson(content, source);
-  if (!/^(?:openapi|swagger)\s*:/m.test(content)) return undefined;
+  return /^(?:openapi|swagger)\s*:/m.test(content) ? parsedYaml(content, source) : undefined;
+}
+
+function parsedYaml(content: string, source: string): unknown {
   try {
     return parseYaml(content);
   } catch (error) {

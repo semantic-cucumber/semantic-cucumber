@@ -62,6 +62,15 @@ describe('the route inventory', () => {
     ]);
   });
 
+  it('refuses a file an OpenAPI document refers to when it is not valid YAML, rather than lose its routes in silence', () => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'openapi-'));
+    const source = path.join(folder, 'openapi.yaml');
+    fs.writeFileSync(source, JSON.stringify({ openapi: '3.0.3', paths: { '/orders': { get: {} }, '/refunds': { $ref: './refunds.yaml' } } }));
+    fs.writeFileSync(path.join(folder, 'refunds.yaml'), 'get: [\n');
+
+    expect(() => httpRoutesFrom(source)).toThrow(`${path.join(folder, 'refunds.yaml')} is not valid YAML.`);
+  });
+
   it('opens a file once, however many paths refer to it, one that is missing included', () => {
     const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'openapi-'));
     const source = path.join(folder, 'openapi.yaml');
