@@ -26,7 +26,8 @@ interface ReferenceTarget {
 
 /**
  * An object of a document, or the one its `$ref` leads to, whatever the number of references on the way. What is
- * written beside a `$ref` is kept, and wins. None when it leads nowhere, or back to itself.
+ * written beside a `$ref` is kept, and wins. None when it leads nowhere, or back to itself,
+ * with nothing beside it.
  */
 export function referencedContent(written: unknown, document: LocatedDocument, documents?: ReferencedDocuments, followed: readonly string[] = []): ReferencedContent | undefined {
   if (!isObject(written)) return undefined;
@@ -34,9 +35,10 @@ export function referencedContent(written: unknown, document: LocatedDocument, d
   if (typeof reference !== 'string') return { content: written, document };
 
   const target = targetOf(reference, document, documents);
-  if (target === undefined || followed.includes(target.address)) return undefined;
-  const found = referencedContent(target.content, target.document, documents, [...followed, target.address]);
-  return found === undefined ? undefined : { ...found, content: { ...found.content, ...beside } };
+  const isFollowable = target !== undefined && !followed.includes(target.address);
+  const found = isFollowable ? referencedContent(target.content, target.document, documents, [...followed, target.address]) : undefined;
+  if (found !== undefined) return { ...found, content: { ...found.content, ...beside } };
+  return Object.keys(beside).length === 0 ? undefined : { content: beside, document };
 }
 
 function targetOf(reference: string, referringDocument: LocatedDocument, documents?: ReferencedDocuments): ReferenceTarget | undefined {

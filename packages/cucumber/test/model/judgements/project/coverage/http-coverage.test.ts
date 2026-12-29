@@ -112,6 +112,15 @@ describe('readOpenApiRoutes', () => {
     ]);
   });
 
+  it('keeps what is written beside a reference that leads nowhere, or back to itself', () => {
+    const spec = { paths: { '/orders': { $ref: './gone.yaml', delete: {} }, '/refunds': { $ref: '#/paths/~1refunds', post: {} } } };
+
+    expect(readOpenApiRoutes(spec)).toEqual([
+      { method: 'DELETE', path: '/orders' },
+      { method: 'POST', path: '/refunds' },
+    ]);
+  });
+
   it('prefixes with basePath in Swagger 2', () => {
     const spec = { basePath: '/v1', paths: { '/orders': { get: {} } } };
 
