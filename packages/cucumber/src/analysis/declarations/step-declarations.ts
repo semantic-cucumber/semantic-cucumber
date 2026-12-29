@@ -471,7 +471,7 @@ function nextOpening(content: string): number {
 function readPattern(
   rest: string,
 ): { pattern: StepPattern; source: string; consumed: number } | undefined {
-  const asRegExp = /^\/((?:\\.|\[(?:\\.|[^\]])*\]|[^/\\[])+)\/([gimsuy]*)(?=\s*[,)]|\s*$)/m.exec(rest);
+  const asRegExp = /^\/((?:\\.|\[(?:\\.|[^\]])*\]|[^/\\[])+)\/([gimsuy]*)(?=\s*[,)]|\s*$)/my.exec(rest);
   if (asRegExp !== null) {
     try {
       return {

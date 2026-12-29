@@ -416,6 +416,19 @@ Given.Fact('the parcel is found', carrier.findParcel, () => carrier.findParcel.s
     expect((found[0]?.pattern as RegExp).flags).toBe('i');
   });
 
+  it('reads the steps above a template that holds a comment on a line of its own', () => {
+    const found = readSteps(`
+Given('a cart', () => {});
+const ORDERS = \`
+/* the orders of a cart */
+SELECT * FROM orders
+\`;
+Then('an order', () => {});
+`);
+
+    expect(found.map((step) => step.source)).toEqual(['a cart', 'an order']);
+  });
+
   it('reads a declaration whose expression is on the next line', () => {
     const found = readSteps(`
 Given(

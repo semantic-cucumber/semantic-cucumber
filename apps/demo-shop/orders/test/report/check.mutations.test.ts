@@ -78,6 +78,17 @@ describe('check, on what it refuses', () => {
   });
 });
 
+describe('check, on how the steps are written', () => {
+  it('finds the steps above a query that holds a comment on a line of its own', () => {
+    const lastStep = "Then.Fact('orders announces that the order {orderId:string} is cancelled')";
+    const query = 'const REFUNDED_ORDERS = `\n/* the orders paid back */\nSELECT * FROM orders\n`;';
+    const { output, refused } = checkedWith('steps/ordering.steps.ts', lastStep, `${query}\n${lastStep}`);
+
+    expect(refused).toBe(false);
+    expect(output).toMatch(/^✔ No problem in the analysis\./m);
+  });
+});
+
 describe('check, on what it warns of without refusing', () => {
   // ordering/cancel-order.feature:13: the Given reworded, no definition matches it; Cucumber would report it undefined.
   it('warns of a step without definition, its verdict a warning too: a cross is what makes check fail', () => {
