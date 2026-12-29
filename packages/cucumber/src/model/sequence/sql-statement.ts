@@ -15,18 +15,30 @@ export function sqlVerb(attributes: SpanAttributes, spanName: string): string {
 
 // As each engine quotes a name: `orders`, "orders", [orders], or bare.
 const NAME = String.raw`(?:\x60[^\x60]+\x60|"(?:[^"]|"")+"|\[[^\]]+\]|[\p{L}\p{N}_$#]+)`;
-const QUALIFIED_NAME = String.raw`${NAME}(?:\s*\.\s*${NAME})*`;
+// SQL Server leaves out the schema between two dots: `shop..orders`.
+const QUALIFIED_NAME = String.raw`${NAME}(?:(?:\s*\.)+\s*${NAME})*`;
 const TARGET_TABLE = new RegExp(String.raw`\b(?:from|into|update|join)\s+(${QUALIFIED_NAME})`, 'iu');
 const INSERTED_COLUMNS = new RegExp(String.raw`\binsert\s+into\s+${QUALIFIED_NAME}\s*\(([^)]*)\)`, 'iu');
 
+// `EXTRACT(YEAR FROM created_at)`, `status IS DISTINCT FROM previous_status`: a column follows, not a table.
+// Parentheses are followed one level deep, but for a subquery, which names the table.
+const ARGUMENTS_BEFORE_FROM = String.raw`(?:'[^']*'|[^()']|\((?!\s*select\b)[^()]*\))*?`;
+const CALL_UP_TO_FROM = String.raw`(?:extract|trim|substr|substring|overlay)\s*\(${ARGUMENTS_BEFORE_FROM}\bfrom`;
+const FROM_OF_AN_EXPRESSION = new RegExp(String.raw`\b(?:${CALL_UP_TO_FROM}|is\s+(?:not\s+)?distinct\s+from)\b`, 'giu');
+
 /** A name as its table or its column bears it, out of its quotes; a qualified one keeps its dots. */
 function unquoted(name: string): string {
-  return (name.match(new RegExp(NAME, 'gu')) ?? []).map((part) => part.replace(/^[`"[]|[`"\]]$/g, '').replace(/""/g, '"')).join('.');
+  return name.replace(new RegExp(String.raw`${NAME}|\s+`, 'gu'), (part) => (part.trim() === '' ? '' : withoutQuotes(part)));
+}
+
+function withoutQuotes(part: string): string {
+  return part.replace(/^[`"[]|[`"\]]$/g, '').replace(/""/g, '"');
 }
 
 export function sqlTable(attributes: SpanAttributes): string | undefined {
   // A table qualified by its base (`audit.order_events`) keeps it: cut at the dot, two bases would read alike.
-  const table = TARGET_TABLE.exec(String(attributes['db.query.text'] ?? ''))?.[1];
+  const statement = String(attributes['db.query.text'] ?? '').replace(FROM_OF_AN_EXPRESSION, ' ');
+  const table = TARGET_TABLE.exec(statement)?.[1];
   return table === undefined ? undefined : unquoted(table).toLowerCase();
 }
 
