@@ -1,4 +1,4 @@
-import { closingSlashOf } from '../../support/text/source-tokens';
+import { closingSlashOf, KEYWORDS_BEFORE_AN_EXPRESSION } from '../../support/text/source-tokens';
 
 /** A comment of a source, its delimiters included; `end` is past its last character. */
 export interface SourceComment {
@@ -9,8 +9,8 @@ export interface SourceComment {
 
 /**
  * The comments of a TypeScript or JavaScript source, in order. What a string, the text of a template, a regular
- * expression or the text of a JSX element holds is no comment; what an expression written in one of the last two holds
- * is read as code. A block comment left open is none: it would hide the rest of a file being typed.
+ * expression or the text of a JSX element holds is no comment; what an expression written in a template or an element
+ * holds is read as code. A block comment left open is none: it would hide the rest of a file being typed.
  */
 export function commentsOf(source: string): SourceComment[] {
   return new CommentReader(source).read();
@@ -20,7 +20,6 @@ const WORD = /[\p{L}\p{N}_$]+/uy;
 const TAG_NAME = /[\p{L}_$][\p{L}\p{N}_$.:-]*/uy;
 const CLOSING_TAG = /<\/([\p{L}_$][\p{L}\p{N}_$.:-]*)?/gu;
 const BLANKS = /\s*/y;
-const KEYWORDS_BEFORE_AN_EXPRESSION = new Set(['return', 'typeof', 'case', 'do', 'else', 'in', 'of', 'new', 'delete', 'void', 'throw', 'instanceof', 'yield', 'await']);
 // After one of these, or a keyword a value follows but `do` and `else`, a brace opens an object; elsewhere it opens a block.
 const SIGNS_BEFORE_AN_OBJECT = '(,=:[&|?+-*/%^~<!';
 const KEYWORDS_BEFORE_A_CONDITION = new Set(['if', 'while', 'for', 'with']);
@@ -62,7 +61,7 @@ class CommentReader {
       const word = matchedAt(WORD, text, index);
       if (word !== undefined) {
         const isProperty = (text[index - 1] === '.' && text[index - 2] !== '.') || text[index - 1] === '#';
-        startsValue = !isProperty && KEYWORDS_BEFORE_AN_EXPRESSION.has(word);
+        startsValue = !isProperty && KEYWORDS_BEFORE_AN_EXPRESSION.includes(word);
         // `for await (…)`: the parenthesis still opens a condition.
         afterCondition = !isProperty && (KEYWORDS_BEFORE_A_CONDITION.has(word) || (word === 'await' && afterCondition));
         previous = isProperty ? '' : word;
@@ -202,7 +201,7 @@ class CommentReader {
 
 function opensObject(previous: string): boolean {
   if (previous.length === 1 && SIGNS_BEFORE_AN_OBJECT.includes(previous)) return true;
-  return KEYWORDS_BEFORE_AN_EXPRESSION.has(previous) && previous !== 'do' && previous !== 'else';
+  return KEYWORDS_BEFORE_AN_EXPRESSION.includes(previous) && previous !== 'do' && previous !== 'else';
 }
 
 /** Past a string; one left open ends with its line. */

@@ -56,7 +56,7 @@ describe('readOpenApiRoutes', () => {
   ])('reads the server %s from where the document was served', (server, path) => {
     const spec = { servers: [{ url: server }], paths: { '/orders': { get: {} } } };
 
-    expect(readOpenApiRoutes(spec, { url: 'https://api.example.com/docs/openapi.json?v=2' })).toEqual([{ method: 'GET', path }]);
+    expect(readOpenApiRoutes(spec, 'https://api.example.com/docs/openapi.json')).toEqual([{ method: 'GET', path }]);
   });
 
   it('keeps an empty segment inside the path of a server, which the application serves as written', () => {

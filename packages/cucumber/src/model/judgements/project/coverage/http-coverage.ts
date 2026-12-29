@@ -83,31 +83,27 @@ export function readTsoaRoutes(source: string): HttpRoute[] {
   return dedupe(routes);
 }
 
-export interface OpenApiReading {
-  /** Where the document was served: what a relative server is relative to. Without it, the root. */
-  readonly url?: string;
-}
-
 /**
  * Full path = base + path; the base is the path of the first `servers[].url` in OpenAPI 3 — the operation's, else its
- * path's, else the document's —, `basePath` in Swagger 2. Tolerates a partial document.
+ * path's, else the document's —, `basePath` in Swagger 2. A relative server is relative to `documentUrl`, where the
+ * document was served, else to the root. Tolerates a partial document.
  */
-export function readOpenApiRoutes(spec: unknown, { url }: OpenApiReading = {}): HttpRoute[] {
+export function readOpenApiRoutes(spec: unknown, documentUrl?: string): HttpRoute[] {
   if (spec === null || typeof spec !== 'object') return [];
   const doc = spec as Record<string, unknown>;
   const paths = doc['paths'];
   if (paths === null || typeof paths !== 'object') return [];
 
-  const documentBase = serverPath(doc, url) ?? swaggerBase(doc);
+  const documentBase = serverPath(doc, documentUrl) ?? swaggerBase(doc);
   const routes: HttpRoute[] = [];
   for (const [path, item] of Object.entries(paths as Record<string, unknown>)) {
     if (item === null || typeof item !== 'object') continue;
-    const pathBase = serverPath(item, url) ?? documentBase;
+    const pathBase = serverPath(item, documentUrl) ?? documentBase;
     for (const method of HTTP_METHODS) {
       const op = (item as Record<string, unknown>)[method];
       if (op === undefined) continue;
       const tag = firstTag(op);
-      routes.push({ method: method.toUpperCase(), path: join(serverPath(op, url) ?? pathBase, path), ...(tag === undefined ? {} : { tag }) });
+      routes.push({ method: method.toUpperCase(), path: join(serverPath(op, documentUrl) ?? pathBase, path), ...(tag === undefined ? {} : { tag }) });
     }
   }
   return dedupe(routes);

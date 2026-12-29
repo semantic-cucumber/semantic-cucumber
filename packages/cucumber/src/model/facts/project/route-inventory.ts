@@ -88,7 +88,7 @@ export async function fetchServedRoutes(cwd: string, option?: string, timeoutMil
     fs.mkdirSync(path.dirname(file), { recursive: true });
     const documentUrl = originAndPathOf(response.url);
     fs.writeFileSync(file, JSON.stringify({ url, document, documentUrl } satisfies ServedRoutes));
-    return { status: 'read', url, routes: readOpenApiRoutes(parsed, { url: documentUrl }).length };
+    return { status: 'read', url, routes: readOpenApiRoutes(parsed, documentUrl).length };
   } catch (error) {
     return failed(reasonOf(error));
   }
@@ -184,7 +184,7 @@ function readingOf(source: string): SourceReading | undefined {
   if (!fs.existsSync(source)) return undefined;
   if (isServedRoutesFile(source)) {
     const served = parsedJson(fs.readFileSync(source, 'utf8'), source) as ServedRoutes;
-    return { format: 'OpenAPI', routes: readOpenApiRoutes(openApiDocumentIn(served.document, served.url), { url: served.documentUrl }), origin: served.url };
+    return { format: 'OpenAPI', routes: readOpenApiRoutes(openApiDocumentIn(served.document, served.url), served.documentUrl), origin: served.url };
   }
   const content = fs.readFileSync(source, 'utf8');
   const document = openApiDocumentIn(content, source);

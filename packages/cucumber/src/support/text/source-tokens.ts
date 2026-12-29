@@ -50,10 +50,12 @@ function endOfTemplate(text: string, opening: number): number {
   return text.length;
 }
 
+export const KEYWORDS_BEFORE_AN_EXPRESSION: readonly string[] = ['return', 'typeof', 'case', 'do', 'else', 'in', 'of', 'new', 'delete', 'void', 'throw', 'instanceof', 'yield', 'await'];
+
 // What may come right before an expression: there, a slash opens a regular expression; anywhere else it divides.
 const BEFORE_AN_EXPRESSION = '(,=:[!&|?{};';
 // A property named like a keyword (`x.in`) is a value: the keyword counts only where no `.` or `#` reaches it.
-const KEYWORDS_BEFORE_AN_EXPRESSION = /(?:^|[^\w$.#])(?:return|typeof|case|do|else|in|of|new|delete|void|throw|instanceof|yield|await)$/;
+const ENDS_WITH_A_KEYWORD_BEFORE_AN_EXPRESSION = new RegExp(String.raw`(?:^|[^\w$.#])(?:${KEYWORDS_BEFORE_AN_EXPRESSION.join('|')})$`);
 
 /**
  * Where the regular expression literal opened by the slash at `opening` closes; undefined when that slash divides.
@@ -102,7 +104,7 @@ function opensAnExpression(text: string, index: number): boolean {
   if (character === '>') return text[before - 1] === '=';
   // `count++ / 2` divides the value the operator follows.
   if (character === '+' || character === '-') return text[before - 1] !== character;
-  return BEFORE_AN_EXPRESSION.includes(character) || KEYWORDS_BEFORE_AN_EXPRESSION.test(text.slice(Math.max(0, before - 11), before + 1));
+  return BEFORE_AN_EXPRESSION.includes(character) || ENDS_WITH_A_KEYWORD_BEFORE_AN_EXPRESSION.test(text.slice(Math.max(0, before - 11), before + 1));
 }
 
 const CLOSING_OF: Readonly<Record<string, string>> = { '(': ')', '{': '}' };
