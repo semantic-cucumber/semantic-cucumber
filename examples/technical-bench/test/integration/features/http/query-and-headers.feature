@@ -22,10 +22,12 @@ Feature: An actor's credentials and a call's own parameters travel together
   Scenario: The actor's language and time zone reach the service
     Given Ada speaks "fr-FR" from "Asia/Tokyo"
     When Ada reads the echo with the header "X-Correlation-Id" set to "corr-42"
-    Then the service received from Ada the header "accept-language" set to "fr-FR"
+    Then Ada receives 200
+    And the service received from Ada the header "accept-language" set to "fr-FR"
     And the service received from Ada the header "timezone" set to "Asia/Tokyo"
 
   Scenario: A header of the call replaces the actor's language
     Given Ada speaks "fr-FR" from "Asia/Tokyo"
     When Ada reads the echo with the header "accept-language" set to "de-DE"
-    Then the service received from Ada the header "accept-language" set to "de-DE"
+    Then Ada receives 200
+    And the service received from Ada the header "accept-language" set to "de-DE"

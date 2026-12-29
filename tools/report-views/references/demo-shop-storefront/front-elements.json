@@ -54,7 +54,7 @@
      },
      "frame": 4,
      "nodeIds": [
-      128
+      130
      ],
      "scenario": "account/account-menu.feature:39|Signing out from the account menu ends the session"
     },
@@ -89,7 +89,7 @@
      "enclosingRole": "dialog",
      "frame": 3,
      "nodeIds": [
-      177
+      179
      ],
      "scenario": "cart/gift.feature:28|Each order placed says it is to be gift-wrapped"
     },
@@ -120,7 +120,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      101
+      103
      ],
      "scenario": "orders/cancel.feature:11|Cancelling asks for confirmation first"
     },
@@ -149,7 +149,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      84
+      86
      ],
      "scenario": "account/close-account.feature:5|Closing the account asks for confirmation first"
     },
@@ -199,7 +199,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      79
+      81
      ],
      "scenario": "cart/cart.feature:17|A returning customer finds their cart"
     },
@@ -231,7 +231,7 @@
      },
      "frame": 5,
      "nodeIds": [
-      101
+      103
      ],
      "scenario": "catalog-management/board.feature:12|A new product is recorded as a draft"
     },
@@ -262,8 +262,8 @@
      },
      "frame": 1,
      "nodeIds": [
-      78,
-      84
+      80,
+      86
      ],
      "scenario": "account/addresses.feature:13|The account lists the addresses"
     },
@@ -294,8 +294,8 @@
      },
      "frame": 1,
      "nodeIds": [
-      82,
-      96
+      84,
+      98
      ],
      "scenario": "catalog/browse.feature:6|The catalog lists the products on sale in the first category"
     },
@@ -326,7 +326,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      112
+      114
      ],
      "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
     },
@@ -357,9 +357,9 @@
      },
      "frame": 1,
      "nodeIds": [
-      60,
       62,
-      64
+      64,
+      66
      ],
      "scenario": "catalog/product-page.feature:6|A product with several photos shows each as a thumbnail, the first one large"
     },
@@ -389,9 +389,9 @@
      },
      "frame": 3,
      "nodeIds": [
-      61,
-      64,
-      69
+      63,
+      66,
+      71
      ],
      "scenario": "account/account-menu.feature:7|The account menu offers the customer's pages and signing out"
     },
@@ -421,8 +421,8 @@
      },
      "frame": 1,
      "nodeIds": [
-      72,
-      79
+      74,
+      81
      ],
      "scenario": "orders/history.feature:13|The history lists the customer's orders"
     },
@@ -452,8 +452,8 @@
      },
      "frame": 1,
      "nodeIds": [
-      82,
-      96
+      84,
+      98
      ],
      "scenario": "catalog/photos.feature:6|Each product of the catalog shows its photo, or the drawing when it has none"
     },
@@ -483,7 +483,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      76
+      78
      ],
      "scenario": "home/recently-viewed.feature:11|The home page recalls what the visitor viewed during the visit"
     },
@@ -513,8 +513,8 @@
      },
      "frame": 1,
      "nodeIds": [
-      113,
-      124
+      115,
+      126
      ],
      "scenario": "catalog/product-page.feature:37|The product page suggests other products of its category"
     },
@@ -544,7 +544,7 @@
      },
      "frame": 5,
      "nodeIds": [
-      201
+      203
      ],
      "scenario": "catalog/reviews.feature:31|A customer rates a product and comments on it"
     },
@@ -574,8 +574,8 @@
      },
      "frame": 2,
      "nodeIds": [
-      80,
-      82
+      82,
+      84
      ],
      "scenario": "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product"
     },
@@ -604,7 +604,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      96
+      98
      ],
      "scenario": "catalog/stock.feature:7|The catalog marks what is out of stock"
     },
@@ -633,7 +633,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      79
+      81
      ],
      "scenario": "catalog/photos.feature:36|The cart shows the photo of each line it keeps"
     },
@@ -662,11 +662,11 @@
      },
      "frame": 2,
      "nodeIds": [
-      122,
-      129,
-      136,
-      143,
-      150
+      124,
+      131,
+      138,
+      145,
+      152
      ],
      "scenario": "catalog/reviews.feature:6|The product page shows the average, the shares and the latest reviews"
     },
@@ -695,7 +695,7 @@
      },
      "frame": 4,
      "nodeIds": [
-      98
+      100
      ],
      "scenario": "orders/tracking.feature:43|The parcel ships while the customer watches the order"
     },
@@ -726,7 +726,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      57
+      59
      ],
      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
     },
@@ -755,7 +755,7 @@
      },
      "frame": 4,
      "nodeIds": [
-      69
+      71
      ],
      "scenario": "account/sign-in.feature:15|A wrong password is refused"
     },
@@ -784,7 +784,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      80
+      82
      ],
      "scenario": "catalog/browse.feature:29|The catalog fails to load, says so, then loads when tried again"
     },
@@ -813,7 +813,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      64
+      66
      ],
      "scenario": "access/access-control.feature:23|A customer may not take a product off sale"
     },
@@ -842,7 +842,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      57
+      59
      ],
      "scenario": "access/access-control.feature:29|An unknown address shows a not found page"
     },
@@ -870,7 +870,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      84
+      86
      ],
      "scenario": "catalog/product.feature:21|Hovering the price details tells what the price includes"
     },
@@ -903,7 +903,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      64
+      66
      ],
      "scenario": "orders/cancel.feature:16|A confirmed cancellation cancels the order"
     },
@@ -935,7 +935,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      57
+      59
      ],
      "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
     },
@@ -966,7 +966,7 @@
      },
      "frame": 6,
      "nodeIds": [
-      87
+      89
      ],
      "scenario": "orders/checkout.feature:17|Placing the order sends it to orders and opens it"
     },
@@ -995,7 +995,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      64
+      66
      ],
      "scenario": "access/session-state.feature:10|A signed-in customer opens their cart"
     },
@@ -1024,7 +1024,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      57
+      59
      ],
      "scenario": "home/home.feature:6|A visitor discovers the shop"
     },
@@ -1053,7 +1053,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      66
+      68
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -1090,7 +1090,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      57
+      59
      ],
      "scenario": "account/account-menu.feature:7|The account menu offers the customer's pages and signing out"
     },
@@ -1124,7 +1124,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      44
+      46
      ],
      "scenario": "home/phone.feature:6|On a phone, the tabs fold behind a Menu button"
     },
@@ -1158,7 +1158,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      126
+      128
      ],
      "scenario": "cart/cart.feature:17|A returning customer finds their cart"
     },
@@ -1190,7 +1190,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      32
+      34
      ],
      "scenario": "account/account-menu.feature:54|A click elsewhere closes the account menu"
     },
@@ -1222,7 +1222,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      68
+      70
      ],
      "scenario": "catalog/product-page.feature:6|A product with several photos shows each as a thumbnail, the first one large"
     },
@@ -1253,7 +1253,7 @@
      },
      "frame": 6,
      "nodeIds": [
-      120
+      122
      ],
      "scenario": "catalog/reviews.feature:31|A customer rates a product and comments on it"
     },
@@ -1283,7 +1283,7 @@
      },
      "frame": 4,
      "nodeIds": [
-      95
+      97
      ],
      "scenario": "catalog/stock.feature:48|Cancelling the alert offers to set it again"
     },
@@ -1313,7 +1313,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      94
+      96
      ],
      "scenario": "catalog/stock.feature:30|A visitor leaves their e-mail to be told"
     },
@@ -1343,7 +1343,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      91
+      93
      ],
      "scenario": "catalog/delivery-promise.feature:6|Before 2 p.m., the page counts the time left for a delivery tomorrow"
     },
@@ -1373,7 +1373,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      69
+      71
      ],
      "scenario": "cart/cart.feature:30|Removing the last line empties the cart"
     },
@@ -1403,7 +1403,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      145
+      147
      ],
      "scenario": "cart/gift.feature:13|Ticking gift wrapping adds its cost per parcel"
     },
@@ -1433,7 +1433,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      72
+      74
      ],
      "scenario": "orders/tracking.feature:16|An order shows the product bought, with its photo"
     },
@@ -1463,7 +1463,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      44
+      46
      ],
      "scenario": "home/phone.feature:6|On a phone, the tabs fold behind a Menu button"
     },
@@ -1493,7 +1493,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      130
+      132
      ],
      "scenario": "cart/offline.feature:6|Without network, the cart is kept and checking out waits"
     },
@@ -1522,7 +1522,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      144
+      146
      ],
      "scenario": "orders/checkout.feature:12|The order dialog says where the parcel goes"
     },
@@ -1551,7 +1551,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      85
+      87
      ],
      "scenario": "catalog/product-page.feature:32|The product page says what the product is"
     },
@@ -1580,7 +1580,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      97
+      99
      ],
      "scenario": "orders/tracking.feature:30|The customer stops following the parcel of an order"
     },
@@ -1609,7 +1609,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      106
+      108
      ],
      "scenario": "catalog/reviews.feature:24|A visitor reads the reviews, and is asked to sign in to rate"
     },
@@ -1638,7 +1638,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      67
+      69
      ],
      "scenario": "account/session.feature:5|A returning customer is already signed in"
     },
@@ -1667,7 +1667,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      110
+      112
      ],
      "scenario": "catalog/reviews.feature:24|A visitor reads the reviews, and is asked to sign in to rate"
     },
@@ -1696,7 +1696,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      88
+      90
      ],
      "scenario": "catalog/stock.feature:17|A product out of stock says when it is back, and cannot be added"
     },
@@ -2794,7 +2794,7 @@
      },
      "frame": 0,
      "nodeIds": [
-      41
+      43
      ],
      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
     },
@@ -2817,7 +2817,7 @@
      },
      "frame": 0,
      "nodeIds": [
-      83
+      85
      ],
      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
     },
@@ -2840,7 +2840,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      77
+      79
      ],
      "scenario": "home/recently-viewed.feature:11|The home page recalls what the visitor viewed during the visit"
     },
@@ -2863,7 +2863,7 @@
      },
      "frame": 0,
      "nodeIds": [
-      76
+      78
      ],
      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
     },
@@ -2886,7 +2886,7 @@
      },
      "frame": 0,
      "nodeIds": [
-      90
+      92
      ],
      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
     },
@@ -2912,7 +2912,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      89
+      91
      ],
      "scenario": "account/addresses.feature:13|The account lists the addresses"
     },
@@ -2935,7 +2935,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      73
+      75
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -2961,7 +2961,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      107
+      109
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -2987,7 +2987,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      119
+      121
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -3002,7 +3002,8 @@
     "name": "On sale: Desk lamp",
     "route": "/admin",
     "scenarios": [
-     "catalog-management/board.feature:26|Ticking On sale publishes a draft"
+     "catalog-management/board.feature:26|Ticking On sale publishes a draft",
+     "catalog-management/board.feature:19|A product taken off sale is withdrawn · via by unticking On sale"
     ],
     "shot": {
      "box": {
@@ -3013,7 +3014,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      116
+      118
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -3039,7 +3040,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      118
+      120
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -3063,7 +3064,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      88
+      90
      ],
      "scenario": "cart/cart.feature:17|A returning customer finds their cart"
     },
@@ -3086,7 +3087,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      127
+      129
      ],
      "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
     },
@@ -3109,7 +3110,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      71
+      73
      ],
      "scenario": "access/session-state.feature:10|A signed-in customer opens their cart"
     },
@@ -3135,7 +3136,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      92
+      94
      ],
      "scenario": "cart/cart.feature:17|A returning customer finds their cart"
     },
@@ -3160,7 +3161,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      125
+      127
      ],
      "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
     },
@@ -3186,7 +3187,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      99
+      101
      ],
      "scenario": "cart/cart.feature:17|A returning customer finds their cart"
     },
@@ -3212,7 +3213,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      97
+      99
      ],
      "scenario": "cart/cart.feature:17|A returning customer finds their cart"
     },
@@ -3235,7 +3236,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      69
+      71
      ],
      "scenario": "access/access-control.feature:23|A customer may not take a product off sale"
     },
@@ -3258,7 +3259,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      62
+      64
      ],
      "scenario": "access/access-control.feature:29|An unknown address shows a not found page"
     },
@@ -3282,7 +3283,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      73
+      75
      ],
      "scenario": "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu"
     },
@@ -3308,7 +3309,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      77
+      79
      ],
      "scenario": "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu"
     },
@@ -3331,7 +3332,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      80
+      82
      ],
      "scenario": "orders/tracking.feature:16|An order shows the product bought, with its photo"
     },
@@ -3355,7 +3356,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      95
+      97
      ],
      "scenario": "cart/cart.feature:9|A product added from the catalog is kept in the browser"
     },
@@ -3381,7 +3382,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      99
+      101
      ],
      "scenario": "cart/cart.feature:9|A product added from the catalog is kept in the browser"
     },
@@ -3407,7 +3408,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      80
+      82
      ],
      "scenario": "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product"
     },
@@ -3431,7 +3432,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      122
+      124
      ],
      "scenario": "catalog/product-page.feature:37|The product page suggests other products of its category"
     },
@@ -3454,7 +3455,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      60
+      62
      ],
      "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
     },
@@ -3477,7 +3478,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      64
+      66
      ],
      "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
     },
@@ -3500,7 +3501,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      73
+      75
      ],
      "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
     },
@@ -3524,7 +3525,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      118
+      120
      ],
      "scenario": "catalog/product-page.feature:37|The product page suggests other products of its category"
     },
@@ -3547,7 +3548,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      161
+      163
      ],
      "scenario": "catalog/reviews.feature:6|The product page shows the average, the shares and the latest reviews"
     },
@@ -3572,7 +3573,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      62
+      64
      ],
      "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
     },
@@ -3605,7 +3606,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      67
+      69
      ],
      "scenario": "catalog/browse.feature:17|Choosing a category lists its products"
     },
@@ -3638,7 +3639,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      47
+      49
      ],
      "scenario": "orders/tracking.feature:54|News of the parcel reaches the customer on another tab"
     },
@@ -3674,7 +3675,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      57
+      59
      ],
      "scenario": "account/account-menu.feature:7|The account menu offers the customer's pages and signing out"
     },
@@ -3711,7 +3712,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      157
+      159
      ],
      "scenario": "cart/gift.feature:28|Each order placed says it is to be gift-wrapped"
     },
@@ -3742,7 +3743,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      105
+      107
      ],
      "scenario": "catalog/stock.feature:30|A visitor leaves their e-mail to be told"
     },
@@ -3774,7 +3775,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      148
+      150
      ],
      "scenario": "catalog/review-drafts.feature:22|A review posted is no longer kept as started"
     },
@@ -3805,7 +3806,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      86
+      88
      ],
      "scenario": "catalog/photos.feature:29|The cart keeps the photo of what was put in"
     },
@@ -3835,7 +3836,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      84
+      86
      ],
      "scenario": "orders/cancel.feature:11|Cancelling asks for confirmation first"
     },
@@ -3863,7 +3864,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      80
+      82
      ],
      "scenario": "account/close-account.feature:5|Closing the account asks for confirmation first"
     },
@@ -3891,7 +3892,7 @@
      },
      "frame": 4,
      "nodeIds": [
-      94
+      96
      ],
      "scenario": "catalog-management/board.feature:12|A new product is recorded as a draft"
     },
@@ -3919,7 +3920,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      70
+      72
      ],
      "scenario": "account/sign-in.feature:6|A visitor signs in and lands on the catalog"
     },
@@ -3946,7 +3947,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      96
+      98
      ],
      "scenario": "account/addresses.feature:20|Adding an address, validated with Enter"
     },
@@ -3973,7 +3974,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      102
+      104
      ],
      "scenario": "catalog/stock.feature:48|Cancelling the alert offers to set it again"
     },
@@ -4000,7 +4001,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      37
+      39
      ],
      "scenario": "home/delivery-offer.feature:10|A visitor closes the delivery offer, and the browser remembers it"
     },
@@ -4027,7 +4028,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      44
+      46
      ],
      "scenario": "home/phone.feature:11|On a phone, the menu opens on the tabs"
     },
@@ -4054,7 +4055,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      82
+      84
      ],
      "scenario": "catalog/product.feature:21|Hovering the price details tells what the price includes"
     },
@@ -4081,7 +4082,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      82
+      84
      ],
      "scenario": "catalog/browse.feature:29|The catalog fails to load, says so, then loads when tried again"
     },
@@ -4108,7 +4109,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      78
+      80
      ],
      "scenario": "account/session.feature:10|Signing out ends the session"
     },
@@ -4135,7 +4136,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      96
+      98
      ],
      "scenario": "orders/tracking.feature:30|The customer stops following the parcel of an order"
     },
@@ -4162,7 +4163,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      66
+      68
      ],
      "scenario": "home/home.feature:15|A visitor goes to the catalog from the home page"
     },
@@ -4189,7 +4190,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      62
+      64
      ],
      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
     },
@@ -4216,7 +4217,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      68
+      70
      ],
      "scenario": "home/home.feature:10|A visitor goes to sign in from the home page"
     },
@@ -4247,7 +4248,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      104
+      106
      ],
      "scenario": "catalog/stock.feature:30|A visitor leaves their e-mail to be told"
     },
@@ -4278,7 +4279,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      196
+      198
      ],
      "scenario": "catalog/reviews.feature:31|A customer rates a product and comments on it"
     },
@@ -4307,7 +4308,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      65
+      67
      ],
      "scenario": "account/sign-in.feature:6|A visitor signs in and lands on the catalog"
     },
@@ -4336,7 +4337,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      68
+      70
      ],
      "scenario": "account/sign-in.feature:6|A visitor signs in and lands on the catalog"
     },
@@ -4364,7 +4365,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      89
+      91
      ],
      "scenario": "catalog-management/board.feature:12|A new product is recorded as a draft"
     },
@@ -4392,7 +4393,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      93
+      95
      ],
      "scenario": "catalog-management/board.feature:12|A new product is recorded as a draft"
     },
@@ -4420,7 +4421,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      78
+      80
      ],
      "scenario": "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product"
     },
@@ -4448,7 +4449,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      85
+      87
      ],
      "scenario": "catalog-management/board.feature:12|A new product is recorded as a draft"
     },
@@ -4475,7 +4476,7 @@
      },
      "frame": 4,
      "nodeIds": [
-      115
+      117
      ],
      "scenario": "account/addresses.feature:20|Adding an address, validated with Enter"
     },
@@ -4502,7 +4503,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      112
+      114
      ],
      "scenario": "account/addresses.feature:20|Adding an address, validated with Enter"
     },
@@ -4529,7 +4530,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      109
+      111
      ],
      "scenario": "account/addresses.feature:20|Adding an address, validated with Enter"
     },
@@ -4559,7 +4560,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      140
+      142
      ],
      "scenario": "cart/gift.feature:13|Ticking gift wrapping adds its cost per parcel"
     },
@@ -4587,7 +4588,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      117
+      119
      ],
      "scenario": "catalog/stock.feature:38|A signed-in customer finds their e-mail already there, and may ask for the deals too"
     },
@@ -4619,7 +4620,7 @@
      },
      "frame": 4,
      "nodeIds": [
-      121
+      123
      ],
      "scenario": "catalog/reviews.feature:44|A review cannot be posted before a rating is chosen"
     },
@@ -4647,7 +4648,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      71
+      73
      ],
      "scenario": "cart/later.feature:21|A line put back counts in the total again"
     },
@@ -4675,7 +4676,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      125
+      127
      ],
      "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
     },
@@ -5500,7 +5501,7 @@
      },
      "frame": 0,
      "nodeIds": [
-      41
+      43
      ],
      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
     },
@@ -5523,7 +5524,7 @@
      },
      "frame": 0,
      "nodeIds": [
-      83
+      85
      ],
      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
     },
@@ -5546,7 +5547,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      77
+      79
      ],
      "scenario": "home/recently-viewed.feature:11|The home page recalls what the visitor viewed during the visit"
     },
@@ -5569,7 +5570,7 @@
      },
      "frame": 0,
      "nodeIds": [
-      76
+      78
      ],
      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
     },
@@ -5592,7 +5593,7 @@
      },
      "frame": 0,
      "nodeIds": [
-      90
+      92
      ],
      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
     },
@@ -5618,7 +5619,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      89
+      91
      ],
      "scenario": "account/addresses.feature:13|The account lists the addresses"
     },
@@ -5641,7 +5642,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      73
+      75
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -5667,7 +5668,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      107
+      109
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -5693,7 +5694,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      119
+      121
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -5708,7 +5709,8 @@
     "name": "On sale: Desk lamp",
     "route": "/admin",
     "scenarios": [
-     "catalog-management/board.feature:26|Ticking On sale publishes a draft"
+     "catalog-management/board.feature:26|Ticking On sale publishes a draft",
+     "catalog-management/board.feature:19|A product taken off sale is withdrawn · via by unticking On sale"
     ],
     "shot": {
      "box": {
@@ -5719,7 +5721,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      116
+      118
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -5745,7 +5747,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      118
+      120
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -5769,7 +5771,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      88
+      90
      ],
      "scenario": "cart/cart.feature:17|A returning customer finds their cart"
     },
@@ -5792,7 +5794,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      127
+      129
      ],
      "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
     },
@@ -5815,7 +5817,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      71
+      73
      ],
      "scenario": "access/session-state.feature:10|A signed-in customer opens their cart"
     },
@@ -5841,7 +5843,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      92
+      94
      ],
      "scenario": "cart/cart.feature:17|A returning customer finds their cart"
     },
@@ -5866,7 +5868,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      125
+      127
      ],
      "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
     },
@@ -5892,7 +5894,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      99
+      101
      ],
      "scenario": "cart/cart.feature:17|A returning customer finds their cart"
     },
@@ -5918,7 +5920,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      97
+      99
      ],
      "scenario": "cart/cart.feature:17|A returning customer finds their cart"
     },
@@ -5941,7 +5943,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      69
+      71
      ],
      "scenario": "access/access-control.feature:23|A customer may not take a product off sale"
     },
@@ -5964,7 +5966,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      62
+      64
      ],
      "scenario": "access/access-control.feature:29|An unknown address shows a not found page"
     },
@@ -5988,7 +5990,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      73
+      75
      ],
      "scenario": "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu"
     },
@@ -6014,7 +6016,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      77
+      79
      ],
      "scenario": "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu"
     },
@@ -6037,7 +6039,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      80
+      82
      ],
      "scenario": "orders/tracking.feature:16|An order shows the product bought, with its photo"
     },
@@ -6061,7 +6063,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      95
+      97
      ],
      "scenario": "cart/cart.feature:9|A product added from the catalog is kept in the browser"
     },
@@ -6087,7 +6089,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      99
+      101
      ],
      "scenario": "cart/cart.feature:9|A product added from the catalog is kept in the browser"
     },
@@ -6113,7 +6115,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      80
+      82
      ],
      "scenario": "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product"
     },
@@ -6137,7 +6139,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      122
+      124
      ],
      "scenario": "catalog/product-page.feature:37|The product page suggests other products of its category"
     },
@@ -6160,7 +6162,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      60
+      62
      ],
      "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
     },
@@ -6183,7 +6185,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      64
+      66
      ],
      "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
     },
@@ -6206,7 +6208,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      73
+      75
      ],
      "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
     },
@@ -6230,7 +6232,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      118
+      120
      ],
      "scenario": "catalog/product-page.feature:37|The product page suggests other products of its category"
     },
@@ -6253,7 +6255,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      161
+      163
      ],
      "scenario": "catalog/reviews.feature:6|The product page shows the average, the shares and the latest reviews"
     },
@@ -6278,7 +6280,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      62
+      64
      ],
      "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
     },
@@ -6515,7 +6517,7 @@
         "use": {
          "key": "front.catalog.touchedBy",
          "params": {
-          "count": 1
+          "count": 2
          }
         }
        }
@@ -7127,7 +7129,7 @@
      },
      "frame": 0,
      "nodeIds": [
-      41
+      43
      ],
      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
     },
@@ -7150,7 +7152,7 @@
      },
      "frame": 0,
      "nodeIds": [
-      83
+      85
      ],
      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
     },
@@ -7173,7 +7175,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      77
+      79
      ],
      "scenario": "home/recently-viewed.feature:11|The home page recalls what the visitor viewed during the visit"
     },
@@ -7196,7 +7198,7 @@
      },
      "frame": 0,
      "nodeIds": [
-      76
+      78
      ],
      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
     },
@@ -7219,7 +7221,7 @@
      },
      "frame": 0,
      "nodeIds": [
-      90
+      92
      ],
      "scenario": "access/access-control.feature:7|A visitor is asked to sign in before reaching a cart, then led to signing in"
     },
@@ -7245,7 +7247,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      89
+      91
      ],
      "scenario": "account/addresses.feature:13|The account lists the addresses"
     },
@@ -7268,7 +7270,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      73
+      75
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -7294,7 +7296,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      107
+      109
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -7320,7 +7322,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      119
+      121
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -7335,7 +7337,8 @@
     "name": "On sale: Desk lamp",
     "route": "/admin",
     "scenarios": [
-     "catalog-management/board.feature:26|Ticking On sale publishes a draft"
+     "catalog-management/board.feature:26|Ticking On sale publishes a draft",
+     "catalog-management/board.feature:19|A product taken off sale is withdrawn · via by unticking On sale"
     ],
     "shot": {
      "box": {
@@ -7346,7 +7349,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      116
+      118
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -7372,7 +7375,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      118
+      120
      ],
      "scenario": "access/access-control.feature:14|A merchandiser opens catalog management"
     },
@@ -7396,7 +7399,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      88
+      90
      ],
      "scenario": "cart/cart.feature:17|A returning customer finds their cart"
     },
@@ -7419,7 +7422,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      127
+      129
      ],
      "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
     },
@@ -7442,7 +7445,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      71
+      73
      ],
      "scenario": "access/session-state.feature:10|A signed-in customer opens their cart"
     },
@@ -7468,7 +7471,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      92
+      94
      ],
      "scenario": "cart/cart.feature:17|A returning customer finds their cart"
     },
@@ -7493,7 +7496,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      125
+      127
      ],
      "scenario": "cart/later.feature:10|A line set aside for later leaves the total"
     },
@@ -7519,7 +7522,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      99
+      101
      ],
      "scenario": "cart/cart.feature:17|A returning customer finds their cart"
     },
@@ -7545,7 +7548,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      97
+      99
      ],
      "scenario": "cart/cart.feature:17|A returning customer finds their cart"
     },
@@ -7568,7 +7571,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      69
+      71
      ],
      "scenario": "access/access-control.feature:23|A customer may not take a product off sale"
     },
@@ -7591,7 +7594,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      62
+      64
      ],
      "scenario": "access/access-control.feature:29|An unknown address shows a not found page"
     },
@@ -7615,7 +7618,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      73
+      75
      ],
      "scenario": "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu"
     },
@@ -7641,7 +7644,7 @@
      },
      "frame": 3,
      "nodeIds": [
-      77
+      79
      ],
      "scenario": "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu"
     },
@@ -7664,7 +7667,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      80
+      82
      ],
      "scenario": "orders/tracking.feature:16|An order shows the product bought, with its photo"
     },
@@ -7688,7 +7691,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      95
+      97
      ],
      "scenario": "cart/cart.feature:9|A product added from the catalog is kept in the browser"
     },
@@ -7714,7 +7717,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      99
+      101
      ],
      "scenario": "cart/cart.feature:9|A product added from the catalog is kept in the browser"
     },
@@ -7740,7 +7743,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      80
+      82
      ],
      "scenario": "catalog/search.feature:14|Typing narrows the suggestions, and picking one opens the product"
     },
@@ -7764,7 +7767,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      122
+      124
      ],
      "scenario": "catalog/product-page.feature:37|The product page suggests other products of its category"
     },
@@ -7787,7 +7790,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      60
+      62
      ],
      "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
     },
@@ -7810,7 +7813,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      64
+      66
      ],
      "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
     },
@@ -7833,7 +7836,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      73
+      75
      ],
      "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
     },
@@ -7857,7 +7860,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      118
+      120
      ],
      "scenario": "catalog/product-page.feature:37|The product page suggests other products of its category"
     },
@@ -7880,7 +7883,7 @@
      },
      "frame": 1,
      "nodeIds": [
-      161
+      163
      ],
      "scenario": "catalog/reviews.feature:6|The product page shows the average, the shares and the latest reviews"
     },
@@ -7905,7 +7908,7 @@
      },
      "frame": 2,
      "nodeIds": [
-      62
+      64
      ],
      "scenario": "catalog/browse.feature:40|Clicking a product's photo opens its page"
     },

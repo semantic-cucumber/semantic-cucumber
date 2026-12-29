@@ -234,7 +234,7 @@
        }
       ],
       "samples": [
-       "{\"url\":\"http://localhost:4320/orders/o-1001/hide\",\"method\":\"POST\",\"bodyText\":\"\",\"responseStatus\":204,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/orders\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"calledUrl\":\"http://localhost:4320/api/orders/orders/o-1001/hide\"}"
+       "{\"url\":\"http://localhost:4320/orders/o-1001/hide\",\"method\":\"POST\",\"bodyText\":\"\",\"responseStatus\":204,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/orders\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/<browser version> Safari/537.36\",\"sec-ch-ua\":\"<browser brands>\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"calledUrl\":\"http://localhost:4320/api/orders/orders/o-1001/hide\"}"
       ],
       "system": "orders → hideOrder",
       "systemKey": "orders",

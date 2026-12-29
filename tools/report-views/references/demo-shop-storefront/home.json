@@ -623,8 +623,8 @@
       "name": "by unticking On sale",
       "runs": [
        {
-        "key": "access/access-control.feature:23|A customer may not take a product off sale",
-        "name": "A customer may not take a product off sale",
+        "key": "catalog-management/board.feature:19|A product taken off sale is withdrawn",
+        "name": "A product taken off sale is withdrawn",
         "status": "passed",
         "way": "by unticking On sale"
        }

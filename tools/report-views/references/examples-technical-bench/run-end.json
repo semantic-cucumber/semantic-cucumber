@@ -12,7 +12,7 @@
   "  1 scenario has several Whens, outside the cases and the dependencies: features/push/live-channel.feature:22",
   "     → semantic-cucumber check shows its When too many, and how to keep only one.",
   "  1 effect observed but not checked in the scenarios played (1 use case concerned):",
-  "     This count covers the 23 scenarios judged, out of 27. Scenarios triggered by a message are not judged on their effects. A scenario with a step, from the When on, that is plain or plays a .forLegacyScenarios body is not judged on its effects.",
+  "     This count covers the 25 scenarios judged, out of 29. Scenarios triggered by a message are not judged on their effects. A scenario with a step, from the When on, that is plain or plays a .forLegacyScenarios body is not judged on its effects.",
   "    Renew the token of the catalog   1 effect: catalog:tokens:revokeToken",
   "  1 scenario called a query no stub answered, and the mock server returned its own response: The carrier is asked for a token no step prepared",
   "     → semantic-cucumber check details these findings, with the system, the stub or the operation concerned.",
@@ -29,7 +29,7 @@
   "Report",
   "  Model: reports/examples-technical-bench.model.json",
   "",
-  "✔ 27 scenarios passed",
+  "✔ 29 scenarios passed",
   "Your report: file:///project/reports/semantic-report.html"
  ],
  "fr": [
@@ -45,7 +45,7 @@
   "  1 scénario a plusieurs When, hors des cas et des dépendances : features/push/live-channel.feature:22",
   "     → semantic-cucumber check montre son When de trop, et comment n'en garder qu'un.",
   "  1 effet observé mais non vérifié dans les scénarios exécutés (1 use case concerné) :",
-  "     Ce compte porte sur les 23 scénarios jugés, sur 27. Les scénarios déclenchés par un message ne sont pas jugés sur leurs effets. Un scénario dont un step, à partir du When, est classique ou joue un corps .forLegacyScenarios n'est pas jugé sur ses effets.",
+  "     Ce compte porte sur les 25 scénarios jugés, sur 29. Les scénarios déclenchés par un message ne sont pas jugés sur leurs effets. Un scénario dont un step, à partir du When, est classique ou joue un corps .forLegacyScenarios n'est pas jugé sur ses effets.",
   "    Renew the token of the catalog   1 effet : catalog:tokens:revokeToken",
   "  1 scénario a appelé une query à laquelle aucun mock n'a répondu, et le serveur de mocks a renvoyé sa propre réponse : The carrier is asked for a token no step prepared",
   "     → semantic-cucumber check détaille ces signalements, avec le système, le mock ou l'opération concernés.",
@@ -62,7 +62,7 @@
   "Rapport",
   "  Modèle : reports/examples-technical-bench.model.json",
   "",
-  "✔ 27 scénarios passés",
+  "✔ 29 scénarios passés",
   "Votre rapport : file:///project/reports/semantic-report.html"
  ]
 }

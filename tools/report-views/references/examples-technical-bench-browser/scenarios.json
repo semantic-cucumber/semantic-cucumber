@@ -4980,7 +4980,7 @@
          "kind": "entries"
         },
         "samples": [
-         "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}"
+         "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/<browser version> Safari/537.36\",\"sec-ch-ua\":\"<browser brands>\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}"
         ],
         "system": "photos:photo",
         "systemKey": "photos"
@@ -5073,7 +5073,7 @@
          "kind": "entries"
         },
         "samples": [
-         "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}"
+         "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/<browser version> Safari/537.36\",\"sec-ch-ua\":\"<browser brands>\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}"
         ],
         "system": "photos:photo",
         "systemKey": "photos"
@@ -5188,7 +5188,7 @@
           "kind": "entries"
          },
          "samples": [
-          "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}"
+          "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/<browser version> Safari/537.36\",\"sec-ch-ua\":\"<browser brands>\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}"
          ],
          "system": "photos:photo",
          "systemKey": "photos"
@@ -5230,7 +5230,7 @@
           "kind": "entries"
          },
          "samples": [
-          "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}"
+          "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/<browser version> Safari/537.36\",\"sec-ch-ua\":\"<browser brands>\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}"
          ],
          "system": "photos:photo",
          "systemKey": "photos"
@@ -5357,7 +5357,7 @@
          "kind": "entries"
         },
         "samples": [
-         "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":200,\"responseFile\":{\"name\":\"fixtures/lighthouse.png\",\"contentType\":\"image/png\",\"size\":73},\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}"
+         "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":200,\"responseFile\":{\"name\":\"fixtures/lighthouse.png\",\"contentType\":\"image/png\",\"size\":73},\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/<browser version> Safari/537.36\",\"sec-ch-ua\":\"<browser brands>\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}"
         ],
         "system": "photos:photo",
         "systemKey": "photos"
@@ -5450,7 +5450,7 @@
          "kind": "entries"
         },
         "samples": [
-         "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":200,\"responseFile\":{\"name\":\"fixtures/lighthouse.png\",\"contentType\":\"image/png\",\"size\":73},\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}"
+         "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":200,\"responseFile\":{\"name\":\"fixtures/lighthouse.png\",\"contentType\":\"image/png\",\"size\":73},\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/<browser version> Safari/537.36\",\"sec-ch-ua\":\"<browser brands>\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}"
         ],
         "system": "photos:photo",
         "systemKey": "photos"
@@ -5565,7 +5565,7 @@
           "kind": "entries"
          },
          "samples": [
-          "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":200,\"responseFile\":{\"name\":\"fixtures/lighthouse.png\",\"contentType\":\"image/png\",\"size\":73},\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}"
+          "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":200,\"responseFile\":{\"name\":\"fixtures/lighthouse.png\",\"contentType\":\"image/png\",\"size\":73},\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/<browser version> Safari/537.36\",\"sec-ch-ua\":\"<browser brands>\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}"
          ],
          "system": "photos:photo",
          "systemKey": "photos"

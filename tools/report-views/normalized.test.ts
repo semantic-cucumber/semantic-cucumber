@@ -30,6 +30,14 @@ describe('a capture of what the screens receive', () => {
     expect(normalized(row)).toBe('{"_id":"<object id>","sku":"mug-blue","price":1490,"changedAt":<epoch>,"password_hash":"<password hash>"}');
   });
 
+  it('masks the browser that played the run, its version and the brands it gives in an order of its own', () => {
+    const headers = '{"user-agent":"Mozilla/5.0 HeadlessChrome/153.0.8010.12 Safari/537.36","sec-ch-ua":"\\"HeadlessChrome\\";v=\\"153\\", \\"Not_A Brand\\";v=\\"8\\""}';
+    const masked = '{"user-agent":"Mozilla/5.0 HeadlessChrome/<browser version> Safari/537.36","sec-ch-ua":"<browser brands>"}';
+
+    expect(normalized(headers)).toBe(masked);
+    expect(normalized(JSON.stringify({ sample: headers }))).toBe(JSON.stringify({ sample: masked }));
+  });
+
   it('writes what JSON cannot hold as what a screen draws from it: a set as its list, an absent value nowhere', () => {
     expect(normalized({ expanded: new Set(['cart']), byRoute: new Map([['/cart', 2]]), chosen: undefined, rows: [undefined, 1] })).toEqual({ expanded: ['cart'], byRoute: { '/cart': 2 }, rows: [null, 1] });
   });

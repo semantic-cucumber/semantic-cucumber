@@ -1,5 +1,5 @@
 import { addToCart } from '../semantics/domains/cart/use-cases';
-import { Given, Then, UI, When, within } from '@semantic-cucumber/cucumber';
+import { Given, once, Then, throughout, UI, When, within } from '@semantic-cucumber/cucumber';
 import { CatalogPage } from '../semantics/pages/catalog.page';
 import { ProductPage } from '../semantics/pages/product.page';
 import { catalog } from '../semantics/systems/catalog';
@@ -53,7 +53,7 @@ Then.Fact('the catalog failed to load').shown(CatalogPage.loadError, within('5s'
 Then.Fact('the suggestions are:').shown(CatalogPage.suggestions, within('5s'), (rows, { table }) =>
   rows.should.containExactly(table.hashes().map((row) => ({ text: row['name'] ?? '' }))),
 );
-Then.Fact('no suggestion is shown').shown(CatalogPage.suggestions, within('5s'), (rows) => rows.should.beEmpty());
+Then.Fact('no suggestion is shown').shown(CatalogPage.suggestions, throughout('500ms'), (rows) => rows.should.beEmpty());
 
 Then.Fact('the product sheet shows {name:string} at {price:string}').shown(ProductPage.product, within('5s'), (rows, { name, price }) =>
   rows.should.contain({ name, price }),
@@ -79,10 +79,10 @@ Given.Fact('catalog sells {sku:string} named {name:string} at {price:string}, de
 When.ActorInteractsWithUI('the {actor} looks at photo {index:int}', ({ actor, index }) => actor.click(UI.by.role('button', { name: `Show photo ${index}` })));
 
 Then.Fact('the gallery offers {count:int} photos').shown(ProductPage.thumbnails, within('5s'), (rows, { count }) => rows.should.haveCount(count));
-Then.Fact('the gallery has no thumbnail').shown(ProductPage.thumbnails, within('5s'), (rows) => rows.should.beEmpty());
+Then.Fact('the gallery has no thumbnail').shown(ProductPage.thumbnails, once.shown(ProductPage.product), (rows) => rows.should.beEmpty());
 Then.Fact('the product sheet reads {text:string}').shown(ProductPage.description, within('5s'), (rows, { text }) => rows.should.contain({ text }));
 Then.Fact('the page suggests:').shown(ProductPage.related, within('5s'), (rows, { table }) => rows.should.contain(table));
-Then.Fact('the page suggests nothing').shown(ProductPage.related, within('5s'), (rows) => rows.should.beEmpty());
+Then.Fact('the page suggests nothing').shown(ProductPage.related, throughout('500ms'), (rows) => rows.should.beEmpty());
 Then.Fact('the thumbnail of photo {index:int} is the one marked as shown').shown(ProductPage.thumbnails, within('5s'), (rows, { index }) => {
   rows.slice(index - 1, index).should.contain({ shown: true });
   rows.where({ shown: true }).should.haveCount(1);

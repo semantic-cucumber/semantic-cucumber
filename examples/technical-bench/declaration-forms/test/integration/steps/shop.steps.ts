@@ -37,5 +37,7 @@ Then.Fact('a stock hold is recorded for {sku:string}').createdIn(reservations.ta
 Then.Fact('a rating is recorded for {sku:string}').createdIn(ratings.tables.rows, (created, { sku }) => created.should.contain({ sku }));
 Then.Fact('the aliased shelf is filled for {sku:string}').createdIn(shelfRows, (created, { sku }) => created.should.contain({ sku }));
 Then.Fact('the bracketed shelf is filled for {sku:string}').createdIn(shelf.tables['bracketed'], (created, { sku }) => created.should.contain({ sku }));
-Then.Fact('the grouped shelves are filled for {sku:string}').changedIn(groupedShelves, (moved) => moved.should.match({ byLeaf: {} }));
+Then.Fact('the grouped shelves are filled for {sku:string}').changedIn(groupedShelves, (moved, { sku }) =>
+  moved.should.match({ byLeaf: { 'db:shelf.groupedFirst': { byLeaf: { 'db:shelf.groupedFirst.created': [{ sku }] } } } }),
+);
 Then.Fact('the sliced shelf is filled for {sku:string}').changedIn(slicedSkus, (skus, { sku }) => skus.should.contain(sku));

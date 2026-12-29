@@ -1,4 +1,4 @@
-import { Given, immediately, Then, UI, When, within } from '@semantic-cucumber/cucumber';
+import { Given, immediately, Then, throughout, UI, When, within } from '@semantic-cucumber/cucumber';
 import { increaseQuantity, putBackInCart, removeFromCart, setAsideForLater } from '../semantics/domains/cart/use-cases';
 import { CartPage } from '../semantics/pages/cart.page';
 import { orders } from '../semantics/systems/orders';
@@ -38,7 +38,7 @@ Then.Fact('the cart shows {name:string} with the photo {photo:string}').shown(Ca
 );
 Then.Fact('the cart totals {amount:string}').shown(CartPage.total, within('5s'), (rows, { amount }) => rows.should.contain({ amount }));
 Then.Fact('the cart is empty').shown(CartPage.empty, within('5s'));
-Then.Fact('{name:string} is no longer in the cart').shown(CartPage.lines, within('5s'), (rows, { name }) =>
+Then.Fact('{name:string} is no longer in the cart').shown(CartPage.lines, throughout('500ms'), (rows, { name }) =>
   rows.filter((row) => row.name === name).should.beEmpty(),
 );
 
@@ -52,7 +52,7 @@ Then.Fact('the browser keeps {sku:string} in the cart with the photo {photo:stri
 Then.Fact('the browser keeps an empty cart').changedIn(shopStorage.keys.cart, within('5s'), (lines) => lines.should.beEmpty());
 
 Then.Fact('{name:string} is set aside for later').shown(CartPage.savedForLater, within('5s'), (rows, { name }) => rows.should.contain({ name }));
-Then.Fact('nothing is set aside for later').shown(CartPage.savedForLater, within('5s'), (rows) => rows.should.beEmpty());
+Then.Fact('nothing is set aside for later').shown(CartPage.savedForLater, throughout('500ms'), (rows) => rows.should.beEmpty());
 Then.Fact('the browser keeps {quantity:int} {sku:string} for later').changedIn(shopStorage.keys.savedForLater, within('5s'), (lines, { quantity, sku }) =>
   lines.should.contain({ sku, quantity }),
 );

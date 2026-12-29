@@ -2237,6 +2237,520 @@
    }
   }
  },
+ "http/query-and-headers.feature:22|The actor's language and time zone reach the service": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read what the service received, with a header of the call",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /echo"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/echo\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"query\\\": {\\n    \\\"api_key\\\": \\\"<redacted>\\\"\\n  },\\n  \\\"headers\\\": {\\n    \\\"host\\\": \\\"localhost:3910\\\",\\n    \\\"connection\\\": \\\"keep-alive\\\",\\n    \\\"accept-language\\\": \\\"fr-FR\\\",\\n    \\\"timezone\\\": \\\"Asia/Tokyo\\\",\\n    \\\"traceparent\\\": \\\"<traceparent>\\\",\\n    \\\"x-client-name\\\": \\\"Ada\\\",\\n    \\\"x-correlation-id\\\": \\\"corr-42\\\",\\n    \\\"accept\\\": \\\"*/*\\\",\\n    \\\"sec-fetch-mode\\\": \\\"cors\\\",\\n    \\\"user-agent\\\": \\\"node\\\",\\n    \\\"accept-encoding\\\": \\\"gzip, deflate\\\"\\n  }\\n}\"}"
+       ],
+       "system": "GET /echo"
+      }
+     ]
+    },
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Client"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/echo\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"query\\\": {\\n    \\\"api_key\\\": \\\"<redacted>\\\"\\n  },\\n  \\\"headers\\\": {\\n    \\\"host\\\": \\\"localhost:3910\\\",\\n    \\\"connection\\\": \\\"keep-alive\\\",\\n    \\\"accept-language\\\": \\\"fr-FR\\\",\\n    \\\"timezone\\\": \\\"Asia/Tokyo\\\",\\n    \\\"traceparent\\\": \\\"<traceparent>\\\",\\n    \\\"x-client-name\\\": \\\"Ada\\\",\\n    \\\"x-correlation-id\\\": \\\"corr-42\\\",\\n    \\\"accept\\\": \\\"*/*\\\",\\n    \\\"sec-fetch-mode\\\": \\\"cors\\\",\\n    \\\"user-agent\\\": \\\"node\\\",\\n    \\\"accept-encoding\\\": \\\"gzip, deflate\\\"\\n  }\\n}\"}"
+      ],
+      "system": "GET /echo"
+     }
+    ],
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read what the service received, with a header of the call"
+     },
+     "sub": {
+      "route": "GET /echo"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "client"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "client"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada speaks \"fr-FR\" from \"Asia/Tokyo\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada reads the echo with the header \"X-Correlation-Id\" set to \"corr-42\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the service received from Ada the header \"accept-language\" set to \"fr-FR\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the service received from Ada the header \"timezone\" set to \"Asia/Tokyo\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "http/query-and-headers.feature:29|A header of the call replaces the actor's language": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Read what the service received, with a header of the call",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /echo"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/echo\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"query\\\": {\\n    \\\"api_key\\\": \\\"<redacted>\\\"\\n  },\\n  \\\"headers\\\": {\\n    \\\"host\\\": \\\"localhost:3910\\\",\\n    \\\"connection\\\": \\\"keep-alive\\\",\\n    \\\"timezone\\\": \\\"Asia/Tokyo\\\",\\n    \\\"traceparent\\\": \\\"<traceparent>\\\",\\n    \\\"x-client-name\\\": \\\"Ada\\\",\\n    \\\"accept-language\\\": \\\"de-DE\\\",\\n    \\\"accept\\\": \\\"*/*\\\",\\n    \\\"sec-fetch-mode\\\": \\\"cors\\\",\\n    \\\"user-agent\\\": \\\"node\\\",\\n    \\\"accept-encoding\\\": \\\"gzip, deflate\\\"\\n  }\\n}\"}"
+       ],
+       "system": "GET /echo"
+      }
+     ]
+    },
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Client"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/echo\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"query\\\": {\\n    \\\"api_key\\\": \\\"<redacted>\\\"\\n  },\\n  \\\"headers\\\": {\\n    \\\"host\\\": \\\"localhost:3910\\\",\\n    \\\"connection\\\": \\\"keep-alive\\\",\\n    \\\"timezone\\\": \\\"Asia/Tokyo\\\",\\n    \\\"traceparent\\\": \\\"<traceparent>\\\",\\n    \\\"x-client-name\\\": \\\"Ada\\\",\\n    \\\"accept-language\\\": \\\"de-DE\\\",\\n    \\\"accept\\\": \\\"*/*\\\",\\n    \\\"sec-fetch-mode\\\": \\\"cors\\\",\\n    \\\"user-agent\\\": \\\"node\\\",\\n    \\\"accept-encoding\\\": \\\"gzip, deflate\\\"\\n  }\\n}\"}"
+      ],
+      "system": "GET /echo"
+     }
+    ],
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Read what the service received, with a header of the call"
+     },
+     "sub": {
+      "route": "GET /echo"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "client"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "client"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada speaks \"fr-FR\" from \"Asia/Tokyo\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada reads the echo with the header \"accept-language\" set to \"de-DE\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the service received from Ada the header \"accept-language\" set to \"de-DE\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
  "http/query-and-headers.feature:9|The actor's API key and the call's query both reach the service": {
   "box": {
    "scene": {

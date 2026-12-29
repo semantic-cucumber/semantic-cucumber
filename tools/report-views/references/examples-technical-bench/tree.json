@@ -9,7 +9,7 @@
     "useCases": null
    },
    {
-    "count": 23,
+    "count": 25,
     "node": "d|http",
     "open": false,
     "title": "Http",
@@ -143,7 +143,7 @@
     ]
    },
    {
-    "count": 23,
+    "count": 25,
     "node": "d|http",
     "open": true,
     "title": "Http",
@@ -392,7 +392,7 @@
      },
      {
       "apart": false,
-      "count": 1,
+      "count": 3,
       "label": "Read what the service received, with a header of the call",
       "node": "u|http|Read what the service received, with a header of the call",
       "open": true,
@@ -401,6 +401,28 @@
         "current": false,
         "key": "http/query-and-headers.feature:15|A header of the call reaches the service beside the actor's",
         "name": "A header of the call reaches the service beside the actor's",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "http/query-and-headers.feature:22|The actor's language and time zone reach the service",
+        "name": "The actor's language and time zone reach the service",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "http/query-and-headers.feature:29|A header of the call replaces the actor's language",
+        "name": "A header of the call replaces the actor's language",
         "status": {
          "label": {
           "key": "status.passed"

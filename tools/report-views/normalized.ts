@@ -4,7 +4,7 @@
  */
 const VOLATILE_KEYS: ReadonlySet<string> = new Set(['durationMs', 'startedAt', 'endedAt', 'traceId', 'spanId', 'parentSpanId', 'replay', 'replayNodes']);
 
-/** What a run writes inside a text it keeps, a sample or a response: its dates and the identifiers it draws. */
+/** What a run writes inside a text it keeps, a sample or a response: its dates, the identifiers it draws, its browser. */
 const VOLATILE_TEXTS: readonly (readonly [RegExp, string])[] = [
   [/[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT/g, '<date>'],
   [/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?/g, '<time>'],
@@ -12,6 +12,8 @@ const VOLATILE_TEXTS: readonly (readonly [RegExp, string])[] = [
   [/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '<uuid>'],
   [/\b[0-9a-f]{24}\b/g, '<object id>'],
   [/\b1[6-9]\d{11}\b/g, '<epoch>'],
+  [/(?<=HeadlessChrome\/)[\d.]+/g, '<browser version>'],
+  [/(?:\\*"[^"\\]+\\*";v=\\*"\d+\\*"(?:, )?)+/g, '<browser brands>'],
   [/scrypt\$[\w-]+\$[\w-]+/g, '<password hash>'],
 ];
 

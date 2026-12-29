@@ -575,10 +575,10 @@
        "label": {
         "key": "systems.stat.scenarios",
         "params": {
-         "count": 1
+         "count": 3
         }
        },
-       "value": 1
+       "value": 3
       },
       "name": "Read what the service received, with a header of the call",
       "outcomes": [
@@ -3358,7 +3358,9 @@
    "cases": [
     {
      "authentications": [],
-     "facts": [],
+     "facts": [
+      "language and time zone"
+     ],
      "label": {
       "key": "case.nominal"
      },
@@ -3368,7 +3370,7 @@
        "tone": "ok"
       }
      ],
-     "scenarios": "1",
+     "scenarios": "3",
      "status": {
       "text": {
        "key": "common.covered"
@@ -3446,10 +3448,10 @@
      "label": {
       "key": "systems.stat.scenarios",
       "params": {
-       "count": 1
+       "count": 3
       }
      },
-     "value": "1"
+     "value": "3"
     },
     {
      "label": {
