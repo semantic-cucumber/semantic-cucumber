@@ -8,6 +8,8 @@ import { departuresFromTheReference } from '../../../../../tools/report-mutation
 
 const catalog = reportMutations('apps/demo-shop/catalog', { stack: 'kafka' });
 const facts = catalog.sweep.without.Then.Fact().mutants;
+// The document names the server the kafka stack publishes catalog on (docker-compose.yml), as a generated one does.
+const serverNamedInFull = catalog.edited('../../openapi.json', [['"paths": {', '"servers": [{ "url": "http://localhost:3005" }],\n  "paths": {']]);
 const onTheBus = (mutant: MutationHandle) => mutant.swept?.systems.some((system) => system.startsWith('bus:')) === true;
 
 beforeAll(() => catalog.play(), 20 * 60_000);
@@ -128,5 +130,13 @@ describe('what the report once got wrong', () => {
     // reviews.feature:17 GET the reviews, :10 POST a review.
     expect(routes).toMatchObject({ total: 8, covered: 8, orphans: [] });
     expect(routes?.untested.map((route) => `${route.method} ${route.path}`)).toEqual([]);
+  });
+
+  it('measures them the same once the document names its server by a full URL', () => {
+    // The server has no path: the eight routes are those of the document as written, each sent as counted above.
+    const routes = serverNamedInFull.report.http;
+
+    expect(routes).toMatchObject({ total: 8, covered: 8, orphans: [] });
+    expect(routes?.routes.map((route) => `${route.method} ${route.path}`)).toContain('GET /products/{sku}');
   });
 });

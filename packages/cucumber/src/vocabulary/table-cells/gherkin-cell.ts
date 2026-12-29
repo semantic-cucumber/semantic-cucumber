@@ -29,8 +29,6 @@ export function cellMatches(expected: string, actual: unknown, reference: TimeRe
   switch (typeof actual) {
     case 'number':
       return expected.trim() !== '' && Number(expected) === actual;
-    case 'boolean':
-      return (expected === 'true') === actual;
     case 'string':
       return expected === actual;
     case 'object':

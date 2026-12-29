@@ -1,16 +1,32 @@
-import { closingBracket, endOfString, endOfComment } from '../../support/text/source-tokens';
+import { closingBracket, endOfComment, endOfString } from '../../support/text/source-tokens';
+import { commentsOf } from './comments-of-source';
 export { blankTokens, blankCommentTokens, endOfRegularExpression } from '../../support/text/source-tokens';
+
 /**
  * Preserves lengths and line breaks, otherwise a commented-out declaration would count as live. Only whole-line and
- * block comments: a trailing `//` is left alone because an unescaped slash may belong to a regular expression.
+ * block comments: a trailing `//` is left as it is. Strings, templates, regular expressions and those trailing comments
+ * are passed over: the slash and star of `'/orders/*'` open no comment, which would hide the steps up to the next close.
  *
  * Reading actions depends on it too: an apostrophe in a comment (« l'effet ») is taken for an opening quote and brace
  * balancing drifts.
  */
 export function blankComments(content: string): string {
-  const blank = (match: string) => match.replace(/[^\n]/g, ' ');
-
-  return content.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/^[ \t]*\/\/.*$/gm, blank);
+  const read: string[] = [];
+  let from = 0;
+  let isCodeOnLine = false;
+  const keep = (text: string) => {
+    const lineStart = text.lastIndexOf('\n') + 1;
+    isCodeOnLine = (lineStart === 0 && isCodeOnLine) || text.slice(lineStart).trim() !== '';
+    read.push(text);
+  };
+  for (const { kind, start, end } of commentsOf(content)) {
+    keep(content.slice(from, start));
+    const comment = content.slice(start, end);
+    keep(kind === 'line' && isCodeOnLine ? comment : blank(comment));
+    from = end;
+  }
+  read.push(content.slice(from));
+  return read.join('');
 }
 
 const COMMENT_OR_WHAT_HIDES_ONE = /\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*|'(?:\\[\s\S]|[^'\\\n])*'?|"(?:\\[\s\S]|[^"\\\n])*"?|`(?:\\[\s\S]|[^`\\])*`?|\\[\s\S]/g;
@@ -20,7 +36,7 @@ const COMMENT_OR_WHAT_HIDES_ONE = /\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*|'(?:\\[\s\S
  * and an escaped slash is passed over, so the `\//` that ends a regular expression opens no comment.
  */
 export function blankEveryComment(content: string): string {
-  return content.replace(COMMENT_OR_WHAT_HIDES_ONE, (read) => (read.startsWith('/') ? read.replace(/[^\r\n]/g, ' ') : read));
+  return content.replace(COMMENT_OR_WHAT_HIDES_ONE, (read) => (read.startsWith('/') ? blank(read) : read));
 }
 
 /** Comments and the inside of strings: what is left reads as code, lengths and lines kept. */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { blankEveryComment, callArguments, endOfCallChain, literalField } from '../../../src/analysis/sources/source-text';
+import { blankComments, blankEveryComment, callArguments, endOfCallChain, literalField } from '../../../src/analysis/sources/source-text';
 
 describe('the string literal a field holds', () => {
   it("keeps an apostrophe inside double quotes", () => {
@@ -22,6 +22,92 @@ describe('the string literal a field holds', () => {
   it('reads nothing when the field holds no literal', () => {
     expect(literalField('{ description: DESCRIPTION }', 'description')).toBeUndefined();
     expect(literalField('{ route: "GET /x" }', 'description')).toBeUndefined();
+  });
+});
+
+describe('a source read without its whole-line and block comments', () => {
+  const spacesFor = (comment: string) => comment.replace(/[^\n]/g, ' ');
+
+  it('blanks both, and leaves a trailing comment', () => {
+    const block = '/* c\nd */';
+    expect(blankComments(`a(); // b\n  // e\n${block} f();`)).toBe(`a(); // b\n  ${spacesFor('// e')}\n${spacesFor(block)} f();`);
+  });
+
+  it.each([
+    ['a single-quoted string', "'GET /orders/*'"],
+    ['a double-quoted string', '"GET /orders/*"'],
+    ['a string that escapes its quote', String.raw`'the cart\'s /orders/*'`],
+    ['a template', '`/orders/*`'],
+    ['a template past a hole that holds one', '`${f(`a`)}/orders/*`'],
+    ['a regular expression', String.raw`/^\/orders[/*]'/`],
+    ['a trailing comment', "b); // don't serve /orders/*"],
+  ])('keeps the steps between %s that holds a slash and a star and the next comment', (_, written) => {
+    const comment = '/* later */';
+    const code = `route(${written});\nGiven('a cart', add);\n`;
+    expect(blankComments(`${code}${comment}\nb();`)).toBe(`${code}${spacesFor(comment)}\nb();`);
+  });
+
+  it('opens nothing with the slash and star of a whole-line comment', () => {
+    const line = '// serves /orders/*';
+    expect(blankComments(`${line}\nGiven('a cart', add); /* x */`)).toBe(`${spacesFor(line)}\nGiven('a cart', add); ${spacesFor('/* x */')}`);
+  });
+
+  it('blanks a comment past the apostrophe of a text no quote closes', () => {
+    expect(blankComments("<p>don't</p>\n/* it's */")).toBe(`<p>don't</p>\n${spacesFor("/* it's */")}`);
+  });
+
+  it.each([
+    ['in the hole of a template', (comment: string) => `f(\`a \${${comment} 1} /* text */\`);`],
+    ['past an apostrophe in the text of an element', (comment: string) => `const x = <p>don't {${comment}}</p>;`],
+    ['past an apostrophe that follows an element that closes itself', (comment: string) => `const x = <p><Total of={cart} /> don't</p>; ${comment}`],
+    ['past an apostrophe in an element within another', (comment: string) => `const x = <ul><li>don't</li></ul>; ${comment}`],
+    ['past a division that follows an index', (comment: string) => `const half = prices[0] / 2; ${comment} g('/');`],
+    ['between the type parameters of an arrow', (comment: string) => `const pick = <T ${comment} extends 'cart' | 'order'>(it: T) => it;`],
+    ['past a regular expression that follows a condition', (comment: string) => `if (ready(now)) /["]/.test(s); ${comment}`],
+    ['past a regular expression a value is compared to', (comment: string) => `const r = a > /"/.test(s); ${comment}`],
+    ['past a regular expression a value is shifted by', (comment: string) => `const r = a >> /"/.test(s); ${comment}`],
+    ['past an object divided', (comment: string) => `const ratio = {} / 2; ${comment}`],
+    ['past an object returned and divided', (comment: string) => `return { a: { b: 1 } } / 2; ${comment}`],
+    ['past a regular expression that follows a block', (comment: string) => `if (a) { b(); } /["]/.test(s); ${comment}`],
+    ['past a division that follows a call', (comment: string) => `f(a) / 2; ${comment} g('/');`],
+    ['past the type parameters of an arrow', (comment: string) => `const same = <T>(it: T) => it; ${comment}`],
+  ])('blanks a comment %s', (_, around) => {
+    const comment = "/* Given('ghost', cb); */";
+    expect(blankComments(around(comment))).toBe(around(spacesFor(comment)));
+  });
+
+  it('blanks a comment before a regular expression and the one past it', () => {
+    const [before, after] = ['/* note */', '/* later */'];
+    expect(blankComments(`const r = ${before} /"/; ${after}`)).toBe(`const r = ${spacesFor(before)} /"/; ${spacesFor(after)}`);
+  });
+
+  it('keeps the line breaks of a Windows source', () => {
+    expect(blankComments('/* a\r\nb */\r\nc();')).toBe('    \r\n    \r\nc();');
+  });
+
+  it('keeps the text of an element that reads as a comment', () => {
+    const source = `const x = <a href='//shop.test'>see // here and /* there */</a>;`;
+    expect(blankComments(source)).toBe(source);
+  });
+
+  it('blanks a line comment that only a block comment precedes on its line', () => {
+    expect(blankComments('/* a */ // b')).toBe(' '.repeat(12));
+  });
+
+  it('reads a source of many type parameters in a time that grows with its length', () => {
+    const start = performance.now();
+    blankComments('const id = <T>(it: T) => it;\n'.repeat(40_000));
+    expect(performance.now() - start).toBeLessThan(1500);
+  });
+
+  it('reads a source of many comments in a time that grows with its length', () => {
+    const start = performance.now();
+    blankComments('a();\n// b\n'.repeat(55_000));
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
+  it('hides nothing behind a comment left open', () => {
+    expect(blankComments("/* a\nGiven('b', c);")).toBe("/* a\nGiven('b', c);");
   });
 });
 

@@ -83,22 +83,27 @@ export function readTsoaRoutes(source: string): HttpRoute[] {
   return dedupe(routes);
 }
 
-/** Full path = base + path; the base is `servers[].url` in OpenAPI 3, `basePath` in Swagger 2. Tolerates a partial document. */
-export function readOpenApiRoutes(spec: unknown): HttpRoute[] {
+/**
+ * Full path = base + path; the base is the path of the first `servers[].url` in OpenAPI 3 — the operation's, else its
+ * path's, else the document's —, `basePath` in Swagger 2. A relative server is relative to `documentUrl`, where the
+ * document was served, else to the root. Tolerates a partial document.
+ */
+export function readOpenApiRoutes(spec: unknown, documentUrl?: string): HttpRoute[] {
   if (spec === null || typeof spec !== 'object') return [];
   const doc = spec as Record<string, unknown>;
-  const base = openApiBase(doc);
   const paths = doc['paths'];
   if (paths === null || typeof paths !== 'object') return [];
 
+  const documentBase = serverPath(doc, documentUrl) ?? swaggerBase(doc);
   const routes: HttpRoute[] = [];
   for (const [path, item] of Object.entries(paths as Record<string, unknown>)) {
     if (item === null || typeof item !== 'object') continue;
+    const pathBase = serverPath(item, documentUrl) ?? documentBase;
     for (const method of HTTP_METHODS) {
       const op = (item as Record<string, unknown>)[method];
       if (op === undefined) continue;
       const tag = firstTag(op);
-      routes.push({ method: method.toUpperCase(), path: join(base, path), ...(tag === undefined ? {} : { tag }) });
+      routes.push({ method: method.toUpperCase(), path: join(serverPath(op, documentUrl) ?? pathBase, path), ...(tag === undefined ? {} : { tag }) });
     }
   }
   return dedupe(routes);
@@ -110,12 +115,42 @@ function firstTag(op: unknown): string | undefined {
   return Array.isArray(tags) && typeof tags[0] === 'string' ? tags[0] : undefined;
 }
 
-function openApiBase(doc: Record<string, unknown>): string {
-  const servers = doc['servers'];
-  if (Array.isArray(servers) && servers[0] !== null && typeof servers[0] === 'object') {
-    const url = (servers[0] as Record<string, unknown>)['url'];
-    if (typeof url === 'string') return stripTrailingSlash(url);
+/** The path the first server of a document, a path or an operation serves under; undefined when it names none. */
+function serverPath(described: unknown, documentUrl: string | undefined): string | undefined {
+  const servers = (described as { readonly servers?: unknown } | null)?.servers;
+  const server = Array.isArray(servers) ? (servers[0] as { readonly url?: unknown; readonly variables?: unknown } | null | undefined) : undefined;
+  if (typeof server?.url !== 'string') return undefined;
+  const written = withDefaults(server.url, server.variables);
+  const path = pathOfUrl(written);
+  if (path === '' || path.startsWith('/')) return withoutDotSegments(path);
+  const folder = documentUrl === undefined ? '/' : pathOfUrl(documentUrl).replace(/[^/]*$/, '') || '/';
+  return withoutDotSegments(`${folder}${path}`);
+}
+
+// Not through `URL`, which would encode the braces of a parameter.
+function pathOfUrl(url: string): string {
+  return url.replace(/[?#].*$/, '').replace(/^(?:[a-z][a-z\d+.-]*:)?\/\/[^/]*/i, '');
+}
+
+/** An absolute path once its `.` and `..` are followed, without its last slash; an empty segment is one like another. */
+function withoutDotSegments(path: string): string {
+  const served: string[] = [];
+  for (const segment of path.split('/').slice(1)) {
+    if (segment === '..') served.pop();
+    else if (segment !== '.') served.push(segment);
   }
+  return stripTrailingSlash(served.map((segment) => `/${segment}`).join(''));
+}
+
+/** `{version}` reads the default the server declares for it; one without a default stays, as a parameter of the path. */
+function withDefaults(url: string, variables: unknown): string {
+  return url.replace(/\{([^{}]+)\}/g, (written, name: string) => {
+    const value = (variables as Record<string, { readonly default?: unknown } | null> | null | undefined)?.[name]?.default;
+    return typeof value === 'string' || typeof value === 'number' ? String(value) : written;
+  });
+}
+
+function swaggerBase(doc: Record<string, unknown>): string {
   const basePath = doc['basePath'];
   return typeof basePath === 'string' ? stripTrailingSlash(basePath) : '';
 }
