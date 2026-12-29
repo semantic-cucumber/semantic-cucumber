@@ -175,12 +175,20 @@ describe('the route inventory', () => {
     const translate = createTranslator(CATALOGS.en, 'en');
     const document = 'openapi: 3.0.3\npaths:\n  /orders:\n    get: {}\n';
 
-    const serving = async (status: number, body: string): Promise<{ url: string; close: () => Promise<void> }> => {
-      const server = http.createServer((_request, response) => response.writeHead(status).end(body));
+    const startServer = async (answer: http.RequestListener): Promise<{ urlOf: (path: string) => string; close: () => Promise<void> }> => {
+      const server = http.createServer(answer);
       await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
       const { port } = server.address() as AddressInfo;
-      return { url: `http://127.0.0.1:${port}/v3/api-docs`, close: () => new Promise((resolve) => server.close(() => resolve())) };
+      return { urlOf: (path) => `http://127.0.0.1:${port}${path}`, close: () => new Promise((resolve) => server.close(() => resolve())) };
     };
+    const serving = async (status: number, body: string): Promise<{ url: string; close: () => Promise<void> }> => {
+      const { urlOf, close } = await startServer((_request, response) => response.writeHead(status).end(body));
+      return { url: urlOf('/v3/api-docs'), close };
+    };
+    const servingBehindARedirection = () =>
+      startServer((request, response) =>
+        request.url === '/docs' ? response.writeHead(302, { location: '/api/openapi.yaml?token=a-secret' }).end() : response.end(`servers:\n  - url: ./v1\n${document}`),
+      );
     const projectDeclaring = (url: string): { project: string; root: string } => {
       const project = fs.mkdtempSync(path.join(os.tmpdir(), 'project-'));
       fs.writeFileSync(path.join(project, 'package.json'), '{}');
@@ -201,17 +209,27 @@ describe('the route inventory', () => {
       expect(httpRoutesFrom(routesSourceOf(project, root))?.routes).toEqual([{ method: 'GET', path: '/orders' }]);
     });
 
-    it('reads a relative server from where the document was found, redirections followed', async () => {
-      const server = http.createServer((request, response) =>
-        request.url === '/docs' ? response.writeHead(302, { location: '/api/openapi.yaml' }).end() : response.end(`servers:\n  - url: ./v1\n${document}`),
-      );
-      await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-      const { project, root } = projectDeclaring(`http://127.0.0.1:${(server.address() as AddressInfo).port}/docs`);
+    it.each([
+      ['at the URL declared', '/api/openapi.yaml'],
+      ['once redirections are followed', '/docs'],
+    ])('reads a relative server from where the document was found, %s', async (_, declared) => {
+      const application = await servingBehindARedirection();
+      const { project, root } = projectDeclaring(application.urlOf(declared));
 
       await fetchServedRoutes(project);
-      await new Promise((resolve) => server.close(resolve));
+      await application.close();
 
       expect(httpRoutesFrom(routesSourceOf(project, root))?.routes).toEqual([{ method: 'GET', path: '/api/v1/orders' }]);
+    });
+
+    it('keeps nothing of the query a redirection adds, which may hold a token', async () => {
+      const application = await servingBehindARedirection();
+      const { project, root } = projectDeclaring(application.urlOf('/docs'));
+
+      await fetchServedRoutes(project);
+      await application.close();
+
+      expect(fs.readFileSync(routesSourceOf(project, root), 'utf8')).not.toContain('a-secret');
     });
 
     it('names the URL as the source of the routes', async () => {
