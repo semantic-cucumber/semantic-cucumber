@@ -42,6 +42,7 @@ describe('readOpenApiRoutes', () => {
     ['a path relative to the document', { url: './v1' }, '/v1/orders'],
     ['the root', { url: '/' }, '/orders'],
     ['variables', { url: 'https://{host}/{version}', variables: { host: { default: 'api.example.com' }, version: { default: 'v2' } } }, '/v2/orders'],
+    ['a variable whose default YAML reads as a number', { url: 'https://api.example.com/v{version}', variables: { version: { default: 2 } } }, '/v2/orders'],
     ['a variable without a default', { url: 'https://api.example.com/{tenant}' }, '/{tenant}/orders'],
   ])('keeps only the path of a server given as %s', (_, server, path) => {
     expect(readOpenApiRoutes({ servers: [server], paths: { '/orders': { get: {} } } })).toEqual([{ method: 'GET', path }]);
@@ -53,6 +54,7 @@ describe('readOpenApiRoutes', () => {
     ['../v1', '/v1/orders'],
     ['/v1', '/v1/orders'],
     ['https://eu.example.com/v1', '/v1/orders'],
+    ['https://eu.example.com', '/orders'],
   ])('reads the server %s from where the document was served', (server, path) => {
     const spec = { servers: [{ url: server }], paths: { '/orders': { get: {} } } };
 
