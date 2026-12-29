@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { HttpClient } from '../../src/http/http-client';
+import type { WiremockAdminClient } from '../../src/http/wiremock-admin-client';
 import { WiremockDriver } from '../../src/http/wiremock.driver';
 
 function fakeWiremock(stubs: Record<string, { url: string; method: string; body: unknown; headers?: Record<string, string> }[]>) {
@@ -16,7 +16,7 @@ function fakeWiremock(stubs: Record<string, { url: string; method: string; body:
     for (const name of Object.keys(ids)) ids[name] = `reloaded-${ids[name]}`;
   };
 
-  const client: HttpClient = {
+  const client: WiremockAdminClient = {
     async postJson<T>(path: string, body: unknown): Promise<T> {
       posted.push({ path, body });
       return { id: `posé-${posted.length}` } as T;
@@ -56,7 +56,7 @@ describe('WiremockDriver', () => {
   it('returns the calls a stub received', async () => {
     const { client } = fakeWiremock({ 'mailer-send-confirmation': [mail] });
 
-    const received = await new WiremockDriver(client).recorded('mailer-send-confirmation');
+    const received = await WiremockDriver.of(client).recorded('mailer-send-confirmation');
 
     expect(received).toEqual([
       { url: '/mailer/v1/messages', method: 'POST', body: { to: 'alice@demo-shop.test' }, bodyText: '{"to":"alice@demo-shop.test"}', headers: {} },
@@ -73,7 +73,7 @@ describe('WiremockDriver', () => {
       ],
     });
 
-    const received = await new WiremockDriver(client).recorded('stub');
+    const received = await WiremockDriver.of(client).recorded('stub');
 
     expect(received.map((r) => r.bodyText)).toEqual(['', 'déjà du texte']);
     expect(received.map((r) => r.body)).toEqual([undefined, 'déjà du texte']);
@@ -87,10 +87,10 @@ describe('WiremockDriver', () => {
       ],
     });
 
-    const [asText, announcedJson] = await new WiremockDriver(client).recorded('stub');
+    const [asText, announcedJson] = await WiremockDriver.of(client).recorded('stub');
 
     expect(asText!.body).toBe('{"looks":"json"}');
-    expect(() => announcedJson!.body).toThrow('The body is announced as application/json, but it is not JSON: pas du json');
+    expect(() => announcedJson!.body).toThrow('The body is announced as application/json, but it is not JSON. It starts with "pas du json".');
     expect(announcedJson!.bodyText).toBe('pas du json');
   });
 
@@ -99,7 +99,7 @@ describe('WiremockDriver', () => {
       stub: [{ url: '/a', method: 'GET', body: null, headers: { Authorization: 'Bearer service-token', Host: 'inventory-api' } }],
     });
 
-    const [call] = await new WiremockDriver(client).recorded('stub');
+    const [call] = await WiremockDriver.of(client).recorded('stub');
 
     expect(call!.headers).toEqual({ authorization: 'Bearer service-token', host: 'inventory-api' });
   });
@@ -115,7 +115,7 @@ describe('WiremockDriver', () => {
       ],
     });
 
-    const received = await new WiremockDriver(client).recorded('stub');
+    const received = await WiremockDriver.of(client).recorded('stub');
 
     expect(received.map((r) => r.url)).toEqual([
       '/orders?reference=ancien',
@@ -125,7 +125,7 @@ describe('WiremockDriver', () => {
 
   // The served response is the other half of the exchange — what the app received.
   it('carries the served response, status and body, next to the request', async () => {
-    const client: HttpClient = {
+    const client: WiremockAdminClient = {
       async getJson<T>(): Promise<T> {
         return {
           requests: [
@@ -145,7 +145,7 @@ describe('WiremockDriver', () => {
       async putText(): Promise<void> {},
     };
 
-    const [call] = await new WiremockDriver(client).everything();
+    const [call] = await WiremockDriver.of(client).everything();
 
     expect(call).toEqual({
       url: '/orders/o1',
@@ -162,7 +162,7 @@ describe('WiremockDriver', () => {
   // An id changes on every reload, a name belongs to the project.
   it('resolves the stub name to its id, only once', async () => {
     const { client, asked } = fakeWiremock({ stub: [mail] });
-    const driver = new WiremockDriver(client);
+    const driver = WiremockDriver.of(client);
 
     await driver.recorded('stub');
     await driver.recorded('stub');
@@ -172,7 +172,7 @@ describe('WiremockDriver', () => {
 
   it('asks for the ids again when the project reloads its stubs', async () => {
     const { client, asked } = fakeWiremock({ stub: [mail] });
-    const driver = new WiremockDriver(client);
+    const driver = WiremockDriver.of(client);
 
     await driver.recorded('stub');
     driver.forget();
@@ -184,7 +184,7 @@ describe('WiremockDriver', () => {
   // A suite that reloads its mappings in a Before gives them new identifiers under the same names.
   it('still observes a suite stub reloaded between two scenarios', async () => {
     const { client, reload } = fakeWiremock({ 'mailer-send-confirmation': [mail] });
-    const driver = new WiremockDriver(client);
+    const driver = WiremockDriver.of(client);
     await driver.recorded('mailer-send-confirmation');
 
     reload();
@@ -196,7 +196,7 @@ describe('WiremockDriver', () => {
   it('says what is loaded when the requested stub does not exist', async () => {
     const { client } = fakeWiremock({ 'mailer-send-confirmation': [] });
 
-    await expect(new WiremockDriver(client).recorded('inventory-reserve-stock')).rejects.toThrowError(
+    await expect(WiremockDriver.of(client).recorded('inventory-reserve-stock')).rejects.toThrowError(
       /No mock named "inventory-reserve-stock".*mailer-send-confirmation/s,
     );
   });
@@ -205,7 +205,7 @@ describe('WiremockDriver', () => {
     it('returns only the calls that appeared since the mark', async () => {
       const received = [mail];
       const { client } = fakeWiremock({ stub: received });
-      const journal = new WiremockDriver(client).journal('stub');
+      const journal = WiremockDriver.of(client).journal('stub');
 
       const mark = await journal.mark();
       // Wiremock puts the newest at the head of the journal: `unshift` reproduces that real order, which is what
@@ -221,7 +221,7 @@ describe('WiremockDriver', () => {
     it('is named after the stub', async () => {
       const { client } = fakeWiremock({ stub: [] });
 
-      expect(new WiremockDriver(client).journal('stub').name).toBe('http:stub');
+      expect(WiremockDriver.of(client).journal('stub').name).toBe('http:stub');
     });
   });
 });
@@ -231,7 +231,7 @@ describe('the shared fetch of the journal', () => {
   // make thirty round trips for the same answer.
   it('fetches only once for simultaneous reads', async () => {
     const { client, asked } = fakeWiremock({ stub: [mail] });
-    const driver = new WiremockDriver(client);
+    const driver = WiremockDriver.of(client);
 
     await Promise.all([driver.everything(), driver.everything(), driver.everything()]);
 
@@ -241,7 +241,7 @@ describe('the shared fetch of the journal', () => {
   // Reads apart in time share nothing, or a Then waiting for asynchronous work would always see the same answer.
   it('fetches again for a later read', async () => {
     const { client, asked } = fakeWiremock({ stub: [mail] });
-    const driver = new WiremockDriver(client);
+    const driver = WiremockDriver.of(client);
 
     await driver.everything();
     await new Promise((resolve) => setTimeout(resolve, 5));
@@ -263,7 +263,7 @@ describe('the stub a scenario sets', () => {
   it('translates body.equals into JSON equality, array order ignored', async () => {
     const { client, posted } = fakeWiremock({});
 
-    await new WiremockDriver(client).stub({
+    await WiremockDriver.of(client).stub({
       name: 'orders-by-warehouse',
       match: { method: 'POST', path: '/public/orders', body: { equals: { warehouseIds: ['w1'] } } },
       response: { status: 200 },
@@ -275,7 +275,7 @@ describe('the stub a scenario sets', () => {
 
   it('answers no body when the mock is given none, and JSON when it is', async () => {
     const { client, posted } = fakeWiremock({});
-    const driver = new WiremockDriver(client);
+    const driver = WiremockDriver.of(client);
 
     await driver.stub({ name: 'catalog-down', match: { method: 'GET', path: '/products/:sku' }, response: { status: 503 } });
     await driver.stub({ name: 'catalog-product', match: { method: 'GET', path: '/products/:sku' }, response: { status: 200, body: { sku: 'mug' } } });
@@ -287,7 +287,7 @@ describe('the stub a scenario sets', () => {
   it('answers a file by its bytes in base64, under its type', async () => {
     const { client, posted } = fakeWiremock({});
 
-    await new WiremockDriver(client).stub({
+    await WiremockDriver.of(client).stub({
       name: 'thumbnail',
       match: { method: 'GET', path: '/thumbnails/:id' },
       response: { status: 200, file: { name: 'fixtures/beach.jpg', contentType: 'image/jpeg', bytes: new Uint8Array([0xff, 0xd8, 0xff]) } },
@@ -297,7 +297,7 @@ describe('the stub a scenario sets', () => {
   });
 
   it('records a call its file answered with the file, never its bytes', async () => {
-    const client: HttpClient = {
+    const client: WiremockAdminClient = {
       postJson: async <T>() => ({ id: 'm-1' }) as T,
       putJson: async <T>() => undefined as T,
       deleteJson: async <T>() => undefined as T,
@@ -313,7 +313,7 @@ describe('the stub a scenario sets', () => {
         }) as T,
       putText: async () => undefined,
     };
-    const driver = new WiremockDriver(client);
+    const driver = WiremockDriver.of(client);
     await driver.stub({
       name: 'thumbnail',
       match: { method: 'GET', path: '/thumbnails/:id' },
@@ -336,20 +336,20 @@ describe('the stub a scenario sets', () => {
   // Setting twice would stack two competing mappings of the same priority on the same pattern, and let insertion
   // order decide.
   it('replaces its own instead of stacking a second one', async () => {
-    const { client, posted, updated } = fakeWiremock({});
-    const driver = new WiremockDriver(client);
+    const { client, posted, deleted } = fakeWiremock({});
+    const driver = WiremockDriver.of(client);
 
     await driver.stub(stub);
     await driver.stub(stub);
 
-    expect(posted).toHaveLength(1);
-    expect(updated.map((u) => u.path)).toEqual(['/__admin/mappings/posé-1']);
+    expect(deleted).toEqual(['/__admin/mappings/posé-1']);
+    expect(posted[1]?.body).toMatchObject({ id: 'posé-1' });
   });
 
   // The project may reset its mappings without telling us: the remembered id then points to nothing.
   it('sets the stub again when the remembered id no longer holds', async () => {
     const { client, posted, absent } = fakeWiremock({});
-    const driver = new WiremockDriver(client);
+    const driver = WiremockDriver.of(client);
 
     await driver.stub(stub);
     absent.add('/__admin/mappings/posé-1');
@@ -360,7 +360,7 @@ describe('the stub a scenario sets', () => {
 
   it('forgets what it set when the project reloads its stubs', async () => {
     const { client, posted, updated } = fakeWiremock({});
-    const driver = new WiremockDriver(client);
+    const driver = WiremockDriver.of(client);
 
     await driver.stub(stub);
     driver.forget();
@@ -374,7 +374,7 @@ describe('the stub a scenario sets', () => {
   // update of a mapping that no longer exists.
   it('deletes the stubs it set from the server, then starts afresh', async () => {
     const { client, posted, updated, deleted } = fakeWiremock({});
-    const driver = new WiremockDriver(client);
+    const driver = WiremockDriver.of(client);
 
     await driver.stub(stub);
     await driver.resetPlaced();
@@ -389,7 +389,7 @@ describe('the stub a scenario sets', () => {
   // an admin detail.
   it('tolerates a stub already gone at cleanup', async () => {
     const { client, absent } = fakeWiremock({});
-    const driver = new WiremockDriver(client);
+    const driver = WiremockDriver.of(client);
 
     await driver.stub(stub);
     absent.add('/__admin/mappings/posé-1');
@@ -404,14 +404,14 @@ describe('the calls a scenario leaves in the journal', () => {
   it('are emptied from the server', async () => {
     const { client, deleted } = fakeWiremock({});
 
-    await new WiremockDriver(client).forgetCalls();
+    await WiremockDriver.of(client).forgetCalls();
 
     expect(deleted).toEqual(['/__admin/requests']);
   });
 
   it('are read afresh once forgotten, never from an answer fetched before', async () => {
     const { client, asked } = fakeWiremock({});
-    const driver = new WiremockDriver(client);
+    const driver = WiremockDriver.of(client);
 
     const before = driver.everything();
     await driver.forgetCalls();
@@ -422,7 +422,7 @@ describe('the calls a scenario leaves in the journal', () => {
 
   it('leave the read that replaced them shared until its own release', async () => {
     const { client, asked } = fakeWiremock({});
-    const driver = new WiremockDriver(client);
+    const driver = WiremockDriver.of(client);
     await driver.everything();
     await driver.forgetCalls();
 
@@ -440,7 +440,7 @@ describe('the static baseline', () => {
   it('does nothing when no baseline is configured', async () => {
     const { client, deleted, posted } = fakeWiremock({});
 
-    await new WiremockDriver(client).loadBaseline();
+    await WiremockDriver.of(client).loadBaseline();
 
     expect(deleted).toEqual([]);
     expect(posted).toEqual([]);
@@ -454,7 +454,7 @@ describe('the static baseline', () => {
       files: [{ name: 'get-order.json', content: '{"id":1}' }],
     });
 
-    await new WiremockDriver(client, baseline).loadBaseline();
+    await WiremockDriver.of(client, baseline).loadBaseline();
 
     expect(deleted).toEqual(['/__admin/mappings']);
     expect(putFiles).toEqual([{ path: '/__admin/files/get-order.json', body: '{"id":1}' }]);
@@ -464,7 +464,7 @@ describe('the static baseline', () => {
 });
 
 describe('what run --observe reads of WireMock', () => {
-  function adminAnswering(answers: Record<string, unknown>): HttpClient {
+  function adminAnswering(answers: Record<string, unknown>): WiremockAdminClient {
     return {
       postJson: async <T>() => undefined as T,
       putJson: async <T>() => undefined as T,
@@ -489,7 +489,7 @@ describe('what run --observe reads of WireMock', () => {
       },
     });
 
-    const calls = await new WiremockDriver(client).everything();
+    const calls = await WiremockDriver.of(client).everything();
 
     expect(calls).toEqual([
       { url: '/v1/unknown', method: 'GET', bodyText: '', headers: { host: 'wiremock:8080' }, host: 'wiremock:8080', matched: false, responseStatus: 404 },
@@ -512,6 +512,6 @@ describe('what run --observe reads of WireMock', () => {
     const mapping = { id: 'm-1', name: 'profile-of-alice', request: { method: 'GET', urlPath: '/v1/customers/me' }, response: { status: 200, jsonBody: { roles: ['customer'] } } };
     const client = adminAnswering({ '/__admin/mappings': { mappings: [mapping] } });
 
-    expect(await new WiremockDriver(client).mappings()).toEqual([mapping]);
+    expect(await WiremockDriver.of(client).mappings()).toEqual([mapping]);
   });
 });

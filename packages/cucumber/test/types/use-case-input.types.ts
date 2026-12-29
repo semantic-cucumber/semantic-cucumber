@@ -1,4 +1,4 @@
-import { Then, UseCases, Events, HumanActor, Actors, type HttpResponse, type InputOf, type UseCase } from '../../src/index';
+import { Then, UseCases, Messages, HumanActor, Actors, type HttpResponse, type InputOf, type UseCase } from '../../src/index';
 
 type AnonymousActor = InstanceType<typeof Actors.Anonymous>;
 
@@ -113,7 +113,7 @@ UseCases.create({
   http: { route: { method: 'GET', path: '/orders/:id' }, access: 'authenticated', exec: (http, { id }) => http.call({ params: { id } }) },
 });
 
-const orderConfirmed = Events.message<{ orderId: string }>({ topic: 'inventory', event: 'OrderConfirmed', key: (payload) => payload.orderId });
+const orderConfirmed = Messages.create<{ orderId: string }>({ topic: 'inventory', name: 'OrderConfirmed', key: (payload) => payload.orderId });
 const placeOrderOrAnnounced = UseCases.create({
   description: 'Place an order',
   http: { route: { method: 'POST', path: '/orders' }, access: 'authenticated', exec: (http, { sku }: { sku: string }) => http.call({ body: { sku } }) },

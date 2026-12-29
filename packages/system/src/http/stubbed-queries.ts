@@ -72,7 +72,7 @@ export function assertAwaitedWritesStubbed(): void {
   const missing = awaitedWrites.filter((awaited) => !stubbedWrites.has(awaited.write));
   if (missing.length === 0) return;
   throw new Error(
-    missing.map(({ read, write }) => `${read} waits for ${write.name}, which no stub of the scenario serves: stub it in a Given (succeeds, failsWith).`).join('\n'),
+    missing.map(({ read, write }) => `${read} waits for ${write.name}, which no stub of the scenario serves: stub it in a Given (succeedsWith, failsWith).`).join('\n'),
   );
 }
 

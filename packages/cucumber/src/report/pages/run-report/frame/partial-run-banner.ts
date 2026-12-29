@@ -1,4 +1,5 @@
 import type { SuitePlayed } from '../../../../configuration/project/run-filter';
+import { runEndOf, type EndedExecution } from '../../../../model/judgements/project/run/stack-matrix';
 import { isFrontCorpus } from '../../../../model/judgements/project/front-facet';
 import { interruptionOf, playedScenariosOf, type PlayedGlimpse } from '../../../../model/judgements/project/run/played-scenarios';
 
@@ -15,7 +16,7 @@ export interface PartialRunBanner {
   readonly countsThePlayedPart?: 'back' | 'front';
 }
 
-export type BannerReading = PlayedGlimpse & { readonly pages?: readonly { readonly kind: string }[] } & { readonly execution?: { readonly suitePlayed?: SuitePlayed; readonly summary?: { readonly endedAt?: number } } | null };
+export type BannerReading = PlayedGlimpse & { readonly pages?: readonly { readonly kind: string }[] } & { readonly execution?: { readonly suitePlayed?: SuitePlayed; } & EndedExecution | null };
 
 /**
  * The banner a report shows: the one whoever renders it found, told what its coverage counts by the run itself. A
@@ -28,6 +29,6 @@ export function partialRunShownOf(found: PartialRunBanner | undefined, model: Ba
   const countsThePlayedPart = isFrontCorpus(model.pages ?? []) ? 'front' : 'back';
   if (found !== undefined) return { ...found, countsThePlayedPart };
   const played = playedScenariosOf(model);
-  const endedAt = model.execution.summary?.endedAt;
+  const endedAt = runEndOf(model.execution);
   return played === undefined || endedAt === undefined ? undefined : { ...played, at: new Date(endedAt), countsThePlayedPart };
 }

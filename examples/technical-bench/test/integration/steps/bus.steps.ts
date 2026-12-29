@@ -1,7 +1,9 @@
-import { Then, When, within, type IncomingEvent } from '@semantic-cucumber/cucumber';
+import { Then, When, within, type MessageDelivery } from '@semantic-cucumber/cucumber';
 
 import { recordReading } from '../semantics/domains/bus/use-cases';
-import { calibrationRequested } from '../semantics/events/calibrator';
+import { auditRequested } from '../semantics/messages/auditor';
+import { calibrationRequested } from '../semantics/messages/calibrator';
+import { auditEvents } from '../semantics/domains/bus/views/audits.bus';
 import { readingEvents } from '../semantics/domains/bus/views/readings.bus';
 
 When.ActorPerforms('{actor} records {celsius:float} degrees from the sensor {sensor:string}', ({ actor, celsius, sensor }) =>
@@ -19,9 +21,9 @@ Then.Fact('that reading is keyed by {sensor:string}, with the header {name:strin
     published.should.contain({ sensor, key: sensor, headers: { [name]: value } }),
   );
 
-When.EventReceived(
+When.MessageReceived(
   'the sensor {sensor:string} is calibrated by {first:float} then by {second:float}',
-  async (incoming: IncomingEvent, { sensor, first, second }) => {
+  async (incoming: MessageDelivery, { sensor, first, second }) => {
     await incoming.deliver(calibrationRequested, { sensor, offset: first });
     await incoming.deliver(calibrationRequested, { sensor, offset: second });
   },
@@ -36,3 +38,10 @@ Then.Fact('the service applies {first:float} then {second:float} to {sensor:stri
 
 Then.Fact('the bus carries a message about the sensor {sensor:string}')
   .sent(readingEvents.sensorsCarried, within('10s'), (sensors, { sensor }) => sensors.should.contain({ sensor }));
+
+When.MessageReceived('an audit of the sensor {sensor:string} is asked for', (incoming: MessageDelivery, { sensor }) =>
+  incoming.deliver(auditRequested, { sensor }),
+);
+
+Then.Fact('the sensor {sensor:string} is told audited')
+  .sent(auditEvents.topics.audited, within('10s'), (audited, { sensor }) => audited.should.contain({ sensor }));

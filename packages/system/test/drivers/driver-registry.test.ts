@@ -12,7 +12,7 @@ import {
 } from '../../src/drivers/driver-registry';
 import type { SqlDriver } from '../../src/sql/sql.driver';
 import type { DocumentDriver } from '../../src/document/document.driver';
-import type { MessageBusDriver } from '../../src/bus/message-bus.driver';
+import type { MessageBusDriver, Settling } from '../../src/bus/message-bus.driver';
 import type { WiremockDriver } from '../../src/http/wiremock.driver';
 import type { BrowserDriver } from '../../src/browser/browser.driver';
 
@@ -47,7 +47,7 @@ describe('driver-registry', () => {
     expect(() => sqlDriver(undefined, 'db:stock')).toThrow(/No database \(the default one\).*db:stock.*withDatabase\(\{ url \}\)/);
     expect(() => documentDriver(undefined, 'db:products')).toThrow(/No database \(the default one\).*db:products/);
     expect(() => busDriver(undefined, 'bus:stock')).toThrow(/No bus \(the default one\).*bus:stock.*withBus\(\{ url/);
-    expect(() => httpDriver()).toThrow(/"http" driver injected.*ExternalAPI/);
+    expect(() => httpDriver()).toThrow(/"http" driver injected.*ExternalApi/);
   });
 
   it('forgets the drivers, so a test does not contaminate the next', () => {
@@ -86,27 +86,27 @@ describe('driver-registry', () => {
   });
 
   describe('settleBuses', () => {
-    const settling = (answer: 'settled' | 'late', bounds: number[]) =>
+    const settling = (answer: Settling, bounds: number[]) =>
       ({ settle: async (boundMs: number) => (bounds.push(boundMs), answer) }) as unknown as MessageBusDriver;
 
     it('waits for every bus within the same bound', async () => {
       const bounds: number[] = [];
       useDrivers({ bus: { default: settling('settled', bounds), audit: settling('settled', bounds) } });
 
-      await expect(settleBuses(500)).resolves.toBe(true);
+      await expect(settleBuses(500)).resolves.toEqual({ late: [], unverified: [] });
       expect(bounds).toEqual([500, 500]);
     });
 
-    it('says when one bus was still late at its bound', async () => {
-      useDrivers({ bus: { default: settling('settled', []), audit: settling('late', []) } });
+    it('tells the bus still late at its bound from the one that could not tell', async () => {
+      useDrivers({ bus: { default: settling('settled', []), audit: settling('late', []), alerts: settling('unverified', []) } });
 
-      await expect(settleBuses(500)).resolves.toBe(false);
+      await expect(settleBuses(500)).resolves.toEqual({ late: ['audit'], unverified: ['alerts'] });
     });
 
     it('has nothing to wait for without a bus', async () => {
       useDrivers({});
 
-      await expect(settleBuses(500)).resolves.toBe(true);
+      await expect(settleBuses(500)).resolves.toEqual({ late: [], unverified: [] });
     });
   });
 

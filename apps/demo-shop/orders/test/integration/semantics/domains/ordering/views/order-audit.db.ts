@@ -17,4 +17,4 @@ class OrderAuditDb extends Systems.SqlDatabase.with({
   }
 }
 
-export const orderAuditDb = new OrderAuditDb();
+export const orderAuditDb = OrderAuditDb.create();

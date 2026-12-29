@@ -64,7 +64,7 @@ describe('the dispatcher of the commands', () => {
   it('refuses a command it does not know, naming the closest one', () => {
     const { errors, machine: world } = machine();
 
-    expect(new Cli([recording('check', [])]).play(['chek'], world)).toBe(1);
+    expect(new Cli([recording('check', [])]).play(['chek'], world)).toBe(2);
     expect(errors.join('\n')).toContain('Unknown command: chek');
   });
 
@@ -102,7 +102,7 @@ describe('the dispatcher of the commands', () => {
   it('points a refused option of a shown command to the help of that command', () => {
     const { errors, machine: world } = machine();
 
-    expect(new Cli([{ ...recording('run', [], ['--tags']), help: RUN_HELP }]).play(['run', '--tags'], world)).toBe(1);
+    expect(new Cli([{ ...recording('run', [], ['--tags']), help: RUN_HELP }]).play(['run', '--tags'], world)).toBe(2);
 
     expect(errors.join('\n')).toBe(['--tags needs a value.', 'semantic-cucumber run --help shows the description and options of run.'].join('\n'));
   });

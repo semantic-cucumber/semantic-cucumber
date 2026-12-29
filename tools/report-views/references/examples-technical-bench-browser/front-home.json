@@ -19,7 +19,7 @@
     {
      "key": "front.actions.unmeasured",
      "params": {
-      "count": 23
+      "count": 73
      }
     }
    ],
@@ -40,8 +40,8 @@
     "fraction": {
      "key": "front.health.scenariosFraction",
      "params": {
-      "count": 23,
-      "done": 23
+      "count": 73,
+      "done": 73
      }
     },
     "go": null,
@@ -82,7 +82,7 @@
     "fraction": {
      "key": "front.health.casesFraction",
      "params": {
-      "count": 15,
+      "count": 35,
       "done": 0
      }
     },
@@ -105,19 +105,19 @@
      {
       "key": "front.health.pages",
       "params": {
-       "count": 14
+       "count": 34
       }
      },
      {
       "key": "front.health.elements",
       "params": {
-       "count": 42
+       "count": 115
       }
      },
      {
       "key": "front.elements.shared",
       "params": {
-       "count": 4
+       "count": 6
       }
      }
     ]
@@ -133,8 +133,8 @@
   "rights": {
    "footer": {
     "counts": [
-     "0/14",
-     "0/14"
+     "0/34",
+     "0/34"
     ],
     "hint": {
      "key": "front.rights.pagesTestedHint"
@@ -172,7 +172,7 @@
    "reserve": {
     "key": "front.actions.unmeasured",
     "params": {
-     "count": 23
+     "count": 73
     }
    },
    "sections": [
@@ -204,8 +204,64 @@
          }
         }
        ],
+       "name": "A letter",
+       "route": "/letters/:letterId"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
        "name": "A page that writes after it loaded",
        "route": "/late"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "Boxes to tick",
+       "route": "/forms/boxes"
       },
       {
        "badge": null,
@@ -260,8 +316,232 @@
          }
         }
        ],
+       "name": "Controls enabled and disabled",
+       "route": "/forms/states"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "Fields refused",
+       "route": "/forms/fields"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "Lists to choose from",
+       "route": "/forms/lists"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
        "name": "Notes saved by a classic form",
        "route": "/notes"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "Orders to cancel or follow",
+       "route": "/forms/orders"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "Products kept for later",
+       "route": "/forms/wishlist"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "Radio groups of every make",
+       "route": "/forms/radios"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "Rows to remove",
+       "route": "/forms/removals"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "Signing in with a password",
+       "route": "/forms/sign-in"
       },
       {
        "badge": null,
@@ -316,6 +596,118 @@
          }
         }
        ],
+       "name": "The club",
+       "route": "/club"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The crowd",
+       "route": "/crowd"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The drafts",
+       "route": "/drafts"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The events of the club",
+       "route": "/club/events"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
        "name": "The front desk",
        "route": "/front-desk"
       },
@@ -344,8 +736,92 @@
          }
         }
        ],
+       "name": "The letters",
+       "route": "/letters"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The lockers",
+       "route": "/lockers"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
        "name": "The newsletter",
        "route": "/newsletter"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The notes, whose scope names no element of the screen",
+       "route": "/misplaced"
       },
       {
        "badge": null,
@@ -430,6 +906,90 @@
        ],
        "name": "The price of the day",
        "route": "/price"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The profile in the club",
+       "route": "/club/profile"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The storage",
+       "route": "/storage"
+      },
+      {
+       "badge": null,
+       "cells": [
+        {
+         "gap": {
+          "label": {
+           "key": "front.rights.toTest"
+          },
+          "why": {
+           "key": "front.rights.gapAnonymous"
+          }
+         },
+         "kind": "gap",
+         "marks": [],
+         "never": null
+        },
+        {
+         "gap": null,
+         "kind": "no",
+         "marks": [],
+         "never": {
+          "key": "front.rights.neverAsked"
+         }
+        }
+       ],
+       "name": "The widgets",
+       "route": "/widgets"
       },
       {
        "badge": null,
@@ -597,12 +1157,12 @@
     {
      "defect": false,
      "key": "unvisited-pages",
-     "missing": 14,
+     "missing": 34,
      "sentence": {
       "key": "guide.unvisitedPages.sentence",
       "params": {
        "codes": "",
-       "count": 14
+       "count": 34
       }
      },
      "title": {
@@ -611,7 +1171,7 @@
      "unit": {
       "key": "guide.unvisitedPages.unit",
       "params": {
-       "count": 14
+       "count": 34
       }
      }
     },
@@ -681,12 +1241,12 @@
     {
      "defect": false,
      "key": "anonymous-access",
-     "missing": 14,
+     "missing": 34,
      "sentence": {
       "key": "guide.anonymousAccess.sentence",
       "params": {
        "codes": "",
-       "count": 14
+       "count": 34
       }
      },
      "title": {
@@ -695,7 +1255,7 @@
      "unit": {
       "key": "guide.anonymousAccess.unit",
       "params": {
-       "count": 14
+       "count": 34
       }
      }
     }

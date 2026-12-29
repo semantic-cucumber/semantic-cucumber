@@ -166,7 +166,7 @@ function incomingOf(
 
 /**
  * The service a declared emitter names: its own name, or the only one whose name without its npm scope it is, the lib
- * naming the file `semantics/events/<emitter>.ts` after it. Kept as written when none or several match.
+ * naming the file `semantics/messages/<emitter>.ts` after it. Kept as written when none or several match.
  */
 function declaredEmitterOf(producer: string, names: readonly string[]): string {
   if (names.includes(producer)) return producer;

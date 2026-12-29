@@ -56,7 +56,8 @@ export function readWrittenValues(operation: SemanticOperation | undefined, sour
       const propertyName = reader.inPlacePropertyName(after[0]);
       return { ...(propertyName === undefined ? {} : { propertyName }), ways: [], unread: reader.unread };
     }
-    case 'ActorPerforms': {
+    case 'ActorPerforms':
+    case 'ActorInteractsWithUI': {
       const defaultWay = after.length >= 2 ? reader.label(after[0]) : undefined;
       const ways = reader.ways();
       return { ...(defaultWay === undefined ? {} : { defaultWay }), ways, unread: reader.unread };

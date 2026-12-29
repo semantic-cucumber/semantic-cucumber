@@ -1,9 +1,9 @@
 import { Given, Then, throughout, When, within } from '@semantic-cucumber/cucumber';
-import type { IncomingEvent } from '@semantic-cucumber/cucumber';
+import type { MessageDelivery } from '@semantic-cucumber/cucumber';
 
-import { customerDeleted, customerRegistered } from '../semantics/events/customers';
-import { orderConfirmed, stockShortage } from '../semantics/events/inventory';
-import { orderShipped } from '../semantics/events/shipping';
+import { customerDeleted, customerRegistered } from '../semantics/messages/customers';
+import { orderConfirmed, stockShortage } from '../semantics/messages/inventory';
+import { orderShipped } from '../semantics/messages/shipping';
 import { notifiedMails } from '../semantics/domains/notification/views/notified.cache';
 import { mailbox, mailsAbout } from '../semantics/systems/mailbox';
 
@@ -14,11 +14,11 @@ Given.Fact('the confirmation of the order {orderId:string} was already mailed to
     (notifiedMails, { orderId, customer }) => notifiedMails.remember('order-confirmed', orderId, customer),
   );
 
-When.EventReceived('inventory announces that an order is confirmed:', (incoming: IncomingEvent, { docString: payload }) =>
+When.MessageReceived('inventory announces that an order is confirmed:', (incoming: MessageDelivery, { docString: payload }) =>
   incoming.deliver(orderConfirmed, payload),
 );
 
-When.EventReceived('inventory announces a stock shortage:', (incoming: IncomingEvent, { docString: payload }) =>
+When.MessageReceived('inventory announces a stock shortage:', (incoming: MessageDelivery, { docString: payload }) =>
   incoming.deliver(stockShortage, payload),
 );
 
@@ -51,11 +51,11 @@ Then.Fact('the confirmation of the order {orderId:string} is remembered as maile
       created.should.contain({ key: `notified:order-confirmed:${orderId}`, value: customer }),
   );
 
-When.EventReceived('customers announces that a customer registered:', (incoming: IncomingEvent, { docString: payload }) =>
+When.MessageReceived('customers announces that a customer registered:', (incoming: MessageDelivery, { docString: payload }) =>
   incoming.deliver(customerRegistered, payload),
 );
 
-When.EventReceived('customers announces that an account was deleted:', (incoming: IncomingEvent, { docString: payload }) =>
+When.MessageReceived('customers announces that an account was deleted:', (incoming: MessageDelivery, { docString: payload }) =>
   incoming.deliver(customerDeleted, payload),
 );
 
@@ -73,7 +73,7 @@ Then.Fact('a mail confirming the deletion is sent to {to:string}')
     (mails, { to }) => mails.should.contain({ body: { recipient: to } }),
   );
 
-When.EventReceived('shipping announces that an order is shipped:', (incoming: IncomingEvent, { docString: payload }) =>
+When.MessageReceived('shipping announces that an order is shipped:', (incoming: MessageDelivery, { docString: payload }) =>
   incoming.deliver(orderShipped, payload),
 );
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BusTap, ObservedMessage } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { MessageTouches } from '../../../../src/runtime/observation/touches/message-touches';
 
 const MAX_TEXT = 65536;
@@ -7,10 +7,10 @@ const bytes = (text: string) => new TextEncoder().encode(text);
 
 /** A tap on a broker: what the test publishes waits until the next drain. */
 function fakeTap() {
-  let pending: ObservedMessage[] = [];
+  let pending: Adapters.ObservedMessage[] = [];
   let opened = 0;
   let caughtUp = true;
-  const tap: BusTap = {
+  const tap: Adapters.BusTap = {
     async open() {
       opened += 1;
     },
@@ -25,7 +25,7 @@ function fakeTap() {
     tap,
     opened: () => opened,
     lagBehind: () => void (caughtUp = false),
-    publish: (message: Partial<ObservedMessage> & { topic: string; value: Uint8Array }) =>
+    publish: (message: Partial<Adapters.ObservedMessage> & { topic: string; value: Uint8Array }) =>
       pending.push({ key: null, partition: 0, offset: pending.length, ...message }),
   };
 }
@@ -52,6 +52,16 @@ describe('the messages a step sent on the broker, on any topic', () => {
         systemKey: 'bus:orders',
       },
     ]);
+  });
+
+  it('says that a message with no value is a deletion', async () => {
+    const { tap, publish } = fakeTap();
+    const touches = new MessageTouches(() => [{ name: 'default', tap, topicName: shop }], () => [], MAX_TEXT);
+
+    await touches.start();
+    publish({ topic: 'shop.orders', key: bytes('o-1'), value: new Uint8Array(), deleted: true });
+
+    expect(await touches.next()).toEqual([{ kind: 'message', topic: 'shop.orders', partition: 0, key: 'o-1', value: null, encoding: 'deletion' }]);
   });
 
   it('reads a value as text, as Confluent Avro with its schema, or as bytes', async () => {
@@ -104,7 +114,7 @@ describe('the messages a step sent on the broker, on any topic', () => {
 });
 
 describe('a bus the tap cannot follow', () => {
-  const refusing: BusTap = {
+  const refusing: Adapters.BusTap = {
     open: async () => {
       throw new Error('The bus is configured on the default exchange ("")');
     },
@@ -129,7 +139,7 @@ describe('a bus the tap cannot follow', () => {
 
   it('is tried once for the whole run, not at every scenario', async () => {
     let tried = 0;
-    const counted: BusTap = { ...refusing, open: () => ((tried += 1), refusing.open()) };
+    const counted: Adapters.BusTap = { ...refusing, open: () => ((tried += 1), refusing.open()) };
     const touches = new MessageTouches(() => [{ name: 'events', tap: counted, topicName: shop }], () => [], MAX_TEXT);
 
     await touches.start();
@@ -165,7 +175,7 @@ describe('a bus the tap could not catch up with at the end of a step', () => {
 });
 
 describe('the taps of the buses of the infra, for a whole run', () => {
-  const bus = (tap: BusTap | undefined) => ({ tap: () => tap, topicName: (topic: string) => `shop.${topic}` });
+  const bus = (tap: Adapters.BusTap | undefined) => ({ tap: () => tap, topicName: (topic: string) => `shop.${topic}` });
 
   it('takes one tap per bus for the whole run, and leaves out a bus that has none', async () => {
     const { BusTaps } = await import('../../../../src/runtime/observation/touches/message-touches');
@@ -184,7 +194,7 @@ describe('the taps of the buses of the infra, for a whole run', () => {
   it('closes every tap it took, at the end of the run', async () => {
     const { BusTaps } = await import('../../../../src/runtime/observation/touches/message-touches');
     let closed = 0;
-    const tap: BusTap = { open: async () => undefined, drain: async () => ({ messages: [], caughtUp: true }), close: async () => void (closed += 1) };
+    const tap: Adapters.BusTap = { open: async () => undefined, drain: async () => ({ messages: [], caughtUp: true }), close: async () => void (closed += 1) };
     const taps = new BusTaps(() => ({ default: bus(tap) }));
 
     taps.buses();

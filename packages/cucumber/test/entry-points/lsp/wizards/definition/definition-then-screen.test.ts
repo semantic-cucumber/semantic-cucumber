@@ -42,18 +42,18 @@ const FRONT: FixtureFile[] = [
     path: 'semantics/systems/orders.ts',
     text: `
       import { Systems } from '@semantic-cucumber/system';
-      export const orders = Systems.ExternalAPI.create({ name: 'orders', operations: {} });
+      export const orders = Systems.ExternalApi.create({ name: 'orders', operations: {} });
     `,
   },
   {
     path: 'semantics/init.ts',
     text: `
       import { initSemantics } from '@semantic-cucumber/cucumber';
-      import { front } from '@semantic-cucumber/playwright';
+      import { front } from '@semantic-cucumber/system';
       import { Customer } from './actors';
       import { Layout } from './pages/layout.page';
       import { OrderPage } from './pages/order.page';
-      initSemantics({ actors: { customer: Customer }, pages: [Layout, OrderPage], infra: front({ baseUrl }).withApi(orders) });
+      initSemantics({ actors: { customer: Customer }, pages: [Layout, OrderPage], infra: front({ baseUrl }).withExternalApis(orders) });
     `,
   },
   {
@@ -120,7 +120,7 @@ describe('checking what the screen of a front holds after the use case', () => {
       ['OrderPage', '/orders/:orderId'],
     ]);
     expect(options(then.walk([...HOLDS, ['page', 'Layout']]).current)).toEqual([['banner', 'ELEMENT']]);
-    expect(options(then.walk([...HOLDS, ['page', 'Browser']]).current).map(([id]) => id)).toEqual(['route', 'storage', 'cookies']);
+    expect(options(then.walk([...HOLDS, ['page', 'Browser']]).current).map(([id]) => id)).toEqual(['route', 'localStorage', 'sessionStorage', 'cookies']);
   });
 
   it('reads it, the page imported from its file, the browser from the library', () => {

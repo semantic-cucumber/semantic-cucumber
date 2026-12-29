@@ -2,7 +2,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { sqlEngineContract } from '@semantic-cucumber/system';
+import { Adapters } from '@semantic-cucumber/system/adapters';
 import { beforeAll, describe, it } from 'vitest';
 
 import { sqlite, sqliteClient } from './sqlite.ts';
@@ -17,7 +17,7 @@ describe('the SQLite engine against the SQL contract', () => {
     await client.close();
   });
 
-  for (const check of sqlEngineContract({ engine: sqlite, url })) {
+  for (const check of Adapters.contracts.sql({ engine: sqlite, url })) {
     it(check.name, () => check.run());
   }
 });

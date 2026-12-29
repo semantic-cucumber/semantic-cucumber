@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import type { GitRun } from './git-run';
 import type { HistoryDirectory } from './history-directory';
-import { snapshotOf, type SnapshotModel } from './trends/project-snapshot';
+import { snapshotOf, type SnapshotModel, type Measurer } from './trends/project-snapshot';
 
 /** A commit of the past, as `git log` gives it. */
 export interface PastCommit {
@@ -61,6 +61,7 @@ export class Backfill {
     private readonly projectId: string,
     private readonly place: AnalysedPlace,
     private readonly analyse: Analyse,
+    private readonly measuredBy: () => Measurer,
   ) {}
 
   measure(commits: readonly PastCommit[], track: string, onMeasured: (measured: Measured) => void = () => undefined): Measured[] {
@@ -80,7 +81,7 @@ export class Backfill {
       if (model === undefined) return false;
       const snapshot = snapshotOf(
         model,
-        { at: new Date(past.at), revision: { commit: past.commit, branch: track, subject: past.subject, dirty: false }, stack: '', source: { kind: 'local', name: os.hostname() }, library: LIBRARY_VERSION },
+        { at: new Date(past.at), revision: { commit: past.commit, branch: track, subject: past.subject, dirty: false }, played: { stack: '' }, measuredBy: this.measuredBy(), libraryVersion: LIBRARY_VERSION },
       );
       this.history.record(this.projectId, snapshot);
       return true;

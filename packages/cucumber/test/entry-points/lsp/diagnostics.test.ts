@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CATALOGS, createTranslator } from '../../../src/i18n';
-import { miswrittenPageRouteDiagnostics, refusalByRouteDiagnostics, stepDiagnostics } from '../../../src/entry-points/lsp/language-features/diagnostics';
+import { misplacedActDiagnostics, miswrittenPageRouteDiagnostics, refusalByRouteDiagnostics, stepDiagnostics } from '../../../src/entry-points/lsp/language-features/diagnostics';
 import type { ResolvedStep } from '../../../src/entry-points/lsp/workspace/editor-project';
 import type { StepDeclaration } from '../../../src/analysis/declarations/step-declarations';
 
@@ -68,7 +68,7 @@ describe('what the editor says of a scenario that plays several acts', () => {
   it('warns at the gestures only, never at the event a front scenario receives beside them', () => {
     const withAnEvent = [
       step(3, 'action', 'the customer opens the order', 'ActorPerforms'),
-      step(4, 'action', 'the parcel ships:', 'EventReceived'),
+      step(4, 'action', 'the parcel ships:', 'MessageReceived'),
       step(5, 'action', 'the customer cancels the order', 'ActorPerforms', 1, 'cancelOrder'),
     ];
 
@@ -137,5 +137,18 @@ describe('what the editor says of a page whose route is not written from its fir
 
   it('says nothing of another file', () => {
     expect(miswrittenPageRouteDiagnostics(miswritten, (file) => file === 'semantics/pages/home.page.ts', text, translate)).toEqual([]);
+  });
+});
+
+describe('what the editor says of an act written under the other When', () => {
+  const translate = createTranslator(CATALOGS.en, 'en');
+  const text = "import { When } from '@semantic-cucumber/cucumber';\nWhen.ActorPerforms('the {customer} leaves', ({ customer }) => customer.click(out));";
+
+  it('marks the declaration as an error, naming the call', () => {
+    const misplaced = [{ file: 'steps/leave.steps.ts', line: 2, cause: 'gestureAmongUseCases' as const, action: 'the {customer} leaves', expression: 'customer.click' }];
+
+    expect(misplacedActDiagnostics(misplaced, () => true, text, translate)).toEqual([
+      expect.objectContaining({ severity: 1, code: 'misplacedAct', message: 'customer.click is a gesture, which When.ActorPerforms does not make. Write this step with When.ActorInteractsWithUI, or move the gesture to the exec of its use case.' }),
+    ]);
   });
 });

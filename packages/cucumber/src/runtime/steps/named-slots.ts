@@ -1,7 +1,8 @@
-import type { Instant } from '@semantic-cucumber/system';
+import type { Instant } from '../../vocabulary/time/instant';
 import type { Duration } from '../../vocabulary/time/duration';
 import type { DataTable } from '@cucumber/cucumber';
 import type { Actor } from '../actors/actor';
+import type { MakesGestures, UIActor } from '../actors/actor-acts';
 import type { ActorType } from '../actors/actor-registry';
 
 /**
@@ -126,6 +127,11 @@ export type Named<Phrase> = Phrase extends string
     ? Readonly<Record<string, unknown>> & Attachment
     : Simplify<Slots<Phrase> & Attachment>
   : Phrase & Attachment;
+
+type Given<Value, Act> = Value extends Actor ? (Act extends MakesGestures ? UIActor<Value> : Value & Act) : Value;
+
+/** The callback's object of a step that gives its actors something to do or to read: their class says neither. */
+export type NamedGiving<Phrase, Act> = { [Key in keyof Named<Phrase>]: Given<Named<Phrase>[Key], Act> };
 
 type KnownType = keyof SemanticActors | keyof SemanticTypes | keyof SemanticTypeNames | keyof BaseTypes;
 

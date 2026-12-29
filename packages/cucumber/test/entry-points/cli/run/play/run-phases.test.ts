@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { readRunTimings, RUN_TIMINGS_FILE } from '../../../../../src/configuration/project/run-timings';
+import { readRunTimings } from '../../../../../src/configuration/project/run-timings';
+import { RUN_TIMINGS_FILE } from '../../../../../src/configuration/project/reports-layout';
 import { RunPhases } from '../../../../../src/entry-points/cli/run/play/run-phases';
 
 const ENVIRONMENT = { up: 'docker compose up', down: 'docker compose down' };
@@ -28,6 +29,16 @@ describe('the phases of a run and the durations kept for the next ones', () => {
     phases.downEnds();
 
     expect(Object.keys(recorded() ?? {}).sort()).toEqual(['down', 'scenarios', 'up']);
+  });
+
+  it('ends the run all the same when the durations cannot be kept', () => {
+    fs.mkdirSync(path.join(reports, RUN_TIMINGS_FILE));
+    const phases = phasesOf(false);
+
+    phases.scenariosBegin(['A scenario'], []);
+    phases.scenariosEnd();
+
+    expect(() => phases.downEnds()).not.toThrow();
   });
 
   it('keeps nothing when the scenarios were never played', () => {

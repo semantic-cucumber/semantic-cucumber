@@ -1,12 +1,16 @@
+import { STOP_MESSAGE, teardownOnInterrupt } from '../../environment/run-environment';
+import { EXIT_CODE, exitCodeOfChild, type ExitCode } from '../../exit-code';
 import { spawn } from 'node:child_process';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
-import type { ReplayAssets } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import type { ScenarioRun } from '../../../../model/facts/run/execution';
-import { readRunAssets, readRunFile, readTestRunHookFailed } from '../../../../model/facts/run/run-file';
+import { mergeHeldSystems, type HeldSystems } from '../../../../model/facts/run/held-systems';
+import { readRunAssets, readRunFile, readRunHeldSystems, readRunProvenance, readTestRunHookFailed, type RunProvenance } from '../../../../model/facts/run/run-file';
 import type { loadRunConfig } from '../../../../configuration/project/run-config';
 import { stackMatrixOf, type ResolvedStack } from '../../../../configuration/project/run-stacks';
 import { refusalOf, type RunRefusal } from '../play/run-refusal';
+import { STACK_OF_A_MATRIX_VARIABLE } from '../../../../configuration/project/run-variables';
 import type { ReportsLayout } from '../../../../configuration/project/reports-layout';
 import type { RunOptions } from '../run-options';
 
@@ -24,18 +28,20 @@ export class StackRun {
   private constructor(
     readonly stack: ResolvedStack,
     readonly reports: ReportsLayout,
-    readonly code: number,
+    readonly code: ExitCode,
     readonly scenarios: readonly ScenarioRun[],
-    readonly assets: ReplayAssets | undefined,
+    readonly assets: Adapters.ReplayAssets | undefined,
     readonly testRunHookFailed: boolean,
+    readonly provenance: RunProvenance,
+    readonly heldSystems: HeldSystems | undefined,
   ) {}
 
   /** Read once its run is over; no scenario when it never got as far as writing its run file. */
-  static read(stack: ResolvedStack, reports: ReportsLayout, code: number): StackRun {
+  static read(stack: ResolvedStack, reports: ReportsLayout, code: ExitCode): StackRun {
     const written = fs.existsSync(reports.runFile);
     return written
-      ? new StackRun(stack, reports, code, readRunFile(reports.runFile), readRunAssets(reports.runFile), readTestRunHookFailed(reports.runFile))
-      : new StackRun(stack, reports, code, [], undefined, false);
+      ? new StackRun(stack, reports, code, readRunFile(reports.runFile), readRunAssets(reports.runFile), readTestRunHookFailed(reports.runFile), readRunProvenance(reports.runFile), readRunHeldSystems(reports.runFile))
+      : new StackRun(stack, reports, code, [], undefined, false, {}, undefined);
   }
 
   get succeeded(): boolean {
@@ -48,7 +54,7 @@ export class StackRun {
   }
 }
 
-export type StackRunLauncher = (args: readonly string[], logFile: string) => Promise<number>;
+export type StackRunLauncher = (args: readonly string[], logFile: string) => Promise<ExitCode>;
 
 /** The options of `run` a run on one stack keeps: the scenarios it plays, never where its report goes. */
 export interface ForwardedOptions {
@@ -75,7 +81,11 @@ export class StackPlayer {
 
   async playAll(stacks: readonly ResolvedStack[]): Promise<StackRun[]> {
     const runs: StackRun[] = [];
-    for (const stack of stacks) runs.push(await this.play(stack));
+    for (const stack of stacks) {
+      const run = await this.play(stack);
+      runs.push(run);
+      if (run.code === EXIT_CODE.interrupted) break;
+    }
     return runs;
   }
 
@@ -96,10 +106,10 @@ function forgetPreviousRun(reports: ReportsLayout): void {
 }
 
 /** A stack whose run could not even start failed like any other: its log says why, and the next stack is played. */
-function couldNotStart(reports: ReportsLayout, error: unknown): number {
+function couldNotStart(reports: ReportsLayout, error: unknown): ExitCode {
   fs.mkdirSync(reports.folder, { recursive: true });
   fs.writeFileSync(reports.runLog, error instanceof Error ? error.message : String(error));
-  return 1;
+  return EXIT_CODE.internalError;
 }
 
 export function forwardedOptionsOf(options: RunOptions): ForwardedOptions {
@@ -133,33 +143,45 @@ export function stackRunArguments(stack: ResolvedStack, reports: string, options
  * Runs this same command line again in a child process; resolves to its exit code. Its output goes to `logFile`: the
  * same summary, model and environment told once per stack drowned what differs between them.
  */
-// The matrix alone speaks to the user's server: a stack's page, confided, would stand there for the matrix's.
-const STACK_OF_A_MATRIX_VARIABLE = 'SEMANTIC_CUCUMBER_STACK_OF_A_MATRIX';
-
-export function playsAStackOfAMatrix(environment: NodeJS.ProcessEnv): boolean {
-  return environment[STACK_OF_A_MATRIX_VARIABLE] === '1';
-}
-
-export function playInChildProcess(args: readonly string[], logFile: string): Promise<number> {
+export function playInChildProcess(args: readonly string[], logFile: string): Promise<ExitCode> {
   const cli = process.argv[1];
   if (cli === undefined) return Promise.reject(new Error('--stack all needs the semantic-cucumber command it was started from.'));
   fs.mkdirSync(path.dirname(logFile), { recursive: true });
   const log = fs.openSync(logFile, 'w');
-  return new Promise<number>((resolve, reject) => {
-    const child = spawn(process.execPath, [...process.execArgv, cli, ...args], { stdio: ['ignore', log, log], env: { ...process.env, [STACK_OF_A_MATRIX_VARIABLE]: '1' } });
+  const child = spawn(process.execPath, [...process.execArgv, cli, ...args], { stdio: ['ignore', log, log, 'ipc'], env: { ...process.env, [STACK_OF_A_MATRIX_VARIABLE]: '1' } });
+  let interrupted = false;
+  const ended = new Promise<ExitCode>((resolve, reject) => {
     child.on('error', reject);
-    child.on('exit', (code, signal) => resolve(code ?? (signal !== null ? 1 : 0)));
-  }).finally(() => fs.closeSync(log));
+    child.on('exit', (code, signal) => resolve(interrupted ? EXIT_CODE.interrupted : exitCodeOfChild(code, signal)));
+  });
+  // Asked over the channel, not signalled: Ctrl-C reaches the child too, and a second signal would cut its teardown short.
+  const stopListening = teardownOnInterrupt(async () => {
+    interrupted = true;
+    // A child that has just died refuses the message: its end is what is awaited.
+    if (child.connected) child.send(STOP_MESSAGE, () => undefined);
+    await ended.catch(() => undefined);
+  }, () => undefined);
+  return ended.finally(() => {
+    stopListening();
+    fs.closeSync(log);
+  });
 }
 
 /** The runs of every stack, as one run file holds them: each scenario run carries its stack. */
-export function mergeStackRuns(runs: readonly StackRun[]): { runs: ScenarioRun[]; assets?: ReplayAssets } {
+export function mergeStackRuns(runs: readonly StackRun[]): { runs: ScenarioRun[]; assets?: Adapters.ReplayAssets; provenance: RunProvenance; heldSystems?: HeldSystems } {
   const merged = runs.flatMap((run) => run.scenarios);
-  const assets = runs.map((run) => run.assets).filter((asset): asset is ReplayAssets => asset !== undefined);
-  return { runs: merged, ...(assets.length > 0 ? { assets: mergeAssets(assets) } : {}) };
+  const assets = runs.map((run) => run.assets).filter((asset): asset is Adapters.ReplayAssets => asset !== undefined);
+  const heldSystems = mergeHeldSystems(runs.map((run) => run.heldSystems));
+  return { runs: merged, ...(assets.length > 0 ? { assets: mergeAssets(assets) } : {}), provenance: mergedProvenance(runs.map((run) => run.provenance)), ...(heldSystems === undefined ? {} : { heldSystems }) };
 }
 
-function mergeAssets(assets: readonly ReplayAssets[]): ReplayAssets {
+/** The matrix started with the first of its stacks, all played by this library on this machine. */
+function mergedProvenance(provenances: readonly RunProvenance[]): RunProvenance {
+  const [startedAt] = provenances.flatMap((provenance) => provenance.startedAt ?? []).sort();
+  return { ...provenances.find((provenance) => provenance.libraryVersion !== undefined), ...(startedAt === undefined ? {} : { startedAt }) };
+}
+
+function mergeAssets(assets: readonly Adapters.ReplayAssets[]): Adapters.ReplayAssets {
   return {
     byUrl: Object.assign({}, ...assets.map((asset) => asset.byUrl)),
     contents: Object.assign({}, ...assets.map((asset) => asset.contents)),

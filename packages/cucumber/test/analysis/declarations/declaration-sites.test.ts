@@ -40,11 +40,11 @@ describe('where a file declares its use cases and classes', () => {
 
   it('gives the line of each event constant, its payload type however written', () => {
     const source = [
-      "import { Events } from '@semantic-cucumber/cucumber';",
+      "import { Messages } from '@semantic-cucumber/cucumber';",
       '',
-      "export const orderPaid = Events.message<{ orderId: string }>({ topic: 'payments', event: 'OrderPaid' });",
-      "// export const ghost = Events.message({ topic: 'x', event: 'X' });",
-      "export const stockLow = Events.message({ topic: 'stock', event: 'StockLow' });",
+      "export const orderPaid = Messages.create<{ orderId: string }>({ topic: 'payments', name: 'OrderPaid' });",
+      "// export const ghost = Messages.create({ topic: 'x', name: 'X' });",
+      "export const stockLow = Messages.create({ topic: 'stock', name: 'StockLow' });",
     ].join('\n');
 
     expect(readDeclarationSites('/p/events.ts', source).events).toEqual([

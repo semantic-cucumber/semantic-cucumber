@@ -1,4 +1,4 @@
-import { bodyContains } from './body-match';
+import { bodyMatches } from './body-match';
 import { bindingsOf, routePattern } from './route-template';
 import type { StubDefinition } from './external-api.driver';
 
@@ -21,7 +21,7 @@ export function stubAnswers(stub: StubDefinition, request: StubbedRequest): bool
     new RegExp(`^${routePattern(stub.match.path, bindings.path)}$`, 'u').test(url.pathname) &&
     Object.entries(bindings.query).every(([name, value]) => url.searchParams.get(name) === value) &&
     headersMatch(stub.match.headers ?? {}, request.headers) &&
-    bodyMatches(stub.match.body, request.body)
+    rawBodyMatches(stub.match.body, request.body)
   );
 }
 
@@ -31,8 +31,8 @@ function headersMatch(expected: Readonly<Record<string, string>>, sent: Readonly
   return Object.entries(expected).every(([name, value]) => byName.get(name.toLowerCase()) === value);
 }
 
-function bodyMatches(expected: StubDefinition['match']['body'], rawBody: string): boolean {
-  if (expected === undefined) return true;
+export function rawBodyMatches(expected: StubDefinition['match']['body'], rawBody: string): boolean {
+  if (expected === undefined || (expected.equals === undefined && !expected.matches?.length)) return true;
   let body: unknown;
   try {
     body = JSON.parse(rawBody === '' ? 'null' : rawBody);
@@ -40,7 +40,7 @@ function bodyMatches(expected: StubDefinition['match']['body'], rawBody: string)
     return false;
   }
   if (expected.equals !== undefined && !sameJson(body, expected.equals)) return false;
-  return (expected.contains ?? []).every((motif) => bodyContains(body, motif));
+  return (expected.matches ?? []).every((motif) => bodyMatches(body, motif));
 }
 
 /** WireMock's `equalToJson` with `ignoreArrayOrder`: the same fields, no more, arrays compared as multisets. */

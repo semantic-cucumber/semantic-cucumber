@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it, vi } from 'vitest';
-import type { ReplayInteractive } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { INVENTORY_SOURCE, MAX_INTERACTIVES } from '../src/action-inventory';
 
 type Inventory = (
@@ -14,18 +14,18 @@ type Inventory = (
   through?: Element | null,
   scopes?: readonly string[],
   screen?: { cut?: true },
-) => ReplayInteractive[];
+) => Adapters.ReplayInteractive[];
 const inventory = new Function(`return (${INVENTORY_SOURCE})`)() as Inventory;
 
 /** The inventory of `html`, every element visible unless it carries `data-invisible`. */
-function inventoryOf(html: string, target?: string): ReplayInteractive[] {
+function inventoryOf(html: string, target?: string): Adapters.ReplayInteractive[] {
   document.body.innerHTML = html;
   const acted = target === undefined ? null : document.querySelector(target);
   return inventory(document, (element) => !element.hasAttribute('data-invisible'), () => ({}), acted);
 }
 
 /** How a screen parts an element from the others of its place: as rows of a list, as blocks of one row, as entries of a menu. */
-const partedAs = (element: ReplayInteractive) => [element.rows !== undefined ? 'rows' : '', element.cells !== undefined ? 'cells' : '', element.entry === true ? 'entry' : ''].filter(Boolean).join('+') || 'apart';
+const partedAs = (element: Adapters.ReplayInteractive) => [element.rows !== undefined ? 'rows' : '', element.cells !== undefined ? 'cells' : '', element.entry === true ? 'entry' : ''].filter(Boolean).join('+') || 'apart';
 
 const BOARD = `
   <div class="column"><h2>Todo</h2><ul>
@@ -433,7 +433,7 @@ describe('the action inventory', () => {
       `<div class="line-actions"><button>Save for later</button><button>Remove</button></div></li>`;
     const found = inventoryOf(`<ul>${line('Desk lamp')}${line('Floor lamp')}</ul>`);
     const [decrease, , save] = found;
-    const blockOf = (element: ReplayInteractive) => element.chain!.split('.')[element.cells![0]!];
+    const blockOf = (element: Adapters.ReplayInteractive) => element.chain!.split('.')[element.cells![0]!];
 
     expect(decrease!.structure).toBe(save!.structure);
     expect([partedAs(decrease!), partedAs(save!)]).toEqual(['rows+cells', 'rows+cells']);
@@ -530,7 +530,7 @@ describe('a control the page hides, acted on through what the user clicks', () =
   </div><button>Send</button>`;
   const boxed = (element: Element) => ({ box: { width: element.classList.contains('star') ? 20 : 0 } });
 
-  function actedThroughTheStar(): ReplayInteractive[] {
+  function actedThroughTheStar(): Adapters.ReplayInteractive[] {
     document.body.innerHTML = STARS;
     const radio = document.querySelector('input[value="2"]');
     const star = document.querySelector('.star[data-value="2"]');

@@ -1,15 +1,20 @@
 {
  "all": {
-  "all": 4,
+  "all": 5,
   "explanation": {
    "key": "incomplete.explain.all"
   },
   "families": [
    {
-    "count": 1,
+    "count": 2,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
      {
       "count": 1,
       "kind": "unmockedQuery",
@@ -44,10 +49,64 @@
   "familyKinds": [],
   "groups": [
    {
-    "densityPercent": 3.4,
+    "densityPercent": 3.6,
     "domain": "http",
-    "problems": 3,
+    "problems": 4,
     "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "catalog:tokens → revokeToken",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 10,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"url\":\"/oauth/revoke\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:revokeToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"calledUrl\":\"/catalog/oauth/revoke\"}"
+          ],
+          "system": "catalog:tokens → revokeToken",
+          "systemKey": "catalog:tokens",
+          "systemName": "catalog:tokens:revokeToken"
+         }
+        ],
+        "peekable": true,
+        "text": "catalog:tokens → revokeToken"
+       }
+      ],
+      "feature": "features/http/after-write-mounted.feature",
+      "key": "http/after-write-mounted.feature:6|The catalog hands another token once one is revoked, under its mount point",
+      "line": 6,
+      "name": "The catalog hands another token once one is revoked, under its mount point",
+      "problems": [
+       {
+        "detail": "catalog:tokens → revokeToken",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 10,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"url\":\"/oauth/revoke\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:revokeToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"calledUrl\":\"/catalog/oauth/revoke\"}"
+          ],
+          "system": "catalog:tokens → revokeToken",
+          "systemKey": "catalog:tokens",
+          "systemName": "catalog:tokens:revokeToken"
+         }
+        ],
+        "peekable": true,
+        "text": "catalog:tokens → revokeToken"
+       }
+      ]
+     },
      {
       "collapsedProblems": [
        {
@@ -129,10 +188,10 @@
       ]
      }
     ],
-    "scenarios": 3
+    "scenarios": 4
    },
    {
-    "densityPercent": 12.5,
+    "densityPercent": 7.1,
     "domain": "push",
     "problems": 1,
     "rows": [
@@ -141,21 +200,21 @@
        {
         "dimmed": false,
         "kind": "severalActs",
-        "line": 19,
+        "line": 22,
         "payloads": [],
         "peekable": true,
         "text": "Ada raises the alert \"boiler offline\""
        }
       ],
       "feature": "features/push/live-channel.feature",
-      "key": "push/live-channel.feature:17|A channel the service ends is never read as a silence",
-      "line": 17,
+      "key": "push/live-channel.feature:20|A channel the service ends is never read as a silence",
+      "line": 20,
       "name": "A channel the service ends is never read as a silence",
       "problems": [
        {
         "dimmed": false,
         "kind": "severalActs",
-        "line": 19,
+        "line": 22,
         "payloads": [],
         "peekable": true,
         "text": "Ada raises the alert \"boiler offline\""
@@ -172,23 +231,28 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 4,
-    "total": 24
+    "count": 5,
+    "total": 31
    }
   }
  },
  "classicGiven": {
-  "all": 4,
+  "all": 5,
   "exampleKind": "classicGiven",
   "explanation": {
    "key": "incomplete.explain.classicGiven"
   },
   "families": [
    {
-    "count": 1,
+    "count": 2,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
      {
       "count": 1,
       "kind": "unmockedQuery",
@@ -231,23 +295,28 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 4,
-    "total": 24
+    "count": 5,
+    "total": 31
    }
   }
  },
  "classicThen": {
-  "all": 4,
+  "all": 5,
   "exampleKind": "classicThen",
   "explanation": {
    "key": "incomplete.explain.classicThen"
   },
   "families": [
    {
-    "count": 1,
+    "count": 2,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
      {
       "count": 1,
       "kind": "unmockedQuery",
@@ -285,7 +354,7 @@
   ],
   "groups": [
    {
-    "densityPercent": 2.2,
+    "densityPercent": 1.8,
     "domain": "http",
     "problems": 2,
     "rows": [
@@ -351,23 +420,92 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 4,
-    "total": 24
+    "count": 5,
+    "total": 31
+   }
+  }
+ },
+ "earlyEmptiness": {
+  "all": 5,
+  "exampleKind": "earlyEmptiness",
+  "explanation": {
+   "key": "incomplete.explain.earlyEmptiness"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
+     {
+      "count": 1,
+      "kind": "unmockedQuery",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 3,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "classicThen",
+      "needsRun": false
+     },
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "earlyEmptiness"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 5,
+    "total": 31
    }
   }
  },
  "missedOutage": {
-  "all": 4,
+  "all": 5,
   "exampleKind": "missedOutage",
   "explanation": {
    "key": "incomplete.explain.missedOutage"
   },
   "families": [
    {
-    "count": 1,
+    "count": 2,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
      {
       "count": 1,
       "kind": "unmockedQuery",
@@ -410,23 +548,28 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 4,
-    "total": 24
+    "count": 5,
+    "total": 31
    }
   }
  },
  "noUseCase": {
-  "all": 4,
+  "all": 5,
   "exampleKind": "noUseCase",
   "explanation": {
    "key": "incomplete.explain.noUseCase"
   },
   "families": [
    {
-    "count": 1,
+    "count": 2,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
      {
       "count": 1,
       "kind": "unmockedQuery",
@@ -469,23 +612,28 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 4,
-    "total": 24
+    "count": 5,
+    "total": 31
    }
   }
  },
  "severalActs": {
-  "all": 4,
+  "all": 5,
   "exampleKind": "severalActs",
   "explanation": {
    "key": "incomplete.explain.severalActs"
   },
   "families": [
    {
-    "count": 1,
+    "count": 2,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
      {
       "count": 1,
       "kind": "unmockedQuery",
@@ -523,7 +671,7 @@
   ],
   "groups": [
    {
-    "densityPercent": 12.5,
+    "densityPercent": 7.1,
     "domain": "push",
     "problems": 1,
     "rows": [
@@ -532,21 +680,21 @@
        {
         "dimmed": false,
         "kind": "severalActs",
-        "line": 19,
+        "line": 22,
         "payloads": [],
         "peekable": true,
         "text": "Ada raises the alert \"boiler offline\""
        }
       ],
       "feature": "features/push/live-channel.feature",
-      "key": "push/live-channel.feature:17|A channel the service ends is never read as a silence",
-      "line": 17,
+      "key": "push/live-channel.feature:20|A channel the service ends is never read as a silence",
+      "line": 20,
       "name": "A channel the service ends is never read as a silence",
       "problems": [
        {
         "dimmed": false,
         "kind": "severalActs",
-        "line": 19,
+        "line": 22,
         "payloads": [],
         "peekable": true,
         "text": "Ada raises the alert \"boiler offline\""
@@ -563,23 +711,28 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 4,
-    "total": 24
+    "count": 5,
+    "total": 31
    }
   }
  },
  "unassertedEffect": {
-  "all": 4,
+  "all": 5,
   "exampleKind": "unassertedEffect",
   "explanation": {
    "key": "incomplete.explain.unassertedEffect"
   },
   "families": [
    {
-    "count": 1,
+    "count": 2,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
      {
       "count": 1,
       "kind": "unmockedQuery",
@@ -615,30 +768,98 @@
   "filteredKinds": [
    "unassertedEffect"
   ],
-  "groups": [],
+  "groups": [
+   {
+    "densityPercent": 0.9,
+    "domain": "http",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "catalog:tokens → revokeToken",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 10,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"url\":\"/oauth/revoke\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:revokeToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"calledUrl\":\"/catalog/oauth/revoke\"}"
+          ],
+          "system": "catalog:tokens → revokeToken",
+          "systemKey": "catalog:tokens",
+          "systemName": "catalog:tokens:revokeToken"
+         }
+        ],
+        "peekable": true,
+        "text": "catalog:tokens → revokeToken"
+       }
+      ],
+      "feature": "features/http/after-write-mounted.feature",
+      "key": "http/after-write-mounted.feature:6|The catalog hands another token once one is revoked, under its mount point",
+      "line": 6,
+      "name": "The catalog hands another token once one is revoked, under its mount point",
+      "problems": [
+       {
+        "detail": "catalog:tokens → revokeToken",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 10,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "samples": [
+           "{\"url\":\"/oauth/revoke\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:revokeToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"calledUrl\":\"/catalog/oauth/revoke\"}"
+          ],
+          "system": "catalog:tokens → revokeToken",
+          "systemKey": "catalog:tokens",
+          "systemName": "catalog:tokens:revokeToken"
+         }
+        ],
+        "peekable": true,
+        "text": "catalog:tokens → revokeToken"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   }
+  ],
   "scope": {
    "key": "incomplete.scope.run"
   },
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 4,
-    "total": 24
+    "count": 5,
+    "total": 31
    }
   }
  },
  "uncalledMock": {
-  "all": 4,
+  "all": 5,
   "exampleKind": "uncalledMock",
   "explanation": {
    "key": "incomplete.explain.uncalledMock"
   },
   "families": [
    {
-    "count": 1,
+    "count": 2,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
      {
       "count": 1,
       "kind": "unmockedQuery",
@@ -681,23 +902,28 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 4,
-    "total": 24
+    "count": 5,
+    "total": 31
    }
   }
  },
  "undefinedStep": {
-  "all": 4,
+  "all": 5,
   "exampleKind": "undefinedStep",
   "explanation": {
    "key": "incomplete.explain.undefinedStep"
   },
   "families": [
    {
-    "count": 1,
+    "count": 2,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
      {
       "count": 1,
       "kind": "unmockedQuery",
@@ -740,23 +966,28 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 4,
-    "total": 24
+    "count": 5,
+    "total": 31
    }
   }
  },
  "unmockedQuery": {
-  "all": 4,
+  "all": 5,
   "exampleKind": "unmockedQuery",
   "explanation": {
    "key": "incomplete.explain.unmockedQuery"
   },
   "families": [
    {
-    "count": 1,
+    "count": 2,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
      {
       "count": 1,
       "kind": "unmockedQuery",
@@ -794,7 +1025,7 @@
   ],
   "groups": [
    {
-    "densityPercent": 1.1,
+    "densityPercent": 0.9,
     "domain": "http",
     "problems": 1,
     "rows": [
@@ -836,8 +1067,8 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 4,
-    "total": 24
+    "count": 5,
+    "total": 31
    }
   }
  }

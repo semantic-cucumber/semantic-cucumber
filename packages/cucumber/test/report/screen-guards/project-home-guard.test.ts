@@ -1,3 +1,4 @@
+import { FakeRunStream } from '../pages/project/console/fake-run-stream';
 import { describe, expect, it } from "vitest";
 import {
   SERVER_PAGE_MARK,
@@ -164,31 +165,7 @@ describe("the guard of a project's home: the page shows the view, all of it, and
         /^live\.lines\.\d+\.copied$/,
       ],
     });
-    const streams: FakeStream[] = [];
-    class FakeStream {
-      onmessage: ((event: { data: string }) => void) | undefined;
-      onerror: (() => void) | undefined;
-      readyState = 1;
-      readonly listeners = new Map<string, (event: { data: string }) => void>();
-      constructor() {
-        streams.push(this);
-      }
-      addEventListener(
-        name: string,
-        listener: (event: { data: string }) => void,
-      ): void {
-        this.listeners.set(name, listener);
-      }
-      close(): void {
-        this.readyState = 2;
-      }
-      write(line: string): void {
-        this.onmessage?.({ data: JSON.stringify({ line }) });
-      }
-      emit(name: string, data: unknown): void {
-        this.listeners.get(name)?.({ data: JSON.stringify(data) });
-      }
-    }
+    const stream = new FakeRunStream();
     const backfill = [
       { state: "running", done: 2, total: 9 },
       { state: "failed", reason: "no git" },
@@ -208,7 +185,6 @@ describe("the guard of a project's home: the page shows the view, all of it, and
     );
     const window = document.defaultView as unknown as Record<string, unknown>;
     Object.assign(window, {
-      EventSource: FakeStream,
       fetch: async (address: string) =>
         address.includes("backfill")
           ? {
@@ -218,7 +194,9 @@ describe("the guard of a project's home: the page shows the view, all of it, and
             }
           : address.endsWith("/run")
             ? { ok: true, status: 200 }
-            : new Promise(() => undefined),
+            : address.endsWith("/run-stream")
+              ? stream.answer
+              : new Promise(() => undefined),
     });
     const desk = document.getElementById("desk") as HTMLElement & {
       shownView?: unknown;
@@ -249,16 +227,15 @@ describe("the guard of a project's home: the page shows the view, all of it, and
     inspect("loaded");
     (document.getElementById("runTile") as HTMLElement).click();
     await turns();
-    const stream = streams.at(-1)!;
     inspect("a run started");
-    stream.write(`@@PLAN@@${JSON.stringify({ phases: ["up", "scenarios", "down"], expected: { up: 120_000, scenarios: 50_000, down: 10_000 } })}`);
-    stream.write(`@@PHASE@@${JSON.stringify({ phase: "up" })}`);
+    await stream.write(`@@PLAN@@${JSON.stringify({ phases: ["up", "scenarios", "down"], expected: { up: 120_000, scenarios: 50_000, down: 10_000 } })}`);
+    await stream.write(`@@PHASE@@${JSON.stringify({ phase: "up" })}`);
     inspect("the bar started");
-    stream.write("Raising the environment…\n");
-    stream.write(
+    await stream.write("Raising the environment…\n");
+    await stream.write(
       `@@SCN@@${JSON.stringify({ name: "[orders]: An order is placed", status: "passed", steps: [{ text: "Given a cart", status: "passed" }] })}`,
     );
-    stream.write(
+    await stream.write(
       `@@SCN@@${JSON.stringify({ name: "A refund", status: "failed", steps: [] })}`,
     );
     for (const head of Array.from(
@@ -269,11 +246,11 @@ describe("the guard of a project's home: the page shows the view, all of it, and
     (document.getElementById("consoleCopy") as HTMLElement).click();
     await turns();
     inspect("console copied");
-    stream.write(`@@FAIL@@${JSON.stringify(failure)}`);
+    await stream.write(`@@FAIL@@${JSON.stringify(failure)}`);
     inspect("a failure");
-    stream.emit("stopping", { forced: false });
+    await stream.emit("stopping", { forced: false });
     inspect("stopping");
-    stream.emit("done", { success: false, stopped: "forced" });
+    await stream.emit("done", { success: false, stopped: "forced" });
     inspect("stopped");
     (document.querySelector(".backfill-go") as HTMLElement).click();
     await turns();

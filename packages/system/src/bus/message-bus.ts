@@ -4,12 +4,13 @@ import { TopicMessage } from './topic-message';
 import type { MessageBusDriver } from './message-bus.driver';
 import { TopicObservable } from './message-bus.driver';
 import { busDriver, DEFAULT_INSTANCE } from '../drivers/driver-registry';
-import type { DeclaredView } from '../core/tables';
-import { declarationSeal, declareView, type DeclarationSeal } from '../core/view-declaration';
+import { creatableOnlyByDeclaration, declareView, type DeclarationSeal, type DeclaredView } from '../core/view-declaration';
 import type { ViewSettings } from '../core/declared-views';
+import { WATCH_VIEW } from '../core/view-lifecycle';
+import type { BUILT_BY_SEMANTIC_CUCUMBER } from '../core/built-by-library';
 
 /**
- * A system of the **event** family: a message bus.
+ * A system of the **bus** family: a message bus.
  *
  * A bus is not itself observable: it exposes one journal per topic, often composed
  * (`derived(together(topicA, topicB))`). Publishing an event is an **emission**, a write at a third
@@ -25,7 +26,9 @@ export abstract class MessageBusSystem implements System {
   /** @internal The business names of the declared topics, which the library subscribes to. */
   declare readonly watchedTopics: readonly string[];
 
-  readonly family = 'event';
+  readonly family = 'bus';
+
+  declare readonly [BUILT_BY_SEMANTIC_CUCUMBER]: true;
 
   protected constructor(seal: DeclarationSeal, declaration: MessageBusDeclaration<TopicDeclarations>) {
     declareView(this, seal, 'MessageBus', declaration);
@@ -37,13 +40,22 @@ export abstract class MessageBusSystem implements System {
   }
 
   /**
+   * @internal
    * Declares the view's topics to its bus. The library calls it before the first scenario, then
    * opens one subscription for every view (`openBuses`). Without topics the driver is not even read.
    */
-  async watch(): Promise<void> {
+  async [WATCH_VIEW](): Promise<void> {
     if (this.watchedTopics.length > 0) this.driver.watch(this.watchedTopics);
   }
 
+  /**
+   * The base class of a system with methods of your own, instantiated by `create()`.
+   *
+   * ```ts
+   * class Events extends Systems.MessageBus.with({ name: 'events', topics }) {}
+   * const events = Events.create();
+   * ```
+   */
   static with<T extends TopicDeclarations>(declaration: MessageBusDeclaration<T>): DeclaredView<MessageBusSystem, { readonly topics: TopicGroup<T> }> {
     class Declared extends MessageBusSystem {
       override readonly name = declaration.name;
@@ -51,15 +63,22 @@ export abstract class MessageBusSystem implements System {
       override readonly watchedTopics = Object.values(declaration.topics).map((declared) => declared.topic);
       readonly topics = declareTopics(() => this.driver, declaration.topics);
 
-      constructor() {
-        super(declarationSeal(), declaration);
+      constructor(seal: DeclarationSeal) {
+        super(seal, declaration);
       }
     }
-    return Declared;
+    return creatableOnlyByDeclaration(Declared);
   }
 
+  /**
+   * Declares a system in one call, when it needs no method of your own. Otherwise extend `with(…)`.
+   *
+   * ```ts
+   * const events = Systems.MessageBus.create({ name: 'events', topics });
+   * ```
+   */
   static create<T extends TopicDeclarations>(declaration: MessageBusDeclaration<T>): MessageBusSystem & { readonly topics: TopicGroup<T> } {
-    return new (MessageBusSystem.with(declaration))();
+    return MessageBusSystem.with(declaration).create();
   }
 }
 

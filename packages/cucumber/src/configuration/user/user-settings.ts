@@ -1,5 +1,6 @@
+import { jsonIn } from '../../support/files/kept-json';
+import { replaceFile } from '../../support/files/replaced-file';
 import fs from 'node:fs';
-import path from 'node:path';
 import { SUPPORTED_LOCALES } from '../../i18n';
 
 /** The port of the served report when nothing says otherwise: a fixed one keeps its addresses across launches. */
@@ -60,13 +61,12 @@ export class UserSettingsFile {
     if (!isSettingKey(key)) return { kind: 'unknownKey', key };
     const checked = raw === undefined ? { value: undefined } : checkSetting(key, raw);
     if ('problem' in checked) return checked.problem;
-    const { [key]: _former, ...others } = this.read().settings;
+    const unreadable = this.read().problems.find((problem) => problem.kind === 'unreadable');
+    if (unreadable !== undefined) return unreadable;
+    // What this version does not know, a setting or its value, was written by another one.
+    const { [key]: _former, ...others } = (jsonIn(this.file) ?? {}) as Record<string, unknown>;
     const settings = checked.value === undefined ? others : { ...others, [key]: checked.value };
-    fs.mkdirSync(path.dirname(this.file), { recursive: true });
-    // Renamed into place: a reader never sees a half-written file.
-    const temporary = `${this.file}.${process.pid}.${Date.now()}.tmp`;
-    fs.writeFileSync(temporary, `${JSON.stringify(settings, null, 2)}\n`);
-    fs.renameSync(temporary, this.file);
+    replaceFile(this.file, `${JSON.stringify(settings, null, 2)}\n`);
     return undefined;
   }
 }

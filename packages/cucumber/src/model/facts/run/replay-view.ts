@@ -1,5 +1,5 @@
-import type { ReplayAssets } from '@semantic-cucumber/system';
-import { mapAssetUrls, mapCssUrls, SharedNodeTable, stylesheetReferencesOf, type SharedNode } from '@semantic-cucumber/replay';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import { mapAssetUrls, mapCssUrls, SharedNodeTable, stylesheetReferencesOf, type SharedNode } from '@semantic-cucumber/replay/internal';
 import type { ReplayKeyframe } from './execution';
 
 /** How a projected snapshot points at a stored asset; the report page swaps it for the content. */
@@ -31,7 +31,7 @@ export class ReplayProjector {
   private readonly used = new Set<string>();
   private readonly sharedNodes = new SharedNodeTable();
 
-  constructor(private readonly assets: ReplayAssets | undefined) {}
+  constructor(private readonly assets: Adapters.ReplayAssets | undefined) {}
 
   view(keyframes: readonly ReplayKeyframe[]): ReplayView {
     const missing = new Set<string>();

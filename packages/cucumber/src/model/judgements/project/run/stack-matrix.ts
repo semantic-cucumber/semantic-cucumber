@@ -1,10 +1,21 @@
 
 import { gravestStatusOf } from '../../../facts/run/run-statuses';
-import { referenceKeyOf, scenarioTally, scenarioTallyOf, type ScenarioRun, type ScenarioStatus, type ScenarioTally } from '../../../facts/run/execution';
+import { latestEndOf, referenceKeyOf, scenarioTally, scenarioTallyOf, type ScenarioRun, type ScenarioStatus, type ScenarioTally } from '../../../facts/run/execution';
 import type { RunFilter } from '../../../../configuration/project/run-stacks';
 
 /** What follows a scenario's name for its run on a stack other than the reference — its own key. */
 const STACK_MARK = ' · on ';
+
+/** Told by the stacks the run played: a scenario may be named `Buy a book · on sale`. */
+export function isOfAnotherStack(key: string, stacks: readonly string[]): boolean {
+  return withoutStack(key, stacks) !== key;
+}
+
+/** The key of the same scenario on the stack of reference. */
+export function withoutStack(key: string, stacks: readonly string[]): string {
+  const marked = stacks.map((stack) => `${STACK_MARK}${stack}`).find((mark) => key.endsWith(mark));
+  return marked === undefined ? key : key.slice(0, -marked.length);
+}
 
 /**
  * The suite played on several stacks, side by side: what each scenario did on each stack,
@@ -41,6 +52,17 @@ export function lastRunTallyOf(summary: Parameters<typeof scenarioTallyOf>[0], m
   return matrix?.verdict?.scenarios ?? scenarioTallyOf(summary);
 }
 
+/** What tells when a model's run ended: a run on several stacks details its first one, and its matrix covers them all. */
+export interface EndedExecution {
+  readonly summary?: { readonly endedAt?: number } | null;
+  readonly matrix?: { readonly verdict?: Pick<StacksVerdict, 'endedAt'> } | null;
+}
+
+/** When the run ended, over every stack it played: the date its run file bears too. */
+export function runEndOf(execution: EndedExecution | null | undefined): number | undefined {
+  return execution?.matrix?.verdict?.endedAt ?? execution?.summary?.endedAt;
+}
+
 /** The stacks the runs played on, in the order they played; one entry for a run on a single stack. */
 function stacksOf(runs: readonly Pick<ScenarioRun, 'stack'>[]): string[] {
   return [...new Set(runs.flatMap((run) => (run.stack === undefined ? [] : [run.stack])))];
@@ -74,11 +96,11 @@ export function stackMatrix(runs: readonly ScenarioRun[]): StackMatrix | undefin
 }
 
 function stacksVerdictOf(runs: readonly ScenarioRun[], stacks: readonly string[], scenarios: StackMatrix['scenarios']): StacksVerdict {
-  const ends = runs.flatMap((run) => (run.endedAt === undefined ? [] : [run.endedAt]));
+  const end = latestEndOf(runs);
   const failedOn = stacks
     .map((stack) => ({ stack, count: Object.values(scenarios).filter((row) => row[stack] === 'failed').length }))
     .filter(({ count }) => count > 0);
-  return { scenarios: scenarioTally(runs.filter((run) => run.stack !== undefined)), ...(ends.length > 0 ? { endedAt: Math.max(...ends) } : {}), failedOn };
+  return { scenarios: scenarioTally(runs.filter((run) => run.stack !== undefined)), ...(end === undefined ? {} : { endedAt: end }), failedOn };
 }
 
 /** The name of a scenario's run on a stack other than the reference: the report opens it under that name. */

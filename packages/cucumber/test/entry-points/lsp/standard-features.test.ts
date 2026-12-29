@@ -106,7 +106,7 @@ describe('hovering', () => {
 describe('hovering a When that receives an event', () => {
   const SHIPPING = path.resolve(CUSTOMERS, '../shipping');
   const CANCELLED = 'test/integration/features/shipping/cancelled-order.feature';
-  const EVENTS = 'test/integration/semantics/events/orders.ts';
+  const EVENTS = 'test/integration/semantics/messages/orders.ts';
   const SHIPPING_USE_CASES = 'test/integration/semantics/domains/shipping/use-cases.ts';
   const lineIn = (relative: string, text: string) => fs.readFileSync(path.join(SHIPPING, relative), 'utf8').split('\n').findIndex((written) => written.includes(text));
   const linkTo = (relative: string, text: string, label: string) => `[${label}](${uriOfShipping(relative)}#L${lineIn(relative, text) + 1})`;

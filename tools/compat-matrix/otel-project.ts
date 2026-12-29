@@ -104,10 +104,10 @@ export function semanticConfigFor(cell: Cell): ProjectFile {
 const IN_PROCESS_SERVICE = `// The service under test runs in this process, behind the transport: see service/library.ts.
 const library = new Library(sqlitePathOf(databaseUrl));
 
-const infra = back({ send: (request) => library.handle(request) }).withDatabase({ url: databaseUrl });`;
+const infra = back({ send: (request) => library.handle(request), extraEngines: [sqlite] }).withDatabase({ url: databaseUrl });`;
 
 /** init.ts of an otel cell: the suite calls the service over HTTP, the way it calls any service it does not host. */
 export function withServiceOverHttp(initSource: string): string {
   if (!initSource.includes(IN_PROCESS_SERVICE)) throw new Error('init.ts no longer builds its infra the way the otel cells expect.');
-  return initSource.replace(IN_PROCESS_SERVICE, `const infra = back({ baseUrl: 'http://localhost:${SERVICE_PORT}' }).withDatabase({ url: databaseUrl });`);
+  return initSource.replace(IN_PROCESS_SERVICE, `const infra = back({ baseUrl: 'http://localhost:${SERVICE_PORT}', extraEngines: [sqlite] }).withDatabase({ url: databaseUrl });`);
 }

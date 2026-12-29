@@ -1,10 +1,11 @@
+import type { Adapters } from '../adapters';
 import type { SqlEngine } from '../drivers/engines';
 import { SqlDriver } from '../sql/sql.driver';
 import type { Row } from '../sql/clients/sql-client';
 import type { SqlCatalog } from '../sql/clients/sql-dialect';
 import { expectPlainObjects, expectSame, expectThat, type ContractCase } from './contract';
 
-export interface SqlContractOptions {
+export interface SqlContractOptionsShape {
   readonly engine: SqlEngine;
   /** A database the contract may write to. */
   readonly url: string;
@@ -16,18 +17,14 @@ export interface SqlContractOptions {
   readonly table?: string;
 }
 
+export type SqlContractOptions = Adapters.SqlContractOptions;
+
 type ContractRow = Row & { id: number; label: string; payload: unknown; moment: unknown };
 
-/**
- * What a SQL engine must do for a `Systems.SqlDatabase` view to read the same on it as on MySQL
- * and Postgres: read, filter (values as parameters, paths into JSON columns), write to prepare a
- * scenario, observe a table's delta — and, when its dialect declares one, fingerprint a table in a
- * way that moves with the content and not with the order.
- */
 export function sqlEngineContract(options: SqlContractOptions): readonly ContractCase[] {
   const table = options.table ?? 'contract_rows';
   let opened: SqlDriver | null = null;
-  const driver = (): SqlDriver => (opened ??= new SqlDriver(options.engine.client(options.url), options.engine.dialect));
+  const driver = (): SqlDriver => (opened ??= SqlDriver.of(options.engine.client(options.url), options.engine.dialect));
   const empty = (): Promise<void> => driver().deleteAll(table);
   const labels = async (where = {}): Promise<string[]> =>
     (await driver().rows<ContractRow>(table, where)).map((row) => row.label).sort();

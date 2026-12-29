@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATALOGS, createTranslator } from '../../../../../../../../../src/i18n';
-import { rrwebBundle } from '@semantic-cucumber/replay';
+import { rrwebBundle } from '@semantic-cucumber/replay/internal';
 import { h, render } from 'preact';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { ReportModel } from '../../../../../../../../../src/model/judgements/project/model';

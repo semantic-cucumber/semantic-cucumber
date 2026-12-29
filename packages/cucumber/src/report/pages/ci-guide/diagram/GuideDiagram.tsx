@@ -116,10 +116,10 @@ function GitlabWay({ view, path }: { readonly view: GitlabDiagramView; readonly 
               </text>
               <Row id="pipeline" number={numbers.pipeline} y={GITLAB_ROW.artifacts} label={translateKey('hub.guide.diagram.artifacts')} path={path} />
               <Row id="pipeline" number={numbers.pipeline} y={GITLAB_ROW.publish} label={translateKey('hub.guide.diagram.publish')} path={path} />
-              <Row id="pipeline" number={numbers.pipeline} y={GITLAB_ROW.pages} label={translateKey('hub.guide.diagram.pagesJob')} path={path} />
+              {view.pages && <Row id="pipeline" number={numbers.pipeline} y={GITLAB_ROW.pages} label={translateKey('hub.guide.diagram.pagesJob')} path={path} />}
             </g>
             <Arrow y={top + GITLAB_ROW.publish - 4} label={translateKey('hub.guide.diagram.pushes')} side="above" />
-            <Arrow y={top + GITLAB_ROW.pages - 4} label={translateKey('hub.guide.diagram.rebuilds')} side="below" />
+            {view.pages && <Arrow y={top + GITLAB_ROW.pages - 4} label={translateKey('hub.guide.diagram.rebuilds')} side="below" />}
           </>
         );
       })}
@@ -129,7 +129,7 @@ function GitlabWay({ view, path }: { readonly view: GitlabDiagramView; readonly 
         <Title name={view.results} path={`${path}.results`} />
         <Row id="allowlist" number={numbers.allowlist} y={GITLAB_RESULTS_ROW.allowlist} label={translateKey('hub.guide.diagram.allowlist')} path={path} />
         <Row id="push" number={numbers.push} y={GITLAB_RESULTS_ROW.accepts} label={translateKey('hub.guide.diagram.accepts')} path={path} />
-        <Row id="wait" number={numbers.wait} y={GITLAB_RESULTS_ROW.pages} label={translateKey('hub.guide.diagram.pages')} path={path} />
+        <Row id="wait" number={numbers.wait} y={GITLAB_RESULTS_ROW.pages} label={translateKey(view.pages ? 'hub.guide.diagram.pages' : 'hub.guide.diagram.received')} path={path} />
       </g>
     </>
   );
@@ -180,7 +180,7 @@ function GithubWay({ view, path }: { readonly view: GithubDiagramView; readonly 
         <Box height={githubHeight(view)} />
         <Title name={view.results} path={`${path}.results`} />
         <Row id="token" number={numbers.token} y={GITHUB_RESULTS_ROW.accepts} label={translateKey('hub.guide.diagram.github.accepts')} path={path} />
-        <Row id="wait" number={numbers.wait} y={GITHUB_RESULTS_ROW.pages} label={translateKey('hub.guide.diagram.github.pages')} path={path} />
+        <Row id="wait" number={numbers.wait} y={GITHUB_RESULTS_ROW.pages} label={translateKey(view.pages ? 'hub.guide.diagram.github.pages' : 'hub.guide.diagram.received')} path={path} />
       </g>
     </>
   );

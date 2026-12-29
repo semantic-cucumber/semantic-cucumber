@@ -1,10 +1,10 @@
 import { UI, UseCases } from '@semantic-cucumber/cucumber';
-import type { Actor } from '@semantic-cucumber/cucumber';
+import type { UIActor } from '@semantic-cucumber/cucumber';
 
 import { AccountPage } from '../../pages/account.page';
 import { LoginPage } from '../../pages/login.page';
 
-const fillCredentials = async (visitor: Actor, email: string, password: string): Promise<void> => {
+const fillCredentials = async (visitor: UIActor, email: string, password: string): Promise<void> => {
   await visitor.fill(LoginPage.email, email);
   await visitor.fill(LoginPage.password, password);
 };
@@ -14,7 +14,7 @@ export const signIn = UseCases.create({
   ui: {
     byButton: {
       access: 'login',
-      exec: async (visitor: Actor, { email, password }: { email: string; password: string }) => {
+      exec: async (visitor, { email, password }: { email: string; password: string }) => {
         await visitor.open(LoginPage);
         await fillCredentials(visitor, email, password);
         await visitor.click(LoginPage.signIn);
@@ -22,7 +22,7 @@ export const signIn = UseCases.create({
     },
     byEnterKey: {
       access: 'login',
-      exec: async (visitor: Actor, { email, password }: { email: string; password: string }) => {
+      exec: async (visitor, { email, password }: { email: string; password: string }) => {
         await visitor.open(LoginPage);
         await fillCredentials(visitor, email, password);
         await visitor.press('Enter');

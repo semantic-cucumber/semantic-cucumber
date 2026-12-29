@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { playedBenchModels } from '../../packages/cucumber/test/report/invariants/bench-models';
-import { isFrozenFacts, reportModelOf } from '../../packages/cucumber/src/model/facts/run/frozen-model';
+import { reportModelOf } from '../../packages/cucumber/src/model/facts/run/frozen-model';
+import { factsIn, persistedModelOf } from '../../packages/cucumber/src/model/facts/run/persisted-model';
 import type { ReportModel } from '../../packages/cucumber/src/model/judgements/project/model';
 import { normalized } from './normalized';
 import type { Screens } from './references';
@@ -18,9 +19,9 @@ export function screensOf(model: Parameters<typeof reportScreensOf>[0]): Screens
 
 /** The screens of a model file, the end of its run among them when the file froze facts rather than a model. */
 export function frozenScreensOf(frozen: unknown, application?: string): Screens {
-  const screens = screensOf(reportModelOf(frozen) as ReportModel);
-  if (!isFrozenFacts(frozen)) return screens;
-  return { ...screens, 'run-end': normalized(runEndScreenOf(frozen, application)) };
+  const screens = screensOf(reportModelOf(frozen, 'the bench') as ReportModel);
+  const facts = factsIn(frozen, 'the bench');
+  return facts === undefined ? screens : { ...screens, 'run-end': normalized(runEndScreenOf(facts, application)) };
 }
 
 /** The application each project of the bench declares in its semantic-cucumber.json; get-started declares none. */
@@ -36,10 +37,14 @@ export interface BenchScreens {
   readonly screens: Screens;
 }
 
-/** The screens of each model of the bench but the model itself, committed beside its reference already. */
+export const referenceOf = (name: string): string => path.join(REFERENCES, name);
+
+/** The screens of a model of the bench but the model itself, committed beside its reference already. */
+export function benchScreensOf(name: string, frozen: unknown): Screens {
+  const { model: _alreadyCommitted, ...screens } = frozenScreensOf(frozen, benchApplicationOf(name));
+  return screens;
+}
+
 export function benchScreens(): BenchScreens[] {
-  return playedBenchModels().map(({ name, facts }) => {
-    const { model: _alreadyCommitted, ...screens } = frozenScreensOf(facts, benchApplicationOf(name));
-    return { name, reference: path.join(REFERENCES, name), screens };
-  });
+  return playedBenchModels().map(({ name, facts }) => ({ name, reference: referenceOf(name), screens: benchScreensOf(name, persistedModelOf(facts)) }));
 }

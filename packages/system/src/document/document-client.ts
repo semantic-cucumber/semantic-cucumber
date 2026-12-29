@@ -1,17 +1,9 @@
+import type { Adapters } from '../adapters';
 import type { Where } from '../sql/where';
 
-/** A document as the store holds it: nested objects and arrays included. */
-export type Document = Record<string, unknown>;
+export type Document = Adapters.StoredDocument;
 
-/**
- * The technical access to a document database, reduced to what an observation and a scenario
- * setup need. A port: Mongo fills it, and so can any store of nested documents — the driver
- * never sees the engine's own query language.
- *
- * A filter is a set of equalities; a dotted key follows a path into nested documents
- * (`{ 'shipment.order_id': 'O-1' }`).
- */
-export interface DocumentClient {
+export interface DocumentClientShape {
   /** The engine's name, for diagnostics: `mongo`. */
   readonly engine: string;
   find(collection: string, where: Where): Promise<Document[]>;
@@ -24,3 +16,5 @@ export interface DocumentClient {
   fingerprint?(collection: string, where: Where): Promise<string>;
   close(): Promise<void>;
 }
+
+export type DocumentClient = Adapters.DocumentClient;

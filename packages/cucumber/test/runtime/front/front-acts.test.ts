@@ -2,17 +2,25 @@ import { describe, expect, it } from 'vitest';
 import { FrontActs } from '../../../src/runtime/front/front-acts';
 import type { AnyObservable, Movement } from '../../../src/runtime/observation/observation';
 import type { UseCasePlay } from '../../../src/runtime/use-cases/ui-openings';
+import { builtByLibrary } from '../../built-by-library';
 
 function journal(name: string) {
   const entries: string[] = [];
-  const system = { name, form: 'journal', mark: async () => entries.length, since: async (mark: number) => entries.slice(mark) } as AnyObservable;
+  const system = builtByLibrary({ name, form: 'journal', mark: async () => entries.length, since: async (mark: number) => entries.slice(mark) }) as AnyObservable;
   return { system, add: (entry: string) => void entries.push(entry) };
 }
 
 function storageKey(name: string) {
   let kept = 'absent';
-  const system = { name, form: 'state', readsPresent: true, mark: async () => kept, since: async () => kept, fingerprint: async () => kept } as AnyObservable;
+  const system = builtByLibrary({ name, form: 'state', readsPresent: true, mark: async () => kept, since: async () => kept, fingerprint: async () => kept }) as AnyObservable;
   return { system, write: (value: string) => void (kept = value) };
+}
+
+// MongoDB and SQLite give no fingerprint of their own: the library reads their documents or their rows whole.
+function storedCollection(name: string) {
+  const documents: string[] = [];
+  const system = builtByLibrary({ name, form: 'state', storedTable: { database: name, instance: 'default', table: 'reviews', sliced: false }, mark: async () => [...documents], since: async () => documents }) as unknown as AnyObservable;
+  return { system, add: (document: string) => void documents.push(document) };
 }
 
 const movementOf = (system: AnyObservable): Movement => ({ system, delta: ['moved'] });
@@ -38,6 +46,28 @@ describe('the acts of a front scenario, read for the effects nobody checked', ()
     await actOf(acts, []);
 
     expect(await acts.sort([movementOf(mail.system)])).toEqual({ holes: [movementOf(mail.system)], others: [] });
+  });
+
+  it('holds what the opening of a page wrote in a collection without a fingerprint to that opening, not to the gesture', async () => {
+    const cart = storageKey('storage:shop.cart');
+    const views = storedCollection('mongo:catalog.views');
+    const acts = new FrontActs();
+    acts.watch([], [cart.system, views.system]);
+
+    const addToCart = playOf('Add to cart');
+    acts.enterStep(true);
+    await acts.gesture(addToCart, true);
+    await acts.arrived();
+    views.add('desk-lamp');
+    await acts.pageSettled();
+    await acts.gesture(addToCart, false);
+    cart.write('desk-lamp');
+    acts.enterStep(false);
+
+    expect(await acts.sort([movementOf(cart.system), movementOf(views.system)])).toEqual({
+      holes: [movementOf(cart.system)],
+      others: [movementOf(views.system)],
+    });
   });
 
   it('holds a page that wrote after the browser said it was there to its opening, once marked again at its first gesture', async () => {
@@ -282,7 +312,7 @@ describe('the acts of a front scenario, read for the effects nobody checked', ()
   });
 
   it('keeps a hole a table without fingerprint wrote, its arrival being unknown', async () => {
-    const table = { name: 'db:shop.orders', form: 'state', mark: async () => [], since: async () => [] } as AnyObservable;
+    const table = builtByLibrary({ name: 'db:shop.orders', form: 'state', mark: async () => [], since: async () => [] }) as AnyObservable;
     const acts = new FrontActs();
     acts.watch([], [table]);
 
@@ -352,5 +382,62 @@ describe('a gesture of a front scenario', () => {
     const inAWhen = await acts.gesture(save, false);
 
     expect([inAGiven, inAWhen]).toEqual([false, true]);
+  });
+});
+
+describe('a page the act left loading', () => {
+  it('is the page a When opened by a plain navigation, no use case playing', async () => {
+    const acts = new FrontActs();
+    acts.watch([], []);
+
+    acts.enterStep(true);
+    await acts.gesture(undefined, true);
+
+    expect(acts.leavesAnOpenedPageLoading()).toBe(true);
+  });
+
+  it('is still the page a When opened when the gesture made on it did not wait for it', async () => {
+    const acts = new FrontActs();
+    acts.watch([], []);
+
+    acts.enterStep(true);
+    await acts.gesture(undefined, true);
+    await acts.gesture(undefined, false);
+
+    expect(acts.leavesAnOpenedPageLoading()).toBe(true);
+  });
+
+  it('is none once a gesture waited for the opened page at rest', async () => {
+    const acts = new FrontActs();
+    acts.watch([], []);
+
+    acts.enterStep(true);
+    await acts.gesture(undefined, true);
+    acts.noteThePageAtRest();
+    await acts.gesture(undefined, false);
+
+    expect(acts.leavesAnOpenedPageLoading()).toBe(false);
+  });
+
+  it('is none for an act that opened no page, after an earlier act that did', async () => {
+    const acts = new FrontActs();
+    acts.watch([], []);
+
+    acts.enterStep(true);
+    await acts.gesture(undefined, true);
+    acts.enterStep(false);
+    acts.enterStep(true);
+    await acts.gesture(undefined, false);
+
+    expect(acts.leavesAnOpenedPageLoading()).toBe(false);
+  });
+
+  it('is none when only a Given opened a page', async () => {
+    const acts = new FrontActs();
+    acts.watch([], []);
+
+    await acts.gesture(undefined, true);
+
+    expect(acts.leavesAnOpenedPageLoading()).toBe(false);
   });
 });

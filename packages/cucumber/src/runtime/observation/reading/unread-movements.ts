@@ -50,7 +50,7 @@ function unreadWhole(system: AnyObservable, delta: unknown, readings: PhraseRead
 
 /**
  * A query (`kind: 'ResponseReceived'`), as opposed to an outbound command (`'RequestSent'`): a dependency, never a
- * silent effect. `kind` lives on `Query`/`Operation`, not on `Observable`, hence the widening.
+ * silent effect. `kind` lives on `Query`/`Command`, not on `Observable`, hence the widening.
  */
 function isRead(system: AnyObservable): boolean {
   return (system as { readonly kind?: unknown }).kind === 'ResponseReceived';

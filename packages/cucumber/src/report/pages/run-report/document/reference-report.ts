@@ -1,3 +1,4 @@
+import type { NamedProjectFolder } from '../../../../workspace/registry/identity/project-identity';
 import { machineStore } from '../../../../workspace/history/run-history';
 import { RunRepository, type RunAddress } from '../../../../workspace/history/run-repository';
 import type { ProjectStore } from '../../../../workspace/history/project-store';
@@ -61,9 +62,7 @@ function machineRunsOf(access: ProjectsAccess): (project: RegisteredReport) => R
 }
 
 /** A project as the registry knows it: enough to find its clone's run. */
-export interface RegisteredReport {
-  readonly name: string;
-  readonly path: string;
+export interface RegisteredReport extends NamedProjectFolder {
   readonly report?: string;
   readonly launch?: { readonly runFile: string };
 }

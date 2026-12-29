@@ -38,6 +38,7 @@ function compile(files: readonly string[]): string[] {
     types: ['node'],
     paths: {
       '@semantic-cucumber/cucumber': [path.join(repository, 'packages/cucumber/src/index.ts')],
+      '@semantic-cucumber/cucumber/front': [path.join(repository, 'packages/cucumber/src/entry-points/front.ts')],
       '@semantic-cucumber/system': [path.join(repository, 'packages/system/src/index.ts')],
       '@semantic-cucumber/sequence-format': [path.join(repository, 'packages/sequence-format/src/index.ts')],
       '@semantic-cucumber/playwright': [path.join(repository, 'packages/playwright/src/index.ts')],
@@ -56,13 +57,13 @@ describe('every generated file compiles against the library', () => {
     const quiet = { out: () => {}, err: (line: string) => { throw new Error(line); } };
     const generate = (...argv: string[]) => runGenerate(argv, quiet, { translate, cwd: project });
 
-    fs.mkdirSync(path.join(project, 'semantics/events'), { recursive: true });
-    fs.writeFileSync(path.join(project, 'semantics/events/inventory.ts'), INVENTORY_EVENTS);
+    fs.mkdirSync(path.join(project, 'semantics/messages'), { recursive: true });
+    fs.writeFileSync(path.join(project, 'semantics/messages/inventory.ts'), INVENTORY_EVENTS);
     for (const kind of ['Human', 'Anonymous', 'Service', 'Consumer', 'Cron', 'Webhook', 'System']) {
       await generate('actor', `a ${kind}`, '--kind', kind);
       await generate('use-case', '--description', `Act as a ${kind}`, '--route', `POST /acts/${kind}/:id`, '--access', 'public');
     }
-    await generate('use-case', '--description', 'Reorder the missing stock', '--event', 'stockShortage');
+    await generate('use-case', '--description', 'Reorder the missing stock', '--message', 'stockShortage');
     await generate('system', 'addresses');
     await generate('system', 'customers', '--with-behaviour', '--domain', 'ordering');
     await generate('system', 'outbox', '--family', 'Mailbox');

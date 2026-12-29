@@ -71,10 +71,10 @@ describe('the curve of a track', () => {
   // Two stacks of one suite on one curve drew a fall of 69 points that never happened.
   it("is one stack's, main's points before it included", () => {
     const directory = history();
-    directory.record('shop', snapshot({ at: daysAgo(10), stack: 'mysql + kafka' }, { commit: 'm1' }));
-    directory.record('shop', snapshot({ at: daysAgo(9), stack: 'postgres + rabbit' }, { commit: 'm1' }));
-    directory.record('shop', snapshot({ at: daysAgo(2), stack: 'mysql + kafka' }, { commit: 'b1', branch: 'feat/x' }));
-    directory.record('shop', snapshot({ at: daysAgo(1), stack: 'postgres + rabbit' }, { commit: 'b1', branch: 'feat/x' }));
+    directory.record('shop', snapshot({ at: daysAgo(10), played: { stack: 'mysql + kafka' } }, { commit: 'm1' }));
+    directory.record('shop', snapshot({ at: daysAgo(9), played: { stack: 'postgres + rabbit' } }, { commit: 'm1' }));
+    directory.record('shop', snapshot({ at: daysAgo(2), played: { stack: 'mysql + kafka' } }, { commit: 'b1', branch: 'feat/x' }));
+    directory.record('shop', snapshot({ at: daysAgo(1), played: { stack: 'postgres + rabbit' } }, { commit: 'b1', branch: 'feat/x' }));
 
     expect(trackLine(directory, 'shop', 'feat/x', 'postgres + rabbit').map((line) => line.at)).toEqual([daysAgo(9), daysAgo(1)]);
     expect(trackLine(directory, 'shop', 'main', 'mysql + kafka').map((line) => line.at)).toEqual([daysAgo(10)]);

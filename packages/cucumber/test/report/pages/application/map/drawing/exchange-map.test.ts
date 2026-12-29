@@ -37,7 +37,7 @@ describe('the map of the exchanges, laid out', () => {
     expect(exchangeLayout(exchanges).map(({ name, rank }) => `${name}:${rank}`)).toEqual(['front:2', 'products:0', 'api:1', 'messaging:3', 'alone:3']);
   });
 
-  it('names the events between the same two services one under the other, each name in its own arrow', () => {
+  it('names the messages between the same two services one under the other, each name in its own arrow', () => {
     const { arrows } = exchangeGeometry(exchanges);
     const labelOf = (eventId: string) => arrows.find((arrow) => arrow.eventId === eventId)!.label!;
     window = new Window();
@@ -91,7 +91,7 @@ describe('the labels of the map', () => {
     ...trunks.flatMap((trunk) => (trunk.label === undefined ? [] : [{ ...trunk.label, eventId: trunk.eventId }])),
   ];
 
-  it('sets each event at the exit of its emitter, over no other label and no service', () => {
+  it('sets each message at the exit of its emitter, over no other label and no service', () => {
     const drawn = exchangeGeometry(demoShop);
     const { nodes } = drawn;
     const labels = eventLabels(drawn);
@@ -103,7 +103,7 @@ describe('the labels of the map', () => {
     expect(crossed).toEqual([]);
   });
 
-  it('draws a front at the top, its users coming in there, whatever events come back to it', () => {
+  it('draws a front at the top, its users coming in there, whatever messages come back to it', () => {
     const shop: ApplicationExchanges = {
       services: [service('notifications'), { ...service('storefront'), front: true }, service('orders')],
       edges: [edge('orders', 'notifications', 'OrderPlaced'), edge('notifications', 'storefront', 'orderShipped')],
@@ -158,14 +158,14 @@ describe('the labels of the map', () => {
     expect(names.filter((name) => name.x < 0 || name.y < 0 || name.x > width! || name.y > height!)).toEqual([]);
   });
 
-  it('labels an event once at its emitter, whatever the services it reaches', () => {
+  it('labels a message once at its emitter, whatever the services it reaches', () => {
     const labelled = eventLabels(exchangeGeometry(demoShop)).map((label) => label.eventId);
 
     expect(labelled.filter((eventId) => eventId === 'OrderConfirmed')).toHaveLength(1);
     expect(labelled).toHaveLength(12);
   });
 
-  it('sends an event to several services along one arrow out of its emitter, named there, that parts into a branch per receiver', () => {
+  it('sends a message to several services along one arrow out of its emitter, named there, that parts into a branch per receiver', () => {
     const { nodes, arrows, trunks } = exchangeGeometry(demoShop);
     const inventory = nodes.find((node) => node.name === 'inventory')!;
     const starts = arrows.filter((arrow) => arrow.fromService === 'inventory' && arrow.eventId === 'OrderConfirmed').map((arrow) => arrow.route.split(' ')[0]);
@@ -187,7 +187,7 @@ describe('the exchanges on an application’s home', () => {
     return window.document as unknown as Document;
   }
 
-  it('draws a box per service, an arrow per event, the loose ones apart, a service without a run greyed', async () => {
+  it('draws a box per service, an arrow per message, the loose ones apart, a service without a run greyed', async () => {
     const document = await section(exchanges);
 
     expect(Array.from(document.querySelectorAll('.map .node-name')).map((name) => name.textContent)).toEqual(['front', 'products', 'api', 'messaging', 'alone']);
@@ -209,7 +209,7 @@ describe('the exchanges on an application’s home', () => {
     expect(document.querySelectorAll('.map .node.partial')).toHaveLength(1);
   });
 
-  it('marks each arrow with its event and its two services, each box with its service', async () => {
+  it('marks each arrow with its message and its two services, each box with its service', async () => {
     const document = await section(exchanges);
 
     expect(Array.from(document.querySelectorAll('.map .edge')).map((arrow) => `${arrow.getAttribute('data-from')}>${arrow.getAttribute('data-event')}>${arrow.getAttribute('data-to') ?? ''}`)).toEqual([
@@ -221,7 +221,7 @@ describe('the exchanges on an application’s home', () => {
     expect(Array.from(document.querySelectorAll('.map .node')).map((node) => node.getAttribute('data-service'))).toEqual(['front', 'products', 'api', 'messaging', 'alone']);
   });
 
-  it('tells an event when its arrow is clicked, and lights it alone', async () => {
+  it('tells a message when its arrow is clicked, and lights it alone', async () => {
     const document = await section(exchanges);
     const arrows = document.querySelectorAll('.map .edge');
     const lit = () => Array.from(document.querySelectorAll('.map .edge.path')).map((arrow) => arrow.getAttribute('data-event'));
@@ -229,7 +229,7 @@ describe('the exchanges on an application’s home', () => {
     (arrows[0] as unknown as HTMLElement).dispatchEvent(new window!.Event('click') as unknown as Event);
     expect(document.querySelector('#amapArrow h3')?.textContent).toBe('ProductUpdated');
     expect(document.querySelector('#amapArrow .amap-received-count')?.textContent).toBe('products → api : reçu dans 2 scénarios de api.');
-    expect(document.querySelector('#amapArrow .amap-proof-said')?.textContent).toBe("Rien à comparer : le lien ne repose que sur le nom de l'événement.");
+    expect(document.querySelector('#amapArrow .amap-proof-said')?.textContent).toBe("Rien à comparer : le lien ne repose que sur le nom du message.");
     expect(lit()).toEqual(['ProductUpdated']);
 
     (arrows[3] as unknown as HTMLElement).dispatchEvent(new window!.Event('click') as unknown as Event);
@@ -240,14 +240,14 @@ describe('the exchanges on an application’s home', () => {
     const document = await section(exchanges);
 
     expect(document.querySelector('.amap-intro')?.textContent).toMatch(/^Ce que les tests de chaque service montrent de leurs échanges, d'après leurs derniers runs\./);
-    expect(document.querySelector('.map-legend')?.textContent).toContain("un événement publié dans les tests d'un service, reçu dans ceux d'un autre");
+    expect(document.querySelector('.map-legend')?.textContent).toContain("un message publié dans les tests d'un service, reçu dans ceux d'un autre");
   });
 
-  it('says so when no event goes between the services', async () => {
+  it('says so when no message goes between the services', async () => {
     const document = await section({ services: [service('api')], edges: [], loose: [] });
 
     expect(document.querySelector('.map')).toBeNull();
-    expect(document.querySelector('.map-empty')?.textContent).toBe("Aucun événement ni appel HTTP ne passe entre ces services, d'après leurs derniers runs.");
+    expect(document.querySelector('.map-empty')?.textContent).toBe("Aucun message ni appel HTTP ne passe entre ces services, d'après leurs derniers runs.");
   });
 });
 
@@ -306,8 +306,8 @@ describe('what comes from outside the application above its services, what goes 
     expect(calls[0]!.api!.y).toBeGreaterThanOrEqual(Math.max(...nodes.map(bottomOf)));
   });
 
-  // An event nobody receives leads nowhere: its arrow stays short, its end a box of its own, not a question mark at the foot of the map.
-  describe('the events a service emits that no service of the application receives', () => {
+  // A message nobody receives leads nowhere: its arrow stays short, its end a box of its own, not a question mark at the foot of the map.
+  describe('the messages a service emits that no service of the application receives', () => {
     const chain: ApplicationExchanges = {
       services: [service('orders'), service('stock'), service('shipping')],
       edges: [edge('orders', 'stock', 'OrderPlaced'), edge('stock', 'shipping', 'StockReserved')],
@@ -342,7 +342,7 @@ describe('what comes from outside the application above its services, what goes 
     expect(map).toMatch(/data-service="storefront"[^]*?class="node-front"/);
   });
 
-  it('marks an event a front receives as a push, on the map and on what comes to it from outside', () => {
+  it('marks a message a front receives as a push, on the map and on what comes to it from outside', () => {
     const pushed = { ...outside, incoming: [{ toService: 'storefront', eventIds: ['CartExpired'] }] };
     const { incoming } = exchangeGeometry(pushed);
 
@@ -751,7 +751,7 @@ describe('the HTTP calls on the map', () => {
     expect(line?.querySelector('title')?.textContent).toBe('GET /categories/:category/products');
   });
 
-  it('still tells an event when its arrow is clicked, beside the HTTP ones', async () => {
+  it('still tells a message when its arrow is clicked, beside the HTTP ones', async () => {
     const document = await section(withHttp);
 
     (document.querySelector('.map .edge') as unknown as HTMLElement).dispatchEvent(new window!.Event('click') as unknown as Event);
@@ -777,7 +777,7 @@ describe('the HTTP calls on the map', () => {
     expect(button.getAttribute('aria-pressed')).toBe('false');
   });
 
-  it('hides the warning button while the events alone are shown: what it lists are HTTP routes', async () => {
+  it('hides the warning button while the messages alone are shown: what it lists are HTTP routes', async () => {
     const document = await section(withHttp);
 
     (document.querySelector('.amap-kinds button[data-kind="event"]') as unknown as HTMLElement).click();
@@ -840,7 +840,7 @@ describe('the HTTP calls on the map', () => {
     expect(legend(await section(exchanges))).toEqual(['edge', 'loose', 'grey']);
   });
 
-  it('keys an event arrow or a service without run only where the map draws one', async () => {
+  it('keys a message arrow or a service without run only where the map draws one', async () => {
     const legend = (document: Document) => Array.from(document.querySelectorAll('.map-legend i')).map((key) => key.getAttribute('class') ?? 'edge');
 
     expect(legend(await section({ ...withHttp, edges: [] }))).toEqual(['call', 'suspect', 'outside', 'ambiguous', 'never-called']);

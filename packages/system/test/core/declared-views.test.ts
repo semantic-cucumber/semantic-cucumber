@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { Systems, message, table, topic } from '../../src/index';
+import { Systems, pushMessage, table, topic } from '../../src/index';
 import { closeDeclaredViews, declaredViews, forgetDeclaredViews, viewsBuiltLate } from '../../src/core/declared-views';
 import { forgetDrivers, useDrivers } from '../../src/drivers/driver-registry';
 import { Drivers } from '../../src/drivers/drivers';
@@ -11,6 +11,10 @@ afterEach(() => {
 });
 
 describe('a view registers itself where it is built', () => {
+  it('says a bus view is one of the bus family', () => {
+    expect(Systems.MessageBus.create({ name: 'bus:kinds', topics: {} }).family).toBe('bus');
+  });
+
   it('is known to the run without any list, in the order the views are built', () => {
     const orders = Systems.SqlDatabase.create({ name: 'db:orders', tables: { orders: table('orders') } });
     const events = Systems.MessageBus.create({ name: 'bus:orders', topics: {} });
@@ -29,7 +33,7 @@ describe('a view registers itself where it is built', () => {
   });
 
   it('registers an external API and a mailbox too', () => {
-    const partner = Systems.ExternalAPI.create({ name: 'partner', operations: {} });
+    const partner = Systems.ExternalApi.create({ name: 'partner', operations: {} });
 
     expect(declaredViews().map((declared) => declared.view)).toEqual([partner]);
   });
@@ -55,7 +59,7 @@ describe('a view that listens before the first scenario, without its driver', ()
   it('is named with the line of the infra that wires it: a bus that subscribes, a push channel', () => {
     const events = Systems.MessageBus.create({ name: 'bus:orders', topics: { orders: topic('orders') } });
     const audit = Systems.MessageBus.create({ name: 'bus:audit', bus: 'audit', topics: { audit: topic('audit') } });
-    const live = Systems.PushChannel.create({ name: 'push:live', messages: { shipped: message('orderShipped') } });
+    const live = Systems.PushChannel.create({ name: 'push:live', messages: { shipped: pushMessage('orderShipped') } });
 
     expect(unwiredViews([events, audit, live])).toEqual([
       '"bus:orders" listens to a bus the infra does not declare: declare it with back().withBus({ url }), or remove the view\'s import.',

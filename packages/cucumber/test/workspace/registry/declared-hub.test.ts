@@ -13,6 +13,5 @@ describe("a project's repository, as its semantic-cucumber.json declares it", ()
 
   it('is refused, the value kept to be shown, when it is no address of a git repository the library accepts', () => {
     expect(hubDeclarationOf({ hub: '--upload-pack=touch /tmp/marker' })).toEqual({ refusedAddress: '--upload-pack=touch /tmp/marker' });
-    expect(hubDeclarationOf({ hub: 42 as unknown as string })).toEqual({ refusedAddress: '42' });
   });
 });

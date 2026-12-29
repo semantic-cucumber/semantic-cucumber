@@ -1,9 +1,10 @@
-import { InstantBound } from '@semantic-cucumber/system';
-import { isInstantExpectation } from '@semantic-cucumber/system/internal';
+import { InstantBound, isInstantExpectation } from '../../vocabulary/time/instant';
 import { differingKeys, formatField, formatValue, matchingKeyCount } from './closest-element';
-import { isKeyed, isPartialRecord, matchesDeep } from '../fact-checks/deep-subset';
+import { isKeyed, isPartialRecord, matchesDeep, matchesUnderAField } from '../fact-checks/deep-subset';
 import { cellMatches, quoteCell } from '../../vocabulary/table-cells/gherkin-cell';
+import { DateConstraint } from '../../vocabulary/expected-values/value-is';
 import { dateWithoutZoneHint } from '../../vocabulary/table-cells/timestamp-cell';
+import { isInstantText } from '../../vocabulary/time/instant-text';
 
 export type ExpectedRow = Record<string, string>;
 
@@ -102,7 +103,7 @@ export function dateWithoutZoneOf(missing: readonly ExpectedElement[], observed:
     const fields = instantFieldsOf(expected);
     if (fields === undefined) continue;
     for (const element of observed.filter(isKeyed)) {
-      const hints: (string | undefined)[] = fields.map(({ column, written }) => dateWithoutZoneHint(column, written, element[column]));
+      const hints: (string | undefined)[] = fields.map(({ column, written, comparesDates }) => (comparesDates ? dateWithoutZoneHint(column, written, element[column]) : undefined));
       const othersMatch = fields.every(({ column, matches }, index) => hints[index] !== undefined || matches(element[column]));
       const hint = hints.find((each) => each !== undefined);
       if (othersMatch && hint !== undefined) return hint;
@@ -113,21 +114,25 @@ export function dateWithoutZoneOf(missing: readonly ExpectedElement[], observed:
 
 interface ExpectedField {
   readonly column: string;
-  /** As the scenario wrote it: a cell, or the words of an instant written in code. */
   readonly written: string;
+  readonly comparesDates: boolean;
   readonly matches: (actual: unknown) => boolean;
 }
 
-// A row of a DataTable gives every cell; an object written in code, its fields, an instant by its words.
+// A row of a DataTable gives every cell; an object written in code, its fields, an instant by its words, a bound of
+// dates as the author wrote it.
 function instantFieldsOf(expected: ExpectedElement): readonly ExpectedField[] | undefined {
   const { value } = expected;
-  if (expected.fromTable) return isTextRecord(value) ? Object.entries(value).map(([column, cell]) => ({ column, written: cell, matches: (actual) => cellMatches(cell, actual) })) : undefined;
+  if (expected.fromTable) return isTextRecord(value) ? Object.entries(value).map(([column, cell]) => ({ column, written: cell, comparesDates: isInstantText(cell), matches: (actual) => cellMatches(cell, actual) })) : undefined;
   if (!isPartialRecord(value)) return undefined;
-  return Object.entries(value).map(([column, field]) => ({
-    column,
-    written: isInstantExpectation(field) ? (field instanceof InstantBound ? field.instant.written : field.written) : '',
-    matches: (actual: unknown) => matchesDeep(actual, field),
-  }));
+  return Object.entries(value).map(([column, field]) => ({ column, ...writtenFormOf(field), matches: (actual: unknown) => matchesUnderAField(actual, field) }));
+}
+
+function writtenFormOf(field: unknown): { readonly written: string; readonly comparesDates: boolean } {
+  if (field instanceof InstantBound) return { written: field.instant.written, comparesDates: true };
+  if (isInstantExpectation(field)) return { written: field.written, comparesDates: true };
+  if (field instanceof DateConstraint) return { written: field.description, comparesDates: true };
+  return { written: '', comparesDates: false };
 }
 
 function isTextRecord(value: unknown): value is ExpectedRow {

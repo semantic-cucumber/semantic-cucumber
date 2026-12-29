@@ -190,7 +190,7 @@
       "effects": [
         {
           "system": "bus:catalog",
-          "label": "Event",
+          "label": "Message bus",
           "family": "event",
           "icon": "📨",
           "generic": true
@@ -998,7 +998,7 @@
       "effects": [
         {
           "system": "bus:catalog",
-          "label": "Event",
+          "label": "Message bus",
           "family": "event",
           "icon": "📨",
           "generic": true
@@ -1914,7 +1914,7 @@
         {
           "system": "bus:catalog",
           "family": "event",
-          "label": "Event"
+          "label": "Message bus"
         }
       ],
       "stateChanges": [
@@ -2248,7 +2248,7 @@
         {
           "system": "bus:catalog",
           "family": "event",
-          "label": "Event"
+          "label": "Message bus"
         }
       ],
       "stateChanges": [

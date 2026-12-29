@@ -24,4 +24,4 @@ class OrdersDb extends Systems.SqlDatabase.with({
   }
 }
 
-export const ordersDb = new OrdersDb();
+export const ordersDb = OrdersDb.create();

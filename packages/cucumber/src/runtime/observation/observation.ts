@@ -1,8 +1,8 @@
-import { type Observable, type OutageStub } from '@semantic-cucumber/system';
+import { type Observable } from '@semantic-cucumber/system';
+import { type OutageStub, descendantsOf, hasMoved, outageStubs, stubbedCommands, stubbedQueries, stubMarkOf } from '@semantic-cucumber/system/internal';
 import { OpenedPageScreen } from '../fact-checks/opened-page-screen';
 import { isKeptByTheBrowser } from '../fact-checks/kept-by-the-browser';
 import { movedLeavesBesides } from '../fact-checks/neighbour-facets';
-import { descendantsOf, hasMoved, isComposite, outageStubs, stubbedCommands, stubbedQueries, stubMarkOf } from '@semantic-cucumber/system/internal';
 import type { ReceivedMessage } from '../systems/event-transport';
 import type { WatchCost } from './watch-cost';
 import type { OutageMet } from '../../model/facts/run/observed-run';
@@ -10,6 +10,7 @@ import { fingerprintOf, holeDeltaOf, SentinelFingerprints } from './sentinel-fin
 import type { EntriesRead } from '../fact-checks/entries-read';
 import { PhraseReadings } from './reading/phrase-readings';
 import { unreadMovements } from './reading/unread-movements';
+import { measuredSinceMark } from './reading/since-mark';
 import { isSliceOf, withoutSlicesOfReportedTables } from './touches/whole-tables';
 
 interface FollowedOutage {
@@ -184,13 +185,30 @@ export class ScenarioObservation {
   async delta<D>(system: AnyObservable): Promise<D> {
     this.readings.consult(system);
 
-    const result = await this.measureConsulted(system);
+    const result = await this.sinceMark(system);
     // Rewritten on each re-read (a waiting `Then` asks again): the last one seen holds.
     this.served.set(system, result);
     this.shownAsChecked.delete(system);
     for (const listener of this.readListeners) listener(system, result);
 
     return result as D;
+  }
+
+  hasMarked(system: AnyObservable): boolean {
+    const owner = this.owner.get(system);
+    return this.marks.has(system) || (owner !== undefined && this.hasMarked(owner));
+  }
+
+  /** What changed on a system a phrase only waits for: nothing of it counts as verified. */
+  async changeWithoutVerifying<D>(system: AnyObservable): Promise<D> {
+    // An element's change is no effect to verify; an entry a journal noted stays one.
+    if (system.form !== 'journal') this.readings.consult(system);
+    return (await this.sinceMark(system)) as D;
+  }
+
+  private sinceMark(system: AnyObservable): Promise<unknown> {
+    const marked = { marks: this.marks, owner: this.owner, markOf: (read: AnyObservable) => this.openedPage.markOf(read), notMarked: (read: AnyObservable) => this.notMarked(read) };
+    return measuredSinceMark(system, marked);
   }
 
   noteEntriesRead(system: AnyObservable, delivered: unknown, read: EntriesRead): void {
@@ -206,32 +224,6 @@ export class ScenarioObservation {
     const owner = this.owner.get(system);
     if (owner === undefined || !this.marks.has(owner)) return [];
     return movedLeavesBesides(await owner.since(this.marks.get(owner)), system.name);
-  }
-
-  /** Its own delta, or its part in a composite's. */
-  private async measureConsulted(system: AnyObservable): Promise<unknown> {
-    // `has`, not the value: a key the browser does not keep yet is marked undefined.
-    if (this.marks.has(system)) return system.since(this.openedPage.markOf(system));
-
-    // The parent is read without being marked consulted: looking at a leaf is not looking at the whole, and the
-    // findings must keep reporting the other leaves.
-    const owner = this.owner.get(system);
-    if (owner === undefined) throw this.notMarked(system);
-
-    return this.partOf(owner, system.name);
-  }
-
-  private async partOf(owner: AnyObservable, name: string): Promise<unknown> {
-    if (!this.marks.has(owner)) {
-      const grandParent = this.owner.get(owner);
-      if (grandParent === undefined) throw this.notMarked(owner);
-
-      const part = await this.partOf(grandParent, owner.name);
-      return isComposite(part) ? part.byLeaf[name] : undefined;
-    }
-
-    const delta = await owner.since(this.marks.get(owner));
-    return isComposite(delta) ? delta.byLeaf[name] : undefined;
   }
 
   /** Keeps what nobody consulted, computed now since the next group's mark erases the point of comparison. */
@@ -291,14 +283,13 @@ export class ScenarioObservation {
   }
 
   /**
-   * Watch these state systems cheaply, for untested writes — a fingerprint sentinel.
+   * Watch these state systems for untested writes — a fingerprint sentinel.
    *
-   * Only those that can fingerprint: without a cheap change signal, watching a table
-   * every scenario would be a full scan, which is exactly what this avoids. The rest
-   * stay observable only when a phrase names them.
+   * Only those with a fingerprint, their engine's or the one the library makes of a declared table read whole. The
+   * rest, such as a page, stay observable only when a phrase names them.
    */
   watchForHoles(states: readonly AnyObservable[], presentStates: readonly AnyObservable[] = []): void {
-    // The seed reads rows and needs no fingerprint, so every state feeds it; sentinels need a cheap one.
+    // The seed reads rows and needs no fingerprint, so every state feeds it; sentinels need one.
     this.seedStates = states;
     this.sentinels.watch([...states.filter((state) => typeof fingerprintOf(state) === 'function'), ...presentStates]);
   }

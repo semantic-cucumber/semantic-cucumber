@@ -211,14 +211,6 @@
        {
         "code": "403",
         "tone": "caution"
-       },
-       {
-        "code": "RESERVED",
-        "tone": "neutral"
-       },
-       {
-        "code": "SHORTAGE",
-        "tone": "neutral"
        }
       ],
       "sub": "reserveStock"
@@ -642,7 +634,17 @@
     ],
     "summary": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "family": "database",
+     "generic": false,
+     "label": "stock.updated",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:stock"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {
@@ -825,31 +827,6 @@
       "tone": "muted"
      },
      "tone": "obs"
-    },
-    {
-     "authentications": [],
-     "facts": [],
-     "label": {
-      "key": "case.undetermined"
-     },
-     "outcomes": [
-      {
-       "code": "RESERVED",
-       "tone": "neutral"
-      },
-      {
-       "code": "SHORTAGE",
-       "tone": "neutral"
-      }
-     ],
-     "scenarios": "2",
-     "status": {
-      "text": {
-       "key": "action.observed"
-      },
-      "tone": "muted"
-     },
-     "tone": "obs"
     }
    ],
    "contexts": [
@@ -886,32 +863,6 @@
        "verdict": {
         "text": {
          "key": "grant.unauthenticated"
-        },
-        "tone": "unk"
-       }
-      },
-      {
-       "code": "RESERVED",
-       "tone": "neutral",
-       "verdict": {
-        "hint": {
-         "key": "context.inconclusiveHint"
-        },
-        "text": {
-         "key": "grant.inconclusive"
-        },
-        "tone": "unk"
-       }
-      },
-      {
-       "code": "SHORTAGE",
-       "tone": "neutral",
-       "verdict": {
-        "hint": {
-         "key": "context.inconclusiveHint"
-        },
-        "text": {
-         "key": "grant.inconclusive"
         },
         "tone": "unk"
        }
@@ -974,6 +925,15 @@
       "key": "family.event"
      },
      "system": "bus:inventory"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "stock.updated",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:stock"
     }
    ],
    "eyebrow": {
@@ -1209,6 +1169,15 @@
       "key": "family.event"
      },
      "system": "bus:inventory"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "stock.updated",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:stock"
     }
    ],
    "eyebrow": {

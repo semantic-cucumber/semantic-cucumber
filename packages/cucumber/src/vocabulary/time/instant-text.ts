@@ -1,4 +1,4 @@
-import { Instant } from '@semantic-cucumber/system';
+import { Instant } from './instant';
 import { DURATION_PATTERN, parseDuration } from './duration';
 
 const AGO = new RegExp(`^(${DURATION_PATTERN}) ago$`);

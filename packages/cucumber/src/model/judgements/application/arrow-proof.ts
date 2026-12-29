@@ -25,7 +25,7 @@ export interface ReceiverProof {
   readonly received?: string;
   /** The message the emitter published that it is nearest to: the one it was compared with. */
   readonly nearest?: string;
-  /** Sent outside a `When.EventReceived`, to prepare the scenario: the step that sent it. */
+  /** Sent outside a `When.MessageReceived`, to prepare the scenario: the step that sent it. */
   readonly step?: StepPhase;
 }
 

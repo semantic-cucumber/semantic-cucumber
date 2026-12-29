@@ -1,3 +1,4 @@
+import type { NotStarted } from './run-client';
 import { markedPayload, RUN_STREAM_MARKERS } from '../../../../support/run-stream';
 import {
   runEndOf,
@@ -78,7 +79,8 @@ export type ConsoleEvent =
   | { readonly kind: 'message'; readonly message: StreamMessage }
   | { readonly kind: 'stopping'; readonly forced: boolean }
   | { readonly kind: 'done'; readonly done: RunDone }
-  | { readonly kind: 'unreachable' }
+  | { readonly kind: 'notStarted'; readonly because: NotStarted }
+  | { readonly kind: 'leave' }
   | { readonly kind: 'tick' }
   | { readonly kind: 'copied'; readonly button: CopyButton }
   | { readonly kind: 'uncopied'; readonly button: CopyButton; readonly path: string | null };
@@ -124,8 +126,10 @@ export function consoleAfter(state: RunConsole, event: ConsoleEvent, now: number
       return stopping(state, event.forced, context);
     case 'done':
       return ended(state, event.done, now, context);
-    case 'unreachable':
-      return unreachable(state, now, context);
+    case 'notStarted':
+      return notStarted(state, event.because, now, context);
+    case 'leave':
+      return consoleAtLoad();
     case 'tick':
       return withProgress(state, { kind: 'tick' }, now, context);
     case 'copied':
@@ -234,10 +238,10 @@ function ended(state: RunConsole, done: RunDone, now: number, context: ConsoleCo
   };
 }
 
-/** Ended before it began: the request for the run never reached the server. */
-function unreachable(state: RunConsole, now: number, context: ConsoleContext): RunConsole {
+/** Ended before it began: the request for the run never reached the server, or was refused. */
+function notStarted(state: RunConsole, because: NotStarted, now: number, context: ConsoleContext): RunConsole {
   const stopped = ended(state, {}, now, context);
-  const status = context.words.unreachable;
+  const status = context.words[because];
   return { ...stopped, status, live: { ...stopped.live, status } };
 }
 

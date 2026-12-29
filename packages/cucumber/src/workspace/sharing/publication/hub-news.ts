@@ -1,6 +1,6 @@
 import { ProjectStore } from '../../history/project-store';
 import { storeIsNewer } from '../../history/store-format';
-import { changesBetween, type ActionCasesMove } from '../../history/trends/what-changed';
+import { changesBetween, type UseCaseCasesMove } from '../../history/trends/what-changed';
 import type { Git } from '../git-runner';
 import { withFreshClone } from '../hub-clone';
 import { snapshotIdentity } from '../store-merge';
@@ -8,8 +8,8 @@ import { snapshotIdentity } from '../store-merge';
 /** The cases a project gained or lost in what a repository holds beyond what this machine has of it. */
 export interface ProjectCasesNews {
   readonly project: string;
-  readonly gained: readonly ActionCasesMove[];
-  readonly lost: readonly ActionCasesMove[];
+  readonly gained: readonly UseCaseCasesMove[];
+  readonly lost: readonly UseCaseCasesMove[];
 }
 
 /**
@@ -28,11 +28,11 @@ export function casesNews(hub: ProjectStore, machine: ProjectStore): ProjectCase
 
 // Two stacks of one suite measure different populations: each is compared with itself.
 function stacksOf(store: ProjectStore, projectId: string, track: string): string[] {
-  return [...new Set(store.history.track(projectId, track).map((snapshot) => snapshot.stack))];
+  return [...new Set(store.history.track(projectId, track).map((snapshot) => snapshot.played.stack))];
 }
 
-function trackMoves(hub: ProjectStore, machine: ProjectStore, projectId: string, track: string, stack: string): { gained: readonly ActionCasesMove[]; lost: readonly ActionCasesMove[] } {
-  const onStack = (snapshot: { readonly stack: string }): boolean => snapshot.stack === stack;
+function trackMoves(hub: ProjectStore, machine: ProjectStore, projectId: string, track: string, stack: string): { gained: readonly UseCaseCasesMove[]; lost: readonly UseCaseCasesMove[] } {
+  const onStack = (snapshot: { readonly played: { readonly stack: string } }): boolean => snapshot.played.stack === stack;
   const line = hub.history.track(projectId, track).filter(onStack);
   const held = new Set(machine.history.track(projectId, track).filter(onStack).map(snapshotIdentity));
   const lastHeld = line.map((snapshot) => held.has(snapshotIdentity(snapshot))).lastIndexOf(true);

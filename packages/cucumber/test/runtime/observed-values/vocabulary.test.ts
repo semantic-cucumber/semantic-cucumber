@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import { REDACTED } from '@semantic-cucumber/system/internal';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { observed } from '../../../src/runtime/observed-values/observed';
 import { readingOf } from '../../../src/runtime/observed-values/provenance';
 import { dataOf } from '../../../src/runtime/observed-values/read-only-view';
 import { verifyingAttempt, type Check } from '../../../src/runtime/observed-values/verification';
 import { handedOver, vocabularyOf, type CollectionVocabulary, type ObjectVocabulary, type ValueVocabulary } from '../../../src/runtime/observed-values/vocabulary';
+import { ValueIs } from '../../../src/vocabulary/expected-values/value-is';
 import { instantNamed } from '../../../src/vocabulary/time/instant-text';
 import { now } from '../../../src/vocabulary/time/now';
 import { scenarioTimeline } from '../../../src/vocabulary/time/scenario-timeline';
@@ -452,6 +454,89 @@ describe('a count that is wrong after a where that names no field', () => {
   });
 });
 
+describe('a constraint of ValueIs expected in place of a value', () => {
+  const scenarioNow = new Date('2026-03-03T10:00:00.000Z');
+  const reading = readingOf('the value read');
+  const read = (value: unknown): { should: ValueVocabulary } => handedOver(value, reading) as { should: ValueVocabulary };
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(scenarioNow);
+    scenarioTimeline.stepStarts({}, false);
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('is met in every check that compares as contain does, and by a value read alone', async () => {
+    const checks = await verifying((orders) => {
+      row(orders, 1).should.match({ id: ValueIs.present(), quantity: ValueIs.atLeast(1), lines: [{ price: ValueIs.greaterThan(30) }, { price: ValueIs.lessThan(5) }] });
+      orders.should.contain({ status: ValueIs.oneOf('CANCELLED', 'REFUNDED') });
+      orders.should.allMatch({ placedAt: ValueIs.after(new Date('2026-03-01T00:00:00.000Z')) });
+      orders.where({ quantity: ValueIs.greaterThan(1) }).should.haveCount(1);
+      orders.should.containExactly([{ quantity: ValueIs.atMost(1) }, { quantity: 2 }, { quantity: ValueIs.atMost(1) }]);
+    });
+
+    expect(checks).toHaveLength(5);
+    await expect(verifyingAttempt(reading, () => read(3).should.match(ValueIs.greaterThan(2)))).resolves.toBeDefined();
+  });
+
+  it('is refused by equal, at the root or nested, which compares whole values', async () => {
+    await expect(verifying((orders) => (row(orders, 1).lines[0] as Row<Order['lines'][number]>).should.equal({ sku: 'LAMP-03', price: ValueIs.greaterThan(30) } as never))).rejects.toThrow(
+      'The expected value gives a constraint for price, and equal compares whole values. Use match.',
+    );
+    await expect(verifyingAttempt(reading, () => read(3).should.equal(ValueIs.greaterThan(2) as never))).rejects.toThrow('The expected value is a constraint, and equal compares whole values. Use match.');
+  });
+
+  it('is written as the author wrote it in the failure, wherever it stands in the expected value', async () => {
+    await expect(verifying((orders) => row(orders, 0).should.match({ quantity: ValueIs.greaterThan(3) }))).rejects.toThrow('It differs on — quantity: expected ValueIs.greaterThan(3) ≠ observed 2.');
+    await expect(verifying((orders) => orders.should.allMatch({ lines: [{ price: ValueIs.atLeast(10) }] }))).rejects.toThrow('Expected every element to carry {"lines":[{"price":ValueIs.atLeast(10)}]}');
+    await expect(verifying((orders) => (orders.map((order) => order.id) as Collection<string>).should.contain(ValueIs.oneOf('o-8', 'o-9')))).rejects.toThrow('No observed element matches ValueIs.oneOf("o-8", "o-9")');
+    await expect(verifyingAttempt(reading, () => read(1).should.match(ValueIs.greaterThan(2)))).rejects.toThrow('Expected a value ValueIs.greaterThan(2), read 1.');
+  });
+
+  it('says how long the list read is when its length is what differs', async () => {
+    await expect(verifying((orders) => row(orders, 1).should.match({ lines: ValueIs.ofLength(3) }))).rejects.toThrow(
+      'It differs on — lines: expected ValueIs.ofLength(3) ≠ observed a list of 2: [{',
+    );
+  });
+
+  it('is shown under a sensitive name when it holds no value the author wrote, wherever it stands, and masked when it does', async () => {
+    const accounts = readingOf('the accounts read');
+    const read = observed([{ login: 'ada', password: 'hunter2' }], accounts, vocabularyOf) as Collection<{ login: string; password: string }>;
+    const first = read[0] as Row<{ login: string; password: string }>;
+
+    await expect(verifyingAttempt(accounts, () => first.should.match({ password: ValueIs.oneOf('swordfish') }))).rejects.toThrow(`It differs on — password: expected ${REDACTED} ≠ observed ${REDACTED}.`);
+    await expect(verifyingAttempt(accounts, () => read.should.allMatch({ password: ValueIs.oneOf('swordfish') }))).rejects.not.toThrow('swordfish');
+    await expect(verifyingAttempt(accounts, () => read.should.allMatch({ login: 'grace', password: ValueIs.present() }))).rejects.toThrow('Expected every element to carry {"login":"grace","password":ValueIs.present()}');
+  });
+
+  it('tells an absent field from a field read null, in contain as in where', async () => {
+    const accounts = readingOf('the accounts read');
+    const read = observed([{ login: 'ada', closedAt: null }, { login: 'grace' }], accounts, vocabularyOf) as Collection<{ login: string; closedAt?: string | null }>;
+
+    await expect(verifyingAttempt(accounts, () => read.where({ closedAt: ValueIs.absent() }).should.containExactly([{ login: 'grace' }]))).resolves.toBeDefined();
+    await expect(verifyingAttempt(accounts, () => read.where({ closedAt: ValueIs.null() }).should.containExactly([{ login: 'ada' }]))).resolves.toBeDefined();
+    await expect(verifyingAttempt(accounts, () => read.should.allMatch({ closedAt: ValueIs.absent() }))).rejects.toThrow('ValueIs.absent()');
+  });
+
+  it('is refused by equal when it says absent or null, which equal reads written as undefined or null', async () => {
+    await expect(verifying((orders) => row(orders, 1).should.equal({ ...lamp, status: ValueIs.null() } as never))).rejects.toThrow(
+      'The expected value gives a constraint for status, and equal compares whole values. Use match.',
+    );
+  });
+
+  it('says why a date read without its zone cannot be compared to a date the author wrote', async () => {
+    const orders = readingOf('the orders read');
+    const read = observed([{ id: 'o-2', placedAt: '2026-03-02 10:00:00' }], orders, vocabularyOf) as Collection<{ id: string; placedAt: string }>;
+
+    await expect(verifyingAttempt(orders, () => read.should.contain({ id: 'o-2', placedAt: ValueIs.after(new Date('2026-03-01T00:00:00.000Z')) }))).rejects.toThrow(
+      'placedAt: "2026-03-02 10:00:00" has no time zone, so its instant is unknown and cannot be compared to "ValueIs.after(2026-03-01T00:00:00.000Z)".',
+    );
+    await expect(verifyingAttempt(orders, () => read.should.contain({ id: 'o-2', placedAt: ValueIs.between(new Date('2026-03-01T00:00:00.000Z'), new Date('2026-03-31T00:00:00.000Z')) }))).rejects.toThrow(
+      'placedAt: "2026-03-02 10:00:00" has no time zone, so its instant is unknown and cannot be compared to "ValueIs.between(2026-03-01T00:00:00.000Z, 2026-03-31T00:00:00.000Z)".',
+    );
+  });
+});
+
 describe('an instant of the scenario expected where a date was read', () => {
   // The scenario's now: o-2 was placed a day before it, o-1 an hour earlier, o-3 two hours before it.
   const scenarioNow = new Date('2026-03-03T10:00:00.000Z');
@@ -563,5 +648,55 @@ describe('an instant of the scenario expected where a date was read', () => {
     await expect(verifyingAttempt(reading, () => dateRead(new Date('2026-03-02T10:00:00.000Z')).should.equal(named('a day ago').orLater() as never))).rejects.toThrow(
       'The expected value is a bound, and equal compares whole values. Use match.',
     );
+  });
+});
+
+describe('an expected object with no field', () => {
+  const refusal = 'it compares nothing';
+
+  it.each([
+    ['should.match', (orders: Collection<Order>) => row(orders, 0).should.match({})],
+    ['should.contain', (orders: Collection<Order>) => orders.should.contain({})],
+    ['should.contain given a list', (orders: Collection<Order>) => orders.should.contain([{ sku: 'MUG-01' }, {}])],
+    ['should.containExactly', (orders: Collection<Order>) => orders.should.containExactly([{}, {}, {}])],
+    ['should.containExactlyInOrder', (orders: Collection<Order>) => orders.should.containExactlyInOrder([{}, {}, {}])],
+    ['should.allMatch', (orders: Collection<Order>) => orders.should.allMatch({})],
+  ])('is refused by %s', async (_, verify) => {
+    await expect(verifying(verify)).rejects.toThrow(refusal);
+  });
+
+  it('stays allowed in should.equal, which says the object has no field', async () => {
+    await expect(verifying((orders) => row(orders, 0).should.equal({} as never))).rejects.toThrow('It differs on');
+  });
+
+  it('leaves an empty list under a field to the comparison', async () => {
+    await expect(verifying((orders) => row(orders, 0).should.match({ lines: [] } as never))).rejects.toThrow('It differs on');
+  });
+
+  describe('under a field', () => {
+    const delivered = (address: unknown) => {
+      const reading = readingOf('the order');
+      return verifyingAttempt(reading, () => (observed({ status: 'PAID', address }, reading, vocabularyOf) as unknown as Row<object>).should.match({ address: {} } as never));
+    };
+
+    it('expects an object that has no field', async () => {
+      await expect(delivered({})).resolves.toBeDefined();
+    });
+
+    it.each([{ city: 'Lyon' }, null, 'Lyon', [], new Date(0), new Map([['city', 'Lyon']])])('fails on %j, naming the field', async (address) => {
+      await expect(delivered(address)).rejects.toThrow(/It differs on — address/);
+    });
+
+    it('expects empty elements in a list given under a field', async () => {
+      await expect(verifying((orders) => row(orders, 0).should.match({ lines: [{}] } as never))).rejects.toThrow(/It differs on — lines/);
+    });
+  });
+
+  it('has where select the elements whose field is an empty object', async () => {
+    await expect(verifying((orders) => orders.where({ lines: [{}] }).should.haveCount(1))).rejects.toThrow('none matches among the 3 observed');
+  });
+
+  it('leaves where to select every element', async () => {
+    await expect(verifying((orders) => orders.where({}).should.haveCount(3))).resolves.toBeDefined();
   });
 });

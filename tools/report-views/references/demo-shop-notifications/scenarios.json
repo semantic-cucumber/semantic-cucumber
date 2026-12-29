@@ -924,7 +924,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "push:live"
+      "sub": null,
+      "system": "push:live",
+      "title": "push:live"
      },
      {
       "family": "mail",
@@ -1058,6 +1060,10 @@
      {
       "check": "verified",
       "family": "push",
+      "heading": {
+       "sub": "",
+       "title": "push:live"
+      },
       "kind": "absence",
       "label": "Grace hears nothing live about the order {orderId:string}",
       "system": "push:live"
@@ -1257,7 +1263,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "push:live"
+      "sub": null,
+      "system": "push:live",
+      "title": "push:live"
      },
      {
       "family": "mail",
@@ -1391,6 +1399,10 @@
      {
       "check": "verified",
       "family": "push",
+      "heading": {
+       "sub": "",
+       "title": "push:live"
+      },
       "kind": "absence",
       "label": "Grace hears nothing live about the order {orderId:string}",
       "system": "push:live"
@@ -2999,7 +3011,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "mail:outbox"
+      "sub": "outbox",
+      "system": "mail:outbox",
+      "title": "Mail"
      }
     ],
     "returns": [],
@@ -3040,6 +3054,10 @@
      {
       "check": "verified",
       "family": "mail",
+      "heading": {
+       "backend": "mail",
+       "sub": "outbox"
+      },
       "kind": "absence",
       "label": "no mail is sent about the order {orderId:string}",
       "system": "mail:outbox"
@@ -3206,7 +3224,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "mail:outbox"
+      "sub": "outbox",
+      "system": "mail:outbox",
+      "title": "Mail"
      }
     ],
     "returns": [],
@@ -3275,6 +3295,10 @@
      {
       "check": "verified",
       "family": "mail",
+      "heading": {
+       "backend": "mail",
+       "sub": "outbox"
+      },
       "kind": "absence",
       "label": "no mail is sent about the order {orderId:string}",
       "system": "mail:outbox"
@@ -3431,7 +3455,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/stock-alerts\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"email must be an e-mail address.\\\"\\n}\"}"
+       ],
+       "system": "POST /stock-alerts"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -3447,7 +3482,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "cache:stock-alerts"
+      "sub": null,
+      "system": "cache:stock-alerts",
+      "title": "stock-alerts"
      }
     ],
     "returns": [],
@@ -3468,6 +3505,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/stock-alerts\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"email must be an e-mail address.\\\"\\n}\"}"
+      ],
+      "system": "POST /stock-alerts"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -3490,6 +3538,10 @@
      {
       "check": "verified",
       "family": "cache",
+      "heading": {
+       "sub": "",
+       "title": "stock-alerts"
+      },
       "kind": "absence",
       "label": "no alert is recorded",
       "system": "cache:stock-alerts"
@@ -3648,7 +3700,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"DELETE\",\"url\":\"/stock-alerts/al-7\",\"responseStatus\":\"204\"}"
+       ],
+       "system": "DELETE /stock-alerts/al-7"
+      }
+     ]
     },
     "inputs": [
      {
@@ -3730,6 +3793,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"DELETE\",\"url\":\"/stock-alerts/al-7\",\"responseStatus\":\"204\"}"
+      ],
+      "system": "DELETE /stock-alerts/al-7"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4000,7 +4074,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"DELETE\",\"url\":\"/stock-alerts/al-9\",\"responseStatus\":\"404\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No alert al-9.\\\"\\n}\"}"
+       ],
+       "system": "DELETE /stock-alerts/al-9"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -4016,7 +4101,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "cache:stock-alerts"
+      "sub": null,
+      "system": "cache:stock-alerts",
+      "title": "stock-alerts"
      }
     ],
     "returns": [],
@@ -4037,6 +4124,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"DELETE\",\"url\":\"/stock-alerts/al-9\",\"responseStatus\":\"404\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No alert al-9.\\\"\\n}\"}"
+      ],
+      "system": "DELETE /stock-alerts/al-9"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4059,6 +4157,10 @@
      {
       "check": "verified",
       "family": "cache",
+      "heading": {
+       "sub": "",
+       "title": "stock-alerts"
+      },
       "kind": "absence",
       "label": "no alert is recorded",
       "system": "cache:stock-alerts"
@@ -4674,7 +4776,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "mail:outbox"
+      "sub": "outbox",
+      "system": "mail:outbox",
+      "title": "Mail"
      }
     ],
     "returns": [],
@@ -4715,6 +4819,10 @@
      {
       "check": "verified",
       "family": "mail",
+      "heading": {
+       "backend": "mail",
+       "sub": "outbox"
+      },
       "kind": "absence",
       "label": "no back-in-stock mail is sent",
       "system": "mail:outbox"
@@ -4841,7 +4949,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/stock-alerts\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\"}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"<uuid>\\\"\\n}\"}"
+       ],
+       "system": "POST /stock-alerts"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -4896,6 +5015,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/stock-alerts\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-red\\\",\\\"email\\\":\\\"bob@demo-shop.test\\\"}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"<uuid>\\\"\\n}\"}"
+      ],
+      "system": "POST /stock-alerts"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",

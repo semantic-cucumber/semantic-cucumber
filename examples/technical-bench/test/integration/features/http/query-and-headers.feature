@@ -17,3 +17,15 @@ Feature: An actor's credentials and a call's own parameters travel together
     Then Ada receives 200
     And the service received from Ada the header "x-correlation-id" set to "corr-42"
     And the service received from Ada the header "x-client-name" set to "Ada"
+
+  # The language and the time zone of an actor are sent with each of its calls (useLocale).
+  Scenario: The actor's language and time zone reach the service
+    Given Ada speaks "fr-FR" from "Asia/Tokyo"
+    When Ada reads the echo with the header "X-Correlation-Id" set to "corr-42"
+    Then the service received from Ada the header "accept-language" set to "fr-FR"
+    And the service received from Ada the header "timezone" set to "Asia/Tokyo"
+
+  Scenario: A header of the call replaces the actor's language
+    Given Ada speaks "fr-FR" from "Asia/Tokyo"
+    When Ada reads the echo with the header "accept-language" set to "de-DE"
+    Then the service received from Ada the header "accept-language" set to "de-DE"

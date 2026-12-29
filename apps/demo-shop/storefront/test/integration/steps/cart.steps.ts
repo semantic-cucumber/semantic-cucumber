@@ -1,4 +1,4 @@
-import { Given, Then, UI, When, within } from '@semantic-cucumber/cucumber';
+import { Given, immediately, Then, UI, When, within } from '@semantic-cucumber/cucumber';
 import { increaseQuantity, putBackInCart, removeFromCart, setAsideForLater } from '../semantics/domains/cart/use-cases';
 import { CartPage } from '../semantics/pages/cart.page';
 import { orders } from '../semantics/systems/orders';
@@ -27,8 +27,8 @@ When.ActorPerforms('the {customer} sets {name:string} aside for later', 'by drag
   .via('by its button', ({ customer, name }) => customer.performs(setAsideForLater.by('byButton'), { name }));
 When.ActorPerforms('the {customer} puts {name:string} back in their cart', 'by dragging', ({ customer, name }) => customer.performs(putBackInCart.by('byDragging'), { name }))
   .via('by its button', ({ customer, name }) => customer.performs(putBackInCart.by('byButton'), { name }));
-When.ActorPerforms('the {customer} chooses gift wrapping', ({ customer }) => customer.check(CartPage.giftWrap));
-When.ActorPerforms('the {customer} no longer wants gift wrapping', ({ customer }) => customer.uncheck(CartPage.giftWrap));
+When.ActorInteractsWithUI('the {customer} chooses gift wrapping', ({ customer }) => customer.check(CartPage.giftWrap));
+When.ActorInteractsWithUI('the {customer} no longer wants gift wrapping', ({ customer }) => customer.uncheck(CartPage.giftWrap));
 
 Then.Fact('the cart holds {quantity:string} {name:string} for {total:string}').shown(CartPage.lines, within('5s'), (rows, { quantity, name, total }) =>
   rows.should.contain({ name, quantity, total }),
@@ -61,7 +61,7 @@ Then.Fact('the browser still keeps {quantity:int} {sku:string} for later').holds
   lines.should.contain({ sku, quantity }),
 );
 Then.Fact('gift wrapping costs {cost:string}').shown(CartPage.giftWrapCost, within('5s'), (rows, { cost }) => rows.should.contain({ cost }));
-Then.Fact('gift wrapping costs nothing').not.shown(CartPage.giftWrapCost, within('5s'));
+Then.Fact('gift wrapping costs nothing').not.shown(CartPage.giftWrapCost, immediately());
 Then.Fact('gift wrapping is ticked').shown(CartPage.giftWrap, within('5s'), (box) => box.should.beChecked());
 Then.Fact('gift wrapping is unticked').shown(CartPage.giftWrap, within('5s'), (box) => box.should.beUnchecked());
 

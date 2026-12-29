@@ -45,13 +45,13 @@ export const STUB_CASES: readonly {
   },
   {
     why: 'a body that carries the motif on an item of a nested array',
-    match: { method: 'POST', path: '/orders', body: { contains: [{ sku: 'KB-01', quantity: 2 }] } },
+    match: { method: 'POST', path: '/orders', body: { matches: [{ sku: 'KB-01', quantity: 2 }] } },
     call: { method: 'POST', path: '/orders', body: { order: { items: [{ sku: 'MS-07', quantity: 1 }, { sku: 'KB-01', quantity: 2 }] } } },
     served: true,
   },
   {
     why: 'a body that spreads the motif over two items',
-    match: { method: 'POST', path: '/orders', body: { contains: [{ sku: 'KB-01', quantity: 2 }] } },
+    match: { method: 'POST', path: '/orders', body: { matches: [{ sku: 'KB-01', quantity: 2 }] } },
     call: { method: 'POST', path: '/orders', body: { items: [{ sku: 'KB-01', quantity: 1 }, { sku: 'MS-07', quantity: 2 }] } },
     served: false,
   },

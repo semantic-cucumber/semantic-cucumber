@@ -17,10 +17,19 @@ type Viewed = HTMLElement & { shownView?: unknown };
 type Opening = { openScenarioByKey?: (key: string) => void };
 const runKeyOf = (scenario: { key?: string; feature: string; scenario: string }) => scenario.key || `${scenario.feature.split('/').pop() || scenario.feature}|${scenario.scenario}`;
 
+/** The first scenario played could see none of its systems: no run of the bench says so of itself. */
+function withUnobservedSystems(model: ReportModel): ReportModel {
+  const [first] = Object.entries(model.execution?.byScenario ?? {});
+  if (first === undefined) return model;
+  const [key, run] = first;
+  const unobserved = [{ reason: 'channelRefused' as const, system: 'push:live', cause: 'Refused (401).' }, { reason: 'busLate' as const, system: 'default', waitedMs: 500 }, { reason: 'viewBuiltLate' as const, system: 'db:late' }];
+  return { ...model, execution: { ...model.execution!, byScenario: { ...model.execution!.byScenario, [key]: { ...run, unobserved } } } };
+}
+
 describe('the guard of the head of a scenario and of its bars: the page shows the screens, all of them, and nothing else', () => {
   for (const file of fs.readdirSync(MODELS).filter((name) => name.endsWith('.model.json')).sort()) {
     it(`holds on ${file}`, async () => {
-      const model = JSON.parse(fs.readFileSync(path.join(MODELS, file), 'utf8')) as ReportModel;
+      const model = withUnobservedSystems(JSON.parse(fs.readFileSync(path.join(MODELS, file), 'utf8')) as ReportModel);
       const guard = new ScreenGuard({ notText: NOT_TEXT });
       const { document, settle, close } = await openPage(servedPage(model));
       const opening = document.defaultView as unknown as Opening;

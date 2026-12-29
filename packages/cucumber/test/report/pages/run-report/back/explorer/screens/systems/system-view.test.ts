@@ -57,6 +57,7 @@ const source = (overrides: Partial<SystemViewSource> = {}): SystemViewSource => 
     { name: 'customers:profiles', family: 'partner', observed: true },
     { name: 'carrier:tracking-api', family: 'partner', observed: false },
   ],
+  declaredSystems: [{ name: 'db:order_events', family: 'database' }],
   seededOf: (reading) => seededByScenario[reading.key] ?? [],
   ...overrides,
 });
@@ -79,16 +80,32 @@ describe('the systems the report lists', () => {
     expect(entryOf('storage:shop', source({ scenarios: kept }))).toMatchObject({ group: 'data', family: 'storage' });
   });
 
-  it('lists a database only the run shows, from its seeded states, with a family read from its name', () => {
+  it('lists a database only the run shows, from its seeded states, with the family its declaration gives', () => {
     const entry = entryOf('db:order_events');
 
     expect(entry).toMatchObject({ family: 'database', group: 'data', preparedKeys: ['b.feature:1|b'], verifiedKeys: [] });
+  });
+
+  it('takes the family of a seeded system from its declaration, whatever its name says', () => {
+    const declared = source({
+      declaredSystems: [{ name: 'orders', family: 'database' }, { name: 'db:sessions', family: 'cache' }],
+      seededOf: () => [{ system: 'orders.order / orders.order.created', systemKey: 'orders.order' }, { system: 'db:sessions.cart / x', systemKey: 'db:sessions.cart' }],
+    });
+
+    expect([entryOf('orders', declared), entryOf('db:sessions', declared)]).toMatchObject([
+      { family: 'database', group: 'data' },
+      { family: 'cache', group: 'data' },
+    ]);
   });
 
   it('reads a seeded state by its label when the run gave no key', () => {
     const entry = entryOf('db:audit', source({ seededOf: () => [{ system: 'db:audit.log / db:audit.log.created' }] }));
 
     expect(entry?.preparedKeys).toHaveLength(3);
+  });
+
+  it('names the family of a seeded system nothing declares as the Box names it', () => {
+    expect(entryOf('ws:live', source({ seededOf: () => [{ system: 'ws:live.orders / x', systemKey: 'ws:live.orders' }] }))).toMatchObject({ family: 'push', group: 'messages' });
   });
 
   it('says a partner simulates a failure only when a scenario puts it down', () => {
@@ -110,6 +127,26 @@ describe('the systems the report lists', () => {
   it('counts a write as verified, an absence too, and a prepared stub as prepared', () => {
     expect(entryOf('customers:profiles')).toMatchObject({ preparedKeys: ['a.feature:1|a', 'b.feature:1|b'], verifiedKeys: ['a.feature:1|a'] });
     expect(entryOf('push:client')).toMatchObject({ verifiedKeys: ['b.feature:1|b'], preparedKeys: [], group: 'messages' });
+  });
+
+  const mailDown = { system: 'mail:outbox', family: 'mail' };
+
+  it('counts a system put down as down, not as prepared, whether it is read or only written to', () => {
+    const down = [
+      scenario('d.feature:1|d', { inputs: [{ ...partner, ops: ['Read an order'], downOps: ['Read an order'] }], failures: [partner] }),
+      scenario('d.feature:2|e', { failures: [mailDown] }),
+    ];
+
+    expect([entryOf('customers:profiles', source({ scenarios: down })), entryOf('mail:outbox', source({ scenarios: down }))]).toMatchObject([
+      { preparedKeys: [], failingKeys: ['d.feature:1|d'] },
+      { preparedKeys: [], failingKeys: ['d.feature:2|e'] },
+    ]);
+  });
+
+  it('counts both where a scenario prepares one operation and puts another down', () => {
+    const both = [scenario('d.feature:1|d', { inputs: [{ ...partner, ops: ['Read an order', 'Grant an access'], downOps: ['Grant an access'], preparedOps: ['Read an order'] }], failures: [partner] })];
+
+    expect(entryOf('customers:profiles', source({ scenarios: both }))).toMatchObject({ preparedKeys: ['d.feature:1|d'], failingKeys: ['d.feature:1|d'] });
   });
 
   it('keeps a third party no scenario writes to, flagged as never observed', () => {
@@ -233,5 +270,53 @@ describe('reading a seeded key and a verified change', () => {
     expect(verifiedSliceOf({ ...change, label: 'x', key: 'db:i.orders.created' })).toBe('orders');
     expect(verifiedSliceOf({ ...change, label: 'invoices.created' })).toBe('invoices');
     expect(verifiedSliceOf({ ...change, label: 'Cache', key: 'db:i' })).toBeUndefined();
+  });
+});
+
+describe('a system whose reads a scenario checks', () => {
+  const stock = { system: 'warehouse', family: 'partner' };
+  const reading = (op: string, key: string) => ({ ...stock, ops: [op], keys: { [op]: key } });
+  const readStock = reading('Read the stock', 'warehouse:readStock');
+  const given = { semantic: true, text: 'the warehouse has stock', role: 'context' as const, systems: [{ key: 'warehouse:readStock' }] };
+  const then = { semantic: true, text: 'the warehouse is asked the stock', role: 'outcome' as const, systems: [{ key: 'warehouse:readStock', reading: 'change' as const }] };
+  const denied = { semantic: true, text: 'the warehouse is asked nothing', role: 'outcome' as const, systems: [{ key: 'warehouse:readStock', absent: true }] };
+
+  const rolesIn = (parts: Partial<SystemViewScenario>): string[] => {
+    const entry = buildSystemEntries(source({ scenarios: [scenario('s', parts)], seededOf: () => [], thirdParties: [] })).find((candidate) => candidate.name === 'warehouse');
+    return [...((entry?.preparedKeys.length ?? 0) > 0 ? ['prepared'] : []), ...((entry?.verifiedKeys.length ?? 0) > 0 ? ['verified'] : [])];
+  };
+
+  it('counts a read only a Then names as verified, nothing having prepared it', () => {
+    expect(rolesIn({ inputs: [readStock], gherkin: [then] })).toEqual(['verified']);
+  });
+
+  it('counts a read a Given puts in place as prepared', () => {
+    expect(rolesIn({ inputs: [readStock], gherkin: [given] })).toEqual(['prepared']);
+  });
+
+  it('counts both when a Given prepares what a Then checks', () => {
+    expect(rolesIn({ inputs: [readStock], gherkin: [given, then] })).toEqual(['prepared', 'verified']);
+  });
+
+  it('counts both when the Given and the Then name two operations of one system', () => {
+    const reserve = { ...stock, ops: ['Read the stock', 'Reserve the stock'], keys: { 'Read the stock': 'warehouse:readStock', 'Reserve the stock': 'warehouse:reserveStock' } };
+    const prepared = { ...given, systems: [{ key: 'warehouse:reserveStock' }] };
+    expect(rolesIn({ inputs: [reserve], gherkin: [prepared, then] })).toEqual(['prepared', 'verified']);
+  });
+
+  it('does not take a denied request for a preparation', () => {
+    expect(rolesIn({ inputs: [readStock], gherkin: [then, denied] })).toEqual(['verified']);
+  });
+
+  it('keeps as prepared what a Then only mocks, reading nothing', () => {
+    expect(rolesIn({ inputs: [readStock], gherkin: [{ ...then, systems: [{ key: 'warehouse:readStock' }] }] })).toEqual(['prepared']);
+  });
+
+  it('keeps as prepared an input no operation names', () => {
+    expect(rolesIn({ inputs: [{ ...stock, ops: ['warehouse'] }], gherkin: [then] })).toEqual(['prepared']);
+  });
+
+  it('keeps every input as prepared where the model holds no step', () => {
+    expect(rolesIn({ inputs: [readStock] })).toEqual(['prepared']);
   });
 });

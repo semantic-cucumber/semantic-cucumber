@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { Operation, Systems, keys, message, table, topic } from '@semantic-cucumber/system';
+import { Operation, Systems, cacheKeys, pushMessage, table, topic } from '@semantic-cucumber/system';
 import { useMountPoints } from '@semantic-cucumber/system/internal';
 import { SystemRegistry } from '../../../src/runtime/systems/systems';
+import { END_VIEW_SCENARIO, VIEW_REFUSAL, WATCH_VIEW } from '@semantic-cucumber/system/internal';
 
 describe('the systems the project declares', () => {
   it('resets those that can, in declaration order', async () => {
@@ -44,8 +45,8 @@ describe('the systems the project declares', () => {
 describe('subscribing to the declared message buses', () => {
   const bus = (calls: string[]) => ({
     name: 'kafka:shipment',
-    family: 'event' as const,
-    watch: async () => void calls.push('watch'),
+    family: 'bus' as const,
+    [WATCH_VIEW]: async () => void calls.push('watch'),
   });
 
   it('calls the watch of a registered bus, and awaits it', async () => {
@@ -81,7 +82,7 @@ describe('subscribing to the declared message buses', () => {
   it('ends the scenario of the systems of a family that have one, leaving the others open', async () => {
     const calls: string[] = [];
     const registry = new SystemRegistry();
-    registry.define('liveOrders', { name: 'ws:live', family: 'push', watch: async () => undefined, endScenario: async () => void calls.push('push') } as never);
+    registry.define('liveOrders', { name: 'ws:live', family: 'push', [WATCH_VIEW]: async () => undefined, [END_VIEW_SCENARIO]: async () => void calls.push('push') } as never);
     registry.define('shippingEvents', bus(calls) as never);
 
     await registry.endScenarioAll((family) => family === 'push');
@@ -97,7 +98,7 @@ describe('subscribing to the declared message buses', () => {
     registry.define('liveOrders', {
       name: 'ws:live',
       family: 'push' as const,
-      watch: async () => void calls.push('watch'),
+      [WATCH_VIEW]: async () => void calls.push('watch'),
     } as never);
 
     await registry.watchAll();
@@ -109,18 +110,18 @@ describe('subscribing to the declared message buses', () => {
   it('gives why the connection of a family was refused, and nothing when it opened', () => {
     const registry = new SystemRegistry();
     registry.define('shippingEvents', bus([]) as never);
-    registry.define('liveOrders', { name: 'ws:live', family: 'push' as const, watch: async () => undefined, refusal: () => 'refused (401).' } as never);
+    registry.define('liveOrders', { name: 'ws:live', family: 'push' as const, [WATCH_VIEW]: async () => undefined, [VIEW_REFUSAL]: () => 'refused (401).' } as never);
 
-    expect(registry.refusalOf((family) => family === 'push')).toBe('refused (401).');
-    expect(registry.refusalOf((family) => family !== 'push')).toBeUndefined();
+    expect(registry.refusalsOf((family) => family === 'push')).toEqual([{ system: 'ws:live', cause: 'refused (401).' }]);
+    expect(registry.refusalsOf((family) => family !== 'push')).toEqual([]);
   });
 
   // A push client connects to the application, so it waits for the suite's own BeforeAll.
   it('opens only the requested families', async () => {
     const calls: string[] = [];
     const registry = new SystemRegistry();
-    registry.define('shippingEvents', { ...bus([]), watch: async () => void calls.push('event') } as never);
-    registry.define('liveOrders', { name: 'ws:live', family: 'push' as const, watch: async () => void calls.push('push') } as never);
+    registry.define('shippingEvents', { ...bus([]), [WATCH_VIEW]: async () => void calls.push('event') } as never);
+    registry.define('liveOrders', { name: 'ws:live', family: 'push' as const, [WATCH_VIEW]: async () => void calls.push('push') } as never);
 
     await registry.watchAll((family) => family !== 'push');
     await registry.watchAll((family) => family === 'push');
@@ -168,7 +169,7 @@ describe('the journals the declared systems hold', () => {
   it('finds an external API once, not again through the composite it keeps inside', () => {
     const addAddress = Operation.command({ description: 'Grant an access', match: { method: 'POST', path: '/accesses' } });
     const registry = new SystemRegistry();
-    registry.define('mailer', Systems.ExternalAPI.create({ name: 'mailer', operations: { addAddress } }) as never);
+    registry.define('mailer', Systems.ExternalApi.create({ name: 'mailer', operations: { addAddress } }) as never);
 
     expect(registry.journals().map((journal) => journal.name)).toEqual(['mailer', 'mailer:addAddress']);
   });
@@ -176,7 +177,7 @@ describe('the journals the declared systems hold', () => {
   // What a declared channel carries is watched without a phrase naming it, or nothing unasserted shows.
   it('finds the subjects of a push view and the topics of a bus view, grouped under the view', () => {
     const registry = new SystemRegistry();
-    registry.define('live', Systems.PushChannel.create({ name: 'live', messages: { mute: message<{ orderId: string }>('mute') } }) as never);
+    registry.define('live', Systems.PushChannel.create({ name: 'live', messages: { mute: pushMessage<{ orderId: string }>('mute') } }) as never);
     registry.define('events', Systems.MessageBus.create({ name: 'events', topics: { shipped: topic<{ id: string }>('order-shipped') } }) as never);
 
     expect(registry.journals().map((journal) => journal.name).sort()).toEqual(['bus:order-shipped', 'live:mute']);
@@ -219,7 +220,7 @@ describe('the states the declared systems hold', () => {
     registry.define('orderDb', { tables: { order: state('db:orders.order'), lines: state('db:orders.lines') } } as never);
     registry.define('cache', { carts: state('cache:shop.carts') } as never);
 
-    expect(registry.states().map((s) => s.name)).toEqual([
+    expect(registry.watchedStates().map((s) => s.name)).toEqual([
       'db:orders.order',
       'db:orders.lines',
       'cache:shop.carts',
@@ -228,12 +229,12 @@ describe('the states the declared systems hold', () => {
 
   it('recognizes the tables and keys of the views the library declares, without resolving their driver', () => {
     class OrdersDb extends Systems.SqlDatabase.with({ name: 'db:orders', tables: { orders: table('orders', { key: 'id' }) } }) {}
-    class ShopCache extends Systems.Cache.with({ name: 'cache:shop', keys: { carts: keys('cart:*') } }) {}
+    class ShopCache extends Systems.Cache.with({ name: 'cache:shop', keys: { carts: cacheKeys('cart:*') } }) {}
     const registry = new SystemRegistry();
-    registry.define('ordersDb', new OrdersDb() as never);
-    registry.define('shopCache', new ShopCache() as never);
+    registry.define('ordersDb', OrdersDb.create() as never);
+    registry.define('shopCache', ShopCache.create() as never);
 
-    expect(registry.states().map((s) => s.name)).toEqual(['db:orders.orders', 'cache:shop.carts']);
+    expect(registry.watchedStates().map((s) => s.name)).toEqual(['db:orders.orders', 'cache:shop.carts']);
   });
 
   // A facet (`.created`) has no leaves: watching it would double its table's fingerprint.
@@ -242,7 +243,7 @@ describe('the states the declared systems hold', () => {
     const registry = new SystemRegistry();
     registry.define('ordersDb', { tables: { created: facet } } as never);
 
-    expect(registry.states()).toEqual([]);
+    expect(registry.watchedStates()).toEqual([]);
   });
 
   it('finds apart the keys of a browser storage, watched by their fingerprint, and leaves aside what a page shows', () => {
@@ -251,15 +252,15 @@ describe('the states the declared systems hold', () => {
     const registry = new SystemRegistry();
     registry.define('shop', { keys: { cart }, lines: shown } as never);
 
-    expect(registry.states()).toEqual([]);
-    expect(registry.presentStates().map((s) => s.name)).toEqual(['storage:shop.cart']);
+    expect(registry.watchedStates()).toEqual([]);
+    expect(registry.watchedPresentStates().map((s) => s.name)).toEqual(['storage:shop.cart']);
   });
 
   it('leaves the journals aside', () => {
     const registry = new SystemRegistry();
     registry.define('événements', { shipments: { name: 'bus:shipment', form: 'journal', mark: async () => 0, since: async () => [] } } as never);
 
-    expect(registry.states()).toEqual([]);
+    expect(registry.watchedStates()).toEqual([]);
   });
 
   // A state resolves its driver on first read: calling it at declaration would throw before the drivers are injected.
@@ -275,7 +276,7 @@ describe('the states the declared systems hold', () => {
       },
     } as never);
 
-    expect(registry.states()).toEqual([]);
+    expect(registry.watchedStates()).toEqual([]);
     expect(called).toBe(false);
   });
 });
@@ -299,7 +300,15 @@ describe('what a view says the run does with it', () => {
     registry.define('db:audit', { tables: { audit: state('db:audit.audit') } } as never, { watchUnassertedWrites: false });
     registry.define('db:orders', { tables: { orders: state('db:orders.orders') } } as never);
 
-    expect(registry.states().map((state) => (state as { name: string }).name)).toEqual(['db:orders.orders']);
+    expect(registry.watchedStates().map((state) => (state as { name: string }).name)).toEqual(['db:orders.orders']);
+  });
+
+  it('keeps them among the declared states, after the watched ones', () => {
+    const registry = new SystemRegistry();
+    registry.define('db:audit', { tables: { audit: state('db:audit.audit') } } as never, { watchUnassertedWrites: false });
+    registry.define('db:orders', { tables: { orders: state('db:orders.orders') } } as never);
+
+    expect(registry.declaredStates().map((state) => (state as { name: string }).name)).toEqual(['db:orders.orders', 'db:audit.audit']);
   });
 
   // The views follow the order of their imports: a parent emptied before its child breaks the foreign key.
@@ -362,7 +371,7 @@ describe('what a view says the run does with it', () => {
 
   it('leaves external APIs and mailboxes out of the systems no phrase measures', () => {
     const registry = new SystemRegistry();
-    registry.define('customers', Systems.ExternalAPI.create({ name: 'customers', operations: {} }) as never);
+    registry.define('customers', Systems.ExternalApi.create({ name: 'customers', operations: {} }) as never);
     registry.define('db:orders', { name: 'db:orders' } as never);
 
     expect([...registry.knownAs().keys()]).toEqual(['db:orders']);
@@ -409,7 +418,7 @@ describe('the routes of the declared external APIs', () => {
     const registry = new SystemRegistry();
     registry.define(
       'customers',
-      Systems.ExternalAPI.create({
+      Systems.ExternalApi.create({
         name: 'customers',
         operations: {
           grant: Operation.command({ description: 'Grant an access', match: { method: 'POST', path: '/orders/:orderId/access' } }),
@@ -427,9 +436,9 @@ describe('the routes of the declared external APIs', () => {
   it('gives each route under the backend that holds its URL, whether it reads, and whether its body tells it apart', () => {
     const registry = new SystemRegistry();
     const token = Operation.query({ description: 'Get a token', match: { method: 'POST', path: '/oauth/token' } });
-    const search = Operation.query({ description: 'Search', match: { method: 'POST', path: '/graphql', body: { contains: [{ operationName: 'Search' }] } } });
-    registry.define('catalog', Systems.ExternalAPI.create({ backend: 'catalog', name: 'products', operations: { token, search } }) as never);
-    registry.define('payments', Systems.ExternalAPI.create({ name: 'payments', operations: { token } }) as never);
+    const search = Operation.query({ description: 'Search', match: { method: 'POST', path: '/graphql', body: { matches: [{ operationName: 'Search' }] } } });
+    registry.define('catalog', Systems.ExternalApi.create({ backend: 'catalog', name: 'products', operations: { token, search } }) as never);
+    registry.define('payments', Systems.ExternalApi.create({ name: 'payments', operations: { token } }) as never);
 
     expect(registry.declaredRoutes()).toEqual([
       { system: 'catalog:products', backend: 'catalog', operation: 'token', reads: true, method: 'POST', path: '/oauth/token', distinguishedByBody: false, address: '' },
@@ -442,8 +451,8 @@ describe('the routes of the declared external APIs', () => {
   it('gives the backend of each declared external API, operations or not', () => {
     const registry = new SystemRegistry();
     const token = Operation.query({ description: 'Get a token', match: { method: 'POST', path: '/oauth/token' } });
-    registry.define('catalog', Systems.ExternalAPI.create({ name: 'catalog', operations: {} }) as never);
-    registry.define('payments', Systems.ExternalAPI.create({ backend: 'payments', name: 'refunds', operations: { token } }) as never);
+    registry.define('catalog', Systems.ExternalApi.create({ name: 'catalog', operations: {} }) as never);
+    registry.define('payments', Systems.ExternalApi.create({ backend: 'payments', name: 'refunds', operations: { token } }) as never);
     registry.define('shippingDb', {});
 
     expect(registry.declaredBackends()).toEqual(['catalog', 'payments']);
@@ -456,7 +465,7 @@ describe('the routes of the declared external APIs', () => {
       useMountPoints({ 'mail:outbox': '/mail' });
       const registry = new SystemRegistry();
       const send = Operation.command({ description: 'Send a mail', match: { method: 'POST', path: '/messages' } });
-      registry.define('mailOutbox', Systems.ExternalAPI.create({ name: 'mail:outbox', operations: { send } }) as never);
+      registry.define('mailOutbox', Systems.ExternalApi.create({ name: 'mail:outbox', operations: { send } }) as never);
 
       expect(registry.declaredRoutes()).toEqual([
         { system: 'mail:outbox', backend: 'mail:outbox', operation: 'send', reads: false, method: 'POST', path: '/messages', distinguishedByBody: false, address: '/mail' },
@@ -467,7 +476,7 @@ describe('the routes of the declared external APIs', () => {
       useMountPoints({ 'mail:europe': '/mail-europe' });
       const registry = new SystemRegistry();
       const send = Operation.command({ description: 'Send a mail', match: { method: 'POST', path: '/messages' } });
-      registry.define('mailOutbox', Systems.ExternalAPI.create({ backend: 'mail:europe', name: 'outbox', operations: { send } }) as never);
+      registry.define('mailOutbox', Systems.ExternalApi.create({ backend: 'mail:europe', name: 'outbox', operations: { send } }) as never);
 
       expect(registry.declaredRoutes()).toEqual([
         { system: 'mail:europe:outbox', backend: 'mail:europe', operation: 'send', reads: false, method: 'POST', path: '/messages', distinguishedByBody: false, address: '/mail-europe' },
@@ -479,7 +488,7 @@ describe('the routes of the declared external APIs', () => {
     const registry = new SystemRegistry();
     const grant = Operation.command({ description: 'Grant an access', match: { method: 'POST', path: '/orders/:orderId/access' } });
     const order = Operation.query({ description: 'Read an order', match: { method: 'GET', path: '/orders/:orderId' } });
-    registry.define('customers', Systems.ExternalAPI.create({ backend: 'customers', name: 'users', operations: { grant, order } }) as never);
+    registry.define('customers', Systems.ExternalApi.create({ backend: 'customers', name: 'users', operations: { grant, order } }) as never);
 
     expect(registry.apiOperations()).toEqual([
       { systemKey: 'customers:users', part: 'grant', route: { method: 'POST', path: '/orders/:orderId/access' }, reads: false, distinguishedByBody: false },
@@ -504,3 +513,16 @@ describe('the topics the declared buses carry', () => {
   });
 });
 
+describe('the routes of a system kept in a class', () => {
+  const createLabel = Operation.command({ description: 'Create a label', match: { method: 'POST', path: '/labels' } });
+
+  it.each([undefined, null])('are read past a field of its own left %s', (empty) => {
+    class CarrierApi extends Systems.ExternalApi.with({ backend: 'carrier', name: 'labels', operations: { createLabel } }) {
+      trackingId: string | null | undefined = empty;
+    }
+    const registry = new SystemRegistry();
+    registry.define('carrier', CarrierApi.create() as never);
+
+    expect(registry.declaredRoutes().map((route) => route.operation)).toEqual(['createLabel']);
+  });
+});

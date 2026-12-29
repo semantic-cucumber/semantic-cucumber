@@ -5,6 +5,26 @@ export const REPORT_PAGE = 'semantic-report.html';
 
 /** What a run played, scenario by scenario: the file every command after it reads. */
 export const RUN_FILE = 'semantic-exec.json';
+/** How long the last runs took: it describes the project on this machine. */
+export const RUN_TIMINGS_FILE = '.run-timings.json';
+
+export const SERVED_ROUTES_FILE = 'served-routes.json';
+
+export const ENVIRONMENT_LOGS = { up: 'env.log', start: 'env-start.log' } as const;
+
+/** Where a CI job keeps its store, for the job that gathers them. */
+export const CI_STORE_FOLDER = 'store';
+
+export const MODEL_FILE_EXTENSION = '.model.json';
+
+/**
+ * The frozen model's file name for a project. A scoped package name (`@scope/name`) holds a `/`
+ * that would point into a folder nobody created: the name is flattened to one file.
+ */
+export function modelFileName(project: string): string {
+  return `${project.replace(/^@/, '').replace(/[^A-Za-z0-9._-]+/g, '-')}${MODEL_FILE_EXTENSION}`;
+}
+
 const EXECUTION_REPORT_STREAM = '.execution-report.stream';
 const RUN_LOG = 'run.log';
 const STACKS_FOLDER = 'stacks';
@@ -45,7 +65,11 @@ export class ReportsLayout {
     return path.join(this.folder, RUN_LOG);
   }
 
+  get stacksFolder(): string {
+    return path.join(this.folder, STACKS_FOLDER);
+  }
+
   stack(names: readonly string[]): ReportsLayout {
-    return new ReportsLayout(path.join(this.folder, STACKS_FOLDER, names.join('+')));
+    return new ReportsLayout(path.join(this.stacksFolder, names.join('+')));
   }
 }

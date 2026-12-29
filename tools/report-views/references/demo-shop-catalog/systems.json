@@ -43,6 +43,16 @@
         },
         "value": 13,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "db:catalog",
@@ -88,10 +98,10 @@
         "label": {
          "key": "systems.stat.prepared",
          "params": {
-          "count": 3
+          "count": 2
          }
         },
-        "value": 3,
+        "value": 2,
         "zero": false
        },
        {
@@ -103,6 +113,16 @@
         },
         "value": 0,
         "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 1
+         }
+        },
+        "value": 1,
+        "zero": false
        }
       ],
       "name": "customers:profiles",
@@ -156,6 +176,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "bus:catalog",
@@ -243,6 +273,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -302,7 +342,7 @@
          }
         }
        ],
-       "name": "Event"
+       "name": "Message bus"
       }
      ],
      "title": {
@@ -337,10 +377,10 @@
      "label": {
       "key": "systems.stat.prepared",
       "params": {
-       "count": 3
+       "count": 2
       }
      },
-     "value": 3,
+     "value": 2,
      "zero": false
     },
     {
@@ -352,6 +392,16 @@
      },
      "value": 0,
      "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": 1,
+     "zero": false
     }
    ],
    "links": [
@@ -391,12 +441,6 @@
      "key": "catalog/reviews.feature:56|No review is recorded while customers is unavailable",
      "name": "No review is recorded while customers is unavailable",
      "roles": [
-      {
-       "role": "prepared",
-       "text": {
-        "key": "systems.role.prepared"
-       }
-      },
       {
        "role": "failure",
        "text": {
@@ -490,6 +534,16 @@
      },
      "value": 13,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],

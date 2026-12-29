@@ -1,4 +1,5 @@
-import type { ReplayCapture, SerializedLocator as Locator } from '@semantic-cucumber/system';
+
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { plainCss } from '../../../vocabulary/plain-css';
 import type { RecordedPageScope } from '../../../vocabulary/page-scope';
 
@@ -18,7 +19,7 @@ function noted(store: symbol): Set<string> {
 }
 
 /** Keeps a container found by CSS or by a test id: only the browser can tell which elements stand in it. Gives it back. */
-export function noteContainer<L extends Locator>(locator: L): L {
+export function noteContainer<L extends Adapters.SerializedLocator>(locator: L): L {
   const selector = plainCss(locator);
   if (selector !== undefined) noted(CONTAINERS).add(selector);
   return locator;
@@ -29,7 +30,7 @@ export function noteContainer<L extends Locator>(locator: L): L {
  * which element it selects. A test id or a role is compared to what the inventory notes of each element. A region read
  * is no action: a list of chips noted so would fold every chip into the list's card. Gives it back.
  */
-export function noteTarget<L extends Locator>(locator: L): L {
+export function noteTarget<L extends Adapters.SerializedLocator>(locator: L): L {
   if (locator.kind === 'css') noted(TARGETS).add(locator.value);
   return locator;
 }
@@ -54,7 +55,7 @@ export function declaredScopeRoots(): readonly string[] {
   return [...new Set(scopes().flatMap((scope) => ('roots' in scope ? scope.roots : [])))];
 }
 
-export function noteDeclaredSelectors(capture: ReplayCapture | undefined): void {
+export function noteDeclaredSelectors(capture: Adapters.ReplayCapture | undefined): void {
   capture?.noteContainers?.(declaredContainers());
   capture?.noteTargets?.(declaredTargets());
   capture?.noteScopes?.(declaredScopeRoots());

@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Drivers, useDrivers } from '@semantic-cucumber/system';
+import { Drivers, useDrivers } from '@semantic-cucumber/system/internal';
 import { forgetDrivers } from '@semantic-cucumber/system/internal';
-import type { BrowserClient, DomProjection, SerializedLocator } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { UI, Kind, forgetDeclaredPages, locatorOf, type Selector } from '../../../src/runtime/front/pages';
 import { forgetDeclaredSelectors } from '../../../src/runtime/front/elements/declared-containers';
 
@@ -133,43 +133,43 @@ describe('a checkbox of a page the actor ticks', () => {
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
       return this.hasAttribute('data-hidden') ? new DOMRect(0, 0, 0, 0) : new DOMRect(0, 0, 10, 10);
     });
-    const gestures: [string, SerializedLocator, SerializedLocator?][] = [];
+    const gestures: [string, Adapters.SerializedLocator, Adapters.SerializedLocator?][] = [];
     const client = {
       async open() {},
       async navigate() {},
       async currentUrl() {
         return '/';
       },
-      async readStorage() {
+      async readLocalStorage() {
         return {};
       },
-      async snapshot(projection: DomProjection) {
+      async snapshot(projection: Adapters.DomProjection) {
         const read = new Function(`return (${projection.data})`)() as (element: Element) => unknown;
         return { subject: projection.subject, items: [read(document.querySelector('input[type="checkbox"]') as Element)] };
       },
       async isVisible() {
         return true;
       },
-      async check(locator: SerializedLocator) {
+      async check(locator: Adapters.SerializedLocator) {
         gestures.push(['check', locator]);
       },
-      async uncheck(locator: SerializedLocator) {
+      async uncheck(locator: Adapters.SerializedLocator) {
         gestures.push(['uncheck', locator]);
       },
-      async click(locator: SerializedLocator, options: { actsOn?: SerializedLocator } = {}) {
+      async click(locator: Adapters.SerializedLocator, options: { actsOn?: Adapters.SerializedLocator } = {}) {
         gestures.push(['click', locator, options.actsOn]);
         const box = document.querySelector('input[type="checkbox"]') as HTMLInputElement;
         box.checked = !box.checked;
       },
       async close() {},
-    } as unknown as BrowserClient;
+    } as unknown as Adapters.BrowserClient;
     useDrivers({ browser: Drivers.browser(client) });
     return { gestures: () => gestures };
   }
 
   async function customer() {
-    const { Actor } = await import('../../../src/runtime/actors/actor');
-    return new Actor('customer', 'customer');
+    const { screenActor } = await import('../actors/screen-actor');
+    return screenActor();
   }
 
   const SETTINGS = (box: Selector) => UI.page({ route: '/settings', scope: UI.by.css('main'), access: 'public', description: 'The settings', elements: { box } });

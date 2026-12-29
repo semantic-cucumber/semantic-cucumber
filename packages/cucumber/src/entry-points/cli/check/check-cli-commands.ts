@@ -13,7 +13,7 @@ const CHECK_HELP: CommandHelp = {
 };
 
 function checkCommand(name: string, help?: CommandHelp): CliCommand<CheckOptions> {
-  return { name, forms: onlyForm(name, CHECK_SPECIFICATION), ...(help === undefined ? {} : { help }), parse: (line) => new CheckOptions(line), execute: runCheckCommand };
+  return { name, forms: onlyForm(name, CHECK_SPECIFICATION), ...(help === undefined ? {} : { help }), parse: (line) => new CheckOptions(line), reportsConfigurationProblems: true, execute: runCheckCommand };
 }
 
 function matrixCommand(name: string): CliCommand<MatrixOptions> {

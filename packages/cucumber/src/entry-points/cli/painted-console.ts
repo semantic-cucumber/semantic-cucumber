@@ -1,5 +1,3 @@
-import { shouldUseColour } from '../../runtime/diagnostics/report';
-
 const RESET = '\x1b[0m';
 
 /** The marks the commands already put first on a line: red for what failed, yellow for what asks for a look, cyan for what to do next. */
@@ -46,4 +44,11 @@ export function terminalConsole(
     };
   };
   return { out: writer(stdout), err: writer(stderr) };
+}
+
+/** Honours `NO_COLOR`, and stays plain off a terminal so CI logs carry no escape sequences. */
+export function shouldUseColour(env: NodeJS.ProcessEnv, isTTY: boolean): boolean {
+  if (env['NO_COLOR'] !== undefined && env['NO_COLOR'] !== '') return false;
+  if (env['FORCE_COLOR'] !== undefined && env['FORCE_COLOR'] !== '') return true;
+  return isTTY;
 }

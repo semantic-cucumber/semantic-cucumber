@@ -1,7 +1,7 @@
+import { CONFIGURATION_FILE } from '../../../configuration/project/schema/configuration-file';
 import fs from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
-import { RUN_CONFIG_FILE } from '../../../model/sequence/sequence-diagnosis-reader';
 import { parseConfiguration, withEntryAppended } from './configuration-text';
 
 export interface DeclaredDomainTag {
@@ -15,7 +15,7 @@ export interface DeclaredDomainTag {
  * other keys the edit would touch, is refused rather than rewritten.
  */
 export function declareDomainTag(projectPath: string, domain: string, tag: string): DeclaredDomainTag {
-  const file = path.join(projectPath, RUN_CONFIG_FILE);
+  const file = path.join(projectPath, CONFIGURATION_FILE);
   if (!fs.existsSync(file)) {
     fs.writeFileSync(file, `{\n  ${entryOf({ [domain]: [tag] })}\n}\n`);
     return { file, outcome: 'created' };

@@ -1,6 +1,6 @@
 {
   "name": "@semantic-cucumber/system",
-  "version": "0.1.2",
+  "version": "1.0.0",
   "description": "The systems side of semantic-cucumber. It describes the databases, message buses, caches and external APIs a suite tests against, and measures what each act changes in them.",
   "keywords": [
     "cucumber",
@@ -23,6 +23,16 @@
   "type": "module",
   "main": "./dist/index.cjs",
   "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "adapters": [
+        "./dist/adapters.d.ts"
+      ],
+      "internal": [
+        "./dist/internal.d.ts"
+      ]
+    }
+  },
   "exports": {
     ".": {
       "import": {
@@ -32,6 +42,16 @@
       "require": {
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
+      }
+    },
+    "./adapters": {
+      "import": {
+        "types": "./dist/adapters.d.ts",
+        "default": "./dist/adapters.js"
+      },
+      "require": {
+        "types": "./dist/adapters.d.cts",
+        "default": "./dist/adapters.cjs"
       }
     },
     "./internal": {
@@ -51,7 +71,7 @@
     "!dist/**/*.map"
   ],
   "scripts": {
-    "build": "tsup"
+    "build": "tsup && tsx ../../tools/built-types/mark-type-only-exports.ts src/index.ts src/adapters.ts"
   },
   "peerDependencies": {
     "@confluentinc/kafka-javascript": ">=1.4.0",
@@ -60,7 +80,8 @@
     "redis": ">=4.0.0",
     "pg": ">=8.0.3",
     "amqplib": ">=0.10.6",
-    "socket.io-client": ">=4.0.0"
+    "socket.io-client": ">=4.0.0",
+    "@semantic-cucumber/playwright": "1.0.0"
   },
   "peerDependenciesMeta": {
     "mysql2": {
@@ -82,6 +103,9 @@
       "optional": true
     },
     "socket.io-client": {
+      "optional": true
+    },
+    "@semantic-cucumber/playwright": {
       "optional": true
     }
   },

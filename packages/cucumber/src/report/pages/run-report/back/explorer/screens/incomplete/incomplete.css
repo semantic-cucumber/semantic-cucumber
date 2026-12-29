@@ -63,7 +63,7 @@ button.inc-kind { border:0; font-family:inherit; line-height:inherit; cursor:poi
 .inc-problem { display:grid; grid-template-columns:10rem 3.5rem minmax(0,1fr); gap:.6rem; font-size:.84rem; align-items:baseline; }
 .inc-kind { font-size:.75rem; padding:.05rem .4rem; background:var(--warn-soft); color:var(--warn); justify-self:start; }
 .inc-k-noUseCase { background:var(--soft); color:var(--green); }
-.inc-k-unassertedEffect, .inc-k-uncalledMock, .inc-k-missedOutage, .inc-k-unmockedQuery { background:var(--code-bg); color:var(--ink); }
+.inc-k-unassertedEffect, .inc-k-uncalledMock, .inc-k-missedOutage, .inc-k-unmockedQuery, .inc-k-earlyEmptiness { background:var(--code-bg); color:var(--ink); }
 .inc-at { position:relative; }
 .inc-line { font-family:var(--mono); font-size:.78rem; color:var(--muted); }
 .inc-line-peek { cursor:help; }

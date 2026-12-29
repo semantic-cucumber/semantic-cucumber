@@ -1,5 +1,6 @@
 import { diffRows, type RowsDelta } from './row-diff';
 import type { Observable, ObservableForm, SemanticFamily } from './system';
+import { BUILT_BY_SEMANTIC_CUCUMBER } from './built-by-library';
 
 export const ROW_IDENTITY = Symbol('row identity');
 
@@ -9,6 +10,8 @@ export const ROW_IDENTITY = Symbol('row identity');
  */
 export abstract class StateObservable<R> implements Observable<readonly R[], RowsDelta<R>> {
   abstract readonly name: string;
+
+  readonly [BUILT_BY_SEMANTIC_CUCUMBER] = true as const;
 
   /** A state costs a query: snapshotted only when a sentence names it. */
   readonly form: ObservableForm = 'state';

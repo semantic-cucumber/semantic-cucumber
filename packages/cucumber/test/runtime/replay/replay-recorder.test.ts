@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { DomKeyframe } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { ReplayRecorder } from '../../../src/runtime/replay/replay-recorder';
 
-const keyframe = (url: string): DomKeyframe => ({
+const keyframe = (url: string): Adapters.DomKeyframe => ({
   moment: 'gesture',
   url,
   viewport: { width: 1280, height: 720 },

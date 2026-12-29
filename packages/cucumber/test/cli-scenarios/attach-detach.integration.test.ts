@@ -40,7 +40,7 @@ describe('attach then detach', () => {
 
     const outcome = await semanticCucumber(project, 'detach');
 
-    expect(outcome.exitCode).not.toBe(0);
+    expect(outcome.exitCode).toBe(2);
     expect(everythingPrinted(outcome)).toContain(`${STEPS}:${lineOf(enriched, 'Then.Result(')}`);
     expect(project.contents()).toEqual(before);
   });

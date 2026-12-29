@@ -8,8 +8,28 @@ describe('decodeBody — one rule for every body', () => {
     expect(decodeBody('{"title":"Bad"}', 'application/problem+json')).toEqual({ title: 'Bad' });
   });
 
-  it('says so when a body announced as JSON is not', () => {
-    expect(() => decodeBody('<html>', 'application/json')).toThrow('The body is announced as application/json, but it is not JSON: <html>');
+  it('says so when a body announced as JSON is not, showing the start of one that does not open like JSON', () => {
+    expect(() => decodeBody('<html>', 'application/json')).toThrow('The body is announced as application/json, but it is not JSON. It starts with "<html>".');
+  });
+
+  it('never quotes a broken body that opens like JSON, nor the excerpt the parser gives of it', () => {
+    const truncated = '{"user":"ada","password":"hunter2"';
+
+    expect(() => decodeBody(truncated, 'application/json')).toThrow(`It has ${truncated.length} characters and opens like JSON.`);
+    for (const broken of [truncated, '{"password":"hunter2', '{"password":hunter2}', '["hunter2"', '"hunter2']) {
+      expect(() => decodeBody(broken, 'application/json')).toThrow(expect.objectContaining({ message: expect.not.stringContaining('unter2') }));
+    }
+  });
+
+  it('quotes only what stands before the JSON of a broken body', () => {
+    for (const broken of ['data: {"password":"hunter2', '<pre>{"token":"hunter2', 'HTTP 500 {"apiKey":"hunter2']) {
+      expect(() => decodeBody(broken, 'application/json')).toThrow(expect.objectContaining({ message: expect.not.stringContaining('hunter2') }));
+    }
+    expect(() => decodeBody('HTTP 500 {"apiKey":', 'application/json')).toThrow('It starts with "HTTP 500 …".');
+  });
+
+  it('says where the reading stops when the parser gives it', () => {
+    expect(() => decodeBody('{"sku":"mug",}', 'application/json')).toThrow('Reading stops at position 13.');
   });
 
   it('keeps as text a body declared of another type, even when it would parse', () => {

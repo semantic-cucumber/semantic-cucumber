@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { BrowserApiDriver, Drivers, useDrivers, type BrowserClient, type BrowserNetwork } from '@semantic-cucumber/system';
-import { forgetDrivers } from '@semantic-cucumber/system/internal';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import { Drivers, useDrivers, forgetDrivers } from '@semantic-cucumber/system/internal';
 import { openTheDrivers } from '../../../src/runtime/systems/drivers-opening';
 import { forgetDeclaredPages } from '../../../src/runtime/front/pages';
 
@@ -13,7 +13,7 @@ afterEach(() => {
 function browserRefusingAnEarlyInterception() {
   let opened = false;
   let intercepting = false;
-  const client: BrowserClient & BrowserNetwork = {
+  const client: Adapters.BrowserClient & Adapters.BrowserNetwork = {
     async open() {
       opened = true;
     },
@@ -26,7 +26,7 @@ function browserRefusingAnEarlyInterception() {
     async currentUrl() {
       return '*';
     },
-    async readStorage() {
+    async readLocalStorage() {
       return {};
     },
     async snapshot(projection) {
@@ -48,7 +48,7 @@ describe('the opening of the drivers before the first scenario', () => {
   // exists, a browser client has nothing to intercept on.
   it('sets the interception of the API calls once the browser is open', async () => {
     const browser = browserRefusingAnEarlyInterception();
-    useDrivers({ browser: Drivers.browser(browser.client), http: new BrowserApiDriver(browser.client) });
+    useDrivers({ browser: Drivers.browser(browser.client), http: Drivers.browserApi(browser.client) });
 
     await openTheDrivers();
 

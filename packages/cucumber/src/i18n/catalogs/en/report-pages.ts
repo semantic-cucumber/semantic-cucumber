@@ -52,7 +52,9 @@ export const reportPages = {
   "exchange.zoom.leave": "✕ Leave",
   "exchange.note": "What the tests of each service show of their exchanges, from their last runs.",
   "exchange.clicks": "Click a service to see its links, an arrow to see what it carries, its reliability and the scenarios that take it.",
-  "exchange.none": "No event and no HTTP call goes between these services, as their last runs saw them.",
+  // night-review:start message-rename
+  "exchange.none": "No message and no HTTP call goes between these services, as their last runs saw them.",
+  // night-review:end
   "exchange.node": "emits {emits} · receives {receives}",
   "exchange.node.unrecordedCalls": "emits {emits} · receives {receives} · calls not measured",
   "exchange.unrecordedCalls": "{service}: the calls its tests send it are not observed, so the map does not show the routes they play. To observe them, set the baseUrl field of back() in the init.ts of {service}: back({ baseUrl }).",
@@ -65,18 +67,26 @@ export const reportPages = {
   "exchange.kinds.all": "All",
   "exchange.kinds.counted": "{kind} · {count}",
   "exchange.kinds.http": "HTTP",
-  "exchange.kinds.event": "Events",
-  "exchange.legend.edge": "an event published in the tests of a service, received in those of another",
+  // night-review:start message-rename
+  "exchange.kinds.event": "Messages",
+  "exchange.legend.edge": "a message published in the tests of a service, received in those of another",
+  // night-review:end
   "exchange.legend.loose": "emitted, no receiver tested in the application",
   "exchange.legend.ambiguous": "HTTP call several services serve: the map cannot tell which one it reaches",
   "exchange.ambiguous.call": "{from} calls these routes; {servers} all serve them, and nothing tells which one the call reaches: the map cannot draw the arrow.",
   "exchange.service.ambiguousCall": "uncertain receiver",
   "exchange.flags.button": { one: "{count} point of the map to check: what it cannot draw", other: "{count} points of the map to check: what it cannot draw" },
-  "exchange.trunk": "{from} emits this event to {count} services of the application; each branch has its own reliability.",
+  // night-review:start message-rename
+  "exchange.trunk": "{from} emits this message to {count} services of the application; each branch has its own reliability.",
+  // night-review:end
   "exchange.theApplication": "the application",
-  "exchange.legend.incoming": "event received without a tested emitter in {application}",
+  // night-review:start message-rename
+  "exchange.legend.incoming": "message received without a tested emitter in {application}",
+  // night-review:end
   "exchange.incoming.title": "Received without a tested emitter in {application}",
-  "exchange.incoming.said": "{to} receives these events; no service of the application emits them in its tests.",
+  // night-review:start message-rename
+  "exchange.incoming.said": "{to} receives these messages; no service of the application emits them in its tests.",
+  // night-review:end
   "exchange.incoming.producer": "Their emitter, as {to} declares it: {producer}; no service of the application bears that name.",
   "exchange.incoming.producerInside": "Their emitter, as {to} declares it: {producer}, a service of the application none of whose tests emits them.",
   "exchange.incoming.unknown": "{to} declares no emitter for them.",
@@ -92,7 +102,9 @@ export const reportPages = {
   "exchange.holes.count": { one: "{count} hole", other: "{count} holes" },
   "exchange.hole.withCause": "{line} — {cause}",
   "exchange.holes.countOf": { one: "{count} hole of {total}", other: "{count} holes of {total}" },
-  "exchange.holes.group.unreceivedEvent": "Events emitted with no tested receiver · {count}",
+  // night-review:start message-rename
+  "exchange.holes.group.unreceivedEvent": "Messages emitted with no tested receiver · {count}",
+  // night-review:end
   "exchange.holes.group.unplayedRoute": "Routes called, never played by the called service's tests · {count}",
   "exchange.holes.group.unmeasuredRoute": "Routes called of which nobody knows whether the called service's tests play them, since its last run was partial or did not observe the routes its tests call (its address is missing from back({ baseUrl })) · {count}",
   "exchange.unmeasuredCause.unrecordedCalls": "calls not recorded: set the baseUrl field of back() in the init.ts of {service}",
@@ -115,18 +127,24 @@ export const reportPages = {
   "exchange.proof.level.name": "weak",
   "exchange.proof.level.unmeasured": "not measured",
   "exchange.proof.level.unjudged": "unknown",
-  "exchange.proof.method.content": "event name and message content",
-  "exchange.proof.method.name": "event name only",
+  // night-review:start message-rename
+  "exchange.proof.method.content": "name and content of the messages",
+  "exchange.proof.method.name": "message name only",
+  // night-review:end
   "exchange.proof.method.route": "routes called and served",
   "exchange.proof.method.played": "routes called, declared and played by the called service",
   "exchange.proof.method.unmeasured": "routes called and declared by the called service, but its last run was partial or did not observe the routes its tests call (its address is missing from back({ baseUrl }))",
   "exchange.proof.method.declared": "routes called and declared by the called service, not all played by its tests",
-  "exchange.proof.content": { one: "{count} scenario of {to} out of {total} receives a message shaped like what {from} publishes in its tests (same fields, same types): the event stands a good chance of being handled by the use cases of {to} that receive it. The two suites are still played apart.", other: "{count} scenarios of {to} out of {total} receive a message shaped like what {from} publishes in its tests (same fields, same types): the event stands a good chance of being handled by the use cases of {to} that receive it. The two suites are still played apart." },
-  "exchange.proof.name": "No scenario of {to} receives a message shaped like what {from} publishes in its tests: the link rests on the event's name alone.",
-  "exchange.proof.unjudged": "Nothing to compare: the link rests on the event's name alone.",
-  "exchange.proof.unjudged.published": "{from} published no message of this event in its last run: nothing to compare, the link rests on the event's name alone.",
+  // night-review:start message-rename
+  "exchange.proof.content": { one: "{count} scenario of {to} out of {total} receives a message shaped like what {from} publishes in its tests (same fields, same types): the message stands a good chance of being handled by the use cases of {to} that receive it. The two suites are still played apart.", other: "{count} scenarios of {to} out of {total} receive a message shaped like what {from} publishes in its tests (same fields, same types): the message stands a good chance of being handled by the use cases of {to} that receive it. The two suites are still played apart." },
+  "exchange.proof.name": "No scenario of {to} receives a message shaped like what {from} publishes in its tests: the link rests on the message's name alone.",
+  "exchange.proof.unjudged": "Nothing to compare: the link rests on the message's name alone.",
+  "exchange.proof.unjudged.published": "{from} did not publish this message in its last run: nothing to compare, the link rests on the message's name alone.",
+  // night-review:end
   "exchange.proof.unattributed": { one: "{from} sends this message in {count} scenario, without the run being able to attribute it to a use case. No scenario checks it.", other: "{from} sends this message in {count} scenarios, without the run being able to attribute it to a use case. No scenario checks it." },
-  "exchange.proof.unjudged.received": "No scenario of {to} has a message recorded in its last run, perhaps older than its scenarios: nothing to compare, the link rests on the event's name alone.",
+  // night-review:start message-rename
+  "exchange.proof.unjudged.received": "No scenario of {to} has a message recorded in its last run, perhaps older than its scenarios: nothing to compare, the link rests on the message's name alone.",
+  // night-review:end
   "exchange.proof.route": "{from} calls these routes in its tests and {to} serves them; the bodies sent are not compared yet with those the scenarios of {to} receive.",
   "exchange.proof.route.played": "{from} calls these routes in its tests, {to} declares them and its tests play them; the bodies sent are not compared yet with those the scenarios of {to} receive.",
   "exchange.proof.route.unrecordedCalls": { one: "{to} declares this route {from} calls: {routes}. Since the calls of {to} are not recorded, its last run cannot tell whether its tests play it. To record them, set the baseUrl field of back() in the init.ts of {to}: back({ baseUrl }).", other: "{to} declares these routes {from} calls: {routes}. Since the calls of {to} are not recorded, its last run cannot tell whether its tests play them. To record them, set the baseUrl field of back() in the init.ts of {to}: back({ baseUrl })." },
@@ -158,7 +176,9 @@ export const reportPages = {
   "exchange.proof.value": "{path} is {received}; {from} sends {expected}",
   "exchange.proof.noCredible": "no credible scenario for this use case",
   "exchange.proof.differences": { one: "{count} difference", other: "{count} differences" },
-  "exchange.legend.unproven": "link made by the event's name alone, since no scenario of the receiver receives a message shaped like those the emitter publishes",
+  // night-review:start message-rename
+  "exchange.legend.unproven": "link made by the message's name alone, since no scenario of the receiver receives a message shaped like those the emitter publishes",
+  // night-review:end
   "exchange.detail.suspect": "Only generic routes: {to} may serve them by coincidence, without {from} depending on it.",
   "exchange.detail.spread": "The routes of {system} are served by several services ({services}): {system} is most likely a single entry point spreading them, such as an API gateway.",
   "exchange.detail.outside": "{from} calls {system} on these routes; no service of the application serves them: an external API.",
@@ -172,7 +192,9 @@ export const reportPages = {
   "exchange.unlinked": "{from} calls {service}, a service of the application, on routes it does not serve as they are ({routes}): a prefix in front of its routes? a mount point to declare?",
   "exchange.ambiguous": "{route}, which {from} expects of {system}, is served by {servers}: no arrow carries it.",
   "exchange.flow.title": "What this call may start, from the use cases that serve its routes",
-  "exchange.causes.title": "What leads to this event",
+  // night-review:start message-rename
+  "exchange.causes.title": "What leads to this message",
+  // night-review:end
   "exchange.flow.useCases": "use case \"{names}\"",
   "exchange.flow.reached": "{step} · {useCases}",
   "exchange.hint": "{count} projects talk to each other:",
@@ -218,14 +240,20 @@ export const reportPages = {
   "hub.create.say": "Follow these steps in your tool, then paste the repository's URL. Nothing leaves your machine before you click Publish.",
   "hub.gitlab.create": "Create an empty, private project: New project → Create blank project, visibility Private (a README is fine).",
   "hub.gitlab.createNote": "In the team's group, so that all its members can reach it. A telling name, such as shop-semantic.",
-  "hub.gitlab.pages": "Restrict its page: Settings → General → Visibility → Pages: Only project members.",
+  // night-review:start j18
+  "hub.gitlab.pages": "If you publish the pages of the report, restrict them: Settings → General → Visibility → Pages: Only project members.",
+  // night-review:end
   "hub.gitlab.pagesNote": "The reports hold scenario names, routes and real payloads.",
   "hub.gitlab.url": "Copy its SSH URL: Code → Clone with SSH, such as git@gitlab.com:team/shop-semantic.git.",
   "hub.gitlab.urlNote": "Your machine must be able to push to it with your SSH key, as to your other repositories.",
   "hub.github.create": "Create an empty, private repository: New repository, Private (a README is fine).",
   "hub.github.createNote": "In the team's organisation. A telling name, such as shop-semantic.",
-  "hub.github.pages": "Make its page private: Settings → Pages, source GitHub Actions, visibility Private.",
-  "hub.github.pagesNote": "A private page needs GitHub Enterprise Cloud; without it, publish no page of a public repository.",
+  // night-review:start j18
+  "hub.github.pages": "If you publish the pages of the report, make them private: Settings → Pages, source GitHub Actions, visibility Private.",
+  // night-review:end
+  // night-review:start j18
+  "hub.github.pagesNote": "Without GitHub Enterprise Cloud, the page of a private repository is public on the internet too.",
+  // night-review:end
   "hub.github.url": "Copy its SSH URL: Code → SSH, such as git@github.com:team/shop-semantic.git.",
   "hub.github.urlNote": "Your machine must be able to push to it with your SSH key.",
   "hub.url.label": "The repository's URL",
@@ -239,7 +267,9 @@ export const reportPages = {
   "hub.saved.warning": "Publish sends the reports of the services out of your machine: scenario names, routes, observed payloads. Check that the repository is private.",
   "hub.saved.later": "Later",
   "hub.publish": "Publish now",
-  "hub.publishing": "Copying the repository, adding this machine's results, updating the pages, pushing: a few seconds.",
+  // night-review:start j18
+  "hub.publishing": "Copying the repository, adding this machine's results, pushing: a few seconds.",
+  // night-review:end
   "hub.publishing.title": "Publishing",
   "hub.publishing.failed": "Publishing failed",
   "hub.guide.open": "Wire the CI",
@@ -266,7 +296,9 @@ export const reportPages = {
   "hub.guide.wait.say": "Commit .gitlab-ci.yml and push: the pipeline runs the tests, publishes the results to {results}, then has its pages rebuilt.",
   "hub.guide.wait.waiting": "Waiting for the first result the CI publishes…",
   "hub.guide.wait.arrived": "The CI published: new results are on the repository.",
-  "hub.guide.diagram.title": "The results' way, from your tests to the pages: each number is a step of the guide.",
+  // night-review:start j18
+  "hub.guide.diagram.title": "The results' way, from your tests to their repository: each number is a step of the guide.",
+  // night-review:end
   "hub.guide.diagram.tests": "Test jobs",
   "hub.guide.diagram.artifacts": "reports/ kept as an artifact",
   "hub.guide.diagram.pages": "Job pages: the pages online",
@@ -288,7 +320,9 @@ export const reportPages = {
   "hub.guide.trouble.then.retry": "Then run the failed job again in GitLab, with its ↻ (Retry) button: it reads the settings again.",
   "hub.guide.trouble.then.push": "Then commit and push: retried, the job would run the old commit again; a new pipeline takes the fixed file.",
   "hub.guide.pipeline.publishes": "{file} publishes the results.",
-  "hub.guide.pipeline.outdated": "{file} holds the jobs of an earlier version of the guide, which can no longer work: replace them with these.",
+  // night-review:start j18
+  "hub.guide.pipeline.outdated": "{file} holds the jobs of an earlier version of the guide, or of another choice for the pages. Replace them with these:",
+  // night-review:end
   "hub.guide.pipeline.update": "Update {file}",
   "hub.guide.allowlist.title": "The results repository lets the project in",
   "hub.guide.allowlist.why": "The project's job pushes into {results} with its own job token. GitLab refuses it until {results} has added the project to its allowlist.",
@@ -332,6 +366,25 @@ export const reportPages = {
   "hub.guide.github.wait.say": "Commit {file} and push it to the default branch: GitHub starts a workflow_run from that branch only. At the end of the next run of your tests, the workflow publishes the results to {results}, and the pages workflow of {results} rebuilds its page.",
   "hub.done.title": "Published",
   "hub.done.pushed": { one: "{count} project published in {url}, with its pages: the repository's pipeline puts them online.", other: "{count} projects published in {url}, with their pages: the repository's pipeline puts them online." },
+  // night-review:start j18
+  "hub.pages.question": "What should the repository hold?",
+  "hub.pages.without": "The results alone",
+  "hub.pages.withoutSay": "Your colleagues fetch them and read the report on their own machine.",
+  "hub.pages.with": "The results and the pages of the report",
+  "hub.pages.warning": "The pages show the whole report, with scenario names, routes, requests, responses and their data. GitLab Pages and GitHub Pages can be open to anyone on the internet, even for a private repository. Check who can read them in the repository's settings.",
+  "hub.pages.undecided": "The pages of the report were not published. To publish them too, click Change next to the repository's address.",
+  "hub.pages.declined": "The pages of the report were not published. This choice is kept in the repository, for every machine and the CI.",
+  "hub.pages.unserved": "The pages are in the public/ folder of the repository, but the library added no job to put them online, since the repository has its own pipeline or is neither on GitLab nor on GitHub.",
+  "hub.guide.push.userAlone": "The push uses the permissions of whoever started the project's pipeline. They must be at least Developer on {results}, and able to push to its default branch, protected by default. If not, prefer the token below.",
+  "hub.pages.left": "The pages published before stay online, and this publication did not update them. To take them offline, unpublish them on the host (Deploy → Pages on GitLab, Settings → Pages on GitHub), then delete the public/ folder and the pipeline of the pages from the repository.",
+  "hub.guide.introAlone": "Each code repository's pipeline will run the tests, then publish the results to {results}. The page reads your files again each time you come back to it.",
+  "hub.guide.pipeline.whyAlone": "Your pipeline must keep each suite's reports as an artifact. A job added at its end publishes them to {results} once the tests ran, red ones too.",
+  "hub.guide.pipeline.addAlone": "The job to add at the end of {file}. It receives the artifacts of the earlier jobs and publishes them.",
+  "hub.guide.wait.sayAlone": "Commit .gitlab-ci.yml and push. The pipeline runs the tests, then publishes the results to {results}.",
+  "hub.guide.github.wait.sayAlone": "Commit {file} and push it to the default branch, since GitHub starts a workflow_run from that branch only. At the end of the next run of your tests, the workflow publishes the results to {results}.",
+  "hub.guide.diagram.received": "Results received",
+  "hub.done.pushedAlone": { one: "{count} project published in {url}.", other: "{count} projects published in {url}." },
+  // night-review:end
   "hub.done.unchanged": "Nothing new to publish: {url} already holds it all.",
   "hub.fetching": "Copying the repository and adding its results to this machine: a few seconds.",
   "hub.fetching.title": "Fetching",
@@ -371,7 +424,9 @@ export const reportPages = {
   "applicationBox.failed": "failed at the last run",
   "applicationBox.open": "open in the report of {service} ↗",
   "applicationBox.frame": "The Box of the chosen scenario, from the report of its service",
-  "applicationBox.note": "A band of another service tells what its own scenarios test when it receives the event, not what happened in this one: each service is tested on its own, the chain joins two tests.",
+  // night-review:start message-rename
+  "applicationBox.note": "A band of another service tells what its own scenarios test when it receives the message, not what happened in this one: each service is tested on its own, the chain joins two tests.",
+  // night-review:end
   "applicationBox.key": "Reactions covered by each service's own tests — independent runs.",
   "applicationBox.published": "Published by {service}, at its run",
   "applicationBox.received": "Received by {service}, in its tests",
@@ -400,6 +455,10 @@ export const reportPages = {
   "arrange.refused": "Nothing was written — {project}: {reason}",
   "arrange.failed": "The server did not answer: nothing was written.",
   "splash.glance.none": "No run has been made on this test suite yet.",
+  // night-review:start j9
+  "splash.glance.newer": "A more recent version of semantic-cucumber wrote the last run kept here. Update semantic-cucumber in this project to see it.",
+  "splash.glance.unread": "The last run kept here cannot be read. Run the scenarios again.",
+  // night-review:end
   "report.partialRun.title": { one: "Partial run · {played} scenario of {total} · {date}", other: "Partial run · {played} scenarios of {total} · {date}" },
   "report.partialRun.note": "The coverage figures of this run stand for the whole suite, while the run played only part of it. They are therefore lower than those of a complete run.",
   "report.partialRun.noteOfAPart": "The coverage figures of this run are computed on the use cases played, with all the cases they expect.",
@@ -539,6 +598,9 @@ export const reportPages = {
   "splash.finished": "Execution finished",
   "splash.failed": "Execution failed",
   "splash.unreachable": "The server did not answer: the run did not start.",
+  // night-review:start j17
+  "splash.refused": "The server refused to start the run. Open this page again with semantic-cucumber report.",
+  // night-review:end
   "splash.seeReport": "See the report",
   "splash.relaunch": "Run again",
   "splash.stop": "Stop the run",

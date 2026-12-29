@@ -7,6 +7,7 @@ import { ProjectStore } from '../../../src/workspace/history/project-store';
 import { ProjectRegistry } from '../../../src/workspace/registry/project-registry';
 import { registryFile } from '../../../src/configuration/user/registry-location';
 import { shownRunsOf } from '../../../src/workspace/history/run-repository';
+import { ciStoreOf } from '../../../src/workspace/history/ci-environment';
 
 // A project of two scenarios, written in the repository for each test, played by the project's own command or by a
 // run of the library, with a home of its own: what a run keeps in the history is read there.
@@ -30,9 +31,17 @@ export function scenarioFeature(title: string): string {
   return `Feature: ${title}\n\n  Scenario: ${title} is played\n    Given nothing happens\n`;
 }
 
+export function homeFolder(): string {
+  return home;
+}
+
 function environment(): NodeJS.ProcessEnv {
+  return environmentOf(home);
+}
+
+export function environmentOf(machineHome: string): NodeJS.ProcessEnv {
   const { CI: _ci, SEMANTIC_CUCUMBER_NO_REGISTRY: _noRegistry, ...inherited } = process.env;
-  return { ...inherited, HOME: home, USERPROFILE: home, LOCALAPPDATA: path.join(home, 'AppData', 'Local'), XDG_STATE_HOME: path.join(home, 'state') };
+  return { ...inherited, HOME: machineHome, USERPROFILE: machineHome, LOCALAPPDATA: path.join(machineHome, 'AppData', 'Local'), XDG_STATE_HOME: path.join(machineHome, 'state') };
 }
 
 /** The project's own command, as a team's script or CI calls Cucumber with the library's formatter. */
@@ -57,7 +66,11 @@ export function runProjectCommand(...argumentsOfCucumber: string[]): ReturnType<
 }
 
 export function machineStore(): ProjectStore {
-  return new ProjectStore(path.join(path.dirname(registryFile({ platform: process.platform, env: environment(), home })), 'store'));
+  return storeOfMachine(home);
+}
+
+export function storeOfMachine(machineHome: string): ProjectStore {
+  return new ProjectStore(path.join(path.dirname(registryFile({ platform: process.platform, env: environmentOf(machineHome), home: machineHome })), 'store'));
 }
 
 export function historyPoints(): number {
@@ -67,6 +80,22 @@ export function historyPoints(): number {
 
 export function libraryRun(...options: string[]): ReturnType<typeof spawnSync> {
   return spawnSync(process.execPath, [SEMANTIC_CUCUMBER, 'run', '--no-serve', ...options], { cwd: project, env: environment(), encoding: 'utf8' });
+}
+
+export function libraryCommandIn(folder: string, environmentOfMachine: NodeJS.ProcessEnv, ...argumentsOfTheCommand: string[]): ReturnType<typeof spawnSync> {
+  return spawnSync(process.execPath, [SEMANTIC_CUCUMBER, ...argumentsOfTheCommand], { cwd: folder, env: environmentOfMachine, encoding: 'utf8' });
+}
+
+export function libraryRunUnderCi(...options: string[]): ReturnType<typeof spawnSync> {
+  return spawnSync(process.execPath, [SEMANTIC_CUCUMBER, 'run', '--no-serve', ...options], { cwd: project, env: { ...environment(), CI: '1' }, encoding: 'utf8' });
+}
+
+export function storeLeftForCollect(): boolean {
+  return fs.existsSync(ciStoreOf(path.join(project, 'reports')));
+}
+
+export function suiteModelText(): string {
+  return fs.readFileSync(path.join(project, 'reports', `${PROJECT_NAME}.model.json`), 'utf8');
 }
 
 export function lastRunOfTheProject(): string | undefined {
@@ -90,7 +119,7 @@ export function runsOfTheLastRunFile(): readonly Record<string, unknown>[] {
 
 /** What the last run file written says its run played of the suite, each scenario's word once. */
 export function suitePlayedByTheLastRun(): unknown[] {
-  return [...new Set(runsOfTheLastRunFile().map((run) => run['suitePlayed']))];
+  return [...new Set(runsOfTheLastRunFile().map((run) => (run['played'] as { suite?: unknown } | undefined)?.suite))];
 }
 
 /** A project whose own configuration always leaves some scenarios out: its run without arguments is its whole suite. */
@@ -114,10 +143,14 @@ export function runsShownFromTheFiles(): {
   };
 }
 
+/** A folder for a project the user keeps: inside the repository, not a temporary folder, which the registry would leave out. */
+export function keptProjectFolder(): string {
+  return fs.mkdtempSync(path.join(__dirname, '.probe-'));
+}
+
 export function createProject(): void {
   home = fs.mkdtempSync(path.join(os.tmpdir(), 'history-home-'));
-  // Inside the repository, not a temporary folder: a project the user keeps, which the registry takes in.
-  project = fs.mkdtempSync(path.join(__dirname, '.probe-'));
+  project = keptProjectFolder();
   write('package.json', JSON.stringify({ name: PROJECT_NAME, private: true }));
   write('features/first.feature', scenarioFeature('First'));
   write('features/second.feature', scenarioFeature('Second'));

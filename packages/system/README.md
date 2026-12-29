@@ -3,9 +3,11 @@
 The systems side of [semantic-cucumber](https://www.npmjs.com/package/@semantic-cucumber/cucumber): what an
 act leaves behind, measured.
 
+<!-- night-review:start message-rename -->
 This package describes the infrastructure a suite tests against (`back()`, its databases, message buses,
-caches and external APIs) and the **views** a suite declares on it — a table of orders, a topic of events,
+caches and external APIs) and the **views** a suite declares on it — a table of orders, a topic of messages,
 an external API's endpoint — each measured before and after every act.
+<!-- night-review:end -->
 
 It is imported only by the declarations of a suite (`semantics/`, `init.ts`), never by a step file: step
 files import `@semantic-cucumber/cucumber`, which re-exports what they need.

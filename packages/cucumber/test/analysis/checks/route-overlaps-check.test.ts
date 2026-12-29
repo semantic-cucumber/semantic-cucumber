@@ -13,7 +13,7 @@ const system = (backend: string, name: string, match: string) => `import { Opera
 
 const getToken = Operation.query({ description: 'Get a token', match: ${match} });
 
-export const ${backend} = Systems.ExternalAPI.create({ backend: '${backend}', name: '${name}', operations: { getToken } });
+export const ${backend} = Systems.ExternalApi.create({ backend: '${backend}', name: '${name}', operations: { getToken } });
 `;
 
 function project(systems: Record<string, string>): void {
@@ -46,8 +46,8 @@ describe('the routes check reads two external APIs share', () => {
 
   it('finds nothing when each operation names the body that tells it apart', () => {
     project({
-      'semantics/systems/catalog.ts': system('catalog', 'products', "{ method: 'POST', path: '/graphql', body: { contains: [{ operationName: 'Products' }] } }"),
-      'semantics/systems/payments.ts': system('payments', 'refunds', "{ method: 'POST', path: '/graphql', body: { contains: [{ operationName: 'Refund' }] } }"),
+      'semantics/systems/catalog.ts': system('catalog', 'products', "{ method: 'POST', path: '/graphql', body: { matches: [{ operationName: 'Products' }] } }"),
+      'semantics/systems/payments.ts': system('payments', 'refunds', "{ method: 'POST', path: '/graphql', body: { matches: [{ operationName: 'Refund' }] } }"),
     });
 
     expect(check({ root }).routeOverlaps).toEqual([]);
@@ -72,7 +72,7 @@ describe('the routes check reads two external APIs share', () => {
 
   it('accepts the prefix of an external API declared with no operation yet', () => {
     project({
-      'semantics/systems/catalog.ts': "import { Systems } from '@semantic-cucumber/system';\n\nexport const catalog = Systems.ExternalAPI.create({\n  name: 'catalog',\n  operations: {},\n});\n",
+      'semantics/systems/catalog.ts': "import { Systems } from '@semantic-cucumber/system';\n\nexport const catalog = Systems.ExternalApi.create({\n  name: 'catalog',\n  operations: {},\n});\n",
     });
 
     expect(check({ root, mountPoints: { catalog: '/api/catalog' } }).unknownMountBackends).toEqual({ unknown: [], declared: ['catalog'] });

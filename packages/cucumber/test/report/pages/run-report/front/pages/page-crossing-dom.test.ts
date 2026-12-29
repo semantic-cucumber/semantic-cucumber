@@ -50,7 +50,7 @@ describe('the use cases crossing a page, drawn', () => {
     ]);
   });
 
-  it('lists under their count the actions seen only disabled, and what the screen showed outside every scope with how to have it counted', () => {
+  it('lists under their count the undeclared actions always disabled, the undeclared in bold and why the report cannot track them on hover, and what the screen showed outside every scope with how to have it counted', () => {
     const body = drawn([], {
       seenOnlyDisabled: [{ role: 'button', name: 'Download the archive' }],
       outsideScopes: [
@@ -60,7 +60,13 @@ describe('the use cases crossing a page, drawn', () => {
     });
     const [, , disabled, outside] = Array.from(body.querySelectorAll('details.fp-lead')) as HTMLDetailsElement[];
 
-    expect([clean(disabled!.querySelector('summary')?.textContent), Array.from(disabled!.querySelectorAll('li')).map((line) => clean(line.textContent))]).toEqual(['1 action never seen enabled during the tests', ['button Download the archive']]);
+    const summary = disabled!.querySelector('summary')!;
+    expect([clean(summary.textContent), summary.querySelector('strong')?.textContent, summary.title.split('.')[0], Array.from(disabled!.querySelectorAll('li')).map((line) => clean(line.textContent))]).toEqual([
+      "1 undeclared action, always disabled during the tests (outside the report's tracking)",
+      'undeclared',
+      'These actions are declared in no page',
+      ['button Download the archive'],
+    ]);
     expect([clean(outside!.querySelector('summary')?.textContent), Array.from(outside!.querySelectorAll('li')).map((line) => clean(line.textContent))]).toEqual(['2 elements seen outside every scope', ['button Accept cookies', 'button Save declared']]);
     expect(clean(outside!.querySelector('.fp-lead-note')?.textContent)).toContain('declare in the page or the layout the dialog or the menu that holds them, or widen the scope');
   });

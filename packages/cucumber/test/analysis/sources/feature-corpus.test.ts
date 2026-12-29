@@ -151,6 +151,29 @@ Fonctionnalité: Commandes
     ]);
   });
 
+  it('says the Rule a scenario is written under and the Examples row it plays, and nothing of either elsewhere', () => {
+    const steps = readFeatureSource(`Feature: Orders
+
+  Scenario: Outside any rule
+    Given an order
+
+  Rule: A paid order is kept
+    Scenario Outline: Paid by <means>
+      Given an order paid by <means>
+
+      Examples:
+        | means |
+        | card  |
+        | cash  |
+`);
+
+    expect(steps.map(({ scenario, rule, exampleLine }) => ({ scenario, rule, exampleLine }))).toEqual([
+      { scenario: 'Outside any rule', rule: undefined, exampleLine: undefined },
+      { scenario: 'Paid by card', rule: 'A paid order is kept', exampleLine: 12 },
+      { scenario: 'Paid by cash', rule: 'A paid order is kept', exampleLine: 13 },
+    ]);
+  });
+
   // The run executes scenarios under a Rule: not descending into it made an all-Rule corpus look nearly empty.
   it('descends into the scenarios of a Rule', () => {
     const steps = readFeatureSource(`Feature: Notifications

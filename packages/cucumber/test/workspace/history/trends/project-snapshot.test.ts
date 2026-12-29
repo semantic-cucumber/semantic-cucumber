@@ -5,20 +5,20 @@ import { frozenModel } from '../history-fixtures';
 const moment = {
   at: new Date('2026-10-06T10:00:00Z'),
   revision: { commit: 'abc123', branch: 'main', dirty: false },
-  stack: '',
-  source: { kind: 'local' as const, name: 'laptop' },
-  library: '0.1.0',
+  played: { stack: '' },
+  measuredBy: { kind: 'local' as const, id: 'laptop' },
+  libraryVersion: '0.1.0',
 };
 
 describe('the snapshot of a run', () => {
   it('notes the version of the library that judged it, so a curve tells a rule changed from a run that did', () => {
-    expect(snapshotOf(frozenModel(), moment).library).toBe('0.1.0');
+    expect(snapshotOf(frozenModel(), moment).libraryVersion).toBe('0.1.0');
   });
 
   it('keeps what the home gauges say, and when and on what it was taken', () => {
     const taken = snapshotOf(frozenModel(), moment);
 
-    expect(taken).toMatchObject({ version: 1, at: '2026-10-06T10:00:00.000Z', revision: moment.revision, origin: 'run' });
+    expect(taken).toMatchObject({ format: 2, at: '2026-10-06T10:00:00.000Z', revision: moment.revision, origin: 'run' });
     expect(taken.measures).toEqual({ scenarios: 16, cases: { covered: 9, total: 18 }, routes: { covered: 3, total: 4 }, semanticPercent: 80 });
     expect(taken.run).toEqual({ passed: 15, failed: 1, total: 16, durationMs: 810 });
   });
@@ -40,7 +40,7 @@ describe('the snapshot of a run', () => {
   });
 
   it('keeps, for each action, the cases the score counts, so that a moved curve can tell why', () => {
-    expect(snapshotOf(frozenModel(), moment).actions).toEqual([{ name: 'Cancel an order', domain: 'ordering', expected: ['nominal', 'forbidden'], covered: ['nominal'] }]);
+    expect(snapshotOf(frozenModel(), moment).useCases).toEqual([{ name: 'Cancel an order', domain: 'ordering', expected: ['nominal', 'forbidden'], covered: ['nominal'] }]);
   });
 
   it('keeps the cases of each trigger of a use case apart, under the use case and the trigger', () => {
@@ -53,7 +53,7 @@ describe('the snapshot of a run', () => {
       ],
     };
 
-    expect(snapshotOf(frozenModel({ actions: [listOrders] }), moment).actions).toEqual([
+    expect(snapshotOf(frozenModel({ actions: [listOrders] }), moment).useCases).toEqual([
       { name: 'List the orders · v1', domain: 'orders', expected: ['nominal'], covered: ['nominal'] },
       { name: 'List the orders · v2', domain: 'orders', expected: ['nominal'], covered: [] },
     ]);

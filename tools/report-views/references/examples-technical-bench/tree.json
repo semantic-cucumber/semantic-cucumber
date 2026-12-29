@@ -2,21 +2,21 @@
  "closed": {
   "domains": [
    {
-    "count": 3,
+    "count": 4,
     "node": "d|bus",
     "open": false,
     "title": "Bus",
     "useCases": null
    },
    {
-    "count": 19,
+    "count": 23,
     "node": "d|http",
     "open": false,
     "title": "Http",
     "useCases": null
    },
    {
-    "count": 2,
+    "count": 4,
     "node": "d|push",
     "open": false,
     "title": "Push",
@@ -64,7 +64,7 @@
  "unfolded": {
   "domains": [
    {
-    "count": 3,
+    "count": 4,
     "node": "d|bus",
     "open": true,
     "title": "Bus",
@@ -80,6 +80,26 @@
         "current": false,
         "key": "bus/an-avro-event-keeps-its-order.feature:8|Two calibrations of one sensor are applied in their order, from one partition, under their key",
         "name": "Two calibrations of one sensor are applied in their order, from one partition, …",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Audit a sensor, asked for on the broker of the audits",
+      "node": "u|bus|Audit a sensor, asked for on the broker of the audits",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "bus/a-second-bus.feature:7|An audit asked for on the second bus reaches the service",
+        "name": "An audit asked for on the second bus reaches the service",
         "status": {
          "label": {
           "key": "status.passed"
@@ -123,7 +143,7 @@
     ]
    },
    {
-    "count": 19,
+    "count": 23,
     "node": "d|http",
     "open": true,
     "title": "Http",
@@ -139,6 +159,26 @@
         "current": false,
         "key": "http/shared-route.feature:6|Each external API answers the token call sent under its own mount point",
         "name": "Each external API answers the token call sent under its own mount point",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
+      "label": "Ask for the latest export, answered by a redirect",
+      "node": "u|http|Ask for the latest export, answered by a redirect",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/responses.feature:25|A redirect is read as itself",
+        "name": "A redirect is read as itself",
         "status": {
          "label": {
           "key": "status.passed"
@@ -228,7 +268,7 @@
       "scenarios": [
        {
         "current": false,
-        "key": "http/responses.feature:16|A PDF is read as bytes, its binary line intact",
+        "key": "http/responses.feature:19|A PDF is read as bytes, its binary line intact",
         "name": "A PDF is read as bytes, its binary line intact",
         "status": {
          "label": {
@@ -248,7 +288,7 @@
       "scenarios": [
        {
         "current": false,
-        "key": "http/responses.feature:11|A CSV is read as text",
+        "key": "http/responses.feature:14|A CSV is read as text",
         "name": "A CSV is read as text",
         "status": {
          "label": {
@@ -432,6 +472,57 @@
      {
       "apart": false,
       "count": 1,
+      "label": "Renew the token of the catalog",
+      "node": "u|http|Renew the token of the catalog",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/after-write-mounted.feature:6|The catalog hands another token once one is revoked, under its mount point",
+        "name": "The catalog hands another token once one is revoked, under its mount point",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 2,
+      "label": "Replace a notice of the catalog",
+      "node": "u|http|Replace a notice of the catalog",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "http/replaced-notice.feature:10|The first notice is posted with nothing to withdraw",
+        "name": "The first notice is posted with nothing to withdraw",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "http/replaced-notice.feature:15|A notice replaces the previous one",
+        "name": "A notice replaces the previous one",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": false,
+      "count": 1,
       "label": "Upload a file as multipart",
       "node": "u|http|Upload a file as multipart",
       "open": true,
@@ -452,21 +543,21 @@
     ]
    },
    {
-    "count": 2,
+    "count": 4,
     "node": "d|push",
     "open": true,
     "title": "Push",
     "useCases": [
      {
       "apart": false,
-      "count": 1,
+      "count": 3,
       "label": "Raise an alert, pushed on the live channel",
       "node": "u|push|Raise an alert, pushed on the live channel",
       "open": true,
       "scenarios": [
        {
         "current": false,
-        "key": "push/live-channel.feature:10|A pushed alert is read from the channel",
+        "key": "push/live-channel.feature:13|A pushed alert is read from the channel",
         "name": "A pushed alert is read from the channel",
         "status": {
          "label": {
@@ -474,6 +565,18 @@
          },
          "status": "passed"
         }
+       },
+       {
+        "current": false,
+        "key": "push/live-channel.feature:27|A scenario that does not read a refused channel still passes",
+        "name": "A scenario that does not read a refused channel still passes",
+        "status": null
+       },
+       {
+        "current": false,
+        "key": "push/live-channel.feature:32|A check on a refused channel fails, never read as a silence",
+        "name": "A check on a refused channel fails, never read as a silence",
+        "status": null
        }
       ]
      },
@@ -488,7 +591,7 @@
       "scenarios": [
        {
         "current": false,
-        "key": "push/live-channel.feature:17|A channel the service ends is never read as a silence",
+        "key": "push/live-channel.feature:20|A channel the service ends is never read as a silence",
         "name": "A channel the service ends is never read as a silence",
         "status": null
        }

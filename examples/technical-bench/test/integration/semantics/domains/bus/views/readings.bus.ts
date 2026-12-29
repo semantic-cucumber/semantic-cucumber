@@ -41,4 +41,4 @@ class ReadingEvents extends Systems.MessageBus.with({
   );
 }
 
-export const readingEvents = new ReadingEvents();
+export const readingEvents = ReadingEvents.create();

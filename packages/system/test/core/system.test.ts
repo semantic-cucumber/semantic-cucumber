@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { BUILT_BY_SEMANTIC_CUCUMBER } from '../../src/core/built-by-library';
 import { during, systemKey, type Observable } from '../../src/core/system';
 
 function counter(): Observable<number, number> & { add(n: number): void } {
   let value = 0;
   return {
+    [BUILT_BY_SEMANTIC_CUCUMBER]: true,
     name: 'compteur',
     form: 'journal' as const,
     add: (n: number) => {

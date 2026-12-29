@@ -6,13 +6,15 @@ import { declaredSystemKey } from './system-identity';
 /** A system a step can name, and where an editor leads from its name. */
 export interface SystemSite {
   readonly variable: string;
-  /** The `Systems.<Kind>` it is built from: `SqlDatabase`, `ExternalAPI`… */
+  /** The `Systems.<Kind>` it is built from: `SqlDatabase`, `ExternalApi`… */
   readonly kind: string;
   readonly canonicalName?: string;
   /** The tables, collections and keys it declares: `tables.orders`. */
   readonly parts?: readonly string[];
   /** Those of its tables and collections known to be declared without a key: their rows are created or removed only. */
   readonly keylessParts?: readonly string[];
+  /** Those of its tables and collections declared with a `where`: nothing is inserted through them. */
+  readonly slicedParts?: readonly string[];
   /** The operations of an external API. */
   readonly operations?: readonly string[];
   /** The family an observable written by hand says it belongs to (lib 105): `message`. */
@@ -27,6 +29,7 @@ interface DeclaredOptions {
   readonly canonicalName?: string;
   readonly parts?: readonly string[];
   readonly keylessParts?: readonly string[];
+  readonly slicedParts?: readonly string[];
   readonly operations?: readonly string[];
 }
 
@@ -89,6 +92,7 @@ export function resolveSystemSites(declarations: readonly SystemDeclarations[]):
       const canonicalName = instance.canonicalName ?? resolved.canonicalName;
       const parts = instance.parts ?? resolved.parts;
       const keylessParts = instance.parts === undefined ? resolved.keylessParts : instance.keylessParts;
+      const slicedParts = instance.parts === undefined ? resolved.slicedParts : instance.slicedParts;
       const operations = instance.operations ?? resolved.operations;
       const family = 'family' in resolved ? resolved.family : undefined;
       return [
@@ -98,6 +102,7 @@ export function resolveSystemSites(declarations: readonly SystemDeclarations[]):
           ...(canonicalName === undefined ? {} : { canonicalName }),
           ...(parts === undefined ? {} : { parts }),
           ...(keylessParts === undefined ? {} : { keylessParts }),
+          ...(slicedParts === undefined ? {} : { slicedParts }),
           ...(operations === undefined ? {} : { operations }),
           ...(family === undefined ? {} : { family }),
           file: instance.file,
@@ -120,11 +125,12 @@ function climb(classes: ReadonlyMap<string, SystemClass>, className: string | un
   return undefined;
 }
 
-function inheritedFrom({ canonicalName, parts, keylessParts, operations, family }: SystemClass): Inherited {
+function inheritedFrom({ canonicalName, parts, keylessParts, slicedParts, operations, family }: SystemClass): Inherited {
   return {
     ...(canonicalName === undefined ? {} : { canonicalName }),
     ...(parts === undefined ? {} : { parts }),
     ...(keylessParts === undefined ? {} : { keylessParts }),
+    ...(slicedParts === undefined ? {} : { slicedParts }),
     ...(operations === undefined ? {} : { operations }),
     ...(family === undefined ? {} : { family }),
   };
@@ -149,35 +155,56 @@ function declaredOptionsAt(content: string, match: RegExpMatchArray): DeclaredOp
   const entries = objectEntries(options);
   const parts = PART_CONTAINERS.flatMap((container) => keysOf(entries.get(container)).map((key) => `${container}.${key}`));
   const keylessParts = ROW_CONTAINERS.flatMap((container) => keylessEntriesOf(entries.get(container)).map((key) => `${container}.${key}`));
+  const slicedParts = ROW_CONTAINERS.flatMap((container) => slicedEntriesOf(entries.get(container)).map((key) => `${container}.${key}`));
   const operations = keysOf(entries.get('operations'));
   return {
     ...(canonicalName === undefined ? {} : { canonicalName }),
     ...(parts.length === 0 ? {} : { parts }),
     ...(keylessParts.length === 0 ? {} : { keylessParts }),
+    ...(slicedParts.length === 0 ? {} : { slicedParts }),
     ...(operations.length === 0 ? {} : { operations }),
   };
 }
 
+/** The entries declared with a `where`, by a factory or written as a plain object. */
+function slicedEntriesOf(value: string | undefined): string[] {
+  return entryKeysWhere(value, declaredWithFilter);
+}
+
 /** The entries a `table(name)` or `collection(name)` declares without a key; one written another way may hold one. */
 function keylessEntriesOf(value: string | undefined): string[] {
+  return entryKeysWhere(value, declaredWithoutKey);
+}
+
+function entryKeysWhere(value: string | undefined, isKept: (declared: string) => boolean): string[] {
   if (value === undefined || !value.startsWith('{')) return [];
-  return [...objectEntries(value.slice(1, -1))].filter(([, declared]) => declaredWithoutKey(declared)).map(([key]) => key);
+  return [...objectEntries(value.slice(1, -1))].filter(([, declared]) => isKept(declared)).map(([key]) => key);
+}
+
+// Read among the options alone: a column may be named `where`.
+function declaredWithFilter(declared: string): boolean {
+  const options = declared.startsWith('{') ? declared : factoryArguments(declared)?.[1];
+  return options !== undefined && options.startsWith('{') && objectEntries(options.slice(1, -1)).has('where');
 }
 
 function declaredWithoutKey(declared: string): boolean {
-  const factory = FACTORY_CALL.exec(declared);
-  if (factory === null) return false;
-  const opening = afterTypeArguments(declared, factory[0].length);
-  const inside = declared[opening] === '(' ? callArguments(declared, opening) : undefined;
-  if (inside === undefined) return false;
-  const [name, options, ...rest] = splitTopLevel(inside);
+  const [name, options, ...rest] = factoryArguments(declared) ?? [];
   if (name === undefined || !STRING_LITERAL.test(name) || rest.length > 0) return false;
   if (options === undefined) return true;
   return options.startsWith('{') && !splitTopLevel(options.slice(1, -1)).some((entry) => KEY_ENTRY.test(entry) || MAY_HOLD_A_KEY.test(entry));
 }
 
+/** What a `table(…)` or `collection(…)` call is given, or nothing when this is no such call. */
+function factoryArguments(declared: string): string[] | undefined {
+  const factory = FACTORY_CALL.exec(declared);
+  if (factory === null) return undefined;
+  const opening = afterTypeArguments(declared, factory[0].length);
+  const inside = declared[opening] === '(' ? callArguments(declared, opening) : undefined;
+  return inside === undefined ? undefined : splitTopLevel(inside);
+}
+
 /** Where the call's parenthesis stands, past the type arguments `<Row>` it may carry. */
-function afterTypeArguments(text: string, from: number): number {
+export function afterTypeArguments(text: string, from: number): number {
   let index = from;
   while (text[index] === ' ') index += 1;
   if (text[index] !== '<') return index;

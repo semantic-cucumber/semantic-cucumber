@@ -1,4 +1,4 @@
-import { Instant } from '@semantic-cucumber/system';
+import { Instant } from './instant';
 import { scenarioTimeline } from './scenario-timeline';
 
 /**

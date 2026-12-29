@@ -30,7 +30,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/stock\",\"responseStatus\":\"200\",\"responseBodyText\":\"[\\n  {\\n    \\\"sku\\\": \\\"mug-blue\\\",\\n    \\\"available\\\": 5\\n  },\\n  {\\n    \\\"sku\\\": \\\"mug-red\\\",\\n    \\\"available\\\": 0,\\n    \\\"expectedBack\\\": \\\"2026-11-02\\\"\\n  }\\n]\"}"
+       ],
+       "system": "GET /stock"
+      }
+     ]
     },
     "inputs": [
      {
@@ -86,6 +97,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/stock\",\"responseStatus\":\"200\",\"responseBodyText\":\"[\\n  {\\n    \\\"sku\\\": \\\"mug-blue\\\",\\n    \\\"available\\\": 5\\n  },\\n  {\\n    \\\"sku\\\": \\\"mug-red\\\",\\n    \\\"available\\\": 0,\\n    \\\"expectedBack\\\": \\\"2026-11-02\\\"\\n  }\\n]\"}"
+      ],
+      "system": "GET /stock"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -407,7 +429,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/releases\",\"responseStatus\":\"403\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"The right \\\\\\\"reserve\\\\\\\" is required.\\\"\\n}\"}"
+       ],
+       "system": "POST /releases"
+      }
+     ]
     },
     "inputs": [
      {
@@ -450,7 +483,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:stock"
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock"
      }
     ],
     "returns": [],
@@ -471,6 +506,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/releases\",\"responseStatus\":\"403\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"The right \\\\\\\"reserve\\\\\\\" is required.\\\"\\n}\"}"
+      ],
+      "system": "POST /releases"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -521,6 +567,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
       "kind": "absence",
       "label": "the stock is untouched",
       "system": "db:stock"
@@ -709,7 +759,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/releases\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-3\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"An internal service token is required.\\\"\\n}\"}"
+       ],
+       "system": "POST /releases"
+      }
+     ]
     },
     "inputs": [
      {
@@ -752,7 +813,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:stock"
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock"
      }
     ],
     "returns": [],
@@ -773,6 +836,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/releases\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-3\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"An internal service token is required.\\\"\\n}\"}"
+      ],
+      "system": "POST /releases"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -823,6 +897,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
       "kind": "absence",
       "label": "the stock is untouched",
       "system": "db:stock"
@@ -1071,7 +1149,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/releases\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-4\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":0}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"quantity must be a positive integer.\\\"\\n}\"}"
+       ],
+       "system": "POST /releases"
+      }
+     ]
     },
     "inputs": [
      {
@@ -1114,7 +1203,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:stock"
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock"
      }
     ],
     "returns": [],
@@ -1135,6 +1226,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/releases\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-4\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":0}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"quantity must be a positive integer.\\\"\\n}\"}"
+      ],
+      "system": "POST /releases"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -1185,6 +1287,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
       "kind": "absence",
       "label": "the stock is untouched",
       "system": "db:stock"
@@ -1403,7 +1509,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/releases\",\"responseStatus\":\"204\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\"}"
+       ],
+       "system": "POST /releases"
+      }
+     ]
     },
     "inputs": [
      {
@@ -1474,7 +1591,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "bus:inventory"
+      "sub": null,
+      "system": "bus:inventory",
+      "title": "inventory"
      }
     ],
     "returns": [],
@@ -1495,6 +1614,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/releases\",\"responseStatus\":\"204\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\"}"
+      ],
+      "system": "POST /releases"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -1572,6 +1702,10 @@
      {
       "check": "verified",
       "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "inventory"
+      },
       "kind": "absence",
       "label": "inventory announces nothing",
       "system": "bus:inventory"
@@ -1832,7 +1966,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/reservations\",\"responseStatus\":\"403\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-5\\\",\\\"customer\\\":\\\"alice@demo-shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"The right \\\\\\\"reserve\\\\\\\" is required.\\\"\\n}\"}"
+       ],
+       "system": "POST /reservations"
+      }
+     ]
     },
     "inputs": [
      {
@@ -1875,7 +2020,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "bus:inventory"
+      "sub": null,
+      "system": "bus:inventory",
+      "title": "inventory"
      },
      {
       "check": "verified",
@@ -1885,7 +2032,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:stock"
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock"
      }
     ],
     "returns": [],
@@ -1906,6 +2055,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/reservations\",\"responseStatus\":\"403\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-5\\\",\\\"customer\\\":\\\"alice@demo-shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"The right \\\\\\\"reserve\\\\\\\" is required.\\\"\\n}\"}"
+      ],
+      "system": "POST /reservations"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -1956,6 +2116,10 @@
      {
       "check": "verified",
       "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "inventory"
+      },
       "kind": "absence",
       "label": "inventory announces nothing",
       "system": "bus:inventory"
@@ -1963,6 +2127,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
       "kind": "absence",
       "label": "the stock is untouched",
       "system": "db:stock"
@@ -2181,7 +2349,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/reservations\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-4\\\",\\\"customer\\\":\\\"alice@demo-shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"An internal service token is required.\\\"\\n}\"}"
+       ],
+       "system": "POST /reservations"
+      }
+     ]
     },
     "inputs": [
      {
@@ -2224,7 +2403,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "bus:inventory"
+      "sub": null,
+      "system": "bus:inventory",
+      "title": "inventory"
      },
      {
       "check": "verified",
@@ -2234,7 +2415,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:stock"
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock"
      }
     ],
     "returns": [],
@@ -2255,6 +2438,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/reservations\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-4\\\",\\\"customer\\\":\\\"alice@demo-shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"An internal service token is required.\\\"\\n}\"}"
+      ],
+      "system": "POST /reservations"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -2305,6 +2499,10 @@
      {
       "check": "verified",
       "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "inventory"
+      },
       "kind": "absence",
       "label": "inventory announces nothing",
       "system": "bus:inventory"
@@ -2312,6 +2510,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
       "kind": "absence",
       "label": "the stock is untouched",
       "system": "db:stock"
@@ -2588,13 +2790,20 @@
       {
        "code": "200",
        "tone": "ok"
-      },
-      {
-       "code": "RESERVED",
-       "tone": "neutral"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/reservations\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"customer\\\":\\\"alice@demo-shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"responseBodyText\":\"{\\n  \\\"outcome\\\": \\\"RESERVED\\\"\\n}\"}"
+       ],
+       "system": "POST /reservations"
+      }
+     ]
     },
     "inputs": [
      {
@@ -2705,6 +2914,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/reservations\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"customer\\\":\\\"alice@demo-shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"responseBodyText\":\"{\\n  \\\"outcome\\\": \\\"RESERVED\\\"\\n}\"}"
+      ],
+      "system": "POST /reservations"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -2749,10 +2969,6 @@
      {
       "code": "200",
       "tone": "ok"
-     },
-     {
-      "code": "RESERVED",
-      "tone": "neutral"
      }
     ],
     "outputs": [
@@ -2764,7 +2980,7 @@
       },
       "kind": "tile",
       "label": {
-       "systemLabel": "Event"
+       "systemLabel": "Message bus"
       },
       "payloads": [
        {
@@ -3105,13 +3321,20 @@
       {
        "code": "200",
        "tone": "ok"
-      },
-      {
-       "code": "SHORTAGE",
-       "tone": "neutral"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/reservations\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\",\\\"customer\\\":\\\"bob@demo-shop.test\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"quantity\\\":3}\",\"responseBodyText\":\"{\\n  \\\"outcome\\\": \\\"SHORTAGE\\\"\\n}\"}"
+       ],
+       "system": "POST /reservations"
+      }
+     ]
     },
     "inputs": [
      {
@@ -3183,7 +3406,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:stock"
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock"
      }
     ],
     "returns": [],
@@ -3204,6 +3429,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/reservations\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\",\\\"customer\\\":\\\"bob@demo-shop.test\\\",\\\"sku\\\":\\\"mug-red\\\",\\\"quantity\\\":3}\",\"responseBodyText\":\"{\\n  \\\"outcome\\\": \\\"SHORTAGE\\\"\\n}\"}"
+      ],
+      "system": "POST /reservations"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -3248,10 +3484,6 @@
      {
       "code": "200",
       "tone": "ok"
-     },
-     {
-      "code": "SHORTAGE",
-      "tone": "neutral"
      }
     ],
     "outputs": [
@@ -3263,7 +3495,7 @@
       },
       "kind": "tile",
       "label": {
-       "systemLabel": "Event"
+       "systemLabel": "Message bus"
       },
       "payloads": [
        {
@@ -3284,6 +3516,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
       "kind": "absence",
       "label": "the stock is untouched",
       "system": "db:stock"
@@ -3574,7 +3810,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/reservations\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-3\\\",\\\"customer\\\":\\\"alice@demo-shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":0}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"quantity must be a positive integer.\\\"\\n}\"}"
+       ],
+       "system": "POST /reservations"
+      }
+     ]
     },
     "inputs": [
      {
@@ -3617,7 +3864,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "bus:inventory"
+      "sub": null,
+      "system": "bus:inventory",
+      "title": "inventory"
      },
      {
       "check": "verified",
@@ -3627,7 +3876,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:stock"
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock"
      }
     ],
     "returns": [],
@@ -3648,6 +3899,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/reservations\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-3\\\",\\\"customer\\\":\\\"alice@demo-shop.test\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":0}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"quantity must be a positive integer.\\\"\\n}\"}"
+      ],
+      "system": "POST /reservations"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -3698,6 +3960,10 @@
      {
       "check": "verified",
       "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "inventory"
+      },
       "kind": "absence",
       "label": "inventory announces nothing",
       "system": "bus:inventory"
@@ -3705,6 +3971,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
       "kind": "absence",
       "label": "the stock is untouched",
       "system": "db:stock"
@@ -3953,7 +4223,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/restocks\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":3}\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-blue\\\",\\n  \\\"available\\\": 5\\n}\"}"
+       ],
+       "system": "POST /restocks"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4024,7 +4305,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "bus:inventory"
+      "sub": null,
+      "system": "bus:inventory",
+      "title": "inventory"
      }
     ],
     "returns": [],
@@ -4045,6 +4328,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/restocks\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":3}\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-blue\\\",\\n  \\\"available\\\": 5\\n}\"}"
+      ],
+      "system": "POST /restocks"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4122,6 +4416,10 @@
      {
       "check": "verified",
       "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "inventory"
+      },
       "kind": "absence",
       "label": "inventory announces nothing",
       "system": "bus:inventory"
@@ -4362,7 +4660,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/restocks\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-red\\\",\\\"expectedBack\\\":\\\"2026-11-02\\\"}\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-red\\\",\\n  \\\"available\\\": 0,\\n  \\\"expectedBack\\\": \\\"2026-11-02\\\"\\n}\"}"
+       ],
+       "system": "POST /restocks"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4433,7 +4742,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "bus:inventory"
+      "sub": null,
+      "system": "bus:inventory",
+      "title": "inventory"
      }
     ],
     "returns": [],
@@ -4454,6 +4765,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/restocks\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-red\\\",\\\"expectedBack\\\":\\\"2026-11-02\\\"}\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-red\\\",\\n  \\\"available\\\": 0,\\n  \\\"expectedBack\\\": \\\"2026-11-02\\\"\\n}\"}"
+      ],
+      "system": "POST /restocks"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4531,6 +4853,10 @@
      {
       "check": "verified",
       "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "inventory"
+      },
       "kind": "absence",
       "label": "inventory announces nothing",
       "system": "bus:inventory"
@@ -4771,7 +5097,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/restocks\",\"responseStatus\":\"403\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-red\\\",\\\"quantity\\\":5}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Only the warehouse restocks.\\\"\\n}\"}"
+       ],
+       "system": "POST /restocks"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4814,7 +5151,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:stock"
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock"
      }
     ],
     "returns": [],
@@ -4835,6 +5174,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/restocks\",\"responseStatus\":\"403\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-red\\\",\\\"quantity\\\":5}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Only the warehouse restocks.\\\"\\n}\"}"
+      ],
+      "system": "POST /restocks"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4885,6 +5235,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
       "kind": "absence",
       "label": "the stock is untouched",
       "system": "db:stock"
@@ -5129,7 +5483,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/restocks\",\"responseStatus\":\"404\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-none\\\",\\\"quantity\\\":5}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No product mug-none in stock.\\\"\\n}\"}"
+       ],
+       "system": "POST /restocks"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -5145,7 +5510,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:stock"
+      "sub": null,
+      "system": "db:stock",
+      "title": "stock"
      }
     ],
     "returns": [],
@@ -5166,6 +5533,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/restocks\",\"responseStatus\":\"404\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-none\\\",\\\"quantity\\\":5}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No product mug-none in stock.\\\"\\n}\"}"
+      ],
+      "system": "POST /restocks"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5188,6 +5566,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "stock"
+      },
       "kind": "absence",
       "label": "the stock is untouched",
       "system": "db:stock"
@@ -5356,7 +5738,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/restocks\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-red\\\",\\\"quantity\\\":5}\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-red\\\",\\n  \\\"available\\\": 5\\n}\"}"
+       ],
+       "system": "POST /restocks"
+      }
+     ]
     },
     "inputs": [
      {
@@ -5467,6 +5860,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/restocks\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-red\\\",\\\"quantity\\\":5}\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-red\\\",\\n  \\\"available\\\": 5\\n}\"}"
+      ],
+      "system": "POST /restocks"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5522,7 +5926,7 @@
       },
       "kind": "tile",
       "label": {
-       "systemLabel": "Event"
+       "systemLabel": "Message bus"
       },
       "payloads": [
        {

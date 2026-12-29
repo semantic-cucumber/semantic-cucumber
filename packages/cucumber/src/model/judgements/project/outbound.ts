@@ -29,8 +29,8 @@ export function buildOutbound(models: readonly ScenarioModel[], corpus: { readon
   for (const model of models) {
     if (model.writes.length === 0) continue;
 
-    if (model.actions.length === 1 && !playsSeveralActs(model, corpus)) {
-      const act = model.actions[0] as string;
+    const act = soleActOf(model, corpus);
+    if (act !== undefined) {
       const effectsOfAct = writesByAct.get(act) ?? new Map<string, OutboundEffect>();
       for (const effect of model.writes) effectsOfAct.set(keyOf(effect), effect);
       writesByAct.set(act, effectsOfAct);
@@ -50,6 +50,11 @@ export function buildOutbound(models: readonly ScenarioModel[], corpus: { readon
     .sort((a, b) => a.act.localeCompare(b.act));
 
   return { attributed, ambiguous };
+}
+
+/** The one act a scenario plays, the only one its effects can be attributed to: a wrong view is worse than a silent one. */
+export function soleActOf(model: Pick<ScenarioModel, 'actions'> & Parameters<typeof playsSeveralActs>[0], corpus: { readonly front: boolean }): string | undefined {
+  return model.actions.length === 1 && !playsSeveralActs(model, corpus) ? model.actions[0] : undefined;
 }
 
 const keyOf = (effect: OutboundEffect): string => `${effect.system}·${effect.label}`;

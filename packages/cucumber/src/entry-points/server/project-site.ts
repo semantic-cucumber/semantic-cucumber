@@ -1,11 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { check, type CheckResult } from '../../model/check';
-import { loadRunConfig, projectLocale } from '../../configuration/project/run-config';
+import { usableRunConfig, projectLocale } from '../../configuration/project/run-config';
+import { namesOf, shownNameOf } from '../../workspace/registry/identity/project-identity';
 import type { ProjectChoice } from '../../workspace/registry/applications/project-choices';
 import { httpRoutesInput } from '../cli/options';
-import { readRunAssets, readRunFile } from '../../model/facts/run/run-file';
-import { frozenFilesBeside, readFrozenModel, readFrozenRevision, readGlance, type FrozenFiles } from '../../model/judgements/project/project-glance';
+import { readRunAssets, readRunFile, readRunHeldSystems } from '../../model/facts/run/run-file';
+import { frozenFilesBeside, frozenRunDate, readFrozenModel, readFrozenRevision, lastRunIn, unreadModelOf, type FrozenFiles } from '../../model/judgements/project/project-glance';
 import { gitRunner } from '../../workspace/history/git-run';
 import { sourcesRevisionOf, sourcesUnchangedSince, suiteSourcesOf } from '../../workspace/history/sources-revision';
 import type { ProjectHistoryView } from '../../workspace/history/trends/project-history-view';
@@ -21,7 +22,8 @@ import type { ReportModel } from '../../model/judgements/project/model';
 import type { PartialRunBanner } from '../../report/pages/run-report/frame/partial-run-banner';
 import { RunRepository, type RunAddress, type ShownRuns } from '../../workspace/history/run-repository';
 import { analysedPlaces, sourcesChangedSince } from './runs/sources-changed';
-import { noBranchRunPage } from './message-page';
+import { messagePage, noBranchRunPage } from './message-page';
+import { unreadRunKey } from '../../report/pages/shared/glance/unread-run';
 import { branchRunGlimpsesOf } from '../../workspace/history/branches/branch-run-glimpses';
 import type { GroupingHint } from '../../model/judgements/application/application-exchanges';
 import type { HubPanel } from '../../report/pages/shared/hub/hub-offer';
@@ -74,8 +76,9 @@ export class ProjectSite {
     private readonly surroundings: SiteSurroundings,
   ) {}
 
-  analyse(): CheckResult {
-    return check({ root: this.launch.root, features: this.launch.features, steps: this.launch.steps });
+  analyse(runFile?: string): CheckResult {
+    const heldSystems = runFile === undefined ? undefined : readRunHeldSystems(runFile);
+    return check({ root: this.launch.root, features: this.launch.features, steps: this.launch.steps, heldSystems });
   }
 
   /** Associates an API tag with a domain in the project's configuration. */
@@ -128,18 +131,20 @@ export class ProjectSite {
   private chosenRun(address: RunAddress, runs: ShownRuns): string {
     const chosen = this.surroundings.runs?.().keptByAddressNames(address.track, address.stack);
     if (chosen === undefined) return this.noRunAt(address);
-    if (runs.complete?.at?.getTime() === chosen.files.at.getTime()) return this.page('execution');
+    if (runs.complete?.model === chosen.files.model) return this.page('execution');
     return this.reportOfModel(chosen.files, undefined, chosen.track);
   }
 
   private noRunAt(address: RunAddress): string {
     const locale = this.locale();
-    return noBranchRunPage(createTranslator(CATALOGS[locale], locale), this.launch.name, address);
+    return noBranchRunPage(createTranslator(CATALOGS[locale], locale), shownNameOf(this.launch), address);
   }
 
   private reportOfModel(files: FrozenFiles, partialRun: PartialRunBanner | undefined, branch: string | undefined): string {
-    const frozenAt = files.at ?? fs.statSync(files.model).mtime;
-    return renderFromModel(readFrozenModel(files) as ReportModel, {
+    const ranAt = files.at ?? frozenRunDate(files);
+    const unread = unreadModelOf(files);
+    if (unread !== undefined) return messagePage(createTranslator(CATALOGS[this.locale()], this.locale())(unreadRunKey(unread)));
+    return renderFromModel({ ...(readFrozenModel(files) as ReportModel), project: shownNameOf(this.launch) }, {
       locale: this.locale(),
       projects: this.surroundings.choices(),
       settings: this.surroundings.settings(),
@@ -149,7 +154,7 @@ export class ProjectSite {
       sequenceDiagnosis: readSequenceDiagnosis({ projectPath: this.launch.path, runFile: this.launch.runFile }),
       ...(partialRun !== undefined ? { partialRun } : {}),
       ...(branch !== undefined ? { branch } : {}),
-      ...(this.sourcesWrittenSince(files, frozenAt) ? { sourcesChanged: { analysisAddress: projectAddresses(this.id()).analyse } } : {}),
+      ...(ranAt !== undefined && this.sourcesWrittenSince(files, ranAt) ? { sourcesChanged: { analysisAddress: projectAddresses(this.id()).analyse } } : {}),
       ...this.frame(),
     });
   }
@@ -158,8 +163,8 @@ export class ProjectSite {
    * Whether files of the suite were written since its run. On the commit the run read, with no change in its sources
    * then or now, a file written again holds what the run read: only git tells it, the dates of the files cannot.
    */
-  private sourcesWrittenSince(files: FrozenFiles, frozenAt: Date): boolean {
-    if (!sourcesChangedSince(this.launch, frozenAt)) return false;
+  private sourcesWrittenSince(files: FrozenFiles, ranAt: Date): boolean {
+    if (!sourcesChangedSince(this.launch, ranAt)) return false;
     const suite = suiteSourcesOf({ root: this.launch.root, project: this.launch.path, ...(this.launch.httpRoutes !== undefined ? { httpRoutes: this.launch.httpRoutes } : {}) });
     // Steps may lie outside the folder of the suite: every file the analysis reads is asked of git too.
     const now = sourcesRevisionOf(gitRunner(this.launch.path), [...suite, ...analysedPlaces(this.launch)]);
@@ -168,7 +173,7 @@ export class ProjectSite {
 
   /** The rail of the server's home, this project marked, and the project's name for the bar: served, the report keeps the home's frame. */
   private frame(): { rail: string; title: string } {
-    return reportFrameOf(this.surroundings.choices(), { name: this.launch.name, path: this.launch.path }, this.locale(), this.surroundings.groupingHint?.());
+    return reportFrameOf(this.surroundings.choices(), { name: shownNameOf(this.launch), path: this.launch.path }, this.locale(), this.surroundings.groupingHint?.());
   }
 
   /** What the report of the partial run says of itself, and where the complete one opens, if one was made. */
@@ -192,7 +197,7 @@ export class ProjectSite {
     return renderProjectHome({
       hasRun,
       branchRuns: repository === undefined ? undefined : branchRunGlimpsesOf(repository, addresses.execution),
-      project: this.launch.name,
+      project: shownNameOf(this.launch),
       projectPath: this.launch.path,
       canRun: true,
       locale: this.locale(),
@@ -200,7 +205,7 @@ export class ProjectSite {
       ...hintOf(this.surroundings.groupingHint?.()),
       ...hubOf(this.surroundings.hub?.()),
       addresses,
-      glance: run === undefined ? undefined : readGlance(run),
+      ...lastRunIn(run),
       ...(runs.partial !== undefined ? { partialRun: { played: runs.partial.played.played, total: runs.partial.played.total, ...(runs.partial.interrupted === undefined ? {} : { interrupted: runs.partial.interrupted }), at: runs.partial.at, alone: runs.complete === undefined } } : {}),
       history: hasRun ? this.surroundings.history?.() : undefined,
       running: this.surroundings.isRunning(),
@@ -209,11 +214,12 @@ export class ProjectSite {
   }
 
   private report(runFile: string | undefined, partialRun?: PartialRunBanner): string {
-    const analysis = this.analyse();
+    const analysis = this.analyse(runFile);
     const http = httpRoutesInput({ root: this.launch.root }, { httpRoutes: this.launch.httpRoutes, httpExclude: this.launch.httpExclude }, () => undefined, analysis, this.launch.path);
     const runs = runFile === undefined ? undefined : readRunFile(runFile);
     const assets = runFile === undefined ? undefined : readRunAssets(runFile);
     return renderReportV2(analysis, this.launch.root, http, runs, assets, this.locale(), {
+      names: namesOf(this.launch),
       projects: this.surroundings.choices(),
       settings: this.surroundings.settings(),
       presence: true,
@@ -227,11 +233,7 @@ export class ProjectSite {
 
   /** The command that tears the project's environment down, as its configuration declares it; none when unreadable. */
   private environmentDown(): string | undefined {
-    try {
-      return loadRunConfig(this.launch.path).env?.down;
-    } catch {
-      return undefined;
-    }
+    return usableRunConfig(this.launch.path).env?.down;
   }
 
   locale() {

@@ -1,4 +1,4 @@
-import { Instant, type InstantExpectation } from '@semantic-cucumber/system';
+import { Instant, type InstantExpectation } from './instant';
 import type { TimeReference } from './scenario-timeline';
 
 // A column often keeps whole seconds only: a timestamp written at 10:00:00.900 reads 10:00:00.
@@ -13,8 +13,7 @@ const DATE_WITHOUT_ZONE = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/;
  * reading; any other instant is set by the scenario, read within a second. A bound keeps that second of margin.
  */
 export function instantExpectationMet(expected: InstantExpectation, actual: unknown, reference: TimeReference, readAt: Date = new Date()): boolean {
-  if (isDateWithoutZone(actual)) return false;
-  const observed = observedInstant(actual);
+  const observed = zonedInstantOf(actual);
   if (observed === undefined) return false;
   const time = observed.getTime();
   const { earliest, latest } = windowOf(expected instanceof Instant ? expected : expected.instant, reference, readAt);
@@ -25,6 +24,11 @@ export function instantExpectationMet(expected: InstantExpectation, actual: unkn
 function windowOf(instant: Instant, reference: TimeReference, readAt: Date): { readonly earliest: number; readonly latest: number } {
   if (instant.kind === 'now') return { earliest: (reference.actStartedAt ?? reference.scenarioNow).getTime() - PRECISION_MS, latest: readAt.getTime() + PRECISION_MS };
   return { earliest: instant.getTime() - PRECISION_MS, latest: instant.getTime() + PRECISION_MS };
+}
+
+/** The instant a value read stands for, none for a text without zone: it names an instant only where it was written. */
+export function zonedInstantOf(actual: unknown): Date | undefined {
+  return isDateWithoutZone(actual) ? undefined : observedInstant(actual);
 }
 
 /** The instant a value read stands for: a Date, or a text that names its zone. A number is never read as one: it may be a count. */

@@ -365,6 +365,19 @@ describe('the dependencies, the rights and the contexts of the sheet of a use ca
 });
 
 describe('the effects and what is not declared on the sheet of a use case', () => {
+  it('tells the changes of its own states after its outbound writes, none of them starred', () => {
+    const ordersCreated = { system: 'db:shop', label: 'orders.created', family: 'database', icon: '', key: 'db:shop.orders.created' };
+    const sheet = useCaseSheetOf({ ...placeOrder, stateChanges: [ordersCreated] }, model);
+
+    expect(sheet.effects.slice(-1)).toEqual([{ family: 'database', label: 'orders.created', system: 'db:shop', generic: false }]);
+  });
+
+  it('has effects to tell for a use case that only writes to its own database', () => {
+    const productsCreated = { system: 'db:catalog', label: 'products.created', family: 'database', icon: '', key: 'db:catalog.products.created' };
+
+    expect(useCaseSheetOf({ ...mailConfirmation, effects: [], stateChanges: [productsCreated] }, model).effects).toEqual([{ family: 'database', label: 'products.created', system: 'db:catalog', generic: false }]);
+  });
+
   it('tells each effect, and the note of the generic ones', () => {
     const sheet = useCaseSheetOf(placeOrder, model);
     expect([sheet.effects, sheet.genericNote]).toEqual([

@@ -1,15 +1,23 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { reactionEffects } from '../../../../../packages/cucumber/src/model/judgements/application/cross-service-links';
-import { homeTracks, uncoveredCases } from '../../../../../packages/cucumber/src/report/pages/run-report/back/home/guidance/home-tracks';
+import { uncoveredCases } from '../../../../../packages/cucumber/src/report/pages/run-report/back/home/guidance/home-tracks';
 import { uncalledStubsRemedyInCheck } from '../../../../../tools/report-mutations/printed-outputs';
 import { reportMutations } from '../../../../../tools/report-mutations/report-suite';
+import { backWaysForwardShown, guidanceItemsShown } from '../../../../../tools/report-mutations/ways-forward';
+import { departuresFromTheReference } from '../../../../../tools/report-mutations/reference-screens';
 
 const shipping = reportMutations('apps/demo-shop/shipping', { stack: 'mysql,kafka' });
 const facts = shipping.sweep.without.Then.Fact().mutants;
 
 beforeAll(() => shipping.play(), 20 * 60_000);
 afterAll(() => shipping.cleanUp());
+
+describe('the screens of the suite as written', () => {
+  it('are those of the reference, read as a replay', () => {
+    expect(departuresFromTheReference('demo-shop-shipping', shipping.asPlayed)).toEqual([]);
+  });
+});
 
 describe('every fact the suite checks', () => {
   for (const mutant of facts) {
@@ -102,6 +110,13 @@ describe('the holes to fill, on the home', () => {
   it('are the mocks never called when every effect is checked', () => {
     // cancelLabel (cancelled-order:8) and readDeliveryAddress (prepare-shipment:15), counted by the neutral agent.
     expect(shipping.report).toOfferToFillTheHoles([['uncalledMock', 2]]);
+  });
+
+  it('name on their sheet the two scenarios that put a mock down and never had it called', () => {
+    expect(guidanceItemsShown(shipping.report, 'uncalledMock').map((item) => item.label)).toEqual([
+      'A confirmation delivered twice ships the order once',
+      'An order cancelled before the hand-over is not shipped',
+    ]);
   });
 });
 
@@ -219,7 +234,7 @@ describe('what the report once got wrong', () => {
 
     for (const printed of [runConsole, check]) {
       expect(printed).toContain('the 7 scenarios judged, out of 13');
-      expect(printed).toContain('Scenarios triggered by an event are not judged on their effects.');
+      expect(printed).toContain('Scenarios triggered by a message are not judged on their effects.');
     }
   });
 
@@ -259,13 +274,22 @@ describe('the reactions of shipping to OrderCancelled', () => {
 // The home offered one way forward, « attach the missing routes », while its questions named the carrier down.
 describe('the ways forward of the home of shipping', () => {
   const customersAlwaysUp = shipping.mutate('When the address cannot be read, the shipment awaits it').without('customers is unavailable').alone();
-  const tracksOf = (model: typeof shipping.report) =>
-    homeTracks({ cases: uncoveredCases(model.synthesis.score), routes: model.http?.untested.length ?? 0 }).map((track) => track.kind);
 
-  // Read in the suite: no scenario puts the carrier's labels down, and the questions ask what happens then.
-  it('offer the expected cases left untested, the carrier down among them, before the routes', () => {
+  // Read in the suite: no scenario puts the carrier's labels down, and the questions ask what happens then. The four
+  // cases are the unauthenticated and notFound of the hand-over and of the tracking, counted with the score; the two
+  // mocks never called are the holes; GET /shipments/{shipmentId} (openapi.json:120) is the route no use case declares.
+  it('offer the expected cases left untested before the holes and the routes, and ask what happens when the carrier is down', () => {
     expect(shipping.report.synthesis.questions).toContainEqual(expect.objectContaining({ kind: 'dependency', system: expect.stringMatching(/^carrier:labels/u) }));
-    expect(tracksOf(shipping.report)[0]).toBe('cases');
+    expect(backWaysForwardShown(shipping.report)).toEqual([
+      { kind: 'cases', count: 4 },
+      { kind: 'holes', count: 2 },
+      { kind: 'routes', count: 1 },
+    ]);
+    expect(guidanceItemsShown(shipping.report, 'cases')).toEqual([
+      { label: 'Hand a parcel over to the carrier', detail: 'unauthenticated, resource not found' },
+      { label: 'Track the parcel of an order', detail: 'unauthenticated, resource not found' },
+    ]);
+    expect(guidanceItemsShown(shipping.report, 'routes')).toEqual([{ label: 'GET /shipments/{shipmentId}', detail: null }]);
   });
 
   // What the reaction reads from customers, no Then checks: its outage is suggested, not expected.

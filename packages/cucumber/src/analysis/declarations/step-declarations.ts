@@ -1,19 +1,21 @@
 import path from 'node:path';
 import { CHECK_VERBS } from '../../vocabulary/steps/fact-verbs';
-import { actionPerformedIn, balanced, performerIn, triggerChosenIn, waysWrittenIn, wayTriggersIn, type TriggerWritten } from './actions';
+import { actionPerformedIn, balanced, triggerChosenIn, waysWrittenIn, wayTriggersIn, type TriggerWritten } from './actions';
+import { actingIn, type ActorCall } from '../phrases/actor-calls';
 import { eventSentIn } from './events';
 import { observedReadOf, type PhraseHead, readFacets, readObserved, ROUTE_FACADE, type FactCheckDeclaration } from '../phrases/observed-reads';
-import { withoutParamFilters } from './param-filters';
-import { leftToWriteIn, RESULT_CHAIN, type LeftToWrite } from '../checks/left-to-write';
+import { withoutParamFilters, writesBodyAfterStatus } from './param-filters';
+import { leftToWriteIn, NOTIFICATION_CHAIN, RESULT_CHAIN, type LeftToWrite } from '../checks/left-to-write';
 import { diskSources, type ProjectSources } from '../sources/project-sources';
 import { blankComments, endOfCallChain, lineAt } from '../sources/source-text';
 import { readWrittenValues, type UnreadValue } from '../sources/written-values';
 import type { NarrativeRole } from '../../vocabulary/steps/narrative-role';
-import { operationWrittenAs, type Keyword, type SemanticOperation } from '../../vocabulary/steps/convention';
+import { isActorsAct, operationWrittenAs, type Keyword, type SemanticOperation } from '../../vocabulary/steps/convention';
 import type { StepPattern } from '../../vocabulary/steps/step-pattern';
 import { posixPath } from '../../support/posix-path';
 import { escapeRegExp } from '../../support/escape-regexp';
 import { callsOf, mocksAtCall, parametersOf, type HelperParameter, type UnreadHelperMock } from './helper-calls/helper-calls';
+import { afterTypeArguments } from './system-sites';
 
 export type { FactCheckDeclaration };
 
@@ -34,10 +36,12 @@ export interface StepDeclaration {
   readonly wayTriggers?: Readonly<Record<string, TriggerWritten>>;
   /** The line each `.via` is written on, by its label: a problem with its trigger points there, not at the phrase. */
   readonly wayLines?: Readonly<Record<string, number>>;
-  /** The placeholder named before `.performs(`: who acts when the phrase names several actors. */
+  /** The placeholder that acts: who acts when the phrase names several actors. */
   readonly performer?: string;
+  /** What the body calls on what it was given that its step may refuse: gestures, use cases, results, its `.via` included. */
+  readonly actorCalls?: readonly ActorCall[];
   /**
-   * The event constant read from `incoming.deliver(…)` in a `When.EventReceived` body, as `performs` reads
+   * The event constant read from `incoming.deliver(…)` in a `When.MessageReceived` body, as `performs` reads
    * `.performs(…)`; resolved later to the event's id and domain by `readEvents`.
    */
   readonly receives?: string;
@@ -64,7 +68,7 @@ export interface StepDeclaration {
    * to a 401, the other to a 403.
    */
   readonly authLabel?: string;
-  /** The name of an `ActorPerforms`' default way, a literal in 2nd position. */
+  /** The name of the default way of an actor's When, a literal in 2nd position. */
   readonly defaultWay?: string;
   /** Its other ways of doing, by their literal `.via` label. */
   readonly ways?: readonly string[];
@@ -86,7 +90,7 @@ export interface StepDeclaration {
   readonly absent?: boolean;
   /**
    * The dependencies the body mocks (`carrier.findParcel`, `mailbox`). `failing` tells an outage (`unavailable`,
-   * `fails`, a 5xx `failsWith`) from an answer (`succeeds`, `unknownResource`, a 4xx `failsWith`): that is
+   * `fails`, a 5xx `failsWith`) from an answer (`succeedsWith`, `unknownResource`, a 4xx `failsWith`): that is
    * how the report says, per action, which dependencies have a tested failure.
    */
   readonly deps?: readonly OpDependency[];
@@ -100,7 +104,7 @@ export interface StepDeclaration {
   readonly line: number;
 }
 
-export function isSemanticDeclaration(declaration: StepDeclaration): boolean {
+export function isSemanticDeclaration(declaration: Pick<StepDeclaration, 'operation'>): boolean {
   return declaration.operation !== undefined;
 }
 
@@ -169,11 +173,10 @@ export function readDeclarations(file: string, root: string, helpers: StubHelper
     const end = endOfCallChain(content, parenthesis) ?? nextOpening(content);
     const { semantic: body, legacy: legacyBody } = splitLegacyBody(content.slice(OPENING.lastIndex, end));
     const performs = actionPerformedIn(body);
-    const performer = operation === 'ActorPerforms' ? performerIn(body) : undefined;
     const performsTrigger = performs === undefined ? undefined : triggerChosenIn(firstWayOf(body));
-    const wayTriggers = operation === 'ActorPerforms' ? wayTriggersIn(body) : {};
+    const wayTriggers = isActorsAct(operation) ? wayTriggersIn(body) : {};
     const wayLines = Object.fromEntries(waysWrittenIn(body).map((way) => [way[2]!, lineAt(content, OPENING.lastIndex + way.index)]));
-    const receives = operation === 'EventReceived' ? eventSentIn(body) : undefined;
+    const receives = operation === 'MessageReceived' ? eventSentIn(body) : undefined;
     const afterFirstArg = pastStepOptions(operation, content.slice(OPENING.lastIndex + pattern.consumed));
     const propertyRef = operation === 'ActorProperty' ? readObserved(afterFirstArg) : undefined;
     // A stub set in the fact's `establish` comes before the act: the act depends on that partner.
@@ -189,7 +192,7 @@ export function readDeclarations(file: string, root: string, helpers: StubHelper
     });
     const { observes, absent, checks, routePage } = observedReadOf(head, afterFirstArg, body, pages);
     const facets = operation === 'State' || operation === 'ResourceInScope' ? readFacets(body) : [];
-    const leftToWrite = leftToWriteIn(content, OPENING.lastIndex, OPENING.lastIndex + body.length, operation === 'Result' ? [RESULT_CHAIN] : ['applyIn', ...CHECK_VERBS]);
+    const leftToWrite = leftToWriteIn(content, OPENING.lastIndex, OPENING.lastIndex + body.length, [...(operation === 'Result' ? [RESULT_CHAIN] : ['applyIn', ...CHECK_VERBS]), ...(head.refusal === undefined ? [] : [NOTIFICATION_CHAIN])]);
 
     const at = matched.index + (matched[1] ?? '').length;
     const { consumed: _consumed, ...patternRead } = pattern;
@@ -198,7 +201,7 @@ export function readDeclarations(file: string, root: string, helpers: StubHelper
       role,
       ...(operation === undefined ? {} : { operation }), ...(head.refusal === 'access' ? { expectsRefusal: true as const } : {}), ...(head.refusal === 'business' ? { businessRefusal: true as const } : {}),
       ...(performs === undefined ? {} : { performs }),
-      ...(performer === undefined ? {} : { performer }),
+      ...actingIn(operation, body),
       ...(performsTrigger === undefined ? {} : { performsTrigger }),
       ...(Object.keys(wayTriggers).length === 0 ? {} : { wayTriggers, wayLines }),
       ...(receives === undefined ? {} : { receives }),
@@ -260,7 +263,7 @@ function splitLegacyBody(body: string): { readonly semantic: string; readonly le
 const LEGACY_CHAIN = '.forLegacyScenarios(';
 
 /**
- * A fact's callback receives its system first: `(readProduct, { sku }) => readProduct.succeeds(…)` stubs
+ * A fact's callback receives its system first: `(readProduct, { sku }) => readProduct.succeedsWith(200, …)` stubs
  * `catalog.readProduct`. The parameter is read as the system it stands for, so a stub set through it keeps its name.
  */
 function resolvingSystemAliases(body: string, operation: SemanticOperation | undefined, afterFirstArg: string): string {
@@ -282,8 +285,8 @@ const SHORT_FORM_ALIAS = new RegExp(
 );
 
 /**
- * `<dependency>.<mode>(` (`carrier.findParcel.succeeds(`, `mailbox.fails(`). Only an outage is a failure
- *: `unavailable`, `fails`, a `failsWith` of a 5xx or of a non-literal status; `succeeds`, `succeedsWithFile`, `merges`, `unknownResource`
+ * `<dependency>.<mode>(` (`carrier.findParcel.succeedsWith(`, `mailbox.fails(`). Only an outage is a failure
+ *: `unavailable`, `fails`, a `failsWith` of a 5xx or of a non-literal status; `succeedsWith`, `succeedsWithFile`, `merges`, `unknownResource`
  * and a literal 4xx `failsWith` give a business answer. Shared by the step reader and the helper reader.
  */
 function stubbedOpsIn(source: string): Map<string, StubMode> {
@@ -294,14 +297,13 @@ function stubbedOpsIn(source: string): Map<string, StubMode> {
     byOp.set(op, mergedMode(byOp.get(op), { failing: simulatesFailure(verb, args), answered: answersSomething(verb, args) }));
   };
   const argumentsAfter = (match: RegExpExecArray): string => body.slice(match.index + match[0].length);
-
-  const direct = /\b([\p{L}\p{N}_$]+(?:\.[\p{L}\p{N}_$]+)*)\.(succeedsWithFile|succeeds|merges|unknownResource|unavailable|failsWith|fails)\s*\(/gu;
+  const direct = /\b([\p{L}\p{N}_$]+(?:\.[\p{L}\p{N}_$]+)*)\.(succeedsWithFile|succeedsWith|merges|unknownResource|unavailable|failsWith|fails)\s*\(/gu;
   let m: RegExpExecArray | null;
   while ((m = direct.exec(body)) !== null) record(m[1], m[2], argumentsAfter(m));
 
-  // `op.whenBody.equals(…).succeeds(…)`: the op heads the chain, the terminal verb ends it, a matcher in between.
+  // `op.whenBody.equals(…).succeedsWith(…)`: the op heads the chain, the terminal verb ends it, a matcher in between.
   const fluent =
-    /\b([\p{L}\p{N}_$]+(?:\.[\p{L}\p{N}_$]+)*)\.whenBody\b[\s\S]*?\.(succeedsWithFile|succeeds|merges|unknownResource|unavailable|failsWith)\s*\(/gu;
+    /\b([\p{L}\p{N}_$]+(?:\.[\p{L}\p{N}_$]+)*)\.whenBody\b[\s\S]*?\.(succeedsWithFile|succeedsWith|merges|unknownResource|unavailable|failsWith)\s*\(/gu;
   while ((m = fluent.exec(body)) !== null) record(m[1], m[2], argumentsAfter(m));
 
   return byOp;
@@ -309,15 +311,15 @@ function stubbedOpsIn(source: string): Map<string, StubMode> {
 
 /** A partner down, as opposed to a partner that answers no: a 404 or a 409 is an answer the code must handle. */
 function simulatesFailure(verb: string | undefined, args: string): boolean {
-  if (verb === 'succeeds' || verb === 'succeedsWithFile' || verb === 'merges' || verb === 'unknownResource') return false;
+  if (verb === 'succeedsWith' || verb === 'succeedsWithFile' || verb === 'merges' || verb === 'unknownResource') return false;
   if (verb !== 'failsWith') return true;
   const status = /^\s*(?:\{[^{}]*\}\s*,\s*)?(\d{3})\b/.exec(args)?.[1];
   return status === undefined || !status.startsWith('4');
 }
 
-/** A stub whose answer the application reads: a body it returns (`succeeds(undefined)` returns none), or a refusal it must handle. */
+/** A stub whose answer the application reads: a body it returns (`succeedsWith(200)` returns none), or a refusal it must handle. */
 function answersSomething(verb: string | undefined, args: string): boolean {
-  if (verb === 'succeeds') return !/^\s*(?:undefined|null|void 0)?\s*\)/.test(args);
+  if (verb === 'succeedsWith') return writesBodyAfterStatus(args);
   if (verb === 'merges' || verb === 'succeedsWithFile') return true;
   return verb === 'unknownResource' || (verb === 'failsWith' && !simulatesFailure(verb, args));
 }
@@ -329,7 +331,7 @@ interface StepMocks {
 }
 
 /**
- * Including through a helper: `catalogProducts.areListed(…)` whose body calls `catalog.readProduct.succeeds`. Each call
+ * Including through a helper: `catalogProducts.areListed(…)` whose body calls `catalog.readProduct.succeedsWith`. Each call
  * of a known helper adds the ops it mocks, its parameters read as what the call passes them.
  */
 function readDeps(body: string, helpers: StubHelpers = new Map(), fact?: string): StepMocks {
@@ -399,12 +401,13 @@ function collectDefinitions(content: string, into: HelperDefinition[]): void {
   }
   // A fact's `establish` sets stubs as much as a helper does, but the step names the fact's constant
   // rather than calling it: the constant is a definition whose body is its declaration object.
-  const fact = /(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*(?::[^=;]+)?=\s*new\s+ActorProperty\b[^{;]*\{/g;
+  const fact = /(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*(?::[^=;]+)?=\s*new\s+ActorProperty\b/g;
+  const declarationObject = /[^{;]*\{/y;
   while ((m = fact.exec(content)) !== null) {
-    const name = m[1];
-    if (name === undefined) continue;
-    const body = balanced(content, m.index + m[0].length - 1);
-    if (body !== undefined) into.push({ name, body, parameters: '' });
+    declarationObject.lastIndex = afterTypeArguments(content, fact.lastIndex);
+    if (m[1] === undefined || !declarationObject.test(content)) continue;
+    const body = balanced(content, declarationObject.lastIndex - 1);
+    if (body !== undefined) into.push({ name: m[1], body, parameters: '' });
   }
 }
 

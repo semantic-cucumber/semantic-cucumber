@@ -3,6 +3,7 @@ import { UseCase, UseCases } from '../../../src/runtime/use-cases/use-case';
 import { forgetHttp, useHttp } from '../../../src/runtime/systems/http-client';
 import { Actor } from '../../../src/runtime/actors/actor';
 import { executionLog } from '../../../src/runtime/observation/execution-log';
+import { enterStepPhase, forgetStepPhase } from '../../../src/model/current-step-phase';
 import { beginScenarioTrace, endScenarioTrace } from '../../../src/model/scenario-trace';
 
 const readAccount = UseCase.define({ description: 'Read my account', exec: async (_actor: Actor) => ({ status: 404, headers: {}, body: null }) });
@@ -16,6 +17,7 @@ afterEach(() => {
   endScenarioTrace();
   executionLog.reset();
   forgetHttp();
+  forgetStepPhase();
 });
 
 describe('the code each act of a scenario got, as the run keeps it', () => {
@@ -31,10 +33,32 @@ describe('the code each act of a scenario got, as the run keeps it', () => {
     ]);
   });
 
-  it('keeps nothing for an act that got no HTTP code', async () => {
+  it('keeps an act that got no HTTP code, so that the code before it is not taken for its own', async () => {
     await new Actor('Alice', 'customer').performs(gesture);
 
-    expect(executionLog.snapshotAnsweredActs()).toEqual([]);
+    expect(executionLog.snapshotAnsweredActs()).toStrictEqual([{ traceId: 'trace-1', useCase: 'Open the catalog' }]);
+  });
+
+  it('keeps the phase of the step an act ran in', async () => {
+    enterStepPhase('given');
+    await new Actor('Alice', 'customer').performs(signIn);
+    enterStepPhase('when');
+    await new Actor('Alice', 'customer').performs(readAccount);
+
+    expect(executionLog.snapshotAnsweredActs().map((act) => act.phase)).toEqual(['given', 'when']);
+  });
+
+  it('keeps an act that threw without a code, after the codes of the acts before it', async () => {
+    const cancelOrder = UseCase.define({ description: 'Cancel an order', exec: async (_actor: Actor): Promise<string> => { throw new Error('connection refused'); } });
+    const customer = new Actor('Alice', 'customer');
+
+    await customer.performs(signIn);
+    await expect(customer.performs(cancelOrder)).rejects.toThrow('connection refused');
+
+    expect(executionLog.snapshotAnsweredActs()).toStrictEqual([
+      { traceId: 'trace-1', useCase: 'Sign in', status: 200 },
+      { traceId: 'trace-1', useCase: 'Cancel an order' },
+    ]);
   });
 });
 

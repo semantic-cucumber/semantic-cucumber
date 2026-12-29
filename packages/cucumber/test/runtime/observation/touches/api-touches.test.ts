@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { type JournalMark, type RecordedRequest, type SeenRequest } from '@semantic-cucumber/system';
-import { recordedRequest } from '@semantic-cucumber/system/internal';
+import { type JournalMark, type RecordedRequest } from '@semantic-cucumber/system';
+import { type SeenRequest, recordedRequest } from '@semantic-cucumber/system/internal';
 import { CallTouches, MockTouches, type DeclaredOperation, type MockMapping } from '../../../../src/runtime/observation/touches/api-touches';
 
 const MAX_TEXT = 65536;

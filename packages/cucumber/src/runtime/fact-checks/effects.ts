@@ -16,10 +16,16 @@ export interface EffectEntry {
 export class EffectRegistry {
   private readonly recorded: EffectEntry[] = [];
   private readonly mentioned = new Set<string>();
+  private readonly awaited: EffectEntry[] = [];
   private readonly withFormerBody = new Map<string, StepPattern>();
 
   record(entry: EffectEntry): void {
     this.recorded.push(entry);
+  }
+
+  /** A system a phrase waits for before it reads: marked like the others, never one it verifies. */
+  recordAwaited(entry: EffectEntry): void {
+    this.awaited.push(entry);
   }
 
   /** The phrase keeps a former body: in an inherited scenario that body plays, and consults nothing. */
@@ -79,9 +85,8 @@ export class EffectRegistry {
   ): AnyObservable[] {
     const found = new Set<AnyObservable>();
     // Watching what a former body will check makes the unconsulted movement a false accusation.
-    const playing = inherited
-      ? this.recorded.filter((entry) => !this.withFormerBody.has(stepPatternKey(entry.pattern)))
-      : this.recorded;
+    const watchable = [...this.recorded, ...this.awaited];
+    const playing = inherited ? watchable.filter((entry) => !this.withFormerBody.has(stepPatternKey(entry.pattern))) : watchable;
 
     for (const text of texts) {
       for (const entry of playing) {

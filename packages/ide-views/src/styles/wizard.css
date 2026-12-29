@@ -1,0 +1,4 @@
+body { margin: 0; padding: 20px 24px 32px; font-family: var(--sc-font-family); font-size: var(--sc-font-size); color: var(--sc-foreground); background: var(--sc-editor-background); }
+h1 { font-size: 1.25em; margin: 0 0 4px; }
+.subject { font-family: var(--sc-editor-font-family); color: var(--muted); margin: 0 0 16px; word-break: break-word; }
+.preview { margin: 16px 0 0; }

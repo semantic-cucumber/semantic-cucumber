@@ -17,22 +17,23 @@ import { eventPicked } from './event-declaration';
 
 export const NEW_USE_CASE = 'new';
 
-/** What happens: an actor plays a use case, or the application receives an event. */
+/** What happens: an actor plays a use case or only acts on the screen, or the application receives a message. */
 export function whenShaped(ask: (step: AskedStep) => string, project: EditorProject, context: DefinitionContext, translate: Translator): Shaped {
   const operation = ask(whenOperationStep(project, context.stepText, translate));
-  return operation === 'EventReceived' ? eventReceived(ask, project, context, translate) : actorPerforms(ask, project, context, translate);
+  if (operation === 'MessageReceived') return eventReceived(ask, project, context, translate);
+  return operation === 'ActorInteractsWithUI' ? actorInteracts(ask, project, context, translate) : actorPerforms(ask, project, context, translate);
 }
 
 /** The event delivered: one the project declares, or a new one declared on the way, imported where the step is. */
 function eventReceived(ask: (step: AskedStep) => string, project: EditorProject, context: DefinitionContext, translate: Translator): Shaped {
   const phrase = inferPhrase(context.stepText, []);
-  const spec = { keyword: 'When', operation: 'EventReceived', pattern: phrasePattern(phrase), slots: phrase.slots, withDocString: context.withDocString } as const;
+  const spec = { keyword: 'When', operation: 'MessageReceived', pattern: phrasePattern(phrase), slots: phrase.slots, withDocString: context.withDocString } as const;
   const event = eventPicked(sketching(ask, () => ({ preview: { title: translate('editor.wizard.preview.definition'), file: '', code: definitionSource(spec, sourceStyleOf('')).text } })), project, translate);
   return {
     spec: { ...spec, event: event.name },
     ...(event.declared === undefined ? {} : { declaresEvent: event.declared }),
     relation: {
-      isRelated: withOperation('action', 'EventReceived'),
+      isRelated: withOperation('action', 'MessageReceived'),
       section: translate('editor.wizard.definition.relation.receiving'),
       count: (related) => translate('editor.wizard.definition.relation.received', { count: related }),
     },
@@ -40,17 +41,37 @@ function eventReceived(ask: (step: AskedStep) => string, project: EditorProject,
   };
 }
 
-/** Who acts, then the use case it plays: one of the project's, the actor's repertoire first, or a new one declared next. */
-function actorPerforms(ask: (step: AskedStep) => string, project: EditorProject, context: DefinitionContext, translate: Translator): Shaped {
+/** Who acts, and nothing else: the gestures are the author's to write. */
+function actorInteracts(ask: (step: AskedStep) => string, project: EditorProject, context: DefinitionContext, translate: Translator): Shaped {
+  const { phrase, outcome } = actedPhrase(ask, project, context, translate);
+  return {
+    spec: { keyword: 'When', operation: 'ActorInteractsWithUI', pattern: phrasePattern(phrase), slots: phrase.slots },
+    relation: {
+      isRelated: withOperation('action', 'ActorInteractsWithUI'),
+      section: translate('editor.wizard.definition.relation.interacting'),
+      count: (related) => translate('editor.wizard.definition.relation.interacted', { count: related }),
+    },
+    ...outcome,
+    imports: () => [{ name: 'When', specifier: LIBRARY }],
+  };
+}
+
+/** Who acts, and the phrase it acts in, with what saying so changes in the suite. */
+function actedPhrase(ask: (step: AskedStep) => string, project: EditorProject, context: DefinitionContext, translate: Translator) {
   const { text, acting, rewrittenStep, introduces, declaresActor } = actingAsked(ask, project, context, translate);
   const outcome = {
     ...(rewrittenStep === undefined ? {} : { rewrittenStep }),
     ...(introduces === undefined ? {} : { introduces }),
     ...(declaresActor === undefined ? {} : { declaresActor }),
   };
+  return { acting, phrase: openToAnyActor(inferPhrase(text, [], acting)), outcome };
+}
+
+/** Who acts, then the use case it plays: one of the project's, the actor's repertoire first, or a new one declared next. */
+function actorPerforms(ask: (step: AskedStep) => string, project: EditorProject, context: DefinitionContext, translate: Translator): Shaped {
+  const { acting, phrase, outcome } = actedPhrase(ask, project, context, translate);
   const name = ask(useCaseStep(project, acting.kind === 'named' ? acting.word : undefined, acting.typeName, translate));
   const action = project.action(name);
-  const phrase = openToAnyActor(inferPhrase(text, [], acting));
   const base = { keyword: 'When', operation: 'ActorPerforms', pattern: phrasePattern(phrase), slots: phrase.slots } as const;
   if (action === undefined) {
     return {

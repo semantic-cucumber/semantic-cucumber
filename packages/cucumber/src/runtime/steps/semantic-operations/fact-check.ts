@@ -1,4 +1,5 @@
 import { writtenNameOf } from '../../../vocabulary/steps/convention';
+import { CHECK_VERBS, negationOf, type CheckVerb } from '../../../vocabulary/steps/fact-verbs';
 import type { SemanticFamily } from '@semantic-cucumber/system';
 import { assertNoChange, isImmediately, isThroughout, isWithin } from '@semantic-cucumber/system/internal';
 import { entriesRead } from '../../fact-checks/entries-read';
@@ -8,15 +9,17 @@ import { appearancesOf, departuresOf, noteChangeCheckedOn } from '../../fact-che
 import { requiringShownAtStart } from './disappearance';
 import { LegacyFallback, type LegacyCode } from '../legacy';
 import { PhraseStep, type StepBody } from '../phrase-step';
+import { noteCheckTarget, noteFacetTarget } from '../noted-targets';
 import { FactFacets } from '../../fact-checks/facets';
 import { FactChecks } from '../../fact-checks/fact-checks';
 import { isKeptByTheBrowser } from '../../fact-checks/kept-by-the-browser';
+import { type Anchor, ANCHOR_BUDGET_MS, isOnceShown, waitForAnchor } from '../../front/once';
 import { type Callback, madeByTheLibrary, refusePositionalCallback, systemThenNamed } from './callbacks';
-import { type ChangeGenre, facetOf, isPageElement, refuseNotTheWholePlace, requireFamily, requireOnScreen } from './fact-verbs';
+import { refusePageElement, type ChangeGenre, facetOf, isPageElement, refuseNotTheWholePlace, requireFamily, requireOnScreen, VERBS_ON_STORED_DATA } from './fact-verbs';
 import { notingReadIn, observingEffect, observingKeptChange, observingState } from './observing';
 import { type EffectDependencies } from './operation-dependencies';
 import { type FactChain, type FactCheckChain, type FactOperation } from './phrase-chains';
-import { checkOf, nameOf, requireSystemNamed } from './refusals';
+import { refuseUnheldTarget, refuseMessageSystem, checkOf, nameOf, requireSystemNamed } from './refusals';
 import { type Body } from './step-body';
 import { isStepOptions } from './step-options';
 
@@ -36,6 +39,8 @@ export function applyingIn(
       }
       refusePositionalCallback(code as Callback, step.phrase.source, 2, `${writtenNameOf(operation)} facet in "${named.name}"`);
       effects?.effects.mention(named.name);
+      noteFacetTarget(step, operation, system);
+      refuseUnheldTarget(step, `${step.operation}('${step.phrase.source}').applyIn(${named.name}, …)`, system);
       facets.add({ system: named.name, apply: notingReadIn(named, effects)(systemThenNamed(code as Callback, named)) as StepBody });
       return chain;
     },
@@ -56,21 +61,22 @@ export function checkingFact(
 ): FactCheckChain<string> {
   const recorder = new FactCheckRecorder(checks, step, effects);
   const chain: Record<string, unknown> = {};
-  for (const [verb, record] of Object.entries(FACT_CHECK_VERBS)) {
-    chain[verb] = (target: unknown, ...rest: unknown[]) => {
-      record(recorder, verb, target, rest);
+  const negations: Record<string, unknown> = {};
+  const checking =
+    (noted: CheckVerb, written: string, record: VerbRecord) =>
+    (target: unknown, ...rest: unknown[]) => {
+      noteCheckTarget(step, noted, target, lastCallbackOf(rest));
+      record(recorder, written, target, rest);
+      refuseUnheldTarget(step, `${checkOf(step, written)}(${nameOf(target)}, …)`, target);
       return chain;
     };
+  for (const verb of CHECK_VERBS) {
+    const record = FACT_CHECK_VERBS[verb];
+    if (record !== undefined) chain[verb] = checking(verb, verb, record);
+    const negated = NEGATED_CHECK_VERBS[verb];
+    if (negated !== undefined) negations[verb] = checking(negationOf(verb) ?? verb, `not.${verb}`, negated);
   }
-  chain['not'] = Object.fromEntries(
-    Object.entries(NEGATED_CHECK_VERBS).map(([verb, record]) => [
-      verb,
-      (target: unknown, ...rest: unknown[]) => {
-        record(recorder, `not.${verb}`, target, rest);
-        return chain;
-      },
-    ]),
-  );
+  chain['not'] = negations;
   chain['forLegacyScenarios'] = (code: LegacyCode) => fallback.declare(code);
   return chain as unknown as FactCheckChain<string>;
 }
@@ -92,7 +98,7 @@ const ofFamily =
   (recorder, verb, target, rest) =>
     recorder.ofFamily(verb, family, target, rest, absent);
 
-const FACT_CHECK_VERBS: Readonly<Record<string, VerbRecord>> = {
+const FACT_CHECK_VERBS: Readonly<Partial<Record<CheckVerb, VerbRecord>>> = {
   changedIn: wholePlace(false),
   createdIn: facetChange('created', false),
   updatedIn: facetChange('updated', false),
@@ -106,7 +112,7 @@ const FACT_CHECK_VERBS: Readonly<Record<string, VerbRecord>> = {
 };
 
 /** `.not` before a verb: the absence of what the verb says, its parameters those of an absence. */
-const NEGATED_CHECK_VERBS: Readonly<Record<string, VerbRecord>> = {
+const NEGATED_CHECK_VERBS: Readonly<Partial<Record<CheckVerb, VerbRecord>>> = {
   changedIn: wholePlace(true),
   createdIn: facetChange('created', true),
   updatedIn: facetChange('updated', true),
@@ -177,9 +183,64 @@ class FactCheckRecorder {
   showing(verb: string, target: unknown, rest: readonly unknown[], absent: boolean): void {
     if (readsAsItStands(target)) requireOnScreen(this.step, verb, target);
     const element = readsAsItStands(target) ? target : this.shownNowBy(verb, target);
-    if (absent && rest.some((value) => typeof value === 'function')) throw nothingToCheckWhenHidden(this.step, nameOf(target));
-    const checked = absent ? [...rest.filter((value) => !isImmediately(value)), HIDDEN_MARKER] : rest.some((value) => typeof value === 'function' || isAssertMarker(value)) ? rest : [...rest, VISIBLE_MARKER];
-    this.add(verb, element, checked, (passed) => observingEffect(this.step, verb, passed, this.effects, 'state'));
+    if (absent) return this.hiding(verb, element, target, rest);
+    this.showingAt(verb, element, target, rest);
+  }
+
+  private showingAt(verb: string, element: unknown, target: unknown, rest: readonly unknown[]): void {
+    if (rest.some(isOnceShown)) refuseBudgetBesideAnchor(this.step, verb, target, rest);
+    const read = rest.filter((value) => !isOnceShown(value));
+    const checked = read.some((value) => typeof value === 'function' || isAssertMarker(value)) ? read : [...read, VISIBLE_MARKER];
+    this.addScreenState(verb, element, target, rest, checked);
+  }
+
+  private hiding(verb: string, element: unknown, target: unknown, rest: readonly unknown[]): void {
+    if (rest.some((value) => typeof value === 'function')) throw nothingToCheckWhenHidden(this.step, nameOf(target));
+    refuseUnsaidMoment(this.step, target, rest);
+    const read = rest.filter((value) => !isImmediately(value) && !isOnceShown(value));
+    this.addScreenState(verb, element, target, rest, [...read, HIDDEN_MARKER]);
+  }
+
+  /** What the screen shows at the check, read once the anchor came when `once.shown` names one. */
+  private addScreenState(verb: string, element: unknown, target: unknown, rest: readonly unknown[], checked: unknown[]): void {
+    const [onceShown] = rest.filter(isOnceShown);
+    const anchor = onceShown === undefined ? undefined : this.anchorOf(verb, target, onceShown.onceShown);
+    this.add(verb, element, checked, (passed) => {
+      const body = observingEffect(this.step, verb, passed, this.effects, 'state', anchor !== undefined);
+      return anchor === undefined ? body : this.afterAnchor(anchor, body);
+    });
+  }
+
+  private anchorOf(verb: string, target: unknown, element: object): Anchor {
+    const written = `${verb}(${nameOf(target)}, once.shown(${nameOf(element)}))`;
+    if (element === target) throw new Error(`${checkOf(this.step, written)}: an element cannot be its own anchor. Name one the page draws with it.`);
+    refuseUnheldTarget(this.step, checkOf(this.step, written), element);
+    const change = this.changeOf(verb, element);
+    return { name: nameOf(element), element: element as Anchor['element'], change: change as Anchor['change'] };
+  }
+
+  /** What `.appears` would measure on it. */
+  private changeOf(verb: string, element: object): object {
+    if (readsAsItStands(element)) {
+      requireOnScreen(this.step, verb, element);
+      return appearancesOf(element as Parameters<typeof appearancesOf>[0]);
+    }
+    // Refused here rather than after the wait: without a `When`, what it shows now is all there is to wait for.
+    this.shownNowBy(verb, element);
+    noteChangeCheckedOn(element);
+    return element;
+  }
+
+  private afterAnchor(anchor: Anchor, body: Body): Body {
+    const effects = this.effects;
+    if (effects === undefined) return body;
+    effects.effects.recordAwaited({ pattern: this.step.phrase.source as never, system: anchor.change });
+    const read = body.code as (this: unknown, input: unknown) => unknown;
+    const code = async function (this: unknown, input: unknown): Promise<unknown> {
+      await waitForAnchor(anchor, effects.observation);
+      return read.call(this, input);
+    };
+    return { code: code as Body['code'], lasts: ANCHOR_BUDGET_MS };
   }
 
   private shownNowBy(verb: string, journal: unknown): unknown {
@@ -190,6 +251,8 @@ class FactCheckRecorder {
   }
 
   holding(target: unknown, rest: readonly unknown[]): void {
+    refusePageElement(this.step, target);
+    refuseMessageSystem(this.step, target);
     if (!readsAsItStands(target)) return this.add('holdsIn', target, rest, (passed) => observingState(this.step, passed, this.effects));
     if (rest.filter((given) => typeof given === 'function').length > 1) throw readByTheLibrary(this.step, nameOf(target));
     this.add('holdsIn', target, rest, (passed) => observingEffect(this.step, 'holdsIn', passed, this.effects, 'state'));
@@ -218,20 +281,34 @@ class FactCheckRecorder {
     const passed = [this.step.phrase.source, target, ...rest];
     const body = build(passed);
     if (passed.length > 1) throw unexpectedArguments(this.step, verb, passed.slice(1));
+    const hasCallback = rest.some((value) => typeof value === 'function');
+    if (!hasCallback && VERBS_ON_STORED_DATA.has(verb)) throw contentLeftUnsaid(this.step, verb, placeOf(target), rest);
     this.checks.add({
       system: nameOf(target),
       check: body.code,
       ...(body.lasts === undefined ? {} : { lasts: body.lasts }),
       writtenAs: `.${verb}(${placeOf(target)}`,
-      hasCallback: rest.some((value) => typeof value === 'function'),
+      hasCallback,
     });
   }
+}
+
+function lastCallbackOf(rest: readonly unknown[]): ((...args: never[]) => unknown) | undefined {
+  return rest.filter((value): value is (...args: never[]) => unknown => typeof value === 'function').at(-1);
+}
+
+function contentLeftUnsaid(step: PhraseStep, verb: string, place: string, rest: readonly unknown[]): Error {
+  const window = rest.some(isWithin) ? ' within(…),' : '';
+  return new Error(
+    `${checkOf(step, verb)}(${place}) says that something moved, not what it holds. ` +
+      `Write .${verb}(${place},${window} (observed) => observed.should.…).`,
+  );
 }
 
 function nothingToCheckWhenHidden(step: PhraseStep, element: string): Error {
   return new Error(
     `${step.operation}('${step.phrase.source}').not.shown(${element}, …): what is not shown has nothing to check: ` +
-      `write .not.shown(${element}) alone, or .shown(${element}, (shown) => …) to read what it shows.`,
+      `write .not.shown(${element}, immediately()), or .shown(${element}, (shown) => …) to read what it shows.`,
   );
 }
 
@@ -287,9 +364,31 @@ function refuseReadNow(step: PhraseStep, verb: string, observable: unknown): voi
 function refuseUnsaidBudget(step: PhraseStep, verb: string, observable: unknown, rest: readonly unknown[]): void {
   if (!rest.some(isWithin) && rest.some((value) => isImmediately(value) || isThroughout(value))) return;
   throw new Error(
+    // night-review:start message-rename
     `${step.operation}('${step.phrase.source}').${verb}(${nameOf(observable)}, …) says when to read: immediately() when the ` +
       "effect, if any, would already be there (a call made before the service answers), throughout('3s') when it may arrive " +
-      `later (a bus, an event consumed, a browser's request).${rest.some(isWithin) ? ' Under within, an absence passes at the first round.' : ''}`,
+      `later (a bus, a message consumed, a browser's request).${rest.some(isWithin) ? ' Under within, an absence passes at the first round.' : ''}`,
+    // night-review:end
+  );
+}
+
+function refuseBudgetBesideAnchor(step: PhraseStep, verb: string, element: unknown, rest: readonly unknown[]): void {
+  if (!rest.some((value) => isWithin(value) || isThroughout(value))) return;
+  throw new Error(`${checkOf(step, verb)}(${nameOf(element)}, …): once.shown reads once the anchor has come, so it takes no within nor throughout.`);
+}
+
+/** A screen not drawn yet shows nothing: under `within`, or said nothing of, an absence passed before the page came. */
+function refuseUnsaidMoment(step: PhraseStep, element: unknown, rest: readonly unknown[]): void {
+  const moments = rest.filter((value) => isImmediately(value) || isThroughout(value) || isOnceShown(value));
+  if (moments.length === 1 && !rest.some(isWithin)) return;
+  const name = nameOf(element);
+  throw new Error(
+    // ai-review:start absence-on-screen
+    `${step.operation}('${step.phrase.source}').not.shown(${name}, …) says when to read, by one of once.shown(element) when the ` +
+      "page draws something as it gets ready, throughout('2s') when the element must not show during that time, immediately() " +
+      `when it would already be shown. To wait for it to go, write .disappears(${name}, within('5s')).` +
+      `${rest.some(isWithin) ? ' Under within, an absence passes at the first read.' : ''}`,
+    // ai-review:end
   );
 }
 

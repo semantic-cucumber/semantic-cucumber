@@ -2,6 +2,8 @@ import type { StepPhase } from '../../model/facts/run/observed-run';
 import type { ScenarioIdentity } from '../../vocabulary/scenario-identity';
 import { phaseOf } from './step-place';
 
+export type ActionGroupMove = 'opens' | 'closes' | 'stays';
+
 /** Where the observation of the playing scenario stands: what it already marked, and how far it went. */
 export class ScenarioObservationState {
   private playing: ScenarioIdentity | undefined;
@@ -63,11 +65,10 @@ export class ScenarioObservationState {
     this.actMarked = true;
   }
 
-  /** Whether this step opens a run of action steps; the step then counts as the last one seen. */
-  stepOpensActionGroup(isAction: boolean): boolean {
-    const opens = isAction && !this.inActionGroup;
+  enterStepOfKind(isAction: boolean): ActionGroupMove {
+    const move: ActionGroupMove = isAction === this.inActionGroup ? 'stays' : isAction ? 'opens' : 'closes';
     this.inActionGroup = isAction;
-    return opens;
+    return move;
   }
 
   /** The rank of the step being played among those of the scenario, from zero. */

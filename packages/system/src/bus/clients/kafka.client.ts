@@ -1,7 +1,7 @@
 import { loadOptional } from '../../drivers/interop';
 import { SharedOpening } from '../../drivers/shared-opening';
 import { AwaitedAssignments, EndsAtOpening, endsOfExistingTopic, PartitionEnds, SuitePositions } from './kafka-partitions';
-import type { BusBacklog, BusMessage, BusTap, MessageBusClient, ObservedMessage, TapOptions } from './message-bus-client';
+import type { BusBacklog, BusMessage, BusTap, BusClient, ObservedMessage, TapOptions } from './message-bus-client';
 
 export interface ConfluentConfig {
   /** `localhost:9094`, or a comma-separated list. */
@@ -23,7 +23,7 @@ export interface ConfluentConfig {
 const WARNINGS_ONLY = 4;
 
 /** Loaded on first use: a team that does not observe Kafka does not install a client. */
-export function confluentKafkaClient(config: ConfluentConfig): MessageBusClient {
+export function confluentKafkaClient(config: ConfluentConfig): BusClient {
   const groupId = config.groupId ?? freshGroupId(config.clientId);
   const assignmentTimeoutMs = config.assignmentTimeoutMs ?? ASSIGNMENT_TIMEOUT_MS;
   let consumer: ConfluentConsumer | null = null;
@@ -141,11 +141,10 @@ async function subscribedConsumer(
     eachMessage: async ({ topic, partition, message }) => {
       positions.read(topic, partition, message.offset);
       if (opening.precedes(topic, partition, Number(message.offset))) return;
-      if (message.value === null || message.value === undefined) return;
       onMessage({
         topic,
         key: message.key ?? null,
-        value: message.value,
+        ...valueOrDeletion(message.value),
         headers: textHeaders(message.headers),
       });
     },
@@ -224,13 +223,13 @@ function kafkaTap(config: ConfluentConfig, assignmentTimeoutMs: number, drainBou
             const at = `${topic}:${partition}`;
             const offset = Number(message.offset);
             next.set(at, Math.max(next.get(at) ?? 0, offset + 1));
-            if (openedAt?.precedes(topic, partition, offset) || message.value === null || message.value === undefined) return;
+            if (openedAt?.precedes(topic, partition, offset)) return;
             read.push({
               topic,
               partition,
               offset,
               key: message.key ?? null,
-              value: message.value,
+              ...valueOrDeletion(message.value),
               headers: textHeaders(message.headers),
             });
           },
@@ -421,6 +420,10 @@ export type ConfluentHeaders = Array<Record<string, Buffer>>;
 
 type ConfluentHeaderValue = Buffer | string | undefined;
 type ConfluentReceivedHeaders = Record<string, ConfluentHeaderValue | ConfluentHeaderValue[]>;
+
+function valueOrDeletion(value: Buffer | null | undefined): { value: Uint8Array; deleted?: true } {
+  return value === null || value === undefined ? { value: new Uint8Array(), deleted: true } : { value };
+}
 
 /** Headers as text, as the port carries them; a header repeated on the message keeps its last value. */
 export function textHeaders(headers: ConfluentReceivedHeaders | undefined): Readonly<Record<string, string>> | undefined {

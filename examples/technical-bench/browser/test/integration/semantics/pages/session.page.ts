@@ -13,5 +13,7 @@ export const SessionPage = UI.page({
     // The page shows it to nobody: a member asking for it is refused.
     adminTools: UI.components.button('Admin tools'),
     name: UI.by.label('Name'),
+    whereFrom: UI.components.button('Where am I from'),
+    locale: UI.components.element(UI.by.testId('locale'), { description: 'The language and time zone the page sees' }),
   },
 });

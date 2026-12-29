@@ -14,8 +14,8 @@ const SHOP: UseCaseProject = {
   useCases: [{ name: 'listOrders', file: '/shop/semantics/domains/ordering/use-cases.ts', routes: ['GET /orders'] }],
   routes: ['GET /orders', 'POST /orders', 'DELETE /orders/:id'],
   events: [
-    { name: 'stockShortage', file: '/shop/semantics/events/inventory.ts', id: 'StockShortage', topic: 'inventory', producer: 'inventory' },
-    { name: 'parcelShipped', file: '/shop/semantics/events/shipping.ts', id: 'ParcelShipped', topic: 'shipments', producer: 'shipping' },
+    { name: 'stockShortage', file: '/shop/semantics/messages/inventory.ts', id: 'StockShortage', topic: 'inventory', producer: 'inventory' },
+    { name: 'parcelShipped', file: '/shop/semantics/messages/shipping.ts', id: 'ParcelShipped', topic: 'shipments', producer: 'shipping' },
   ],
   factories: [],
   pages: [],
@@ -182,17 +182,17 @@ describe('a use case asked in a terminal', () => {
     expect(answers.trigger).toMatchObject({ kind: 'http', route: 'POST /orders' });
   });
 
-  it('asks what triggers it even in a project that declares no event yet: one can be created', async () => {
+  it('asks what triggers it even in a project that declares no message yet: one can be created', async () => {
     const prompter = answering(['Reorder the missing stock', '', 'catalog', 'event', 'inventory', 'inventory', 'StockLow', '']);
 
     const answers = await completeUseCase({}, { ...SHOP, events: [] }, translate, prompter);
 
     expect(questionOf(prompter, 'What triggers it')).toBeDefined();
-    expect(questionOf(prompter, 'Which event')).toBeUndefined();
+    expect(questionOf(prompter, 'Which message')).toBeUndefined();
     expect(answers.trigger).toMatchObject({ kind: 'event', newEvent: { producer: 'inventory' } });
   });
 
-  it('asks which event, and neither access nor actors, for a use case an event triggers', async () => {
+  it('asks which message, and neither access nor actors, for a use case a message triggers', async () => {
     const prompter = answering(['Reorder the missing stock', '', 'catalog', 'event', 'stockShortage']);
 
     const answers = await completeUseCase({}, SHOP, translate, prompter);
@@ -201,12 +201,12 @@ describe('a use case asked in a terminal', () => {
     expect(questionOf(prompter, 'Who may call it')).toBeUndefined();
   });
 
-  it('groups the declared events by the service that publishes them, then offers a new one', async () => {
+  it('groups the declared messages by the service that publishes them, then offers a new one', async () => {
     const prompter = answering(['Reorder the missing stock', '', 'catalog', 'event', 'stockShortage']);
 
     await completeUseCase({}, SHOP, translate, prompter);
 
-    const choices = questionOf(prompter, 'Which event')?.choices ?? [];
+    const choices = questionOf(prompter, 'Which message')?.choices ?? [];
     expect(choices.map((choice) => [choice.value, choice.group])).toEqual([
       ['stockShortage', 'inventory'],
       ['parcelShipped', 'shipping'],
@@ -215,7 +215,7 @@ describe('a use case asked in a terminal', () => {
     expect(choices[0]?.description).toContain('StockShortage');
   });
 
-  it('creates an event: its producer, its topic among the producer’s, its name on the wire, its constant proposed', async () => {
+  it('creates a message: its producer, its topic among the producer’s, its name on the wire, its constant proposed', async () => {
     const prompter = answering(['Reorder the missing stock', '', 'catalog', 'event', '\u0000new', 'inventory', 'inventory', 'StockLow', '']);
 
     const answers = await completeUseCase({}, SHOP, translate, prompter);
@@ -226,7 +226,7 @@ describe('a use case asked in a terminal', () => {
     expect(answers.trigger).toEqual({ kind: 'event', event: 'stockLow', newEvent: { producer: 'inventory', topic: 'inventory', id: 'StockLow', name: 'stockLow' } });
   });
 
-  it('creates an event of a new producer, its topic typed', async () => {
+  it('creates a message of a new producer, its topic typed', async () => {
     const prompter = answering(['Notify a carrier', '', 'catalog', 'event', '\u0000new', '\u0000new', 'carrier', 'pickups', 'PickupBooked', '']);
 
     const answers = await completeUseCase({}, SHOP, translate, prompter);
@@ -234,7 +234,7 @@ describe('a use case asked in a terminal', () => {
     expect(answers.trigger).toMatchObject({ newEvent: { producer: 'carrier', topic: 'pickups', id: 'PickupBooked', name: 'pickupBooked' } });
   });
 
-  it('refuses an event already declared at the same address, and a constant already taken', async () => {
+  it('refuses a message already declared at the same address, and a constant already taken', async () => {
     const prompter = answering(['Reorder the missing stock', '', 'catalog', 'event', '\u0000new', 'inventory', 'inventory', 'StockShortage', 'StockLow', 'stockShortage', 'stockLow']);
 
     await completeUseCase({}, SHOP, translate, prompter);
@@ -274,7 +274,7 @@ describe('a use case asked in a terminal', () => {
     expect(choices?.[1]?.description).toBe(`json: stamp\n${stamp}\n/shop/semantics/init.ts:12`);
   });
 
-  it('recommends the factory named as the service that publishes the event, chosen by Enter', async () => {
+  it('recommends the factory named as the service that publishes the message, chosen by Enter', async () => {
     const prompter = answering(['Reorder the missing stock', '', 'catalog', 'event', '\u0000new', 'inventory', 'inventory', 'StockLow', '', '']);
     const factories = [
       { name: 'shipping', written: 'shipping: stamp', file: '/shop/semantics/init.ts', line: 12 },
@@ -289,7 +289,7 @@ describe('a use case asked in a terminal', () => {
     expect(answers.trigger).toMatchObject({ newEvent: { factory: 'inventory' } });
   });
 
-  it('recommends rather the factory the other events of that service already name', async () => {
+  it('recommends rather the factory the other messages of that service already name', async () => {
     const prompter = answering(['Reorder the missing stock', '', 'catalog', 'event', '\u0000new', 'inventory', 'inventory', 'StockLow', '', '']);
     const events = [{ ...SHOP.events[0]!, factory: 'avro' }, SHOP.events[1]!];
     const factories = [
@@ -368,20 +368,20 @@ describe('a use case given by options, outside a terminal', () => {
     expect((await completeUseCase({ ...GIVEN, name: 'createOrder' }, SHOP, translate)).name).toBe('createOrder');
   });
 
-  it('creates an event given as producer:topic:Event', async () => {
+  it('creates a message given as producer:topic:Message', async () => {
     const answers = await completeUseCase({ description: 'Reorder the missing stock', domain: 'catalog', newEvent: 'inventory:inventory:StockLow' }, SHOP, translate);
 
     expect(answers.trigger).toEqual({ kind: 'event', event: 'stockLow', newEvent: { producer: 'inventory', topic: 'inventory', id: 'StockLow', name: 'stockLow' } });
   });
 
-  it('refuses a new event that is not producer:topic:Event, or already declared', async () => {
+  it('refuses a new message that is not producer:topic:Message, or already declared', async () => {
     const given = { description: 'Reorder the missing stock', domain: 'catalog' };
 
     await expect(completeUseCase({ ...given, newEvent: 'inventory:StockLow' }, SHOP, translate)).rejects.toBeInstanceOf(InvalidArgumentError);
     await expect(completeUseCase({ ...given, newEvent: 'inventory:inventory:StockShortage' }, SHOP, translate)).rejects.toBeInstanceOf(InvalidArgumentError);
   });
 
-  it('takes an event', async () => {
+  it('takes a message', async () => {
     const answers = await completeUseCase({ description: 'Reorder the missing stock', domain: 'catalog', event: 'stockShortage' }, SHOP, translate);
 
     expect(answers.trigger).toEqual({ kind: 'event', event: 'stockShortage' });
@@ -402,7 +402,7 @@ describe('a use case given by options, outside a terminal', () => {
     expect(answers.trigger).toEqual({ kind: 'http', route: 'POST /orders', access: 'authenticated' });
   });
 
-  it('refuses an access, an event or a route it does not know', async () => {
+  it('refuses an access, a message or a route it does not know', async () => {
     await expect(completeUseCase({ ...GIVEN, access: 'private' }, SHOP, translate)).rejects.toBeInstanceOf(InvalidArgumentError);
     await expect(completeUseCase({ ...GIVEN, route: undefined, event: 'stockLow' }, SHOP, translate)).rejects.toBeInstanceOf(InvalidArgumentError);
     await expect(completeUseCase({ ...GIVEN, route: 'orders' }, SHOP, translate)).rejects.toBeInstanceOf(InvalidArgumentError);
@@ -424,7 +424,7 @@ const STOREFRONT: UseCaseProject = {
 
 describe('a use case played on the screen', () => {
   // A front serves no route: its HTTP calls are what its gestures cause, checked on the mocks, never what a test calls.
-  it('offers the screen in place of an HTTP call in a project that declares pages, an event still', async () => {
+  it('offers the screen in place of an HTTP call in a project that declares pages, a message still', async () => {
     const back = answering(['Place an order', '', 'ordering', 'http', 'POST /orders', 'authenticated', 'n']);
     await completeUseCase({}, SHOP, translate, back);
     expect(questionOf(back, 'What triggers it')?.choices?.map((choice) => choice.value)).toEqual(['http', 'event']);

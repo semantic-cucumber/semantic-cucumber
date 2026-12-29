@@ -2,6 +2,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { defineConfig, type Plugin } from 'vitest/config';
 import { reportClientBundleVitePlugin } from './packages/cucumber/build/report-client-text.ts';
+import { pageScriptVitePlugin } from './packages/ide-views/build/page-script-text.ts';
 import { rrwebBundleVitePlugin } from './packages/replay/build/rrweb-bundle-text.ts';
 
 // The comparisons load a library from before the template left, whose page is an .html import: read
@@ -14,14 +15,14 @@ const htmlAsText = (): Plugin => ({
   },
 });
 
-// The same contract for the report's stylesheet, which Vite would otherwise take for the page's CSS, emptied under
+// The same contract for the report's stylesheet and the style sheets of the editor views, which Vite would otherwise take for the page's CSS, emptied under
 // Vitest: resolved under a name no CSS plugin claims, then read as text.
 const CSS_AS_TEXT = '\0css-as-text:';
 const cssAsText = (): Plugin => ({
   name: 'css-as-text',
   enforce: 'pre',
   resolveId(id, importer) {
-    if (id.endsWith('.css') && importer?.includes('/packages/cucumber/')) return `${CSS_AS_TEXT}${path.resolve(path.dirname(importer), id)}-text`;
+    if (id.endsWith('.css') && (importer?.includes('/packages/cucumber/') || importer?.includes('/packages/ide-views/'))) return `${CSS_AS_TEXT}${path.resolve(path.dirname(importer), id)}-text`;
   },
   load(id) {
     if (id.startsWith(CSS_AS_TEXT)) return `export default ${JSON.stringify(fs.readFileSync(id.slice(CSS_AS_TEXT.length, -'-text'.length), 'utf8'))};`;
@@ -42,7 +43,7 @@ const virtualModulesNeverKept: Plugin = {
 const WITHOUT_NODE_STORAGE = Number(process.versions.node.split('.')[0]) >= 25 ? ['--no-experimental-webstorage'] : [];
 
 export default defineConfig({
-  plugins: [virtualModulesNeverKept, htmlAsText(), cssAsText(), rrwebBundleVitePlugin, reportClientBundleVitePlugin],
+  plugins: [virtualModulesNeverKept, htmlAsText(), cssAsText(), rrwebBundleVitePlugin, reportClientBundleVitePlugin, pageScriptVitePlugin],
   test: {
     reporters: ['dot'],
     // The heaviest tests compute for two seconds alone, and three times that among the others.

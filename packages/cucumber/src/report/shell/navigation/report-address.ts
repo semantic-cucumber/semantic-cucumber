@@ -37,7 +37,7 @@ export function createReportAddress(): ReportAddressCodec {
   const CLOSED: Partial<Record<(typeof ORDER)[number], readonly string[]>> = {
     tab: ['summary', 'explorer', 'rights', 'useCases', 'pages', 'elements', 'scenarios'],
     explore: ['actions', 'systems', 'scenario', 'apis', 'events', 'incomplete', 'failures'],
-    problem: ['testGaps', 'outOfCoverage', 'undefinedStep', 'unassertedEffect', 'uncalledMock', 'missedOutage', 'unmockedQuery', 'classicGiven', 'classicThen', 'noUseCase', 'severalActs'],
+    problem: ['testGaps', 'outOfCoverage', 'undefinedStep', 'unassertedEffect', 'uncalledMock', 'missedOutage', 'unmockedQuery', 'earlyEmptiness', 'classicGiven', 'classicThen', 'noUseCase', 'severalActs'],
     view: ['box', 'sequence', 'replay'],
     pageView: ['elements', 'scenarios'],
     family: ['read', 'touch', 'undeclared'],

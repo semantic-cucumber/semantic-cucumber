@@ -8,7 +8,7 @@ export interface TestGapReason {
 }
 
 /** From the gravest: what nobody checks, what nobody prepared, then what the scenario prepared for nothing. */
-const RANKS: Readonly<Record<'holes' | ScenarioGap, number>> = { holes: 1, unmockedQuery: 2, missedOutage: 3, uncalledMock: 4 };
+const RANKS: Readonly<Record<'holes' | ScenarioGap, number>> = { holes: 1, unmockedQuery: 2, missedOutage: 3, uncalledMock: 4, earlyEmptiness: 5 };
 
 export type TestGapReasonKind = keyof typeof RANKS;
 

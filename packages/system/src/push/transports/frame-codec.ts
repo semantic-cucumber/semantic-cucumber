@@ -1,14 +1,12 @@
+import type { Adapters } from '../../adapters';
 import type { PushedMessage } from '../push-client';
 
-/**
- * How the frames of a channel translate to messages and back: the convention of the server, the same for every
- * frame of the connection. `read` receives the frame parsed from JSON, or its text when it is not JSON, and
- * returns `undefined` for a frame that is no message the views know; a string `write` returns is sent as is.
- */
-export interface FrameCodec {
+export interface FrameCodecShape {
   read(frame: unknown): PushedMessage | undefined;
   write(subject: string, body: unknown): unknown;
 }
+
+export type FrameCodec = Adapters.FrameCodec;
 
 /** How the subject of a frame is read: a field of it (`type` by default), or a codec for any other convention. */
 export type FrameConvention =

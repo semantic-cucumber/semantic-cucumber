@@ -7,11 +7,12 @@ import { withOperations, type EffectDependencies } from '../../../src/runtime/st
 import { executionLog } from '../../../src/runtime/observation/execution-log';
 import { beginScenarioTrace, endScenarioTrace } from '../../../src/model/scenario-trace';
 import { dataTable, stepHarness } from '../steps/play-step';
+import { builtByLibrary } from '../../built-by-library';
 
 class Customer extends Actor {}
 
-const sessionsDb = { name: 'db:shipping' };
-const profiles = { name: 'customer-profiles' };
+const sessionsDb = builtByLibrary({ name: 'db:shipping' });
+const profiles = builtByLibrary({ name: 'customer-profiles' });
 const approve = UseCase.define({ description: 'Approve a request', exec: async (_actor: Actor, _input: { target?: string }) => 'approved' });
 
 type Operations = Record<SemanticOperation, (...args: any[]) => any>; // eslint-disable-line @typescript-eslint/no-explicit-any

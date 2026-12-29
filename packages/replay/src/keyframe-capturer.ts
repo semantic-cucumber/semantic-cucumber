@@ -1,25 +1,27 @@
-import type { DomKeyframe, OutcomeHighlight, ReplayHighlight, ReplayInteractive, ReplayScreenFacts, ReplayTarget, ReplayVerb, SerializedLocator } from '@semantic-cucumber/system';
+
+
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { captureSourceOf, CONCEALED_VALUE, installSource, MARK_ACTS_ON_SOURCE, MARK_DESTINATION_SOURCE, markSource } from './page-agent';
 import type { PageScripting } from './page-scripting';
 
 /** What the page agent returns. */
 interface PageCapture {
   readonly url: string;
-  readonly viewport: DomKeyframe['viewport'];
-  readonly scroll: DomKeyframe['scroll'];
+  readonly viewport: Adapters.DomKeyframe['viewport'];
+  readonly scroll: Adapters.DomKeyframe['scroll'];
   readonly snapshot: unknown;
-  readonly target?: ReplayTarget;
+  readonly target?: Adapters.ReplayTarget;
   /** The field the gesture types into is a password field: the page shows dots, and so does the replay. */
   readonly concealsValue?: boolean;
-  readonly destination?: ReplayTarget;
-  readonly highlights?: readonly ReplayHighlight[];
-  readonly interactives?: readonly ReplayInteractive[];
-  readonly screen?: ReplayScreenFacts;
+  readonly destination?: Adapters.ReplayTarget;
+  readonly highlights?: readonly Adapters.ReplayHighlight[];
+  readonly interactives?: readonly Adapters.ReplayInteractive[];
+  readonly screen?: Adapters.ReplayScreenFacts;
 }
 
 /** A gesture about to happen, as the tool knows it: its elements are the tool's own handles. */
 export interface GestureAbout<Element> {
-  readonly verb: ReplayVerb;
+  readonly verb: Adapters.ReplayVerb;
   /** Absent for a key press, which acts on whatever has the focus. */
   readonly element?: Element;
   readonly value?: string;
@@ -31,8 +33,8 @@ export interface GestureAbout<Element> {
    */
   readonly actsOn?: Element;
   /** How the test designated them: carried as data, for the replay to name them. */
-  readonly targetLocator?: SerializedLocator;
-  readonly destinationLocator?: SerializedLocator;
+  readonly targetLocator?: Adapters.SerializedLocator;
+  readonly destinationLocator?: Adapters.SerializedLocator;
   /** For an event received: how it reached the page. */
   readonly channel?: string;
 }
@@ -63,7 +65,7 @@ export class KeyframeCapturer<Element> {
     this.scopes = selectors;
   }
 
-  async beforeGesture(gesture: GestureAbout<Element>): Promise<DomKeyframe | undefined> {
+  async beforeGesture(gesture: GestureAbout<Element>): Promise<Adapters.DomKeyframe | undefined> {
     if (gesture.destination !== undefined) await this.markDestination(gesture.destination);
     if (gesture.actsOn !== undefined) await this.markActsOn(gesture.actsOn);
     const capture = await this.capture(gesture.element, gesture.verb === 'press');
@@ -83,7 +85,7 @@ export class KeyframeCapturer<Element> {
     };
   }
 
-  async outcome(highlights: readonly OutcomeHighlight[] = []): Promise<DomKeyframe | undefined> {
+  async outcome(highlights: readonly Adapters.OutcomeHighlight[] = []): Promise<Adapters.DomKeyframe | undefined> {
     await this.mark(highlights);
     const capture = await this.capture();
     if (capture === undefined) return undefined;
@@ -95,7 +97,7 @@ export class KeyframeCapturer<Element> {
   }
 
   // Marking is best effort: an element that cannot be resolved is simply not highlighted.
-  private async mark(highlights: readonly OutcomeHighlight[]): Promise<void> {
+  private async mark(highlights: readonly Adapters.OutcomeHighlight[]): Promise<void> {
     const { locate, runOnAll } = this.scripting;
     if (locate === undefined || runOnAll === undefined) return;
     for (const highlight of highlights) {
@@ -140,11 +142,11 @@ export class KeyframeCapturer<Element> {
   }
 }
 
-function readableLocator(field: 'targetLocator' | 'destinationLocator', locator: SerializedLocator | undefined): Partial<Record<typeof field, SerializedLocator>> {
+function readableLocator(field: 'targetLocator' | 'destinationLocator', locator: Adapters.SerializedLocator | undefined): Partial<Record<typeof field, Adapters.SerializedLocator>> {
   return locator === undefined ? {} : { [field]: locator };
 }
 
-function frameOf(capture: PageCapture): Pick<DomKeyframe, 'url' | 'viewport' | 'scroll' | 'snapshot' | 'interactives' | 'screen'> {
+function frameOf(capture: PageCapture): Pick<Adapters.DomKeyframe, 'url' | 'viewport' | 'scroll' | 'snapshot' | 'interactives' | 'screen'> {
   return {
     url: capture.url,
     viewport: capture.viewport,

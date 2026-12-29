@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { Drivers, type WebSocketRouteHandle } from '../../../src/index';
+import type { Adapters } from '../../../src/adapters';
+import { Drivers } from '../../../src/internal';
 
 function interceptedSocket() {
   const listeners: ((frame: string) => void)[] = [];
-  const handle: WebSocketRouteHandle = {
+  const handle: Adapters.WebSocketRouteHandle = {
     send: async () => undefined,
     onMessage: (listener) => {
       listeners.push(listener);

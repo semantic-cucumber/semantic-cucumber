@@ -34,7 +34,12 @@ function Lead({ lead, path }: { readonly lead: CrossingLead; readonly path: stri
   const { translate } = usePageContext();
   return (
     <details class="fp-lead">
-      <summary {...shownAt(`${path}.label`)}>{translate(lead.label)}</summary>
+      <summary
+        title={lead.hint && translate(lead.hint)}
+        {...(lead.hint ? { 'data-shown-title': `${path}.hint` } : {})}
+        {...shownAt(`${path}.label`)}
+        dangerouslySetInnerHTML={{ __html: translate(lead.label) }}
+      />
       <ul>
         {lead.actions.map((action, at) => (
           <li {...shownAt(`${path}.actions.${at}`)}>{translate(action)}</li>

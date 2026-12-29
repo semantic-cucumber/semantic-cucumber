@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Incompleteness } from '../../../../../../../../src/model/judgements/project/migration/incomplete-scenarios';
 import { domainGroups, filterIncomplete, incompleteRows, shownFamilies, shownKinds, stepsWithProblems } from '../../../../../../../../src/report/pages/run-report/back/explorer/screens/incomplete/incomplete-reading';
 
-const counts = { noUseCase: 1, classicGiven: 2, classicThen: 0, undefinedStep: 0, severalActs: 0, unassertedEffect: 0, uncalledMock: 1, missedOutage: 0, unmockedQuery: 0 };
+const counts = { noUseCase: 1, classicGiven: 2, classicThen: 0, undefinedStep: 0, severalActs: 0, unassertedEffect: 0, uncalledMock: 1, missedOutage: 0, unmockedQuery: 0, earlyEmptiness: 0 };
 
 const incompleteness: Incompleteness = {
   measuredWithRun: true,
@@ -88,7 +88,7 @@ describe('the incomplete scenarios grouped by domain', () => {
     total: 7,
     complete: 2,
     semantic: 2,
-    counts: { noUseCase: 2, classicGiven: 0, classicThen: 2, undefinedStep: 0, severalActs: 0, unassertedEffect: 0, uncalledMock: 0, missedOutage: 0, unmockedQuery: 0 },
+    counts: { noUseCase: 2, classicGiven: 0, classicThen: 2, undefinedStep: 0, severalActs: 0, unassertedEffect: 0, uncalledMock: 0, missedOutage: 0, unmockedQuery: 0, earlyEmptiness: 0 },
     scenarios: [
       { key: 'order:3', problems: [{ kind: 'classicThen', line: 6 }] },
       { key: 'order:9', problems: [{ kind: 'noUseCase', line: 11 }, { kind: 'classicThen', line: 12 }] },

@@ -1,5 +1,5 @@
 import { back, Systems } from '../../src/index';
-import { message } from '../../src/push/push';
+import { pushMessage } from '../../src/push/push';
 import type { JournalObservable } from '../../src/core/journal';
 
 /** Compiled, never run: a view is declared through `with` or `create`, never by a field of its own. */
@@ -8,12 +8,12 @@ type ShippedNews = { orderId: string };
 class LiveChannel extends Systems.PushChannel.with({
   name: 'push:live',
   messages: {
-    orderShipped: message<ShippedNews>('orderShipped'),
-    orderId: message('orderShipped', (payload) => (payload as ShippedNews).orderId),
-    raw: message('orderDelivered'),
+    orderShipped: pushMessage<ShippedNews>('orderShipped'),
+    orderId: pushMessage('orderShipped', (payload) => (payload as ShippedNews).orderId),
+    raw: pushMessage('orderDelivered'),
   },
 }) {}
-const liveChannel = new LiveChannel();
+const liveChannel = LiveChannel.create();
 
 // The payload, typed as declared; what decode returns; or the payload untyped.
 const shipped: JournalObservable<ShippedNews> = liveChannel.messages.orderShipped;
@@ -33,8 +33,6 @@ void liveChannel.messages.orderCancelled;
 // @ts-expect-error — no name.
 Systems.PushChannel.with({ messages: {} });
 
-void Systems.Browser.create({ name: 'ui' });
-
 // The former field form: extending the family itself leaves a class nobody can build.
 class FieldDeclared extends Systems.PushChannel {
   readonly name = 'push:live';
@@ -48,19 +46,13 @@ class FieldDeclaredDatabase extends Systems.SqlDatabase {
 // @ts-expect-error — the same for every family.
 new FieldDeclaredDatabase();
 
-class FieldDeclaredBrowser extends Systems.Browser {
-  readonly name = 'ui';
-}
-// @ts-expect-error — the browser too.
-new FieldDeclaredBrowser();
-
 // A push view sends through its driver, which stays its own.
 class SendingChannel extends Systems.PushChannel.with({ name: 'push:live', messages: {} }) {
   async mute(orderId: string): Promise<void> {
     await this.driver.send('mute', { orderId });
   }
 }
-const sendingChannel = new SendingChannel();
+const sendingChannel = SendingChannel.create();
 void sendingChannel.mute('o-1');
 // @ts-expect-error — the driver is not part of what a phrase reaches.
 void sendingChannel.driver;
@@ -75,3 +67,19 @@ back().withPush('sse', { url: 'http://localhost/live/events', protocols: ['beare
 back().withPush('socket.io', { url: 'http://localhost', subjectField: 'type' });
 // @ts-expect-error — a field or a codec, not both.
 back().withPush('websocket', { url: 'ws://localhost/live', subjectField: 'type', codec: { read: () => undefined, write: () => '' } });
+
+// A declared view is instantiated by create(), as a view extending it: new does not compile.
+// @ts-expect-error — the constructor asks for the seal of a declaration, which no project holds.
+new LiveChannel();
+class AuditedChannel extends LiveChannel {
+  readonly audited = true;
+}
+const audited: AuditedChannel = AuditedChannel.create();
+void audited.audited;
+void audited.messages.orderShipped;
+
+// A system with operations is instantiated by create() alike: its constructor asks for the seal too.
+class Partner extends Systems.ExternalApi.with({ name: 'partner', operations: {} }) {}
+// @ts-expect-error — the constructor asks for the seal of a declaration, which no project holds.
+new Partner(() => undefined as never);
+void Partner.create();

@@ -32,15 +32,15 @@ export function frozenModel(overrides: Partial<Record<keyof SnapshotModel, unkno
 
 export function snapshot(overrides: Partial<ProjectSnapshot> = {}, revision: Partial<ProjectSnapshot['revision']> = {}): ProjectSnapshot {
   return {
-    version: 1,
+    format: 2,
     at: '2026-10-06T10:00:00.000Z',
     revision: { commit: 'abc123', branch: 'main', dirty: false, ...revision },
-    stack: '',
-    source: { kind: 'local', name: 'laptop' },
+    played: { stack: '' },
+    measuredBy: { kind: 'local', id: 'laptop' },
     origin: 'run',
     measures: { scenarios: 16, semanticPercent: 80 },
     domains: [],
-    actions: [],
+    useCases: [],
     ...overrides,
   };
 }

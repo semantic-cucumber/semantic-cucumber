@@ -1,3 +1,4 @@
+import { refuseEqualsFilter, refuseMatchesFilter, refuseUnreadFilterKeys } from '../body-filter-refusals';
 import { noteOutageStub } from '../stubbed-queries';
 import { httpDriverFor } from '../../drivers/mounted-drivers';
 import type { ExternalApiDriver } from '../external-api.driver';
@@ -8,11 +9,12 @@ import { declarationSeal, declareView, type DeclarationSeal } from '../../core/v
 import type { StubsResolver, CommandDeclaration, QueryDeclaration, OperationDeclaration, OutboundFamily, OperationDeclarations, SystemDeclaration } from './operation-types';
 import { failsWithStub, placedAndNoted } from './stubs';
 import { undeclaredCallsOf } from './recorded-calls';
-import { Operation, Query } from './operation';
+import { Command, Query } from './operation';
+import type { BUILT_BY_SEMANTIC_CUCUMBER } from '../../core/built-by-library';
 
 type BoundOperation<D extends OperationDeclaration<string>, F extends OutboundFamily> =
   D extends QueryDeclaration<infer P, infer Q, infer R> ? Query<P, Q, R> :
-  D extends CommandDeclaration<infer P, infer Q, infer R> ? Operation<P, Q, R> & { readonly semanticFamily: F } :
+  D extends CommandDeclaration<infer P, infer Q, infer R> ? Command<P, Q, R> & { readonly semanticFamily: F } :
   never;
 
 type FamilyOf<C> = C extends { readonly semanticFamily: infer F extends OutboundFamily } ? F : 'call';
@@ -23,7 +25,7 @@ export type BoundOperations<T extends OperationDeclarations, F extends OutboundF
 
 /**
  * Binds declared operations to the system that serves them. Internal: a corpus declares a
- * system (`Systems.ExternalAPI.create`, `Systems.X.with`), never a bare bag of operations,
+ * system (`Systems.ExternalApi.create`, `Systems.X.with`), never a bare bag of operations,
  * which would not be observable as a whole.
  */
 export function createOperations<T extends OperationDeclarations>(
@@ -45,15 +47,16 @@ export function createOperations<T extends OperationDeclarations>(
       ? [() => httpDriverFor(declaredBackend(system)), stubsOrDeclared as T]
       : [() => stubsOrDeclared as ExternalApiDriver, maybeDeclared];
 
-  const bound: Record<string, Operation<string> | Query<string>> = {};
+  const bound: Record<string, Command<string> | Query<string>> = {};
   const identity = systemKey(system);
 
   for (const [key, declaration] of Object.entries(declared)) {
     const name = `${identity}:${key}`;
+    refuseDeclaredBodyFilter(name, declaration.definition.match.body);
     if (declaration.kind === 'query') {
       bound[key] = Query.bind(name, identity, declaration, resolveStubs);
     } else {
-      bound[key] = Operation.bind(name, identity, declaration, resolveStubs);
+      bound[key] = Command.bind(name, identity, declaration, resolveStubs);
     }
   }
 
@@ -74,8 +77,9 @@ export type ComposedSystem<C, T extends OperationDeclarations> = Omit<C, 'since'
 
 /** The base class `X.with(declaration)` returns: extend it for behaviour, then `create()`. */
 export interface DeclaredSystemClass<B extends CompositeClass, T extends OperationDeclarations> {
-  new (resolve: StubsResolver): B['prototype'];
-  create<C extends OperationComposite>(this: new (resolve: StubsResolver) => C): ComposedSystem<C, T>;
+  new (resolve: StubsResolver, seal: DeclarationSeal): B['prototype'];
+  /** Instantiates the declared system and links its operations. `new` cannot. */
+  create<C extends OperationComposite>(this: new (resolve: StubsResolver, seal: DeclarationSeal) => C): ComposedSystem<C, T>;
 }
 
 /**
@@ -91,6 +95,8 @@ export abstract class OperationComposite implements System, Observable<Composite
   // Set by the class `with` builds, never by the corpus: abstract, it would be demanded of every subclass.
   declare readonly name: string;
 
+  declare readonly [BUILT_BY_SEMANTIC_CUCUMBER]: true;
+
   // A true private field: a data property would be picked up as a second journal of the same name.
   #parts?: CompositeObservable;
 
@@ -104,7 +110,7 @@ export abstract class OperationComposite implements System, Observable<Composite
     private readonly resolveDriver: StubsResolver,
     seal: DeclarationSeal,
     declaration: { readonly name: string } | undefined,
-    family = 'ExternalAPI',
+    family = 'ExternalApi',
   ) {
     declareView(this, seal, family, declaration);
   }
@@ -118,7 +124,7 @@ export abstract class OperationComposite implements System, Observable<Composite
   }
 
   /**
-   * The base class of a system with behaviour of its own:
+   * The base class of a system with behaviour of its own, instantiated by `create()`:
    * `class Mailbox extends Systems.Mailbox.with({ name, operations }) { fails() {…} }`.
    */
   static with<B extends CompositeClass, T extends OperationDeclarations>(
@@ -132,11 +138,11 @@ export abstract class OperationComposite implements System, Observable<Composite
     class Declared extends Base {
       readonly name = identity;
 
-      constructor(resolve: StubsResolver) {
-        super(resolve, declarationSeal(), { name: identity });
+      constructor(resolve: StubsResolver, seal: DeclarationSeal) {
+        super(resolve, seal, { name: identity });
       }
 
-      static create<C extends OperationComposite>(this: new (resolve: StubsResolver) => C): ComposedSystem<C, T> {
+      static create<C extends OperationComposite>(this: new (resolve: StubsResolver, seal: DeclarationSeal) => C): ComposedSystem<C, T> {
         return OperationComposite.compose(this, declaration);
       }
     }
@@ -144,11 +150,11 @@ export abstract class OperationComposite implements System, Observable<Composite
   }
 
   private static compose<C extends OperationComposite, T extends OperationDeclarations>(
-    SystemClass: new (resolve: StubsResolver) => C,
+    SystemClass: new (resolve: StubsResolver, seal: DeclarationSeal) => C,
     declaration: SystemDeclaration<T>,
   ): ComposedSystem<C, T> {
     const resolveStubs: StubsResolver = () => httpDriverFor(declaredBackend(declaration));
-    const instance = new SystemClass(resolveStubs);
+    const instance = new SystemClass(resolveStubs, declarationSeal());
     backendBySystem.set(instance, declaredBackend(declaration));
     const operations = createOperations(declaration, declaration.operations);
     // Queries are observable but are the effect of nothing: as leaves, `none()` would watch
@@ -187,7 +193,7 @@ export abstract class OperationComposite implements System, Observable<Composite
     return this.composite().deltaReadBy(delta, read);
   }
 
-  /** Every operation fails: one phrase says the system is down, and no operation added later is forgotten. */
+  /** Every declared operation answers 503, as when the whole service is down. */
   unavailable(): Promise<void> {
     return this.failEveryOperation(503);
   }
@@ -231,16 +237,23 @@ export abstract class OperationComposite implements System, Observable<Composite
 /**
  * An active external collaborator: a partner the application talks to.
  *
- * `Systems.ExternalAPI.create({ name, operations })` when it needs no behaviour of its own,
- * `class X extends Systems.ExternalAPI.with({ name, operations }) { … }` otherwise.
+ * `Systems.ExternalApi.create({ name, operations })` when it needs no behaviour of its own,
+ * `class X extends Systems.ExternalApi.with({ name, operations }) { … }` otherwise.
  */
 export abstract class ExternalApiSystem extends OperationComposite {
   override readonly semanticFamily = 'call' as const;
 
   protected constructor(resolveDriver: StubsResolver, seal: DeclarationSeal, declaration: { readonly name: string }) {
-    super(resolveDriver, seal, declaration, 'ExternalAPI');
+    super(resolveDriver, seal, declaration, 'ExternalApi');
   }
 
+  /**
+   * Declares a system in one call, when it needs no method of your own. Otherwise extend `with(…)`.
+   *
+   * ```ts
+   * const payments = Systems.ExternalApi.create({ name: 'payments', operations });
+   * ```
+   */
   static create<T extends OperationDeclarations>(
     declaration: SystemDeclaration<T>,
   ): ComposedSystem<ExternalApiSystem, T> {
@@ -293,4 +306,12 @@ export function backendOf(system: unknown): string | undefined {
 /** An external API or a mailbox: measured by its calls, scenario by scenario, never as a whole left unmeasured. */
 export function isOperationSystem(value: unknown): boolean {
   return value instanceof OperationComposite;
+}
+
+// A body filter declared with the operation is placed as one written on the mock: it is refused alike.
+function refuseDeclaredBodyFilter(name: string, body: { readonly matches?: readonly Record<string, unknown>[]; readonly equals?: Record<string, unknown> } | undefined): void {
+  if (body === undefined) return;
+  refuseUnreadFilterKeys(name, body);
+  refuseMatchesFilter(name, ...(body.matches ?? []));
+  if (body.equals !== undefined) refuseEqualsFilter(name, body.equals);
 }

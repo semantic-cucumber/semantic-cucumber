@@ -6,7 +6,7 @@ import { renderServerHome } from '../../../../src/report/pages/server-home/serve
 import { renderProjectHome } from '../../../../src/report/pages/project/project-home-page';
 import { renderFromModel } from '../../../../src/report/pages/run-report/document/render-report';
 import { asServedAt } from '../../../entry-points/server/served-page-fixture';
-import { storedProjectPath } from '../../../../src/workspace/history/run-repository';
+import { storedProjectPath } from '../../../../src/workspace/registry/identity/project-identity';
 
 const result = { models: [], actions: [], featureFiles: 1, stepFiles: 1 } as unknown as CheckResult;
 

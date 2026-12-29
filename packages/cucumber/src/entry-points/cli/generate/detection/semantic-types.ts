@@ -3,15 +3,13 @@ import path from 'node:path';
 import { directoryEntries } from '../../../../support/directory-entries';
 import { actorRegistrations } from '../../../../analysis/declarations/actor-kinds';
 import { readMessageFactories } from '../../../../analysis/declarations/events';
+import { SEMANTIC_TYPES_FILE } from '../../../../analysis/sources/generated-types-file';
+import { importedNamesIn } from '../../../../analysis/sources/imported-names';
 import { blankComments } from '../../../../analysis/sources/source-text';
+import { isActorsModule, SEMANTIC_CUCUMBER_FRONT_MODULE, SEMANTIC_CUCUMBER_MODULE } from '../../../../support/module-specifier';
 import type { FileWrite } from '../../../../authoring/planning/plan';
 import { indentOfSource } from '../../../../authoring/source/source-indent';
 import type { Indent } from '../../../../authoring/templates/templates';
-
-/** The file the generator owns, next to `init.ts`. */
-export const SEMANTIC_TYPES_FILE = 'semantic-types.generated.ts';
-
-const PACKAGE = '@semantic-cucumber/cucumber';
 
 /**
  * The generated augmentation of `SemanticTypes`, from the actors `init.ts` declares: each actor
@@ -24,7 +22,7 @@ export function semanticTypesSource(
   indent: Indent = indentOfSource(initSource) ?? '  ',
 ): string {
   const member = `${indent}${indent}`;
-  const imports = importedNames(initSource);
+  const imports = new Map(importedNamesIn(initSource).map((imported) => [imported.localName, imported]));
   const entries = actorRegistrations(initSource);
   const used = new Map<string, string[]>();
 
@@ -33,9 +31,9 @@ export function semanticTypesSource(
     const imported = imports.get(root);
     if (imported === undefined) return `${member}${key(type)}: unknown; // ${value}: not imported by init.ts`;
     // Imported under its own name, a name of the package is shadowed by the augmentation of that package: unused, or unresolved.
-    if (imported.from === PACKAGE) {
-      const alias = `Library${imported.name}`;
-      used.set(PACKAGE, [...new Set([...(used.get(PACKAGE) ?? []), `${imported.name} as ${alias}`])]);
+    if (isActorsModule(imported.from)) {
+      const alias = `${imported.from === SEMANTIC_CUCUMBER_FRONT_MODULE ? 'LibraryFront' : 'Library'}${imported.importedName}`;
+      used.set(imported.from, [...new Set([...(used.get(imported.from) ?? []), `${imported.importedName} as ${alias}`])]);
       return `${member}${key(type)}: InstanceType<typeof ${alias}${value.slice(root.length)}>;`;
     }
     used.set(imported.from, [...new Set([...(used.get(imported.from) ?? []), root])]);
@@ -56,7 +54,7 @@ export function semanticTypesSource(
     '// Kept in step with init.ts by run, check and generate. Do not edit; commit it.',
     ...importLines,
     '',
-    `declare module '${PACKAGE}' {`,
+    `declare module '${SEMANTIC_CUCUMBER_MODULE}' {`,
     `${indent}interface SemanticActors {`,
     ...members,
     `${indent}}`,
@@ -117,8 +115,9 @@ function balancedObject(content: string, opening: number): string {
 
 /** The actor types the generated file declares, to compare with those `initSemantics` declares. */
 export function generatedTypeNames(generatedSource: string): string[] {
-  const bodies = [...generatedSource.matchAll(/interface\s+Semantic(?:Actors|Types|TypeNames)\s*\{([\s\S]*?)\n\s*\}/gu)].map((match) => match[1] ?? '');
-  return bodies.flatMap((body) => [...body.matchAll(/^\s*('[^']+'|[\p{L}\p{N}_$]+)\s*:/gmu)].map((match) => (match[1] ?? '').replace(/^'|'$/g, '')));
+  // The bodies hold no brace, and a formatter closes an empty one on its opening line.
+  const bodies = [...generatedSource.matchAll(/interface\s+Semantic(?:Actors|Types|TypeNames)\s*\{([^{}]*)\}/gu)].map((match) => match[1] ?? '');
+  return bodies.flatMap((body) => [...body.matchAll(/^\s*('[^']+'|"[^"]+"|[\p{L}\p{N}_$]+)\s*:/gmu)].map((match) => (match[1] ?? '').replace(/^['"]|['"]$/g, '')));
 }
 
 export interface SemanticTypesDrift {
@@ -139,25 +138,6 @@ export function semanticTypesDrift(generatedSource: string, declared: readonly s
 
 function key(type: string): string {
   return /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(type) ? type : `'${type}'`;
-}
-
-/** Each name `init.ts` imports, with the module it comes from. */
-/** Each local name `init.ts` imports, with its module and the name it has there: `Library` → `Actors` of the package. */
-function importedNames(source: string): Map<string, { readonly from: string; readonly name: string }> {
-  const names = new Map<string, { readonly from: string; readonly name: string }>();
-  const content = blankComments(source);
-  for (const match of content.matchAll(/import\s+(?:type\s+)?([\s\S]*?)\s+from\s+['"]([^'"]+)['"]/gu)) {
-    const [, clause = '', from = ''] = match;
-    const named = /\{([\s\S]*)\}/u.exec(clause)?.[1];
-    for (const part of named?.split(',') ?? []) {
-      const [name = '', alias] = part.trim().replace(/^type\s+/u, '').split(/\s+as\s+/u).map((word) => word.trim());
-      const local = alias ?? name;
-      if (local !== '') names.set(local, { from, name });
-    }
-    const defaultName = /^([\p{L}\p{N}_$]+)/u.exec(clause.trim())?.[1];
-    if (defaultName !== undefined && !clause.trim().startsWith('{')) names.set(defaultName, { from, name: defaultName });
-  }
-  return names;
 }
 
 /** What `refreshSemanticTypes` found: the file, whether it differed from init.ts, and how. */

@@ -6,8 +6,8 @@ import { homeTrendsOf, trackLine, type HomeTrends } from './home-trends';
 import { endsAtItsLastRun, type RunRepository } from '../run-repository';
 import { projectCurves, type ProjectCurve } from './project-curves';
 import { changesBetween, type Change } from './what-changed';
-import { NO_BRANCH } from '../history-directory';
-import { storeIdOf } from '../project-store';
+import { NO_BRANCH } from '../branches/track-file-name';
+import { projectIdOf, type NamedProjectFolder } from '../../registry/identity/project-identity';
 
 /** What a project's home shows of its history: its gauges' recent moves, and the panel behind its History button. */
 export interface ProjectHistoryView {
@@ -23,7 +23,7 @@ export interface ProjectHistoryView {
  * The history of a project: the gauges move along the branch checked out on its default stack, and the panel draws
  * every curve it has — each branch on each stack —, that one first; none without a history.
  */
-export function projectHistoryView(history: HistoryDirectory, project: { readonly path: string; readonly name: string }, git: GitRun, now: Date, runs: RunRepository): ProjectHistoryView | undefined {
+export function projectHistoryView(history: HistoryDirectory, project: NamedProjectFolder, git: GitRun, now: Date, runs: RunRepository): ProjectHistoryView | undefined {
   if (runs.shown().track === undefined) return undefined;
   const [shown, ...others] = curvesOf(history, project, runs);
   const curves = [{ ...shown!, snapshots: endsAtItsLastRun(shown!.snapshots) }, ...others];
@@ -53,21 +53,21 @@ export interface HistoryPoint {
  * What changed from one point to another: along one track over time, or from one track to another — a branch's last
  * point against main's. Nothing when either point is gone, a history rewritten since the page was drawn.
  */
-export function pointChanges(history: HistoryDirectory, project: { readonly path: string; readonly name: string }, runs: RunRepository, from: HistoryPoint, to: HistoryPoint): Change[] {
+export function pointChanges(history: HistoryDirectory, project: NamedProjectFolder, runs: RunRepository, from: HistoryPoint, to: HistoryPoint): Change[] {
   const before = snapshotAt(history, project, runs, from);
   const after = snapshotAt(history, project, runs, to);
   return before === undefined || after === undefined ? [] : changesBetween(before, after);
 }
 
-function snapshotAt(history: HistoryDirectory, project: { readonly path: string; readonly name: string }, runs: RunRepository, point: HistoryPoint): ProjectSnapshot | undefined {
+function snapshotAt(history: HistoryDirectory, project: NamedProjectFolder, runs: RunRepository, point: HistoryPoint): ProjectSnapshot | undefined {
   return curvesOf(history, project, runs)
     .find((curve) => curve.name === point.track)
     ?.snapshots.find((snapshot) => snapshot.at === point.at);
 }
 
 // The branch, the stack and where a branch starts come from the project's runs, which its gauges read: curve and gauges agree.
-function curvesOf(history: HistoryDirectory, project: { readonly path: string; readonly name: string }, runs: RunRepository): ProjectCurve[] {
+function curvesOf(history: HistoryDirectory, project: NamedProjectFolder, runs: RunRepository): ProjectCurve[] {
   const shown = runs.shown();
   const current = shown.track ?? NO_BRANCH;
-  return projectCurves(history, storeIdOf(project.name), current, shown.stack, (track) => runs.departureOf(track));
+  return projectCurves(history, projectIdOf(project), current, shown.stack, (track) => runs.departureOf(track));
 }

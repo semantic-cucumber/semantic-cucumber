@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { check } from '../../packages/cucumber/src/model/check';
-import { modelFileName, readReportModelFile } from '../../packages/cucumber/src/model/facts/run/frozen-model';
+import { readReportModelFile } from '../../packages/cucumber/src/model/facts/run/frozen-model';
+import { modelFileName } from '../../packages/cucumber/src/configuration/project/reports-layout';
 import type { ReportModel } from '../../packages/cucumber/src/model/judgements/project/model';
 import { httpRoutesFrom, routesSourceOf } from '../../packages/cucumber/src/model/facts/project/route-inventory';
 import { buildReportModel } from '../../packages/cucumber/src/model/judgements/project/model';
@@ -24,10 +25,21 @@ export interface SuiteRun {
   readonly traced?: boolean;
   /** Played as a CI job, which keeps its history in a store beside its reports, away from the developer's. */
   readonly keepsHistory?: boolean;
+  /** Plays the scenarios the stack's tags leave out too: the report tells how far the move to the stack has come. */
+  readonly allScenarios?: boolean;
 }
 
-export function runArguments({ stack, reports, targets }: SuiteRun): string[] {
-  return ['semantic-cucumber', 'run', ...targets, '--reports', reports, '--no-serve', ...(stack === undefined ? [] : ['--stack', stack])];
+export function runArguments({ stack, reports, targets, allScenarios }: SuiteRun): string[] {
+  return [
+    'semantic-cucumber',
+    'run',
+    ...targets,
+    '--reports',
+    reports,
+    '--no-serve',
+    ...(stack === undefined ? [] : ['--stack', stack]),
+    ...(allScenarios === true ? ['--all-scenarios'] : []),
+  ];
 }
 
 /** A run that stopped before its scenarios, a hook of the suite failing: what it printed says why. */

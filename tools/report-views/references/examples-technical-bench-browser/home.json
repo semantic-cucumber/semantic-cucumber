@@ -29,48 +29,48 @@
    "label": {
     "key": "home.more.features",
     "params": {
-     "count": 17
+     "count": 27
     }
    },
-   "value": "17"
+   "value": "27"
   },
   "nominal": {
    "hint": [
     {
      "key": "home.more.nominalTotal",
      "params": {
-      "total": 6
+      "total": 8
      }
     },
     {
      "key": "home.more.nominalUnattached",
      "params": {
-      "count": 16
+      "count": 64
      }
     }
    ],
    "label": {
     "key": "home.more.nominal",
     "params": {
-     "count": 6,
+     "count": 8,
      "percent": 100
     }
    },
-   "nominalScenarios": 6,
-   "totalScenarios": 6
+   "nominalScenarios": 8,
+   "totalScenarios": 8
   },
   "passed": null,
   "quality": {
-   "percent": 61.4
+   "percent": 55
   },
   "scenarios": {
    "label": {
     "key": "home.more.scenarios",
     "params": {
-     "count": 23
+     "count": 73
     }
    },
-   "value": "23"
+   "value": "73"
   },
   "useCases": {
    "label": {
@@ -137,7 +137,7 @@
       {
        "key": "home.matrix.playsTransverse",
        "params": {
-        "count": 2
+        "count": 4
        }
       }
      ],
@@ -197,6 +197,25 @@
        }
       }
      ],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "capture",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      }
+     ],
+     "remedies": [],
      "state": "noUseCase"
     },
     "routes": {
@@ -324,6 +343,25 @@
    },
    {
     "cases": null,
+    "domain": "forms",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      }
+     ],
+     "remedies": [],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
     "domain": "frame",
     "matrix": {
      "facts": [
@@ -344,6 +382,25 @@
    {
     "cases": null,
     "domain": "journal",
+    "matrix": {
+     "facts": [
+      {
+       "key": "home.matrix.noUseCase"
+      }
+     ],
+     "remedies": [],
+     "state": "noUseCase"
+    },
+    "routes": {
+     "hint": {
+      "key": "home.domain.routesUnmeasured"
+     },
+     "state": "unmeasured"
+    }
+   },
+   {
+    "cases": null,
+    "domain": "scopes",
     "matrix": {
      "facts": [
       {
@@ -465,6 +522,11 @@
   "quality": {
    "byDomain": [
     {
+     "domain": "capture",
+     "percent": 50,
+     "tier": "mid"
+    },
+    {
      "domain": "conditions",
      "percent": 50,
      "tier": "mid"
@@ -480,12 +542,22 @@
      "tier": "mid"
     },
     {
+     "domain": "forms",
+     "percent": 50,
+     "tier": "mid"
+    },
+    {
      "domain": "frame",
      "percent": 50,
      "tier": "mid"
     },
     {
      "domain": "journal",
+     "percent": 50,
+     "tier": "mid"
+    },
+    {
+     "domain": "scopes",
      "percent": 50,
      "tier": "mid"
     },
@@ -501,7 +573,7 @@
     },
     {
      "domain": "session",
-     "percent": 60.7,
+     "percent": 57.5,
      "tier": "mid"
     },
     {
@@ -511,7 +583,7 @@
     },
     {
      "domain": "arrival",
-     "percent": 87.5,
+     "percent": 85,
      "tier": "high"
     },
     {
@@ -560,7 +632,7 @@
     "tier": "high"
    },
    {
-    "barPercent": 95.7,
+    "barPercent": 98.6,
     "incomplete": {
      "key": "home.stat.incomplete",
      "params": {
@@ -568,23 +640,23 @@
      }
     },
     "kind": "semantic",
-    "semantic": 22,
+    "semantic": 72,
     "tier": "high",
-    "total": 23
+    "total": 73
    },
    {
     "kind": "lastRun",
     "run": {
      "failing": false,
      "opens": null,
-     "passed": 23,
+     "passed": 73,
      "statuses": [
       {
        "failure": false,
        "said": {
         "key": "home.run.passed",
         "params": {
-         "count": 23
+         "count": 73
         }
        }
       },
@@ -598,7 +670,7 @@
        }
       }
      ],
-     "total": 23
+     "total": 73
     }
    }
   ],
@@ -695,7 +767,7 @@
      "key": "guide.incomplete.sentence",
      "params": {
       "count": 1,
-      "total": 23
+      "total": 73
      }
     },
     "sheet": "incomplete",

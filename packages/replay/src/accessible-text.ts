@@ -9,14 +9,14 @@
  * the application observe.
  */
 export const ACCESSIBLE_TEXT_SOURCE =
-  'function (root) { ' +
+  'function (root, skipped) { ' +
   'var view = root && root.ownerDocument ? root.ownerDocument.defaultView : null; ' +
   "var styleOf = function (element) { return view && typeof view.getComputedStyle === 'function' ? view.getComputedStyle(element) : null; }; " +
   'var parts = []; ' +
   'var walk = function (node) { ' +
   'if (node.nodeType === 3) { ' +
   "var holder = node.parentElement && node.parentElement !== root ? styleOf(node.parentElement) : null; if (holder === null || holder.visibility !== 'hidden') parts.push(node.nodeValue || ''); return; } " +
-  'if (node.nodeType !== 1) return; ' +
+  'if (node.nodeType !== 1 || node === skipped) return; ' +
   'var style = styleOf(node); ' +
   "var display = (style && style.display) || 'inline'; " +
   "if (node !== root && ((node.getAttribute('aria-hidden') || '').toLowerCase() === 'true' || display === 'none')) return; " +

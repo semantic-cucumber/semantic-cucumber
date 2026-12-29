@@ -1,7 +1,7 @@
 import { AstBuilder, GherkinClassicTokenMatcher, Parser } from '@cucumber/gherkin';
 import { IdGenerator } from '@cucumber/messages';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Events } from '../../../src/runtime/use-cases/event';
+import { Messages } from '../../../src/runtime/use-cases/event';
 import { forgetUseCases, UseCases } from '../../../src/runtime/use-cases/use-case';
 import { useCaseTagDependencies, type TaggedScenario } from '../../../src/runtime/use-cases/use-case-tag-gate';
 
@@ -25,7 +25,7 @@ function enteredGate(source: string) {
   return dependencies.gate;
 }
 
-const orderCancelled = () => Events.message<{ orderId: string }>({ topic: 'orders', event: 'OrderCancelled' });
+const orderCancelled = () => Messages.create<{ orderId: string }>({ topic: 'orders', name: 'OrderCancelled' });
 
 describe('a scenario of an event names at most one use case before its event is delivered', () => {
   it('lets the event go when the scenario or its feature names one', () => {

@@ -3,7 +3,7 @@
   "actors": {
    "byEvent": {
     "checked": false,
-    "count": 1,
+    "count": 2,
     "label": {
      "key": "explore.facet.triggeredByEvent"
     }
@@ -14,7 +14,7 @@
       {
        "actor": "client",
        "checked": false,
-       "count": 14,
+       "count": 17,
        "name": "Client"
       },
       {
@@ -67,7 +67,7 @@
   "count": {
    "key": "explore.actionsFound",
    "params": {
-    "count": 17
+    "count": 21
    }
   },
   "domains": {
@@ -131,6 +131,33 @@
       "sub": "calibrateSensor"
      },
      {
+      "actors": null,
+      "badges": [
+       {
+        "generic": true,
+        "text": {
+         "key": "family.event"
+        },
+        "title": {
+         "key": "family.event"
+        },
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Audit a sensor, asked for on the broker of the audits",
+      "outcomes": [],
+      "sub": "auditSensor"
+     },
+     {
       "actors": {
        "label": {
         "key": "action.actor"
@@ -176,7 +203,7 @@
     "count": {
      "key": "common.actions",
      "params": {
-      "count": 2
+      "count": 3
      }
     },
     "title": "Bus"
@@ -213,6 +240,37 @@
        }
       ],
       "sub": "askForTokens"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
+      "name": "Ask for the latest export, answered by a redirect",
+      "outcomes": [
+       {
+        "code": "302",
+        "tone": "neutral"
+       }
+      ],
+      "sub": "readLatestExport"
      },
      {
       "actors": {
@@ -584,6 +642,81 @@
        },
        "value": 1
       },
+      "name": "Renew the token of the catalog",
+      "outcomes": [
+       {
+        "code": "200",
+        "tone": "ok"
+       }
+      ],
+      "sub": "renewCatalogToken"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [
+       {
+        "generic": false,
+        "text": "catalog:tokens",
+        "title": {
+         "as": "dots",
+         "list": [
+          "Post a notice",
+          "Withdraw a notice"
+         ]
+        },
+        "warn": false
+       }
+      ],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 2
+        }
+       },
+       "value": 2
+      },
+      "name": "Replace a notice of the catalog",
+      "outcomes": [
+       {
+        "code": "202",
+        "tone": "ok"
+       }
+      ],
+      "sub": "replaceNotice"
+     },
+     {
+      "actors": {
+       "label": {
+        "key": "action.actor"
+       },
+       "names": {
+        "as": "comma",
+        "list": [
+         "client"
+        ]
+       }
+      },
+      "badges": [],
+      "figure": {
+       "label": {
+        "key": "systems.stat.scenarios",
+        "params": {
+         "count": 1
+        }
+       },
+       "value": 1
+      },
       "name": "Upload a file as multipart",
       "outcomes": [
        {
@@ -597,7 +730,7 @@
     "count": {
      "key": "common.actions",
      "params": {
-      "count": 13
+      "count": 16
      }
     },
     "title": "Http"
@@ -646,10 +779,10 @@
        "label": {
         "key": "systems.stat.scenarios",
         "params": {
-         "count": 1
+         "count": 3
         }
        },
-       "value": 1
+       "value": 3
       },
       "name": "Raise an alert, pushed on the live channel",
       "outcomes": [
@@ -974,6 +1107,179 @@
      "mark": "allowed",
      "said": {
       "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Ask for the latest export, answered by a redirect · http": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.undetermined"
+     },
+     "outcomes": [
+      {
+       "code": "302",
+       "tone": "neutral"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "action.observed"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": null,
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Http"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 0
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 2
+         }
+        }
+       ]
+      }
+     },
+     "value": "0 / 2"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "readLatestExport"
+   },
+   "name": "Ask for the latest export, answered by a redirect",
+   "rights": [
+    {
+     "actor": "client",
+     "glyph": "◐",
+     "mark": "inconclusive",
+     "said": {
+      "key": "grant.inconclusive"
      }
     }
    ],
@@ -1610,6 +1916,96 @@
      }
     }
    ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Audit a sensor, asked for on the broker of the audits · bus": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "muted"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "auditEvents"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "bus:audit-log"
+     }
+    ],
+    "summary": null
+   },
+   "effects": [
+    {
+     "family": "event",
+     "generic": true,
+     "label": {
+      "key": "family.event"
+     },
+     "nature": {
+      "key": "family.event"
+     },
+     "system": "bus:audit-log"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Bus"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "value": "1 / 1"
+    }
+   ],
+   "genericNote": {
+    "key": "action.genericNote"
+   },
+   "meta": {
+    "constant": "auditSensor"
+   },
+   "name": "Audit a sensor, asked for on the broker of the audits",
+   "rights": [],
    "undeclared": null,
    "unverified": null
   },
@@ -2450,7 +2846,7 @@
        "tone": "ok"
       }
      ],
-     "scenarios": "1",
+     "scenarios": "2",
      "status": {
       "text": {
        "key": "common.covered"
@@ -2512,6 +2908,25 @@
       "tone": "muted"
      },
      "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.undetermined"
+     },
+     "outcomes": [],
+     "scenarios": "1",
+     "status": {
+      "hint": {
+       "key": "case.writtenUnprovenHint"
+      },
+      "text": {
+       "key": "case.writtenNotPlayedHere"
+      },
+      "tone": "amb"
+     },
+     "tone": "obs"
     }
    ],
    "contexts": null,
@@ -2560,10 +2975,10 @@
      "label": {
       "key": "systems.stat.scenarios",
       "params": {
-       "count": 1
+       "count": 3
       }
      },
-     "value": "1"
+     "value": "3"
     },
     {
      "label": {
@@ -3449,6 +3864,425 @@
     "constant": "recordReading"
    },
    "name": "Record a temperature reading, published in Avro",
+   "rights": [
+    {
+     "actor": "client",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Renew the token of the catalog · http": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "1",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalog.getToken",
+        "catalog.revokeToken"
+       ]
+      },
+      "role": {
+       "key": "action.role.readWritten"
+      },
+      "system": "catalog:tokens"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Http"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": "1"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "1 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "renewCatalogToken"
+   },
+   "name": "Renew the token of the catalog",
+   "rights": [
+    {
+     "actor": "client",
+     "glyph": "✓",
+     "mark": "allowed",
+     "said": {
+      "key": "grant.allowed"
+     }
+    }
+   ],
+   "undeclared": null,
+   "unverified": null
+  },
+  "Replace a notice of the catalog · http": {
+   "cases": [
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.nominal"
+     },
+     "outcomes": [
+      {
+       "code": "202",
+       "tone": "ok"
+      }
+     ],
+     "scenarios": "2",
+     "status": {
+      "text": {
+       "key": "common.covered"
+      },
+      "tone": "ok"
+     },
+     "tone": ""
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.unauthenticated"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "tone": "row-miss"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.forbidden"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableAccessHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    },
+    {
+     "authentications": [],
+     "facts": [],
+     "label": {
+      "key": "case.notFound"
+     },
+     "outcomes": [],
+     "scenarios": "",
+     "status": {
+      "hint": {
+       "key": "case.notApplicableHint"
+      },
+      "text": {
+       "key": "case.notApplicable"
+      },
+      "tone": "muted"
+     },
+     "tone": "obs"
+    }
+   ],
+   "contexts": null,
+   "dependencies": {
+    "entries": [
+     {
+      "failure": {
+       "text": {
+        "key": "action.untestedLower"
+       },
+       "tone": "miss"
+      },
+      "ops": {
+       "as": "comma",
+       "list": [
+        "catalog.postNotice",
+        "catalog.withdrawNotice"
+       ]
+      },
+      "role": {
+       "key": "action.role.written"
+      },
+      "system": "catalog:tokens"
+     }
+    ],
+    "summary": {
+     "covered": {
+      "text": {
+       "key": "common.untested"
+      },
+      "tone": "miss"
+     },
+     "said": {
+      "key": "action.dependencySummary",
+      "params": {
+       "tested": 0,
+       "total": 1
+      }
+     }
+    }
+   },
+   "effects": [
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Post a notice",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "catalog:tokens"
+    },
+    {
+     "family": "partner",
+     "generic": false,
+     "label": "Withdraw a notice",
+     "nature": {
+      "key": "family.partner"
+     },
+     "system": "catalog:tokens"
+    }
+   ],
+   "eyebrow": {
+    "key": "action.dialog.eyebrow",
+    "params": {
+     "domain": "Http"
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": "2"
+    },
+    {
+     "label": {
+      "key": "events.figure.cases"
+     },
+     "split": {
+      "leftOut": {
+       "key": "action.figure.leftOut",
+       "params": {
+        "cases": {
+         "as": "comma",
+         "list": [
+          {
+           "key": "action.figure.notApplicable",
+           "params": {
+            "count": 2
+           }
+          }
+         ]
+        }
+       }
+      },
+      "scored": {
+       "as": "dots",
+       "list": [
+        {
+         "key": "action.figure.covered",
+         "params": {
+          "count": 1
+         }
+        },
+        {
+         "key": "action.figure.missing",
+         "params": {
+          "count": 1
+         }
+        }
+       ]
+      }
+     },
+     "value": "1 / 2"
+    },
+    {
+     "label": {
+      "key": "action.figure.dependencies"
+     },
+     "value": "0 / 1"
+    }
+   ],
+   "genericNote": null,
+   "meta": {
+    "constant": "replaceNotice"
+   },
+   "name": "Replace a notice of the catalog",
    "rights": [
     {
      "actor": "client",

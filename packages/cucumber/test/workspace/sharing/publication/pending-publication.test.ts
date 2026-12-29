@@ -41,6 +41,10 @@ describe('what is left to publish to a repository', () => {
     expect(pendingPublication(store, ['api'], { at: published.at }, 'b1')).toBe('library');
   });
 
+  it('is nothing for another build when the last publication sent no pages', () => {
+    expect(pendingPublication(storeWith(root, 'api', ['a1']), ['api'], { ...published, pages: false }, 'b2')).toBeUndefined();
+  });
+
   it('is to commit first when only runs of a modified tree came since', () => {
     const store = storeWith(root, 'api', ['a1']);
     store.history.record('api', snapshot({ at: '2026-10-06T10:00:00.000Z' }, { commit: 'a1', branch: 'main', dirty: true }));

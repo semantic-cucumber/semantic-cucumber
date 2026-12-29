@@ -62,7 +62,7 @@ export function observedCallCheck(project: EditorProject, step: string, value: s
 
 function callDeclared(ask: (step: AskedStep) => string, project: EditorProject, call: ObservedCall, translate: Translator): SystemDeclared {
   const route = `${call.method} ${call.path}`;
-  const apis = project.systems.filter((system) => system.kind === 'ExternalAPI');
+  const apis = project.systems.filter((system) => system.kind === 'ExternalApi');
   const chosen = apis.length === 0 ? NEW_SYSTEM : ask(apiStep(apis, route, translate));
   const existing = apis.find((system) => system.variable === chosen);
   const variable = existing?.variable ?? ask(textStep(API_NAME, 'payments', '', translate, { route })).trim();
@@ -73,13 +73,13 @@ function callDeclared(ask: (step: AskedStep) => string, project: EditorProject, 
 }
 
 function declaredNew(project: EditorProject, variable: string, operation: DeclaredOperation, translate: Translator): SystemDeclared {
-  const file = declarationFile({ kind: 'system', name: variable, family: 'ExternalAPI', withBehaviour: false }, semanticsDirOf(project));
+  const file = declarationFile({ kind: 'system', name: variable, family: 'ExternalApi', withBehaviour: false }, semanticsDirOf(project));
   return {
     target: `${variable}.${operation.name}`,
     variable,
-    kind: 'ExternalAPI',
+    kind: 'ExternalApi',
     file,
-    files: [{ uri: uriOf(file), after: systemSource(systemNameOf(variable), 'ExternalAPI', false, '  ', operation), why: translate('editor.wizard.files.system', { noun: translate('editor.wizard.definition.newSystem.kindNoun.ExternalAPI'), variable }) }],
+    files: [{ uri: uriOf(file), after: systemSource(systemNameOf(variable), 'ExternalApi', false, '  ', operation), why: translate('editor.wizard.files.system', { noun: translate('editor.wizard.definition.newSystem.kindNoun.ExternalApi'), variable }) }],
   };
 }
 
@@ -89,7 +89,7 @@ function declaredIn(project: EditorProject, system: SystemSite, operation: Decla
   return {
     target: `${system.variable}.${operation.name}`,
     variable: system.variable,
-    kind: 'ExternalAPI',
+    kind: 'ExternalApi',
     file: system.file,
     files: after === before ? [] : [{ uri: uriOf(system.file), before, after, why: translate('editor.wizard.files.operationAdded', { operation: operation.name, system: system.variable }) }],
   };

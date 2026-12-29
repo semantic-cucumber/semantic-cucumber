@@ -1,6 +1,6 @@
 import { chromium, type Browser } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { ReplayInteractive } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { INVENTORY_SOURCE } from '../src/action-inventory';
 
 let browser: Browser;
@@ -11,12 +11,12 @@ afterAll(async () => {
   await browser.close();
 });
 
-async function inventoryOf(html: string): Promise<ReplayInteractive[]> {
+async function inventoryOf(html: string): Promise<Adapters.ReplayInteractive[]> {
   const page = await browser.newPage();
   await page.setContent(html);
   const found = await page.evaluate(`(${INVENTORY_SOURCE})(document, () => true, () => ({}), null)`);
   await page.close();
-  return found as ReplayInteractive[];
+  return found as Adapters.ReplayInteractive[];
 }
 
 describe('the action inventory, in a browser', () => {

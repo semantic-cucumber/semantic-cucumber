@@ -1,5 +1,6 @@
 import type { MessageKey, Translator } from '../../../../../i18n';
 import type { SystemSite } from '../../../../../analysis/declarations/system-sites';
+import { writtenCombinatorOf } from '../../../../../authoring/templates/written-combinator';
 import type { AbsenceBudget, DefinitionSpec, DefinitionTarget, FactCheck, ImportNeed, RefusalForm, ThenCheck, ThenOperation, ThenSpec } from '../../../../../authoring/templates/definition-source';
 import { specifierFrom } from '../../../../../authoring/source/registration';
 import { appearingTargetAsked, screenTargetAsked, type KeptOffer, type ScreenTarget } from '../screen-target';
@@ -35,13 +36,15 @@ const FAMILY_OF_CHECK: Readonly<Record<FactCheck, Family>> = {
   holdsIn: 'state',
 };
 
-/** The kinds of system a verb reads (lib 105); an observable written by hand without a family is offered under each. */
+/** The kinds of system a verb reads (lib 105); an observable without a family is offered under each. */
+const MESSAGE_SYSTEM_KINDS: readonly string[] = ['Mailbox', 'MessageBus', 'PushChannel'];
+
 const KINDS_OF_CHECK: Partial<Readonly<Record<FactCheck, readonly string[]>>> = {
   createdIn: ['SqlDatabase', 'DocumentDatabase', 'Cache', 'Observable'],
   updatedIn: ['SqlDatabase', 'DocumentDatabase', 'Cache', 'Observable'],
   removedFrom: ['SqlDatabase', 'DocumentDatabase', 'Cache', 'Observable'],
-  requested: ['ExternalAPI', 'Observable'],
-  sent: ['Mailbox', 'MessageBus', 'PushChannel', 'Observable'],
+  requested: ['ExternalApi', 'Observable'],
+  sent: [...MESSAGE_SYSTEM_KINDS, 'Observable'],
 };
 
 const PRESENT = 'present';
@@ -159,9 +162,9 @@ function canServe(project: EditorProject, operation: string, namesAnActor: boole
   return declarableKinds(project, operation as FactCheck).length > 0 || project.systems.some((system) => serves(system, operation as FactCheck));
 }
 
-/** A system serves a verb by the family it declares, else by its kind; `.holdsIn` reads any system. */
+/** A system serves a verb by the family it declares, else by its kind; `.holdsIn` reads any system but one of messages. */
 function serves(system: SystemSite, operation: FactCheck): boolean {
-  if (operation === 'holdsIn') return true;
+  if (operation === 'holdsIn') return system.family !== 'message' && !MESSAGE_SYSTEM_KINDS.includes(system.kind);
   if (system.family !== undefined) return FAMILY_OF_CHECK[operation] === system.family;
   const kinds = KINDS_OF_CHECK[operation];
   return kinds === undefined || kinds.includes(system.kind);
@@ -266,9 +269,9 @@ function rowsCannotChange(project: EditorProject, expression: string): boolean {
 
 type DeclarableKinds = Partial<Readonly<Record<Family, readonly NewSystemKind[]>>>;
 
-const DECLARABLE: DeclarableKinds = { stored: ['SqlDatabase', 'DocumentDatabase'], call: ['ExternalAPI'], message: ['Mailbox', ...MESSAGE_CARRIER_KINDS] };
+const DECLARABLE: DeclarableKinds = { stored: ['SqlDatabase', 'DocumentDatabase'], call: ['ExternalApi'], message: ['Mailbox', ...MESSAGE_CARRIER_KINDS] };
 // A front is wired with the APIs it calls and the channel pushed to it, nothing else.
-const DECLARABLE_ON_A_FRONT: DeclarableKinds = { call: ['ExternalAPI'], message: ['PushChannel'] };
+const DECLARABLE_ON_A_FRONT: DeclarableKinds = { call: ['ExternalApi'], message: ['PushChannel'] };
 
 // What a front keeps is read in the browser: by `.holdsIn` on a key or a store, a storage declared on the way.
 const KEPT_BY_A_FRONT: readonly string[] = ['BrowserStorage', 'BrowserDatabase'];
@@ -457,11 +460,7 @@ function systemsOf(project: EditorProject, spec: DefinitionSpec): SystemSite[] {
 /** What the checks write besides the keyword: when an absence, or a presence waited for, is read. */
 function combinatorImports(spec: ThenSpec): ImportNeed[] {
   const checks: readonly { operation: ThenOperation; absent?: boolean; budget?: AbsenceBudget }[] = [spec, ...(spec.alsoChecks ?? [])];
-  const names = checks.flatMap((check) => {
-    const state = check.operation === 'holdsIn' || check.operation === 'shown';
-    // A state read once writes no combinator; an absence of a change verb writes `immediately()`.
-    return check.budget === 'throughout' || check.budget === 'within' || (check.budget === 'immediately' && !state && check.absent === true) ? [check.budget] : [];
-  });
+  const names = checks.flatMap((check) => writtenCombinatorOf(check) ?? []);
   return [...new Set(names)].map((name) => ({ name, specifier: LIBRARY }));
 }
 

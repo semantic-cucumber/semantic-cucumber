@@ -1,11 +1,11 @@
-import type { DomKeyframe } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import type { NarrativeRole } from '../../vocabulary/steps/narrative-role';
 import type { Landmark, ReplayKeyframe } from '../../model/facts/run/execution';
 import type { ActRecord } from '../../model/facts/run/observed-run';
 
 export interface ScreenMoment {
   /** The app's default page, where a scenario opening on a navigation starts from. */
-  readonly startingPage?: () => DomKeyframe | undefined;
+  readonly startingPage?: () => Adapters.DomKeyframe | undefined;
   /** The use case of the screen playing, which the page crossing reads. */
   readonly useCasePlaying?: () => string | undefined;
   /** Who acts on the screen and as what, which the access matrix reads. */
@@ -54,7 +54,7 @@ export class ReplayRecorder {
     this.currentStep = undefined;
   }
 
-  accept(keyframe: DomKeyframe, failed = false): void {
+  accept(keyframe: Adapters.DomKeyframe, failed = false): void {
     if (!this.recording || this.currentStep === undefined) return;
     const opening = this.keyframes.length === 0 ? startFrom(keyframe, this.moment.startingPage?.()) : keyframe;
     const signingIn = this.moment.actorSigningIn?.();
@@ -86,7 +86,7 @@ export class ReplayRecorder {
  * scenarios, so the page captured before that navigation is the previous one's leftover — never shown
  * as this scenario's. Without a default page of the same app, it starts from a blank one at its address.
  */
-function startFrom(keyframe: DomKeyframe, defaultPage: DomKeyframe | undefined): DomKeyframe {
+function startFrom(keyframe: Adapters.DomKeyframe, defaultPage: Adapters.DomKeyframe | undefined): Adapters.DomKeyframe {
   const destination = keyframe.gesture?.verb === 'navigate' ? keyframe.gesture.value : undefined;
   if (destination === undefined) return keyframe;
   const origin = new URL(destination).origin;

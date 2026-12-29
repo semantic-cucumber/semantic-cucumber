@@ -471,7 +471,7 @@ describe("the section of an application's map", () => {
           choices: [
             { kind: "all", label: "All" },
             { kind: "http", label: "HTTP · 2" },
-            { kind: "event", label: "Events · 2" },
+            { kind: "event", label: "Messages · 2" },
           ],
         },
         holes: {
@@ -482,7 +482,7 @@ describe("the section of an application's map", () => {
         legend: [
           {
             mark: "edge",
-            text: "an event published in the tests of a service, received in those of another",
+            text: "a message published in the tests of a service, received in those of another",
             kind: "event",
           },
           {
@@ -519,7 +519,7 @@ describe("the section of an application's map", () => {
           next: "Next scenario",
           close: "Close",
           key: "Reactions covered by each service's own tests — independent runs.",
-          note: "A band of another service tells what its own scenarios test when it receives the event, not what happened in this one: each service is tested on its own, the chain joins two tests.",
+          note: "A band of another service tells what its own scenarios test when it receives the message, not what happened in this one: each service is tested on its own, the chain joins two tests.",
           frame:
             "The Box of the chosen scenario, from the report of its service",
         },
@@ -547,12 +547,12 @@ describe("the section of an application's map", () => {
           "Click a service to see its links, an arrow to see what it carries, its reliability and the scenarios that take it.",
       },
       empty:
-        "No event and no HTTP call goes between these services, as their last runs saw them.",
+        "No message and no HTTP call goes between these services, as their last runs saw them.",
       board: null,
     });
   });
 
-  it("draws the map of an application whose only arrows come from a caller no service shows or an event from outside", () => {
+  it("draws the map of an application whose only arrows come from a caller no service shows or a message from outside", () => {
     const alone = { services: [service("orders")], edges: [], loose: [] };
     const calledFromNowhere: ApplicationExchanges = {
       ...alone,

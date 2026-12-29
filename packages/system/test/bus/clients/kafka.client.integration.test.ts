@@ -10,7 +10,7 @@ const url = process.env['CONTRACT_KAFKA_URL'];
 const brokers = url?.replace(/^kafka:\/\//, '') ?? '';
 const run = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
-const driverOn = (groupId?: string) => new MessageBusDriver(confluentKafkaClient({ brokers, groupId, clientId: `kafka-it-${run}` }));
+const driverOn = (groupId?: string) => MessageBusDriver.of(confluentKafkaClient({ brokers, groupId, clientId: `kafka-it-${run}` }));
 const numbersOn = (driver: MessageBusDriver, topic: string) =>
   driver.collected(topic).map((message) => (JSON.parse(new TextDecoder().decode(message.value)) as { n: number }).n);
 

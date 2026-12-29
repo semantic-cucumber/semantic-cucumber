@@ -43,6 +43,16 @@
         },
         "value": 11,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "db:shipments",
@@ -88,10 +98,10 @@
         "label": {
          "key": "systems.stat.prepared",
          "params": {
-          "count": 4
+          "count": 3
          }
         },
-        "value": 4,
+        "value": 3,
         "zero": false
        },
        {
@@ -103,6 +113,16 @@
         },
         "value": 0,
         "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 1
+         }
+        },
+        "value": 1,
+        "zero": false
        }
       ],
       "name": "customers:delivery addresses",
@@ -150,6 +170,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "carrier:labels",
@@ -203,6 +233,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "bus:shipping",
@@ -290,6 +330,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [
@@ -356,7 +406,7 @@
          }
         }
        ],
-       "name": "Event"
+       "name": "Message bus"
       }
      ],
      "title": {
@@ -406,6 +456,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [
@@ -543,10 +603,10 @@
      "label": {
       "key": "systems.stat.prepared",
       "params": {
-       "count": 4
+       "count": 3
       }
      },
-     "value": 4,
+     "value": 3,
      "zero": false
     },
     {
@@ -558,6 +618,16 @@
      },
      "value": 0,
      "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": 1,
+     "zero": false
     }
    ],
    "links": [
@@ -609,12 +679,6 @@
      "key": "shipping/prepare-shipment.feature:26|When the address cannot be read, the shipment awaits it",
      "name": "When the address cannot be read, the shipment awaits it",
      "roles": [
-      {
-       "role": "prepared",
-       "text": {
-        "key": "systems.role.prepared"
-       }
-      },
       {
        "role": "failure",
        "text": {
@@ -712,6 +776,16 @@
      },
      "value": 11,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],

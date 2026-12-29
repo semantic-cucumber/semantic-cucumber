@@ -1,3 +1,4 @@
+import { actorsModuleOf } from '../../../../../support/module-specifier';
 import path from 'node:path';
 import type { MessageKey, Translator } from '../../../../../i18n';
 import type { SystemSite } from '../../../../../analysis/declarations/system-sites';
@@ -7,7 +8,7 @@ import { actorTypeDeclared } from '../actor-declaration';
 import { actingAsked, type Acting } from '../definition-acting';
 import { LIBRARY, type DefinitionContext, type Shaped } from '../definition-context';
 import { withOperation } from '../definition-files';
-import { systemAsked, systemImports, touchingSystem } from '../definition-systems';
+import { insertableParts, systemAsked, systemImports, touchingSystem } from '../definition-systems';
 import type { EditorProject } from '../../../workspace/editor-project';
 import { DATABASE_KINDS, type GivenIntentId } from './given-intents';
 import type { WizardOption } from '../../../protocol';
@@ -40,7 +41,7 @@ export function presentation(ask: (step: AskedStep) => string, project: EditorPr
     ...declared,
     imports: () => [
       { name: 'Given', specifier: LIBRARY },
-      { name: 'createActor', specifier: LIBRARY },
+      { name: 'Actors', specifier: actorsModuleOf(project.infra?.shape) },
     ],
   };
 }
@@ -183,17 +184,17 @@ function grantedAccess(ask: (step: AskedStep) => string, project: EditorProject,
 
 function accessTargets(system: SystemSite): { id: string; label: string; intention: 'system'; tags: string[] }[] {
   const option = (id: string, label: string) => ({ id, label, intention: 'system' as const, tags: [] });
-  if (system.kind === 'ExternalAPI') return (system.operations ?? []).map((operation) => option(`${system.variable}.${operation}`, `${system.variable} · ${operation}`));
-  if (DATABASE_KINDS.has(system.kind)) return (system.parts ?? []).map((part) => option(`${system.variable}.${part}`, `${system.variable} · ${facetOf(part.split('.'))}`));
+  if (system.kind === 'ExternalApi') return (system.operations ?? []).map((operation) => option(`${system.variable}.${operation}`, `${system.variable} · ${operation}`));
+  if (DATABASE_KINDS.has(system.kind)) return insertableParts(system).map((part) => option(`${system.variable}.${part}`, `${system.variable} · ${facetOf(part.split('.'))}`));
   return [option(system.variable, system.variable)];
 }
 
 function accessFacet(target: string, systems: readonly SystemSite[]): GivenFacet {
   const [name = target, ...rest] = target.split('.');
   const kind = systems.find((system) => system.variable === name)?.kind ?? '';
-  const preparation: Preparation = kind === 'ExternalAPI' ? { kind: 'succeeds' } : DATABASE_KINDS.has(kind) ? { kind: 'insert', part: rest.join('.') } : { kind: 'written' };
+  const preparation: Preparation = kind === 'ExternalApi' ? { kind: 'succeeds' } : DATABASE_KINDS.has(kind) ? { kind: 'insert', part: rest.join('.') } : { kind: 'written' };
   // In a callback no system is handed over: a stub is reached by its full expression.
-  return { expression: target, parameter: kind === 'ExternalAPI' ? target : name, preparation };
+  return { expression: target, parameter: kind === 'ExternalApi' ? target : name, preparation };
 }
 
 /** A value of the phrase, or a label named in clear: `number` for the slot, `string` for the label. */

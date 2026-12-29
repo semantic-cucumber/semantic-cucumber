@@ -70,7 +70,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:shipments"
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments"
      }
     ],
     "returns": [],
@@ -139,6 +141,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
       "kind": "absence",
       "label": "no shipment is changed for a while",
       "system": "db:shipments"
@@ -672,7 +678,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/carrier-webhooks/delivered\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"trackingNumber\\\":\\\"TRK-2\\\"}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"s-2\\\",\\n  \\\"orderId\\\": \\\"o-2\\\",\\n  \\\"status\\\": \\\"DELIVERED\\\",\\n  \\\"trackingNumber\\\": \\\"TRK-2\\\"\\n}\"}"
+       ],
+       "system": "POST /carrier-webhooks/delivered"
+      }
+     ]
     },
     "inputs": [
      {
@@ -783,6 +800,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/carrier-webhooks/delivered\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"trackingNumber\\\":\\\"TRK-2\\\"}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"s-2\\\",\\n  \\\"orderId\\\": \\\"o-2\\\",\\n  \\\"status\\\": \\\"DELIVERED\\\",\\n  \\\"trackingNumber\\\": \\\"TRK-2\\\"\\n}\"}"
+      ],
+      "system": "POST /carrier-webhooks/delivered"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -838,7 +866,7 @@
       },
       "kind": "tile",
       "label": {
-       "systemLabel": "Event"
+       "systemLabel": "Message bus"
       },
       "payloads": [
        {
@@ -1121,7 +1149,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/carrier-webhooks/delivered\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"trackingNumber\\\":\\\"TRK-2\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Unknown caller.\\\"\\n}\"}"
+       ],
+       "system": "POST /carrier-webhooks/delivered"
+      }
+     ]
     },
     "inputs": [
      {
@@ -1164,7 +1203,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:shipments"
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments"
      }
     ],
     "returns": [],
@@ -1185,6 +1226,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/carrier-webhooks/delivered\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"trackingNumber\\\":\\\"TRK-2\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Unknown caller.\\\"\\n}\"}"
+      ],
+      "system": "POST /carrier-webhooks/delivered"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -1235,6 +1287,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
       "kind": "absence",
       "label": "no shipment is changed",
       "system": "db:shipments"
@@ -1453,7 +1509,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/shipments/s-1/dispatch\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"s-1\\\",\\n  \\\"orderId\\\": \\\"o-1\\\",\\n  \\\"status\\\": \\\"HANDED_OVER\\\",\\n  \\\"trackingNumber\\\": \\\"TRK-1\\\"\\n}\"}"
+       ],
+       "system": "POST /shipments/s-1/dispatch"
+      }
+     ]
     },
     "inputs": [
      {
@@ -1625,6 +1692,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/shipments/s-1/dispatch\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"s-1\\\",\\n  \\\"orderId\\\": \\\"o-1\\\",\\n  \\\"status\\\": \\\"HANDED_OVER\\\",\\n  \\\"trackingNumber\\\": \\\"TRK-1\\\"\\n}\"}"
+      ],
+      "system": "POST /shipments/s-1/dispatch"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -1692,7 +1770,7 @@
       },
       "kind": "tile",
       "label": {
-       "systemLabel": "Event"
+       "systemLabel": "Message bus"
       },
       "payloads": [
        {
@@ -2130,7 +2208,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/shipments/s-1/dispatch\",\"responseStatus\":\"403\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Only the warehouse hands a parcel over.\\\"\\n}\"}"
+       ],
+       "system": "POST /shipments/s-1/dispatch"
+      }
+     ]
     },
     "inputs": [
      {
@@ -2185,7 +2274,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:shipments"
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments"
      }
     ],
     "returns": [],
@@ -2206,6 +2297,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/shipments/s-1/dispatch\",\"responseStatus\":\"403\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Only the warehouse hands a parcel over.\\\"\\n}\"}"
+      ],
+      "system": "POST /shipments/s-1/dispatch"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -2268,6 +2370,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
       "kind": "absence",
       "label": "no shipment is changed",
       "system": "db:shipments"
@@ -2492,7 +2598,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/shipments/s-2/dispatch\",\"responseStatus\":\"422\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"The carrier does not deliver the shipment s-2.\\\"\\n}\"}"
+       ],
+       "system": "POST /shipments/s-2/dispatch"
+      }
+     ]
     },
     "inputs": [
      {
@@ -2607,7 +2724,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:shipments"
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments"
      }
     ],
     "returns": [],
@@ -2628,6 +2747,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/shipments/s-2/dispatch\",\"responseStatus\":\"422\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"The carrier does not deliver the shipment s-2.\\\"\\n}\"}"
+      ],
+      "system": "POST /shipments/s-2/dispatch"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -2746,6 +2876,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
       "kind": "absence",
       "label": "no shipment is changed",
       "system": "db:shipments"
@@ -3094,7 +3228,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:shipments"
+      "sub": null,
+      "system": "db:shipments",
+      "title": "shipments"
      }
     ],
     "returns": [],
@@ -3189,6 +3325,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "shipments"
+      },
       "kind": "absence",
       "label": "no shipment is created",
       "system": "db:shipments"
@@ -4481,7 +4621,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/orders/o-2/shipment\",\"responseStatus\":\"404\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No shipment for the order o-2.\\\"\\n}\"}"
+       ],
+       "system": "GET /orders/o-2/shipment"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4536,6 +4687,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/orders/o-2/shipment\",\"responseStatus\":\"404\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No shipment for the order o-2.\\\"\\n}\"}"
+      ],
+      "system": "GET /orders/o-2/shipment"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4746,7 +4908,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/orders/o-2/shipment\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"s-o-2\\\",\\n  \\\"orderId\\\": \\\"o-2\\\",\\n  \\\"status\\\": \\\"HANDED_OVER\\\",\\n  \\\"trackingNumber\\\": \\\"TRK-2\\\"\\n}\"}"
+       ],
+       "system": "GET /orders/o-2/shipment"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4801,6 +4974,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/orders/o-2/shipment\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"s-o-2\\\",\\n  \\\"orderId\\\": \\\"o-2\\\",\\n  \\\"status\\\": \\\"HANDED_OVER\\\",\\n  \\\"trackingNumber\\\": \\\"TRK-2\\\"\\n}\"}"
+      ],
+      "system": "GET /orders/o-2/shipment"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",

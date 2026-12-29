@@ -1,4 +1,4 @@
-import type { SerializedLocator } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { plainCss } from './plain-css';
 
 /**
@@ -37,7 +37,7 @@ export type RecordedPageScope = { readonly route: string; readonly roots: readon
 
 export function recordedScopeOf(route: string, scope: unknown): RecordedPageScope {
   if (isWholeScreen(scope)) return { route, wholeScreen: true };
-  const roots: readonly SerializedLocator[] = Array.isArray(scope) ? scope : [scope as SerializedLocator];
+  const roots: readonly Adapters.SerializedLocator[] = Array.isArray(scope) ? scope : [scope as Adapters.SerializedLocator];
   return { route, roots: roots.flatMap((root) => plainCss(root) ?? []) };
 }
 
@@ -53,7 +53,7 @@ function rootRefusal(root: unknown): PageScopeRefusal | undefined {
   return root.kind === 'css' ? scopeSelectorRefusal(root.value) : undefined;
 }
 
-function isLocator(root: unknown): root is SerializedLocator & { readonly value: string } {
+function isLocator(root: unknown): root is Adapters.SerializedLocator & { readonly value: string } {
   return typeof root === 'object' && root !== null && typeof (root as { kind?: unknown }).kind === 'string' && !isWholeScreen(root);
 }
 

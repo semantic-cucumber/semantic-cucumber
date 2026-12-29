@@ -1,8 +1,7 @@
-import { UI } from '../../src';
-import type { Actor } from '../../src/runtime/actors/actor';
+import { UI, type UIActor } from '../../src';
 
 // The parameters a page is opened with, with the values an exec receives: typed `string`, not literal.
-declare const actor: Actor;
+declare const actor: UIActor;
 declare const orderId: string;
 declare const tab: string;
 

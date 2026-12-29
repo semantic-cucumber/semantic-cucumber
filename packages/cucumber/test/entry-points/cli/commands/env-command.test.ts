@@ -70,8 +70,21 @@ describe('semantic-cucumber env down', () => {
     expect(lines.join('\n')).toContain('/work/shipping');
   });
 
+  it('watches the kept environment in this process with watch --foreground, until the watch is over', async () => {
+    const watched: string[] = [];
+    const watch = async (): Promise<void> => {
+      await Promise.resolve();
+      watched.push('over');
+    };
+
+    const code = await runEnvironmentCommand(['watch', '--foreground'], console, { translate, sessions, project: '/work/orders', stop: async () => undefined, watch });
+
+    expect(code).toBe(0);
+    expect(watched).toEqual(['over']);
+  });
+
   it('refuses another subcommand, with the one it knows', async () => {
-    expect(await run(['up'])).toBe(1);
+    expect(await run(['up'])).toBe(2);
     expect(lines.join('\n')).toContain('env down');
   });
 });

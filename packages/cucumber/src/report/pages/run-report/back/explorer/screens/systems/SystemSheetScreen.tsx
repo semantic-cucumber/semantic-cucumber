@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { FAILURE_OWED_FAMILIES } from '../../../../../../../model/dependencies/dependency-outage';
 import { familySaidOf } from '../../../../../../ui/text/case-labels';
 import type { ReportModel } from '../../../../../../../model/judgements/project/model';
+import { declaredSystemsOf } from '../../../../../../../model/judgements/project/coverage/declared-systems';
 import { useCommand } from '../../../../../../shell/navigation/page-link';
 import { usePageContext } from '../../../../../../shell/start/page-context';
 import {
@@ -33,7 +34,7 @@ export function SystemSheetScreen({ view: model }: { readonly view: ReportModel 
   const { translate, translateKey, actions } = usePageContext();
   const links = actions as ExplorerLinks;
   const head = useRef<HTMLDivElement>(null);
-  const source = useMemo(() => systemSourceOf(model.scenariosWithOneAct as readonly SystemModelScenario[], model.execution, model.systems), [model]);
+  const source = useMemo(() => systemSourceOf(model.scenariosWithOneAct as readonly SystemModelScenario[], model.execution, model.systems, declaredSystemsOf(model)), [model]);
   const entries = useMemo(() => buildSystemEntries(source), [source]);
   const [opened, open] = useState<{ readonly name: string; readonly opening: number } | null>(null);
   const entry = opened && entries.find((candidate) => candidate.name === opened.name);

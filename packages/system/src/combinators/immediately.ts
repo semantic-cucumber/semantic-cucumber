@@ -9,6 +9,13 @@ export interface Immediately {
 
 const IMMEDIATELY: Immediately = { readOnce: true };
 
+/**
+ * Reads an absence once, at the `Then`. Use `throughout` when the effect could still arrive.
+ *
+ * ```ts
+ * .not.createdIn(orders.tables.orders, immediately())
+ * ```
+ */
 export function immediately(): Immediately {
   return IMMEDIATELY;
 }

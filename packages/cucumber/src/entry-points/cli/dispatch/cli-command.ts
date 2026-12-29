@@ -1,3 +1,4 @@
+import type { ExitCode } from '../exit-code';
 import type { MessageKey } from '../../../i18n';
 import type { CommandContext } from '../command-context';
 import type { CommandLine, OptionSpecification } from '../command-line/command-line';
@@ -42,8 +43,10 @@ export interface CliCommand<Options> {
   readonly help?: CommandHelp;
   /** Says a broken settings file itself, or before any setting matters: the dispatcher does not say it first. */
   readonly reportsSettingsProblems?: true;
+  /** Lists what `semantic-cucumber.json` holds that nothing reads among its own findings. */
+  readonly reportsConfigurationProblems?: true;
   parse(line: CommandLine): Options;
-  execute(options: Options, context: CommandContext): number | Promise<number>;
+  execute(options: Options, context: CommandContext): ExitCode | Promise<ExitCode>;
 }
 
 export function onlyForm(name: string, specification: OptionSpecification): readonly CommandForm[] {

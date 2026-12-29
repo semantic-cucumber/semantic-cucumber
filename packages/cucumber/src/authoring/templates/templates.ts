@@ -1,13 +1,14 @@
 import { LOCATOR_WRITTEN, PAGE_WRITTEN } from '../../vocabulary/page-spelling';
-import type { ClassActorKind, DatabaseStore, InitDatabase, InitSetup, OperationFamily, PageScopeWritten, PageShown } from '../planning/request';
+import type { ClassActorKind, DatabaseStore, InfraKind, InitDatabase, InitSetup, OperationFamily, PageScopeWritten, PageShown } from '../planning/request';
+import { actorsModuleOf } from '../../support/module-specifier';
 import { camelCase, labelOf, pascalCase } from '../planning/naming';
 
 /** The indentation unit of the project, so a generated file reads like its neighbours. */
 export type Indent = string;
 
-export function actorSource(name: string, kind: ClassActorKind): string {
+export function actorSource(name: string, kind: ClassActorKind, infra: InfraKind): string {
   return [
-    "import { Actors } from '@semantic-cucumber/cucumber';",
+    `import { Actors } from '${actorsModuleOf(infra)}';`,
     '',
     `export class ${pascalCase(name)} extends Actors.${kind} {}`,
     '',
@@ -62,21 +63,21 @@ export function messageBusSource(name: string, topic: string, indent: Indent): s
 
 /** A push channel with the one message a check reads. */
 export function pushChannelSource(name: string, message: string, indent: Indent): string {
-  return carrierSource('PushChannel', 'message', `push:${name}`, camelCase(name), `messages: { ${carriedKey(message)}: message(${quoted(message)}) }`, indent);
+  return carrierSource('PushChannel', 'pushMessage', `push:${name}`, camelCase(name), `messages: { ${carriedKey(message)}: pushMessage(${quoted(message)}) }`, indent);
 }
 
-export type StorageArea = 'local' | 'session' | 'cookies';
+export type StorageArea = 'localStorage' | 'sessionStorage' | 'cookies';
 
 /** What the browser keeps under one key; a cookie is read as text, its value seldom JSON. */
-export function browserStorageSource(name: string, area: StorageArea, storageKey: string, indent: Indent): string {
+export function browserStorageSource(name: string, area: StorageArea, keyName: string, indent: Indent): string {
   const format = area === 'cookies' ? ", { format: 'text' }" : '';
   return [
-    "import { key, Systems } from '@semantic-cucumber/system';",
+    "import { storageKey, Systems } from '@semantic-cucumber/system';",
     '',
     `export const ${camelCase(name)} = Systems.BrowserStorage.create({`,
     `${indent}name: 'storage:${name}',`,
     `${indent}area: '${area}',`,
-    `${indent}keys: { ${carriedKey(storageKey)}: key(${quoted(storageKey)}${format}) },`,
+    `${indent}keys: { ${carriedKey(keyName)}: storageKey(${quoted(keyName)}${format}) },`,
     '});',
     '',
   ].join('\n');
@@ -170,7 +171,7 @@ export function databaseViewSource(
       : [`${indent}${shape.entries}: {`, `${indent}${indent}${parts.declaration},`, `${indent}},`]),
     '}) {}',
     '',
-    `export const ${databaseViewVariable(view)} = new ${className}();`,
+    `export const ${databaseViewVariable(view)} = ${className}.create();`,
     '',
   ].join('\n');
 }
@@ -204,8 +205,6 @@ function scopeSource(scope: PageScopeWritten): string {
   return scope.css === undefined ? WHOLE_SCREEN_SOURCE : `${LOCATOR_WRITTEN}css('${scope.css.replace(/[\\']/gu, (character) => `\\${character}`)}')`;
 }
 
-const INFRA_PACKAGE = { back: '@semantic-cucumber/system', front: '@semantic-cucumber/playwright' } as const;
-
 /**
  * A suite's `init.ts`: the infra built family by family, each connection read from the environment
  * first, so one suite reaches several targets and no secret is written in the repository.
@@ -213,7 +212,7 @@ const INFRA_PACKAGE = { back: '@semantic-cucumber/system', front: '@semantic-cuc
 export function initSource(setup: InitSetup, indent: Indent): string {
   const lines = [
     "import { initSemantics } from '@semantic-cucumber/cucumber';",
-    `import { ${setup.infra} } from '${INFRA_PACKAGE[setup.infra]}';`,
+    `import { ${setup.infra} } from '@semantic-cucumber/system';`,
     '',
     `const infra = ${setup.infra}({ baseUrl: ${readConnection(setup, 'APP_BASE_URL')} })${infraFamilies(setup, indent)};`,
     '',
@@ -277,8 +276,8 @@ function infraFamilies(setup: InitSetup, indent: Indent): string {
     families.push(`.withBus(${named}{ url: ${readConnection(setup, rabbitmqVariable(setup))} })`);
   }
   if (setup.redis === true) families.push(`.withCache({ url: ${readConnection(setup, 'REDIS_URL')} })`);
-  if (setup.api === 'mock') families.push(`.withApi({ baseUrl: ${readConnection(setup, 'MOCK_BASE_URL')} })`);
-  if (setup.api === 'interception') families.push(".withApi('interception')");
+  if (setup.api === 'mock') families.push(`.withExternalApis({ mockUrl: ${readConnection(setup, 'MOCK_BASE_URL')} })`);
+  if (setup.api === 'interception') families.push(".withExternalApis('interception')");
   return families.map((family) => `\n${indent}${family}`).join('');
 }
 

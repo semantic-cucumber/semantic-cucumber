@@ -2,6 +2,7 @@ import { BROWSER_ROUTE } from '../declarations/families';
 import { pageVariableOf } from '../declarations/pages';
 import { CHECK_VERBS, FACET_OF_VERB, negationOf, type CheckVerb } from '../../vocabulary/steps/fact-verbs';
 import type { SemanticOperation } from '../../vocabulary/steps/convention';
+import { assertsAbsence, WAITING_COMBINATORS } from '../../vocabulary/steps/absence-reading';
 import { closingOf, splitTopLevel } from '../sources/constant-values';
 
 /** One check of a `Then.Fact`: its verb, and the identifier of what it reads, as written. */
@@ -66,7 +67,7 @@ export function readFacets(body: string): string[] {
   return [...body.matchAll(/\.applyIn\(\s*([\p{L}\p{N}_$]+(?:\.[\p{L}\p{N}_$]+)*)\s*,/gu)].map((match) => match[1] ?? '');
 }
 
-const CHECK = new RegExp(String.raw`\.(not\.)?(${CHECK_VERBS.join('|')})\(\s*([\p{L}\p{N}_$]+(?:\.[\p{L}\p{N}_$]+)*)\s*[,)]`, 'gu');
+const CHECK = new RegExp(String.raw`(?<!\bonce)\.(not\.)?(${CHECK_VERBS.join('|')})\(\s*([\p{L}\p{N}_$]+(?:\.[\p{L}\p{N}_$]+)*)\s*[,)]`, 'gu');
 
 /** The system identifier of each check chained to a `Then.Fact`, with its verb; anything else in 1st position is not read. */
 function readChecks(body: string): FactCheckDeclaration[] {
@@ -82,7 +83,7 @@ function readChecks(body: string): FactCheckDeclaration[] {
   });
 }
 
-const BUDGET = /^(?:within|throughout)\s*\(/;
+const BUDGET = new RegExp(String.raw`^(?:${WAITING_COMBINATORS})\s*\(`);
 
 // Read up to its own closing bracket, where the check chained after it would be taken for its callback. A
 // `.holdsIn(system, reading, check)` verifies in its last function: the reading written before it asserts nothing.
@@ -104,15 +105,3 @@ const OBSERVED = /^\s*,\s*([\p{L}\p{N}_$]+(?:\.[\p{L}\p{N}_$]+)*)\s*[,)]/u;
 export function readObserved(rest: string): string | undefined {
   return OBSERVED.exec(rest)?.[1];
 }
-
-/**
- * A callback whose whole result is an absence: the first `should` of `(rows) => rows.where(…).should.beEmpty()` or of
- * `(kept) => kept.should.beAbsent()`, or a block that returns either. A callback that asserts anything else first
- * stays an assertion of presence: guessing the opposite of what a step checks is worse than not knowing.
- */
-function assertsAbsence(rest: string): boolean {
-  return ABSENCE_IN_CALLBACK.test(rest);
-}
-
-const ABSENCE_IN_CALLBACK =
-  /^\s*,\s*[\p{L}\p{N}_$]+(?:\.[\p{L}\p{N}_$]+)*\s*,\s*(?:(?:within|throughout)\s*\([^)]*\)\s*,\s*)?(?:async\s+)?(?:\([^)]*\)|[\p{L}_$][\p{L}\p{N}_$]*)\s*=>\s*(?:\{\s*return\s+)?(?:(?!\.should\b)[^;])*\.should\s*\.\s*be(?:Empty|Absent)\s*\(/u;

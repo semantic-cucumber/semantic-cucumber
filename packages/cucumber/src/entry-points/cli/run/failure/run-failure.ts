@@ -1,3 +1,4 @@
+import { ENVIRONMENT_LOGS } from '../../../../configuration/project/reports-layout';
 import { markedLine } from '../../../../support/run-stream';
 import type { MessageKey, Translate } from '../../../../i18n';
 
@@ -36,7 +37,6 @@ export interface RunFailure {
 }
 
 /** The logs the environment's commands write in the reports: the only ones the page may open. */
-export const ENVIRONMENT_LOGS = { up: 'env.log', start: 'env-start.log' } as const;
 
 export function isEnvironmentLog(name: string): boolean {
   return Object.values(ENVIRONMENT_LOGS).some((log) => log === name);

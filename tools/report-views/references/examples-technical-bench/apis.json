@@ -63,6 +63,66 @@
      },
      "sample": "{\"url\":\"/notices\",\"method\":\"POST\",\"bodyText\":\"{\\\"text\\\":\\\"second\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog-notice\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"text\":\"second\"},\"responseBody\":{},\"calledUrl\":\"/catalog/notices\"}",
      "title": "the catalog receives the notice \"second\""
+    },
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "The first notice is posted with nothing to withdraw"
+      }
+     },
+     "response": {
+      "samples": {
+       "items": [
+        {
+         "body": "{\n  \"text\": \"opening\"\n}",
+         "kind": "request",
+         "method": "POST",
+         "response": null,
+         "status": {
+          "code": 202,
+          "tone": "ok"
+         },
+         "url": "/catalog/notices"
+        }
+       ],
+       "kind": "samples"
+      }
+     },
+     "sample": "{\"url\":\"/notices\",\"method\":\"POST\",\"bodyText\":\"{\\\"text\\\":\\\"opening\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog-notice\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"18\"},\"body\":{\"text\":\"opening\"},\"responseBody\":{},\"calledUrl\":\"/catalog/notices\"}",
+     "title": "the catalog receives the notice \"opening\""
+    },
+    {
+     "choices": [],
+     "compare": null,
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "A notice replaces the previous one"
+      }
+     },
+     "response": {
+      "samples": {
+       "items": [
+        {
+         "body": "{\n  \"text\": \"summer\"\n}",
+         "kind": "request",
+         "method": "POST",
+         "response": null,
+         "status": {
+          "code": 202,
+          "tone": "ok"
+         },
+         "url": "/catalog/notices"
+        }
+       ],
+       "kind": "samples"
+      }
+     },
+     "sample": "{\"url\":\"/notices\",\"method\":\"POST\",\"bodyText\":\"{\\\"text\\\":\\\"summer\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog-notice\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"text\":\"summer\"},\"responseBody\":{},\"calledUrl\":\"/catalog/notices\"}",
+     "title": "the catalog receives the notice \"summer\""
     }
    ],
    "nature": {
@@ -90,7 +150,7 @@
            {
             "key": "apis.checkedIn",
             "params": {
-             "count": 2
+             "count": 4
             }
            }
           ]
@@ -100,6 +160,43 @@
          "route": {
           "method": "POST",
           "path": "/notices"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.noScenario"
+           }
+          ]
+         },
+         "key": "catalog:tokens:revokeToken",
+         "operation": "revokeToken",
+         "route": {
+          "method": "POST",
+          "path": "/oauth/revoke"
+         }
+        },
+        {
+         "chosen": false,
+         "counts": {
+          "as": "dots",
+          "list": [
+           {
+            "key": "apis.checkedIn",
+            "params": {
+             "count": 1
+            }
+           }
+          ]
+         },
+         "key": "catalog:tokens:withdrawNotice",
+         "operation": "withdrawNotice",
+         "route": {
+          "method": "DELETE",
+          "path": "/notices/:text"
          }
         }
        ],
@@ -265,7 +362,7 @@
            {
             "key": "apis.mockedIn",
             "params": {
-             "count": 3
+             "count": 4
             }
            }
           ]

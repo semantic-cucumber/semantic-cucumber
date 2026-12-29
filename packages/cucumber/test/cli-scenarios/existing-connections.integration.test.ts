@@ -5,7 +5,7 @@ import { ScratchProject } from './scratch-project';
 
 const SCENARIO_TIMEOUT_MS = 180_000;
 const APPLICATION_QUESTION = 'Address of the application under test';
-const OPTIONAL_QUESTIONS = ['Database', 'Event bus', 'Mock server', 'Cache'];
+const OPTIONAL_QUESTIONS = ['Database', 'Message bus', 'Mock server', 'Cache'];
 const EXPLORER_KEYS = 'Enter to go on';
 
 describe('init on a suite that already runs, in a terminal, asks each connection by a menu', () => {
@@ -27,6 +27,7 @@ describe('init on a suite that already runs, in a terminal, asks each connection
   it("keeps the variable the suite reads, saying its default, when the first choice is taken", async () => {
     project = ScratchProject.create('existing-keep', cucumberSuite());
     terminal = await CliTerminal.start(project, 'init');
+    await terminal.answer('Project name', '');
 
     const proposal = await terminal.lineOf('as your suite does');
     expect(proposal).toContain('APP_BASE_URL');
@@ -41,6 +42,7 @@ describe('init on a suite that already runs, in a terminal, asks each connection
   it('asks another address only once it is chosen, and makes it the default of the same variable', async () => {
     project = ScratchProject.create('existing-other', cucumberSuite());
     terminal = await CliTerminal.start(project, 'init');
+    await terminal.answer('Project name', '');
 
     await terminal.choose(APPLICATION_QUESTION, 'Another address');
     await terminal.answer('APP_BASE_URL =', 'http://localhost:3100');
@@ -55,6 +57,7 @@ describe('init on a suite that already runs, in a terminal, asks each connection
   it('comes back to the menu when another address is left empty', async () => {
     project = ScratchProject.create('existing-back', cucumberSuite());
     terminal = await CliTerminal.start(project, 'init');
+    await terminal.answer('Project name', '');
 
     await terminal.choose(APPLICATION_QUESTION, 'Another address');
     await terminal.answer('APP_BASE_URL =', '');
@@ -68,6 +71,7 @@ describe('init on a suite that already runs, in a terminal, asks each connection
   it('shows the files to be written one at a time, the list on the left and the content on the right', async () => {
     project = ScratchProject.create('existing-explorer', cucumberSuite());
     terminal = await CliTerminal.start(project, 'init');
+    await terminal.answer('Project name', '');
 
     await terminal.accept(APPLICATION_QUESTION);
     for (const question of OPTIONAL_QUESTIONS) await terminal.choose(question, 'None');

@@ -9,4 +9,4 @@ class ShopDb extends Systems.SqlDatabase.with({
   },
 }) {}
 
-export const shopDb = new ShopDb();
+export const shopDb = ShopDb.create();

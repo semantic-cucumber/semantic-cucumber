@@ -109,7 +109,7 @@ describe('the Scenario view of the Explorer', () => {
     expect(text('#ucHead .scn-status')).toBe('passed · 1.4 s');
   });
 
-  describe('the writes the run saw that other handlers of the event may have made', () => {
+  describe('the writes the run saw that other handlers of the message may have made', () => {
     const reaction = (system: string) => ({ system, change: { kind: 'entries', count: 1 }, samples: ['{}'] });
     const reacting = (observed: boolean) => ({
       ...execution,
@@ -121,7 +121,7 @@ describe('the Scenario view of the Explorer', () => {
 
       expect(text('#ucHead .scn-verdict b')).toBe('0 → 2?');
       expect(text('#ucHead .scn-verdict-l')).toBe('inputs read → potential outputs');
-      expect(document.querySelector('#ucHead .scn-verdict b sup.scn-potential')?.getAttribute('title')).toBe('2 writes observed, which other handlers of the event may have made');
+      expect(document.querySelector('#ucHead .scn-verdict b sup.scn-potential')?.getAttribute('title')).toBe('2 writes observed, which other handlers of the message may have made');
     });
 
     it('adds them to the effects of the use case, told apart', async () => {
@@ -204,7 +204,7 @@ describe('a real-time push in the Box of a back', () => {
   });
 });
 
-describe('the Box of a scenario an event triggers', () => {
+describe('the Box of a scenario a message triggers', () => {
   const WELCOMED = 'A new customer is welcomed';
   const welcomed = {
     ...grant,
@@ -249,7 +249,7 @@ describe('the Box of a scenario an event triggers', () => {
     return { document, clean };
   }
 
-  it('names the use case its event triggers at its core', async () => {
+  it('names the use case its message triggers at its core', async () => {
     const { document, clean } = await eventBox();
 
     expect(clean(document.querySelector('#ucCore .uc-core-name')?.textContent)).toBe('Welcome the customer');
@@ -293,17 +293,17 @@ describe('the Box of a scenario an event triggers', () => {
     expect(document.querySelector('.uc-restricted')?.classList.contains('uc-restricted-on')).toBe(true);
   });
 
-  it('shows a table no view declares that the reaction wrote among the other reactions of the event', async () => {
+  it('shows a table no view declares that the reaction wrote among the other reactions of the message', async () => {
     const { document, clean } = await eventBox({ undeclaredTables: [{ database: 'default', table: 'welcome_log', countChange: 1 }] });
 
     const tile = document.querySelector('.uc-out .uc-card-other.uc-card-undeclared');
     expect(clean(tile?.textContent)).toContain('welcome_log');
   });
 
-  it('asks whether other handlers listen to the event, then lists what that costs its Then steps and its unchecked effects', async () => {
+  it('asks whether other handlers listen to the message, then lists what that costs its Then steps and its unchecked effects', async () => {
     const { document, clean } = await eventBox();
 
-    expect(clean(document.querySelector('.uc-restricted strong')?.textContent)).toBe('Do you have several handlers wired to this event?');
+    expect(clean(document.querySelector('.uc-restricted strong')?.textContent)).toBe('Do you have several handlers wired to this message?');
     expect(clean(document.querySelector('.uc-restricted')?.textContent)).toContain('If so:');
     expect([...document.querySelectorAll('.uc-restricted li')].map((item) => clean(item.textContent))).toEqual([
       'the effects the Thens check may come from a handler other than the use case\'s, with no way to tell their origin for certain.',
@@ -316,7 +316,7 @@ describe('the Box of a scenario an event triggers', () => {
 
     expect(document.querySelectorAll('.uc-restricted li')).toHaveLength(0);
     expect(clean(document.querySelector('.uc-restricted')?.textContent)).toBe(
-      'Do you have several handlers wired to this event? If several handlers process this event, the effects the Thens check may come from a handler other than the use case\'s. The information available does not tell their origin for certain.',
+      'Do you have several handlers wired to this message? If several handlers process this message, the effects the Thens check may come from a handler other than the use case\'s. The information available does not tell their origin for certain.',
     );
   });
 

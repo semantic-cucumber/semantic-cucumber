@@ -1,4 +1,4 @@
-import { SEQUENCE_FORMAT_VERSION, sequenceStartOf, type SequenceSpanRecord } from '@semantic-cucumber/sequence-format';
+import { isReadableTraceLine, sequenceStartOf, type SequenceSpanRecord } from '@semantic-cucumber/sequence-format';
 
 /**
  * Reads the NDJSON the `@semantic-cucumber/otel` producer writes. A line of another format version is skipped,
@@ -39,7 +39,7 @@ function parseLine(line: string): SequenceSpanRecord | undefined {
   }
 
   if (!isRecord(parsed)) return undefined;
-  if (parsed.formatVersion !== SEQUENCE_FORMAT_VERSION) return undefined;
+  if (!isReadableTraceLine(parsed)) return undefined;
   if (!isRecord(parsed.span)) return undefined;
 
   return parsed.span as unknown as SequenceSpanRecord;

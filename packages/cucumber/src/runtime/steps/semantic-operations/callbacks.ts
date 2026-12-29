@@ -23,10 +23,10 @@ export function takingNamed(code: Callback): StepBody {
 }
 
 /** `.via(label, callback)`: each way receives the same named object as the default way. */
-export function namingWays(inner: WayAlternatives, pattern: string, fallback: LegacyFallback): Ways {
+export function namingWays(inner: WayAlternatives, pattern: string, operation: string, fallback: LegacyFallback): Ways {
   const ways: Ways = {
     via(label, way) {
-      if (typeof way === 'function') refusePositionalCallback(way, pattern, 1, `ActorPerforms way "${String(label)}"`);
+      if (typeof way === 'function') refusePositionalCallback(way, pattern, 1, `${operation} way "${String(label)}"`);
       inner.via(label, typeof way === 'function' ? (takingNamed(way) as Callback) : way);
       return ways;
     },
@@ -35,8 +35,8 @@ export function namingWays(inner: WayAlternatives, pattern: string, fallback: Le
   return ways;
 }
 
-/** What the library brings first: the incoming event of an `EventReceived`, the system of a fact. */
-const BROUGHT_FIRST: ReadonlySet<SemanticOperation> = new Set(['EventReceived', 'State', 'ResourceInScope']);
+/** What the library brings first: the incoming event of an `MessageReceived`, the system of a fact. */
+const BROUGHT_FIRST: ReadonlySet<SemanticOperation> = new Set(['MessageReceived', 'State', 'ResourceInScope']);
 
 export function takeCallback(passed: unknown[], operation: SemanticOperation): Callback {
   const code = passed[passed.length - 1];

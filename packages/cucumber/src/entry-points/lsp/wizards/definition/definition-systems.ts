@@ -78,7 +78,7 @@ export function targetAsked(
           recall: (told) => translate('editor.wizard.definition.part.recall', { part: told }),
         });
   if (part === WHOLE_SYSTEM) return { expression: system.variable, parameter: system.variable, isOperation: false };
-  return { expression: `${system.variable}.${part}`, parameter: part.split('.').at(-1)!, isOperation: options.stubsOperations && system.kind === 'ExternalAPI' };
+  return { expression: `${system.variable}.${part}`, parameter: part.split('.').at(-1)!, isOperation: options.stubsOperations && system.kind === 'ExternalApi' };
 }
 
 /** Whether a verb reads the system itself: always, only when it declares no part, or never. */
@@ -115,3 +115,9 @@ export function knownParts(project: EditorProject, system: SystemSite): string[]
   );
   return [...new Set(parts)].sort();
 }
+
+/** The tables and collections a row may be inserted into: a slice takes none. */
+export function insertableParts(system: SystemSite): readonly string[] {
+  return (system.parts ?? []).filter((part) => !system.slicedParts?.includes(part));
+}
+

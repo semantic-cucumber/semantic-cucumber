@@ -5,6 +5,7 @@ import {
   HumanActor,
   type Credentials,
 } from '../../../src/runtime/actors/actor';
+import { identityOf } from '../../../src/runtime/actors/actor-identity';
 import { ActorRegistry, ActorTypeRegistry } from '../../../src/runtime/actors/actor-registry';
 import {
   authenticationOf,
@@ -49,14 +50,14 @@ describe('actor authentication', () => {
 
   it('presents nothing once signed out', async () => {
     const member = new Member('member', 'member');
-    member.signOut();
+    identityOf(member).signOut();
 
     expect(await authenticationOf(member).present()).toEqual({ credentials: {}, authenticated: false });
   });
 
   it('signs back in when said signed in again after signing out', async () => {
     const member = new Member('member', 'member');
-    member.signOut();
+    identityOf(member).signOut();
     authenticationOf(member).signIn();
 
     expect((await authenticationOf(member).present()).authenticated).toBe(true);
@@ -65,7 +66,7 @@ describe('actor authentication', () => {
   it('authenticates at the first act, so a role set after the signed-in Background counts', async () => {
     const client = new TokenClient('client', 'client');
     authenticationOf(client).signIn();
-    client.hasRoles(['admin']);
+    identityOf(client).assignRoles(['admin']);
 
     const presented = await authenticationOf(client).present();
 
@@ -142,7 +143,7 @@ describe('Actors.Anonymous', () => {
 describe('actor declaration', () => {
   it('refuses an actor overriding signOut', () => {
     class Sneaky extends HumanActor {
-      override signOut(): void {}
+      protected override signOut(): void {}
     }
 
     expect(() => new ActorTypeRegistry().define('member', Sneaky)).toThrow(/overrides signOut\(\)/);
@@ -154,6 +155,41 @@ describe('actor declaration', () => {
 
     expect(() => new ActorRegistry(types).resolve('Bob')).toThrow(/Actors\.Anonymous/);
     expect(() => new ActorRegistry(types).resolve('Bob')).toThrow(/initSemantics\(\{ actors \}\)/);
+  });
+});
+
+describe('credentials that keep the former storage', () => {
+  const refusal = 'Actor "member" gives storage in its credentials, which the library no longer reads. Write localStorage or sessionStorage.';
+  const former = { headers: { Authorization: 'Bearer t' }, storage: { token: 't' } } as never;
+
+  it('are refused when they are given by credentials', async () => {
+    class Kept extends Actor {
+      override credentials() {
+        return former;
+      }
+    }
+
+    await expect(authenticationOf(new Kept('member', 'member')).present()).rejects.toThrow(refusal);
+  });
+
+  it('are not looked for when authenticate returns null', async () => {
+    class Signed extends Actor {
+      async authenticate() {
+        return null as never;
+      }
+    }
+
+    expect((await authenticationOf(new Signed('member', 'member')).present()).authenticated).toBe(false);
+  });
+
+  it('are refused when authenticate returns them', async () => {
+    class Kept extends Actor {
+      async authenticate() {
+        return former;
+      }
+    }
+
+    await expect(authenticationOf(new Kept('member', 'member')).present()).rejects.toThrow(refusal);
   });
 });
 

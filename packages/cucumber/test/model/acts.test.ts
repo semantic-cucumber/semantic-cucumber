@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { actsOf } from '../../src/model/acts';
+import { actsOf, gesturesBesideAUseCase } from '../../src/model/acts';
 
 const performs = (text: string, useCase: string) => ({ text, role: 'action', operation: 'ActorPerforms', performs: useCase });
 const gestures = (text: string) => ({ text, role: 'action', operation: 'ActorPerforms' });
-const event = (text: string) => ({ text, role: 'action', operation: 'EventReceived' });
+const event = (text: string) => ({ text, role: 'action', operation: 'MessageReceived' });
 const front = { front: true };
 const textsOf = (gherkin: object[]) => actsOf({ gherkin: gherkin as never }, front).map((step) => (step as { text: string }).text);
 
@@ -28,5 +28,22 @@ describe('the acts of a front scenario', () => {
 
   it('counts on a back every actor that performs, a use case or a raw request', () => {
     expect(actsOf({ gherkin: [performs('orders', 'order'), gestures('calls the route')] as never }).length).toBe(2);
+  });
+});
+
+describe('the steps written as gestures', () => {
+  const interaction = (text: string) => ({ text, role: 'action', operation: 'ActorInteractsWithUI' });
+
+  it('counts no act alone on a front, and one beside a use case', () => {
+    expect([textsOf([interaction('opens the catalog')]), textsOf([interaction('opens the menu'), performs('adds a wishlist item', 'add')])]).toEqual([
+      [],
+      ['opens the menu', 'adds a wishlist item'],
+    ]);
+  });
+
+  it('is the step to rewrite beside a use case', () => {
+    const gherkin = [performs('browses the orders', 'browse'), interaction('removes a wishlist item')];
+
+    expect(gesturesBesideAUseCase({ gherkin }, front)?.text).toBe('removes a wishlist item');
   });
 });

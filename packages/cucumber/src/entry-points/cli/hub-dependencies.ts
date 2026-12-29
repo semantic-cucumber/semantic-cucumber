@@ -1,3 +1,9 @@
+import { sharedAddressOf } from '../../support/text/without-credentials';
+import { originIn, projectAtAnotherAddress } from '../../workspace/registry/identity/copied-identity';
+import { shareAnAddress } from '../../workspace/registry/identity/project-origin';
+import { machineMeasurer } from '../../workspace/history/run-history';
+import os from 'node:os';
+import { openingFile } from '../../configuration/user/registry-location';
 import path from 'node:path';
 import { check } from '../../model/check';
 import type { MessageKey, Translate } from '../../i18n';
@@ -9,21 +15,24 @@ import type { Browser } from '../server/serve';
 import { projectName } from '../../workspace/registry/project-name';
 import { projectApplication } from '../../workspace/registry/applications/project-application';
 import { projectInPlace } from '../../workspace/registry/project-in-place';
-import { machineStore } from '../../workspace/history/run-history';
+import { machineStore, machineStoreIsNewer } from '../../workspace/history/run-history';
 import type { AnalysedPlace } from '../../workspace/history/backfill';
 import type { SnapshotModel } from '../../workspace/history/trends/project-snapshot';
 import type { HistoryDependencies } from './commands/history-command';
 import { gitWithoutPrompt } from '../../workspace/sharing/git-runner';
 import type { CollectDependencies } from './commands/collect-command';
+import type { ProjectStore } from '../../workspace/history/project-store';
 import { publishToHub } from '../../workspace/sharing/publication/hub-publication';
+import { rememberPublication } from '../../workspace/sharing/publication/publication-memory';
 import type { HubDescriptor } from '../../workspace/sharing/hub-descriptor';
 import { writeHubSite } from '../server/static-site';
-import { hubTargetOf, type HubCandidate, type HubTarget } from '../../workspace/sharing/hub-target';
+import { hubTargetOf, publishedWith, refuseCopiedIdentity, refuseUnknownIdentity, type HubCandidate, type HubTarget } from '../../workspace/sharing/hub-target';
+import { projectIdOf, shownNameOf, type NamedProjectFolder } from '../../workspace/registry/identity/project-identity';
 import { projectHubDeclaration } from '../../workspace/registry/declared-hub';
 import { gitRunner } from '../../workspace/history/git-run';
 import { ProjectRegistry } from '../../workspace/registry/project-registry';
 import { registryAllowed } from '../../workspace/registry/registration';
-import { LIBRARY_VERSION } from '../../support/library-version';
+import { LIBRARY_BUILD, LIBRARY_VERSION } from '../../support/library-version';
 import type { RegistryWrites } from '../server/project-hub';
 import type { ServeProjectDependencies } from '../server/serve-project';
 import type { ProjectsAccess } from '../../workspace/registry/user-registry';
@@ -70,6 +79,8 @@ export function hubDependencies(
     announce,
     note: (message) => console.out(message),
     logFile: serverLogFile(projects),
+    openingFile: (at, page) => openingFile({ platform: process.platform, env: process.env, home: os.homedir() }, at, page),
+    inATerminal: process.stdout.isTTY === true,
   };
 }
 
@@ -77,6 +88,7 @@ export function hubDependencies(
 export function registryWrites(projects: ProjectsAccess): RegistryWrites {
   const registry = new ProjectRegistry(projects.file);
   return {
+    isNewer: () => registry.isNewer(),
     forget: (projectPath) => registry.forget(projectPath),
     remember: (project) => registry.remember(project),
     refuseGrouping: (projectPaths) => registry.refuseGrouping(projectPaths),
@@ -115,8 +127,8 @@ export function historyDependencies(options: HistoryOptions, projects: ProjectsA
       : {
           repository,
           root,
-          ...(sources.features !== undefined ? { features: path.resolve(sources.features) } : {}),
-          ...(sources.steps !== undefined ? { steps: path.resolve(sources.steps) } : {}),
+          ...(sources.features !== undefined ? { features: path.resolve(root, sources.features) } : {}),
+          ...(sources.steps !== undefined ? { steps: path.resolve(root, sources.steps) } : {}),
           httpRoutes: routesSourceOf(process.cwd(), root, routes.httpRoutes),
         };
   const analyse = (at: AnalysedPlace): SnapshotModel | undefined => {
@@ -125,15 +137,19 @@ export function historyDependencies(options: HistoryOptions, projects: ProjectsA
     return buildReportModel(result, { http: at.httpRoutes === undefined ? undefined : httpRoutesFrom(at.httpRoutes, routes.httpExclude, loadRunConfig(process.cwd()).domainTags), project: projectName(at.root) });
   };
   const store = registryAllowed(projects.env) ? machineStore(projects) : undefined;
+  const { members, ...inPlace } = hubTargetInPlace(project, projects);
   return {
     translate,
     history: store?.history,
+    newer: machineStoreIsNewer(projects) ? 'store' : new ProjectRegistry(projects.file).isNewer() ? 'registry' : undefined,
     project,
+    isAtAnotherAddress: store !== undefined && project !== undefined && projectAtAnotherAddress(store, project) !== undefined,
     place,
     git,
     analyse,
+    measuredBy: () => machineMeasurer(projects),
     now: new Date(),
-    ...(store === undefined ? {} : { hub: { ...hubTargetInPlace(project, projects), publish: (target: HubTarget) => publishToHub({ ...target, store, site: (clone) => hubSiteWriter(translate)(clone, target.descriptor) }, gitWithoutPrompt) } }),
+    ...(store === undefined ? {} : { hub: { ...inPlace, publish: publisherFrom(store, project, members, translate) } }),
   };
 }
 
@@ -148,15 +164,35 @@ export function hubSiteWriter(translate: Translate<MessageKey>): (clone: string,
 }
 
 /** Where the project here publishes: its application's repository with its services, or its own. */
-function hubTargetInPlace(project: { readonly path: string; readonly name: string } | undefined, projects: ProjectsAccess): { target?: HubTarget; refusedAddress?: string } {
-  if (project === undefined) return {};
+function hubTargetInPlace(project: NamedProjectFolder | undefined, projects: ProjectsAccess): { target?: HubTarget; refusedAddress?: string; members: readonly NamedProjectFolder[] } {
+  if (project === undefined) return { members: [] };
   const candidate = (projectPath: string, name: string): HubCandidate => {
     const application = projectApplication(projectPath);
-    return { name, ...(application !== undefined ? { application } : {}), ...projectHubDeclaration(projectPath) };
+    return { path: projectPath, name: shownNameOf({ path: projectPath, name }), ...(application !== undefined ? { application } : {}), ...projectHubDeclaration(projectPath) };
   };
   const peers = new ProjectRegistry(projects.file).list().map((peer) => candidate(peer.path, peer.name));
   const here = candidate(project.path, project.name);
   const target = hubTargetOf(here, peers);
-  if (target !== undefined) return { target };
-  return here.refusedAddress === undefined ? {} : { refusedAddress: here.refusedAddress };
+  if (target !== undefined) return { target, members: publishedWith(here, peers) };
+  return { members: [], ...(here.refusedAddress === undefined ? {} : { refusedAddress: here.refusedAddress }) };
+}
+
+// The address of this very folder, or one the project already has here: one mistyped would stay among its own.
+function acceptItsOwnAddress(project: NamedProjectFolder, { id, address }: { readonly id: string; readonly address: string }, store: ProjectStore): void {
+  const here = originIn(project.path);
+  const known = store.described(id);
+  if ([here, known].some((origin) => origin?.repository !== undefined && shareAnAddress({ repository: address }, origin))) store.acceptOrigin(id, here);
+}
+
+function publisherFrom(store: ProjectStore, project: NamedProjectFolder | undefined, members: readonly NamedProjectFolder[], translate: Translate<MessageKey>): NonNullable<HistoryDependencies['hub']>['publish'] {
+  return (target, { pages, sameProjectAt }) => {
+    refuseUnknownIdentity(members);
+    const sameProject = sameProjectAt === undefined || project === undefined ? undefined : { id: projectIdOf(project), address: sharedAddressOf(sameProjectAt) ?? sameProjectAt };
+    if (sameProject !== undefined) acceptItsOwnAddress(project!, sameProject, store);
+    refuseCopiedIdentity(members, store);
+    const site = (clone: string): void => hubSiteWriter(translate)(clone, target.descriptor);
+    const published = publishToHub({ ...target, store, ...(pages === undefined ? {} : { pages }), ...(sameProject === undefined ? {} : { sameProject }), site }, gitWithoutPrompt);
+    rememberPublication(store, target.url, published, LIBRARY_BUILD, new Date());
+    return published;
+  };
 }

@@ -14,7 +14,7 @@ beforeAll(() => inventory.play(), 20 * 60_000);
 afterAll(() => inventory.cleanUp());
 
 // Values read in the features: 15 scenarios; rabbit plays @migrated only, the 3 of reserve-stock; restock has 5.
-const pointOf = (snapshot: { stack: string; stackTags?: string; run?: { total: number } }) => ({ stack: snapshot.stack, tags: snapshot.stackTags, played: snapshot.run?.total });
+const pointOf = (snapshot: { played: { stack: string; tags?: string }; run?: { total: number } }) => ({ stack: snapshot.played.stack, tags: snapshot.played.tags, played: snapshot.run?.total });
 
 describe('the history of a suite played on two stacks', () => {
   it('moves the home along its default stack only', () => {
@@ -22,7 +22,7 @@ describe('the history of a suite played on two stacks', () => {
   });
 
   it('keeps the point of the stack that plays part of the suite, saying the tags it plays', () => {
-    expect(played.kept.snapshots.filter((snapshot) => snapshot.stack === 'postgres + rabbit').map(pointOf)).toEqual([{ stack: 'postgres + rabbit', tags: '@migrated', played: 3 }]);
+    expect(played.kept.snapshots.filter((snapshot) => snapshot.played.stack === 'postgres + rabbit').map(pointOf)).toEqual([{ stack: 'postgres + rabbit', tags: '@migrated', played: 3 }]);
   });
 
   it('keeps no point of a run narrowed to one feature, though it writes in a folder of its own', () => {

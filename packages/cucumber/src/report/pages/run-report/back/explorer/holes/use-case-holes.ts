@@ -87,10 +87,10 @@ export function holeScenariosScreenOf<Scenario extends { readonly actions?: read
   action: string,
   holes: readonly UseCaseHoles[],
   scenarios: readonly Scenario[],
-  runOf: (scenario: Scenario) => HoleRunReading | undefined,
+  runsOf: (scenario: Scenario) => readonly HoleRunReading[],
   labels: HoleScenariosLabels<Scenario, Script>,
 ): HoleScenariosScreen<Script> {
-  const cards = holeScenariosOf(action, holes, scenarios, runOf).map(({ scenario, produces }): HoleScenarioCard<Script> => {
+  const cards = holeScenariosOf(action, holes, scenarios, runsOf).map(({ scenario, produces }): HoleScenarioCard<Script> => {
     const strip = assertedStripOf(scenario);
     const status = labels.statusOf(scenario);
     return {

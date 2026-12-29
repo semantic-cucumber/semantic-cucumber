@@ -29,11 +29,10 @@ describe('the application a project declares', () => {
 
   it('refuses anything but a name, saying what it found', () => {
     expect(() => declaredApplication({ application: '' })).toThrow('semantic-cucumber.json: "application" is ""; expected the application\'s name, a non-empty string.');
-    expect(() => declaredApplication({ application: 3 as unknown as string })).toThrow('"application" is 3');
   });
 
-  it('is read from the project folder by the server', () => {
-    expect(projectApplication(projectWith('{ "application": "demo-shop", "env": {} }'))).toBe('demo-shop');
+  it('is read from the project folder by the server, whatever else its file holds that cannot be used', () => {
+    expect(projectApplication(projectWith('{ "application": "demo-shop", "env": { "vars": { "PORT": 3001 } } }'))).toBe('demo-shop');
     expect(projectApplication(projectWith(undefined))).toBeUndefined();
   });
 

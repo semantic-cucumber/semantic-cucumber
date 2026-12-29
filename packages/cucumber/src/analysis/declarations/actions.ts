@@ -15,7 +15,7 @@ export const QUALIFIED_IDENT = String.raw`${IDENT}(?:\.${IDENT})?`;
 
 import { readConstantValues, splitTopLevel } from '../sources/constant-values';
 import type { ProjectSources } from '../sources/project-sources';
-import { blankComments, blankEveryComment, callArguments, lineAt, literalField, literalOf, objectEntries } from '../sources/source-text';
+import { blankComments, blankCommentsAndStrings, blankEveryComment, callArguments, lineAt, literalField, literalOf, objectEntries } from '../sources/source-text';
 import { HTTP_ACCESSES, type HttpAccess } from '../../vocabulary/outcome-kind';
 
 export interface HttpRoute {
@@ -64,6 +64,8 @@ export interface UiDeclaration {
   readonly triggers?: readonly string[];
   /** An exec opens no page the reading can name (a variable, a helper, nothing), at the use case's line. */
   readonly startUnread?: { readonly line: number };
+  /** What an exec does that only a step may, `merchant.performs` or `merchant.resultOf`. */
+  readonly performed?: readonly string[];
 }
 
 /** One endpoint of a use case several serve: what its own entry declares. */
@@ -156,6 +158,7 @@ function uiEntryOf(ui: string, line: number, located: Located): Omit<ActionDecla
   const access = accesses.size === 1 ? [...accesses][0] : undefined;
   const accessProblem = read.find((entry) => entry.accessProblem !== undefined)?.accessProblem ?? mixedAccesses(read, accesses, line);
   const triggers = read.flatMap(({ name }) => (name === undefined ? [] : [name]));
+  const performed = read.flatMap(({ entry }) => actsOnActorsOfExec(entry));
   const pages = [...new Set(read.flatMap(({ opened }) => (opened === undefined ? [] : [opened])))];
   return {
     routes: [],
@@ -167,8 +170,22 @@ function uiEntryOf(ui: string, line: number, located: Located): Omit<ActionDecla
       line,
       ...(triggers.length === 0 ? {} : { triggers }),
       ...(read.some(({ opened }) => opened === undefined) ? { startUnread: { line } } : {}),
+      ...(performed.length === 0 ? {} : { performed }),
     },
   };
+}
+
+/** The use cases an exec plays or reads on an actor it was given: called on anything else, `resultOf` may be the project's own. */
+function actsOnActorsOfExec(entry: string): string[] {
+  const code = blankCommentsAndStrings(entry);
+  const parameters = parametersOfExec(code) ?? [];
+  const received = parameters.flatMap(namesBoundBy);
+  const undestructured = parameters.filter((parameter) => !parameter.trim().startsWith('{')).flatMap(namesBoundBy);
+  const act = new RegExp(String.raw`(?<![\p{L}\p{N}_$.])(?:(${IDENT})\s*\??\.\s*)?(${IDENT})\s*\??\.\s*(performs|resultOf)\s*(?:<[^()]*>)?\(`, 'gu');
+  return [...code.matchAll(act)].flatMap(([, owner, receiver, member]) => {
+    if (owner === undefined) return received.includes(receiver!) ? [`${receiver}.${member}`] : [];
+    return undestructured.includes(owner) ? [`${owner}.${receiver}.${member}`] : [];
+  });
 }
 
 function mixedAccesses(read: readonly { readonly name?: string; readonly access?: HttpAccess }[], accesses: ReadonlySet<HttpAccess | undefined>, line: number): AccessProblem | undefined {
@@ -224,12 +241,12 @@ function triggersEntryOf(
 
 /**
  * The event of a `message` entry: the constant it names, or the action itself when the entry declares the event
- * (`message: Events.message({ … })`), which `readEvents` then reads under the action's name.
+ * (`message: Messages.create({ … })`), which `readEvents` then reads under the action's name.
  */
 function messageEntryOf(body: string, action: string): string | undefined {
   const expression = fieldExpression(body, 'message');
   if (expression === undefined) return undefined;
-  if (/^Events\.message\b/u.test(expression)) return action;
+  if (/^Messages\.create\b/u.test(expression)) return action;
   return new RegExp(String.raw`^${IDENT}$`, 'u').test(expression) ? expression : undefined;
 }
 
@@ -344,11 +361,6 @@ function parenthesisedAt(content: string, opening: number): string | undefined {
  */
 export function actionPerformedIn(body: string): string | undefined {
   return new RegExp(String.raw`\.performs\s*\(\s*(${IDENT})`, 'u').exec(body)?.[1];
-}
-
-/** Who acts, read without running: the placeholder named before `.performs(`. */
-export function performerIn(body: string): string | undefined {
-  return new RegExp(String.raw`(${IDENT})\s*\.performs\s*\(`, 'u').exec(body)?.[1];
 }
 
 /** The parameters an exec is written with, each as its source says it; undefined when the entry writes no exec inline. */

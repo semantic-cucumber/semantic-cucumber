@@ -1,4 +1,5 @@
 import type { MessageKey } from '../../../../i18n/catalogs';
+import { pagesNoticesOf, publishesPages, type PagesNotice, type RepositoryPages } from '../../../../workspace/sharing/publication/pages-outcome';
 import type { HubOwner, HubView } from '../../../../workspace/sharing/hub-state';
 import type { HubPanel } from './hub-offer';
 import { catalogText, type CatalogText } from '../../../../support/view-text';
@@ -78,19 +79,21 @@ export function countedSaid(forms: readonly string[], count: number): string {
 export function exchangeOutcomeOf(
   exchange: 'publish' | 'fetch',
   ok: boolean,
-  answer: { readonly pushed?: boolean; readonly projects?: number; readonly added?: number; readonly url?: string; readonly said?: string },
-  words: { readonly pushed: readonly string[]; readonly unchanged: string; readonly added: readonly string[]; readonly nothingNew: string; readonly failed: string },
+  answer: ExchangeAnswer,
+  words: Pick<HubScriptWords, 'pushed' | 'pushedAlone' | 'pages' | 'unchanged' | 'added' | 'nothingNew' | 'failed'>,
 ): string {
   if (!ok) return answer.said || words.failed;
-  const said =
-    exchange === 'publish'
-      ? answer.pushed
-        ? countedSaid(words.pushed, answer.projects ?? 0)
-        : words.unchanged
-      : (answer.added ?? 0) > 0
-        ? countedSaid(words.added, answer.added ?? 0)
-        : words.nothingNew;
+  const said = exchange === 'publish' ? publishedSaid(answer, words) : (answer.added ?? 0) > 0 ? countedSaid(words.added, answer.added ?? 0) : words.nothingNew;
   return said.replace('{url}', String(answer.url));
+}
+
+function publishedSaid(answer: ExchangeAnswer, words: Pick<HubScriptWords, 'pushed' | 'pushedAlone' | 'pages' | 'unchanged'>): string {
+  const { pages } = answer;
+  const online = pages === undefined || (publishesPages(pages.outcome) && pages.served);
+  return [
+    answer.pushed ? countedSaid(online ? words.pushed : words.pushedAlone, answer.projects ?? 0) : words.unchanged,
+    ...(pages === undefined ? [] : pagesNoticesOf(pages).map((notice) => words.pages[notice])),
+  ].join(' ');
 }
 
 export function firstHubStepOf(lone: boolean, hasRepository: boolean): 'hubChoose' | 'hubCreate' {
@@ -140,8 +143,24 @@ export interface HubScreen {
     readonly cancel: CatalogText;
     readonly verify: CatalogText;
   };
-  readonly saved: { readonly steps: readonly HubStep[]; readonly title: CatalogText; readonly warning: CatalogText; readonly later: CatalogText; readonly publish: CatalogText };
+  readonly saved: {
+    readonly steps: readonly HubStep[];
+    readonly title: CatalogText;
+    readonly warning: CatalogText;
+    readonly pages: PagesChoiceTexts;
+    readonly later: CatalogText;
+    readonly publish: CatalogText;
+  };
   readonly done: { readonly title: CatalogText; readonly invite: { readonly said: CatalogText; readonly guide: CatalogText } | null; readonly close: CatalogText };
+}
+
+/** What to publish: the results alone, or the pages of the report too. */
+export interface PagesChoiceTexts {
+  readonly question: CatalogText;
+  readonly without: CatalogText;
+  readonly withoutSay: CatalogText;
+  readonly with: CatalogText;
+  readonly withSay: CatalogText;
 }
 
 export interface HubNewsShown {
@@ -160,6 +179,7 @@ export interface ExchangeShown {
   readonly title: string;
   readonly state: 'busy' | 'ok' | 'ko';
   readonly said: string | null;
+  readonly detail?: string;
   readonly files: WrittenFiles | null;
 }
 
@@ -181,6 +201,8 @@ export interface HubScriptWords {
   readonly files: readonly string[];
   readonly removed: readonly string[];
   readonly pushed: readonly string[];
+  readonly pushedAlone: readonly string[];
+  readonly pages: Readonly<Record<PagesNotice, string>>;
   readonly unchanged: string;
   readonly added: readonly string[];
   readonly nothingNew: string;
@@ -193,8 +215,30 @@ export type ExchangeAnswer = {
   readonly added?: number;
   readonly url?: string;
   readonly said?: string;
+  readonly detail?: string;
+  /** Of an association: whether the repository already publishes the pages of the report. */
+  readonly publishesPages?: boolean;
+  /** Of a publication: what became of the pages. */
+  readonly pages?: RepositoryPages;
   readonly written?: readonly { readonly project: string; readonly file: string }[];
 };
+
+function hubSavedOf(lone: boolean): HubScreen['saved'] {
+  return {
+    steps: hubStepsOf(lone, 2),
+    title: catalogText('hub.saved.title'),
+    warning: catalogText('hub.saved.warning'),
+    pages: {
+      question: catalogText('hub.pages.question'),
+      without: catalogText('hub.pages.without'),
+      withoutSay: catalogText('hub.pages.withoutSay'),
+      with: catalogText('hub.pages.with'),
+      withSay: catalogText('hub.pages.warning'),
+    },
+    later: catalogText('hub.saved.later'),
+    publish: catalogText('hub.publish'),
+  };
+}
 
 export function hubScreenOf(panel: HubPanel, onGuide: boolean, momentOf: (at: Date) => string): HubScreen {
   const { view } = panel;
@@ -256,7 +300,7 @@ export function hubScreenOf(panel: HubPanel, onGuide: boolean, momentOf: (at: Da
       cancel: catalogText('hub.cancel'),
       verify: catalogText('hub.verify'),
     },
-    saved: { steps: hubStepsOf(lone, 2), title: catalogText('hub.saved.title'), warning: catalogText('hub.saved.warning'), later: catalogText('hub.saved.later'), publish: catalogText('hub.publish') },
+    saved: hubSavedOf(lone),
     done: { title: catalogText('hub.done.title'), invite: onGuide ? null : { said: catalogText('hub.guide.invite'), guide: catalogText('hub.guide.open') }, close: catalogText('hub.close') },
   };
 }
@@ -290,19 +334,27 @@ export function exchangeShownOf(
   if (kind === 'declare') {
     return result.ok
       ? { title, state, said: null, files: writtenFilesOf(url, result.answer.written || [], words) }
-      : { title, state, said: result.answer.said || words.failed, files: null };
+      : { title, state, said: result.answer.said || words.failed, ...detailOf(result), files: null };
   }
   return {
     title,
     state,
-    said: exchangeOutcomeOf(kind, result.ok, result.answer, { pushed: words.pushed, unchanged: words.unchanged, added: words.added, nothingNew: words.nothingNew, failed: words.failed }),
+    said: exchangeOutcomeOf(kind, result.ok, result.answer, words),
+    ...detailOf(result),
     files: null,
   };
 }
 
-export function urlCheckOf(result: { readonly ok: boolean; readonly answer: { readonly said?: string } } | null, words: Pick<HubScriptWords, 'checking' | 'failed'>): { readonly failed: boolean; readonly said: string } | null {
+export function urlCheckOf(
+  result: { readonly ok: boolean; readonly answer: { readonly said?: string; readonly detail?: string } } | null,
+  words: Pick<HubScriptWords, 'checking' | 'failed'>,
+): { readonly failed: boolean; readonly said: string; readonly detail?: string } | null {
   if (result === null) return { failed: false, said: words.checking };
-  return result.ok ? null : { failed: true, said: result.answer.said || words.failed };
+  return result.ok ? null : { failed: true, said: result.answer.said || words.failed, ...detailOf(result) };
+}
+
+function detailOf(result: { readonly ok: boolean; readonly answer: { readonly detail?: string } }): { detail?: string } {
+  return !result.ok && result.answer.detail !== undefined ? { detail: result.answer.detail } : {};
 }
 
 /** The words the panel says itself, as its view holds them: keys of the catalog, `{url}` kept for the panel to fill. */
@@ -315,6 +367,8 @@ export interface HubWordKeys {
   readonly files: readonly CatalogText[];
   readonly removed: readonly CatalogText[];
   readonly pushed: readonly CatalogText[];
+  readonly pushedAlone: readonly CatalogText[];
+  readonly pages: Readonly<Record<PagesNotice, CatalogText>>;
   readonly unchanged: CatalogText;
   readonly added: readonly CatalogText[];
   readonly nothingNew: CatalogText;
@@ -357,6 +411,14 @@ function hubDataOf(panel: HubPanel): HubData {
       files: counted('hub.saved.files'),
       removed: counted('hub.saved.removed'),
       pushed: counted('hub.done.pushed'),
+      pushedAlone: counted('hub.done.pushedAlone'),
+      pages: {
+        warning: catalogText('hub.pages.warning'),
+        unserved: catalogText('hub.pages.unserved'),
+        undecided: catalogText('hub.pages.undecided'),
+        declined: catalogText('hub.pages.declined'),
+        left: catalogText('hub.pages.left'),
+      },
       unchanged: catalogText('hub.done.unchanged', { url: '{url}' }),
       fetching: { title: catalogText('hub.fetching.title'), said: catalogText('hub.fetching'), done: catalogText('hub.fetched.title'), failed: catalogText('hub.fetching.failed') },
       added: counted('hub.fetched.added'),
@@ -378,6 +440,14 @@ export function hubWordsTranslated(words: HubWordKeys, translate: (text: Catalog
     files: each(words.files),
     removed: each(words.removed),
     pushed: each(words.pushed),
+    pushedAlone: each(words.pushedAlone),
+    pages: {
+      warning: translate(words.pages.warning),
+      unserved: translate(words.pages.unserved),
+      undecided: translate(words.pages.undecided),
+      declined: translate(words.pages.declined),
+      left: translate(words.pages.left),
+    },
     unchanged: translate(words.unchanged),
     added: each(words.added),
     nothingNew: translate(words.nothingNew),

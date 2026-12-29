@@ -476,6 +476,15 @@
       "key": "family.partner"
      },
      "system": "carrier:labels"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "shipments.updated",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:shipments"
     }
    ],
    "eyebrow": {
@@ -626,7 +635,26 @@
     ],
     "summary": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "family": "database",
+     "generic": false,
+     "label": "awaitingLabel.created",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:shipments"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "shipments.created",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:shipments"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {
@@ -795,6 +823,15 @@
       "key": "family.event"
      },
      "system": "bus:shipping"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "shipments.updated",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:shipments"
     }
    ],
    "eyebrow": {
@@ -932,7 +969,17 @@
     ],
     "summary": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "family": "database",
+     "generic": false,
+     "label": "shipments.updated",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:shipments"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {

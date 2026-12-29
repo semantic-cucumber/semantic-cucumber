@@ -35,13 +35,13 @@ export const listOrders = UseCases.create({
 });
 `;
 
-export const INVENTORY_EVENTS = `import { Events } from '@semantic-cucumber/cucumber';
+export const INVENTORY_EVENTS = `import { Messages } from '@semantic-cucumber/cucumber';
 
 export interface StockShortage {
   sku: string;
 }
 
-export const stockShortage = Events.message<StockShortage>({ topic: 'inventory', event: 'StockShortage' });
+export const stockShortage = Messages.create<StockShortage>({ topic: 'inventory', name: 'StockShortage' });
 `;
 
 export const OPEN_API = JSON.stringify({
@@ -63,7 +63,7 @@ export const SHOP: Readonly<Record<string, string>> = {
   'semantics/actors/customer.actor.ts': CUSTOMER_ACTOR,
   'semantics/actors/merchandiser.actor.ts': MERCHANDISER_ACTOR,
   'semantics/domains/ordering/use-cases.ts': ORDERING_USE_CASES,
-  'semantics/events/inventory.ts': INVENTORY_EVENTS,
+  'semantics/messages/inventory.ts': INVENTORY_EVENTS,
 };
 
 export const ORDER_PAGE = `import { UI } from '@semantic-cucumber/cucumber';

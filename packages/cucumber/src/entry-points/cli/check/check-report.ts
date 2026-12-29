@@ -18,6 +18,10 @@ export interface CheckReport {
 
 /** What `check` says beside its own findings: facts of the model, and the last run's. Never counted as problems. */
 export interface CheckNotes {
+  /** The project at another address whose id this one bears. */
+  readonly otherAddress?: { readonly name: string; readonly repository: string };
+  /** The id of a project that declares none: the one its name gives, to write before that name changes. */
+  readonly undeclaredId?: string;
   /** Declared systems no phrase names: scenery, or a state nobody looks at. */
   readonly unmeasuredSystems?: readonly string[];
   readonly toMigrate?: ScenariosToMigrate;
@@ -52,13 +56,14 @@ export function reportCheck(result: CheckResult, translate: Translate<MessageKey
   const semanticSteps = result.models.reduce((total, model) => total + (model.semanticSteps ?? 0), 0);
   const semanticDefinitions = result.editor.declarations.filter((declaration) => declaration.operation !== undefined).length;
   if (semanticDefinitions === 0 && semanticSteps === 0 && result.findings.length === 0 && warnings.length === 0 && !refusedByCheck(result)) {
-    return { text: [header, translate('check.noSemanticStep'), firstGesture(notes, translate)].join('\n'), problems: 0 };
+    return { text: [header, translate('check.noSemanticStep'), firstGesture(notes, translate), ...otherAddressSaid(notes, translate)].join('\n'), problems: 0 };
   }
 
   const problems = [...problemsOf(result, translate), ...warnings.map(({ text, summary }) => ({ lines: [text], summary }))];
   const blocks = [
     result.findings.length > 0 ? [] : semanticSteps === 0 ? writtenAndNotPlayed(semanticDefinitions, translate) : [translate('check.roles.clean')],
     ...problems.map((problem) => problem.lines),
+    sharedMessageNamesNote(result.sharedMessageNames, translate),
     ...notesOf(notes, translate),
   ].filter((lines) => lines.length > 0);
   const lines = [header, ...blocks.flatMap((block) => ['', ...block])];
@@ -73,6 +78,10 @@ export function reportCheck(result: CheckResult, translate: Translate<MessageKey
     translate('check.readFurther'),
   );
   return { text: lines.join('\n'), problems: problems.length };
+}
+
+function otherAddressSaid({ otherAddress }: CheckNotes, translate: Translate<MessageKey>): string[] {
+  return otherAddress === undefined ? [] : [translate('check.otherAddress', otherAddress)];
 }
 
 /** Sent back to `init`, a suite that already called it reads as a broken setup. */
@@ -91,10 +100,23 @@ function writtenAndNotPlayed(semanticDefinitions: number, translate: Translate<M
 function notesOf(notes: CheckNotes, translate: Translate<MessageKey>): string[][] {
   const systems = notes.unmeasuredSystems ?? [];
   return [
+    otherAddressSaid(notes, translate),
+    notes.undeclaredId === undefined ? [] : [translate('check.projectNotIdentified'), translate('check.projectNotIdentified.remedy', { id: notes.undeclaredId })],
     systems.length === 0 ? [] : [translate('check.unmeasured', { count: systems.length, names: systems.join(', ') }), translate('check.unmeasured.remedy', { count: systems.length })],
     toMigrateNote(notes.toMigrate, translate),
     severalActsNote(notes.severalActs ?? [], notes.severalActsOnAFront === true, translate),
     notes.lastRun === undefined ? [translate('check.lastRun.none')] : [],
+  ];
+}
+
+function sharedMessageNamesNote(shared: CheckResult['sharedMessageNames'], translate: Translate<MessageKey>): string[] {
+  if (shared.length === 0) return [];
+  const addresses = ({ sites }: CheckResult['sharedMessageNames'][number]): string =>
+    sites.map(({ bus, topic, file, line }) => `${bus === undefined ? '' : `${bus} · `}${topic} ${file}:${line}`).join(', ');
+  return [
+    translate('check.sharedMessageNames', { count: shared.length }),
+    ...shared.map((message) => `    ${message.name}   ${addresses(message)}`),
+    translate('check.sharedMessageNames.limit'),
   ];
 }
 

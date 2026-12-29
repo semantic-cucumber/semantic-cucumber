@@ -2,6 +2,7 @@ import { topLevelDefinitions, type DefinitionKeyword } from '../source/definitio
 import { addImport } from '../source/source-edits';
 import type { InferredSlot } from '../planning/phrase-inference';
 import { quoted, type SourceStyle } from '../source/source-style';
+import { writtenCombinatorOf } from './written-combinator';
 
 export type GivenOperation =
   | 'State'
@@ -46,7 +47,7 @@ const RECEIVED: Readonly<Record<Exclude<FactCheck, 'holdsIn' | 'shown' | 'change
   disappears: 'gone',
 };
 
-export type WhenOperation = 'ActorPerforms' | 'EventReceived';
+export type WhenOperation = 'ActorPerforms' | 'ActorInteractsWithUI' | 'MessageReceived';
 
 export type DefinitionSpec = GivenSpec | WhenSpec | ThenSpec;
 
@@ -59,9 +60,9 @@ export interface WhenSpec extends PhraseSpec {
   readonly actionTrigger?: string;
   /** ActorPerforms: whether the exec of the action takes an input, which the call then passes as an object. */
   readonly actionTakesInput?: boolean;
-  /** EventReceived: the step carries the message as a DocString. */
+  /** MessageReceived: the step carries the message as a DocString. */
   readonly withDocString?: boolean;
-  /** EventReceived: the event constant delivered, when the author picked one. */
+  /** MessageReceived: the event constant delivered, when the author picked one. */
   readonly event?: string;
 }
 
@@ -152,7 +153,7 @@ const CURSOR = '\u0000';
 /**
  * A `Given` definition as the library expects it (the operations of the documentation): the phrase, the system
  * set up or the scope's label, and a callback receiving the named slots. An external operation is stubbed with
- * `.succeeds({})`; anything else is left for the author to write, the cursor there.
+ * `.succeedsWith(200, {})`; anything else is left for the author to write, the cursor there.
  */
 export function definitionSource(spec: DefinitionSpec, style: SourceStyle): GeneratedSource {
   const generated = semanticSource(spec, style);
@@ -194,7 +195,7 @@ function givenSource(spec: GivenSpec, style: SourceStyle): GeneratedSource {
       return withCursorAtEnd(call('Given.ActorHasAccessToScope', [...argumentLines, `(${named}) => ${prepared(spec.access, left ? CURSOR : '', indent)}`], indent), !left);
     }
     case 'ActorIs':
-      return withCursorAtEnd(call('Given.Actor', [...argumentLines, '({ actorName, actorType }) => createActor(actorName, actorType)'], indent), true);
+      return withCursorAtEnd(call('Given.Actor', [...argumentLines, '({ actorName, actorType }) => Actors.create(actorName, actorType)'], indent), true);
     case 'ActorHasRoles':
       return withCursorAtEnd(call('Given.ActorHasRoles', [...argumentLines, `[${(spec.roles ?? []).map(literal).join(', ')}]`], indent), true);
     case 'ActorProperty': {
@@ -222,11 +223,15 @@ function withCursorAtEnd(generated: GeneratedSource, atEnd: boolean): GeneratedS
 }
 
 /**
- * A `When` definition: the actor performs its action — the cursor in the object it is passed, else after it — or the
- * event is delivered, the cursor on what is left to write: the event, else the message, else nothing.
+ * A `When` definition: the actor performs its action — the cursor in the object it is passed, else after it —, makes
+ * a gesture left to complete, or the event is delivered, the cursor on what is left to write: the event, else the message,
+ * else nothing.
  */
 function whenSource(spec: WhenSpec, style: SourceStyle): GeneratedSource {
   const pattern = quoted(spec.pattern, style);
+  if (spec.operation === 'ActorInteractsWithUI') {
+    return call('When.ActorInteractsWithUI', [pattern, `(${namedSlots(spec)}) => ${actorParameterOf(spec)}.click(${CURSOR})`], style.indent);
+  }
   if (spec.operation === 'ActorPerforms') {
     return call('When.ActorPerforms', [pattern, `(${namedSlots(spec)}) => ${actorParameterOf(spec)}.performs(${performed(spec, style)})`], style.indent);
   }
@@ -234,7 +239,7 @@ function whenSource(spec: WhenSpec, style: SourceStyle): GeneratedSource {
   const parameters = names.length === 0 ? 'incoming' : `incoming, { ${names.join(', ')} }`;
   const message = spec.withDocString === true ? 'docString' : CURSOR;
   const delivered = spec.event === undefined ? [CURSOR, ...(spec.withDocString === true ? [message] : [])] : [spec.event, message];
-  const generated = call('When.EventReceived', [pattern, `(${parameters}) => incoming.deliver(${delivered.join(', ')})`], style.indent);
+  const generated = call('When.MessageReceived', [pattern, `(${parameters}) => incoming.deliver(${delivered.join(', ')})`], style.indent);
   return withCursorAtEnd(generated, generated.cursor === -1);
 }
 
@@ -280,36 +285,39 @@ function resultSource(argumentLines: readonly string[], named: string, indent: s
   return located(`Then.Result(\n${argumentsBlock(argumentLines, indent)}\n).of([${CURSOR}], (${received}) => {\n${indent}\n});`);
 }
 
+function combinatorSource(check: ThenCheck, style: SourceStyle): string | undefined {
+  const name = writtenCombinatorOf(check);
+  if (name === undefined) return undefined;
+  return name === 'immediately' ? 'immediately()' : `${name}(${quoted(check.duration ?? '3s', style)})`;
+}
+
 /** One check of a fact: what it received, the body left to write — the cursor in the first one — or an absence and when it is read. */
 function checkSegment(check: ThenCheck, named: string, style: SourceStyle, takesCursor: boolean): { text: string; placesCursor: boolean } {
   const { indent } = style;
-  const watched = check.budget === 'throughout' || check.budget === 'within' ? `${check.budget}(${quoted(check.duration ?? '3s', style)})` : undefined;
-  if (check.operation === 'shown') return screenStateSegment(check, named, watched, style, takesCursor);
-  if (check.operation === 'holdsIn') return heldSegment(check, named, watched, style, takesCursor);
+  const combinator = combinatorSource(check, style);
+  const timing = combinator === undefined ? [] : [combinator];
+  if (check.operation === 'shown') return screenStateSegment(check, named, timing, style, takesCursor);
+  if (check.operation === 'holdsIn') return heldSegment(check, named, timing, style, takesCursor);
   const received = check.operation === 'changedIn' ? check.target.parameter : RECEIVED[check.operation];
   const parameters = withNamed(received, named);
   const cursor = takesCursor ? CURSOR : '';
   if (check.absent === true) {
     const filter = check.callback === true ? [`(${parameters}) => ${guidedBody(FILTER_GUIDE(received), cursor, indent)}`] : [];
-    return { text: `.not.${check.operation}(\n${argumentsBlock([check.target.expression, watched ?? 'immediately()', ...filter], indent)}\n)`, placesCursor: filter.length > 0 && takesCursor };
+    return { text: `.not.${check.operation}(\n${argumentsBlock([check.target.expression, ...timing, ...filter], indent)}\n)`, placesCursor: filter.length > 0 && takesCursor };
   }
-  // A presence waited for reads again until it is there; one read once takes no combinator.
-  const waited = check.budget === 'within' && watched !== undefined ? [watched] : [];
-  if (check.callback === false) return { text: `.${check.operation}(\n${argumentsBlock([check.target.expression, ...waited], indent)}\n)`, placesCursor: false };
+  if (check.callback === false) return { text: `.${check.operation}(\n${argumentsBlock([check.target.expression, ...timing], indent)}\n)`, placesCursor: false };
   if (check.checkedBy !== undefined) return { text: `.${check.operation}(\n${argumentsBlock([check.target.expression, `(${parameters}) => ${check.checkedBy}`], indent)}\n)`, placesCursor: false };
   const body = check.callback === true ? guidedBody(CHECK_GUIDE(received), cursor, indent) : emptyBody(cursor, indent);
-  return { text: `.${check.operation}(\n${argumentsBlock([check.target.expression, ...waited, `(${parameters}) => ${body}`], indent)}\n)`, placesCursor: takesCursor };
+  return { text: `.${check.operation}(\n${argumentsBlock([check.target.expression, ...timing, `(${parameters}) => ${body}`], indent)}\n)`, placesCursor: takesCursor };
 }
 
 /**
  * What holds now: a system is read by a function of the step, the cursor in it, and what it read is verified apart.
  * What the library reads itself, a key or rows of the browser, is handed to one callback.
  */
-function heldSegment(check: ThenCheck, named: string, watched: string | undefined, style: SourceStyle, takesCursor: boolean): { text: string; placesCursor: boolean } {
+function heldSegment(check: ThenCheck, named: string, timing: readonly string[], style: SourceStyle, takesCursor: boolean): { text: string; placesCursor: boolean } {
   const absent = check.absent === true;
-  // Read once, a `.holdsIn` takes no combinator: the library reads at the instant of the Then.
-  const combinator = watched !== undefined && (absent || check.budget === 'within') ? [watched] : [];
-  const segment = (callbacks: readonly string[], placesCursor: boolean) => ({ text: `.holdsIn(\n${argumentsBlock([check.target.expression, ...combinator, ...callbacks], style.indent)}\n)`, placesCursor });
+  const segment = (callbacks: readonly string[], placesCursor: boolean) => ({ text: `.holdsIn(\n${argumentsBlock([check.target.expression, ...timing, ...callbacks], style.indent)}\n)`, placesCursor });
   const cursor = takesCursor ? CURSOR : '';
   if ((check.heldIn ?? 'system') === 'system' && check.callback !== false) {
     // Which check says that nothing is there follows from what the reading returns, rows or one value: it is left to write.
@@ -335,15 +343,14 @@ function emptyBody(cursor: string, indent: string): string {
 }
 
 /** What a page element shows at the check: visible, or under `.not` not visible, or what it shows read by a callback. */
-function screenStateSegment(check: ThenCheck, named: string, watched: string | undefined, style: SourceStyle, takesCursor: boolean): { text: string; placesCursor: boolean } {
+function screenStateSegment(check: ThenCheck, named: string, timing: readonly string[], style: SourceStyle, takesCursor: boolean): { text: string; placesCursor: boolean } {
   const { indent } = style;
-  const combinator = watched === undefined ? [] : [watched];
   const verb = check.absent === true ? 'not.shown' : 'shown';
-  if (check.absent === true || check.callback === false) return { text: `.${verb}(\n${argumentsBlock([check.target.expression, ...combinator], indent)}\n)`, placesCursor: false };
+  if (check.absent === true || check.callback === false) return { text: `.${verb}(\n${argumentsBlock([check.target.expression, ...timing], indent)}\n)`, placesCursor: false };
   const parameters = named === '' ? check.target.parameter : `${check.target.parameter}, ${named}`;
-  if (check.checkedBy !== undefined) return { text: `.shown(\n${argumentsBlock([check.target.expression, ...combinator, `(${parameters}) => ${check.checkedBy}`], indent)}\n)`, placesCursor: false };
+  if (check.checkedBy !== undefined) return { text: `.shown(\n${argumentsBlock([check.target.expression, ...timing, `(${parameters}) => ${check.checkedBy}`], indent)}\n)`, placesCursor: false };
   const body = `{\n${indent}${indent}${takesCursor ? CURSOR : ''}\n${indent}}`;
-  return { text: `.shown(\n${argumentsBlock([check.target.expression, ...combinator, `(${parameters}) => ${body}`], indent)}\n)`, placesCursor: takesCursor };
+  return { text: `.shown(\n${argumentsBlock([check.target.expression, ...timing, `(${parameters}) => ${body}`], indent)}\n)`, placesCursor: takesCursor };
 }
 
 /** What the author writes in a callback the assistant asked for, said where it is written: it stays a body to write. */
@@ -377,7 +384,7 @@ function prepared(facet: GivenFacet, cursor: string, indent: string): string {
   const { parameter, preparation } = facet;
   switch (preparation.kind) {
     case 'succeeds':
-      return `${parameter}.succeeds(${preparation.body ?? `{${cursor}}`})`;
+      return `${parameter}.succeedsWith(200, ${preparation.body ?? `{${cursor}}`})`;
     case 'failsWith':
       return `${parameter}.failsWith(${preparation.status})`;
     case 'unknownResource':
@@ -410,7 +417,7 @@ function located(text: string): GeneratedSource {
 /** An external operation is stubbed, the cursor in its answer; any other system is left to set up, the cursor in the body. */
 function systemCallback(target: DefinitionTarget, parameters: string, indent: string): string {
   return target.isOperation
-    ? `(${parameters}) => ${target.parameter}.succeeds({${CURSOR}})`
+    ? `(${parameters}) => ${target.parameter}.succeedsWith(200, {${CURSOR}})`
     : `(${parameters}) => {\n${indent}${indent}${CURSOR}\n${indent}}`;
 }
 

@@ -395,7 +395,7 @@ describe('a way forward (home.track.<kind>)', () => {
       defect: false,
       verb: 'Fill the holes',
       unit: 'effects',
-      sentence: 'that no scenario of their use case checks',
+      sentence: 'observed but not checked in the scenarios played',
       note: null,
       sheet: 'holes',
       others: [],

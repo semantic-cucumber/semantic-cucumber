@@ -28,7 +28,7 @@ const searchACustomer = Operation.command({
   match: { method: 'GET', path: '/customers' },
 });
 
-export const profiles = Systems.ExternalAPI.create({
+export const profiles = Systems.ExternalApi.create({
   name: 'customer-profiles',
   operations: {
     addAddress: addAnAddress,
@@ -94,27 +94,27 @@ describe('readOperationBindings', () => {
   });
 
   it('reads the shorthand { addAddress }', () => {
-    const source = `export const customers = Systems.ExternalAPI.create({ name: 'customers', operations: { addAddress } });`;
+    const source = `export const customers = Systems.ExternalApi.create({ name: 'customers', operations: { addAddress } });`;
     expect(readOperationBindings(source)[0]?.operations).toEqual({ addAddress: 'addAddress' });
   });
 
   it('reads the declaration whatever the order of its keys', () => {
-    const source = `export const customers = Systems.ExternalAPI.create({ operations: { addAddress: addAnAddress }, name: 'customers' });`;
+    const source = `export const customers = Systems.ExternalApi.create({ operations: { addAddress: addAnAddress }, name: 'customers' });`;
     expect(readOperationBindings(source)).toEqual([
       { variable: 'customers', system: 'customers', view: 'customers', operations: { addAddress: 'addAnAddress' } },
     ]);
   });
 
   it('does not take an operation keyed name for the system name', () => {
-    const source = `export const customers = Systems.ExternalAPI.create({ operations: { name: readName }, name: 'customers' });`;
+    const source = `export const customers = Systems.ExternalApi.create({ operations: { name: readName }, name: 'customers' });`;
     expect(readOperationBindings(source)[0]).toMatchObject({ system: 'customers', operations: { name: 'readName' } });
   });
 
   // 032: a declared backend composes the canonical `backend:name`, while `view` keeps the bare name.
   it('composes backend:name when a backend is declared, and keeps the view apart', () => {
     const source = `
-export const customerApi = Systems.ExternalAPI.create({ backend: 'customers', name: 'profiles', operations: { addAddress: addAnAddress } });
-export const sessionApi = Systems.ExternalAPI.create({ name: 'sessions', backend: 'customers', operations: { readCustomer: readACustomer } });
+export const customerApi = Systems.ExternalApi.create({ backend: 'customers', name: 'profiles', operations: { addAddress: addAnAddress } });
+export const sessionApi = Systems.ExternalApi.create({ name: 'sessions', backend: 'customers', operations: { readCustomer: readACustomer } });
 `;
     expect(readOperationBindings(source)).toEqual([
       { variable: 'customerApi', system: 'customers:profiles', backend: 'customers', view: 'profiles', operations: { addAddress: 'addAnAddress' } },
@@ -198,8 +198,8 @@ describe('buildApiInventory', () => {
     const source = `
 const addAnAddress = Operation.command({ description: 'Add', match: { method: 'POST', path: '/a' } });
 const readACustomer = Operation.query({ description: 'Read', match: { method: 'GET', path: '/s' } });
-export const customerApi = Systems.ExternalAPI.create({ backend: 'customers', name: 'profiles', operations: { addAddress: addAnAddress } });
-export const sessionApi = Systems.ExternalAPI.create({ backend: 'customers', name: 'sessions', operations: { readCustomer: readACustomer } });
+export const customerApi = Systems.ExternalApi.create({ backend: 'customers', name: 'profiles', operations: { addAddress: addAnAddress } });
+export const sessionApi = Systems.ExternalApi.create({ backend: 'customers', name: 'sessions', operations: { readCustomer: readACustomer } });
 `;
     const inventory = buildApiInventory(readOperations(source), readOperationBindings(source));
     expect(inventory.map((s) => ({ system: s.system, backend: s.backend, view: s.view }))).toEqual([
@@ -246,7 +246,7 @@ Then.SideEffect('the session is closed', together('closure', a, b), within('20s'
 // every dependency of such a system unresolved.
 describe('operations declared in place, as the docs teach', () => {
   const source = `
-export const stockLevels = Systems.ExternalAPI.create({
+export const stockLevels = Systems.ExternalApi.create({
     backend: 'inventory',
     name: 'stock',
     operations: {
@@ -286,7 +286,7 @@ export const stockLevels = Systems.ExternalAPI.create({
 
   it('keeps two systems declaring the same key apart', () => {
     const two = `${source}
-export const warehouse = Systems.ExternalAPI.create({
+export const warehouse = Systems.ExternalApi.create({
     name: 'warehouse',
     operations: { restock: Operation.query({ description: 'Read the restocks announced', match: { method: 'GET', path: '/restocks' } }) },
 });`;

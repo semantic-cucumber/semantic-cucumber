@@ -1,11 +1,11 @@
 import type { ReportModel } from '../../../model/judgements/project/model';
 import { lastRunTallyOf } from '../../../model/judgements/project/run/stack-matrix';
 
-/** Where a snapshot was taken: run measures only compare between snapshots of one source. */
-export interface SnapshotSource {
+/** What took a snapshot: run measures only compare between snapshots of one machine, or of one job. */
+export interface Measurer {
   readonly kind: 'local' | 'ci';
   /** The machine of a local run, the job of a CI one. */
-  readonly name: string;
+  readonly id: string;
 }
 
 /** The commit a snapshot measures, as git told it; all null outside a repository. */
@@ -41,8 +41,8 @@ export interface DomainMeasures {
   readonly semanticPercent?: number;
 }
 
-/** What tells why a curve moved: the cases each action is expected to cover, and those it does. */
-export interface ActionCases {
+/** What tells why a curve moved: the cases each use case is expected to cover, and those it does. */
+export interface UseCaseCases {
   readonly name: string;
   readonly domain: string;
   readonly expected: readonly string[];
@@ -57,24 +57,30 @@ export interface SnapshotRun {
   readonly durationMs: number;
 }
 
-/** One line of a project's history. */
-export interface ProjectSnapshot {
-  readonly version: 1;
-  readonly at: string;
-  readonly revision: SnapshotRevision;
-  /** The track a CI publishes it under; absent, the snapshot's branch is its track. */
-  readonly track?: string;
+/** What a snapshot measures of the suite. */
+export interface PlayedSuite {
   readonly stack: string;
   /** The tags the stack plays, when it plays part of the suite: its points measure that part. */
-  readonly stackTags?: string;
-  readonly source: SnapshotSource;
+  readonly tags?: string;
+}
+
+/** What each line of a history says it was written in. */
+export const SNAPSHOT_FORMAT = 2;
+
+/** One line of a project's history. */
+export interface ProjectSnapshot {
+  readonly format: typeof SNAPSHOT_FORMAT;
+  readonly at: string;
+  readonly revision: SnapshotRevision;
+  readonly played: PlayedSuite;
+  readonly measuredBy: Measurer;
   /** `analysis` when the past was filled in by replaying the analysis on a commit: no run measures then. */
   readonly origin: 'run' | 'analysis';
   /** The version of the library whose rules judged the run: absent from a snapshot taken before it was kept. */
-  readonly library?: string;
+  readonly libraryVersion?: string;
   readonly measures: SnapshotMeasures;
   readonly domains: readonly DomainMeasures[];
-  readonly actions: readonly ActionCases[];
+  readonly useCases: readonly UseCaseCases[];
   readonly coveredRoutes?: readonly string[];
   readonly attachedRoutes?: readonly string[];
   readonly run?: SnapshotRun;
@@ -84,29 +90,27 @@ export interface ProjectSnapshot {
 export interface SnapshotMoment {
   readonly at: Date;
   readonly revision: SnapshotRevision;
-  readonly stack: string;
-  readonly stackTags?: string;
-  readonly source: SnapshotSource;
-  readonly library: string;
+  readonly played: PlayedSuite;
+  readonly measuredBy: Measurer;
+  readonly libraryVersion: string;
 }
 
 export type SnapshotModel = Pick<ReportModel, 'corpus' | 'synthesis' | 'http' | 'quality' | 'actions' | 'execution'> & Partial<Pick<ReportModel, 'incompleteness'>> & { readonly pages?: readonly { readonly kind: string }[] };
 
-/** The snapshot of a frozen model: what its gauges say, by domain, and the cases of each action. */
+/** The snapshot of a frozen model: what its gauges say, by domain, and the cases of each use case. */
 export function snapshotOf(model: SnapshotModel, moment: SnapshotMoment): ProjectSnapshot {
   const summary = model.execution?.summary;
   return {
-    version: 1,
+    format: SNAPSHOT_FORMAT,
     at: moment.at.toISOString(),
     revision: moment.revision,
-    stack: moment.stack,
-    ...(moment.stackTags !== undefined ? { stackTags: moment.stackTags } : {}),
-    source: moment.source,
+    played: moment.played,
+    measuredBy: moment.measuredBy,
     origin: summary ? 'run' : 'analysis',
-    library: moment.library,
+    libraryVersion: moment.libraryVersion,
     measures: measuresOf(model),
     domains: domainsOf(model),
-    actions: model.actions.flatMap(actionCasesOf),
+    useCases: model.actions.flatMap(useCaseCasesOf),
     ...(model.http?.coveredRoutes === undefined ? {} : { coveredRoutes: model.http.coveredRoutes.map(routeName) }),
     ...(model.http?.attachedRoutes === undefined ? {} : { attachedRoutes: model.http.attachedRoutes.map(routeName) }),
     ...(summary ? { run: { ...scenarioRunOf(summary, model.execution?.matrix), durationMs: Math.round(summary.durationMs) } } : {}),
@@ -151,7 +155,7 @@ function domainsOf(model: SnapshotModel): DomainMeasures[] {
 }
 
 // A use case several endpoints serve keeps one entry per trigger: what moved says which endpoint.
-function actionCasesOf(action: SnapshotModel['actions'][number]): ActionCases[] {
+function useCaseCasesOf(action: SnapshotModel['actions'][number]): UseCaseCases[] {
   const triggers = action.cases.length === 0 ? [undefined] : [...new Set(action.cases.map((entry) => entry.trigger))];
   return triggers.map((trigger) => {
     // The cases the score counts: expected and possible for this action.

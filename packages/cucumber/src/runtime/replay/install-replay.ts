@@ -1,4 +1,4 @@
-import type { OutcomeHighlight, ReplayAssets, ReplayCapture } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { narrativeRoleOf } from '../../vocabulary/steps/narrative-role';
 import type { ReplayKeyframe } from '../../model/facts/run/execution';
 import { landmarksLog } from './landmarks-log';
@@ -30,14 +30,14 @@ export interface ReplayDependencies {
   readonly after: (handler: (parameter: ReplayScenarioParameter) => void) => void;
   readonly afterAll: (options: { readonly timeout: number }, handler: () => Promise<void>) => void;
   /** Tells the name of each event about to be pushed to the system under test. */
-  readonly beforeEventPublished: (handler: (eventName: string, channel: string | undefined) => Promise<void>) => void;
+  readonly beforeMessagePublished: (handler: (eventName: string, channel: string | undefined) => Promise<void>) => void;
   /** The browser's replay capture, undefined when nothing captures (back-end corpus, opt-out). */
-  readonly capture: () => ReplayCapture | undefined;
+  readonly capture: () => Adapters.ReplayCapture | undefined;
   readonly recordReplay: (scenario: ScenarioIdentity, keyframes: readonly ReplayKeyframe[]) => void;
-  readonly recordAssets: (assets: ReplayAssets) => void;
+  readonly recordAssets: (assets: Adapters.ReplayAssets) => void;
   readonly beginStepReads: () => void;
   /** What the step that just ran read on screen — none means it deserves no keyframe. */
-  readonly outcomeOfStep: () => { readonly onScreen: boolean; readonly highlights: readonly OutcomeHighlight[] };
+  readonly outcomeOfStep: () => { readonly onScreen: boolean; readonly highlights: readonly Adapters.OutcomeHighlight[] };
 }
 
 const ASSETS_COLLECTION_TIMEOUT_MS = 60_000;
@@ -54,7 +54,7 @@ export function installReplay(deps: ReplayDependencies): void {
     actingNow: () => screenAccess.actingNow(),
     actorSigningIn: () => browserSessions.actorSigningIn(),
   });
-  let subscribed: ReplayCapture | undefined;
+  let subscribed: Adapters.ReplayCapture | undefined;
   let stepIndexById = new Map<string, number>();
 
   deps.before((parameter) => {
@@ -84,8 +84,8 @@ export function installReplay(deps: ReplayDependencies): void {
   });
 
   // An event pushed to the page is the scenario's input as much as a click: its arrival gets a keyframe.
-  deps.beforeEventPublished(async (eventName, channel) => {
-    await deps.capture()?.beforeEventReceived(eventName, channel);
+  deps.beforeMessagePublished(async (eventName, channel) => {
+    await deps.capture()?.beforeMessageReceived(eventName, channel);
   });
 
   deps.after((parameter) => {
@@ -106,7 +106,7 @@ export function installReplay(deps: ReplayDependencies): void {
   });
 }
 
-async function captureStepOutcome(capture: ReplayCapture, parameter: ReplayStepParameter, deps: ReplayDependencies, recorder: ReplayRecorder): Promise<void> {
+async function captureStepOutcome(capture: Adapters.ReplayCapture, parameter: ReplayStepParameter, deps: ReplayDependencies, recorder: ReplayRecorder): Promise<void> {
   // A skipped step asserted nothing: there is no state it waited for to show.
   const outcome = parameter.pickleStep?.type === 'Outcome' && parameter.result?.status !== 'SKIPPED' ? deps.outcomeOfStep() : undefined;
   // A failing step shows the screen it failed on, whatever its kind: a gesture that never

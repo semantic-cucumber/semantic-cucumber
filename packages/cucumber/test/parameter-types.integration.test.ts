@@ -19,33 +19,47 @@ const project = path.join(here, '.parameter-types');
 
 const STEPS = `import { defineParameterType } from '@cucumber/cucumber';
 import { Actors, Then, When, initSemantics } from '@semantic-cucumber/cucumber';
+import { Systems, back, cacheKeys } from '@semantic-cucumber/system';
+import { Adapters } from '@semantic-cucumber/system/adapters';
 
 class Customer extends Actors.Human {}
 
-initSemantics({ actors: { customer: Customer } });
+const kept = new Map<string, string>();
 
-const orderHistories = new Map<string, string[]>();
-const snapshot = () => JSON.stringify([...orderHistories]);
-const orderHistory = {
-  name: 'orderHistory',
-  form: 'state' as const,
-  mark: async () => snapshot(),
-  since: async (before: string) => ({ before: JSON.parse(before), after: JSON.parse(snapshot()) }),
-};
+const memory = Adapters.cacheEngine({
+  name: 'memory',
+  schemes: ['memory'],
+  client: () => ({
+    scan: async (_cursor: string, pattern: string) => ({ cursor: '0', keys: [...kept.keys()].filter((key) => key.startsWith(pattern.replace('*', ''))) }),
+    type: async () => 'string',
+    get: async (key: string) => kept.get(key) ?? null,
+    hGetAll: async () => ({}),
+    lRange: async () => [],
+    sMembers: async () => [],
+    zRange: async () => [],
+    set: async (key: string, value: string) => void kept.set(key, value),
+    hSet: async () => {},
+    pExpire: async () => {},
+    del: async (keys: readonly string[]) => keys.forEach((key) => kept.delete(key)),
+    close: async () => {},
+  }),
+});
+
+initSemantics({ actors: { customer: Customer }, infra: back({ extraEngines: [memory] }).withCache({ url: 'memory://orders' }) });
+
+const orders = Systems.Cache.create({ name: 'orders', keys: { history: cacheKeys<string>('history:*') } });
 
 defineParameterType({ name: 'shop', regexp: /[A-Z]\\w+ Store/, transformer: (value: string) => value });
 defineParameterType({ name: 'product', regexp: /mug|teapot/, transformer: (value: string) => value });
 
 When.ActorPerforms('the {actor} adds a {product} to the order history of {shop}', ({ product, shop }) => {
-  orderHistories.set(shop, [...(orderHistories.get(shop) ?? []), product]);
+  kept.set(\`history:\${shop}\`, product);
 });
 
-Then.Fact('the order history of {shop} now holds a {product}').changedIn(orderHistory, (delta, { shop, product }) =>
-  delta.should.satisfy((history: { after: [string, string[]][] }) => {
-    const products = new Map(history.after).get(shop) ?? [];
-    if (!products.includes(product)) throw new Error(\`no \${product} for \${shop}\`);
-  }),
-);
+Then.Fact('the order history of {shop} now holds a {product}').createdIn(orders.keys.history, (created, { product, shop }) => created.should.satisfy((entries: unknown) => {
+  const written = JSON.stringify(entries);
+  if (!written.includes(\`history:\${shop}\`) || !written.includes(product)) throw new Error(\`no \${product} for \${shop} in \${written}\`);
+}));
 `;
 
 const FEATURE = `Feature: Order history

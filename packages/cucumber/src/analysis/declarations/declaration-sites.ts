@@ -24,7 +24,7 @@ export interface DeclarationSites {
 
 const USE_CASE = /(?:const|let|var)\s+([\p{L}_$][\p{L}\p{N}_$]*)\s*=\s*UseCases\.create\s*\(/gu;
 const PAGE = new RegExp(String.raw`(?:const|let|var)\s+([\p{L}_$][\p{L}\p{N}_$]*)\s*=\s*${PAGE_SPELLING}(?:page|layout)\s*\(`, 'gu');
-const EVENT = /(?:const|let|var)\s+([\p{L}_$][\p{L}\p{N}_$]*)\s*=\s*Events\.message\b/gu;
+const EVENT = /(?:const|let|var)\s+([\p{L}_$][\p{L}\p{N}_$]*)\s*=\s*Messages\.create\b/gu;
 const CLASS = /\bclass\s+([\p{L}_$][\p{L}\p{N}_$]*)\s+extends\b/gu;
 const ACTOR_ROSTER = /\b(actors)\s*:\s*\{/gu;
 const ACTOR_ENTRY = new RegExp(String.raw`('[^']+'|"[^"]+"|${IDENT})\s*:\s*${QUALIFIED_IDENT}`, 'gu');

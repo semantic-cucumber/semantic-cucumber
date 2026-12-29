@@ -1,32 +1,32 @@
 {
  "gauges": [
   {
-   "covered": 16,
+   "covered": 19,
    "key": "cases",
-   "percent": 48.5,
-   "total": 33
+   "percent": 47.5,
+   "total": 40
   },
   {
    "key": "quality",
-   "percent": 92.3
+   "percent": 92.7
   },
   {
-   "covered": 21,
+   "covered": 28,
    "key": "semantic",
-   "percent": 87.5,
-   "total": 24
+   "percent": 90.3,
+   "total": 31
   }
  ],
  "run": {
   "at": {},
-  "executions": 22,
+  "executions": 27,
   "failing": [],
   "failingByStatus": [],
   "failingTheRun": 0,
-  "passed": 22,
-  "total": 22,
+  "passed": 27,
+  "total": 27,
   "variants": 0
  },
- "scenarios": 24,
- "scenariosWithOneAct": 23
+ "scenarios": 31,
+ "scenariosWithOneAct": 30
 }

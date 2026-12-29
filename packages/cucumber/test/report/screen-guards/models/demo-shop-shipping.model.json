@@ -92,7 +92,7 @@
       "effects": [
         {
           "system": "bus:shipping",
-          "label": "Event",
+          "label": "Message bus",
           "family": "event",
           "icon": "📨",
           "generic": true
@@ -306,7 +306,7 @@
       "effects": [
         {
           "system": "bus:shipping",
-          "label": "Event",
+          "label": "Message bus",
           "family": "event",
           "icon": "📨",
           "generic": true
@@ -941,7 +941,7 @@
         {
           "system": "bus:shipping",
           "family": "event",
-          "label": "Event"
+          "label": "Message bus"
         }
       ],
       "stateChanges": [
@@ -1168,7 +1168,7 @@
         {
           "system": "bus:shipping",
           "family": "event",
-          "label": "Event"
+          "label": "Message bus"
         },
         {
           "system": "carrier:labels",

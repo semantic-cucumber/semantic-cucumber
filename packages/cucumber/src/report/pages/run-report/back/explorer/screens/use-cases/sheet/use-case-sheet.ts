@@ -156,7 +156,10 @@ export function useCaseSheetOf(useCase: ActionEntry, model: UseCaseSheetModel): 
       return { actor: right.actor, mark: rightMark(right), ...(cause ? { cause } : {}), ...(unproven === undefined ? {} : { unproven }) };
     }),
     ...(contexts.some((context) => context.rolesExplicit || context.scopeExplicit) ? { contexts: contexts.map(sheetContextOf) } : {}),
-    effects: useCase.effects.map((effect) => ({ family: effect.family, label: effect.label, system: effect.system, generic: Boolean(effect.generic) })),
+    effects: [
+      ...useCase.effects.map((effect) => ({ family: effect.family, label: effect.label, system: effect.system, generic: Boolean(effect.generic) })),
+      ...(useCase.stateChanges ?? []).map((change) => ({ family: change.family, label: change.label, system: change.system, generic: false })),
+    ],
     genericNote: useCase.effects.some((effect) => effect.generic),
     ...(undeclared ? { undeclared } : {}),
     ...(unverified ? { unverified } : {}),

@@ -1,4 +1,4 @@
-import type { SerializedLocator } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { locatorIdentity } from '../../../../facts/project/locator-identity';
 import { plainCss } from '../../../../../vocabulary/plain-css';
 import { LAYOUT_ROUTE } from '../../../../../vocabulary/page-scope';
@@ -40,7 +40,7 @@ export interface DeclaredElement {
 export interface Declaration {
   /** The page that declares it, `*` for the layout. */
   readonly route: string;
-  readonly locator: SerializedLocator;
+  readonly locator: Adapters.SerializedLocator;
   readonly element?: DeclaredElement;
   /** A choice of a tab bar, a menu or a radio group: it names no element of its own. */
   readonly choice?: true;
@@ -74,7 +74,7 @@ export function declarationsOf(page: CoveragePage): Declaration[] {
   const lookedUpInRegions = page.regions.flatMap((region) => {
     const within = region.serialized;
     if (within === undefined) return [];
-    const choice: SerializedLocator | undefined = region.choiceRole === undefined ? undefined : { kind: 'role', role: region.choiceRole };
+    const choice: Adapters.SerializedLocator | undefined = region.choiceRole === undefined ? undefined : { kind: 'role', role: region.choiceRole };
     const buttons = [region.confirm, region.dismiss].flatMap((action): Declaration[] => (action === undefined ? [] : [{ route, locator: { ...action, within } }]));
     return choice === undefined ? buttons : [...buttons, { route, locator: { ...choice, within }, choice: true as const }];
   });
@@ -87,7 +87,7 @@ type DesignatedAction = Pick<DeclarationEvidence, 'role' | 'container' | 'names'
  * Whether a declared locator designates the action. What a locator says plainly is compared to the inventory, a CSS
  * selector to what the browser said it selects; a function would need the page to be resolved.
  */
-export function declaresAction(locator: SerializedLocator, action: DesignatedAction): boolean {
+export function declaresAction(locator: Adapters.SerializedLocator, action: DesignatedAction): boolean {
   // Looked up inside a named container (a dialog's own button), it designates only the one acting there.
   const within = locator.within;
   if (within?.kind === 'role' && within.name !== undefined && action.container !== namedContainer(within.role, within.name)) return false;
@@ -122,7 +122,7 @@ function holdsPart(name: string, part: string): boolean {
  * Whether a locator designates one element and no other by what it says: a test id, a role and its whole name, a whole
  * label, a CSS target. A part of a name or a label, a role alone, a text may find another element than the one meant.
  */
-export function designatesPrecisely(locator: SerializedLocator): boolean {
+export function designatesPrecisely(locator: Adapters.SerializedLocator): boolean {
   switch (locator.kind) {
     case 'testId':
     case 'css':
@@ -183,7 +183,7 @@ export function namedContainer(role: string, name: string): string {
 
 // The inventory names the container of a few roles; the browser tells the others it looked into. A role with no name
 // tells nothing: every tab bar is a `tablist`.
-function containerTold(within: SerializedLocator, selector: string | undefined, inside: ReadonlySet<string> | undefined): boolean {
+function containerTold(within: Adapters.SerializedLocator, selector: string | undefined, inside: ReadonlySet<string> | undefined): boolean {
   if (within.kind === 'role') return within.name !== undefined;
   return selector !== undefined && inside !== undefined;
 }

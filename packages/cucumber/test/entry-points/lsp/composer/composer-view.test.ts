@@ -9,7 +9,7 @@ import type { ComposedScenario } from '../../../../src/entry-points/lsp/protocol
 import { fixtureProject, SOURCES } from '../fixture-project';
 
 const translate = createTranslator(CATALOGS.en, 'en');
-const ACTOR_IS = { path: 'steps/actor.steps.ts', text: "import { Given } from '@semantic-cucumber/cucumber';\nGiven.Actor('{actorName} is a {actorType}', ({ actorName, actorType }) => createActor(actorName, actorType));\n" };
+const ACTOR_IS = { path: 'steps/actor.steps.ts', text: "import { Given } from '@semantic-cucumber/cucumber';\nGiven.Actor('{actorName} is a {actorType}', ({ actorName, actorType }) => Actors.create(actorName, actorType));\n" };
 const { root, project } = fixtureProject([...SOURCES, ACTOR_IS], []);
 
 afterAll(() => fs.rmSync(root, { recursive: true, force: true }));

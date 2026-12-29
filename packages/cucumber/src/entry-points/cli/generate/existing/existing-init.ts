@@ -1,3 +1,6 @@
+import { CONFIGURATION_FILE } from '../../../../configuration/project/schema/configuration-file';
+import { parsedJson } from '../../../../support/failures/refused-input';
+import { EXIT_CODE, type ExitCode } from '../../exit-code';
 import fs from 'node:fs';
 import { refreshSemanticTypes, semanticTypesFileOf } from '../detection/semantic-types';
 import path from 'node:path';
@@ -16,6 +19,7 @@ import { proposeConnections, type ConnectionKind, type Connections, type SuiteVa
 import { CONNECTIONS_OF, existingInitSource } from './init-source';
 import { describeUnwired, unwiredVariables } from './unwired-variables';
 import { kebabCase } from '../../../../authoring/planning/naming';
+import { configurationWithIdentity, identityEntry, identitySaid, settleIdentity, type IdentitySources, type ProjectIdentity } from '../project-identity';
 import { detectedConnections } from './detected-connections';
 import { askConnection } from './connection-question';
 import type { CommandLine } from '../../command-line/command-line';
@@ -30,6 +34,8 @@ export interface ExistingInitDependencies {
   readonly cwd: string;
   /** In a terminal: the proposals are asked; outside, they are taken, and options override them. */
   readonly prompter?: Prompter;
+  readonly knownBefore?: IdentitySources['knownBefore'];
+  readonly drawId?: IdentitySources['drawId'];
 }
 
 /** A value `init --existing` needs and could neither detect nor ask: named by its option. */
@@ -37,6 +43,7 @@ export class MissingOptionError extends Error {
   constructor(
     readonly option: string,
     readonly reason: MessageKey,
+    readonly params: Readonly<Record<string, string>> = {},
   ) {
     super(`Missing ${option}.`);
   }
@@ -49,10 +56,10 @@ export class MissingPackageError extends Error {
   }
 }
 
-/** The package that brings each kind of infra, beside `@semantic-cucumber/cucumber`. */
-const INFRA_PACKAGE: Readonly<Record<SuiteKind, string>> = {
-  back: '@semantic-cucumber/system',
-  front: '@semantic-cucumber/playwright',
+/** What a suite needs beside `@semantic-cucumber/cucumber`: its infra, and for a front the browser client it builds. */
+const INFRA_PACKAGES: Readonly<Record<SuiteKind, readonly string[]>> = {
+  back: ['@semantic-cucumber/system'],
+  front: ['@semantic-cucumber/system', '@semantic-cucumber/playwright'],
 };
 
 const OPTION_OF: Readonly<Record<ConnectionKind, string>> = {
@@ -63,7 +70,7 @@ const OPTION_OF: Readonly<Record<ConnectionKind, string>> = {
   cache: '--cache-url',
 };
 
-export const INIT_SPECIFICATION = combined(ROOT, { flags: ['--existing', '--dry-run'], values: ['--tests', ...Object.values(OPTION_OF)] });
+export const INIT_SPECIFICATION = combined(ROOT, { flags: ['--existing', '--dry-run'], values: ['--name', '--tests', ...Object.values(OPTION_OF)] });
 
 const REPORTS = 'reports';
 
@@ -73,7 +80,7 @@ const REPORTS = 'reports';
  * `semantics/` and write the report, adds a script for the migrated scenarios, and attaches the
  * steps. What already works is left as it is.
  */
-export async function runInitExisting(line: CommandLine, console: GenerateConsole, dependencies: ExistingInitDependencies): Promise<number> {
+export async function runInitExisting(line: CommandLine, console: GenerateConsole, dependencies: ExistingInitDependencies): Promise<ExitCode> {
   const { translate, prompter } = dependencies;
   const projectRoot = path.resolve(dependencies.cwd, line.value('--root') ?? '.');
   const chosen = await testsFolder(projectRoot, line, prompter, translate);
@@ -84,27 +91,23 @@ export async function runInitExisting(line: CommandLine, console: GenerateConsol
   const layout = readSemanticsLayout(testsRoot);
   if (layout.initFile !== undefined) {
     console.err(translate('wizard.alreadyStarted', { file: path.relative(projectRoot, layout.initFile) }));
-    return 1;
+    return EXIT_CODE.refused;
   }
 
-  const suite = detectExistingSuite(projectRoot, testsRoot);
-  console.out(describeSuite(suite, toPosix(path.relative(projectRoot, testsRoot)), translate));
-  // A front suite without the browser package would get an init.ts that cannot load.
-  if (suite.kind === 'front' && !suite.dependencies.includes(INFRA_PACKAGE.front)) throw new MissingPackageError(INFRA_PACKAGE.front);
-
+  const suite = suiteFound(projectRoot, testsRoot, console, translate);
+  const identity = await settleIdentity({ projectRoot, given: line.value('--name'), prompter, translate, knownBefore: dependencies.knownBefore, drawId: dependencies.drawId });
   const kinds = CONNECTIONS_OF[suite.kind];
   // What the suite's own variables say comes first; the systems its project shows fill what they do not.
   const detected = detectedConnections(proposeSystems(installedDrivers(projectRoot), secondProofs(projectRoot)), kebabCase(path.basename(projectRoot)) || 'app');
   const proposed = { ...detected.connections, ...proposeConnections(suite.variables, suite.dependencies) };
   const known = withoutRedeclared(suite.variables, detected.variables);
-  const readBySuite = (name: string) => suite.variables.some((variable) => variable.name === name);
-  const { connections, defaults } = await settleConnections(proposed, kinds, line, prompter, translate, known, readBySuite);
+  const { connections, defaults } = await settleConnections(proposed, kinds, line, prompter, translate, known, suite.variables);
   const read = { ...suite, variables: withoutRedeclared(defaults, known) };
   const relativeTests = toPosix(path.relative(projectRoot, testsRoot)) || '.';
   const patch: CommandPatch = { semanticsGlob: `${relativeTests}/${SEMANTICS_GLOB}`, root: relativeTests, reports: REPORTS };
   const configurations = planConfigurations(projectRoot, suite.commands, patch.semanticsGlob);
   const unwired = describeUnwired(unwiredVariables(suite.variables, connections, kinds), translate);
-  const writes = planWrites(projectRoot, layout.semanticsDir, relativeTests, read, connections, suiteIndent(projectRoot, testsRoot), patch, configurations, unwired, translate);
+  const writes = planWrites(projectRoot, identity, layout.semanticsDir, relativeTests, read, connections, suiteIndent(projectRoot, testsRoot), patch, configurations, unwired, translate);
   const typesFile = semanticTypesFileOf(path.join(layout.semanticsDir, 'init.ts'));
 
   const dryRun = line.has('--dry-run');
@@ -138,18 +141,30 @@ export async function runInitExisting(line: CommandLine, console: GenerateConsol
   if (initWrite !== undefined) refreshSemanticTypes(initWrite.file);
   const attached = applyMigration('attach', { root: projectRoot }).files;
   if (attached.length > 0) console.out(describeFiles(translate('existing.attached', { count: attached.length }), attached.map((file) => file.file)));
-  printNextSteps(suite.commands, configurations, semanticScriptIn(projectRoot), console, translate);
+  printNextSteps(suite.commands, configurations, identity, semanticScriptIn(projectRoot), console, translate);
   return 0;
+}
+
+function suiteFound(projectRoot: string, testsRoot: string, console: GenerateConsole, translate: Translate<MessageKey>): ExistingSuite {
+  const suite = detectExistingSuite(projectRoot, testsRoot);
+  console.out(describeSuite(suite, toPosix(path.relative(projectRoot, testsRoot)), translate));
+  // A front suite without these would get an init.ts that cannot load.
+  const missing = suite.kind === 'front' ? INFRA_PACKAGES.front.find((name) => !suite.dependencies.includes(name)) : undefined;
+  if (missing !== undefined) throw new MissingPackageError(missing);
+  return suite;
 }
 
 function printNextSteps(
   commands: readonly CucumberCommand[],
   configurations: ConfigurationPlan,
+  identity: ProjectIdentity,
   semanticScript: string | undefined,
   console: GenerateConsole,
   translate: Translate<MessageKey>,
 ): void {
   console.out(translate('existing.done', { script: SEMANTIC_SCRIPT }));
+  const said = identitySaid(identity, translate);
+  if (said !== undefined) console.out(said);
   // Cucumber reads the configuration file on its own: a command typed by hand gets semantics/ but not the formatter.
   if (commands.some((command) => configurations.reportDestination(command) === undefined)) console.out(`\n${translate('existing.reportInCommands')}`);
   if (semanticScript !== undefined && !scriptPlaysEveryWay(semanticScript)) console.out(`\n${translate('existing.waysOnlyUnderRun', { script: SEMANTIC_SCRIPT })}`);
@@ -161,7 +176,7 @@ function printNextSteps(
 function semanticScriptIn(projectRoot: string): string | undefined {
   const file = path.join(projectRoot, 'package.json');
   if (!fs.existsSync(file)) return undefined;
-  return (JSON.parse(fs.readFileSync(file, 'utf8')) as { scripts?: Record<string, string> }).scripts?.[SEMANTIC_SCRIPT];
+  return (parsedJson(fs.readFileSync(file, 'utf8'), file) as { scripts?: Record<string, string> }).scripts?.[SEMANTIC_SCRIPT];
 }
 
 /** `--tests`, or the only suite the `.feature` files show, or the one the person picks. */
@@ -188,8 +203,9 @@ async function settleConnections(
   prompter: Prompter | undefined,
   translate: Translate<MessageKey>,
   variables: readonly SuiteVariable[],
-  readBySuite: (name: string) => boolean,
+  suiteVariables: readonly SuiteVariable[],
 ): Promise<{ connections: Connections; defaults: SuiteVariable[] }> {
+  const readBySuite = (name: string) => suiteVariables.some((variable) => variable.name === name);
   const settled: Partial<Record<ConnectionKind, string>> = {};
   const defaults: SuiteVariable[] = [];
   for (const kind of kinds) {
@@ -203,8 +219,15 @@ async function settleConnections(
     if (answer.template !== undefined) settled[kind] = answer.template;
     if (answer.defaultOf !== undefined) defaults.push(answer.defaultOf);
   }
-  if (settled.baseUrl === undefined) throw new MissingOptionError(OPTION_OF.baseUrl, 'existing.reason.noBaseUrl');
+  if (settled.baseUrl === undefined) throw missingBaseUrl(suiteVariables);
   return { connections: settled, defaults };
+}
+
+function missingBaseUrl(suiteVariables: readonly SuiteVariable[]): MissingOptionError {
+  const addresses = suiteVariables.map(({ name }) => name).filter((name) => /(_(URL|URI|HOST)|(SERVICE|SERVER|APP|API|APPLICATION|BASE)_ADDRESS)$/.test(name));
+  return addresses.length === 0
+    ? new MissingOptionError(OPTION_OF.baseUrl, 'existing.reason.noBaseUrl')
+    : new MissingOptionError(OPTION_OF.baseUrl, 'existing.reason.noBaseUrlAmong', { variables: addresses.join(', ') });
 }
 
 /** The first list, then what the second adds under other names: a default typed in replaces the suite's own. */
@@ -214,6 +237,7 @@ function withoutRedeclared(first: readonly SuiteVariable[], second: readonly Sui
 
 function planWrites(
   projectRoot: string,
+  identity: ProjectIdentity,
   semanticsDir: string,
   relativeTests: string,
   suite: ExistingSuite,
@@ -224,15 +248,21 @@ function planWrites(
   unwired: readonly string[],
   translate: Translate<MessageKey>,
 ): ExistingWrite[] {
-  const configFile = path.join(projectRoot, 'semantic-cucumber.json');
-
   return [
     { file: path.join(semanticsDir, 'init.ts'), content: existingInitSource(suite.kind, connections, suite.variables, indent, translate, unwired), changes: [] },
-    ...(fs.existsSync(configFile) ? [] : [{ file: configFile, content: `${JSON.stringify({ root: relativeTests }, null, 2)}\n`, changes: [] }]),
+    ...configurationWrite(projectRoot, identity, relativeTests),
     ...configurations.writes,
     ...packageJsonWrite(projectRoot, suite.commands, patch, configurations),
     ...shellScriptWrites(projectRoot, suite.commands, patch, configurations),
   ];
+}
+
+/** The file whole when it is created, the one line added to it when the project already has its own. */
+function configurationWrite(projectRoot: string, identity: ProjectIdentity, relativeTests: string): ExistingWrite[] {
+  const content = configurationWithIdentity(projectRoot, identity, { root: relativeTests });
+  if (content === undefined) return [];
+  const file = path.join(projectRoot, CONFIGURATION_FILE);
+  return [{ file, content, changes: fs.existsSync(file) ? [{ before: '', after: identityEntry(identity) }] : [] }];
 }
 
 /** The npm scripts patched in place, and the script that plays the migrated scenarios added. */
@@ -245,7 +275,7 @@ function packageJsonWrite(
   const file = path.join(projectRoot, 'package.json');
   if (!fs.existsSync(file)) return [];
   const original = fs.readFileSync(file, 'utf8');
-  const manifest = JSON.parse(original) as { scripts?: Record<string, string> };
+  const manifest = parsedJson(original, file) as { scripts?: Record<string, string> };
   const scripts = { ...manifest.scripts };
   const changes: { script: string; before: string; after: string }[] = [];
 

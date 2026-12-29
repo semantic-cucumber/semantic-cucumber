@@ -1,6 +1,7 @@
+import { CONFIGURATION_FILE } from '../../../configuration/project/schema/configuration-file';
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadRunConfig } from '../../../configuration/project/run-config';
+import { usableRunConfig } from '../../../configuration/project/run-config';
 import { NO_STACK } from '../../../configuration/project/run-timings';
 import { resolveStack } from '../../../configuration/project/run-stacks';
 import type { HistoryDirectory } from '../history-directory';
@@ -27,12 +28,12 @@ export interface ProjectCurve {
  */
 export function projectCurves(history: HistoryDirectory, projectId: string, current: string, shownStack: string, forkOf: (track: string) => string | undefined): ProjectCurve[] {
   const tracks = [...new Set([current, ...history.tracks(projectId)])];
-  const ownStacks = new Map(tracks.map((track) => [track, new Set(history.track(projectId, track).map((snapshot) => snapshot.stack))]));
+  const ownStacks = new Map(tracks.map((track) => [track, new Set(history.track(projectId, track).map((snapshot) => snapshot.played.stack))]));
   const stacks = [...new Set([shownStack, ...[...ownStacks.values()].flatMap((own) => [...own]).sort()])];
   const curveOf = (track: string, stack: string): ProjectCurve => {
     const forkAt = track === MAIN_TRACK ? undefined : forkOf(track);
     const snapshots = trackLine(history, projectId, track, stack, forkAt);
-    const filter = snapshots.at(-1)?.stackTags;
+    const filter = snapshots.at(-1)?.played.tags;
     const main = track !== MAIN_TRACK && ownStacks.get(MAIN_TRACK)?.has(stack) === true ? curveName(MAIN_TRACK, stack, shownStack) : undefined;
     return {
       name: curveName(track, stack, shownStack),
@@ -60,10 +61,10 @@ function curveName(track: string, stack: string, shownStack: string): string {
  * project known from the store only, one whose stacks name no default —, the stack it was last measured on.
  */
 export function shownStackOf(projectPath: string, snapshots: readonly ProjectSnapshot[] | (() => readonly ProjectSnapshot[])): string {
-  const lastMeasured = (): string => [...(typeof snapshots === 'function' ? snapshots() : snapshots)].sort((left, right) => left.at.localeCompare(right.at)).at(-1)?.stack ?? NO_STACK;
-  if (!fs.existsSync(path.join(projectPath, 'semantic-cucumber.json'))) return lastMeasured();
+  const lastMeasured = (): string => [...(typeof snapshots === 'function' ? snapshots() : snapshots)].sort((left, right) => left.at.localeCompare(right.at)).at(-1)?.played.stack ?? NO_STACK;
+  if (!fs.existsSync(path.join(projectPath, CONFIGURATION_FILE))) return lastMeasured();
   try {
-    return resolveStack(loadRunConfig(projectPath), undefined)?.label ?? NO_STACK;
+    return resolveStack(usableRunConfig(projectPath), undefined)?.label ?? NO_STACK;
   } catch {
     return lastMeasured();
   }

@@ -1,0 +1,2510 @@
+{
+ "system AfterWriteBodyMatcher": {
+  "test": "packages/system/test/http/wiremock-after-write.test.ts",
+  "title": "takes over from the mock whenBody placed, for a read of that body"
+ },
+ "system AfterWriteStubber": {
+  "test": "packages/system/test/http/wiremock-after-write.test.ts",
+  "title": "serves the fixed answer in the state an accepted write moves to, the first answer before it"
+ },
+ "system ApiRoute": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a route has a method and a path."
+ },
+ "system/adapters Adapters.BrowserSurface": {
+  "test": "examples/technical-bench/test/published-types.types.ts",
+  "title": "surfaceWithoutNetwork"
+ },
+ "system BackConfig": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "the transport of a back end is a function."
+ },
+ "system BackInfra": {
+  "test": "packages/system/test/drivers/back.test.ts",
+  "title": "a .withX returns a new adapter, the original unchanged"
+ },
+ "system BodyMatcher": {
+  "test": "packages/system/test/http/operations/operation.test.ts",
+  "title": "equals(…).succeedsWith(200) stubs by body, as a 2xx"
+ },
+ "system BodyStubber": {
+  "test": "packages/system/test/http/operations/operation.test.ts",
+  "title": "unavailable() sets a 503 for that body"
+ },
+ "system BoundOperations": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "an undeclared operation does not exist."
+ },
+ "system/adapters Adapters.BrowserClient": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a browser client reads a projection to an apparition."
+ },
+ "system/adapters Adapters.Locale": {
+  "test": "packages/system/test/browser/browser-locale.test.ts",
+  "title": "are handed to it"
+ },
+ "system/adapters Adapters.BrowserConditions": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "the size of a screen has two sides."
+ },
+ "system BrowserDatabaseDeclaration": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a browser database names the database the application opens."
+ },
+ "system BrowserDatabaseSystem": {
+  "test": "packages/system/test/systems-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "system/adapters Adapters.BrowserNetwork": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "the interception gives the socket it captured."
+ },
+ "system BrowserStorageDeclaration": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a browser storage says in which area it keeps its keys."
+ },
+ "system BrowserStorageSystem": {
+  "test": "packages/system/test/systems-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "system/adapters Adapters.BusBacklog": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a bus tells what is left by one of its words."
+ },
+ "system/adapters Adapters.BusConfig": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a bus is where its URL says."
+ },
+ "system/adapters Adapters.BusContractOptions": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "the bus contract publishes on two topics."
+ },
+ "system/adapters Adapters.BusEngine": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "a bus engine gives a client of messages."
+ },
+ "system/adapters Adapters.BusMessage": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a message travels as bytes."
+ },
+ "system/adapters Adapters.BusTap": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a tap gives what it read when it is drained."
+ },
+ "system/adapters Adapters.CacheContractOptions": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "the cache contract plays on a cache engine."
+ },
+ "system BuiltBySemanticCucumber": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "an object written by hand is measured by nobody."
+ },
+ "system CacheDeclaration": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "a cache view declares its key patterns."
+ },
+ "system/adapters Adapters.CacheEngine": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "a cache engine gives a client of keys."
+ },
+ "system CacheSystem": {
+  "test": "packages/system/test/cache/cache.test.ts",
+  "title": "reads the cache instance it names"
+ },
+ "system/adapters Adapters.CatalogQuery": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "a query of the catalog gives its parameters."
+ },
+ "system CellTable": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "a cell is a text."
+ },
+ "system ColumnType": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "a cell is read by its family, not by the type the engine writes."
+ },
+ "system ColumnTypes": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "only a property of the row has a column type."
+ },
+ "system Columns": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "a column stores a property of the row."
+ },
+ "system CommandDeclaration": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a command is no query."
+ },
+ "system ComposedSystem": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "an undeclared operation is none of the system's."
+ },
+ "system CompositeDelta": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "the parts of a composite are read by leaf."
+ },
+ "system CompositeMark": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "the marks of a composite are a map."
+ },
+ "system/adapters Adapters.ContractCase": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "a case of a contract proves what it names."
+ },
+ "system DeclaredSystemClass": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "the instance a declared class creates has the declared operations only."
+ },
+ "system DeclaredView": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "a view carries what it declared, and nothing else."
+ },
+ "system DeepPartial": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a touch keeps the type of the field, at any depth."
+ },
+ "system/adapters Adapters.StoredDocument": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "a document is read by the names of its fields."
+ },
+ "system/adapters Adapters.DocumentClient": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "a client that cannot find a document observes nothing."
+ },
+ "system/adapters Adapters.DocumentContractOptions": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "the document contract plays on a document engine."
+ },
+ "system DocumentDatabaseDeclaration": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "a view of documents declares collections, not tables."
+ },
+ "system DocumentDatabaseSystem": {
+  "test": "packages/system/test/core/tables.test.ts",
+  "title": "inserts into a collection through the document driver"
+ },
+ "system DocumentDriver": {
+  "test": "packages/system/test/document/document.driver.test.ts",
+  "title": "reads a collection filtered by equalities"
+ },
+ "system/adapters Adapters.DocumentEngine": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "a document engine gives a client of documents."
+ },
+ "system/adapters Adapters.DomApparition": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "an apparition gives the items it read."
+ },
+ "system/adapters Adapters.DomProjection": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a projection reads what appears, or what stays."
+ },
+ "system/adapters Adapters.Engine": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "an engine holds rows, documents, keys or messages."
+ },
+ "system/adapters Adapters": {
+  "test": "packages/system/test/drivers/engines.test.ts",
+  "title": "takes an engine of the project listed in back()"
+ },
+ "system/adapters Adapters.busEngine": {
+  "test": "packages/system/test/contracts.test.ts",
+  "title": "passes on a bus whose consumers each receive every message"
+ },
+ "system/adapters Adapters.cacheEngine": {
+  "test": "packages/system/test/drivers/drivers.test.ts",
+  "title": "cache reads the keys of the engine its URL names"
+ },
+ "system/adapters Adapters.documentEngine": {
+  "test": "packages/system/test/contracts.test.ts",
+  "title": "passes on an engine that does what the port asks, with or without a fingerprint"
+ },
+ "system/adapters Adapters.sqlEngine": {
+  "test": "packages/system/test/drivers/engines.test.ts",
+  "title": "takes an engine of the project listed in back()"
+ },
+ "system/adapters Adapters.MessageToPageClient": {
+  "test": "examples/technical-bench/test/published-types.types.ts",
+  "title": "silentClient"
+ },
+ "system ExternalApiDriver": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a driver of mocks reads the calls it received."
+ },
+ "system ExternalApiSystem": {
+  "test": "packages/system/test/http/operations/operation.test.ts",
+  "title": "answers the given error and body on every operation"
+ },
+ "system Facets": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "without a key, no row is known to be the same."
+ },
+ "system/adapters Adapters.FrameCodec": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a codec writes the frames it knows how to read."
+ },
+ "system FrameConvention": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a subject is read from a field or by a codec, not both."
+ },
+ "system front": {
+  "test": "packages/system/test/drivers/front.test.ts",
+  "title": "front({ client }) keeps the given client, typed as given"
+ },
+ "system FrontInfra": {
+  "test": "examples/technical-bench/test/published-types.types.ts",
+  "title": "shopFrontKeepsItsClient"
+ },
+ "system PlaywrightBrowserClientConfig": {
+  "test": "examples/technical-bench/test/published-types.types.ts",
+  "title": "unknownBrowserOption"
+ },
+ "system HttpResponse": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "the body of a response has the declared type."
+ },
+ "system HttpResponseHeaders": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "cookies are a list, which a comma cannot join."
+ },
+ "system Immediately": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "a window is not read once."
+ },
+ "system/adapters Adapters.IndexedDbShape": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "the version of a database is a number."
+ },
+ "system IndexedDbStore": {
+  "test": "packages/system/test/browser/browser-database.test.ts",
+  "title": "reads the records a store holds, none when the browser holds no such store"
+ },
+ "system/adapters Adapters.IndexedDbStoreShape": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a store is created under its name."
+ },
+ "system/adapters Adapters.InterceptedRequest": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a call of the page carries its body, empty when it has none."
+ },
+ "system/adapters Adapters.InterceptedResponse": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "the page receives a text or bytes, never an object."
+ },
+ "system JournalMark": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "a mark counts the entries of the journal."
+ },
+ "system JournalObservable": {
+  "test": "packages/system/test/core/journal.test.ts",
+  "title": "returns only the entries added since the mark"
+ },
+ "system KeptByTheBrowser": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "what the browser keeps is read under its declared type."
+ },
+ "system KeptNow": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "// @ts-expect-error — the value kept has the declared type."
+ },
+ "system KeyEntry": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "an entry gives its key beside its value."
+ },
+ "system KeysDeclaration": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "keys are declared by their pattern."
+ },
+ "system KeysDeclarations": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "a key pattern is declared, not only written."
+ },
+ "system KeysGroup": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "an undeclared key pattern does not exist."
+ },
+ "system KeysObservable": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "the value of a key has the declared type."
+ },
+ "system MailboxSystem": {
+  "test": "packages/system/test/target-families.test.ts",
+  "title": "is a message for an operation of a mailbox, and for the mailbox as a whole"
+ },
+ "system/adapters Adapters.BusClient": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a bus client publishes too."
+ },
+ "system MessageBusDeclaration": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a bus view declares its topics."
+ },
+ "system MessageBusDriver": {
+  "test": "packages/system/test/bus/message-bus.driver.test.ts",
+  "title": "prefixes the topics when subscribing as when publishing"
+ },
+ "system MessageBusSystem": {
+  "test": "packages/system/test/bus/message-bus.test.ts",
+  "title": "reads its topic from the bus it names, decoded"
+ },
+ "system MessageDeclaration": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a pushed message is declared by its subject."
+ },
+ "system MessageFactory": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a factory receives the name of the event first."
+ },
+ "system MessageGroup": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "an undeclared message does not exist."
+ },
+ "system MockBaseline": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a baseline points at one folder of mappings."
+ },
+ "system NamedPartsDelta": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "only a declared part reads by its name."
+ },
+ "system Observable": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "what is measured says what moved since a mark."
+ },
+ "system ObservableForm": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "a system is a journal or a state."
+ },
+ "system ObservedAs": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "a message is not what a table stores."
+ },
+ "system/adapters Adapters.ObservedMessage": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a message a tap read says where it lies in its topic."
+ },
+ "system Command": {
+  "test": "packages/system/test/http/operations/operation.test.ts",
+  "title": "carries the business description, not the route"
+ },
+ "system Operation": {
+  "test": "packages/system/test/http/operations/operation.test.ts",
+  "title": "makes the external API answer, without undoing the background"
+ },
+ "system Operation.command": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "an operation is a command or a query."
+ },
+ "system Operation.query": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "an operation is a command or a query."
+ },
+ "system OperationComposite": {
+  "test": "packages/system/test/http/operations/operation.test.ts",
+  "title": "gives the delta of the whole API by command, its queries left out"
+ },
+ "system OperationDeclaration": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "an operation is a command or a query."
+ },
+ "system OperationDeclarations": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "an operation is declared, not only routed."
+ },
+ "system OperationDefinition": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "an operation is described in the words of the business."
+ },
+ "system HttpMethod": {
+  "test": "packages/system/test/types/operation-declaration.types.ts",
+  "title": "a mistyped method would leave a mock that never answers."
+ },
+ "system OperationMatch": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a call is recognised by data, never by a function."
+ },
+ "system/adapters Adapters.OutgoingHttpRequest": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a request says its headers, none being an empty object."
+ },
+ "system ParamsOf": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "an operation has the parameters of its path and of its query only."
+ },
+ "system PathParams": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "the path names its parameters, to the letter."
+ },
+ "system PresentReading": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "what reads the present says so."
+ },
+ "system PublishMessage": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "publishing is awaited, so that what follows observes the message."
+ },
+ "system PushChannelDeclaration": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a push view declares its messages."
+ },
+ "system PushChannelSystem": {
+  "test": "packages/system/test/push/push.driver.test.ts",
+  "title": "resolves the driver on use and returns only the payload of the messages of its subject"
+ },
+ "system/adapters Adapters.PushClient": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a push client opens its connection."
+ },
+ "system PushDriver": {
+  "test": "packages/system/test/push/push.driver.test.ts",
+  "title": "opens the connection only once, even when called several times"
+ },
+ "system PushTransport": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "the library opens three transports; a client of the project opens any other."
+ },
+ "system PushTransports": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a transport is opened with its own options."
+ },
+ "system/adapters Adapters.PushedMessage": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a pushed message is sorted by its subject."
+ },
+ "system Query": {
+  "test": "packages/system/test/http/operations/operation.test.ts",
+  "title": "extracts the path parameters"
+ },
+ "system QueryDeclaration": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a query is no command."
+ },
+ "system QueryNamesOf": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a parameter of the path is none of the query."
+ },
+ "system ReadRule": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a rule answers what the read answers."
+ },
+ "system ReceivedCall": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a query parameter is not one of the route."
+ },
+ "system RecordedRequest": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "the body of a call is what the application sent, unknown until it is checked."
+ },
+ "system/adapters Adapters.CacheClient": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "a cache is read key by key through the port, never by a command of the engine."
+ },
+ "system CacheDriver": {
+  "test": "packages/system/test/cache/cache.driver.test.ts",
+  "title": "reads each value according to the type of its key"
+ },
+ "system CacheValue": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "Redis keeps texts only."
+ },
+ "system ResponseOf": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "an operation answers the type of its base response."
+ },
+ "system Row": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "a row is read by the names of its columns."
+ },
+ "system RowKey": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "a row is identified by its own properties."
+ },
+ "system RowValues": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "the values of a row are named by their columns."
+ },
+ "system RowsDelta": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "an update gives the row before and the row after."
+ },
+ "system/adapters Adapters.ScanPage": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "the cursor of a scan is a text, whatever the version of the client."
+ },
+ "system ScreenPresence": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "what an observable shows on screen is a projection."
+ },
+ "system SeedOptions": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "a default has the type of the property it fills."
+ },
+ "system SemanticFamily": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "no verb reads this family."
+ },
+ "system/adapters Adapters.SendRequest": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a transport gives the status, the headers and the body."
+ },
+ "system/adapters Adapters.SerializedLocator": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a locator names what the user sees, or a CSS selector."
+ },
+ "system ServedFile": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a file is served by its bytes."
+ },
+ "system ServedFileFacts": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "the journal keeps the size of a file, for want of its bytes."
+ },
+ "system ServedFileOptions": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a file is served under one type."
+ },
+ "system ServerSentEventsPush": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a stream of events negotiates no protocol."
+ },
+ "system SessionCookie": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a browser knows three rules for the cookies of another origin."
+ },
+ "system/adapters Adapters.SessionState": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a session gives what localStorage holds."
+ },
+ "system SetOptions": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "a time to live is a number of milliseconds."
+ },
+ "system SnapshotObservable": {
+  "test": "packages/system/test/browser/browser.driver.test.ts",
+  "title": "reads the projection again on every measure, without a mark"
+ },
+ "system SocketIoAuth": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "what socket.io sends at its handshake is an object."
+ },
+ "system SocketIoPush": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "socket.io names its messages itself."
+ },
+ "system/adapters Adapters.SqlCatalog": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "a query of the catalog is a statement with its parameters, not a text."
+ },
+ "system/adapters Adapters.SqlClient": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "a client gives rows, not a number of rows."
+ },
+ "system/adapters Adapters.SqlContractOptions": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "the SQL contract plays on a SQL engine."
+ },
+ "system SqlDatabaseDeclaration": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "a view of rows declares tables."
+ },
+ "system SqlDatabaseSystem": {
+  "test": "packages/system/test/core/tables.test.ts",
+  "title": "reads the database instance it names, never an engine"
+ },
+ "system/adapters Adapters.SqlDialect": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "a dialect says how its engine quotes an identifier."
+ },
+ "system SqlDriver": {
+  "test": "packages/system/test/sql/sql.driver.test.ts",
+  "title": "reads a table filtered by equalities"
+ },
+ "system/adapters Adapters.SqlEngine": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "a SQL engine has a dialect."
+ },
+ "system/adapters Adapters.SqlFingerprint": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "a fingerprint is an expression the engine computes."
+ },
+ "system SqlValue": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "an object reaches a statement as the text the dialect writes."
+ },
+ "system StateObservable": {
+  "test": "packages/system/test/cache/cache.test.ts",
+  "title": "always offers created, updated and removed, the key being the identity"
+ },
+ "system StorageArea": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a database of the browser is no area of its storage."
+ },
+ "system StorageFormat": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a value is kept as JSON or as text."
+ },
+ "system StorageKey": {
+  "test": "packages/system/test/browser/browser-storage.test.ts",
+  "title": "reads back the value the browser keeps, decoded"
+ },
+ "system StorageKeyDeclaration": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a key says how its value is kept."
+ },
+ "system StorageKeysDeclarations": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a key is declared, not only named."
+ },
+ "system StorageKeysGroup": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "an undeclared key does not exist."
+ },
+ "system StoreConfig": {
+  "test": "packages/system/test/types/engines-and-dialects.types.ts",
+  "title": "a database is where its URL says, which names its engine too."
+ },
+ "system StoreDeclaration": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a store is declared with its options, none being an empty object."
+ },
+ "system StoreDeclarations": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a store is declared, not only named."
+ },
+ "system StoreOptions": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a store numbers its records or it does not."
+ },
+ "system StoredTable": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "a stored table says whether the view reads only a slice of it."
+ },
+ "system StoresGroup": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "an undeclared store does not exist."
+ },
+ "system StubDefinition": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a mock answers something."
+ },
+ "system StubbedResponse": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a response has a status."
+ },
+ "system System": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "a system has a name."
+ },
+ "system SystemDeclaration": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a system of operations declares them."
+ },
+ "system Systems": {
+  "test": "packages/system/test/systems-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "system Systems.BrowserDatabase": {
+  "test": "packages/system/test/systems-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "system Systems.BrowserStorage": {
+  "test": "packages/system/test/systems-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "system Systems.Cache": {
+  "test": "packages/system/test/systems-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "system Systems.DocumentDatabase": {
+  "test": "packages/system/test/systems-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "system Systems.ExternalApi": {
+  "test": "packages/system/test/systems-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "system Systems.Mailbox": {
+  "test": "packages/system/test/systems-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "system Systems.MessageBus": {
+  "test": "packages/system/test/systems-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "system Systems.PushChannel": {
+  "test": "packages/system/test/push/push.driver.test.ts",
+  "title": "is the PushChannelSystem family class"
+ },
+ "system Systems.SqlDatabase": {
+  "test": "packages/system/test/systems-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "system TableDeclaration": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "the key of a table is a property of its rows."
+ },
+ "system TableDeclarations": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "a table is declared, not only named."
+ },
+ "system TableGroup": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "an undeclared table does not exist."
+ },
+ "system/adapters Adapters.TapDrain": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a drain says whether it caught up with the broker."
+ },
+ "system/adapters Adapters.TapOptions": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "the bound of a drain is a number of milliseconds."
+ },
+ "system Throughout": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "a presence waited for is not an absence held."
+ },
+ "system TopicDeclaration": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a topic decodes its messages to what it declares."
+ },
+ "system TopicDeclarations": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "a topic is declared, not only named."
+ },
+ "system TopicGroup": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "an undeclared topic does not exist."
+ },
+ "system TopicMessage": {
+  "test": "packages/system/test/bus/message-bus.test.ts",
+  "title": "gives decode the bytes, the text, the key and the headers of the message"
+ },
+ "system ViewSettings": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "a view is reset at each scenario or it is not."
+ },
+ "system WebSocketPush": {
+  "test": "packages/system/test/types/message-channels.types.ts",
+  "title": "the protocols of a socket are a list, offered in order."
+ },
+ "system/adapters Adapters.WebSocketRouteHandle": {
+  "test": "packages/system/test/types/http-and-mocks.types.ts",
+  "title": "a socket of the page is listened to as well."
+ },
+ "system Where": {
+  "test": "packages/system/test/types/declared-views.types.ts",
+  "title": "a filter is an equality with one value."
+ },
+ "system Within": {
+  "test": "packages/system/test/types/measured-systems.types.ts",
+  "title": "the options of a step are no window."
+ },
+ "system back": {
+  "test": "packages/system/test/drivers/back.test.ts",
+  "title": "keeps every family declared before the last one"
+ },
+ "system collection": {
+  "test": "packages/system/test/core/tables.test.ts",
+  "title": "declares documents as collections, read from the document database"
+ },
+ "system derived": {
+  "test": "packages/system/test/core/derived.test.ts",
+  "title": "returns what the projection draws from the delta, not the envelope"
+ },
+ "system entriesOf": {
+  "test": "packages/system/test/core/delta.test.ts",
+  "title": "flattens the leaves of a composite, recursively"
+ },
+ "system immediately": {
+  "test": "packages/system/test/combinators/immediately.test.ts",
+  "title": "is recognised, and taken neither for a window nor for step options"
+ },
+ "system storageKey": {
+  "test": "packages/system/test/browser/browser-storage.test.ts",
+  "title": "writes a text key as the text itself"
+ },
+ "system cacheKeys": {
+  "test": "packages/system/test/cache/cache.test.ts",
+  "title": "reads the cache instance it names"
+ },
+ "system pushMessage": {
+  "test": "packages/system/test/push/push.driver.test.ts",
+  "title": "returns what decode draws from the payload"
+ },
+ "system/adapters Adapters.dialects": {
+  "test": "packages/system/test/sql/clients/sql-dialect.test.ts",
+  "title": "quotes an identifier with backticks, and gives every parameter the same placeholder"
+ },
+ "system retrying": {
+  "test": "packages/system/test/combinators/within.test.ts",
+  "title": "returns as soon as it passes, without waiting for the budget"
+ },
+ "system/adapters Adapters.contracts": {
+  "test": "packages/system/test/contracts.test.ts",
+  "title": "fails an engine that cannot filter by a path inside a JSON column"
+ },
+ "system indexedStore": {
+  "test": "packages/system/test/browser/browser-database.test.ts",
+  "title": "writes records with every store it declares, so the client can create the database the app will open"
+ },
+ "system table": {
+  "test": "packages/system/test/core/tables.test.ts",
+  "title": "offers \"updated\" only when a key is declared"
+ },
+ "system throughout": {
+  "test": "packages/system/test/combinators/throughout.test.ts",
+  "title": "holds a check over the window it is given, read again at the pace it is given"
+ },
+ "system together": {
+  "test": "packages/system/test/core/composite.test.ts",
+  "title": "returns what happened on each of its leaves"
+ },
+ "system topic": {
+  "test": "packages/system/test/bus/message-bus.test.ts",
+  "title": "reads the body as JSON when the topic declares no decode"
+ },
+ "system within": {
+  "test": "packages/system/test/combinators/within.test.ts",
+  "title": "reads a duration in milliseconds, in seconds or in named milliseconds"
+ },
+ "cucumber BrowserReading": {
+  "test": "packages/cucumber/test/types/browser-readings.types.ts",
+  "title": "readBack"
+ },
+ "cucumber ChoiceHandle": {
+  "test": "packages/cucumber/test/types/actor-gestures.types.ts",
+  "title": "answerAndOpen"
+ },
+ "cucumber DialogHandle": {
+  "test": "packages/cucumber/test/types/actor-gestures.types.ts",
+  "title": "answerAndOpen"
+ },
+ "cucumber DisclosureHandle": {
+  "test": "packages/cucumber/test/types/actor-gestures.types.ts",
+  "title": "answerAndOpen"
+ },
+ "cucumber ActionTarget": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "refusedReading"
+ },
+ "cucumber Actionable": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "targetByText"
+ },
+ "cucumber HookTarget": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber IConfiguration": {
+  "test": "packages/cucumber/test/types/cucumber-re-exports.types.ts",
+  "title": "Same<Library.IConfiguration, Cucumber.IConfiguration>"
+ },
+ "cucumber IProfiles": {
+  "test": "packages/cucumber/test/types/cucumber-re-exports.types.ts",
+  "title": "Same<Library.IProfiles, Cucumber.IProfiles>"
+ },
+ "cucumber OnceShown": {
+  "test": "packages/cucumber/test/types/fact-checks.types.ts",
+  "title": "the summary is not shown once the page is there"
+ },
+ "cucumber UIActor": {
+  "test": "packages/cucumber/test/types/actor-gestures.types.ts",
+  "title": "anyUIActorWillDo"
+ },
+ "cucumber Actor": {
+  "test": "packages/cucumber/test/types/actor-declarations.types.ts",
+  "title": "nor the base of them all."
+ },
+ "cucumber ActorConstructor": {
+  "test": "packages/cucumber/test/types/actor-declarations.types.ts",
+  "title": "anotherClass"
+ },
+ "cucumber ActorProperty": {
+  "test": "packages/cucumber/test/public/a-suite-played.test.ts",
+  "title": "introduces an actor of the class its type is declared with, in the state its property establishes"
+ },
+ "cucumber ActorPropertyDefinition": {
+  "test": "packages/cucumber/test/types/actor-declarations.types.ts",
+  "title": "forAnother"
+ },
+ "cucumber ActorType": {
+  "test": "packages/cucumber/test/types/actor-declarations.types.ts",
+  "title": "namelessType"
+ },
+ "cucumber Actors": {
+  "test": "packages/cucumber/test/runtime/actors/actors-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "cucumber Actors.Anonymous": {
+  "test": "packages/cucumber/test/runtime/actors/actors-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "cucumber Actors.Consumer": {
+  "test": "packages/cucumber/test/runtime/actors/actors-namespace.test.ts",
+  "title": "builds what a message or a third party triggers as a system, never as a person"
+ },
+ "cucumber Actors.Cron": {
+  "test": "packages/cucumber/test/runtime/actors/actors-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "cucumber Actors.Human": {
+  "test": "packages/cucumber/test/runtime/actors/actors-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "cucumber Actors.Service": {
+  "test": "packages/cucumber/test/runtime/actors/actors-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "cucumber Actors.System": {
+  "test": "packages/cucumber/test/runtime/actors/actors-namespace.test.ts",
+  "title": "maps each kind to its class (typed re-export, not a copy)"
+ },
+ "cucumber Actors.Webhook": {
+  "test": "packages/cucumber/test/runtime/actors/actors-namespace.test.ts",
+  "title": "builds what a message or a third party triggers as a system, never as a person"
+ },
+ "cucumber After": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber AfterAll": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber AfterStep": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber AnyPage": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "handWrittenPage"
+ },
+ "cucumber Attachment": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "attachments"
+ },
+ "cucumber Before": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber BeforeAll": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber BeforeStep": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber Browser": {
+  "test": "packages/cucumber/test/runtime/front/ui.test.ts",
+  "title": "reads the current route and returns it on one { route } row, origin stripped"
+ },
+ "cucumber Browser.cookies": {
+  "test": "packages/cucumber/test/runtime/front/ui.test.ts",
+  "title": "reads the cookies and returns one { name, value } row per cookie"
+ },
+ "cucumber Browser.sessionStorage": {
+  "test": "packages/cucumber/test/runtime/front/ui.test.ts",
+  "title": "reads the sessionStorage and returns one { key, value } row per entry"
+ },
+ "cucumber Browser.route": {
+  "test": "packages/cucumber/test/runtime/front/ui.test.ts",
+  "title": "reads the current route and returns it on one { route } row, origin stripped"
+ },
+ "cucumber Browser.localStorage": {
+  "test": "packages/cucumber/test/runtime/front/ui.test.ts",
+  "title": "reads the localStorage and returns one { key, value } row per entry"
+ },
+ "cucumber CaughtObservable": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "what was caught keeps the type of its observable."
+ },
+ "cucumber CompositeDelta": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "the parts of a whole are read by the name of their leaf"
+ },
+ "cucumber ConsumerActor": {
+  "test": "packages/cucumber/test/types/actor-declarations.types.ts",
+  "title": "Same<InstanceType<typeof Actors.Consumer>, ConsumerActor>"
+ },
+ "cucumber Credentials": {
+  "test": "packages/cucumber/test/types/actor-declarations.types.ts",
+  "title": "numericHeader"
+ },
+ "cucumber CronActor": {
+  "test": "packages/cucumber/test/types/actor-declarations.types.ts",
+  "title": "Same<InstanceType<typeof Actors.Cron>, CronActor>"
+ },
+ "cucumber DataTable": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber Duration": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "lengthAsDate"
+ },
+ "cucumber ElementTarget": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "targetByRank"
+ },
+ "cucumber Messages": {
+  "test": "packages/cucumber/test/public/a-suite-played.test.ts",
+  "title": "publishes an event on its topic, under its key, in the format of its channel"
+ },
+ "cucumber Messages.create": {
+  "test": "packages/cucumber/test/public/a-suite-played.test.ts",
+  "title": "publishes an event on its topic, under its key, in the format of its channel"
+ },
+ "cucumber ExpectedRow": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "numericCell"
+ },
+ "cucumber ExpectedTable": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "bareRows"
+ },
+ "cucumber Formatter": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber FormatterBuilder": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber Given": {
+  "test": "packages/cucumber/test/public/a-suite-played.test.ts",
+  "title": "passes the steps whose checks hold, and fails the one whose check does not"
+ },
+ "cucumber HttpAccess": {
+  "test": "packages/cucumber/test/types/use-case-entries.types.ts",
+  "title": "accesses"
+ },
+ "cucumber HttpClient": {
+  "test": "packages/cucumber/test/types/http-call.types.ts",
+  "title": "readsTheBodyItTyped"
+ },
+ "cucumber HttpEntry": {
+  "test": "packages/cucumber/test/types/use-case-entries.types.ts",
+  "title": "entryOfAnotherInput"
+ },
+ "cucumber HttpMethod": {
+  "test": "packages/cucumber/test/types/use-case-entries.types.ts",
+  "title": "methods"
+ },
+ "cucumber HttpResponse": {
+  "test": "packages/cucumber/test/types/http-call.types.ts",
+  "title": "the body is typed by the call, not left to guess."
+ },
+ "cucumber HttpResponseHeaders": {
+  "test": "packages/cucumber/test/types/transports.types.ts",
+  "title": "oneCookie"
+ },
+ "cucumber HttpRoute": {
+  "test": "packages/cucumber/test/types/use-case-entries.types.ts",
+  "title": "routeWithoutPath"
+ },
+ "cucumber HumanActor": {
+  "test": "packages/cucumber/test/types/actor-declarations.types.ts",
+  "title": "Same<InstanceType<typeof Actors.Human>, HumanActor>"
+ },
+ "cucumber IContext": {
+  "test": "packages/cucumber/test/types/cucumber-re-exports.types.ts",
+  "title": "Same<Library.IContext, Cucumber.IContext>"
+ },
+ "cucumber IFormatterOptions": {
+  "test": "packages/cucumber/test/types/cucumber-re-exports.types.ts",
+  "title": "Same<Library.IFormatterOptions, Cucumber.IFormatterOptions>"
+ },
+ "cucumber ITestCaseHookParameter": {
+  "test": "packages/cucumber/test/types/cucumber-re-exports.types.ts",
+  "title": "Same<Library.ITestCaseHookParameter, Cucumber.ITestCaseHookParameter>"
+ },
+ "cucumber ITestStepHookParameter": {
+  "test": "packages/cucumber/test/types/cucumber-re-exports.types.ts",
+  "title": "Same<Library.ITestStepHookParameter, Cucumber.ITestStepHookParameter>"
+ },
+ "cucumber IWorld": {
+  "test": "packages/cucumber/test/types/cucumber-re-exports.types.ts",
+  "title": "Same<Library.IWorld, Cucumber.IWorld>"
+ },
+ "cucumber IWorldOptions": {
+  "test": "packages/cucumber/test/types/cucumber-re-exports.types.ts",
+  "title": "Same<Library.IWorldOptions, Cucumber.IWorldOptions>"
+ },
+ "cucumber MessageDelivery": {
+  "test": "packages/cucumber/test/types/transports.types.ts",
+  "title": "an event is delivered with its payload."
+ },
+ "cucumber Infra": {
+  "test": "packages/cucumber/test/types/transports.types.ts",
+  "title": "infraNeverActivated"
+ },
+ "cucumber InputOf": {
+  "test": "packages/cucumber/test/types/use-case-entries.types.ts",
+  "title": "oneInput"
+ },
+ "cucumber Instant": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "plainDate"
+ },
+ "cucumber InstantBound": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "boundAsDate"
+ },
+ "cucumber JsonFormatter": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber Kind": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "everyKind"
+ },
+ "cucumber Legacy": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "legacyTakesItsFormerBody"
+ },
+ "cucumber LegacyCode": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "formerBodyByName"
+ },
+ "cucumber Locator": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "unknownLocator"
+ },
+ "cucumber MessageAddress": {
+  "test": "packages/cucumber/test/types/transports.types.ts",
+  "title": "addressWithoutTopic"
+ },
+ "cucumber MessageEntry": {
+  "test": "packages/cucumber/test/types/use-case-entries.types.ts",
+  "title": "entryByName"
+ },
+ "cucumber Message": {
+  "test": "packages/cucumber/test/types/use-case-entries.types.ts",
+  "title": "eventKeepsItsPayload"
+ },
+ "cucumber MessageDefinition": {
+  "test": "packages/cucumber/test/types/use-case-entries.types.ts",
+  "title": "numericKey"
+ },
+ "cucumber MessageFactory": {
+  "test": "packages/cucumber/test/types/transports.types.ts",
+  "title": "factoryOfANumber"
+ },
+ "cucumber MessageHeaders": {
+  "test": "packages/cucumber/test/types/transports.types.ts",
+  "title": "numericMessageHeader"
+ },
+ "cucumber MessageUseCase": {
+  "test": "packages/cucumber/test/types/use-case-entries.types.ts",
+  "title": "triggeredByMessageAlone"
+ },
+ "cucumber Named": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "slotsAreNamed"
+ },
+ "cucumber NamedPartsDelta": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "a part the whole does not declare."
+ },
+ "cucumber Observed": {
+  "test": "packages/cucumber/test/types/element-states.types.ts",
+  "title": "a function written for a list does not read one element."
+ },
+ "cucumber Page": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "pageKeepsTheLocatorsAsWritten"
+ },
+ "cucumber PageRole": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "everyPageRole"
+ },
+ "cucumber PageScope": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "scopeByText"
+ },
+ "cucumber AriaRole": {
+  "test": "packages/cucumber/test/types/element-states.types.ts",
+  "title": "no such role: the element would only be missing at run."
+ },
+ "cucumber PlainLocator": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "plainLabel"
+ },
+ "cucumber ProgressFormatter": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber ReceivedCall": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "a call has the parameters its route declares."
+ },
+ "cucumber RecordedRequest": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "a request is a call to an address"
+ },
+ "cucumber RerunFormatter": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber ScopeRoot": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "narrowedRoot"
+ },
+ "cucumber Selector": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "linesReadAsNumbers"
+ },
+ "cucumber SemanticActors": {
+  "test": "packages/cucumber/test/types/named-slots.types.ts",
+  "title": "holds the class declared for that name, and nothing it does not have."
+ },
+ "cucumber SemanticMessageFactories": {
+  "test": "packages/cucumber/test/runtime/steps/types-loaded.test.ts",
+  "title": "refuse an event shaped by a message factory no channel declares"
+ },
+ "cucumber SemanticOptions": {
+  "test": "packages/cucumber/test/types/actor-declarations.types.ts",
+  "title": "actorByName"
+ },
+ "cucumber SemanticTypeNames": {
+  "test": "packages/cucumber/test/runtime/steps/types-loaded.test.ts",
+  "title": "let a phrase name a type whose value is unknown, which the step has to check"
+ },
+ "cucumber SemanticTypes": {
+  "test": "packages/cucumber/test/runtime/steps/types-loaded.test.ts",
+  "title": "give a placeholder of a type of the suite the value its transformer returns"
+ },
+ "cucumber SemanticTypesLoaded": {
+  "test": "packages/cucumber/test/runtime/steps/types-loaded.test.ts",
+  "title": "names the unknown type when the generated types are loaded"
+ },
+ "cucumber ServiceActor": {
+  "test": "packages/cucumber/test/types/actor-declarations.types.ts",
+  "title": "Same<InstanceType<typeof Actors.Service>, ServiceActor>"
+ },
+ "cucumber SessionCookie": {
+  "test": "packages/cucumber/test/types/actor-declarations.types.ts",
+  "title": "cookieWithoutValue"
+ },
+ "cucumber ShownObservable": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "visibleToastsAreShown"
+ },
+ "cucumber SnippetsFormatter": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber Status": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber SummaryFormatter": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber SystemActor": {
+  "test": "packages/cucumber/test/types/actor-declarations.types.ts",
+  "title": "Same<InstanceType<typeof Actors.System>, SystemActor>"
+ },
+ "cucumber TestCaseHookDefinition": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber Then": {
+  "test": "packages/cucumber/test/public/a-suite-played.test.ts",
+  "title": "passes the steps whose checks hold, and fails the one whose check does not"
+ },
+ "cucumber ThenUi": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "screenChecks"
+ },
+ "cucumber Throughout": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "budgetAsWindow"
+ },
+ "cucumber ToasterObservable": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "visibleToastsAreShown"
+ },
+ "cucumber UI": {
+  "test": "packages/cucumber/test/runtime/front/pages.test.ts",
+  "title": "exposes a state selector as a snapshot resolved lazily on the driver"
+ },
+ "cucumber UI.by": {
+  "test": "packages/cucumber/test/runtime/front/dom-elements.test.ts",
+  "title": "css → { kind: css, value }, the explicit CSS escape hatch"
+ },
+ "cucumber UI.components": {
+  "test": "packages/cucumber/test/runtime/front/dom-elements.test.ts",
+  "title": "set the kind from the factory"
+ },
+ "cucumber UI.layout": {
+  "test": "packages/cucumber/test/runtime/front/pages.test.ts",
+  "title": "tells the capture the selectors the pages declare before the browser opens"
+ },
+ "cucumber UI.page": {
+  "test": "packages/cucumber/test/runtime/front/pages.test.ts",
+  "title": "exposes a state selector as a snapshot resolved lazily on the driver"
+ },
+ "cucumber UI.wholeScreen": {
+  "test": "packages/cucumber/test/runtime/front/pages.test.ts",
+  "title": "is kept for the capture, each root once, the whole screen holding none"
+ },
+ "cucumber UsageFormatter": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber UsageJsonFormatter": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber UseCase": {
+  "test": "packages/cucumber/test/types/use-case-entries.types.ts",
+  "title": "definitionKeepsInputAndResult"
+ },
+ "cucumber UseCaseDefinition": {
+  "test": "packages/cucumber/test/types/use-case-entries.types.ts",
+  "title": "undescribed"
+ },
+ "cucumber UseCases": {
+  "test": "packages/cucumber/test/public/a-suite-played.test.ts",
+  "title": "calls the route of a use case with the credentials of the actor who performs it"
+ },
+ "cucumber UseCases.create": {
+  "test": "packages/cucumber/test/public/a-suite-played.test.ts",
+  "title": "calls the route of a use case with the credentials of the actor who performs it"
+ },
+ "cucumber Ways": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "a way is given what the phrase names."
+ },
+ "cucumber WebhookActor": {
+  "test": "packages/cucumber/test/types/actor-declarations.types.ts",
+  "title": "Same<InstanceType<typeof Actors.Webhook>, WebhookActor>"
+ },
+ "cucumber When": {
+  "test": "packages/cucumber/test/public/a-suite-played.test.ts",
+  "title": "passes the steps whose checks hold, and fails the one whose check does not"
+ },
+ "cucumber WholeScreen": {
+  "test": "packages/cucumber/test/types/page-parts.types.ts",
+  "title": "partOfTheScreen"
+ },
+ "cucumber Within": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "windowAsBudget"
+ },
+ "cucumber World": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber context": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber Actors.create": {
+  "test": "packages/cucumber/test/public/a-suite-played.test.ts",
+  "title": "introduces an actor of the class its type is declared with, in the state its property establishes"
+ },
+ "cucumber defineParameterType": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber defineStep": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber formatterHelpers": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber immediately": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "atOnceAsBudget"
+ },
+ "cucumber initSemantics": {
+  "test": "packages/cucumber/test/public/a-suite-played.test.ts",
+  "title": "calls the route of a use case with the credentials of the actor who performs it"
+ },
+ "cucumber now": {
+  "test": "packages/cucumber/test/public/a-suite-played.test.ts",
+  "title": "gives the steps of one scenario one now, taken while it is played"
+ },
+ "cucumber ValueIs": {
+  "test": "packages/cucumber/test/runtime/observed-values/vocabulary.test.ts",
+  "title": "is met in every check that compares as contain does, and by a value read alone"
+ },
+ "cucumber ValueIs.absent": {
+  "test": "packages/cucumber/test/vocabulary/expected-values/value-is.test.ts",
+  "title": "absent, null and present part the values in three, each met by one of them only"
+ },
+ "cucumber ValueIs.after": {
+  "test": "packages/cucumber/test/vocabulary/expected-values/value-is.test.ts",
+  "title": "after and before are strict against a date the author wrote, read to the millisecond"
+ },
+ "cucumber ValueIs.atLeast": {
+  "test": "packages/cucumber/test/vocabulary/expected-values/value-is.test.ts",
+  "title": "greaterThan, lessThan, atLeast and atMost compare a number, their bound included or not as named"
+ },
+ "cucumber ValueIs.atMost": {
+  "test": "packages/cucumber/test/vocabulary/expected-values/value-is.test.ts",
+  "title": "greaterThan, lessThan, atLeast and atMost compare a number, their bound included or not as named"
+ },
+ "cucumber ValueIs.before": {
+  "test": "packages/cucumber/test/vocabulary/expected-values/value-is.test.ts",
+  "title": "after and before are strict against a date the author wrote, read to the millisecond"
+ },
+ "cucumber ValueIs.between": {
+  "test": "packages/cucumber/test/vocabulary/expected-values/value-is.test.ts",
+  "title": "between keeps both its bounds, for numbers and bigints as for dates"
+ },
+ "cucumber ValueIs.greaterThan": {
+  "test": "packages/cucumber/test/vocabulary/expected-values/value-is.test.ts",
+  "title": "greaterThan, lessThan, atLeast and atMost compare a number, their bound included or not as named"
+ },
+ "cucumber ValueIs.lessThan": {
+  "test": "packages/cucumber/test/vocabulary/expected-values/value-is.test.ts",
+  "title": "greaterThan, lessThan, atLeast and atMost compare a number, their bound included or not as named"
+ },
+ "cucumber ValueIs.noneOf": {
+  "test": "packages/cucumber/test/vocabulary/expected-values/value-is.test.ts",
+  "title": "noneOf is met by a text, a number or a boolean none of its values, never by an absent field, null or another kind of value"
+ },
+ "cucumber ValueIs.null": {
+  "test": "packages/cucumber/test/vocabulary/expected-values/value-is.test.ts",
+  "title": "absent, null and present part the values in three, each met by one of them only"
+ },
+ "cucumber ValueIs.ofLength": {
+  "test": "packages/cucumber/test/vocabulary/expected-values/value-is.test.ts",
+  "title": "ofLength is met by a list of exactly that many elements, never by a text of that length"
+ },
+ "cucumber ValueIs.oneOf": {
+  "test": "packages/cucumber/test/vocabulary/expected-values/value-is.test.ts",
+  "title": "oneOf is met by one of its values, each compared strictly"
+ },
+ "cucumber ValueIs.present": {
+  "test": "packages/cucumber/test/vocabulary/expected-values/value-is.test.ts",
+  "title": "present is met by any value but an absent field, undefined or null, an empty text included"
+ },
+ "cucumber once": {
+  "test": "packages/cucumber/test/runtime/steps/screen-verbs.test.ts",
+  "title": "waits for the anchor the act brings, then reads the absence: an element drawn with it fails"
+ },
+ "cucumber once.shown": {
+  "test": "packages/cucumber/test/runtime/steps/screen-verbs.test.ts",
+  "title": "waits for the anchor the act brings, then reads the absence: an element drawn with it fails"
+ },
+ "cucumber parallelCanAssignHelpers": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber setDefaultTimeout": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber setDefinitionFunctionWrapper": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber setParallelCanAssign": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber setWorldConstructor": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber supportCodeLibraryBuilder": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber throughout": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "window: Same<ReturnType<typeof throughout>, Throughout>"
+ },
+ "cucumber version": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber within": {
+  "test": "packages/cucumber/test/types/phrase-parts.types.ts",
+  "title": "budget: Same<ReturnType<typeof within>, Within>"
+ },
+ "cucumber world": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber wrapPromiseWithTimeout": {
+  "test": "packages/cucumber/test/drop-in.test.ts",
+  "title": "replaces Given, When and Then, and leaves the rest identical"
+ },
+ "cucumber/execution-report default": {
+  "test": "packages/cucumber/test/cli-scenarios/own-command-dry-run.integration.test.ts",
+  "title": "writes the page and the run file, and no model"
+ },
+ "cucumber/run-summary default": {
+  "test": "packages/cucumber/test/public/run-summary-printed.test.ts",
+  "title": "leaves out the hooks that passed and the frames of the library, which Cucumber prints"
+ },
+ "configuration --format-options.model": {
+  "test": "packages/cucumber/test/cli-scenarios/own-command-dry-run.integration.test.ts",
+  "title": "writes the page and the run file, and no model"
+ },
+ "configuration --format-options.open": {
+  "test": "packages/cucumber/test/cli-scenarios/formatter-options.integration.test.ts",
+  "title": "is opened once written with open, and not without it"
+ },
+ "configuration --format-options.out": {
+  "test": "packages/cucumber/test/cli-scenarios/formatter-options.integration.test.ts",
+  "title": "is written in out and served nowhere, the outcomes of the run being kept in run"
+ },
+ "configuration --format-options.port": {
+  "test": "packages/cucumber/test/cli-scenarios/formatter-options.integration.test.ts",
+  "title": "is served on port when nothing says where to write it"
+ },
+ "configuration --format-options.root": {
+  "test": "packages/cucumber/test/cli-scenarios/formatter-options.integration.test.ts",
+  "title": "analyses the suite under root alone"
+ },
+ "configuration --format-options.run": {
+  "test": "packages/cucumber/test/cli-scenarios/formatter-options.integration.test.ts",
+  "title": "is written in out and served nowhere, the outcomes of the run being kept in run"
+ },
+ "configuration --format-options.serve": {
+  "test": "packages/cucumber/test/cli-scenarios/formatter-options.integration.test.ts",
+  "title": "is both written and served with serve"
+ },
+ "configuration --format-options.trace": {
+  "test": "packages/cucumber/test/cli-scenarios/formatter-options.integration.test.ts",
+  "title": "joins the calls of trace, emptied of the former run before the scenarios"
+ },
+ "configuration semantic-cucumber.json.$schema": {
+  "test": "packages/cucumber/test/entry-points/cli/configuration-keys.test.ts",
+  "title": "names the schema to the editor, and is no key to refuse for the strictest check"
+ },
+ "configuration semantic-cucumber.json.application": {
+  "test": "packages/cucumber/test/entry-points/cli/configuration-keys.test.ts",
+  "title": "are the repository history publish sends the results to, and the name they are shared under"
+ },
+ "configuration semantic-cucumber.json.defaultStack": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "give the stack played without --stack, and the scenarios it plays"
+ },
+ "configuration semantic-cucumber.json.domainTags": {
+  "test": "packages/cucumber/test/entry-points/cli/configuration-keys.test.ts",
+  "title": "give the routes the report counts, and the domain each of their tags belongs to"
+ },
+ "configuration semantic-cucumber.json.env": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "raises the environment, plays the scenarios, tears the environment down, then says the verdict"
+ },
+ "configuration semantic-cucumber.json.env.down": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "raises the environment, plays the scenarios, tears the environment down, then says the verdict"
+ },
+ "configuration semantic-cucumber.json.env.health": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "gives up on a health address that never answers, names it, and tears the environment down"
+ },
+ "configuration semantic-cucumber.json.env.healthTimeoutSeconds": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "gives up on a health address that never answers, names it, and tears the environment down"
+ },
+ "configuration semantic-cucumber.json.env.start": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "starts it, waits for its health, plays the scenarios, then stops it"
+ },
+ "configuration semantic-cucumber.json.env.up": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "raises the environment, plays the scenarios, tears the environment down, then says the verdict"
+ },
+ "configuration semantic-cucumber.json.env.vars": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "gives the stack the last word, then the shell, then the declared default, and says when the shell won"
+ },
+ "configuration semantic-cucumber.json.httpRoutes": {
+  "test": "packages/cucumber/test/entry-points/cli/configuration-keys.test.ts",
+  "title": "give the routes the report counts, and the domain each of their tags belongs to"
+ },
+ "configuration semantic-cucumber.json.hub": {
+  "test": "packages/cucumber/test/entry-points/cli/configuration-keys.test.ts",
+  "title": "are the repository history publish sends the results to, and the name they are shared under"
+ },
+ "configuration semantic-cucumber.json.locale": {
+  "test": "packages/cucumber/test/entry-points/cli/main-failures.test.ts",
+  "title": "refuses a mistyped configuration in the language it declares"
+ },
+ "configuration semantic-cucumber.json.matrix": {
+  "test": "packages/cucumber/test/cli-scenarios/run-matrix-lifecycle.integration.test.ts",
+  "title": "plays the stacks the matrix lists combined, in one run"
+ },
+ "configuration semantic-cucumber.json.mocks": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "set the variable of each mounted backend to where the application reaches it, on the shared mock server or on its own"
+ },
+ "configuration semantic-cucumber.json.mocks.mountPoints": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "places the mocks of a backend under the path its mount point is at, and at the root without one"
+ },
+ "configuration semantic-cucumber.json.mocks.mountPoints.*.at": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "places the mocks of a backend under the path its mount point is at, and at the root without one"
+ },
+ "configuration semantic-cucumber.json.mocks.mountPoints.*.overrides": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "set the variable of each mounted backend to where the application reaches it, on the shared mock server or on its own"
+ },
+ "configuration semantic-cucumber.json.mocks.mountPoints.*.seenByApp": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "set the variable of each mounted backend to where the application reaches it, on the shared mock server or on its own"
+ },
+ "configuration semantic-cucumber.json.mocks.seenByApp": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "set the variable of each mounted backend to where the application reaches it, on the shared mock server or on its own"
+ },
+ "configuration semantic-cucumber.json.reports": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "are the suite run plays and the folder it writes in, without an option"
+ },
+ "configuration semantic-cucumber.json.root": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "are the suite run plays and the folder it writes in, without an option"
+ },
+ "configuration semantic-cucumber.json.secrets": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "masks in what a run writes the names mask adds, and shows those show takes back"
+ },
+ "configuration semantic-cucumber.json.secrets.mask": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "masks in what a run writes the names mask adds, and shows those show takes back"
+ },
+ "configuration semantic-cucumber.json.secrets.show": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "masks in what a run writes the names mask adds, and shows those show takes back"
+ },
+ "configuration semantic-cucumber.json.sequenceTrace": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "is the file the application is told to write its calls in, emptied before the environment starts"
+ },
+ "configuration semantic-cucumber.json.stacks": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "give the stack played without --stack, and the scenarios it plays"
+ },
+ "configuration semantic-cucumber.json.stacks.*.tags": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "give the stack played without --stack, and the scenarios it plays"
+ },
+ "configuration semantic-cucumber.json.stacks.*.vars": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "names the stack it plays and hands its variables to the environment"
+ },
+ "configuration semantic-cucumber.json.watchUndeclared": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "tells the tables an order wrote: $what"
+ },
+ "configuration semantic-cucumber.json.watchUndeclared.ignore": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "tells the tables an order wrote: $what"
+ },
+ "configuration semantic-cucumber.json.watchUndeclared.tables": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "tells the tables an order wrote: $what"
+ },
+ "configuration semantic-cucumber.json.ways": {
+  "test": "packages/cucumber/test/cli-scenarios/configuration-effects.integration.test.ts",
+  "title": "plays $played times two scenarios that open the cart in one of two ways, under $ways"
+ },
+ "playwright PlaywrightBrowserClient": {
+  "test": "packages/playwright/test/playwright-browser-client.test.ts",
+  "title": "is the client front() builds from a configuration"
+ },
+ "playwright PlaywrightBrowserClientConfig": {
+  "test": "examples/technical-bench/test/published-types.types.ts",
+  "title": "unknownBrowserOption"
+ },
+ "replay BrowserReplay": {
+  "test": "packages/replay/test/browser-replay.test.ts",
+  "title": "hands subscribers the keyframe taken before each gesture"
+ },
+ "replay BrowserReplayOptions": {
+  "test": "examples/technical-bench/test/published-types.types.ts",
+  "title": "deadlineAsText"
+ },
+ "replay FetchAsset": {
+  "test": "examples/technical-bench/test/published-types.types.ts",
+  "title": "downloadedAsText"
+ },
+ "replay FetchedAsset": {
+  "test": "examples/technical-bench/test/published-types.types.ts",
+  "title": "assetAsText"
+ },
+ "replay GestureAbout": {
+  "test": "examples/technical-bench/test/published-types.types.ts",
+  "title": "gestureOnASelector"
+ },
+ "replay PageScripting": {
+  "test": "examples/technical-bench/test/published-types.types.ts",
+  "title": "toolWithoutScript"
+ },
+ "replay/snapshot-restore OPEN_POPOVER_ATTRIBUTE": {
+  "test": "packages/replay/test/open-popovers.test.ts",
+  "title": "are marked with the attribute the replay of a run already published reads"
+ },
+ "replay/snapshot-restore SharedNode": {
+  "test": "examples/technical-bench/test/published-types.types.ts",
+  "title": "a node is kept with its fields, by its hash."
+ },
+ "replay/snapshot-restore restoreSnapshot": {
+  "test": "packages/replay/test/snapshot-sharing.test.ts",
+  "title": "returns a keyframe that rebuilds identically, ids aside"
+ },
+ "command init": {
+  "test": "packages/cucumber/test/cli-scenarios/init.integration.test.ts",
+  "title": "writes init.ts, reading the application's address from the suite's own variable"
+ },
+ "command init --existing": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/existing/init-connections.test.ts",
+  "title": "hooks with --existing into a suite whose steps import Cucumber through a package of the project, which init does not spot"
+ },
+ "command init --dry-run": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/existing/existing-init.test.ts",
+  "title": "shows what it would do under --dry-run, without writing or attaching anything"
+ },
+ "command init --root": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/existing/init-connections.test.ts",
+  "title": "starts the suite in the project --root gives"
+ },
+ "command init --name": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/project-identity-written.test.ts",
+  "title": "asks nothing of the name --name gives, in a terminal too"
+ },
+ "command init --tests": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/existing/init-connections.test.ts",
+  "title": "hooks into the one of two suites --tests names, and refuses to choose without it"
+ },
+ "command init --base-url": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/existing/init-connections.test.ts",
+  "title": "writes the address of the application, which it refuses to do without"
+ },
+ "command init --database-url": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/existing/init-connections.test.ts",
+  "title": "writes in init.ts the address $option gives, and that connection alone"
+ },
+ "command init --broker-url": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/existing/init-connections.test.ts",
+  "title": "writes in init.ts the address $option gives, and that connection alone"
+ },
+ "command init --mock-url": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/existing/init-connections.test.ts",
+  "title": "writes in init.ts the address $option gives, and that connection alone"
+ },
+ "command init --cache-url": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/existing/init-connections.test.ts",
+  "title": "writes in init.ts the address $option gives, and that connection alone"
+ },
+ "command run": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "raises the environment, plays the scenarios, tears the environment down, then says the verdict"
+ },
+ "command run --all-scenarios": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "exits with 0 when only a scenario not yet marked fails"
+ },
+ "command run --serve": {
+  "test": "packages/cucumber/test/cli-scenarios/run-options.integration.test.ts",
+  "title": "leaves the report served on the port --port gives, out of a terminal too"
+ },
+ "command run --no-serve": {
+  "test": "packages/cucumber/test/cli-scenarios/run-options.integration.test.ts",
+  "title": "writes the report and returns, where run alone would serve it"
+ },
+ "command run --open": {
+  "test": "packages/cucumber/test/cli-scenarios/run-end.integration.test.ts",
+  "title": "opens the written page under --open --no-serve"
+ },
+ "command run --reuse-env": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "keeps it with --reuse-env, plays the next run on it, and env down tears it down"
+ },
+ "command run --fresh": {
+  "test": "packages/cucumber/test/cli-scenarios/run-options.integration.test.ts",
+  "title": "stops the environment kept by the last run and starts another, though the kept one still fits"
+ },
+ "command run --observe": {
+  "test": "packages/cucumber/test/cli-scenarios/run-options.integration.test.ts",
+  "title": "keeps what each step touched, which a run without it leaves out"
+ },
+ "command run --root": {
+  "test": "packages/cucumber/test/cli-scenarios/run-options.integration.test.ts",
+  "title": "plays the suite under --root, and writes under --reports"
+ },
+ "command run --reports": {
+  "test": "packages/cucumber/test/cli-scenarios/run-options.integration.test.ts",
+  "title": "plays the suite under --root, and writes under --reports"
+ },
+ "command run --http-routes": {
+  "test": "packages/cucumber/test/cli-scenarios/run-options.integration.test.ts",
+  "title": "are those --http-routes names, but the ones --http-exclude leaves out"
+ },
+ "command run --http-exclude": {
+  "test": "packages/cucumber/test/cli-scenarios/run-options.integration.test.ts",
+  "title": "are those --http-routes names, but the ones --http-exclude leaves out"
+ },
+ "command run --stack": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "names the stack it plays and hands its variables to the environment"
+ },
+ "command run --tags": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "raises nothing and exits with 4 when no scenario carries the tags"
+ },
+ "command run --profile": {
+  "test": "packages/cucumber/test/workspace/history/project-command-history.integration.test.ts",
+  "title": "is a part under a run of the library given a profile that plays less than the project plays by default"
+ },
+ "command run --port": {
+  "test": "packages/cucumber/test/cli-scenarios/run-options.integration.test.ts",
+  "title": "leaves the report served on the port --port gives, out of a terminal too"
+ },
+ "command check": {
+  "test": "packages/cucumber/test/entry-points/cli/main.test.ts",
+  "title": "fails on an HTTP action that declares no access, naming its file and line"
+ },
+ "command check --strict": {
+  "test": "packages/cucumber/test/entry-points/cli/main.test.ts",
+  "title": "warns of a value it cannot follow, and fails on it only when strict"
+ },
+ "command check --root": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "is the one under --root, none being where the command is played"
+ },
+ "command check --features": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "is narrowed to the scenarios under --features and the definitions under --steps"
+ },
+ "command check --steps": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "is judged on the definitions under --steps alone"
+ },
+ "command check --reports": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "brings what its last run showed, read under --reports"
+ },
+ "command report": {
+  "test": "packages/cucumber/test/entry-points/cli/main.test.ts",
+  "title": "serves the project home on the single server, gives its address, and writes nothing"
+ },
+ "command report --analyse": {
+  "test": "packages/cucumber/test/entry-points/cli/main.test.ts",
+  "title": "opens the analysis directly with --analyse, skipping the home"
+ },
+ "command report --execution": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "opens on the last run with --execution, on the home without it"
+ },
+ "command report --open": {
+  "test": "packages/cucumber/test/entry-points/cli/main.test.ts",
+  "title": "opens the written static page with --open"
+ },
+ "command report --root": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "holds the scenarios under --features and what the definitions under --steps say of them"
+ },
+ "command report --features": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "holds the scenarios under --features and what the definitions under --steps say of them"
+ },
+ "command report --steps": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "holds the scenarios under --features and what the definitions under --steps say of them"
+ },
+ "command report --reports": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "holds the run found under --reports"
+ },
+ "command report --http-routes": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "counts the routes --http-routes names, but those --http-exclude leaves out"
+ },
+ "command report --http-exclude": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "counts the routes --http-routes names, but those --http-exclude leaves out"
+ },
+ "command report --from-run": {
+  "test": "packages/cucumber/test/entry-points/cli/main-failures.test.ts",
+  "title": "refuses a run file named by --from-run that is not there, and %s writes nothing"
+ },
+ "command report --out": {
+  "test": "packages/cucumber/test/entry-points/cli/main.test.ts",
+  "title": "writes a static page where asked, without serving"
+ },
+ "command report --port": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "listens on the port --port gives"
+ },
+ "command generate use-case": {
+  "test": "packages/cucumber/test/cli-scenarios/use-case.integration.test.ts",
+  "title": "declares the use case its options describe, named after its description"
+ },
+ "command generate use-case --dry-run": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "names what it would write with --dry-run, and writes nothing"
+ },
+ "command generate use-case --root": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "writes in the suite --root gives"
+ },
+ "command generate use-case --infra": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "refuses to guess what the suite tests, and starts init.ts on the kind --infra gives"
+ },
+ "command generate use-case --base-url": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "starts init.ts on the address --base-url gives"
+ },
+ "command generate use-case --description": {
+  "test": "packages/cucumber/test/cli-scenarios/use-case.integration.test.ts",
+  "title": "declares the use case its options describe, named after its description"
+ },
+ "command generate use-case --name": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "bears the name --name gives, and the access --access gives"
+ },
+ "command generate use-case --domain": {
+  "test": "packages/cucumber/test/cli-scenarios/use-case.integration.test.ts",
+  "title": "declares the use case its options describe, named after its description"
+ },
+ "command generate use-case --route": {
+  "test": "packages/cucumber/test/cli-scenarios/use-case.integration.test.ts",
+  "title": "declares the use case its options describe, named after its description"
+ },
+ "command generate use-case --message": {
+  "test": "packages/cucumber/test/cli-scenarios/use-case.integration.test.ts",
+  "title": "answers to usecase as well"
+ },
+ "command generate use-case --new-message": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "declares the event of --new-message in the file of its producer, and is received on it"
+ },
+ "command generate use-case --page": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "opens the page --page names"
+ },
+ "command generate use-case --access": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "bears the name --name gives, and the access --access gives"
+ },
+ "command generate actor": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-actor.test.ts",
+  "title": "writes the class of an actor of a nature and lists it in init.ts"
+ },
+ "command generate actor --dry-run": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "names what it would write with --dry-run, and writes nothing"
+ },
+ "command generate actor --root": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "writes in the suite --root gives"
+ },
+ "command generate actor --infra": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "refuses to guess what the suite tests, and starts init.ts on the kind --infra gives"
+ },
+ "command generate actor --base-url": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "starts init.ts on the address --base-url gives"
+ },
+ "command generate actor --kind": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-actor.test.ts",
+  "title": "writes the class of an actor of a nature and lists it in init.ts"
+ },
+ "command generate system": {
+  "test": "packages/cucumber/test/cli-scenarios/generate.integration.test.ts",
+  "title": "declares a system without behaviour in one create call"
+ },
+ "command generate system --dry-run": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "names what it would write with --dry-run, and writes nothing"
+ },
+ "command generate system --with-behaviour": {
+  "test": "packages/cucumber/test/cli-scenarios/generate.integration.test.ts",
+  "title": "declares a class only when the system needs behaviour of its own, a mailbox too"
+ },
+ "command generate system --root": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "writes in the suite --root gives"
+ },
+ "command generate system --infra": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "refuses to guess what the suite tests, and starts init.ts on the kind --infra gives"
+ },
+ "command generate system --base-url": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "starts init.ts on the address --base-url gives"
+ },
+ "command generate system --family": {
+  "test": "packages/cucumber/test/cli-scenarios/generate.integration.test.ts",
+  "title": "declares a class only when the system needs behaviour of its own, a mailbox too"
+ },
+ "command generate system --domain": {
+  "test": "packages/cucumber/test/cli-scenarios/generate.integration.test.ts",
+  "title": "declares a class only when the system needs behaviour of its own, a mailbox too"
+ },
+ "command generate system --mount-path": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-system-mount-path.test.ts",
+  "title": "writes the system, then the path that tells it apart at the address of the mocks into semantic-cucumber.json"
+ },
+ "command generate table": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/command.test.ts",
+  "title": "creates a database view in its domain, then adds the next table to it, init.ts left as it was"
+ },
+ "command generate table --dry-run": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "names what it would write with --dry-run, and writes nothing"
+ },
+ "command generate table --root": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "writes in the suite --root gives"
+ },
+ "command generate table --infra": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "refuses to guess what the suite tests, and starts init.ts on the kind --infra gives"
+ },
+ "command generate table --base-url": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "starts init.ts on the address --base-url gives"
+ },
+ "command generate table --db": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/command.test.ts",
+  "title": "creates a database view in its domain, then adds the next table to it, init.ts left as it was"
+ },
+ "command generate table --domain": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/command.test.ts",
+  "title": "creates a database view in its domain, then adds the next table to it, init.ts left as it was"
+ },
+ "command generate table --store": {
+  "test": "packages/cucumber/test/cli-scenarios/generate.integration.test.ts",
+  "title": "declares a document database with collections, and adds the next table to it"
+ },
+ "command generate page": {
+  "test": "packages/cucumber/test/cli-scenarios/generate.integration.test.ts",
+  "title": "writes the page on its route, shown in the element its scope names"
+ },
+ "command generate page --dry-run": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "names what it would write with --dry-run, and writes nothing"
+ },
+ "command generate page --whole-screen": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/command.test.ts",
+  "title": "declares a page shown on the whole screen"
+ },
+ "command generate page --root": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "writes in the suite --root gives"
+ },
+ "command generate page --infra": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "refuses to guess what the suite tests, and starts init.ts on the kind --infra gives"
+ },
+ "command generate page --base-url": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "starts init.ts on the address --base-url gives"
+ },
+ "command generate page --route": {
+  "test": "packages/cucumber/test/cli-scenarios/generate.integration.test.ts",
+  "title": "writes the page on its route, shown in the element its scope names"
+ },
+ "command generate page --scope": {
+  "test": "packages/cucumber/test/cli-scenarios/generate.integration.test.ts",
+  "title": "writes the page on its route, shown in the element its scope names"
+ },
+ "command generate page --access": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-every-form.test.ts",
+  "title": "writes a page seen as %s"
+ },
+ "command generate page --role": {
+  "test": "packages/cucumber/test/entry-points/cli/generate/generate-refusal-page.test.ts",
+  "title": "writes the page with its role and no access, and lists it in init.ts"
+ },
+ "command projects": {
+  "test": "packages/cucumber/test/entry-points/cli/main.test.ts",
+  "title": "lists the projects when the bare command is played outside any project"
+ },
+ "command history backfill": {
+  "test": "packages/cucumber/test/entry-points/cli/commands/history-command.test.ts",
+  "title": "rebuilds the past of the branch, one line per commit, then says how many points it added"
+ },
+ "command history backfill --root": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "backfill measures the suite under --root, none being where the command is played"
+ },
+ "command history backfill --features": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "backfill counts the scenarios under --features and the use cases under --steps"
+ },
+ "command history backfill --steps": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "backfill counts the scenarios under --features and the use cases under --steps"
+ },
+ "command history backfill --reports": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "%s tells the report server the reports are under --reports"
+ },
+ "command history backfill --http-routes": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "backfill counts the routes --http-routes names"
+ },
+ "command history backfill --http-exclude": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "backfill leaves the routes of --http-exclude out of its count"
+ },
+ "command history backfill --since": {
+  "test": "packages/cucumber/test/entry-points/cli/commands/history-command.test.ts",
+  "title": "rebuilds the past of the branch, one line per commit, then says how many points it added"
+ },
+ "command history publish": {
+  "test": "packages/cucumber/test/entry-points/cli/configuration-keys.test.ts",
+  "title": "are the repository history publish sends the results to, and the name they are shared under"
+ },
+ "command history publish --pages": {
+  "test": "packages/cucumber/test/entry-points/cli/commands/history-command.test.ts",
+  "title": "sends the choice of the pages given, and none otherwise"
+ },
+ "command history publish --no-pages": {
+  "test": "packages/cucumber/test/entry-points/cli/commands/history-command.test.ts",
+  "title": "sends the choice of the pages given, and none otherwise"
+ },
+ "command history publish --same-project": {
+  "test": "packages/cucumber/test/entry-points/cli/commands/history-command.test.ts",
+  "title": "publishes with the address a person says is that of the same project"
+ },
+ "command history publish --root": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "publish sends the results of the suite under --root"
+ },
+ "command history publish --reports": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "%s tells the report server the reports are under --reports"
+ },
+ "command history collect": {
+  "test": "packages/cucumber/test/entry-points/cli/commands/collect-command.test.ts",
+  "title": "publishes the stores the earlier jobs left as artifacts in the job's folder"
+ },
+ "command history collect --into": {
+  "test": "packages/cucumber/test/entry-points/cli/commands/collect-command.test.ts",
+  "title": "publishes the stores the earlier jobs left as artifacts in the job's folder"
+ },
+ "command config": {
+  "test": "packages/cucumber/test/cli-scenarios/commands.integration.test.ts",
+  "title": "writes a setting into the user's own settings file, shows it, then removes it"
+ },
+ "command config --unset": {
+  "test": "packages/cucumber/test/cli-scenarios/commands.integration.test.ts",
+  "title": "writes a setting into the user's own settings file, shows it, then removes it"
+ },
+ "command holes": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "is the one on the port --port gives, for holes, which reads the holes of the application there"
+ },
+ "command holes --json": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "is the one on the port --port gives, for holes, which reads the holes of the application there"
+ },
+ "command holes --port": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "is the one on the port --port gives, for holes, which reads the holes of the application there"
+ },
+ "command server": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "is the one on the port --port gives, for server"
+ },
+ "command server --foreground": {
+  "test": "packages/cucumber/test/entry-points/cli/commands/server-command.test.ts",
+  "title": "ends a foreground server with 0 once the server has stopped, not before"
+ },
+ "command server --port": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "is the one on the port --port gives, for server"
+ },
+ "command env": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "keeps it with --reuse-env, plays the next run on it, and env down tears it down"
+ },
+ "command env --foreground": {
+  "test": "packages/cucumber/test/entry-points/cli/commands/env-command.test.ts",
+  "title": "watches the kept environment in this process with watch --foreground, until the watch is over"
+ },
+ "command migrate-expressions": {
+  "test": "packages/cucumber/test/cli-scenarios/migrate-expressions.integration.test.ts",
+  "title": "rewrites the anchored expressions with --yes, and leaves the one an expression would change"
+ },
+ "command migrate-expressions --dry-run": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "migrate-expressions --dry-run succeeds without writing, where the command alone fails for not having written"
+ },
+ "command migrate-expressions --yes": {
+  "test": "packages/cucumber/test/cli-scenarios/migrate-expressions.integration.test.ts",
+  "title": "rewrites the anchored expressions with --yes, and leaves the one an expression would change"
+ },
+ "command migrate-expressions --root": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "migrate-expressions rewrites the steps under --root alone"
+ },
+ "command analyse": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "is the one under --root, none being where the command is played"
+ },
+ "command analyse --strict": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "fails on a warning the command alone passes over"
+ },
+ "command analyse --root": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "is the one under --root, none being where the command is played"
+ },
+ "command analyse --features": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "is narrowed to the scenarios under --features and the definitions under --steps"
+ },
+ "command analyse --steps": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "is judged on the definitions under --steps alone"
+ },
+ "command analyse --reports": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "brings what its last run showed, read under --reports"
+ },
+ "command serve": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "serves the page it names, from the folder --root gives"
+ },
+ "command serve --open": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "opens the page in the browser with --open alone"
+ },
+ "command serve --root": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "serves the page it names, from the folder --root gives"
+ },
+ "command model": {
+  "test": "packages/cucumber/test/entry-points/cli/main.test.ts",
+  "title": "writes the facts of its run, which link reads as its model"
+ },
+ "command model --root": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "are those of the scenarios under --features and of the definitions under --steps"
+ },
+ "command model --features": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "are those of the scenarios under --features and of the definitions under --steps"
+ },
+ "command model --steps": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "are those of the scenarios under --features and of the definitions under --steps"
+ },
+ "command model --reports": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "hold the run found under --reports"
+ },
+ "command model --http-routes": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "hold the routes --http-routes names, and the ones --http-exclude leaves out of the coverage"
+ },
+ "command model --http-exclude": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "hold the routes --http-routes names, and the ones --http-exclude leaves out of the coverage"
+ },
+ "command model --from-run": {
+  "test": "packages/cucumber/test/entry-points/cli/main.test.ts",
+  "title": "writes the facts of its run, which link reads as its model"
+ },
+ "command model --out": {
+  "test": "packages/cucumber/test/entry-points/cli/main.test.ts",
+  "title": "writes the facts of its run, which link reads as its model"
+ },
+ "command link": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "prints the event that goes from a service to another as JSON, and as a line to read with --pretty"
+ },
+ "command link --pretty": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "prints the event that goes from a service to another as JSON, and as a line to read with --pretty"
+ },
+ "command matrix": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "are a row each with a mark by actor in matrix, and a list of branches by actor in branches"
+ },
+ "command matrix --root": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "are those the suite under --root plays, none being where the command is played"
+ },
+ "command matrix --features": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "are those the scenarios under --features play"
+ },
+ "command matrix --steps": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "are those the definitions under --steps play"
+ },
+ "command branches": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "are a row each with a mark by actor in matrix, and a list of branches by actor in branches"
+ },
+ "command branches --root": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "are those the suite under --root plays, none being where the command is played"
+ },
+ "command branches --features": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "are those the scenarios under --features play"
+ },
+ "command branches --steps": {
+  "test": "packages/cucumber/test/entry-points/cli/where-a-command-reads.test.ts",
+  "title": "are those the definitions under --steps play"
+ },
+ "command types": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "writes the types of the suite --root gives"
+ },
+ "command types --root": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "writes the types of the suite --root gives"
+ },
+ "command attach": {
+  "test": "packages/cucumber/test/entry-points/cli/main.test.ts",
+  "title": "lists the modified files"
+ },
+ "command attach --dry-run": {
+  "test": "packages/cucumber/test/entry-points/cli/main.test.ts",
+  "title": "writes nothing with --dry-run"
+ },
+ "command attach --root": {
+  "test": "packages/cucumber/test/entry-points/cli/main.test.ts",
+  "title": "lists the modified files"
+ },
+ "command detach": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "detach restores the steps under --root alone"
+ },
+ "command detach --dry-run": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "detach --dry-run names the file it would restore, and leaves it attached"
+ },
+ "command detach --root": {
+  "test": "packages/cucumber/test/entry-points/cli/what-a-command-shows.test.ts",
+  "title": "detach restores the steps under --root alone"
+ },
+ "exit code succeeded": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "raises the environment, plays the scenarios, tears the environment down, then says the verdict"
+ },
+ "exit code projectAtFault": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "tears the environment down and exits with 1 when a scenario fails"
+ },
+ "exit code refused": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "refuses $refused, exits with 2 and raises nothing"
+ },
+ "exit code unavailable": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "tears down what up left, names its command and plays nothing when up fails"
+ },
+ "exit code nothingToTest": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "raises nothing and exits with 4 when no scenario carries the tags"
+ },
+ "exit code internalError": {
+  "test": "packages/cucumber/test/cli-scenarios/commands.integration.test.ts",
+  "title": "exits with 70 and shows the stack when the library throws unexpectedly"
+ },
+ "exit code interrupted": {
+  "test": "packages/cucumber/test/cli-scenarios/run-lifecycle.integration.test.ts",
+  "title": "tears its environment down and exits with 130 on %s"
+ },
+ "configuration semantic-cucumber.json.project": {
+  "test": "packages/cucumber/test/entry-points/cli/main-failures.test.ts",
+  "title": "refuses with %s, as a declaration no run can use, the name of a project without its id"
+ },
+ "configuration semantic-cucumber.json.project.id": {
+  "test": "packages/cucumber/test/workspace/history/run-history.test.ts",
+  "title": "is kept under the id the project declares, described by the name it chose"
+ },
+ "configuration semantic-cucumber.json.project.name": {
+  "test": "packages/cucumber/test/entry-points/server/project-hub.test.ts",
+  "title": "keeps the address, the history and the last run of a project renamed, and shows its new name"
+ },
+ "system/adapters Adapters.ReplayCapture": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a capture gives keyframes, never a video."
+ },
+ "system/adapters Adapters.DomKeyframe": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a keyframe is taken before a gesture, or on an outcome."
+ },
+ "system/adapters Adapters.ReplayGesture": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a gesture lands somewhere, nowhere being an empty target."
+ },
+ "system/adapters Adapters.ReplayVerb": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "the replay plays the gestures of the library."
+ },
+ "system/adapters Adapters.ReplayTarget": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "the replay finds an element by the number of its node."
+ },
+ "system/adapters Adapters.ReplayBox": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a box has a place and a size."
+ },
+ "system/adapters Adapters.ReplayHighlight": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a highlight tells the element retained from the ones only read."
+ },
+ "system/adapters Adapters.ReplayInteractive": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "an element of a screen says where it stands in the page."
+ },
+ "system/adapters Adapters.ReplayOverlay": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "an open dialog is named."
+ },
+ "system/adapters Adapters.ReplayScreenFacts": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "an inventory kept whole says nothing of a cut."
+ },
+ "system/adapters Adapters.OutcomeHighlight": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "what an assertion read is the projection it consulted."
+ },
+ "system/adapters Adapters.ReplayAssets": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "the assets that could not be collected are told, never hidden."
+ },
+ "system/adapters Adapters.ContentFilter": {
+  "test": "packages/system/test/types/browser-and-replay.types.ts",
+  "title": "a locator names what the user sees, or a CSS selector."
+ },
+ "cucumber/front Actors": {
+  "test": "packages/cucumber/test/types/front-actors.types.ts",
+  "title": "initSemantics({ actors: { shopper: Shopper, visitor: Actors.Anonymous } })"
+ },
+ "cucumber/front Actors.Anonymous": {
+  "test": "packages/cucumber/test/runtime/actors/front-actors.test.ts",
+  "title": "hold an anonymous one without credentials, which no class extends"
+ },
+ "cucumber/front Actors.Human": {
+  "test": "packages/cucumber/test/runtime/actors/front-actors.test.ts",
+  "title": "are declared like any other, a class of the project and the anonymous one as is"
+ },
+ "cucumber/front Actors.create": {
+  "test": "packages/cucumber/test/runtime/actors/front-actors.test.ts",
+  "title": "are created by the same call as those of a back, in the scenario being played"
+ },
+ "cucumber/front HumanActor": {
+  "test": "packages/cucumber/test/types/front-actors.types.ts",
+  "title": "Same<InstanceType<typeof Actors.Human>, HumanActor>"
+ }
+}

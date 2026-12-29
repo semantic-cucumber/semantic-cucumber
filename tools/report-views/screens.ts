@@ -37,10 +37,10 @@ import { readableLabel } from '../../packages/cucumber/src/report/ui/text/labels
 import { runKeyOf } from '../../packages/cucumber/src/vocabulary/scenario-identity';
 
 const translate = createTranslator(CATALOGS.en, 'en');
-const say = translatorOf(translate as never, 'en');
+export const say = translatorOf(translate as never, 'en');
 
 const NOTHING_CHOSEN = { actors: [], byEvent: false, api: '', domain: '', sendsMail: false, emitsEvent: false, text: '' };
-const INCOMPLETE_KINDS = ['', 'unassertedEffect', 'uncalledMock', 'missedOutage', 'unmockedQuery', 'undefinedStep', 'classicGiven', 'classicThen', 'noUseCase', 'severalActs'];
+const INCOMPLETE_KINDS = ['', 'unassertedEffect', 'uncalledMock', 'missedOutage', 'unmockedQuery', 'earlyEmptiness', 'undefinedStep', 'classicGiven', 'classicThen', 'noUseCase', 'severalActs'];
 
 /** A screen that throws is itself a fact of the report: said in the capture, it shows the day it starts or stops. */
 function drawn(prepare: () => unknown): unknown {
@@ -120,7 +120,7 @@ function eventScreens(model: ReportModel): Record<string, unknown> {
 
 function systemScreens(model: ReportModel): Record<string, unknown> {
   const input = systemsInputOf(model);
-  const source = systemSourceOf(model.scenariosWithOneAct as never, model.execution, model.systems);
+  const source = systemSourceOf(model.scenariosWithOneAct as never, model.execution, model.systems, declaredSystemsOf(model));
   const context = { apiSystems: (model.apis ?? []).map((api) => api.system), declaresEvents: (model.events ?? []).length > 0, scenarios: source.scenarios };
   return {
     list: drawn(() => systemsScreenOf(input.entries, { text: '', family: '' }, FAILURE_OWED_FAMILIES, familySaidOf)),
@@ -188,4 +188,11 @@ export function reportScreensOf(frozen: ReportModel, runAt: Date): Record<string
     holes: drawn(() => holesScreenOf(useCaseHolesOf(model.scenariosWithOneAct, model.execution), { changeSaid: changeSaidOf, familyOf: (name: string) => familyOfSystemName(name, declaredSystemsOf(model)) } as never)),
     ...frontScreens(model),
   };
+}
+
+/** A screen as its page receives it; one that could not be drawn fails the reading that asks for it. */
+export function drawnScreenOf<Screen>(model: ReportModel, name: string): Screen | undefined {
+  const screen = reportScreensOf(model, new Date(0))[name];
+  if (screen !== null && typeof screen === 'object' && 'thrown' in screen) throw new Error(`The screen ${name} could not be drawn: ${String(screen.thrown)}`);
+  return screen as Screen | undefined;
 }

@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
 import { addTableToView, isListed, registerInInit, specifierFrom } from '../../../src/authoring/source/registration';
 
 const INIT = '/project/semantics/init.ts';
@@ -54,6 +57,31 @@ describe('listing a generated declaration in init.ts', () => {
 
   it('imports relatively, without extension, as the corpora write it', () => {
     expect(specifierFrom(INIT, '/project/semantics/domains/ordering/views/orders.db.ts')).toBe('./domains/ordering/views/orders.db');
+  });
+});
+
+describe('the extension an import of the project needs', () => {
+  const projects: string[] = [];
+  afterAll(() => projects.forEach((root) => fs.rmSync(root, { recursive: true, force: true })));
+
+  function specifierIn(files: Readonly<Record<string, string>>): string {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'import-extension-'));
+    projects.push(root);
+    for (const [name, content] of Object.entries(files)) fs.writeFileSync(path.join(root, name), content);
+    return specifierFrom(path.join(root, 'semantics/init.ts'), path.join(root, 'semantics/actors/customer.actor.ts'));
+  }
+  const moduleManifest = '{ "type": "module" }';
+  const nodeNext = '{ "compilerOptions": { "module": "NodeNext" } }';
+
+  // Node resolves no extension in an ES module, and `tsc` refuses the import with TS2307.
+  it('writes `.js` in an ES module project that resolves as Node does, comments and inherited options included', () => {
+    expect(specifierIn({ 'package.json': moduleManifest, 'tsconfig.json': nodeNext })).toBe('./actors/customer.actor.js');
+    expect(specifierIn({ 'package.json': moduleManifest, 'tsconfig.base.json': '{ /* shared */ "compilerOptions": { "moduleResolution": "node16", "module": "node16" } }', 'tsconfig.json': '{ "extends": "./tsconfig.base.json" }' })).toBe('./actors/customer.actor.js');
+  });
+
+  it('writes none in a CommonJS project, nor in one a bundler resolves', () => {
+    expect(specifierIn({ 'package.json': '{}', 'tsconfig.json': nodeNext })).toBe('./actors/customer.actor');
+    expect(specifierIn({ 'package.json': moduleManifest, 'tsconfig.json': '{ "compilerOptions": { "module": "ESNext", "moduleResolution": "bundler" } }' })).toBe('./actors/customer.actor');
   });
 });
 

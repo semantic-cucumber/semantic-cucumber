@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { WiremockDriver } from '@semantic-cucumber/system/internal';
 
 const registered = vi.hoisted(() => ({ beforeAll: [] as unknown[][] }));
 
@@ -20,8 +21,8 @@ vi.mock('@cucumber/cucumber', async (importOriginal) => {
 });
 
 const { Actors, initSemantics } = await import('../src');
-const { back, httpDriver, WiremockDriver } = await import('@semantic-cucumber/system');
-const { forgetDrivers } = await import('@semantic-cucumber/system/internal');
+const { back, front } = await import('@semantic-cucumber/system');
+const { forgetDrivers, httpDriver } = await import('@semantic-cucumber/system/internal');
 
 class Member extends Actors.Human {}
 
@@ -45,7 +46,7 @@ describe('an infra built once its addresses exist', () => {
 
   it('builds it in the first hook the library declares, before the drivers start, with time to pull images', async () => {
     forgetDrivers();
-    const hooks = hooksOf(() => initSemantics({ actors: { member: Member }, infra: async () => back().withApi({ baseUrl: 'http://localhost:9191' }) }));
+    const hooks = hooksOf(() => initSemantics({ actors: { member: Member }, infra: async () => back().withExternalApis({ mockUrl: 'http://localhost:9191' }) }));
 
     expect(hooks).toHaveLength(2);
     expect(hooks[0]![0].timeout).toBeGreaterThan(hooks[1]![0].timeout);
@@ -53,6 +54,12 @@ describe('an infra built once its addresses exist', () => {
     await hooks[0]![1]();
     expect(httpDriver()).toBeInstanceOf(WiremockDriver);
     forgetDrivers();
+  });
+
+  it('refuses the actors of a back once the infra built is a front', async () => {
+    const [build] = hooksOf(() => initSemantics({ actors: { member: Member }, infra: async () => front({ baseUrl: 'http://localhost:4200' }) }));
+
+    await expect(build![1]()).rejects.toThrow('Actor "member" (Member) comes from the actors of a back');
   });
 
   it('names the infra when it cannot be built, rather than failing the first scenario far from the cause', async () => {

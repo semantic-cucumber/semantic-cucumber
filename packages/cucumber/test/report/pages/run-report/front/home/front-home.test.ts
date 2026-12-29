@@ -187,7 +187,14 @@ describe('the actions of a front', () => {
   it('lists on the card of the layout its actions seen only disabled, which no count holds', () => {
     const actions = frontActionsOf({ ...coverage(1), seenOnlyDisabled: [{ route: '*', role: 'button', name: 'Switch the shop' }, { route: '/page-0', role: 'button', name: 'Archive' }] }, nameOf, labelOf)!;
 
-    expect(inEnglish(actions.cards.map((card) => card.seenOnlyDisabled))).toEqual([{ label: '1 action never seen enabled during the tests', actions: ['link « Back »'] }, null]);
+    expect(inEnglish(actions.cards.map((card) => card.seenOnlyDisabled))).toEqual([
+      {
+        label: '1 <strong>undeclared</strong> action, always disabled during the tests (outside the report\'s tracking)',
+        hint: 'These actions are declared in no page. The report therefore cannot tell which action it is from one screen or one run to the next. They do not enter the action coverage of the page, and no lead flags that their activation is never tested. A button that is enabled in no test can thus go unnoticed. Declare them in a page so that they are tracked like the others.',
+        actions: ['link « Back »'],
+      },
+      null,
+    ]);
   });
 
   it('says on how many pages actions stand in web components, and the most one screen showed, which no count holds', () => {

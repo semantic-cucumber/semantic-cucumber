@@ -8,7 +8,7 @@ const TEXT: SlotTypeDefinition = { name: 'text', origin: 'built in', regexps: ['
 
 export interface ActorSlotDependencies {
   readonly types: ActorTypeRegistry;
-  /** The scenario's actors, held by the World and made current for `createActor`. */
+  /** The scenario's actors, held by the World and made current for `Actors.create`. */
   readonly enter: (world: unknown) => ActorRegistry;
 }
 

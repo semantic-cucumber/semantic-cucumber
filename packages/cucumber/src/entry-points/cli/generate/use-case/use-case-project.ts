@@ -26,7 +26,7 @@ export interface KnownEvent {
   /** The event on the wire, `StockShortage`. */
   readonly id: string;
   readonly topic: string;
-  /** The service that publishes it: its file under `semantics/events/`. */
+  /** The service that publishes it: its file under `semantics/messages/`. */
   readonly producer?: string;
   readonly factory?: string;
 }
@@ -166,7 +166,7 @@ function useCasesIn(file: string, source: string): KnownUseCase[] {
 
 function eventsIn(file: string, source: string): KnownEvent[] {
   return readEvents(source, { producer: producerOfPath(file) })
-    .filter((event) => new RegExp(String.raw`\bconst\s+${event.name}\s*=\s*Events\.message\b`).test(source))
+    .filter((event) => new RegExp(String.raw`\bconst\s+${event.name}\s*=\s*Messages\.create\b`).test(source))
     .map((event) => ({
       name: event.name,
       file,

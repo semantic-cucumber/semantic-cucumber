@@ -5,7 +5,7 @@ import { representativesOf, writingFamilyOf, type WritingFamily } from './round-
 
 const SYSTEMS = [
   { variable: 'ordersDb', kind: 'SqlDatabase', parts: ['tables.orders'], file: 'semantics/systems/orders.db.ts', line: 0 },
-  { variable: 'inventory', kind: 'ExternalAPI', operations: ['reserveStock'], file: 'semantics/systems/inventory.ts', line: 0 },
+  { variable: 'inventory', kind: 'ExternalApi', operations: ['reserveStock'], file: 'semantics/systems/inventory.ts', line: 0 },
 ] as unknown as SystemSite[];
 const ACTOR_TYPES = ['customer', 'visitor'];
 const NO_ARGUMENT = { table: false, docString: false };
@@ -16,7 +16,7 @@ describe('the way a definition is written, as the analysis reads it', () => {
     const state = declared({ pattern: '{customer} has an order {orderId:string}', operation: 'State', facets: ['ordersDb', 'inventory.reserveStock'] });
     const fact = declared({ pattern: 'no order is recorded', role: 'outcome', operation: 'Fact', checks: [{ verb: 'unchangedIn', observes: 'ordersDb.tables.orders' }] as StepDeclaration['checks'] });
 
-    expect(writingFamilyOf(state, SYSTEMS, ACTOR_TYPES, NO_ARGUMENT).family).toBe('State · applyIn ExternalAPI operation · applyIn SqlDatabase');
+    expect(writingFamilyOf(state, SYSTEMS, ACTOR_TYPES, NO_ARGUMENT).family).toBe('State · applyIn ExternalApi operation · applyIn SqlDatabase');
     expect(writingFamilyOf(fact, SYSTEMS, ACTOR_TYPES, NO_ARGUMENT).family).toBe('Fact · unchangedIn SqlDatabase');
   });
 

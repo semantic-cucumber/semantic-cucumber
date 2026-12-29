@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { Drivers, within, useDrivers } from '@semantic-cucumber/system';
+import { within } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import { Drivers, useDrivers } from '@semantic-cucumber/system/internal';
 import { forgetDrivers } from '@semantic-cucumber/system/internal';
-import type { BrowserClient } from '@semantic-cucumber/system';
 import { UI, Browser, PageRole } from '../../../src/runtime/front/pages';
 import { attachRouteReading, routePlaceholderOf, type ThenUi } from '../../../src/runtime/front/ui';
 
@@ -12,7 +13,7 @@ function fakeClient(
   cookies: Record<string, string> = {},
 ) {
   let current = url;
-  const client: BrowserClient = {
+  const client: Adapters.BrowserClient = {
     async open() {},
     async navigate(to) {
       current = to;
@@ -20,7 +21,7 @@ function fakeClient(
     async currentUrl() {
       return current;
     },
-    async readStorage() {
+    async readLocalStorage() {
       return storage;
     },
     async readCookies() {
@@ -73,12 +74,22 @@ describe('Browser.route (observable provided by the library)', () => {
   });
 });
 
-describe('Browser.storage (observable provided by the library)', () => {
+describe('Browser.sessionStorage (observable provided by the library)', () => {
+  it('reads the sessionStorage and returns one { key, value } row per entry', async () => {
+    useDrivers({ browser: Drivers.browser({ ...fakeClient().client, readSessionStorage: async () => ({ 'checkout.step': 'address' }) }) });
+
+    const rows = await Browser.sessionStorage.since(await Browser.sessionStorage.mark());
+
+    expect(rows).toEqual([{ key: 'checkout.step', value: 'address' }]);
+  });
+});
+
+describe('Browser.localStorage (observable provided by the library)', () => {
   it('reads the localStorage and returns one { key, value } row per entry', async () => {
     const spy = fakeClient('http://localhost:4201/', { 'pref.theme': 'dark', 'pref.density': 'compact' });
     useDrivers({ browser: Drivers.browser(spy.client) });
 
-    const rows = await Browser.storage.since(await Browser.storage.mark());
+    const rows = await Browser.localStorage.since(await Browser.localStorage.mark());
 
     expect(rows).toEqual([
       { key: 'pref.theme', value: 'dark' },
@@ -88,13 +99,13 @@ describe('Browser.storage (observable provided by the library)', () => {
 
   it('names its observable dom:storage, to be filed in the ui family of the report', () => {
     useDrivers({ browser: Drivers.browser(fakeClient().client) });
-    expect(Browser.storage.name).toBe('dom:storage');
+    expect(Browser.localStorage.name).toBe('dom:storage');
   });
 
   it('returns an empty collection when nothing is persisted', async () => {
     useDrivers({ browser: Drivers.browser(fakeClient().client) });
 
-    const rows = await Browser.storage.since(await Browser.storage.mark());
+    const rows = await Browser.localStorage.since(await Browser.localStorage.mark());
 
     expect(rows).toEqual([]);
   });
@@ -147,7 +158,7 @@ describe('Then.UI.RouteIs (facade over Browser.route)', () => {
     useDrivers({ browser: Drivers.browser(fakeClient().client) });
     const { Then, calls } = captor();
 
-    Then.UI.RouteIs('the {member} is redirected to {string}');
+    Then.UI.RouteIs<object>('the {member} is redirected to {string}');
     const matcher = calls[0]!.find((arg) => typeof arg === 'function') as (rows: unknown, named: Record<string, unknown>) => void;
 
     expect(() => matcher([{ route: '/warehouse/wh-1' }], { member: {}, string: '/warehouse/wh-1' })).not.toThrow();

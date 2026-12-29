@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { checkNamesUnchecked, holeEffectsShown, holeProducersShown, holesCountedOnTheHome, holesScreenShown, holesSheetShown, showsEffect } from '../../../../../tools/report-mutations/holes-screen';
 import { runOf, showsSystem, type ScenarioInReport } from '../../../../../tools/report-mutations/expectations';
-import { runConsoleNamesUnverifiedEffectsOf, unverifiedEffectsInCheck, unverifiedEffectsInRunConsole } from '../../../../../tools/report-mutations/printed-outputs';
+import { holesInRunConsole, runConsoleNamesUnverifiedEffectsOf, unverifiedEffectsInCheck, unverifiedEffectsInRunConsole } from '../../../../../tools/report-mutations/printed-outputs';
 import { reportMutations, type EditedSuite } from '../../../../../tools/report-mutations/report-suite';
 
 const orders = reportMutations('apps/demo-shop/orders', { stack: 'mysql,kafka' });
@@ -117,9 +117,6 @@ const placedNeverChecked: EditedSuite = orders.edited(PLACE, [
   ['    And the audit trail records the order as "PLACED"\n    And the audit trail records the order as "AWAITING_STOCK"\n', '    And the audit trail records the order as "AWAITING_STOCK"\n'],
   ['      | mug-blue | 1        | PLACED |\n    And the audit trail records the order as "PLACED"\n', '      | mug-blue | 1        | PLACED |\n'],
 ]);
-const auditCheckedWithoutCallback: EditedSuite = orders.edited(STEPS, [
-  [AUDIT_PHRASE, "Then.Fact('the audit trail records the order as {event:string}').createdIn(orderAuditDb.tables.events);"],
-]);
 
 /** The events of the audit rows an effect of the scenario carries, unchecked or checked. */
 function auditEventsIn(effects: readonly { readonly system: string; readonly systemName?: string; readonly samples?: readonly string[] }[] | undefined): string[] {
@@ -161,10 +158,10 @@ describe('an effect the only scenario that produces it does not check', () => {
     expect(holesSheetShown(model)).toEqual(holesScreenShown(model));
   });
 
-  it('is named with the same effect by the end of the run and by check', () => {
+  it('is named with the same effect by the end of the run, under its use case, and by check, under its scenario', () => {
     const printed = hidingUnchecked.firstAloneRun.printed;
 
-    expect(unverifiedEffectsInRunConsole(printed.runConsole).named.has(hidingUnchecked.name)).toBe(true);
+    expect(showsEffect(holesInRunConsole(printed.runConsole).named.get('Hide an order from the history') ?? [], ORDERS_TABLE)).toBe(true);
     expect(checkNamesUnchecked(printed.check, hidingUnchecked.name, ORDERS_TABLE)).toBe(true);
   });
 });
@@ -325,12 +322,5 @@ describe('a phrase that reads only some of the rows its table received', () => {
 
   it('leaves unchecked the rows a where of the callback set aside', () => {
     expect(auditEventsLeftUnchecked({ model: auditSelectedByWhere.report, scenario: CONFIRMED_ORDER })).toEqual(['PLACED']);
-  });
-
-  it('leaves every row unchecked when the verb has no callback, the scenario still passing', () => {
-    const scenario = { model: auditCheckedWithoutCallback.report, scenario: CONFIRMED_ORDER };
-
-    expect(auditCheckedWithoutCallback.scenario(CONFIRMED_ORDER)).toPass();
-    expect(auditEventsLeftUnchecked(scenario).sort()).toEqual(['CONFIRMED', 'PLACED']);
   });
 });

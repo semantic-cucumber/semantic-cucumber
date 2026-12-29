@@ -3,9 +3,12 @@ import { HTTP_ACCESSES, PAGE_ACCESSES } from '../../../vocabulary/outcome-kind';
 import type { CliCommand, CommandHelp, HelpOption } from '../dispatch/cli-command';
 import { DRY_RUN, ROOT_OF_PROJECT } from '../help/shared-options';
 import { runGenerate } from './command';
+import { gitRunner } from '../../../workspace/history/git-run';
+import { knownBefore } from './known-project';
+import { userProjects } from '../../../workspace/registry/user-registry';
 import { INIT_SPECIFICATION } from './existing/existing-init';
 import { GENERATE_SPECIFICATIONS } from './generate-options';
-import { terminalPrompter } from './questions';
+import { interactivePrompter, type terminalPrompter } from './questions';
 import { runInit } from './start';
 
 type PrompterFactory = typeof terminalPrompter;
@@ -16,6 +19,7 @@ const INIT_HELP: CommandHelp = {
   usage: 'cli.help.init.usage',
   description: 'cli.help.init.description',
   sections: [
+    { title: 'cli.help.section.identity', options: [{ synopsis: '--name <name>', role: 'cli.help.init.name' }] },
     {
       title: 'cli.help.section.existing',
       options: [
@@ -48,8 +52,8 @@ const GENERATE_HELP: CommandHelp = {
         { synopsis: '--name <name>', role: 'cli.help.generate.name' },
         DOMAIN,
         { synopsis: '--route "<METHOD> <path>"', role: 'cli.help.generate.route' },
-        { synopsis: '--event <event>', role: 'cli.help.generate.event' },
-        { synopsis: '--new-event <producer>:<topic>:<Event>', role: 'cli.help.generate.newEvent' },
+        { synopsis: '--message <message>', role: 'cli.help.generate.event' },
+        { synopsis: '--new-message <producer>:<topic>:<Message>', role: 'cli.help.generate.newEvent' },
         { synopsis: '--page <Page>', role: 'cli.help.generate.page' },
         { synopsis: `--access <${HTTP_ACCESSES.join('|')}>`, role: 'cli.help.generate.access' },
       ],
@@ -61,7 +65,7 @@ const GENERATE_HELP: CommandHelp = {
     {
       title: 'cli.help.section.system',
       options: [
-        { synopsis: '--family <ExternalAPI|Mailbox>', role: 'cli.help.generate.family' },
+        { synopsis: '--family <ExternalApi|Mailbox>', role: 'cli.help.generate.family' },
         { synopsis: '--with-behaviour', role: 'cli.help.generate.withBehaviour' },
         { synopsis: '--domain <d>', role: 'cli.help.generate.systemDomain' },
         { synopsis: '--mount-path <path>', role: 'cli.help.generate.mountPath' },
@@ -94,7 +98,7 @@ export const INIT_COMMAND: CliCommand<undefined> = {
   forms: [{ name: 'init', specification: INIT_SPECIFICATION }],
   help: INIT_HELP,
   parse: () => undefined,
-  execute: (_options, { rest, console, translate }) => runInit(rest, console, generationDependencies(translate)),
+  execute: (_options, { rest, console, translate }) => runInit(rest, console, { ...generationDependencies(translate), knownBefore: (project) => knownBefore(project, userProjects(), gitRunner(project.path)) }),
 };
 
 export const GENERATE_COMMAND: CliCommand<undefined> = {
@@ -104,11 +108,6 @@ export const GENERATE_COMMAND: CliCommand<undefined> = {
   parse: () => undefined,
   execute: (_options, { rest, console, translate }) => runGenerate(rest, console, generationDependencies(translate)),
 };
-
-// A question only where someone can answer it: in a script or CI, a missing value is refused.
-export function interactivePrompter(): PrompterFactory | undefined {
-  return process.stdin.isTTY === true && process.stdout.isTTY === true ? terminalPrompter : undefined;
-}
 
 function generationDependencies(translate: Translate<MessageKey>): { readonly translate: Translate<MessageKey>; readonly cwd: string; readonly prompter?: PrompterFactory } {
   const prompter = interactivePrompter();

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { Given, immediately, Then, When, within } from '@semantic-cucumber/cucumber';
+import { Given, immediately, Then, ValueIs, When, within } from '@semantic-cucumber/cucumber';
 import { verifyToken } from '../../../../shared/src/tokens.ts';
 import { AUTH_SECRET } from '../semantics/auth-secret';
 import { customerIdOf } from '../semantics/actors/customer.actor';
@@ -90,7 +90,7 @@ Then.Result('(the ){actor} is given an address in {city:string}').of(readDefault
 Then.Fact('an account is created for {email:string} named {name:string}')
   .createdIn(
     customersDb.tables.customers,
-    (created, { email, name }) => created.should.contain({ email, name, status: 'ACTIVE' }),
+    (created, { email, name }) => created.should.contain({ id: ValueIs.present(), email, name, password_hash: ValueIs.present(), status: 'ACTIVE' }),
   );
 
 Then.Fact('no account is created').not.createdIn(customersDb.tables.customers, immediately());

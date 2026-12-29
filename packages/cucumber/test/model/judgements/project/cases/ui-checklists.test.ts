@@ -31,7 +31,7 @@ describe('the cases of a use case of the screen', () => {
       triggered: ['Cancel an order'],
       dependencies: [orders],
       gherkin: [
-        { text: 'the order is cancelled elsewhere', role: 'action', semantic: true, operation: 'EventReceived' },
+        { text: 'the order is cancelled elsewhere', role: 'action', semantic: true, operation: 'MessageReceived' },
         { text: 'the order shows cancelled', role: 'outcome', semantic: true, systems: [{ key: 'orders' }] },
       ] as never,
     });

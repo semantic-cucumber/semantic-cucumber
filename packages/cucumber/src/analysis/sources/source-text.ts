@@ -1,3 +1,5 @@
+import { closingBracket, endOfString, endOfComment } from '../../support/text/source-tokens';
+export { blankTokens, blankCommentTokens, endOfRegularExpression } from '../../support/text/source-tokens';
 /**
  * Preserves lengths and line breaks, otherwise a commented-out declaration would count as live. Only whole-line and
  * block comments: a trailing `//` is left alone because an unescaped slash may belong to a regular expression.
@@ -19,6 +21,26 @@ const COMMENT_OR_WHAT_HIDES_ONE = /\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*|'(?:\\[\s\S
  */
 export function blankEveryComment(content: string): string {
   return content.replace(COMMENT_OR_WHAT_HIDES_ONE, (read) => (read.startsWith('/') ? read.replace(/[^\r\n]/g, ' ') : read));
+}
+
+/** Comments and the inside of strings: what is left reads as code, lengths and lines kept. */
+export function blankCommentsAndStrings(content: string): string {
+  return content.replace(COMMENT_OR_WHAT_HIDES_ONE, (read) => {
+    if (read.startsWith('\\')) return read;
+    return read.startsWith('`') ? blankTextOfTemplate(read) : blank(read);
+  });
+}
+
+/** What a template interpolates is code like any other. */
+function blankTextOfTemplate(template: string): string {
+  return template
+    .split(/(\$\{(?:[^{}]|\{[^{}]*\})*\})/)
+    .map((part, index) => (index % 2 === 1 ? part : blank(part)))
+    .join('');
+}
+
+function blank(text: string): string {
+  return text.replace(/[^\r\n]/g, ' ');
 }
 
 /**
@@ -87,94 +109,6 @@ function afterBlanks(text: string, from: number): number {
   }
 }
 
-const CLOSING_OF: Readonly<Record<string, string>> = { '(': ')', '{': '}' };
-
-// Only the bracket opened is counted: the others sit in what a token passes over, or pair up within it.
-function closingBracket(text: string, opening: number): number | undefined {
-  const open = text[opening] ?? '';
-  const close = CLOSING_OF[open];
-  if (close === undefined) return undefined;
-  let depth = 0;
-  for (let index = opening; index < text.length; index += 1) {
-    const char = text[index];
-    const passed = endOfTokenAt(text, index);
-    if (passed !== undefined) index = passed;
-    else if (char === open) depth += 1;
-    else if (char === close) {
-      depth -= 1;
-      if (depth === 0) return index;
-    }
-  }
-  return undefined;
-}
-
-function endOfTokenAt(text: string, index: number): number | undefined {
-  const char = text[index];
-  if (char === "'" || char === '"') return endOfString(text, index);
-  if (char === '`') return endOfTemplate(text, index);
-  if (char === '/') return endOfComment(text, index) ?? endOfRegularExpression(text, index);
-  return undefined;
-}
-
-// A hole may hold a template of its own: `a ${f(`b)`)} c`.
-function endOfTemplate(text: string, opening: number): number {
-  for (let index = opening + 1; index < text.length; index += 1) {
-    const char = text[index];
-    if (char === '\\') index += 1;
-    else if (char === '`') return index;
-    else if (char === '$' && text[index + 1] === '{') index = closingBracket(text, index + 1) ?? text.length;
-  }
-  return text.length;
-}
-
-// What may come right before an expression: there, a slash opens a regular expression; anywhere else it divides.
-const BEFORE_AN_EXPRESSION = '(,=:[!&|?{};';
-// A property named like a keyword (`x.in`) is a value: the keyword counts only where no `.` or `#` reaches it.
-const KEYWORDS_BEFORE_AN_EXPRESSION = /(?:^|[^\w$.#])(?:return|typeof|case|do|else|in|of|new|delete|void|throw|instanceof|yield|await)$/;
-
-/**
- * Where the regular expression literal opened by the slash at `opening` closes; undefined when that slash divides.
- * Its quotes are text: read as strings, `/^the "([^"]*)"$/` would end the call at its first quote.
- */
-export function endOfRegularExpression(text: string, opening: number): number | undefined {
-  if (text[opening] !== '/' || '/*'.includes(text[opening + 1] ?? '') || !opensAnExpression(text, opening)) return undefined;
-  let inClass = false;
-  for (let index = opening + 1; index < text.length; index += 1) {
-    const character = text[index];
-    if (character === '\\') index += 1;
-    else if (character === '\n') return undefined;
-    else if (inClass) inClass = character !== ']';
-    else if (character === '[') inClass = true;
-    else if (character === '/') return index;
-  }
-  return undefined;
-}
-
-/** Where a comment opened at `opening` ends: a line comment at the end of its line, a block comment past its close. */
-function endOfComment(text: string, opening: number): number | undefined {
-  if (text[opening + 1] === '/') {
-    const lineEnd = text.indexOf('\n', opening);
-    return lineEnd === -1 ? text.length : lineEnd - 1;
-  }
-  if (text[opening + 1] === '*') {
-    const close = text.indexOf('*/', opening + 2);
-    return close === -1 ? text.length : close + 1;
-  }
-  return undefined;
-}
-
-/** Whether an expression may start at `index`: after an operator or a keyword, not after a value. */
-function opensAnExpression(text: string, index: number): boolean {
-  let before = index - 1;
-  while (before >= 0 && /\s/.test(text[before]!)) before -= 1;
-  if (before < 0) return true;
-  const character = text[before]!;
-  // `x! / 2` divides a value asserted non-null; `!/re/.test(s)` negates a test.
-  if (character === '!') return !/[\w$)\]]/.test(text[before - 1] ?? '');
-  if (character === '>') return text[before - 1] === '=';
-  return BEFORE_AN_EXPRESSION.includes(character) || KEYWORDS_BEFORE_AN_EXPRESSION.test(text.slice(Math.max(0, before - 11), before + 1));
-}
-
 /** The 1-based line of an offset in a text. */
 export function lineAt(content: string, offset: number): number {
   let line = 1;
@@ -206,12 +140,4 @@ export function objectEntries(body: string): Map<string, string> {
   }
   take(body.length);
   return entries;
-}
-
-function endOfString(text: string, opening: number): number {
-  for (let index = opening + 1; index < text.length; index += 1) {
-    if (text[index] === '\\') index += 1;
-    else if (text[index] === text[opening]) return index;
-  }
-  return text.length;
 }

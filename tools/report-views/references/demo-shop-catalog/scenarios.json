@@ -30,7 +30,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/categories/mugs/products\",\"responseStatus\":\"200\",\"responseBodyText\":\"[\\n  {\\n    \\\"sku\\\": \\\"mug-blue\\\",\\n    \\\"name\\\": \\\"mug blue\\\",\\n    \\\"category\\\": \\\"mugs\\\",\\n    \\\"price\\\": 1290,\\n    \\\"status\\\": \\\"ON_SALE\\\"\\n  }\\n]\"}"
+       ],
+       "system": "GET /categories/mugs/products"
+      }
+     ]
     },
     "inputs": [
      {
@@ -87,6 +98,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/categories/mugs/products\",\"responseStatus\":\"200\",\"responseBodyText\":\"[\\n  {\\n    \\\"sku\\\": \\\"mug-blue\\\",\\n    \\\"name\\\": \\\"mug blue\\\",\\n    \\\"category\\\": \\\"mugs\\\",\\n    \\\"price\\\": 1290,\\n    \\\"status\\\": \\\"ON_SALE\\\"\\n  }\\n]\"}"
+      ],
+      "system": "GET /categories/mugs/products"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -379,7 +401,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/products/mug-blue\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-blue\\\",\\n  \\\"name\\\": \\\"mug blue\\\",\\n  \\\"category\\\": \\\"mugs\\\",\\n  \\\"price\\\": 1290,\\n  \\\"status\\\": \\\"ON_SALE\\\"\\n}\"}"
+       ],
+       "system": "GET /products/mug-blue"
+      }
+     ]
     },
     "inputs": [
      {
@@ -436,6 +469,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/products/mug-blue\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-blue\\\",\\n  \\\"name\\\": \\\"mug blue\\\",\\n  \\\"category\\\": \\\"mugs\\\",\\n  \\\"price\\\": 1290,\\n  \\\"status\\\": \\\"ON_SALE\\\"\\n}\"}"
+      ],
+      "system": "GET /products/mug-blue"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -728,7 +772,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/products/mug-old\",\"responseStatus\":\"404\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No product mug-old on sale.\\\"\\n}\"}"
+       ],
+       "system": "GET /products/mug-old"
+      }
+     ]
     },
     "inputs": [
      {
@@ -785,6 +840,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/products/mug-old\",\"responseStatus\":\"404\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No product mug-old on sale.\\\"\\n}\"}"
+      ],
+      "system": "GET /products/mug-old"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -1047,7 +1113,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/products/lamp-desk\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"lamp-desk\\\",\\n  \\\"name\\\": \\\"lamp desk\\\",\\n  \\\"category\\\": \\\"lamps\\\",\\n  \\\"price\\\": 3900,\\n  \\\"status\\\": \\\"ON_SALE\\\",\\n  \\\"image\\\": \\\"/lamp-1.webp\\\",\\n  \\\"images\\\": [\\n    \\\"/lamp-1.webp\\\",\\n    \\\"/lamp-2.webp\\\"\\n  ],\\n  \\\"description\\\": \\\"A warm light\\\"\\n}\"}"
+       ],
+       "system": "GET /products/lamp-desk"
+      }
+     ]
     },
     "inputs": [
      {
@@ -1105,6 +1182,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/products/lamp-desk\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"lamp-desk\\\",\\n  \\\"name\\\": \\\"lamp desk\\\",\\n  \\\"category\\\": \\\"lamps\\\",\\n  \\\"price\\\": 3900,\\n  \\\"status\\\": \\\"ON_SALE\\\",\\n  \\\"image\\\": \\\"/lamp-1.webp\\\",\\n  \\\"images\\\": [\\n    \\\"/lamp-1.webp\\\",\\n    \\\"/lamp-2.webp\\\"\\n  ],\\n  \\\"description\\\": \\\"A warm light\\\"\\n}\"}"
+      ],
+      "system": "GET /products/lamp-desk"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -1458,7 +1546,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/products\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-green\\\",\\\"name\\\":\\\"Green mug\\\",\\\"category\\\":\\\"mugs\\\",\\\"price\\\":990}\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-green\\\",\\n  \\\"name\\\": \\\"Green mug\\\",\\n  \\\"category\\\": \\\"mugs\\\",\\n  \\\"price\\\": 990,\\n  \\\"status\\\": \\\"DRAFT\\\"\\n}\"}"
+       ],
+       "system": "POST /products"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -1513,6 +1612,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/products\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-green\\\",\\\"name\\\":\\\"Green mug\\\",\\\"category\\\":\\\"mugs\\\",\\\"price\\\":990}\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-green\\\",\\n  \\\"name\\\": \\\"Green mug\\\",\\n  \\\"category\\\": \\\"mugs\\\",\\n  \\\"price\\\": 990,\\n  \\\"status\\\": \\\"DRAFT\\\"\\n}\"}"
+      ],
+      "system": "POST /products"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -1735,7 +1845,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/products\",\"responseStatus\":\"409\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"name\\\":\\\"Another mug\\\",\\\"category\\\":\\\"mugs\\\",\\\"price\\\":990}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"A product mug-blue already exists.\\\"\\n}\"}"
+       ],
+       "system": "POST /products"
+      }
+     ]
     },
     "inputs": [
      {
@@ -1778,7 +1899,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:catalog"
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog"
      }
     ],
     "returns": [],
@@ -1799,6 +1922,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/products\",\"responseStatus\":\"409\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"name\\\":\\\"Another mug\\\",\\\"category\\\":\\\"mugs\\\",\\\"price\\\":990}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"A product mug-blue already exists.\\\"\\n}\"}"
+      ],
+      "system": "POST /products"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -1849,6 +1983,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
       "kind": "absence",
       "label": "no product is changed",
       "system": "db:catalog"
@@ -2047,7 +2185,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/products/mug-green/publish\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-green\\\",\\n  \\\"name\\\": \\\"mug green\\\",\\n  \\\"category\\\": \\\"mugs\\\",\\n  \\\"price\\\": 990,\\n  \\\"status\\\": \\\"ON_SALE\\\"\\n}\"}"
+       ],
+       "system": "POST /products/mug-green/publish"
+      }
+     ]
     },
     "inputs": [
      {
@@ -2129,6 +2278,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/products/mug-green/publish\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-green\\\",\\n  \\\"name\\\": \\\"mug green\\\",\\n  \\\"category\\\": \\\"mugs\\\",\\n  \\\"price\\\": 990,\\n  \\\"status\\\": \\\"ON_SALE\\\"\\n}\"}"
+      ],
+      "system": "POST /products/mug-green/publish"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -2409,7 +2569,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"PUT\",\"url\":\"/products/mug-blue/price\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"price\\\":1490}\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-blue\\\",\\n  \\\"name\\\": \\\"mug blue\\\",\\n  \\\"category\\\": \\\"mugs\\\",\\n  \\\"price\\\": 1490,\\n  \\\"status\\\": \\\"ON_SALE\\\"\\n}\"}"
+       ],
+       "system": "PUT /products/mug-blue/price"
+      }
+     ]
     },
     "inputs": [
      {
@@ -2549,6 +2720,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"PUT\",\"url\":\"/products/mug-blue/price\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"price\\\":1490}\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-blue\\\",\\n  \\\"name\\\": \\\"mug blue\\\",\\n  \\\"category\\\": \\\"mugs\\\",\\n  \\\"price\\\": 1490,\\n  \\\"status\\\": \\\"ON_SALE\\\"\\n}\"}"
+      ],
+      "system": "PUT /products/mug-blue/price"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -2604,7 +2786,7 @@
       },
       "kind": "tile",
       "label": {
-       "systemLabel": "Event"
+       "systemLabel": "Message bus"
       },
       "payloads": [
        {
@@ -2923,7 +3105,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"PUT\",\"url\":\"/products/mug-blue/price\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"price\\\":0}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"price must be a positive number of cents.\\\"\\n}\"}"
+       ],
+       "system": "PUT /products/mug-blue/price"
+      }
+     ]
     },
     "inputs": [
      {
@@ -2966,7 +3159,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:catalog"
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog"
      }
     ],
     "returns": [],
@@ -2987,6 +3182,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"PUT\",\"url\":\"/products/mug-blue/price\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"price\\\":0}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"price must be a positive number of cents.\\\"\\n}\"}"
+      ],
+      "system": "PUT /products/mug-blue/price"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -3037,6 +3243,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
       "kind": "absence",
       "label": "no product is changed",
       "system": "db:catalog"
@@ -3235,7 +3445,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"PUT\",\"url\":\"/products/mug-blue/price\",\"responseStatus\":\"403\",\"bodyText\":\"{\\\"price\\\":100}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Only a merchandiser changes the catalogue.\\\"\\n}\"}"
+       ],
+       "system": "PUT /products/mug-blue/price"
+      }
+     ]
     },
     "inputs": [
      {
@@ -3278,7 +3499,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:catalog"
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog"
      }
     ],
     "returns": [],
@@ -3299,6 +3522,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"PUT\",\"url\":\"/products/mug-blue/price\",\"responseStatus\":\"403\",\"bodyText\":\"{\\\"price\\\":100}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Only a merchandiser changes the catalogue.\\\"\\n}\"}"
+      ],
+      "system": "PUT /products/mug-blue/price"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -3349,6 +3583,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
       "kind": "absence",
       "label": "no product is changed",
       "system": "db:catalog"
@@ -3573,7 +3811,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/products/mug-blue/withdraw\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-blue\\\",\\n  \\\"name\\\": \\\"mug blue\\\",\\n  \\\"category\\\": \\\"mugs\\\",\\n  \\\"price\\\": 1290,\\n  \\\"status\\\": \\\"WITHDRAWN\\\"\\n}\"}"
+       ],
+       "system": "POST /products/mug-blue/withdraw"
+      }
+     ]
     },
     "inputs": [
      {
@@ -3684,6 +3933,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/products/mug-blue/withdraw\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"sku\\\": \\\"mug-blue\\\",\\n  \\\"name\\\": \\\"mug blue\\\",\\n  \\\"category\\\": \\\"mugs\\\",\\n  \\\"price\\\": 1290,\\n  \\\"status\\\": \\\"WITHDRAWN\\\"\\n}\"}"
+      ],
+      "system": "POST /products/mug-blue/withdraw"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -3739,7 +3999,7 @@
       },
       "kind": "tile",
       "label": {
-       "systemLabel": "Event"
+       "systemLabel": "Message bus"
       },
       "payloads": [
        {
@@ -4032,7 +4292,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/products/mug-blue/reviews\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"rating\\\":4,\\\"comment\\\":\\\"Sturdy\\\"}\",\"responseBodyText\":\"{\\n  \\\"author\\\": \\\"Alice\\\",\\n  \\\"rating\\\": 4,\\n  \\\"comment\\\": \\\"Sturdy\\\",\\n  \\\"postedAt\\\": \\\"2026-12-19\\\"\\n}\"}"
+       ],
+       "system": "POST /products/mug-blue/reviews"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4108,7 +4379,7 @@
          "kind": "entries"
         },
         "samples": [
-         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"customer\":\"alice@demo-shop.test\",\"author\":\"Alice\",\"rating\":4,\"comment\":\"Sturdy\",\"postedAt\":\"2026-11-25\"}"
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"customer\":\"alice@demo-shop.test\",\"author\":\"Alice\",\"rating\":4,\"comment\":\"Sturdy\",\"postedAt\":\"2026-12-19\"}"
         ],
         "system": "db:catalog.reviews.created",
         "systemKey": "db:catalog.reviews.created"
@@ -4141,6 +4412,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/products/mug-blue/reviews\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"rating\\\":4,\\\"comment\\\":\\\"Sturdy\\\"}\",\"responseBodyText\":\"{\\n  \\\"author\\\": \\\"Alice\\\",\\n  \\\"rating\\\": 4,\\n  \\\"comment\\\": \\\"Sturdy\\\",\\n  \\\"postedAt\\\": \\\"2026-12-19\\\"\\n}\"}"
+      ],
+      "system": "POST /products/mug-blue/reviews"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4232,7 +4514,7 @@
          "kind": "entries"
         },
         "samples": [
-         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"customer\":\"alice@demo-shop.test\",\"author\":\"Alice\",\"rating\":4,\"comment\":\"Sturdy\",\"postedAt\":\"2026-11-25\"}"
+         "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"customer\":\"alice@demo-shop.test\",\"author\":\"Alice\",\"rating\":4,\"comment\":\"Sturdy\",\"postedAt\":\"2026-12-19\"}"
         ],
         "system": "db:catalog.reviews.created",
         "systemKey": "db:catalog.reviews.created"
@@ -4445,7 +4727,7 @@
           "kind": "entries"
          },
          "samples": [
-          "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"customer\":\"alice@demo-shop.test\",\"author\":\"Alice\",\"rating\":4,\"comment\":\"Sturdy\",\"postedAt\":\"2026-11-25\"}"
+          "{\"_id\":\"<object id>\",\"sku\":\"mug-blue\",\"customer\":\"alice@demo-shop.test\",\"author\":\"Alice\",\"rating\":4,\"comment\":\"Sturdy\",\"postedAt\":\"2026-12-19\"}"
          ],
          "system": "db:catalog.reviews.created",
          "systemKey": "db:catalog.reviews.created"
@@ -4501,7 +4783,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/products/mug-blue/reviews\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"ratings\\\": {\\n    \\\"1\\\": 0,\\n    \\\"2\\\": 0,\\n    \\\"3\\\": 0,\\n    \\\"4\\\": 1,\\n    \\\"5\\\": 1\\n  },\\n  \\\"reviews\\\": [\\n    {\\n      \\\"author\\\": \\\"Carol\\\",\\n      \\\"rating\\\": 4,\\n      \\\"comment\\\": \\\"Good handle\\\",\\n      \\\"postedAt\\\": \\\"2026-10-03\\\"\\n    },\\n    {\\n      \\\"author\\\": \\\"Bob\\\",\\n      \\\"rating\\\": 5,\\n      \\\"comment\\\": \\\"Lovely\\\",\\n      \\\"postedAt\\\": \\\"2026-10-01\\\"\\n    }\\n  ]\\n}\"}"
+       ],
+       "system": "GET /products/mug-blue/reviews"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4569,6 +4862,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/products/mug-blue/reviews\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"ratings\\\": {\\n    \\\"1\\\": 0,\\n    \\\"2\\\": 0,\\n    \\\"3\\\": 0,\\n    \\\"4\\\": 1,\\n    \\\"5\\\": 1\\n  },\\n  \\\"reviews\\\": [\\n    {\\n      \\\"author\\\": \\\"Carol\\\",\\n      \\\"rating\\\": 4,\\n      \\\"comment\\\": \\\"Good handle\\\",\\n      \\\"postedAt\\\": \\\"2026-10-03\\\"\\n    },\\n    {\\n      \\\"author\\\": \\\"Bob\\\",\\n      \\\"rating\\\": 5,\\n      \\\"comment\\\": \\\"Lovely\\\",\\n      \\\"postedAt\\\": \\\"2026-10-01\\\"\\n    }\\n  ]\\n}\"}"
+      ],
+      "system": "GET /products/mug-blue/reviews"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4872,7 +5176,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/products/mug-old/reviews\",\"responseStatus\":\"404\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No product mug-old on sale.\\\"\\n}\"}"
+       ],
+       "system": "GET /products/mug-old/reviews"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4928,6 +5243,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/products/mug-old/reviews\",\"responseStatus\":\"404\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No product mug-old on sale.\\\"\\n}\"}"
+      ],
+      "system": "GET /products/mug-old/reviews"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5159,7 +5485,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/products/mug-blue/reviews\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"rating\\\":4,\\\"comment\\\":\\\"Sturdy\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Signing in is required.\\\"\\n}\"}"
+       ],
+       "system": "POST /products/mug-blue/reviews"
+      }
+     ]
     },
     "inputs": [
      {
@@ -5202,7 +5539,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:catalog"
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog"
      }
     ],
     "returns": [],
@@ -5223,6 +5562,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/products/mug-blue/reviews\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"rating\\\":4,\\\"comment\\\":\\\"Sturdy\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Signing in is required.\\\"\\n}\"}"
+      ],
+      "system": "POST /products/mug-blue/reviews"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5273,6 +5623,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
       "kind": "absence",
       "label": "no review is recorded",
       "system": "db:catalog"
@@ -5461,7 +5815,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/products/mug-blue/reviews\",\"responseStatus\":\"403\",\"bodyText\":\"{\\\"rating\\\":5,\\\"comment\\\":\\\"Best seller\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Only a customer reviews a product.\\\"\\n}\"}"
+       ],
+       "system": "POST /products/mug-blue/reviews"
+      }
+     ]
     },
     "inputs": [
      {
@@ -5504,7 +5869,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:catalog"
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog"
      }
     ],
     "returns": [],
@@ -5525,6 +5892,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/products/mug-blue/reviews\",\"responseStatus\":\"403\",\"bodyText\":\"{\\\"rating\\\":5,\\\"comment\\\":\\\"Best seller\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Only a customer reviews a product.\\\"\\n}\"}"
+      ],
+      "system": "POST /products/mug-blue/reviews"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5575,6 +5953,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
       "kind": "absence",
       "label": "no review is recorded",
       "system": "db:catalog"
@@ -5773,7 +6155,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/products/mug-blue/reviews\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"rating\\\":6,\\\"comment\\\":\\\"Wow\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"rating must be from one to five stars.\\\"\\n}\"}"
+       ],
+       "system": "POST /products/mug-blue/reviews"
+      }
+     ]
     },
     "inputs": [
      {
@@ -5816,7 +6209,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:catalog"
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog"
      }
     ],
     "returns": [],
@@ -5837,6 +6232,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/products/mug-blue/reviews\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"rating\\\":6,\\\"comment\\\":\\\"Wow\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"rating must be from one to five stars.\\\"\\n}\"}"
+      ],
+      "system": "POST /products/mug-blue/reviews"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5887,6 +6293,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
       "kind": "absence",
       "label": "no review is recorded",
       "system": "db:catalog"
@@ -6085,7 +6495,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/products/mug-blue/reviews\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"rating\\\":4,\\\"comment\\\":\\\"Sturdy\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"customers does not know this customer.\\\"\\n}\"}"
+       ],
+       "system": "POST /products/mug-blue/reviews"
+      }
+     ]
     },
     "inputs": [
      {
@@ -6155,7 +6576,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:catalog"
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog"
      }
     ],
     "returns": [],
@@ -6176,6 +6599,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/products/mug-blue/reviews\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"rating\\\":4,\\\"comment\\\":\\\"Sturdy\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"customers does not know this customer.\\\"\\n}\"}"
+      ],
+      "system": "POST /products/mug-blue/reviews"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -6252,6 +6686,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
       "kind": "absence",
       "label": "no review is recorded",
       "system": "db:catalog"
@@ -6500,7 +6938,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/products/mug-blue/reviews\",\"responseStatus\":\"503\",\"bodyText\":\"{\\\"rating\\\":4,\\\"comment\\\":\\\"Sturdy\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"customers could not give the name: HTTP 503\\\"\\n}\"}"
+       ],
+       "system": "POST /products/mug-blue/reviews"
+      }
+     ]
     },
     "inputs": [
      {
@@ -6572,7 +7021,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:catalog"
+      "sub": null,
+      "system": "db:catalog",
+      "title": "catalog"
      }
     ],
     "returns": [],
@@ -6593,6 +7044,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/products/mug-blue/reviews\",\"responseStatus\":\"503\",\"bodyText\":\"{\\\"rating\\\":4,\\\"comment\\\":\\\"Sturdy\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"customers could not give the name: HTTP 503\\\"\\n}\"}"
+      ],
+      "system": "POST /products/mug-blue/reviews"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -6669,6 +7131,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "catalog"
+      },
       "kind": "absence",
       "label": "no review is recorded",
       "system": "db:catalog"

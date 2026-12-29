@@ -1,7 +1,7 @@
-import { Given, immediately, Then, throughout, When, within, type IncomingEvent } from '@semantic-cucumber/cucumber';
+import { Given, immediately, Then, throughout, When, within, type MessageDelivery } from '@semantic-cucumber/cucumber';
 import { handOver, reportDelivery, trackParcel } from '../semantics/domains/shipping/use-cases';
-import { orderConfirmed } from '../semantics/events/inventory';
-import { orderCancelled } from '../semantics/events/orders';
+import { orderConfirmed } from '../semantics/messages/inventory';
+import { orderCancelled } from '../semantics/messages/orders';
 import { shipmentsDb, type ShipmentRow } from '../semantics/domains/shipping/views/shipments.db';
 import { shippingEvents } from '../semantics/domains/shipping/views/shipping-events';
 import { customerEmail } from '../semantics/actors/customer.actor';
@@ -11,7 +11,7 @@ import { customers } from '../semantics/systems/customers';
 type Status = ShipmentRow['status'];
 
 Given.Fact('customers delivers {email:string} in {city:string}').applyIn(customers.readDeliveryAddress, (readDeliveryAddress, { email, city }) =>
-  readDeliveryAddress.whenParams({ email }).succeeds({ line: '1 rue de la Paix', postalCode: '75002', city, preference: 'DEFAULT' }),
+  readDeliveryAddress.whenParams({ email }).succeedsWith(200, { line: '1 rue de la Paix', postalCode: '75002', city, preference: 'DEFAULT' }),
 );
 
 Given.Fact('customers knows no address for {email:string}').applyIn(customers.readDeliveryAddress, (readDeliveryAddress, { email }) =>
@@ -41,26 +41,26 @@ Given.ResourceInScope('the parcel of the order {orderId:resource} of {owner:scop
 );
 
 Given.Fact('the carrier labels the parcel {trackingNumber:string}').applyIn(carrier.createLabel, (createLabel, { trackingNumber }) =>
-  createLabel.succeeds({ trackingNumber }),
+  createLabel.succeedsWith(200, { trackingNumber }),
 );
 
 // The carrier answers it does not know where the parcel goes: a business answer, not the carrier down.
 Given.Fact('the carrier does not deliver to {city:string}').applyIn(carrier.createLabel, (createLabel) => createLabel.unknownResource());
 
 Given.Fact('the carrier accepts to cancel the label {trackingNumber:string}').applyIn(carrier.cancelLabel, (cancelLabel, { trackingNumber }) =>
-  cancelLabel.whenParams({ trackingNumber }).succeeds(),
+  cancelLabel.whenParams({ trackingNumber }).succeedsWith(200),
 );
 
 Given.ActorSignedOut('(the ){actor} presents no token');
 
-When.EventReceived(
+When.MessageReceived(
   'inventory announces that the order {orderId:string} of {customer:string} is confirmed',
-  (incoming: IncomingEvent, { orderId, customer }) => incoming.deliver(orderConfirmed, { orderId, customer, sku: 'mug-blue', quantity: 1 }),
+  (incoming: MessageDelivery, { orderId, customer }) => incoming.deliver(orderConfirmed, { orderId, customer, sku: 'mug-blue', quantity: 1 }),
 );
 
-When.EventReceived(
+When.MessageReceived(
   'orders announces that the order {orderId:string} of {customer:string} is cancelled',
-  (incoming: IncomingEvent, { orderId, customer }) => incoming.deliver(orderCancelled, { orderId, customer }),
+  (incoming: MessageDelivery, { orderId, customer }) => incoming.deliver(orderCancelled, { orderId, customer }),
 );
 
 When.ActorPerforms('(the ){actor} hands the shipment {shipmentId:string} over', ({ actor, shipmentId }) => actor.performs(handOver, { shipmentId }));

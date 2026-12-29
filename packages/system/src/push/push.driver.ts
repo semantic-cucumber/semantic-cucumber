@@ -17,12 +17,18 @@ export class PushDriver {
   // What a connection already ended still delivers or reports belongs to no scenario.
   private connection = 0;
 
-  constructor(private readonly client: PushClient) {}
+  /** @internal */
+  static of(client: PushClient): PushDriver {
+    return new PushDriver(client);
+  }
+
+  private constructor(private readonly client: PushClient) {}
 
   /**
    * Call before the scenario's act: a connection opened after the When would miss what it pushed. Memoized until the
    * scenario ends: two `open` would double every message, and concurrent callers await the same handshake. A refused
    * opening does not fail: a scenario that never reads the channel, a dependency's outage for one, must still pass.
+   * @internal
    */
   watch(): Promise<void> {
     if (this.opening === null) {
@@ -44,12 +50,12 @@ export class PushDriver {
     return this.opening;
   }
 
-  /** Why the scenario's connection was refused, for the end of the run to say; undefined when it opened. */
+  /** @internal Why the scenario's connection was refused, for the end of the run to say; undefined when it opened. */
   refusal(): string | undefined {
     return this.refused?.cause;
   }
 
-  /** Closes the scenario's connection, once its measures are read: the next `watch` opens a new one, empty. */
+  /** @internal Closes the scenario's connection, once its measures are read: the next `watch` opens a new one, empty. */
   async endScenario(): Promise<void> {
     if (this.opening === null) return;
     const opening = this.opening;
@@ -65,6 +71,7 @@ export class PushDriver {
   /**
    * Between campaigns, not between scenarios: a When is scoped by mark, and emptying mid-observation makes the delta
    * fail rather than lie (see `JournalObservable.since`).
+   * @internal
    */
   reset(): void {
     this.received.length = 0;
@@ -100,6 +107,7 @@ export class PushDriver {
     announceSentToService({ kind: 'push', subject, body });
   }
 
+  /** @internal */
   close(): Promise<void> {
     this.closing = true;
     return this.client.close();

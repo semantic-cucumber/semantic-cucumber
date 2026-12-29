@@ -1,3 +1,5 @@
+import { INFRA_KINDS } from '../../../authoring/planning/request';
+import { MISPLACED_ACT_CAUSES } from '../../../analysis/checks/misplaced-acts';
 import type { MessageKey, Translate } from '../../../i18n';
 import type { CheckResult, UseCaseTagProblem } from '../../../model/check';
 import type { TriggerProblem } from '../../../model/triggers/trigger-problems';
@@ -158,6 +160,31 @@ function refusalsByRoute({ refusalsByRoute: refusals }: CheckResult, translate: 
   return listedProblem(translate, { heading: 'check.refusalsByRoute', remedy: 'check.refusalsByRoute.remedy', summary: 'check.problem.refusalsByRoute' }, refusals.map(actionLine));
 }
 
+function misplaced({ misplacedActs }: CheckResult, translate: Translate<MessageKey>): Problem[] {
+  return MISPLACED_ACT_CAUSES.flatMap((cause) =>
+    listedProblem(
+      translate,
+      { heading: `check.misplacedAct.${cause}`, remedy: `check.misplacedAct.${cause}.remedy`, summary: `check.problem.misplacedAct.${cause}` },
+      misplacedActs.filter((act) => act.cause === cause).map(({ file, line, expression, action }) => `    ${file}:${line}   ${expression}   ${action}`),
+    ),
+  );
+}
+
+function misplacedActors({ misplacedActorsImports }: CheckResult, translate: Translate<MessageKey>): Problem[] {
+  return INFRA_KINDS.flatMap((shape) =>
+    listedProblem(
+      translate,
+      { heading: `check.misplacedActorsImport.${shape}`, remedy: `check.misplacedActorsImport.${shape}.remedy`, summary: 'check.problem.misplacedActorsImport' },
+      misplacedActorsImports.filter((found) => found.shape === shape).map(({ file, line, names }) => `    ${file}:${line}   ${names.join(', ')}`),
+    ),
+  );
+}
+
+function publicIdentity({ publicIdentityMembers }: CheckResult, translate: Translate<MessageKey>): Problem[] {
+  const lines = publicIdentityMembers.map(({ file, line, actor, member }) => `    ${file}:${line}   ${actor}.${member}`);
+  return listedProblem(translate, { heading: 'check.publicIdentity', remedy: 'check.publicIdentity.remedy', summary: 'check.problem.publicIdentity' }, lines);
+}
+
 function unreadHelperMocks({ unreadHelperMocks: unread }: CheckResult, translate: Translate<MessageKey>): Problem[] {
   const lines = (unread ?? []).map(({ file, line, helper, parameter, argument }) => `    ${file}:${line}   ${helper}(${parameter})${argument === undefined ? '' : `: ${argument}`}`);
   return listedProblem(translate, { heading: 'check.unreadHelperMocks', remedy: 'check.unreadHelperMocks.remedy', summary: 'check.problem.unreadHelperMocks' }, lines);
@@ -274,6 +301,9 @@ const PROBLEM_RULES: readonly ProblemRule[] = [
   uiStarts,
   uiWider,
   refusalsByRoute,
+  misplaced,
+  misplacedActors,
+  publicIdentity,
   unreadLocators,
   unreadHelperMocks,
   unresolvedMocks,

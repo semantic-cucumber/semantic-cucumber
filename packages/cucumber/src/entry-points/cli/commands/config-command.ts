@@ -1,3 +1,4 @@
+import { EXIT_CODE, type ExitCode } from '../exit-code';
 import type { OptionSpecification } from '../command-line/command-line';
 import { LOCALE_ENVIRONMENT_VARIABLE, type MessageKey, type Translate } from '../../../i18n';
 import { describeProblem } from '../../../configuration/user/settings-problems';
@@ -20,17 +21,17 @@ export interface ConfigDependencies {
 }
 
 /** `semantic-cucumber config [<key> <value> | <key> --unset]`: the user's settings, and where they come from. */
-export function runConfig(argv: readonly string[], console: ConfigConsole, dependencies: ConfigDependencies): number {
+export function runConfig(argv: readonly string[], console: ConfigConsole, dependencies: ConfigDependencies): ExitCode {
   const [key, value] = argv;
   if (key === undefined) return showSettings(console, dependencies);
   if (value === undefined) {
     console.err(dependencies.translate('config.usage'));
-    return 1;
+    return EXIT_CODE.refused;
   }
   const problem = dependencies.settings.write(key, value === '--unset' ? undefined : value);
   if (problem !== undefined) {
     console.err(describeProblem(problem, dependencies.translate));
-    return 1;
+    return EXIT_CODE.refused;
   }
   console.out(
     value === '--unset'
@@ -40,7 +41,7 @@ export function runConfig(argv: readonly string[], console: ConfigConsole, depen
   return 0;
 }
 
-function showSettings(console: ConfigConsole, { settings, env, translate }: ConfigDependencies): number {
+function showSettings(console: ConfigConsole, { settings, env, translate }: ConfigDependencies): ExitCode {
   const reading = settings.read();
   const lines = SETTING_KEYS.map((key) => `  ${key.padEnd(8)}${describeValue(key, reading.settings, env, translate)}`);
   console.out([translate('config.title'), ...lines, '', translate('config.where', { file: settings.file })].join('\n'));

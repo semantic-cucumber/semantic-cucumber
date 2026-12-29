@@ -6,7 +6,7 @@ const readAProduct = Operation.query({
 });
 
 /** The catalog service as orders sees it: where the price of a product on sale is read. */
-export const catalog = Systems.ExternalAPI.create({
+export const catalog = Systems.ExternalApi.create({
   backend: 'catalog',
   name: 'products',
   operations: {

@@ -1,9 +1,9 @@
+import { RUN_TIMINGS_FILE } from '../../../../configuration/project/reports-layout';
 import path from 'node:path';
 import type { RunEnv } from '../../../../configuration/project/run-config';
 import {
   expectedDurations,
   readRunTimings,
-  RUN_TIMINGS_FILE,
   scenarioWeights,
   withRunRecorded,
   writeRunTimings,
@@ -51,7 +51,15 @@ export class RunPhases {
     this.recorder.end();
     // Only a complete run tells what the next one will take: a partial one plays part of the suite.
     if (this.completed && !this.facts.partial) {
+      this.recordTimings();
+    }
+  }
+
+  private recordTimings(): void {
+    try {
       writeRunTimings(this.timingsFile, withRunRecorded(readRunTimings(this.timingsFile), this.facts.stackName, this.recorder.durations()));
+    } catch {
+      // An estimate for the next run: not worth the result of this one.
     }
   }
 

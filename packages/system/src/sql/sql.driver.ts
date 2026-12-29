@@ -23,7 +23,12 @@ export class SqlDriver {
 
   private readonly types = new Map<string, Promise<ReadonlyMap<string, ColumnType>>>();
 
-  constructor(
+  /** @internal */
+  static of(client: SqlClient, dialect: SqlDialect): SqlDriver {
+    return new SqlDriver(client, dialect);
+  }
+
+  private constructor(
     private readonly client: SqlClient,
     private readonly dialect: SqlDialect,
   ) {}
@@ -130,6 +135,7 @@ export class SqlDriver {
     return new SliceObservable<R>(name, () => this.sql<R>(statement, params), key);
   }
 
+  /** @internal */
   close(): Promise<void> {
     return this.client.close();
   }

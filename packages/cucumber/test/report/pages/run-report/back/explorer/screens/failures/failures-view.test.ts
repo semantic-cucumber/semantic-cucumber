@@ -48,6 +48,33 @@ describe('the failures of a run, in the Explorer', () => {
   });
 
   const DETAILS = 'features/accounts/details.feature:11|Reads the account';
+  const stoppedByAHook = (kind: 'before' | 'after', ...steps: { text: string; status: string; message?: string }[]) =>
+    (inEnglish(failuresScreenOf(model({ [DETAILS]: { status: 'failed', steps, failedHooks: [{ kind, message: 'stopped on purpose' }] } as { status: string } }))) as FailuresScreen).groups[0]!.rows[0]!;
+
+  // Cucumber gives a step without definition its status even when a hook stopped the scenario before it.
+  it.each([
+    ['before', 'undefined'],
+    ['before', 'ambiguous'],
+    ['before', 'pending'],
+  ] as const)('names the hook that failed %s a step Cucumber says %s', (kind, status) => {
+    expect(stoppedByAHook(kind, { text: 'nobody defined this', status })).toMatchObject({ step: kind === 'before' ? 'Before hook' : 'After hook', message: 'stopped on purpose', status: null });
+  });
+
+  it.each(['undefined', 'ambiguous', 'pending'])('names the step Cucumber says %s rather than the hook that failed after it, for want of what it left undone', (status) => {
+    expect(stoppedByAHook('after', { text: 'nobody defined this', status })).toMatchObject({ step: 'nobody defined this', message: null });
+  });
+
+  it('names the hook that failed after a step to do, when the run lets such a step pass', () => {
+    const lenient = model({ [DETAILS]: { status: 'failed', steps: [{ text: 'to do', status: 'pending' }], failedHooks: [{ kind: 'after', message: 'stopped on purpose' }] } as { status: string } });
+    Object.assign(lenient.execution!.summary, { notStrict: true });
+
+    expect((inEnglish(failuresScreenOf(lenient)) as FailuresScreen).groups[0]!.rows[0]).toMatchObject({ step: 'After hook', message: 'stopped on purpose' });
+  });
+
+  it('names the step that failed rather than the hook that failed after it', () => {
+    expect(stoppedByAHook('after', { text: 'Alice reads the account details', status: 'failed', message: 'no account' })).toMatchObject({ step: 'Alice reads the account details', message: 'no account' });
+  });
+
   const VARIANT = `${DETAILS} · via the account page`;
   const withAWay = (base: { status: string; steps?: { text: string; status: string; message?: string }[] }) =>
     ({

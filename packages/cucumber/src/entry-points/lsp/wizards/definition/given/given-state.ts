@@ -7,7 +7,7 @@ import { DATABASE_KINDS, isApiIntent, stateIntentStep, type StateIntentId } from
 import { namedTargetsIn } from './given-clues';
 import type { WizardOption } from '../../../protocol';
 import { NEW_SYSTEM, newSystemNoun, newSystemOption, systemDeclared, type NewSystemKind, type SystemDeclared } from '../systems/system-declaration';
-import { knownParts } from '../definition-systems';
+import { insertableParts, knownParts } from '../definition-systems';
 import { facetOf } from '../../../workspace/touched-systems';
 import { translateOr } from '../../../views/view-texts';
 import { Pending, type AskedStep } from '../../wizard-walk';
@@ -44,13 +44,13 @@ export interface StateSetUp {
 }
 
 const NEW_SYSTEM_KINDS: Readonly<Record<StateIntentId, readonly NewSystemKind[]>> = {
-  entity: ['ExternalAPI', 'SqlDatabase', 'DocumentDatabase'],
-  mock: ['ExternalAPI'],
-  apiError: ['ExternalAPI'],
-  unknown: ['ExternalAPI'],
-  apiDown: ['ExternalAPI'],
+  entity: ['ExternalApi', 'SqlDatabase', 'DocumentDatabase'],
+  mock: ['ExternalApi'],
+  apiError: ['ExternalApi'],
+  unknown: ['ExternalApi'],
+  apiDown: ['ExternalApi'],
   data: ['SqlDatabase', 'DocumentDatabase'],
-  otherState: ['ExternalAPI', 'SqlDatabase', 'DocumentDatabase'],
+  otherState: ['ExternalApi', 'SqlDatabase', 'DocumentDatabase'],
 };
 
 /**
@@ -112,7 +112,7 @@ function facetFor(intent: StateIntentId, index: number, project: EditorProject, 
     ...(declared === undefined ? {} : { declared }),
   });
   if (intent === 'data' || (intent === 'entity' && kind !== undefined && DATABASE_KINDS.has(kind))) return placedIn({ kind: 'insert', part }, true);
-  if (intent === 'otherState' || (intent === 'entity' && kind !== 'ExternalAPI')) return placedIn({ kind: 'written' }, true);
+  if (intent === 'otherState' || (intent === 'entity' && kind !== 'ExternalApi')) return placedIn({ kind: 'written' }, true);
   if (intent === 'entity') return placedIn(answered(ask(answerStep(index, system, translate)), index, ask, translate));
   return placedIn(intent === 'apiError' ? { kind: 'failsWith', status: Number(ask(statusStep(index, translate))) } : API_PREPARATIONS[intent]);
 }
@@ -203,19 +203,19 @@ function namedFirst(systems: readonly SystemSite[], named: ReadonlySet<string>):
 function targetSections(intent: StateIntentId, project: EditorProject, systems: readonly SystemSite[], named: ReadonlySet<string>, translate: Translator): { label?: string; options: WizardOption[] }[] {
   const calls = () =>
     systems
-      .filter((system) => system.kind === 'ExternalAPI')
+      .filter((system) => system.kind === 'ExternalApi')
       .map((system) => ({ system, operations: [...new Set([...(system.operations ?? []), ...knownParts(project, system)])] }))
       .filter(({ operations }) => operations.length > 0)
       .map(({ system, operations }) => ({ label: system.variable, options: operations.map((operation) => ({ id: `${system.variable}.${operation}`, label: `${system.variable} · ${operation}`, intention: 'system' as const, tags: [] })) }));
   const tables = () =>
     systems
       .filter((system) => DATABASE_KINDS.has(system.kind))
-      .flatMap((system) => (system.parts ?? []).map((part) => ({ id: `${system.variable}.${part}`, label: `${system.variable} · ${facetOf(part.split('.'))}`, intention: 'system' as const, tags: [] })))
+      .flatMap((system) => insertableParts(system).map((part) => ({ id: `${system.variable}.${part}`, label: `${system.variable} · ${facetOf(part.split('.'))}`, intention: 'system' as const, tags: [] })))
       .sort((left, right) => Number(named.has(right.id)) - Number(named.has(left.id)));
   const whole = (kept: readonly SystemSite[]) =>
     kept.map((system) => ({ id: system.variable, label: system.variable, description: translateOr(translate, `editor.systemKind.${system.kind}`, system.kind), intention: 'system' as const, tags: [] }));
   if (intent === 'entity') {
-    const others = whole(systems.filter((system) => system.kind !== 'ExternalAPI' && !DATABASE_KINDS.has(system.kind)));
+    const others = whole(systems.filter((system) => system.kind !== 'ExternalApi' && !DATABASE_KINDS.has(system.kind)));
     return [
       ...calls(),
       ...(tables().length === 0 ? [] : [{ label: translate('editor.wizard.definition.target.databases'), options: tables() }]),

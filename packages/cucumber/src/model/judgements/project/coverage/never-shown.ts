@@ -1,5 +1,5 @@
 import { INVENTORY_NAME_LENGTH } from '../../../../vocabulary/inventory-limits';
-import type { SerializedLocator } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { declaresAction, isParentRoute, LAYOUT_ROUTE, seenAction, type DeclaredElement, type SeenElement } from './declarations/page-declarations';
 import type { CoveragePage } from './action-coverage';
 
@@ -44,7 +44,7 @@ export function neverShownOf(pages: readonly CoveragePage[], screens: readonly M
 }
 
 // The name the inventory would show whole: a longer one is cut, and compares to no declaration.
-function namedWhole(locator: SerializedLocator): boolean {
+function namedWhole(locator: Adapters.SerializedLocator): boolean {
   const name = locator.kind === 'role' ? locator.name : locator.kind === 'label' ? locator.value : undefined;
   return name !== undefined && name.length <= INVENTORY_NAME_LENGTH;
 }

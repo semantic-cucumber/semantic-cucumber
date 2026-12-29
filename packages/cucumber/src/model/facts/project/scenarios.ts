@@ -84,6 +84,8 @@ export interface ScenarioInput {
   readonly keys?: Readonly<Record<string, string>>;
   /** Those of `ops` the scenario puts down, by their label. */
   readonly downOps?: readonly string[];
+  /** What a scenario prepares of a system it also puts down, which `downOps` cannot tell: a whole outage takes all along. */
+  readonly preparedOps?: readonly string[];
   /** The tables of a database it prepares. */
   readonly tables?: readonly string[];
   /** The scenario exercises this dependency in its failure mode. */
@@ -207,8 +209,13 @@ export function buildScenarios(
     })),
     semanticSteps: model.semanticSteps ?? 0,
     steps: model.steps ?? 0,
-    gherkin: model.gherkin ?? [],
+    gherkin: (model.gherkin ?? []).map(withoutPattern),
   }));
+}
+
+/** Kept by the model file, to bring together the steps a reworded phrase plays: no page reads it, and each would carry it. */
+function withoutPattern({ pattern: _pattern, ...step }: GherkinStep): GherkinStep {
+  return step;
 }
 
 function eventCaseOf(model: ScenarioModel): { readonly case?: EventCaseKind } {
@@ -219,6 +226,15 @@ function eventCaseOf(model: ScenarioModel): { readonly case?: EventCaseKind } {
 function startedByFactOf(model: ScenarioModel): Pick<ScenarioEntry, 'startedBy'> {
   const startedBy = startedByOf(model);
   return startedBy === undefined ? {} : { startedBy };
+}
+
+// A step that puts something down also names the system it applies to, by a lone variable: that prepares nothing.
+function preparedOpsOf(inputDependencies: ScenarioModel['dependencies'], system: string): readonly string[] {
+  const preparing = inputDependencies.filter((dependency) => {
+    const namesTheSystemOnly = dependency.kind === undefined && dependency.key === undefined && !dependency.name.includes('.');
+    return dependency.system === system && (dependency.tables !== undefined || (!dependency.failing && !namesTheSystemOnly));
+  });
+  return [...new Set(preparing.map((dependency) => dependency.description ?? dependency.name))];
 }
 
 function downOpsOf(labels: readonly string[]): Pick<ScenarioInput, 'downOps'> {
@@ -236,8 +252,8 @@ function inputsOf(model: ScenarioModel): ScenarioInput[] {
   const isOutputOnly = (dependency: ScenarioModel['dependencies'][number]): boolean =>
     dependency.role === undefined ? outputSystems.has(dependency.system) : dependency.role === 'written';
   const bySystem = new Map<string, { family: string; ops: string[]; failing: boolean; kinds: Record<string, 'query' | 'command'>; keys: Record<string, string>; downOps: string[]; tables: string[] }>();
-  for (const dependency of model.dependencies) {
-    if (isOutputOnly(dependency) || dependency.unmocked === true) continue;
+  const inputDependencies = model.dependencies.filter((dependency) => !isOutputOnly(dependency) && dependency.unmocked !== true);
+  for (const dependency of inputDependencies) {
     const entry = bySystem.get(dependency.system) ?? {
       family: dependency.family ?? 'partner',
       ops: [],
@@ -267,6 +283,7 @@ function inputsOf(model: ScenarioModel): ScenarioInput[] {
     ...(Object.keys(kinds).length > 0 ? { kinds } : {}),
     ...(Object.keys(keys).length > 0 ? { keys } : {}),
     ...downOpsOf(downWhole.has(system) ? ops : downAlone),
+    ...(downAlone.length > 0 || downWhole.has(system) ? { preparedOps: preparedOpsOf(inputDependencies, system) } : {}),
     ...(tables.length > 0 ? { tables } : {}),
   }));
 }

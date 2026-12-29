@@ -37,10 +37,10 @@ const WIRINGS: Readonly<Partial<Record<ConnectionKind, Wiring>>> = {
     fallback: (variable) => `.withCache('second', { url: env.${variable} })`,
   },
   mock: {
-    method: 'withApi',
+    method: 'withExternalApis',
     names: /(^|_)(MOCK|WIREMOCK|STUBS?|MAPPINGS?)(_|$)/,
     options: [{ option: 'baseline', suffix: /MAPPINGS?(_DIR|_PATH)?$|FILES(_DIR|_PATH)?$/ }],
-    fallback: (variable) => `.withApi({ baseUrl: …, baseline: { mappings: env.${variable} } })`,
+    fallback: (variable) => `.withExternalApis({ mockUrl: …, baseline: { mappings: env.${variable} } })`,
   },
 };
 
@@ -48,7 +48,7 @@ const ACCEPTED: Readonly<Record<string, string>> = {
   withBus: 'topicPrefix, groupId, clientId, exchange (AMQP)',
   withDatabase: "{ url }; another database is declared by name, withDatabase('name', { url })",
   withCache: "{ url }; another cache is declared by name, withCache('name', { url })",
-  withApi: 'baseUrl, baseline: { mappings, files }',
+  withExternalApis: 'mockUrl, baseline: { mappings, files }',
 };
 
 export interface UnwiredGroup {

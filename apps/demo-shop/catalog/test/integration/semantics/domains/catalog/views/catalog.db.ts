@@ -46,4 +46,4 @@ class CatalogDb extends Systems.DocumentDatabase.with({
   }
 }
 
-export const catalogDb = new CatalogDb();
+export const catalogDb = CatalogDb.create();

@@ -36,7 +36,7 @@ function writtenFile(edit: unknown, root: string, relative: string): { text: str
 
 const NEW_CUSTOMERS: WizardAnswers = [
   ['target1', 'newSystem'],
-  ['systemKind1', 'ExternalAPI'],
+  ['systemKind1', 'ExternalApi'],
   ['systemName1', 'customers'],
   ['operationName1', 'readOrderItems'],
   ['route1', 'GET /orders/:orderId/items'],
@@ -55,7 +55,7 @@ describe('declaring a system on the way', () => {
     const kind = givenOn('the order "o-1" has no items').wizard.walk([['intent', 'entity'], ['target1', 'newSystem']]).current;
 
     expect(kind).toMatchObject({ id: 'systemKind1', question: 'What kind of system?' });
-    expect(optionIds(kind)).toEqual(['ExternalAPI', 'SqlDatabase', 'DocumentDatabase']);
+    expect(optionIds(kind)).toEqual(['ExternalApi', 'SqlDatabase', 'DocumentDatabase']);
   });
 
   it('declares the API as generate system writes one, its call declared, then sets the fact up in that call', () => {
@@ -64,7 +64,7 @@ describe('declaring a system on the way', () => {
 
     expect(entity.walk([['intent', 'entity'], ...NEW_CUSTOMERS]).current).toMatchObject({ id: 'answer1', question: 'What does customers answer?' });
     expect(done.current).toBeUndefined();
-    expect(done.preview?.code).toContain('customers.readOrderItems,\n  (readOrderItems, { value }) => readOrderItems.succeeds({}),');
+    expect(done.preview?.code).toContain('customers.readOrderItems,\n  (readOrderItems, { value }) => readOrderItems.succeedsWith(200, {}),');
     expect(writtenFile(done.result?.edit, root, 'semantics/systems/customers.ts')).toEqual({
       created: true,
       text: [
@@ -75,7 +75,7 @@ describe('declaring a system on the way', () => {
         "  match: { method: 'GET', path: '/orders/:orderId/items' },",
         '});',
         '',
-        'export const customers = Systems.ExternalAPI.create({',
+        'export const customers = Systems.ExternalApi.create({',
         "  name: 'customers',",
         '  operations: { readOrderItems },',
         '});',
@@ -95,7 +95,7 @@ describe('declaring a system on the way', () => {
 
   it('tells the system declared on the way one level in, each answer a line, with where it stands while it is declared', () => {
     const { wizard: entity } = givenOn('the order "o-1" has no items');
-    const declaring = entity.walk([['intent', 'entity'], ['target1', 'newSystem'], ['systemKind1', 'ExternalAPI'], ['systemName1', 'customers']]);
+    const declaring = entity.walk([['intent', 'entity'], ['target1', 'newSystem'], ['systemKind1', 'ExternalApi'], ['systemName1', 'customers']]);
     const declared = entity.walk([['intent', 'entity'], ...NEW_CUSTOMERS]);
 
     expect(walkRecap(declaring.trail, declaring.current)).toEqual({
@@ -139,8 +139,8 @@ describe('declaring a system on the way', () => {
   it('previews the declaration as it is answered', () => {
     const { wizard: entity } = givenOn('the order "o-1" has no items');
 
-    expect(entity.walk([['intent', 'entity'], ['target1', 'newSystem'], ['systemKind1', 'ExternalAPI'], ['systemName1', 'customers']]).preview).toMatchObject({ title: 'System preview', file: 'semantics/systems/customers.ts' });
-    expect(entity.walk([['intent', 'entity'], ['target1', 'newSystem'], ['systemKind1', 'ExternalAPI'], ['systemName1', 'customers']]).preview?.code).toContain('export const customers = Systems.ExternalAPI.create({');
+    expect(entity.walk([['intent', 'entity'], ['target1', 'newSystem'], ['systemKind1', 'ExternalApi'], ['systemName1', 'customers']]).preview).toMatchObject({ title: 'System preview', file: 'semantics/systems/customers.ts' });
+    expect(entity.walk([['intent', 'entity'], ['target1', 'newSystem'], ['systemKind1', 'ExternalApi'], ['systemName1', 'customers']]).preview?.code).toContain('export const customers = Systems.ExternalApi.create({');
     expect(entity.walk([['intent', 'entity'], ...NEW_CUSTOMERS.slice(0, 4)]).preview?.code).toContain("const readOrderItems = Operation.…({\n  description: 'Read order items',\n});");
     expect(entity.walk([['intent', 'entity'], ...NEW_CUSTOMERS.slice(0, 5)]).preview?.code).toContain("const readOrderItems = Operation.…({\n  description: 'Read order items',\n  match: { method: 'GET', path: '/orders/:orderId/items' },");
   });
@@ -186,10 +186,10 @@ describe('the route of an external API declared on the way', () => {
     text: `
       import { Operation, Systems } from '@semantic-cucumber/system';
       const refundThePayment = Operation.command({ description: 'Refund a payment', match: { method: 'POST', path: '/refunds/:paymentId' } });
-      export const payments = Systems.ExternalAPI.create({ backend: 'payments', name: 'refunds', operations: { refundPayment: refundThePayment } });
+      export const payments = Systems.ExternalApi.create({ backend: 'payments', name: 'refunds', operations: { refundPayment: refundThePayment } });
     `,
   };
-  const TO_ROUTE: WizardAnswers = [['intent', 'mock'], ['target1', 'newSystem'], ['systemKind1', 'ExternalAPI'], ['systemName1', 'refunder'], ['operationName1', 'refund']];
+  const TO_ROUTE: WizardAnswers = [['intent', 'mock'], ['target1', 'newSystem'], ['systemKind1', 'ExternalApi'], ['systemName1', 'refunder'], ['operationName1', 'refund']];
 
   function routeCheckOn(sources: readonly FixtureFile[]) {
     const { wizard } = givenOn('the payment "p-1" is refunded', sources);
@@ -220,7 +220,7 @@ describe('the route of an external API declared on the way', () => {
 
   it('refuses the route another new API of the same definition already answers', () => {
     const { wizard } = givenOn('the payment "p-1" is refunded', [...BARE, PAYMENTS]);
-    wizard.walk([...TO_ROUTE, ['route1', 'POST /orders'], ['reads1', 'command'], ['payload1', ''], ['more1', 'more'], ['kind2', 'mock'], ['target2', 'newSystem'], ['systemKind2', 'ExternalAPI'], ['systemName2', 'stock'], ['operationName2', 'reserve']]);
+    wizard.walk([...TO_ROUTE, ['route1', 'POST /orders'], ['reads1', 'command'], ['payload1', ''], ['more1', 'more'], ['kind2', 'mock'], ['target2', 'newSystem'], ['systemKind2', 'ExternalApi'], ['systemName2', 'stock'], ['operationName2', 'reserve']]);
 
     expect(wizard.check('route2', 'POST /orders')).toEqual({ ok: false, message: 'refunder.refund already answers POST /orders on the mock server this API would share: that operation rather than a new system' });
     expect(wizard.check('route2', 'POST /stock')).toEqual({ ok: true });

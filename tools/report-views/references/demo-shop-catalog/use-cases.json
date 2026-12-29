@@ -731,6 +731,15 @@
       "key": "family.event"
      },
      "system": "bus:catalog"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "products.updated",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:catalog"
     }
    ],
    "eyebrow": {
@@ -902,7 +911,17 @@
     ],
     "summary": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "family": "database",
+     "generic": false,
+     "label": "products.created",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:catalog"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {
@@ -1073,7 +1092,17 @@
     ],
     "summary": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "family": "database",
+     "generic": false,
+     "label": "products.updated",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:catalog"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {
@@ -1657,7 +1686,17 @@
      }
     }
    },
-   "effects": [],
+   "effects": [
+    {
+     "family": "database",
+     "generic": false,
+     "label": "reviews.created",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:catalog"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {
@@ -1844,6 +1883,15 @@
       "key": "family.event"
      },
      "system": "bus:catalog"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "products.updated",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:catalog"
     }
    ],
    "eyebrow": {

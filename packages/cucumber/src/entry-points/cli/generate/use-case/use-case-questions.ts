@@ -141,7 +141,7 @@ class UseCaseQuestions {
 
   /** A declared event, grouped under the service that publishes it, or a new one: asked at once when none is declared. */
   private async eventTrigger(): Promise<UseCaseTrigger> {
-    const prompter = this.required('--event');
+    const prompter = this.required('--message');
     const chosen =
       this.project.events.length === 0
         ? NEW_ENTRY
@@ -202,7 +202,7 @@ class UseCaseQuestions {
   }
 
   private knownEvent(event: string): string {
-    if (!this.project.events.some((known) => known.name === event)) throw new InvalidArgumentError('--event', event, this.project.events.map((known) => known.name));
+    if (!this.project.events.some((known) => known.name === event)) throw new InvalidArgumentError('--message', event, this.project.events.map((known) => known.name));
     return event;
   }
 

@@ -8,7 +8,7 @@ const before = snapshot({
     { domain: 'ordering', scenarios: 12, semanticPercent: 60 },
     { domain: 'billing', scenarios: 8, semanticPercent: 40 },
   ],
-  actions: [
+  useCases: [
     { name: 'Place an order', domain: 'ordering', expected: ['nominal', 'forbidden', 'notFound'], covered: ['nominal'] },
     { name: 'Refund an order', domain: 'billing', expected: ['nominal', 'forbidden'], covered: ['nominal', 'forbidden'] },
   ],
@@ -23,7 +23,7 @@ describe('what changed between two snapshots', () => {
   });
 
   it('names the cases each action gained, the action that gained most first', () => {
-    const after = { ...before, measures: { ...before.measures, cases: { covered: 6, total: 10 } }, actions: [{ ...before.actions[0]!, covered: ['nominal', 'forbidden', 'notFound'] }, before.actions[1]!] };
+    const after = { ...before, measures: { ...before.measures, cases: { covered: 6, total: 10 } }, useCases: [{ ...before.useCases[0]!, covered: ['nominal', 'forbidden', 'notFound'] }, before.useCases[1]!] };
 
     expect(changesBetween(before, after)).toEqual([
       { kind: 'cases', from: { covered: 4, total: 10 }, to: { covered: 6, total: 10 }, gained: [{ action: 'Place an order', cases: ['forbidden', 'notFound'] }], lost: [] },
@@ -32,7 +32,7 @@ describe('what changed between two snapshots', () => {
 
   it('names an action that came without all its cases: what brings the coverage down as the project grows', () => {
     const cancel = { name: 'Cancel an order', domain: 'ordering', expected: ['nominal', 'forbidden', 'notFound', 'conflict', 'unauthenticated'], covered: [] };
-    const after = { ...before, measures: { ...before.measures, cases: { covered: 4, total: 15 } }, actions: [...before.actions, cancel] };
+    const after = { ...before, measures: { ...before.measures, cases: { covered: 4, total: 15 } }, useCases: [...before.useCases, cancel] };
 
     expect(changesBetween(before, after)[1]).toEqual({ kind: 'bare', action: 'Cancel an order', domain: 'ordering', covered: 0, expected: 5 });
   });
@@ -101,6 +101,6 @@ describe('what changed between two snapshots', () => {
       { kind: 'green', from: 100, to: 95 },
       { kind: 'duration', from: 30, to: 33 },
     ]);
-    expect(changesBetween(before, { ...slower, source: { kind: 'ci', name: 'integration' } })).toEqual([]);
+    expect(changesBetween(before, { ...slower, measuredBy: { kind: 'ci', id: 'integration' } })).toEqual([]);
   });
 });

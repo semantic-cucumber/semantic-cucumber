@@ -35,19 +35,45 @@ describe('the GitLab project an address names', () => {
 
 describe("the jobs that publish a pipeline's results", () => {
   it('publish in the last stage, after red suites too, then have the pages rebuilt once the push went through', () => {
-    const jobs = resultsJob(results);
+    const jobs = resultsJob(results, true);
 
     expect(jobs).toMatch(/^semantic-cucumber-results:\n  stage: \.post\n  when: always\n  script:\n    - npx semantic-cucumber history collect --into semantic-cucumber\/ti-results$/m);
     expect(jobs).toMatch(/^semantic-cucumber-pages:\n  stage: \.post\n  needs: \[semantic-cucumber-results\][\s\S]*trigger:\n    project: semantic-cucumber\/ti-results$/m);
     expect(jobs).not.toContain('variables');
   });
 
+  it('leave the pipeline green when the pages cannot be rebuilt: the results are already published', () => {
+    expect(resultsJob(results, true)).toMatch(/^semantic-cucumber-pages:\n(?: {2}.*\n)*? {2}allow_failure: true$/m);
+  });
+
+  it('rebuild no page of a repository that publishes none, and gain that job once it does', () => {
+    addResultsJob(root, results, false);
+    const pipeline = () => fs.readFileSync(path.join(root, '.gitlab-ci.yml'), 'utf8');
+
+    expect(pipeline()).not.toContain('trigger:');
+    expect(pipelineStateOf(root, [], false).publishes).toBe(true);
+    expect(pipelineStateOf(root, [], true)).toMatchObject({ publishes: false, outdated: true });
+    addResultsJob(root, results, true);
+    expect(pipeline()).toContain('trigger:');
+    // Refused since: its trigger would find nothing to start.
+    expect(pipelineStateOf(root, [], false)).toMatchObject({ publishes: false, outdated: true });
+    expect(pipeline().match(/^semantic-cucumber-results:/gm)).toHaveLength(1);
+  });
+
+  it('are brought up to date when an earlier guide wrote a pages job that can turn the pipeline red', () => {
+    fs.writeFileSync(path.join(root, '.gitlab-ci.yml'), resultsJob(results, true).replace('  allow_failure: true\n', ''));
+
+    expect(pipelineStateOf(root, [], true)).toMatchObject({ publishes: false, outdated: true });
+    addResultsJob(root, results, true);
+    expect(pipelineStateOf(root, [], true)).toMatchObject({ publishes: true, outdated: false });
+  });
+
   it("are added at the end of the team's pipeline, their lines untouched, and only once", () => {
     const theirs = 'stages: [test]\n\ntests:\n  script: npm test';
     fs.writeFileSync(path.join(root, '.gitlab-ci.yml'), theirs);
 
-    const first = addResultsJob(root, results);
-    const second = addResultsJob(root, results);
+    const first = addResultsJob(root, results, true);
+    const second = addResultsJob(root, results, true);
 
     const pipeline = fs.readFileSync(path.join(root, '.gitlab-ci.yml'), 'utf8');
     expect([first.added, second.added]).toEqual([true, false]);
@@ -73,12 +99,12 @@ lint:
   script: npm run lint
 `;
     fs.writeFileSync(path.join(root, '.gitlab-ci.yml'), earlier);
-    expect(pipelineStateOf(root, [])).toMatchObject({ publishes: false, outdated: true });
+    expect(pipelineStateOf(root, [], true)).toMatchObject({ publishes: false, outdated: true });
 
-    expect(addResultsJob(root, results).added).toBe(true);
+    expect(addResultsJob(root, results, true).added).toBe(true);
 
     const pipeline = fs.readFileSync(path.join(root, '.gitlab-ci.yml'), 'utf8');
-    expect(pipelineStateOf(root, [])).toMatchObject({ publishes: true, outdated: false });
+    expect(pipelineStateOf(root, [], true)).toMatchObject({ publishes: true, outdated: false });
     expect(pipeline).not.toContain('UPSTREAM');
     expect(pipeline.startsWith('tests:\n  script: npm test\n')).toBe(true);
     expect(pipeline).toMatch(/^lint:\n  script: npm run lint$/m);
@@ -102,14 +128,14 @@ describe("what a repository's files say of its pipeline", () => {
   it("tells whether it publishes to the results repository and keeps each suite's reports", () => {
     fs.writeFileSync(path.join(root, '.gitlab-ci.yml'), 'ti:\n  artifacts:\n    paths: [orders/reports/]\n');
 
-    expect(pipelineStateOf(root, ['orders/reports/', 'inventory/reports/'])).toEqual({ exists: true, publishes: false, outdated: false, reportsMissing: ['inventory/reports/'], jobs: ['ti'] });
+    expect(pipelineStateOf(root, ['orders/reports/', 'inventory/reports/'], true)).toEqual({ exists: true, publishes: false, outdated: false, reportsMissing: ['inventory/reports/'], jobs: ['ti'] });
 
-    addResultsJob(root, results);
-    expect(pipelineStateOf(root, []).publishes).toBe(true);
+    addResultsJob(root, results, true);
+    expect(pipelineStateOf(root, [], true).publishes).toBe(true);
   });
 
   it('knows a repository without a pipeline', () => {
-    expect(pipelineStateOf(root, ['reports/'])).toEqual({ exists: false, publishes: false, outdated: false, reportsMissing: ['reports/'], jobs: [] });
+    expect(pipelineStateOf(root, ['reports/'], true)).toEqual({ exists: false, publishes: false, outdated: false, reportsMissing: ['reports/'], jobs: [] });
   });
 
   it('names its jobs as GitLab lists them: neither its keywords nor its hidden templates', () => {

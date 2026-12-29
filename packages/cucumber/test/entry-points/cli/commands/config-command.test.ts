@@ -56,7 +56,7 @@ describe('semantic-cucumber config', () => {
   it('refuses an unknown setting and an invalid value, naming what is accepted', () => {
     expect(play(['theme', 'dark']).err).toBe('Unknown setting theme; the settings are: locale, port.');
     expect(play(['locale', 'de']).err).toBe('Unsupported locale "de". The supported locales are en, fr.');
-    expect(play(['port', '80']).code).toBe(1);
+    expect(play(['port', '80']).code).toBe(2);
     expect(play(['locale']).err).toContain('Usage: semantic-cucumber config');
   });
 });

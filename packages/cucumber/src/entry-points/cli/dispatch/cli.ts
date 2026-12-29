@@ -1,3 +1,6 @@
+import { leaveUnknownConfigurationKeysUnsaid, sayUnknownConfigurationKeysOnce } from '../../../configuration/project/schema/configuration-notice';
+import { playsAStackOfAMatrix } from '../../../configuration/project/run-variables';
+import { EXIT_CODE, type ExitCode } from '../exit-code';
 import { describeProblem } from '../commands/config-command';
 import type { CommandContext } from '../command-context';
 import { CommandLine } from '../command-line/command-line';
@@ -29,7 +32,7 @@ export class Cli {
     this.shown = shownCommands(commands).map((command) => command.name);
   }
 
-  play(argv: readonly string[], world: CliWorld): number | Promise<number> {
+  play(argv: readonly string[], world: CliWorld): ExitCode | Promise<ExitCode> {
     const { console, translate } = world;
     // Asked after a command too: `run --help` or `history backfill --help` must not start what they ask about.
     if (argv.includes('--help') || argv.includes('-h')) {
@@ -39,14 +42,15 @@ export class Cli {
     const read = this.catalog.lineOf(argv);
     if (read !== undefined && !('line' in read)) {
       console.err(optionRefusalLines(read, this.shownCommandNamed(argv), translate).join('\n'));
-      return 1;
+      return EXIT_CODE.refused;
     }
     const name = this.commandNameOf(argv, world);
     const command = this.commands.get(name);
     if (command?.reportsSettingsProblems !== true) this.saySettingsProblems(world);
+    this.sayConfigurationProblems(command, world);
     if (command === undefined) {
       console.err(unknownCommandLines(name, this.shown, translate).join('\n'));
-      return 1;
+      return EXIT_CODE.refused;
     }
     const line = read?.line ?? new CommandLine(new Map(), new Set(), []);
     return command.execute(command.parse(line), { ...world, argv, rest: argv.slice(1), command: commandOf(argv), line });
@@ -67,6 +71,13 @@ export class Cli {
   private commandNameOf(argv: readonly string[], world: CliWorld): string {
     if (argv.length === 0 && !world.projectHere()) return 'projects';
     return commandOf(argv);
+  }
+
+  // Said here for the whole command: the suite a run loads reads the same file.
+  private sayConfigurationProblems(command: CliCommand<unknown> | undefined, { console, translate }: CliWorld): void {
+    const saidElsewhere = command?.reportsConfigurationProblems === true || playsAStackOfAMatrix(process.env);
+    if (saidElsewhere) leaveUnknownConfigurationKeysUnsaid();
+    else sayUnknownConfigurationKeysOnce(process.cwd(), () => translate, console.err);
   }
 
   // A broken settings file never fails a command: what it leaves out is said once, where it is.

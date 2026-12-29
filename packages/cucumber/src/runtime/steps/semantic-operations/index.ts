@@ -1,4 +1,4 @@
-import { OPERATIONS_BY_KEYWORD, SEMANTIC_OPERATIONS, writtenNameOf, type Keyword, type SemanticOperation } from '../../../vocabulary/steps/convention';
+import { isActorsAct, OPERATIONS_BY_KEYWORD, SEMANTIC_OPERATIONS, writtenNameOf, type Keyword, type SemanticOperation } from '../../../vocabulary/steps/convention';
 import { LegacyFallback, type Legacy } from '../legacy';
 import { parsePhrase } from '../../../vocabulary/steps/phrase';
 import { atCucumberBoundary, PhraseStep, type ActorRequirement } from '../phrase-step';
@@ -47,6 +47,7 @@ function attachOperations<T extends Define>(
 /** The actors an operation's phrase must name: the one it acts on, or at least the one who acts. */
 const ACTOR_REQUIREMENT: Partial<Record<SemanticOperation, ActorRequirement>> = {
   ActorPerforms: 'atLeastOne',
+  ActorInteractsWithUI: 'atLeastOne',
   ActorHasRoles: 'one',
   ActorHasAccessToScope: 'one',
   ActorProperty: 'one',
@@ -80,15 +81,15 @@ function expressionsOnly<T extends Define>(
     const [, ...rest] = passed;
     const checks = body.checks;
     const timed = checks === undefined ? withTimeFor(options, body.lasts) : withTimeOnceChecked(options, () => checks.lasts());
-    const cucumberOptions = operation === 'ActorPerforms' ? withTimeForGestures(timed) : timed;
+    const cucumberOptions = isActorsAct(operation) ? withTimeForGestures(timed) : timed;
     // A timeout the project wrote bounds the step itself: the pace of its gestures does not stand in for it.
-    const code = operation === 'ActorPerforms' && options?.timeout === undefined ? atGesturePace(step, body.code) : body.code;
+    const code = isActorsAct(operation) && options?.timeout === undefined ? atGesturePace(step, body.code) : body.code;
     define(...([pattern, ...(cucumberOptions === undefined ? [] : [cucumberOptions]), ...rest, atCucumberBoundary(step, code, fallback)] as never[]));
     phrases?.track(step);
     if (body.facets !== undefined) return applyingIn(body.facets, step, operation as FactOperation, effects, fallback);
     if (checks !== undefined) return checkingFact(checks, step, effects, fallback);
     if (body.result !== undefined) return resultChain(body.result, fallback);
-    return body.ways === undefined ? legacyChain(fallback) : namingWays(body.ways, pattern, fallback);
+    return body.ways === undefined ? legacyChain(fallback) : namingWays(body.ways, pattern, writtenNameOf(operation), fallback);
   }) as T;
 }
 

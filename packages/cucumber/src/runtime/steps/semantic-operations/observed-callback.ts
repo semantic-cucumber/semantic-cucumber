@@ -1,4 +1,5 @@
 import { assertionEvidence } from '../../fact-checks/assertion-evidence';
+import { noteEmptinessRead } from '../../observation/reading/early-emptiness';
 import { entriesRead, type EntriesRead } from '../../fact-checks/entries-read';
 import { isPartialRecord } from '../../fact-checks/deep-subset';
 import type { Selector } from '../../front/elements/dom';
@@ -18,7 +19,7 @@ type Handing = (read: unknown, reading: AttemptReading) => unknown;
 /** What a callback that verified nothing is told to do, which depends on whether its check stands without a callback. */
 export const REMEDY = {
   ofAVerb: 'Call .should on what was observed, or remove the callback to check the presence alone.',
-  ofAState: 'Call .should on what was observed.',
+  ofACheckWithoutBareForm: 'Call .should on what was observed.',
   ofAReading: 'Call .should on what was read.',
   ofAResult: 'Call .should on the result.',
   ofWhatIsKept: 'Call .should on what the browser keeps.',
@@ -82,11 +83,17 @@ function handing(code: Callback, source: string, handed: Handing, remedy: string
     if (!isMadeByTheLibrary(code)) {
       if (bearsChecks(seen)) refuseNothingVerified(checks, reading, remedy);
       entriesRead.report(read, entriesReadBy(checks, read));
+      if (readNothing(read, checks)) noteEmptinessRead();
     }
     const kept = elementsKeptBy(checks, read);
     if (kept.length > 0) assertionEvidence.report(read, [...new Set(kept)]);
     return returned;
   };
+}
+
+// Rows kept out by a filter are no emptiness of the page: it drew the others.
+function readNothing(read: unknown, checks: readonly Check[]): boolean {
+  return checks.length > 0 && Array.isArray(read) && read.length === 0;
 }
 
 // The replay marks rows of the reading: a check on a part of a row points at none of them.

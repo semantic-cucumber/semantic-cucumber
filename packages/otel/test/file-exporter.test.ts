@@ -45,7 +45,7 @@ describe('FileExporter', () => {
     expect(code).toBe(ExportResultCode.SUCCESS);
     const lines = readLines(file);
     expect(lines).toHaveLength(2);
-    expect(lines[0]?.formatVersion).toBe(1);
+    expect(lines[0]?.format).toBe(2);
     expect(lines[0]?.span.category).toBe('http.out');
     expect(lines[0]?.span.target).toBe('https://api/x');
   });

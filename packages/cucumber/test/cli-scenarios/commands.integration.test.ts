@@ -1,9 +1,19 @@
 import fs from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { everythingPrinted } from './processes';
+import { everythingPrinted, runProcess } from './processes';
 import { cucumberSuite, emptyProject } from './project-templates';
 import { ScratchProject } from './scratch-project';
-import { semanticCucumber, settingsFileOf } from './semantic-cucumber';
+import { ENTRY_POINT, isolatedEnvironment, semanticCucumber, settingsFileOf } from './semantic-cucumber';
+
+const PLANTED_FAILURE = `import fs from 'node:fs';
+import { syncBuiltinESMExports } from 'node:module';
+const { readdirSync } = fs;
+fs.readdirSync = (folder, ...rest) => {
+  if (String(folder).endsWith('features')) throw new Error('planted in features/');
+  return readdirSync(folder, ...rest);
+};
+syncBuiltinESMExports();
+`;
 
 const SCENARIO_TIMEOUT_MS = 120_000;
 
@@ -40,7 +50,7 @@ describe('the usage and what is refused', () => {
   it('refuses an option no command reads, with the closest known one', async () => {
     const outcome = await semanticCucumber(project, 'check', '--strcit');
 
-    expect(outcome.exitCode).toBe(1);
+    expect(outcome.exitCode).toBe(2);
     expect(everythingPrinted(outcome)).toContain('Unknown option: --strcit');
     expect(everythingPrinted(outcome)).toContain('Did you mean --strict?');
   });
@@ -48,8 +58,46 @@ describe('the usage and what is refused', () => {
   it('refuses a command it does not know, naming it', async () => {
     const outcome = await semanticCucumber(project, 'frobnicate');
 
-    expect(outcome.exitCode).not.toBe(0);
+    expect(outcome.exitCode).toBe(2);
     expect(everythingPrinted(outcome)).toContain('frobnicate');
+  });
+});
+
+describe('a command that cannot go on', () => {
+  let project: ScratchProject;
+
+  beforeAll(() => {
+    project = ScratchProject.create('failures', { ...cucumberSuite(), 'plant.mjs': PLANTED_FAILURE });
+  });
+  afterAll(() => project.remove());
+
+  it('refuses a semantic-cucumber.json that is not valid JSON, naming it, without a stack', async () => {
+    const broken = ScratchProject.create('broken-json', { ...cucumberSuite(), 'semantic-cucumber.json': '{ "root": ' });
+
+    const outcome = await semanticCucumber(broken, 'check');
+    broken.remove();
+
+    expect(outcome.exitCode).toBe(2);
+    expect(outcome.stderr).toContain('semantic-cucumber.json is not valid JSON');
+    expect(outcome.stderr).not.toContain('    at ');
+  });
+
+  it('exits with 70 and shows the stack when the library throws unexpectedly', async () => {
+    const outcome = await runProcess(process.execPath, ['--import', './plant.mjs', ENTRY_POINT, 'check'], { cwd: project.root, env: isolatedEnvironment(project) });
+
+    expect(outcome.exitCode).toBe(70);
+    expect(outcome.stderr).toContain('planted in features/');
+    expect(outcome.stderr).toMatch(/^ {4}at /m);
+  });
+
+  it('exits with 70 when the library throws after the command yielded', async () => {
+    const later = ScratchProject.create('later-failure', { ...cucumberSuite(), 'plant.mjs': PLANTED_FAILURE.replace("throw new Error('planted in features/')", "setImmediate(() => { throw new Error('planted later'); })") });
+
+    const outcome = await runProcess(process.execPath, ['--import', './plant.mjs', ENTRY_POINT, 'check'], { cwd: later.root, env: isolatedEnvironment(later) });
+    later.remove();
+
+    expect(outcome.exitCode).toBe(70);
+    expect(outcome.stderr).toContain('planted later');
   });
 });
 
@@ -77,7 +125,7 @@ describe('config', () => {
   it('refuses a key it does not know, and names the ones it does', async () => {
     const outcome = await semanticCucumber(project, 'config', 'colour', 'blue');
 
-    expect(outcome.exitCode).not.toBe(0);
+    expect(outcome.exitCode).toBe(2);
     expect(everythingPrinted(outcome)).toContain('locale');
     expect(everythingPrinted(outcome)).toContain('port');
   });
@@ -88,7 +136,7 @@ describe('check', () => {
 
   beforeAll(async () => {
     project = ScratchProject.create('check', cucumberSuite());
-    await semanticCucumber(project, 'init');
+    await semanticCucumber(project, 'init', '--name', 'Shop');
   }, SCENARIO_TIMEOUT_MS);
   afterAll(() => project.remove());
 

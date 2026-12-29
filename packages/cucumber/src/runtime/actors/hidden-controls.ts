@@ -1,6 +1,7 @@
 import { BOX_STATE_SOURCE, SHOWN_WHATEVER_DISPLAYED_SOURCE, type BoxState } from '../front/elements/checkbox';
 import { reading } from '../front/elements/element-reading';
-import { radioChoicesOf, radioChosenBy, type RadioChoices } from '../front/elements/radio-group';
+import { choiceAmong } from '../front/elements/choice/choice-option';
+import { radioChoicesOf, type RadioChoices } from '../front/elements/radio-group';
 import { describedTarget } from '../front/elements/target-description';
 import type { Locator, Selector } from '../front/pages';
 import { readUntil } from './screen-readings';
@@ -29,7 +30,7 @@ export function awaitBox(read: ReadOnce, box: Selector): Promise<BoxState | unde
 /** Whether the radio `option` designates in a group is checked. */
 export async function radioChecked(read: ReadOnce, group: Selector, option: string): Promise<boolean> {
   const choices = await read<RadioChoices>(radioChoicesOf(group));
-  return radioChosenBy(choices?.options ?? [], option)?.checked === true;
+  return choiceAmong(choices?.options ?? [], option)?.checked === true;
 }
 
 /**

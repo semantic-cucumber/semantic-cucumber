@@ -2,6 +2,23 @@ export const CUCUMBER_MODULE = '@cucumber/cucumber';
 
 export const SEMANTIC_CUCUMBER_MODULE = '@semantic-cucumber/cucumber';
 
+/** The entry of a front: its actors, and nothing a back reads. */
+export const SEMANTIC_CUCUMBER_FRONT_MODULE = '@semantic-cucumber/cucumber/front';
+
+/** The modules `Actors` is imported from: a back's, then a front's. */
+export const ACTORS_MODULES = [SEMANTIC_CUCUMBER_MODULE, SEMANTIC_CUCUMBER_FRONT_MODULE] as const;
+
+/** What both modules export, each its own. */
+export const ACTORS_NAMES: readonly string[] = ['Actors', 'HumanActor'];
+
+export function isActorsModule(specifier: string): specifier is (typeof ACTORS_MODULES)[number] {
+  return (ACTORS_MODULES as readonly string[]).includes(specifier);
+}
+
+export function actorsModuleOf(shape: 'front' | 'back' | undefined): (typeof ACTORS_MODULES)[number] {
+  return shape === 'front' ? SEMANTIC_CUCUMBER_FRONT_MODULE : SEMANTIC_CUCUMBER_MODULE;
+}
+
 export const SEMANTIC_SYSTEM_MODULE = '@semantic-cucumber/system';
 
 export interface RewriteResult {

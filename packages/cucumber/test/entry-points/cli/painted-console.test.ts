@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { paintMarks, terminalConsole } from '../../../src/entry-points/cli/painted-console';
+import { paintMarks, shouldUseColour, terminalConsole } from '../../../src/entry-points/cli/painted-console';
 
 const RED = '\x1b[31m';
 const YELLOW = '\x1b[33m';
@@ -62,5 +62,23 @@ describe('the console of the command line', () => {
 
     expect(file.written).toEqual(['✖ in the file\n']);
     expect(terminal.written).toEqual([`${RED}✖ on the terminal${RESET}\n`]);
+  });
+});
+
+describe('whether the console colours', () => {
+  it('honours NO_COLOR', () => {
+    expect(shouldUseColour({ NO_COLOR: '1' }, true)).toBe(false);
+  });
+
+  it('honours FORCE_COLOR, even outside a terminal', () => {
+    expect(shouldUseColour({ FORCE_COLOR: '1' }, false)).toBe(true);
+  });
+
+  it('stays plain outside a terminal, so a CI log is not littered with codes', () => {
+    expect(shouldUseColour({}, false)).toBe(false);
+  });
+
+  it('colours in a terminal', () => {
+    expect(shouldUseColour({}, true)).toBe(true);
   });
 });

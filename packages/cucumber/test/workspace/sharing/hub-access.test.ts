@@ -10,8 +10,8 @@ describe('what a repository of results may take', () => {
   });
 
   it("a lone project's, for the application that project joins", () => {
-    expect(hubTakes({ kind: 'project', name: 'customers' }, marketplace, ['customers', 'marketplace-api'])).toBe(true);
-    expect(hubTakes({ kind: 'project', name: 'billing' }, marketplace, ['customers'])).toBe(false);
+    expect(hubTakes({ kind: 'project', name: 'customers', id: 'customers' }, marketplace, ['customers', 'marketplace-api'])).toBe(true);
+    expect(hubTakes({ kind: 'project', name: 'billing', id: 'billing' }, marketplace, ['customers'])).toBe(false);
   });
 
   it('never another application, nor a repository that holds something else', () => {

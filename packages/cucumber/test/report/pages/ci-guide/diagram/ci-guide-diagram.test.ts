@@ -23,7 +23,7 @@ const badges = (svg: string): string[] => [...svg.matchAll(/data-guide-badge="(\
 
 describe("the diagram of the results' way", () => {
   it('draws the code repository and the results repository by their names, each step where it acts, numbered as in the guide', () => {
-    const svg = ciGuideDiagram({ forge: 'gitlab', results, repositories: [repository('team/shop')] }, translate);
+    const svg = ciGuideDiagram({ forge: 'gitlab', pages: true, results, repositories: [repository('team/shop')] }, translate);
 
     expect(svg).toContain('>team/shop</text>');
     expect(svg).toContain('>team/ti-results</text>');
@@ -32,7 +32,7 @@ describe("the diagram of the results' way", () => {
   });
 
   it("draws the project's two jobs reaching the results repository: the push, then the pages' rebuild", () => {
-    const svg = ciGuideDiagram({ forge: 'gitlab', results, repositories: [repository('team/shop')] }, translate);
+    const svg = ciGuideDiagram({ forge: 'gitlab', pages: true, results, repositories: [repository('team/shop')] }, translate);
 
     expect(svg).toContain('>Job semantic-cucumber-results</text>');
     expect(svg).toContain('>Job semantic-cucumber-pages</text>');
@@ -41,11 +41,11 @@ describe("the diagram of the results' way", () => {
   });
 
   it('draws a box for each code repository on GitLab, and nothing when none is', () => {
-    const two = ciGuideDiagram({ forge: 'gitlab', results, repositories: [repository('team/shop'), repository('team/api'), repository('team/lib', false)] }, translate);
+    const two = ciGuideDiagram({ forge: 'gitlab', pages: true, results, repositories: [repository('team/shop'), repository('team/api'), repository('team/lib', false)] }, translate);
 
     expect(two.match(/class="gd-project"/g)).toHaveLength(2);
     expect(two).not.toContain('team/lib');
-    expect(ciGuideDiagram({ forge: 'gitlab', results, repositories: [repository('team/lib', false)] }, translate)).toBe('');
+    expect(ciGuideDiagram({ forge: 'gitlab', pages: true, results, repositories: [repository('team/lib', false)] }, translate)).toBe('');
   });
 });
 
@@ -54,7 +54,7 @@ describe("the diagram of the results' way on GitHub", () => {
   const onGithub = (name: string): GuideRepository => repository(name, true, 'github.com');
 
   it('numbers each step where it acts, as the guide does', () => {
-    const svg = ciGuideDiagram({ forge: 'github', results: githubResults, repositories: [onGithub('team/shop')] }, translate);
+    const svg = ciGuideDiagram({ forge: 'github', pages: true, results: githubResults, repositories: [onGithub('team/shop')] }, translate);
 
     expect(svg).toContain('>team/shop</text>');
     expect(svg).toContain('>team/ti-results</text>');
@@ -62,7 +62,7 @@ describe("the diagram of the results' way on GitHub", () => {
   });
 
   it('draws the results workflow started by the tests, pushing with its secret token into the results repository, whose push puts the pages online', () => {
-    const svg = ciGuideDiagram({ forge: 'github', results: githubResults, repositories: [onGithub('team/shop')] }, translate);
+    const svg = ciGuideDiagram({ forge: 'github', pages: true, results: githubResults, repositories: [onGithub('team/shop')] }, translate);
 
     expect(svg).toContain('>Test workflows</text>');
     expect(svg).toContain('>reports/ uploaded as an artifact</text>');
@@ -74,6 +74,6 @@ describe("the diagram of the results' way on GitHub", () => {
   });
 
   it('draws nothing when no code repository is on GitHub', () => {
-    expect(ciGuideDiagram({ forge: 'github', results: githubResults, repositories: [repository('team/lib', false)] }, translate)).toBe('');
+    expect(ciGuideDiagram({ forge: 'github', pages: true, results: githubResults, repositories: [repository('team/lib', false)] }, translate)).toBe('');
   });
 });

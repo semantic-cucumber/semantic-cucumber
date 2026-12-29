@@ -8,7 +8,7 @@ import { rrwebBundleEsbuildPlugin } from '../replay/build/rrweb-bundle-text';
 export default defineConfig({
   entry: { index: 'src/index.ts' },
   format: ['esm', 'cjs'],
-  dts: true,
+  dts: { compilerOptions: { stripInternal: true } },
   clean: true,
   sourcemap: true,
   // `@semantic-cucumber/replay` is bundled, not external: a corpus must not have to install it.

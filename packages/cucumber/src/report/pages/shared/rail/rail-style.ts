@@ -98,11 +98,18 @@ export const RAIL_STYLE = `
     .rail-app.closed .rail-list { display: flex; }
     .rail-list { display: flex; overflow-x: auto; border-top: 1px solid var(--rail-line); }
     .rail-project { padding: .6rem 1rem; }
-    .rail-run { display: none; }
+    .rail-run, .rail-clones { display: none; }
     .mark-large { width: 2.6rem; height: 2.6rem; font-size: .95rem; }
   }
-  .rail-list li { display: flex; align-items: center; }
-  .rail-list li > .rail-project { flex: 1; min-width: 0; }
+  .rail-list > li { display: flex; flex-wrap: wrap; align-items: center; }
+  .rail-list > li > .rail-project { flex: 1; min-width: 0; }
+  /* Under the name of their project, past its mark. */
+  .rail-clones { flex: 0 0 100%; list-style: none; margin: 0; padding: 0 0 .4rem; }
+  .rail-clone { display: flex; align-items: baseline; gap: .6rem; padding: .3rem 1.3rem .3rem 4.05rem; color: var(--rail-ink); text-decoration: none; }
+  .rail-app .rail-clone { padding-left: 4.95rem; }
+  a.rail-clone:hover { background: color-mix(in srgb, var(--bg) 7%, var(--ink)); }
+  .rail-clone.disabled { opacity: .5; }
+  .rail-clone.current .rail-where { font-weight: 700; color: var(--rail-ink); }
   .rail-where { font-size: .7rem; color: var(--rail-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   /* The menu button, at the right of the rail's head: the brand leaves it room. */
   .rail-brand { padding-right: 3rem; }

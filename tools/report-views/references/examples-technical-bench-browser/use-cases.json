@@ -195,10 +195,10 @@
        "label": {
         "key": "systems.stat.scenarios",
         "params": {
-         "count": 2
+         "count": 4
         }
        },
-       "value": 2
+       "value": 4
       },
       "name": "Stamp the page",
       "outcomes": [],
@@ -584,7 +584,7 @@
       "key": "case.nominal"
      },
      "outcomes": [],
-     "scenarios": "2",
+     "scenarios": "4",
      "status": {
       "text": {
        "key": "common.covered"
@@ -609,10 +609,10 @@
      "label": {
       "key": "systems.stat.scenarios",
       "params": {
-       "count": 2
+       "count": 4
       }
      },
-     "value": "2"
+     "value": "4"
     },
     {
      "label": {
@@ -625,12 +625,20 @@
    "name": "Stamp the page",
    "played": [
     {
-     "key": "arrival/late-page.feature:6|The note of a page still loading is not an effect of the gesture",
+     "key": "arrival/late-page.feature:7|The note of a page still loading is not an effect of the gesture",
      "scenario": "The note of a page still loading is not an effect of the gesture"
     },
     {
-     "key": "arrival/late-page.feature:11|The note of a page still loading is told apart from what the gesture left unverified",
+     "key": "arrival/late-page.feature:12|The note of a page still loading is told apart from what the gesture left unverified",
      "scenario": "The note of a page still loading is told apart from what the gesture left unverified"
+    },
+    {
+     "key": "arrival/late-page.feature:22|What a gesture must not show is read once the page drew its answer",
+     "scenario": "What a gesture must not show is read once the page drew its answer"
+    },
+    {
+     "key": "arrival/late-page.feature:27|A warning the gesture must not raise is read once the page drew its answer",
+     "scenario": "A warning the gesture must not raise is read once the page drew its answer"
     }
    ],
    "rights": [
@@ -664,6 +672,14 @@
       "routes": [
        "GET /late/seen",
        "POST /late/stamp"
+      ]
+     },
+     {
+      "label": {
+       "key": "unverified.duringLoading"
+      },
+      "routes": [
+       "GET /late/seen"
       ]
      }
     ],

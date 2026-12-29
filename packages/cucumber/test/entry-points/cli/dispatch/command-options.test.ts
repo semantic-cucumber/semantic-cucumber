@@ -9,7 +9,7 @@ describe('the options each command reads', () => {
     expect(optionRefusal(['generate', 'system', '--family', 'database', '--with-behaviour'])).toBeUndefined();
     expect(optionRefusal(['generate', 'actor', 'visitor', '--kind', 'Anonymous'])).toBeUndefined();
     expect(
-      optionRefusal(['generate', 'use-case', '--description', 'Place an order', '--name', 'placeOrder', '--event', 'stockShortage', '--new-event', 'inventory:inventory:StockLow', '--page', 'OrderPage', '--access', 'public']),
+      optionRefusal(['generate', 'use-case', '--description', 'Place an order', '--name', 'placeOrder', '--message', 'stockShortage', '--new-message', 'inventory:inventory:StockLow', '--page', 'OrderPage', '--access', 'public']),
     ).toBeUndefined();
     expect(optionRefusal(['history', 'collect', '--into', 'team/ti-results'])).toBeUndefined();
     expect(optionRefusal(['history', 'backfill', '--since', '30'])).toBeUndefined();

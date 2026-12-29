@@ -3,13 +3,14 @@ import { partialRunShownOf } from '../frame/partial-run-banner';
 import { interruptedRunShownOf } from '../frame/interrupted-run-banner';
 import { DEFAULT_LOCALE, type Locale } from '../../../../i18n/locale';
 import { createTranslator } from '../../../../i18n/translate';
-import { ELEMENT_BOX_SOURCE, rrwebBundle } from '@semantic-cucumber/replay';
+import { ELEMENT_BOX_SOURCE, rrwebBundle } from '@semantic-cucumber/replay/internal';
 import { ELEMENT_BOX_GLOBAL } from '../back/explorer/screens/scenario/replay/shown-place';
 import { ApiComparisonDialog } from '../back/explorer/screens/apis/ApiComparisonDialog';
 import { ApisScreen } from '../back/explorer/screens/apis/ApisScreen';
 import { EventSheetScreen } from '../back/explorer/screens/events/EventSheetScreen';
 import { EventsScreen } from '../back/explorer/screens/events/EventsScreen';
 import { FRAME_STYLE, REPORT_FRAME_STYLE } from '../../shared/frame/frame-bar';
+import { unobservedIn, unobservedNoticesOf } from '../../../../model/judgements/project/run/unobserved/unobserved-notices';
 import { frameScreenOf } from '../frame/frame-view';
 import { settingsViewOf } from '../frame/settings-view';
 import { titleViewOf } from '../frame/title-view';
@@ -51,8 +52,11 @@ import { CATALOGS_ID, PAGE_FACTS_ID, pageFactsOf } from './page-facts';
 import { embedJsonInScript } from '../../../../support/script-json';
 import type { ReportDocumentInput } from './ReportDocument';
 
-// The editor's texts weigh a fifth of the catalogs and no report shows one: the page carries the others only.
-const REPORT_CATALOGS = Object.fromEntries(Object.entries(CATALOGS).map(([locale, catalog]) => [locale, Object.fromEntries(Object.entries(catalog).filter(([key]) => !key.startsWith('editor.')))]));
+// The texts of the editor and of the commands weigh a fifth of the catalogs, and no page shows one.
+const SAID_ELSEWHERE = ['cli.', 'configuration.', 'editor.', 'existing.', 'generate.', 'wizard.'];
+const REPORT_CATALOGS = Object.fromEntries(
+  Object.entries(CATALOGS).map(([locale, catalog]) => [locale, Object.fromEntries(Object.entries(catalog).filter(([key]) => !SAID_ELSEWHERE.some((family) => key.startsWith(family))))]),
+);
 
 const SCREENS_FROM_MODEL = {
   incomplete: IncompleteScreen,
@@ -118,7 +122,7 @@ export function reportPagePartsOf(model: ReportModel, options: RenderOptions = {
       homeView: embedJsonInScript(homeView),
       frontHomeView: embedJsonInScript(frontHomeView),
       rightsView: embedJsonInScript(rightsView),
-      frameView: embedJsonInScript(frameScreenOf(partialRunShownOf(partialRun, upgraded), sourcesChanged, interruptedRunShownOf(upgraded, partialRun))),
+      frameView: embedJsonInScript(frameScreenOf(partialRunShownOf(partialRun, upgraded), sourcesChanged, interruptedRunShownOf(upgraded, partialRun), unobservedNoticesOf(unobservedIn(upgraded.execution)))),
       titleView: embedJsonInScript(titleViewOf(Boolean(upgraded.execution), upgraded.project, services, projectMenu(projects))),
       settingsView: embedJsonInScript(settingsViewOf(Object.keys(CATALOGS), LOCALE_FLAGS, settings)),
       [CATALOGS_ID]: embedJsonInScript(REPORT_CATALOGS),
@@ -140,7 +144,7 @@ export function reportPagePartsOf(model: ReportModel, options: RenderOptions = {
           ? `${rrwebBundle()}\n;globalThis.${ELEMENT_BOX_GLOBAL} = (${ELEMENT_BOX_SOURCE});`.replace(/<\/script/gi, '<\\/script')
           : '',
       client: `${clientScript()}${rail === undefined ? '' : `<script src="${serverPagesScriptAddress()}"></script>`}`,
-      presence: presence ? presenceScript(translate('presence.waiting'), true) : '',
+      presence: presence ? presenceScript({ waiting: translate('presence.waiting'), reopen: translate('presence.reopen') }, true) : '',
     },
   };
 }

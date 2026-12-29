@@ -1,4 +1,4 @@
-import type { ReplayAssets } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import type { ActorKind } from '../../../analysis/declarations/actor-kinds';
 import type { HttpRoute } from '../../../analysis/declarations/actions';
 import type { EventDeclaration } from '../../../analysis/declarations/events';
@@ -19,7 +19,7 @@ import { referenceKeyOf, type Execution, type ScenarioRun } from '../../facts/ru
 import { fedEventsOf, type FedEvent } from '../../facts/run/fed-events';
 import { rawRequestsOf, type RawRequestEntry } from '../../facts/run/raw-requests';
 import { modelSystemsOf } from './coverage/declared-systems';
-import { isInherited, type OutboundEffect, type ScenarioModel } from '../../scenario-model';
+import { isInherited, type OutboundEffect, type ScenarioModel, type StateEffect } from '../../scenario-model';
 import type { CaseProof } from './cases/case-proof';
 import { readScenarioScopes, scopeFindingsOf, type ScenarioScope, type ScopeFinding } from './cases/scope-reading';
 import { UseCaseChecklists } from './cases/use-case-checklists';
@@ -37,6 +37,7 @@ import { playsSeveralActs } from '../../acts';
 import { scenarioListsOf, type ScenarioOfSeveralActs } from './migration/scenarios-of-one-act';
 import { buildQuality, type Quality } from './migration/quality';
 import { buildOutbound } from './outbound';
+import { buildStateChangesByAct, keepsStateChangeOn } from './use-cases/state-changes-by-act';
 import { playedPartOf, type PlayedPart } from './run/played-part';
 import { reportRunsOf, type RunsOf } from './run/run-reading';
 import { buildScenarioEntries } from './scenario-entries';
@@ -107,9 +108,10 @@ export interface EventEntry {
   /** The name in the report and the `type` on the wire. */
   readonly id: string;
   readonly topic: string;
+  readonly bus?: string;
   /** '—' outside the folder convention. */
   readonly domain: string;
-  /** Who publishes it (`semantics/events/<producer>.ts`); absent when an action declares it, or from an older model. */
+  /** Who publishes it (`semantics/messages/<producer>.ts`); absent when an action declares it, or from an older model. */
   readonly producer?: string;
   readonly scenarios: number;
   /** Effects, states and absences those scenarios observe, deduplicated. */
@@ -168,6 +170,8 @@ export interface ActionEntry {
   /** Purely observed: « under this context, this code », never « this role allows ». */
   readonly contexts: readonly PermissionContext[];
   readonly effects: readonly ReportEffect[];
+  /** The changes of its own states its scenarios check; absent from a model frozen before. */
+  readonly stateChanges?: readonly StateEffect[];
   /** Expected cases, plus the observed ones outside the checklist. */
   readonly cases: readonly CaseEntry[];
   /** The checklist of its message entry, when a message triggers it: scenarios that trigger it, classified. */
@@ -310,8 +314,8 @@ export interface PermissionContext {
 }
 
 
-/** The analysis the report reads: all of it but what only an editor uses. */
-export type ReportAnalysis = Omit<CheckResult, 'editor'>;
+/** What the report reads of the analysis. */
+export type AnalysisFacts = Pick<CheckResult, 'featureFiles' | 'models' | 'actions' | 'events' | 'families' | 'actorKinds' | 'apis' | 'pages' | 'orphanDomains' | 'unmatched'>;
 
 /** What the report reads beside the analysis: each part absent in pure analysis. */
 export interface ReportModelOptions {
@@ -319,11 +323,14 @@ export interface ReportModelOptions {
   readonly http?: RouteReading;
   /** The runs of every stack played. */
   readonly runs?: readonly ScenarioRun[];
+  /** The name of its package, which names the domain of a suite without folders. */
   readonly project?: string;
-  readonly replayAssets?: ReplayAssets;
+  /** The name the project chose to be shown under. */
+  readonly shownName?: string;
+  readonly replayAssets?: Adapters.ReplayAssets;
 }
 
-export function buildReportModel(checked: ReportAnalysis, { http: reading, runs, project, replayAssets }: ReportModelOptions = {}): ReportModel {
+export function buildReportModel(checked: AnalysisFacts, { http: reading, runs, project, shownName, replayAssets }: ReportModelOptions = {}): ReportModel {
   const http = inventoryOf(reading);
   const families = checked.families ?? [];
   const reportRuns = reportRunsOf(runs);
@@ -343,7 +350,7 @@ export function buildReportModel(checked: ReportAnalysis, { http: reading, runs,
   const outbound = buildOutbound(result.models, corpus);
   const checklists = new UseCaseChecklists(counted.models, index, scopes, reportRuns.runsOf);
   const rawRequests = rawRequestsOf(index.names.filter((name) => index.isRawRequest(name)), counted.models, http?.routes ?? []);
-  const judgement = { models: counted.models, index, checklists, branches, branchesThrough: branchesPlayedThrough(counted.models, relationOf), outbound, families, runs: reportRuns, actorKinds: result.actorKinds };
+  const judgement = { models: counted.models, index, checklists, branches, branchesThrough: branchesPlayedThrough(counted.models, relationOf), outbound, stateChanges: buildStateChangesByAct(result.models, corpus, keepsStateChangeOn(families)), families, runs: reportRuns, actorKinds: result.actorKinds };
   const actions = buildActionEntries(judgement);
   const events = buildEvents(result.events ?? [], counted.models, result.actions);
   const signals = new EmittedSignals(families);
@@ -351,12 +358,12 @@ export function buildReportModel(checked: ReportAnalysis, { http: reading, runs,
   const everyScenario = buildScenarioEntries({ models: result.models, featureDomains, runs: execution ?? [], signals, pages: pageDeclarations, scopes, accessByName: index.accessByName, casesWithoutStatusCodeOf: (model) => checklists.casesWithoutStatusCodeOf(model, result.actorKinds ?? {}), runsOf: reportRuns.runsOf });
   const { scenarios, scenariosWithOneAct, scenariosOfSeveralActs } = scenarioListsOf(everyScenario, result.models, counted.models, corpus);
   const coverageOn = (stackRuns: readonly ScenarioRun[]) => checklists.coverageOn(stackRuns, result.actorKinds);
-  const executionModel = buildExecutionModel({ runs: reportRuns, scenarios: everyScenario, apis: result.apis ?? [], project: project ?? null, replayAssets, coverageOn });
+  const executionModel = buildExecutionModel({ runs: reportRuns, scenarios: everyScenario, apis: result.apis ?? [], project: shownName ?? project ?? null, replayAssets, coverageOn });
   const routes = routeCoverageReader(http, { counted, index, featureDomains, runs: runsOfScenarios(runs ?? [], counted.models), execution: countedExecution });
   const fedEvents = fedEventsOf(execution ?? [], new Set((result.events ?? []).map((event) => event.id)));
 
   return {
-    project: project ?? null,
+    project: shownName ?? project ?? null,
     corpus: corpusHealthOf(result, matrix.unmapped, index.names.length, rawRequests.length, actions),
     ...modelSystemsOf(counted.models, families),
     actions,
@@ -384,7 +391,7 @@ export function buildReportModel(checked: ReportAnalysis, { http: reading, runs,
   };
 }
 
-function countedAnalysis(result: ReportAnalysis, corpus: JudgedCorpus): ReportAnalysis {
+function countedAnalysis(result: AnalysisFacts, corpus: JudgedCorpus): AnalysisFacts {
   return { ...result, models: result.models.filter((model) => !playsSeveralActs(model, corpus)) };
 }
 
@@ -394,13 +401,13 @@ function runsOfScenarios(runs: readonly ScenarioRun[], models: readonly Scenario
   return runs.filter((run) => keys.has(referenceKeyOf(run)));
 }
 
-function withRunReadingsOf(checked: ReportAnalysis, families: readonly SystemFamily[], runsOf: RunsOf): ReportAnalysis {
+function withRunReadingsOf(checked: AnalysisFacts, families: readonly SystemFamily[], runsOf: RunsOf): AnalysisFacts {
   const isOutbound = (system: string): boolean => families.some((family) => family.system === system && family.outbound);
   const read = (model: ScenarioModel, runs = runsOf([model])): ScenarioModel => withUnmockedQueries(withOutagesMet(model, runs, checked.apis ?? [], isOutbound), runs, checked.apis ?? [], isOutbound);
   return { ...checked, models: checked.models.map((model) => read(model)) };
 }
 
-function corpusHealthOf(result: ReportAnalysis, withoutModel: number, useCases: number, unnamed: number, actions: readonly ActionEntry[]): CorpusHealth {
+function corpusHealthOf(result: AnalysisFacts, withoutModel: number, useCases: number, unnamed: number, actions: readonly ActionEntry[]): CorpusHealth {
   return {
     features: result.featureFiles,
     scenarios: result.models.length,
@@ -412,7 +419,7 @@ function corpusHealthOf(result: ReportAnalysis, withoutModel: number, useCases: 
   };
 }
 
-function incompletenessOf(result: ReportAnalysis, execution: Execution | null, corpus: JudgedCorpus): Incompleteness {
+function incompletenessOf(result: AnalysisFacts, execution: Execution | null, corpus: JudgedCorpus): Incompleteness {
   return withDraftRequests(
     judgeScenarios(
       result.models,
@@ -449,6 +456,7 @@ function buildEvents(events: readonly EventDeclaration[], models: readonly Scena
     return {
       id: event.id,
       topic: event.topic,
+      ...(event.bus === undefined ? {} : { bus: event.bus }),
       domain: event.domain ?? NO_DOMAIN,
       ...(event.producer === undefined ? {} : { producer: event.producer }),
       scenarios: received.length,
@@ -459,6 +467,6 @@ function buildEvents(events: readonly EventDeclaration[], models: readonly Scena
   });
 }
 
-function featureDomainsOf(result: ReportAnalysis, project: string | undefined): FeatureDomains {
+function featureDomainsOf(result: AnalysisFacts, project: string | undefined): FeatureDomains {
   return new FeatureDomains([...new Set(result.models.map((model) => model.feature))], project ?? NO_DOMAIN);
 }

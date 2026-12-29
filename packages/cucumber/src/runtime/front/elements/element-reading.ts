@@ -1,4 +1,4 @@
-import type { DomProjection, SerializedLocator as Locator } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import type { Kind } from './kinds';
 import type { ElementTarget, Selector, SelectorOf } from './dom';
 
@@ -6,7 +6,7 @@ import type { ElementTarget, Selector, SelectorOf } from './dom';
 export interface ElementOptions<T, F extends string = string> {
   readonly description?: string;
   readonly capture?: boolean | string;
-  readonly read?: DomProjection['mode'];
+  readonly read?: Adapters.DomProjection['mode'];
   /** Replaces the default reading. Pure and serializable: it runs in the page. */
   readonly data?: (element: Element) => T;
   /** `{ key: sub-selector }`: each key read as the text of its sub-element — the common reading, without code. */
@@ -29,6 +29,11 @@ export function reading<T>(source: string): (element: Element) => T {
   return new Function(`return (${source})`)() as (element: Element) => T;
 }
 
+function twoReadings(name: string | undefined): Error {
+  const element = name === undefined ? 'A component' : `The component "${name}"`;
+  return new Error(`${element} gives both \`data\` and \`fields\`, two readings of which only \`data\` would be applied. Keep one of them.`);
+}
+
 /** `{ key: sub-selector }` → each key read as the text of its sub-element. */
 function fieldsReading(fields: Readonly<Record<string, string>>): (element: Element) => Record<string, string> {
   return reading(
@@ -40,11 +45,13 @@ function fieldsReading(fields: Readonly<Record<string, string>>): (element: Elem
 
 export function selectorOf<K extends Kind, T, F extends string = never>(
   kind: K,
-  select: Locator,
+  select: Adapters.SerializedLocator,
   data: (element: Element) => T,
   options: ElementOptions<T, F>,
-  extra: Pick<Selector, 'items' | 'gestures' | 'rows' | 'name' | 'shownWhen'> = {},
+  extra: Pick<Selector, 'items' | 'gestures' | 'rows' | 'name' | 'shownWhen' | 'multiple'> = {},
 ): SelectorOf<K, NoInfer<ReadingOf<T, F>>> {
+  // The fields of a list with row actions find a row, whatever reads it: elsewhere `data` would silently win.
+  if (options.data !== undefined && options.fields !== undefined && extra.rows === undefined) throw twoReadings(extra.name);
   const given = options.fields === undefined ? undefined : (fieldsReading(options.fields) as (element: Element) => T);
   return <SelectorOf<K, ReadingOf<T, F>>>{
     kind,

@@ -11,6 +11,7 @@ export const reportCommon: Catalog<keyof typeof reference> = {
   "ways.scenarios": { one: "{count} scénario", other: "{count} scénarios" },
   "ways.toPlay": "à jouer",
   "ways.neverPlayed": "jamais jouée",
+  "ways.stoppedByRefusal": "arrêtée par un refus",
   "ways.notPlayedByThisRun": "non jouée par ce run",
   "ways.failedOf": "{failed}/{total} en échec",
   "view.box": "Box",
@@ -27,7 +28,9 @@ export const reportCommon: Catalog<keyof typeof reference> = {
   "common.untested": "Non testé",
   "common.partlyTested": "Testé en partie",
   "family.mail": "Mail",
-  "family.event": "Événement",
+  // night-review:start message-rename
+  "family.event": "Bus de messages",
+  // night-review:end
   "family.partner": "API externe",
   "family.ui": "Interface",
   "common.actions": { one: "{count} use case", other: "{count} use cases" },
@@ -53,7 +56,9 @@ export const reportCommon: Catalog<keyof typeof reference> = {
   "actorKind.webhook": "Webhook",
   "actorKind.system": "Système",
   "systemType.mail": "Boîte mail",
-  "systemType.event": "Événement",
+  // night-review:start message-rename
+  "systemType.event": "Bus de messages",
+  // night-review:end
   "systemType.partner": "API externe",
   "systemType.base": "Base de données",
   "systemType.cache": "Cache",
@@ -106,9 +111,13 @@ export const reportCommon: Catalog<keyof typeof reference> = {
   "explore.source.polish": "À peaufiner",
   "explore.source.paths": "Scénarios avec chemins",
   "explore.source.silent": "Effets non vérifiés",
-  "explore.group.events": "Événements",
+  // night-review:start message-rename
+  "explore.group.events": "Messages",
+  // night-review:end
   "explore.group.byDomain": "Scénarios par domaine",
-  "explore.triggeredByEvent": "Déclenché par un événement",
+  // night-review:start message-rename
+  "explore.triggeredByEvent": "Déclenché par un message",
+  // night-review:end
   "explore.httpAction": "Use case HTTP",
   "explore.noScenario": "Aucun scénario.",
   "explore.kind.all": "Tous",
@@ -135,18 +144,25 @@ export const reportCommon: Catalog<keyof typeof reference> = {
   "chain.receiversZoom": { one: "{count} scénario · zoom ⤢", other: "{count} scénarios · zoom ⤢" },
   "chain.zoomUnavailable": "détail indisponible",
   "chain.reactionOf": { one: "réaction", other: "réaction de ses {count} scénarios" },
-  "chain.seenIn": "vue dans {seen} des {total} scénarios qui reçoivent l'événement",
-  "chain.seenInAll": { one: "vue dans le scénario qui reçoit l'événement", other: "vue dans les {count} scénarios qui reçoivent l'événement" },
-  "chain.neverSeen": { one: "attendue, jamais vue dans le scénario qui reçoit l'événement", other: "attendue, jamais vue dans les {count} scénarios qui reçoivent l'événement" },
+  // night-review:start message-rename
+  "chain.seenIn": "vue dans {seen} des {total} scénarios qui reçoivent le message",
+  "chain.seenInAll": { one: "vue dans le scénario qui reçoit le message", other: "vue dans les {count} scénarios qui reçoivent le message" },
+  "chain.neverSeen": { one: "attendue, jamais vue dans le scénario qui reçoit le message", other: "attendue, jamais vue dans les {count} scénarios qui reçoivent le message" },
+  // night-review:end
   "chain.checkedAbsent": { one: "{count} vérifie qu'elle n'a pas lieu", other: "{count} vérifient qu'elle n'a pas lieu" },
   "box.noInput": "aucune entrée",
+  // night-review:start J-drivers
+  "box.http.unanswered": { one: "{expected} attendu · aucune réponse relevée", other: "{expected} attendus · aucune réponse relevée" },
+  // night-review:end
   "box.http.unexpected": "{expected} attendu · {received} reçu",
   "box.notProduced": "non produit",
   "box.noSideEffect": "aucun effet de bord",
   "box.inputs": "Entrées",
   "box.outputs": "Sorties",
-  "box.eventReceived": "Événement reçu",
-  "box.calledDuringTheEvent": "{operations} · appelé pendant l'événement, provenance non vérifiée",
+  // night-review:start message-rename
+  "box.eventReceived": "Message reçu",
+  "box.calledDuringTheEvent": "{operations} · appelé pendant le traitement du message, provenance non vérifiée",
+  // night-review:end
   "box.otherReaction": "observé",
   "box.sentByPage": "Envoyé par la page",
   "sheet.openInExplorer": "Ouvrir dans l’Explorer →",
@@ -162,8 +178,10 @@ export const reportCommon: Catalog<keyof typeof reference> = {
   "unverified.duringLoading": "Pendant le chargement de la page",
   "box.staticCalls.title": { one: "{count} appel servi par un mapping statique", other: "{count} appels servis par des mappings statiques" },
   "box.staticCalls.why": "Ce scénario utilise des mappings statiques. Idéalement, ils devraient se limiter à la plomberie et ne pas servir à la préparation métier. Si ce n'est pas le cas, créez des Given dédiés pour rendre vos scénarios plus fidèles à votre logique métier. Un appel servi ici peut aussi être un appel que le service ne devrait pas faire.",
-  "box.handlers.question": "Avez-vous plusieurs handlers branchés sur cet événement ?",
-  "box.handlers.ifSo": "Si plusieurs handlers traitent cet événement, les effets vérifiés par les Then peuvent provenir d’un autre handler que celui du use case. Les informations disponibles ne permettent pas d’en déterminer l’origine avec certitude.",
+  // night-review:start message-rename
+  "box.handlers.question": "Avez-vous plusieurs handlers branchés sur ce message ?",
+  "box.handlers.ifSo": "Si plusieurs handlers traitent ce message, les effets vérifiés par les Then peuvent provenir d’un autre handler que celui du use case. Les informations disponibles ne permettent pas d’en déterminer l’origine avec certitude.",
+  // night-review:end
   "box.handlers.ifSoList": "Si oui :",
   "box.handlers.provenance": "les effets vérifiés par les Then peuvent provenir d’un autre handler que celui du use case, sans que leur origine puisse être déterminée avec certitude.",
   "box.handlers.unchecked": "les effets que vos Then ne vérifient pas, affichés à titre indicatif, peuvent venir d'un autre handler : ils ne sont pas forcément des lacunes dans votre scénario.",
@@ -185,7 +203,9 @@ export const reportCommon: Catalog<keyof typeof reference> = {
   "sequence.testedApp": "l'application testée",
   "sequence.requestReceived": "Requête reçue par {app}",
   "sequence.responseOf": "Réponse de {app}",
-  "sequence.eventEmitted": "Événement émis",
+  // night-review:start message-rename
+  "sequence.eventEmitted": "Message émis",
+  // night-review:end
   "sequence.rowsWritten": { one: "{count} ligne écrite — valeurs réelles de cet INSERT", other: "{count} lignes écrites — valeurs réelles de cet INSERT" },
   "sequence.status": "statut {status}",
   "sequence.detail.declared": "{system} — {description}",
@@ -203,7 +223,9 @@ export const reportCommon: Catalog<keyof typeof reference> = {
   "replay.verb.dragTo": "glisser-déposer",
   "replay.verb.navigate": "navigation",
   "replay.messageReceived": "message {channel} reçu",
-  "replay.eventReceived": "événement reçu",
+  // night-review:start message-rename
+  "replay.eventReceived": "message reçu",
+  // night-review:end
   "replay.value": "« {value} »",
   "replay.towards": "vers {destination}",
   "replay.failsHere": "échoue sur cet écran",
@@ -235,7 +257,9 @@ export const reportCommon: Catalog<keyof typeof reference> = {
   "replay.checkedBy": "Vérifié par : {assertion}",
   "replay.zoneReadBy": "Zone lue par : {assertion}",
   "replay.messageKind": "Message {channel} reçu",
-  "replay.eventKind": "Événement reçu",
+  // night-review:start message-rename
+  "replay.eventKind": "Message reçu",
+  // night-review:end
   "replay.signsIn": "{actor} se connecte",
   "replay.failsWhileSigningIn": "échoue sur cet écran, pendant que {actor} se connecte",
   "sequence.unnamedActor": "Appelant",
@@ -272,10 +296,10 @@ export const reportCommon: Catalog<keyof typeof reference> = {
   "sequence.technicalCalls": { one: "{count} appel technique (authent, infra) — hors use-case", other: "{count} appels techniques (authent, infra) — hors use-case" },
   "sequence.foot": { one: "{count} échange du use-case, dans l'ordre réel du SUT (le temps descend). Cliquez une flèche pour ses détails.", other: "{count} échanges du use-case, dans l'ordre réel du SUT (le temps descend). Cliquez une flèche pour ses détails." },
   "holes.noAssertedEffect": "aucun effet de bord vérifié",
-  "holes.producesHint": "Ce scénario déclenche un effet qu'aucune phrase d'effet ne vérifie",
+  "holes.producesHint": "Ce scénario déclenche un effet qu'aucun scénario du use case ne vérifie en entier",
   "holes.strip.title": "{type} — {names}",
   "holes.produces": "produit un effet non vérifié",
-  "holes.none": "Aucun trou détecté. Un trou est un effet qu'aucun scénario de son use case ne vérifie.",
+  "holes.none": "Aucun trou détecté. Un trou est un effet observé pendant un use case et qu'aucun de ses scénarios ne vérifie en entier.",
   "holes.seeScenarios": "Voir les scénarios",
   "holes.count": { one: "effet non vérifié", other: "effets non vérifiés" },
   "apis.noReadEndpoint": "Aucun endpoint en lecture.",
@@ -320,7 +344,9 @@ export const reportCommon: Catalog<keyof typeof reference> = {
   "question.access.detail.forbiddenOnAuthenticated": "appelant refusé sur un accès authentifié",
   "question.access.detail.openWithoutToken": "réservé, ouvert à tous",
   "question.dependency.mail": "« {action} » — que se passe-t-il si le mail ne part pas ({system} en échec) ? Jamais testé.",
-  "question.dependency.event": "« {action} » — comment le service doit-il se comporter si la publication de l’événement échoue ({system}) ? Aucun scénario ne teste cette panne.",
+  // night-review:start message-rename
+  "question.dependency.event": "« {action} » — comment le service doit-il se comporter si la publication du message échoue ({system}) ? Aucun scénario ne teste cette panne.",
+  // night-review:end
   "question.dependency.other": "« {action} » — que se passe-t-il si {system} est indisponible ? Son échec n'est jamais testé.",
   "question.failing": "{system} en échec",
   "effect.entries": { one: "{count} entrée", other: "{count} entrées" },
@@ -340,4 +366,14 @@ export const reportCommon: Catalog<keyof typeof reference> = {
   "family.cache": "Cache",
   "family.storage": "Stockage du navigateur",
   "apis.untagged": "(sans tag)",
+  "effects.busLate": { one: "{count} scénario avait encore des messages en route sur le bus {boundMs} ms après son dernier step : le rapport peut ne pas afficher tous ses effets ({scenarios}).", other: "{count} scénarios avaient encore des messages en route sur le bus {boundMs} ms après leur dernier step : le rapport peut ne pas afficher tous leurs effets ({scenarios})." },
+  "effects.busUnverified": { one: "Le bus {buses} n'a pas pu dire si des messages étaient encore en route, parce que son moteur ne le sait pas ou que le bus n'a pas répondu. Un message tardif peut manquer, ou être compté dans le scénario suivant.", other: "Les bus {buses} n'ont pas pu dire si des messages étaient encore en route, parce que leur moteur ne le sait pas ou que le bus n'a pas répondu. Un message tardif peut manquer, ou être compté dans le scénario suivant." },
+  "effects.channelUnobserved": { one: "{count} scénario a été joué sans observer le canal push ({scenarios}). {reason} Une vérification qui porte sur ce canal ou un message envoyé sur ce canal échoue dans un tel scénario, et ses autres steps se jouent normalement.", other: "{count} scénarios ont été joués sans observer le canal push ({scenarios}). {reason} Une vérification qui porte sur ce canal ou un message envoyé sur ce canal échoue dans un tel scénario, et ses autres steps se jouent normalement." },
+  "effects.viewsBuiltLate": { one: "{count} vue a été construite après le démarrage du run : ni remise à zéro ni abonnée, construisez-la au chargement de son module ({views}).", other: "{count} vues ont été construites après le démarrage du run : ni remises à zéro ni abonnées, construisez-les au chargement de leur module ({views})." },
+  // night-review:start j12
+  "report.unobserved.title": "Observation incomplète",
+  "scenario.head.unobserved.channelRefused": "Canal push non observé ({system}). {cause}",
+  "scenario.head.unobserved.busLate": "Le bus {system} avait encore des messages en route {waitedMs} ms après le dernier step, et des effets peuvent manquer.",
+  "scenario.head.unobserved.viewBuiltLate": "La vue {system} a été construite après le démarrage du run, et n'a donc été ni remise à zéro ni abonnée.",
+  // night-review:end
 };

@@ -14,6 +14,8 @@ function capture() {
   return { console: { out: (line: string) => out.push(line), err: (line: string) => err.push(line) }, out, err };
 }
 
+const configurationIn = (root: string) => JSON.parse(fs.readFileSync(path.join(root, 'semantic-cucumber.json'), 'utf8')) as { mocks?: { mountPoints: Record<string, unknown> } };
+
 describe('semantic-cucumber init', () => {
   it('lays a back suite out from its map and its grid, its actors listed in init.ts and its views registering themselves', async () => {
     const root = projectWith({ 'package.json': '{}' });
@@ -25,7 +27,7 @@ describe('semantic-cucumber init', () => {
     const init = fs.readFileSync(path.join(semantics, 'init.ts'), 'utf8');
     expect(init).toContain(`.withDatabase({ url: process.env['DATABASE_URL'] ?? 'mysql://root@localhost:3306/${kebabCase(path.basename(root))}' })`);
     expect(init).toContain(".withBus({ url: process.env['BROKER_URL'] ?? 'kafka://localhost:9092' })");
-    expect(init).toContain(".withApi({ baseUrl: process.env['MOCK_BASE_URL'] ?? 'http://localhost:8080' })");
+    expect(init).toContain(".withExternalApis({ mockUrl: process.env['MOCK_BASE_URL'] ?? 'http://localhost:8080' })");
     expect(init).toContain('actors: { customer: Customer, merchandiser: Merchandiser }');
     expect(init).not.toContain('systems');
     expect(fs.readFileSync(path.join(semantics, 'domains/shipping/views/shipments.db.ts'), 'utf8')).toContain(
@@ -138,12 +140,27 @@ describe('semantic-cucumber init', () => {
 
     const semantics = path.join(root, 'test/integration/semantics');
     const init = fs.readFileSync(path.join(semantics, 'init.ts'), 'utf8');
-    expect(init).toContain("import { front } from '@semantic-cucumber/playwright';");
-    expect(init).toContain(".withApi('interception')");
+    expect(init).toContain("import { front } from '@semantic-cucumber/system';");
+    expect(init).toContain(".withExternalApis('interception')");
     expect(init).toContain('pages: [TasksPage, TaskDetailPage]');
     expect(fs.readFileSync(path.join(semantics, 'pages/task-detail.page.ts'), 'utf8')).toContain("route: '/task-detail',\n  scope: UI.by.css('main'),\n  access: 'public',");
     expect(fs.readFileSync(path.join(semantics, 'pages/tasks.page.ts'), 'utf8')).toContain("access: 'authenticated',");
     expect(fs.existsSync(path.join(semantics, 'systems/task-api.ts'))).toBe(true);
+  });
+
+  it('offers a front the natures of a person only, and writes its actors from the entry of the front', async () => {
+    const root = projectWith({ 'package.json': '{}' });
+    const offered = new Map<string, string[]>();
+    const prompter = scriptedPrompter(FRONT_ANSWERS);
+    const select: typeof prompter.select = async (message, choices, ...rest) => {
+      offered.set(message, choices.map((choice) => choice.name));
+      return prompter.select(message, choices, ...rest);
+    };
+
+    await runInit([], capture().console, { translate, cwd: root, prompter: async () => ({ ...prompter, select }) });
+
+    expect(offered.get(translate('generate.ask.actorKind'))).toEqual(['Human', 'Anonymous']);
+    expect(fs.readFileSync(path.join(root, 'test/integration/semantics/actors/member.actor.ts'), 'utf8')).toContain("from '@semantic-cucumber/cucumber/front';");
   });
 
   it('writes no connection in clear: each is read from the environment first', async () => {
@@ -198,13 +215,13 @@ describe('semantic-cucumber init', () => {
     const root = projectWith({ 'test/integration/semantics/init.ts': INIT_SOURCE });
     const { console, err } = capture();
 
-    expect(await runInit([], console, { translate, cwd: root, prompter: async () => scriptedPrompter(['test/integration']) })).toBe(1);
+    expect(await runInit([], console, { translate, cwd: root, prompter: async () => scriptedPrompter(['test/integration']) })).toBe(2);
     expect(err.join('\n')).toContain('semantic-cucumber generate');
   });
 
   it('refuses to run outside a terminal, pointing to generate', async () => {
     const { console, err } = capture();
-    expect(await runInit([], console, { translate, cwd: projectWith({}) })).toBe(1);
+    expect(await runInit([], console, { translate, cwd: projectWith({}) })).toBe(2);
     expect(err.join('\n')).toContain('generate');
   });
 
@@ -218,7 +235,7 @@ describe('semantic-cucumber init', () => {
     const semantics = path.join(root, 'test/integration/semantics');
     const init = fs.readFileSync(path.join(semantics, 'init.ts'), 'utf8');
     expect(init).toContain('actors: { visitor: Actors.Anonymous }');
-    expect(init).toContain("import { Actors, initSemantics } from '@semantic-cucumber/cucumber';");
+    expect(init).toContain("import { Actors } from '@semantic-cucumber/cucumber/front';");
     expect(fs.existsSync(path.join(semantics, 'actors'))).toBe(false);
     expect(out.join('\n')).not.toContain('visitor.actor.ts');
   });
@@ -287,14 +304,14 @@ describe('semantic-cucumber init', () => {
   });
 
   it('writes the path that tells an API apart at the address of the mocks', async () => {
-    const root = projectWith({ 'package.json': '{}' });
+    const root = projectWith({ 'package.json': '{ "name": "orders" }' });
     const { console, out } = capture();
     const answers = [...FRONT_ANSWERS.slice(0, -5), 'api/tasks/', '', '', '', true];
 
-    expect(await runInit([], console, { translate, cwd: root, prompter: async () => scriptedPrompter(answers) })).toBe(0);
+    expect(await runInit([], console, { translate, cwd: root, drawId: () => 'k3v9x2mq4tza', prompter: async () => scriptedPrompter(answers) })).toBe(0);
 
     expect(fs.readFileSync(path.join(root, 'semantic-cucumber.json'), 'utf8')).toBe(
-      ['{', '  "mocks": {', '    "mountPoints": {', '      "task-api": { "at": "/api/tasks" }', '    }', '  }', '}', ''].join('\n'),
+      ['{', '  "project": {', '    "id": "k3v9x2mq4tza",', '    "name": "orders"', '  },', '  "mocks": {', '    "mountPoints": {', '      "task-api": { "at": "/api/tasks" }', '    }', '  }', '}', ''].join('\n'),
     );
     expect(out.join('\n')).toMatch(/task-api is called under <application address>\/api\/tasks +\(semantic-cucumber\.json\)/);
   });
@@ -308,7 +325,7 @@ describe('semantic-cucumber init', () => {
 
     expect(prompter.asked.filter((question) => question.endsWith('<WireMock address>'))).toEqual(['  customers   <WireMock address>', '  carrier     <WireMock address>']);
     expect(out.filter((line) => line.includes('one WireMock stands in for every API'))).toHaveLength(1);
-    expect(JSON.parse(fs.readFileSync(path.join(root, 'semantic-cucumber.json'), 'utf8'))).toEqual({ mocks: { mountPoints: { carrier: { at: '/carrier' } } } });
+    expect(configurationIn(root)).toEqual({ project: expect.anything(), mocks: { mountPoints: { carrier: { at: '/carrier' } } } });
   });
 
   it('shows a front that calls a WireMock the address of WireMock, and an intercepting one its own', async () => {
@@ -343,7 +360,7 @@ describe('semantic-cucumber init', () => {
     expect(await runInit([], capture().console, { translate, cwd: root, prompter: async () => prompter })).toBe(0);
 
     expect(prompter.asked).toContain('  carrier-api   <application address>');
-    expect(JSON.parse(fs.readFileSync(path.join(root, 'semantic-cucumber.json'), 'utf8'))).toEqual({ mocks: { mountPoints: { 'carrier-api': { at: '/api/carriers' } } } });
+    expect(configurationIn(root)).toEqual({ project: expect.anything(), mocks: { mountPoints: { 'carrier-api': { at: '/api/carriers' } } } });
   });
 
   it('asks again for a path that is no path, or that holds the path of another API', async () => {
@@ -354,17 +371,18 @@ describe('semantic-cucumber init', () => {
     expect(await runInit([], console, { translate, cwd: root, prompter: async () => scriptedPrompter(answers) })).toBe(0);
 
     expect(err).toHaveLength(2);
-    expect(JSON.parse(fs.readFileSync(path.join(root, 'semantic-cucumber.json'), 'utf8'))).toEqual({
+    expect(configurationIn(root)).toEqual({
+      project: expect.anything(),
       mocks: { mountPoints: { catalog: { at: '/api' }, payments: { at: '/payments' } } },
     });
   });
 
-  it('writes no semantic-cucumber.json when no API has a path', async () => {
+  it('writes no path in semantic-cucumber.json when no API has one', async () => {
     const root = projectWith({ 'package.json': '{}' });
 
     await runInit([], capture().console, { translate, cwd: root, prompter: async () => scriptedPrompter(FRONT_ANSWERS) });
 
-    expect(fs.existsSync(path.join(root, 'semantic-cucumber.json'))).toBe(false);
+    expect(configurationIn(root).mocks).toBeUndefined();
   });
 
   it('asks nothing of the address of the mocks when the grid names no API', async () => {
@@ -379,20 +397,18 @@ describe('semantic-cucumber init', () => {
     expect(out.filter((line) => line.includes('one WireMock stands in for every API'))).toEqual([]);
   });
 
-  // Before, init never read the file: a broken one stopped a suite that did not need it.
-  it('starts the suite though semantic-cucumber.json cannot be read, saying the paths will not be written there', async () => {
-    const broken = projectWith({ 'package.json': '{}', 'semantic-cucumber.json': '{ broken' });
-    const notAnObject = projectWith({ 'package.json': '{}', 'semantic-cucumber.json': '{ "mocks": [] }' });
+  // init always writes the identity of the project there: it cannot start a suite beside a file it cannot add to.
+  it.each([['{ broken'], ['{ "mocks": [] }']])('refuses to start the suite beside a semantic-cucumber.json that cannot be read, %s, before any question on it', async (own) => {
+    const root = projectWith({ 'package.json': '{}', 'semantic-cucumber.json': own });
     const { console, err } = capture();
-    const prompter = scriptedPrompter([...FRONT_ANSWERS.slice(0, -5), '', '', '', true]);
+    const prompter = scriptedPrompter(FRONT_ANSWERS);
 
-    expect(await runInit([], console, { translate, cwd: broken, prompter: async () => prompter })).toBe(0);
-    expect(await runInit([], capture().console, { translate, cwd: notAnObject, prompter: async () => scriptedPrompter(FRONT_ANSWERS) })).toBe(0);
+    expect(await runInit([], console, { translate, cwd: root, prompter: async () => prompter })).toBe(2);
 
-    expect(prompter.asked.filter((question) => question.endsWith('<application address>'))).toEqual([]);
-    expect(err.join('\n')).toContain('semantic-cucumber.json');
-    expect(fs.readFileSync(path.join(broken, 'semantic-cucumber.json'), 'utf8')).toBe('{ broken');
-    expect(fs.existsSync(path.join(broken, 'test/integration/semantics/init.ts'))).toBe(true);
+    expect(prompter.asked).toHaveLength(1);
+    expect(err.join('\n')).toMatch(/semantic-cucumber\.json.*(Fix it|mocks)/s);
+    expect(fs.readFileSync(path.join(root, 'semantic-cucumber.json'), 'utf8')).toBe(own);
+    expect(fs.existsSync(path.join(root, 'test/integration/semantics'))).toBe(false);
   });
 
   it('lists in the recap no path semantic-cucumber.json already gives the API', async () => {
@@ -410,7 +426,8 @@ describe('semantic-cucumber init', () => {
 
     await runInit([], capture().console, { translate, cwd: root, prompter: async () => scriptedPrompter(answers) });
 
-    expect(JSON.parse(fs.readFileSync(path.join(root, 'semantic-cucumber.json'), 'utf8'))).toEqual({
+    expect(configurationIn(root)).toEqual({
+      project: expect.anything(),
       locale: 'fr',
       mocks: { mountPoints: { 'task-api': { at: '/api/tasks' } } },
     });
@@ -429,7 +446,7 @@ describe('semantic-cucumber init', () => {
 
     expect(err).toHaveLength(2);
     expect(err[0]).toContain('already mounts task-api at /tasks');
-    expect(JSON.parse(fs.readFileSync(path.join(root, 'semantic-cucumber.json'), 'utf8')).mocks.mountPoints['task-api']).toEqual({ at: '/tasks' });
+    expect(configurationIn(root).mocks?.mountPoints['task-api']).toEqual({ at: '/tasks' });
   });
 
   it('asks the path of an API once, though two domains name it', async () => {

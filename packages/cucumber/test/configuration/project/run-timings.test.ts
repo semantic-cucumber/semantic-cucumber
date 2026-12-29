@@ -8,7 +8,7 @@ import { RUN_STREAM_MARKERS } from '../../../src/support/run-stream';
 const { plan: PLAN_MARKER, phase: PHASE_MARKER } = RUN_STREAM_MARKERS;
 import { expectedDurations, median, readRunTimings, scenarioWeights, withRunRecorded, writeRunTimings, type RunTimings } from '../../../src/configuration/project/run-timings';
 
-const none: RunTimings = { version: 1, stacks: {} };
+const none: RunTimings = { format: 1, stacks: {} };
 
 describe('what a run is expected to take', () => {
   it('is the median of the last runs, so one abnormal run does not move it', () => {

@@ -1,32 +1,38 @@
+import { heldByRank } from '../http/stub-ranks';
+import type { Adapters } from '../adapters';
 import { rememberCache } from '../http/caches';
 import { recordedRequest, type ExternalApiDriver, type RecordedRequest, type SeenRequest, type StubDefinition } from '../http/external-api.driver';
 import { factsOfServedFile } from '../http/served-file';
 import { stubAnswers, type StubbedRequest } from '../http/stub-match';
 
-export interface InterceptedRequest {
+export interface InterceptedRequestShape {
   readonly method: string;
   readonly url: string;
   readonly headers: Readonly<Record<string, string>>;
   readonly body: string;
 }
 
-export interface InterceptedResponse {
+export type InterceptedRequest = Adapters.InterceptedRequest;
+
+export interface InterceptedResponseShape {
   readonly status: number;
   readonly body: string | Uint8Array;
   /** None for an answer without a body. */
   readonly contentType?: string;
 }
 
-/** A mocked incoming socket. */
-export interface WebSocketRouteHandle {
+export type InterceptedResponse = Adapters.InterceptedResponse;
+
+export interface WebSocketRouteHandleShape {
   /** Waits for the application to open the socket, then pushes: the test has nothing to synchronize. */
   send(message: string): Promise<void>;
   /** Each frame the page sends from now on, as text, whichever of its documents opened the socket. */
   onMessage(listener: (frame: string) => void): void;
 }
 
-/** The browser's network interception port, implemented by the corpus (Playwright `page.route`). */
-export interface BrowserNetwork {
+export type WebSocketRouteHandle = Adapters.WebSocketRouteHandle;
+
+export interface BrowserNetworkShape {
   /** Set once, on an open page. `null` lets the call through to the real network. */
   route(handle: (request: InterceptedRequest) => InterceptedResponse | null): Promise<void>;
 
@@ -36,6 +42,8 @@ export interface BrowserNetwork {
    */
   routeWebSocket(urlGlob: string): WebSocketRouteHandle;
 }
+
+export type BrowserNetwork = Adapters.BrowserNetwork;
 
 interface RecordedByStub {
   /** Absent for a call no stub answered: kept, as WireMock keeps it in its journal. */
@@ -57,7 +65,12 @@ export class BrowserApiDriver implements ExternalApiDriver {
   private recordedRequests: RecordedByStub[] = [];
   private routed = false;
 
-  constructor(private readonly network: BrowserNetwork) {
+  /** @internal */
+  static of(network: BrowserNetwork): BrowserApiDriver {
+    return new BrowserApiDriver(network);
+  }
+
+  private constructor(private readonly network: BrowserNetwork) {
     rememberCache(() => this.reset());
   }
 
@@ -70,12 +83,9 @@ export class BrowserApiDriver implements ExternalApiDriver {
   }
 
   async stub(stub: StubDefinition): Promise<void> {
-    if (stub.after !== undefined) {
-      this.afterWrites.set(stub.name, stub);
-      return this.ensureRouted();
-    }
-    this.placedStubs.set(stub.name, stub);
-    this.bodies.set(stub.name, stub.response.body);
+    const held = stub.after === undefined ? this.placedStubs : this.afterWrites;
+    heldByRank(held, stub);
+    if (stub.after === undefined) this.bodies.set(stub.name, stub.response.body);
     await this.ensureRouted();
   }
 
@@ -155,9 +165,9 @@ export class BrowserApiDriver implements ExternalApiDriver {
     return { ...after, response: { ...after.response, body } };
   }
 
-  /** The highest priority (lowest number) first, as WireMock does. */
+  /** The highest priority (lowest number) first, then the last posed, as WireMock does. */
   private matching(stubs: readonly StubDefinition[], request: InterceptedRequest): StubDefinition | undefined {
-    return [...stubs].sort((a, b) => (a.priority ?? 1) - (b.priority ?? 1)).find((stub) => stubAnswers(stub, request));
+    return [...stubs].reverse().sort((a, b) => (a.priority ?? 1) - (b.priority ?? 1)).find((stub) => stubAnswers(stub, request));
   }
 }
 

@@ -1,3 +1,6 @@
+import { RefusedInput } from '../../support/failures/refused-input';
+import type { RunFileConfig } from './schema/run-config-schema';
+
 
 /** Where the run leaves the stacks it plays: the report reads it, a suite may too. */
 export const STACK_ENVIRONMENT_VARIABLE = 'SEMANTIC_CUCUMBER_STACK';
@@ -9,29 +12,16 @@ export const DECLARED_SCENARIOS_ENVIRONMENT_VARIABLE = 'SEMANTIC_CUCUMBER_DECLAR
 /** With `--all-scenarios`: the stack's expression, which the report evaluates to mark the migrated scenarios. */
 export const MIGRATION_ENVIRONMENT_VARIABLE = 'SEMANTIC_CUCUMBER_MIGRATION';
 
+export type StackSettings = Pick<RunFileConfig, 'stacks' | 'defaultStack' | 'matrix'>;
+
+/** One stack of `semantic-cucumber.json`: the variables it hands to `env.up` and to the suite. */
+export type StackDeclaration = NonNullable<StackSettings['stacks']>[string];
+
 /**
  * A variable of a stack: a value, or a list that adds up when stacks are combined —
  * `COMPOSE_PROFILES: ["postgres"]` and `["rabbit"]` give `postgres,rabbit`.
  */
-export type StackValue = string | readonly string[];
-
-/** One stack of `semantic-cucumber.json`: the variables it hands to `env.up` and to the suite. */
-export interface StackDeclaration {
-  readonly vars: Readonly<Record<string, StackValue>>;
-  /**
-   * The scenarios this stack plays, as a Cucumber tag expression — `"@migrated"` for a migration
-   * under way. Its tag names are the corpus's own.
-   */
-  readonly tags?: string;
-}
-
-export interface StackSettings {
-  readonly stacks?: Readonly<Record<string, StackDeclaration>>;
-  /** The stacks played when the command line names none. */
-  readonly defaultStack?: string | readonly string[];
-  /** What `--stack all` plays, one run each: a stack, or stacks combined. Each declared stack alone by default. */
-  readonly matrix?: readonly (string | readonly string[])[];
-}
+export type StackValue = NonNullable<StackDeclaration['vars']>[string];
 
 /** The name `--stack` takes to play every entry of the matrix, one run each. */
 const ALL_STACKS = 'all';
@@ -57,16 +47,16 @@ export function resolveStack(settings: StackSettings, requested: readonly string
   const known = Object.keys(declared);
   if (known.length === 0) {
     if (requested === undefined) return undefined;
-    throw new Error(`--stack ${requested.join(',')} is given, but semantic-cucumber.json declares no "stacks".`);
+    throw new RefusedInput(`--stack ${requested.join(',')} is given, but semantic-cucumber.json declares no "stacks".`);
   }
 
   const names = unique(requested ?? asList(settings.defaultStack));
   if (names.length === 0) {
-    throw new Error(`Choose a stack: --stack <${known.join('|')}>, or "defaultStack" in semantic-cucumber.json.`);
+    throw new RefusedInput(`Choose a stack: --stack <${known.join('|')}>, or "defaultStack" in semantic-cucumber.json.`);
   }
-  const unknown = names.filter((name) => declared[name] === undefined);
+  const unknown = names.filter((name) => !known.includes(name));
   if (unknown.length > 0) {
-    throw new Error(`Unknown stack ${unknown.map((name) => `"${name}"`).join(', ')}. Declared: ${known.join(', ')}.`);
+    throw new RefusedInput(`Unknown stack ${unknown.map((name) => `"${name}"`).join(', ')}. Declared: ${known.join(', ')}.`);
   }
 
   const tags = allOf(names.map((name) => declared[name]?.tags));
@@ -96,12 +86,12 @@ export function runFilterOf(tags: string | undefined, declared: string | undefin
  */
 export function stackMatrixOf(settings: StackSettings): readonly ResolvedStack[] {
   const declared = Object.keys(settings.stacks ?? {});
-  if (declared.length === 0) throw new Error(`--stack ${ALL_STACKS} is given, but semantic-cucumber.json declares no "stacks".`);
+  if (declared.length === 0) throw new RefusedInput(`--stack ${ALL_STACKS} is given, but semantic-cucumber.json declares no "stacks".`);
   if (declared.includes(ALL_STACKS)) {
-    throw new Error(`A stack cannot be named "${ALL_STACKS}": --stack ${ALL_STACKS} plays every stack, one run each.`);
+    throw new RefusedInput(`A stack cannot be named "${ALL_STACKS}": --stack ${ALL_STACKS} plays every stack, one run each.`);
   }
   const entries = settings.matrix ?? declared.map((name) => [name]);
-  if (entries.length === 0) throw new Error('semantic-cucumber.json: "matrix" is empty; it lists the stacks --stack all plays.');
+  if (entries.length === 0) throw new RefusedInput('semantic-cucumber.json: "matrix" is empty; it lists the stacks --stack all plays.');
   return entries.map((entry) => resolveStack(settings, asList(entry)) as ResolvedStack);
 }
 
@@ -155,7 +145,7 @@ function combinedVariables(
 }
 
 function conflict(variable: string, first: string, second: string): Error {
-  return new Error(
+  return new RefusedInput(
     `${variable} is set by both stacks "${first}" and "${second}": they cannot be played together. ` +
       'A list value (["…"]) adds up across stacks; a single value belongs to one stack only.',
   );

@@ -10,10 +10,10 @@ const translate = createTranslator(CATALOGS.en, 'en');
 const SHIPPING: FixtureFile = {
   path: 'semantics/domains/shipping/use-cases.ts',
   text: `
-    import { Events, UseCases } from '@semantic-cucumber/cucumber';
+    import { Messages, UseCases } from '@semantic-cucumber/cucumber';
     export const stopShipment = UseCases.create({
       description: 'Stop the shipment of a cancelled order',
-      message: Events.message<{ orderId: string }>({ topic: 'orders', event: 'OrderCancelled' }),
+      message: Messages.create<{ orderId: string }>({ topic: 'orders', name: 'OrderCancelled' }),
     });
   `,
 };
@@ -22,7 +22,7 @@ const RECEIVING: FixtureFile = {
   text: `
     import { When } from '@semantic-cucumber/cucumber';
     import { stopShipment } from '../semantics/domains/shipping/use-cases';
-    When.EventReceived('orders cancels the order {orderId:string}', (incoming, { orderId }) => incoming.deliver(stopShipment.message, { orderId }));
+    When.MessageReceived('orders cancels the order {orderId:string}', (incoming, { orderId }) => incoming.deliver(stopShipment.message, { orderId }));
   `,
 };
 const CANCELLED: FixtureFile = {

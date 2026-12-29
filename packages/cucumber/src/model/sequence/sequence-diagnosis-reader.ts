@@ -1,8 +1,9 @@
+import { CONFIGURATION_FILE } from '../../configuration/project/schema/configuration-file';
 import fs from 'node:fs';
 import path from 'node:path';
 import { lastSequenceStartOf, type SequenceStart } from '@semantic-cucumber/sequence-format';
 import { linesOfFile } from './file-lines';
-import { loadRunConfig } from '../../configuration/project/run-config';
+import { usableRunConfig } from '../../configuration/project/run-config';
 import {
   firstMissingStage,
   installCommandFor,
@@ -15,7 +16,6 @@ import {
 import { packageManifest } from '../../support/package-manifest';
 
 const OTEL_PACKAGE = '@semantic-cucumber/otel';
-export const RUN_CONFIG_FILE = 'semantic-cucumber.json';
 
 export interface SequenceDiagnosisSource {
   /** The folder the project is worked from: where its configuration and its trace are resolved. */
@@ -28,7 +28,7 @@ export function readSequenceDiagnosis({ projectPath, runFile }: SequenceDiagnosi
   const declaredTrace = readDeclaredTrace(projectPath);
   // A run, or a trace, older than the configuration was not played with this declaration: left from before, it
   // would pass for the run's own.
-  const declaredAt = modifiedAt(path.join(projectPath, RUN_CONFIG_FILE)) ?? 0;
+  const declaredAt = modifiedAt(path.join(projectPath, CONFIGURATION_FILE)) ?? 0;
   const since = (file: string): boolean => (modifiedAt(file) ?? -Infinity) >= declaredAt;
   const traceFile = declaredTrace === undefined ? undefined : path.resolve(projectPath, declaredTrace);
   const facts = {
@@ -41,7 +41,7 @@ export function readSequenceDiagnosis({ projectPath, runFile }: SequenceDiagnosi
   return {
     stage: firstMissingStage(facts),
     packageFound: facts.packageFound,
-    configFile: RUN_CONFIG_FILE,
+    configFile: CONFIGURATION_FILE,
     declarationLine: sequenceDeclarationLine(suggestedTraceOf({ projectPath, runFile })),
     installCommand: installCommandFor(takesLibraryFromYalc(projectPath)),
     startCommand: instrumentedStartCommand(readManifest(projectPath)?.scripts?.start),
@@ -75,11 +75,7 @@ export function suggestedTraceOf({ projectPath, runFile }: SequenceDiagnosisSour
 }
 
 function readEnvironment(projectPath: string): { readonly up?: string; readonly start?: string } | undefined {
-  try {
-    return loadRunConfig(projectPath).env;
-  } catch {
-    return undefined;
-  }
+  return usableRunConfig(projectPath).env;
 }
 
 /**
@@ -91,12 +87,7 @@ export function traceToJoin(given: string | undefined, projectPath: string): str
 }
 
 function readDeclaredTrace(projectPath: string): string | undefined {
-  try {
-    return loadRunConfig(projectPath).sequenceTrace;
-  } catch {
-    // A configuration that does not parse is reported where it is used; the diagnosis only reads.
-    return undefined;
-  }
+  return usableRunConfig(projectPath).sequenceTrace;
 }
 
 function modifiedAt(file: string): number | undefined {

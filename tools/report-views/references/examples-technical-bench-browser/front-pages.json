@@ -5,7 +5,7 @@
    {
     "key": "front.pages.declared",
     "params": {
-     "count": 14
+     "count": 34
     }
    },
    {
@@ -19,7 +19,7 @@
  "reserve": {
   "key": "front.actions.unmeasured",
   "params": {
-   "count": 23
+   "count": 73
   }
  },
  "sections": [
@@ -37,7 +37,36 @@
      "badge": null,
      "caption": null,
      "declaredElements": null,
-     "index": 7,
+     "index": 10,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/letters/:letterId",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "A letter"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 27,
      "noScenario": {
       "key": "front.page.noScenario"
      },
@@ -66,7 +95,36 @@
      "badge": null,
      "caption": null,
      "declaredElements": null,
-     "index": 11,
+     "index": 19,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/forms/boxes",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Boxes to tick"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 31,
      "noScenario": {
       "key": "front.page.noScenario"
      },
@@ -95,7 +153,94 @@
      "badge": null,
      "caption": null,
      "declaredElements": null,
-     "index": 8,
+     "index": 17,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/forms/states",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Controls enabled and disabled"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 20,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/forms/fields",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Fields refused"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 16,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/forms/lists",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Lists to choose from"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 28,
      "noScenario": {
       "key": "front.page.noScenario"
      },
@@ -111,6 +256,151 @@
       "key": "front.page.seenBy"
      },
      "title": "Notes saved by a classic form"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 23,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/forms/orders",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Orders to cancel or follow"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 22,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/forms/wishlist",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Products kept for later"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 15,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/forms/radios",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Radio groups of every make"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 21,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/forms/removals",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Rows to remove"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 18,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/forms/sign-in",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "Signing in with a password"
     },
     {
      "actions": [],
@@ -153,7 +443,123 @@
      "badge": null,
      "caption": null,
      "declaredElements": null,
+     "index": 6,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/club",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The club"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
      "index": 4,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/crowd",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The crowd"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 3,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/drafts",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The drafts"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 7,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/club/events",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The events of the club"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 24,
      "noScenario": {
       "key": "front.page.noScenario"
      },
@@ -182,7 +588,65 @@
      "badge": null,
      "caption": null,
      "declaredElements": null,
-     "index": 5,
+     "index": 9,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/letters",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The letters"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 11,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/lockers",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The lockers"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 25,
      "noScenario": {
       "key": "front.page.noScenario"
      },
@@ -211,7 +675,36 @@
      "badge": null,
      "caption": null,
      "declaredElements": null,
-     "index": 9,
+     "index": 2,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/misplaced",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The notes, whose scope names no element of the screen"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 29,
      "noScenario": {
       "key": "front.page.noScenario"
      },
@@ -240,7 +733,7 @@
      "badge": null,
      "caption": null,
      "declaredElements": null,
-     "index": 10,
+     "index": 30,
      "noScenario": {
       "key": "front.page.noScenario"
      },
@@ -269,7 +762,7 @@
      "badge": null,
      "caption": null,
      "declaredElements": null,
-     "index": 12,
+     "index": 32,
      "noScenario": {
       "key": "front.page.noScenario"
      },
@@ -298,7 +791,94 @@
      "badge": null,
      "caption": null,
      "declaredElements": null,
-     "index": 3,
+     "index": 8,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/club/profile",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The profile in the club"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 12,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/storage",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The storage"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 5,
+     "noScenario": {
+      "key": "front.page.noScenario"
+     },
+     "refusals": null,
+     "route": "/widgets",
+     "scenarios": {
+      "key": "front.page.scenarios",
+      "params": {
+       "count": 0
+      }
+     },
+     "seenBy": {
+      "key": "front.page.seenBy"
+     },
+     "title": "The widgets"
+    },
+    {
+     "actions": [],
+     "actors": [],
+     "apis": {
+      "key": "front.page.apisCalled",
+      "params": {
+       "count": 0
+      }
+     },
+     "badge": null,
+     "caption": null,
+     "declaredElements": null,
+     "index": 14,
      "noScenario": {
       "key": "front.page.noScenario"
      },
@@ -327,7 +907,7 @@
      "badge": null,
      "caption": null,
      "declaredElements": null,
-     "index": 6,
+     "index": 26,
      "noScenario": {
       "key": "front.page.noScenario"
      },
@@ -356,7 +936,7 @@
      "badge": null,
      "caption": null,
      "declaredElements": null,
-     "index": 2,
+     "index": 13,
      "noScenario": {
       "key": "front.page.noScenario"
      },
@@ -385,7 +965,7 @@
      "badge": null,
      "caption": null,
      "declaredElements": null,
-     "index": 13,
+     "index": 33,
      "noScenario": {
       "key": "front.page.noScenario"
      },
@@ -403,7 +983,7 @@
      "title": "Who is signed in"
     }
    ],
-   "count": 13,
+   "count": 33,
    "empty": null,
    "hint": {
     "key": "front.section.public.hint"

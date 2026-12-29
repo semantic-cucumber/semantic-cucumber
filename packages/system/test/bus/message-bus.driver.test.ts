@@ -2,7 +2,7 @@ import { subscribe, unsubscribe } from 'node:diagnostics_channel';
 import { describe, expect, it } from 'vitest';
 import { MessageBusDriver, topicMatches, TopicObservable } from '../../src/bus/message-bus.driver';
 import { fakeBus } from '../support/fake-bus';
-import { BUS_ASSIGNMENT_BOUND_MS, type BusBacklog, type MessageBusClient } from '../../src/bus/clients/message-bus-client';
+import { BUS_ASSIGNMENT_BOUND_MS, type BusBacklog, type BusClient } from '../../src/bus/clients/message-bus-client';
 import { SENT_TO_SERVICE_CHANNEL } from '../../src/core/sent-to-service';
 
 const envelope = (type: string) => ({ type, payload: {} });
@@ -16,7 +16,7 @@ describe('MessageBusDriver', () => {
   it('passes the headers along without mixing them into the value', async () => {
     const { client, published } = fakeBus();
 
-    await new MessageBusDriver(client).publish('shipping', { type: 'X' }, null, { traceparent: 'tp' });
+    await MessageBusDriver.of(client).publish('shipping', { type: 'X' }, null, { traceparent: 'tp' });
 
     expect(published[0]!.headers).toEqual({ traceparent: 'tp' });
     expect(text(published[0]!.value)).toBe('{"type":"X"}');
@@ -28,7 +28,7 @@ describe('MessageBusDriver', () => {
     const listener = (message: unknown) => announced.push(message);
     subscribe(SENT_TO_SERVICE_CHANNEL, listener);
     try {
-      await new MessageBusDriver(client).publish('orders', { type: 'OrderCancelled' });
+      await MessageBusDriver.of(client).publish('orders', { type: 'OrderCancelled' });
     } finally {
       unsubscribe(SENT_TO_SERVICE_CHANNEL, listener);
     }
@@ -38,7 +38,7 @@ describe('MessageBusDriver', () => {
 
   it('serializes a payload to JSON, writes text as UTF-8, and leaves bytes as they are', async () => {
     const { client, published } = fakeBus();
-    const driver = new MessageBusDriver(client);
+    const driver = MessageBusDriver.of(client);
 
     await driver.publish('shipping', { type: 'X' });
     await driver.publish('shipping', 'déjà du texte');
@@ -50,7 +50,7 @@ describe('MessageBusDriver', () => {
 
   it('writes a text key as UTF-8, and leaves a key in bytes as it is', async () => {
     const { client, published } = fakeBus();
-    const driver = new MessageBusDriver(client);
+    const driver = MessageBusDriver.of(client);
 
     await driver.publish('orders', {}, 'o-1');
     await driver.publish('orders', {}, new Uint8Array([0x00, 0xff]));
@@ -64,7 +64,7 @@ describe('MessageBusDriver', () => {
   // The prefix belongs to the deployment: a view names `shipping`, the driver makes it real.
   it('prefixes the topics when subscribing as when publishing', async () => {
     const { client, published, subscriptions } = fakeBus();
-    const driver = new MessageBusDriver(client, { topicPrefix: 'staging.shop' });
+    const driver = MessageBusDriver.of(client, { topicPrefix: 'staging.shop' });
 
     driver.watch(['shipping', 'orderNotification']);
     await driver.open();
@@ -76,7 +76,7 @@ describe('MessageBusDriver', () => {
 
   it('opens a single subscription for the topics of every view, each topic once', async () => {
     const { client, subscriptions } = fakeBus();
-    const driver = new MessageBusDriver(client);
+    const driver = MessageBusDriver.of(client);
 
     driver.watch(['shipping', 'orderNotification']);
     driver.watch(['orderNotification']);
@@ -89,14 +89,14 @@ describe('MessageBusDriver', () => {
   it('subscribes again once a subscription failed, instead of taking itself for subscribed', async () => {
     const { client, subscriptions } = fakeBus();
     let refusals = 1;
-    const flaky: MessageBusClient = {
+    const flaky: BusClient = {
       ...client,
       async subscribe(topics, onMessage) {
         if (refusals-- > 0) throw new Error('broker unreachable');
         await client.subscribe(topics, onMessage);
       },
     };
-    const driver = new MessageBusDriver(flaky);
+    const driver = MessageBusDriver.of(flaky);
     driver.watch(['shipping']);
     await expect(driver.open()).rejects.toThrow('broker unreachable');
 
@@ -108,7 +108,7 @@ describe('MessageBusDriver', () => {
   it('opens nothing when no view declared a topic', async () => {
     const { client, subscriptions } = fakeBus();
 
-    await new MessageBusDriver(client).open();
+    await MessageBusDriver.of(client).open();
 
     expect(subscriptions).toEqual([]);
   });
@@ -116,7 +116,7 @@ describe('MessageBusDriver', () => {
   // A topic watched after the subscription would miss what was published before it.
   it('refuses a new topic once the subscription is open, naming it', async () => {
     const { client } = fakeBus();
-    const driver = new MessageBusDriver(client);
+    const driver = MessageBusDriver.of(client);
     driver.watch(['shipping']);
     await driver.open();
 
@@ -127,7 +127,7 @@ describe('MessageBusDriver', () => {
   it('closes the client it was given', async () => {
     const { client, wasClosed } = fakeBus();
 
-    await new MessageBusDriver(client).close();
+    await MessageBusDriver.of(client).close();
 
     expect(wasClosed()).toBe(true);
   });
@@ -135,7 +135,7 @@ describe('MessageBusDriver', () => {
   describe('the journal of a topic', () => {
     it('only gives the messages seen since the mark', async () => {
       const { client } = fakeBus();
-      const driver = new MessageBusDriver(client);
+      const driver = MessageBusDriver.of(client);
       driver.watch(['shipping']);
       await driver.open();
       await driver.publish('shipping', envelope('Before'));
@@ -149,7 +149,7 @@ describe('MessageBusDriver', () => {
 
     it('ignores what was published on another topic', async () => {
       const { client } = fakeBus();
-      const driver = new MessageBusDriver(client, { topicPrefix: 'shop' });
+      const driver = MessageBusDriver.of(client, { topicPrefix: 'shop' });
       driver.watch(['shipping', 'orderNotification']);
       await driver.open();
 
@@ -162,7 +162,7 @@ describe('MessageBusDriver', () => {
 
     it('gathers the routing keys an AMQP pattern covers', async () => {
       const { client } = fakeBus();
-      const driver = new MessageBusDriver(client, { topicPrefix: 'shop' });
+      const driver = MessageBusDriver.of(client, { topicPrefix: 'shop' });
       driver.watch(['order.*']);
       await driver.open();
 
@@ -177,7 +177,7 @@ describe('MessageBusDriver', () => {
     // Emptying during an observation fails the delta rather than falsifying it.
     it('refuses to measure when the collector was emptied in between', async () => {
       const { client } = fakeBus();
-      const driver = new MessageBusDriver(client);
+      const driver = MessageBusDriver.of(client);
       driver.watch(['shipping']);
       await driver.open();
       await driver.publish('shipping', envelope('Before'));
@@ -202,7 +202,7 @@ function fakeClock() {
 function busAnswering(...answers: BusBacklog[]) {
   const { client } = fakeBus();
   const asked: string[][] = [];
-  const answering: MessageBusClient = {
+  const answering: BusClient = {
     ...client,
     backlog: async (published) => {
       asked.push([...published]);
@@ -212,8 +212,8 @@ function busAnswering(...answers: BusBacklog[]) {
   return { client: answering, asked };
 }
 
-async function openOn(client: MessageBusClient, options = {}): Promise<MessageBusDriver> {
-  const driver = new MessageBusDriver(client, options);
+async function openOn(client: BusClient, options = {}): Promise<MessageBusDriver> {
+  const driver = MessageBusDriver.of(client, options);
   driver.watch(['orders']);
   await driver.open();
   return driver;
@@ -310,24 +310,28 @@ describe('MessageBusDriver.settle', () => {
     expect(clock.now()).toBe(100);
   });
 
-  it('gives a bus that cannot tell the whole bound, only when the suite published to it', async () => {
-    const { client } = fakeBus();
-    const driver = await openOn(client);
-    const silent = fakeClock();
-    await driver.settle(500, silent);
+  it('gives a bus that cannot tell the whole bound, a message of the service being perhaps on its way', async () => {
+    const driver = await openOn(busAnswering('unknown').client);
+    const clock = fakeClock();
 
-    await driver.publish('orders', {});
-    const published = fakeClock();
-    await expect(driver.settle(500, published)).resolves.toBe('settled');
+    await expect(driver.settle(500, clock)).resolves.toBe('unverified');
 
-    expect(silent.waits).toEqual([]);
-    expect(published.waits).toEqual([500]);
+    expect(clock.waits).toEqual([500]);
+  });
+
+  it('waits no longer than the bound for a bus that could tell, then could not', async () => {
+    const driver = await openOn(busAnswering('pending', 'pending', 'unknown').client);
+    const clock = fakeClock();
+
+    await driver.settle(500, clock);
+
+    expect(clock.now()).toBe(500);
   });
 
   it('asks nothing of a bus neither subscribed nor published to', async () => {
     const { client, asked } = busAnswering('pending');
 
-    await expect(new MessageBusDriver(client).settle(500, fakeClock())).resolves.toBe('settled');
+    await expect(MessageBusDriver.of(client).settle(500, fakeClock())).resolves.toBe('settled');
 
     expect(asked).toEqual([]);
   });
@@ -350,5 +354,19 @@ describe('topicMatches', () => {
     expect(topicMatches('shop.#', 'shop.inventory.eu')).toBe(true);
     expect(topicMatches('#.eu', 'shop.inventory.eu')).toBe(true);
     expect(topicMatches('shop.#.eu', 'shop.us')).toBe(false);
+  });
+});
+
+describe('a deletion on a topic', () => {
+  it('reads as null, the decode of the view not being asked for a content it does not have', async () => {
+    const decoded: string[] = [];
+    const journal = new TopicObservable(
+      'bus:orders',
+      () => [{ topic: 'orders', key: new TextEncoder().encode('o-1'), value: new Uint8Array(), deleted: true }],
+      (message) => decoded.push(message.text()),
+    );
+
+    expect(await journal.since({ at: 0 })).toEqual([null]);
+    expect(decoded).toEqual([]);
   });
 });

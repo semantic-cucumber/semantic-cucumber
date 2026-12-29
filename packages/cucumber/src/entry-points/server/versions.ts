@@ -1,3 +1,5 @@
+import { CONTROL_PROTOCOL } from './access/server-proof';
+
 /** A version as semver writes it: what the comparisons need of it. */
 interface Version {
   readonly major: number;
@@ -22,6 +24,11 @@ export function compatibleVersions(a: string, b: string): boolean {
   const second = parse(b);
   if (first.major !== second.major) return false;
   return first.major > 0 || first.minor === second.minor;
+}
+
+/** Whether a server may serve a project: a protocol another version of the library speaks, neither side would follow. */
+export function servesVersion(server: { readonly protocol: number; readonly version: string }, version: string): boolean {
+  return server.protocol === CONTROL_PROTOCOL && compatibleVersions(server.version, version);
 }
 
 /** Whether `a` is more recent than `b`: a version reads what an older one writes, not the other way round. */

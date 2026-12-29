@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { reportModelOf } from '../../../../../../../src/model/facts/run/frozen-model';
-import type { ReportModel } from '../../../../../../../src/model/judgements/project/model';
+import { modelOfFacts } from '../../../../../../../src/model/facts/run/frozen-model';
 import { missingSources, type SourcesReading } from '../../../../../../../src/report/pages/run-report/back/home/guidance/missing-sources';
 import { frozenFactsNamed } from '../../../../../invariants/bench-models';
 
@@ -73,6 +72,6 @@ describe('the sources a report lacks', () => {
     const facts = frozenFactsNamed('demo-shop-get-started.model.json');
     const withoutWrites = { ...facts, analysis: { ...facts.analysis, models: facts.analysis.models.map((model) => ({ ...model, writes: [] })) } };
 
-    expect(missingSources(reportModelOf(withoutWrites) as ReportModel)).not.toContain('systems');
+    expect(missingSources(modelOfFacts(withoutWrites))).not.toContain('systems');
   });
 });

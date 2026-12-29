@@ -5,7 +5,12 @@ import type { Where } from '../sql/where';
 
 /** The document counterpart of `SqlDriver`: nested documents, filtered by path (`{ 'product.warehouse_id': … }`). */
 export class DocumentDriver {
-  constructor(private readonly client: DocumentClient) {}
+  /** @internal */
+  static of(client: DocumentClient): DocumentDriver {
+    return new DocumentDriver(client);
+  }
+
+  private constructor(private readonly client: DocumentClient) {}
 
   get engine(): string {
     return this.client.engine;
@@ -35,6 +40,7 @@ export class DocumentDriver {
     );
   }
 
+  /** @internal */
   close(): Promise<void> {
     return this.client.close();
   }

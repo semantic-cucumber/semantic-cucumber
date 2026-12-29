@@ -84,8 +84,8 @@ describe('semantic-cucumber generate system --mount-path', () => {
     });
     const { console, err } = capture();
 
-    expect(await runGenerate(['system', 'catalog', '--mount-path', 'api/catalog'], console, { translate, cwd: root })).toBe(1);
-    expect(await runGenerate(['system', 'catalog', '--mount-path', 'api catalog'], console, { translate, cwd: root })).toBe(1);
+    expect(await runGenerate(['system', 'catalog', '--mount-path', 'api/catalog'], console, { translate, cwd: root })).toBe(2);
+    expect(await runGenerate(['system', 'catalog', '--mount-path', 'api catalog'], console, { translate, cwd: root })).toBe(2);
 
     expect(err.join('\n')).toContain('/api/catalog');
     expect(err.join('\n')).toContain('api catalog');
@@ -97,7 +97,7 @@ describe('semantic-cucumber generate system --mount-path', () => {
     const root = projectWith({ 'semantics/init.ts': INIT_SOURCE, 'semantic-cucumber.json': '{ broken' });
     const { console, err } = capture();
 
-    expect(await runGenerate(['system', 'catalog', '--mount-path', 'catalog'], console, { translate, cwd: root })).toBe(1);
+    expect(await runGenerate(['system', 'catalog', '--mount-path', 'catalog'], console, { translate, cwd: root })).toBe(2);
 
     expect(err.join('\n')).toBe(translate('mountPath.file.notJson', { file: 'semantic-cucumber.json' }));
     expect(fs.existsSync(path.join(root, 'semantics/systems/catalog.ts'))).toBe(false);
@@ -105,10 +105,10 @@ describe('semantic-cucumber generate system --mount-path', () => {
 
   it('refuses a value that is no path before asking anything', async () => {
     const root = projectWith({ 'semantics/init.ts': INIT_SOURCE });
-    const prompter = scriptedPrompter(['ExternalAPI', '', false]);
+    const prompter = scriptedPrompter(['ExternalApi', '', false]);
     const { console, err } = capture();
 
-    expect(await runGenerate(['system', 'catalog', '--mount-path', 'api catalog'], console, { translate, cwd: root, prompter: async () => prompter })).toBe(1);
+    expect(await runGenerate(['system', 'catalog', '--mount-path', 'api catalog'], console, { translate, cwd: root, prompter: async () => prompter })).toBe(2);
 
     expect(prompter.asked).toEqual([]);
     expect(err.join('\n')).toContain('api catalog');

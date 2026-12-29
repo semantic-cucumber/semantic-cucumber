@@ -1,5 +1,6 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 
+import { AuditListener } from './audit-listener.ts';
 import { CalibrationListener } from './calibration-listener.ts';
 import { LiveChannel } from './live-channel.ts';
 import { ReadingPublisher } from './reading-publisher.ts';
@@ -9,6 +10,7 @@ const port = Number(process.env['PORT'] ?? 3910);
 const readings = new ReadingPublisher(process.env['BROKER_URL'] ?? 'kafka://localhost:9196', 'bench.readings');
 await readings.connect();
 await new CalibrationListener(process.env['BROKER_URL'] ?? 'kafka://localhost:9196', 'bench.calibrations', 'bench.calibrated').start();
+await new AuditListener(process.env['AUDIT_BROKER_URL'] ?? 'kafka://localhost:9195').start();
 const live = new LiveChannel();
 let refusingNextLiveConnection = false;
 const context: BenchContext = {

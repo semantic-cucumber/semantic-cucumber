@@ -1,4 +1,4 @@
-import { key, store, Systems } from '@semantic-cucumber/system';
+import { storageKey, indexedStore, Systems } from '@semantic-cucumber/system';
 
 /** A line as the storefront keeps it, its price in cents and the photo the product had when it was put in. */
 export interface CartLine {
@@ -12,10 +12,10 @@ export interface CartLine {
 /** What a returning customer brings with them: a cart and what they set aside, never a session. */
 export const shopStorage = Systems.BrowserStorage.create({
   name: 'storage:shop',
-  area: 'local',
+  area: 'localStorage',
   keys: {
-    cart: key<CartLine[]>('cart'),
-    savedForLater: key<CartLine[]>('saved-for-later'),
+    cart: storageKey<CartLine[]>('cart'),
+    savedForLater: storageKey<CartLine[]>('saved-for-later'),
   },
 });
 
@@ -23,7 +23,7 @@ export const shopStorage = Systems.BrowserStorage.create({
 export const shopCookies = Systems.BrowserStorage.create({
   name: 'storage:shop-cookies',
   area: 'cookies',
-  keys: { deliveryOffer: key<string>('delivery-offer', { format: 'text' }) },
+  keys: { deliveryOffer: storageKey<string>('delivery-offer', { format: 'text' }) },
 });
 
 /** A product as the home page recalls it, during the visit. */
@@ -36,8 +36,8 @@ export interface ViewedProduct {
 /** What the tab keeps for the length of a visit: a new tab is a new visit. */
 export const tabStorage = Systems.BrowserStorage.create({
   name: 'storage:tab',
-  area: 'session',
-  keys: { recentlyViewed: key<ViewedProduct[]>('recently-viewed') },
+  area: 'sessionStorage',
+  keys: { recentlyViewed: storageKey<ViewedProduct[]>('recently-viewed') },
 });
 
 /** A review started and not posted, kept for its product. */
@@ -49,7 +49,7 @@ export interface ReviewDraft {
 /** The shop's database in the browser, the one the storefront opens itself. */
 export const shopDatabase = Systems.BrowserDatabase.create({
   name: 'storage:shop-db',
-  database: 'demo-shop',
+  databaseName: 'demo-shop',
   version: 1,
-  stores: { reviewDrafts: store<ReviewDraft>('review-drafts', { keyPath: 'sku' }) },
+  stores: { reviewDrafts: indexedStore<ReviewDraft>('review-drafts', { keyPath: 'sku' }) },
 });

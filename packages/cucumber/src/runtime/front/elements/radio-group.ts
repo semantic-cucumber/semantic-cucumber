@@ -1,5 +1,6 @@
-import { ACCESSIBLE_TEXT_SOURCE, DISABLED_SOURCE } from '@semantic-cucumber/replay';
-import type { SerializedLocator as Locator } from '@semantic-cucumber/system';
+import { ACCESSIBLE_TEXT_SOURCE, DISABLED_SOURCE } from '@semantic-cucumber/replay/internal';
+import { choiceAmong, choiceShown, type ChoiceOption } from './choice/choice-option';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { By } from './locators';
 import { noteContainer } from './declared-containers';
 import { Kind } from './kinds';
@@ -9,18 +10,15 @@ import { ACCESSIBLE_NAME_SOURCE, LABELS_OR_TEXT_SOURCE } from './accessible-name
 import { CLICK_REACH_SOURCE, cssString, labelLocator, UNREACHED, type ClickReach } from './click-reach';
 import type { ElementTarget, Selector, SelectorOf } from './dom';
 
-/** One radio of a group: its value, and the name it is read out by. */
-export interface RadioOption {
-  readonly value: string;
-  readonly label: string;
-}
+/** One radio of a group: its value, and the name the user reads. */
+export type RadioOption = ChoiceOption;
 
 /**
- * What a `UI.components.radioGroup` reads. `chosen` is `null` while no radio is checked. `name` names the group in a failed
+ * What a `UI.components.radioGroup` reads. `chosen` is `null` while no radio is checked. `label` names the group in a failed
  * check: found by a locator, it shows no text of its own that would.
  */
 export interface RadioGroupReading {
-  readonly name: string;
+  readonly label: string;
   readonly chosen: RadioOption | null;
   readonly options: readonly RadioOption[];
   readonly enabled: boolean;
@@ -56,7 +54,7 @@ const RADIOS_SOURCE =
 export const RADIO_GROUP_READING_SOURCE =
   `(element) => { const group = (${RADIOS_SOURCE})(element); ` +
   'const chosen = group.radios.find((radio) => radio.checked); ' +
-  'return { name: group.name, chosen: chosen ? { value: chosen.value, label: chosen.label } : null, ' +
+  'return { label: group.name, chosen: chosen ? { value: chosen.value, label: chosen.label } : null, ' +
   'options: group.radios.map((radio) => ({ value: radio.value, label: radio.label })), ' +
   'enabled: !group.disabled && (group.radios.length === 0 || group.radios.some((radio) => !radio.disabled)) }; }';
 
@@ -90,16 +88,6 @@ export function radioChoicesOf(group: Selector): Selector {
   return { ...group, data: reading(RADIO_CHOICES_SOURCE) };
 }
 
-/** The radio a choice designates: the one of that value first, else the one of that name. */
-export function radioChosenBy<O extends RadioOption>(options: readonly O[], choice: string): O | undefined {
-  return options.find((option) => option.value === choice) ?? options.find((option) => option.label === choice);
-}
-
-/** How a failure shows a radio: its value, and its name beside it when the two differ. */
-export function radioShown(option: RadioOption): string {
-  return option.label === '' || option.label === option.value ? `"${option.value}"` : `"${option.value}" (${option.label})`;
-}
-
 /**
  * Why a group cannot give the radio asked for, read just before the gesture: the group is not on screen, or none of
  * its radios has that value or name — then the ones it offers. Undefined when the radio is there.
@@ -108,17 +96,17 @@ export function missingRadio(choice: string, options: readonly RadioOption[] | u
   if (options === undefined || options.length === 0) {
     return new Error(`choose "${choice}": no radio on screen — the radio group is not displayed, or it is empty.`);
   }
-  if (radioChosenBy(options, choice) !== undefined) return undefined;
-  return new Error(`choose "${choice}": no radio of that value or name in the radio group — it offers ${options.map(radioShown).join(', ')}.`);
+  if (choiceAmong(options, choice) !== undefined) return undefined;
+  return new Error(`choose "${choice}": no radio of that value or name in the radio group — it offers ${options.map(choiceShown).join(', ')}.`);
 }
 
 /** A gesture that chooses a radio: a check on the radio itself, or a click elsewhere that acts on it. */
-export type RadioGesture = { readonly verb: 'check'; readonly target: Locator } | { readonly verb: 'click'; readonly target: Locator; readonly actsOn: Locator };
+export type RadioGesture = { readonly verb: 'check'; readonly target: Adapters.SerializedLocator } | { readonly verb: 'click'; readonly target: Adapters.SerializedLocator; readonly actsOn: Adapters.SerializedLocator };
 
 /** What the declaration of a group says of its choice: its name, and what the user clicks when its radios hide. */
 export interface DeclaredChoice {
   readonly name?: string;
-  readonly chooseWith?: (value: string) => Locator;
+  readonly chooseWith?: (value: string) => Adapters.SerializedLocator;
 }
 
 /**
@@ -129,11 +117,11 @@ export interface DeclaredChoice {
  * Undefined when nothing is to be done. A radio found by its value is located by it, the data of
  * the step, a radio not always having a name.
  */
-export function radioGesture(group: Locator, choices: RadioChoices, choice: string, declared: DeclaredChoice = {}): RadioGesture | undefined {
-  const radio = radioChosenBy(choices.options, choice);
+export function radioGesture(group: Adapters.SerializedLocator, choices: RadioChoices, choice: string, declared: DeclaredChoice = {}): RadioGesture | undefined {
+  const radio = choiceAmong(choices.options, choice);
   if (radio === undefined) throw missingRadio(choice, choices.options) as Error;
   if (choices.disabled) throw new Error(`choose "${choice}": the radio group is disabled, so none of its radios can be chosen.`);
-  if (radio.disabled) throw new Error(`choose "${choice}": the radio ${radioShown(radio)} is disabled, so it cannot be chosen.`);
+  if (radio.disabled) throw new Error(`choose "${choice}": the radio ${choiceShown(radio)} is disabled, so it cannot be chosen.`);
   const target = radioLocator(group, radio, choice);
   const reach = radio.reach ?? { self: true };
   if ('self' in reach) return { verb: 'check', target };
@@ -141,12 +129,12 @@ export function radioGesture(group: Locator, choices: RadioChoices, choice: stri
   if ('label' in reach) return { verb: 'click', target: labelLocator(reach.label, group), actsOn: target };
   if (declared.chooseWith !== undefined) return { verb: 'click', target: declared.chooseWith(radio.value), actsOn: target };
   throw new Error(
-    `choose "${choice}": the radio ${radioShown(radio)} ${UNREACHED}. ` +
+    `choose "${choice}": the radio ${choiceShown(radio)} ${UNREACHED}. ` +
       `Declare what the user clicks with UI.components.radioGroup('${declared.name ?? '…'}', { chooseWith: (value) => UI.by.… }).`,
   );
 }
 
-function radioLocator(group: Locator, radio: RadioChoice, choice: string): Locator {
+function radioLocator(group: Adapters.SerializedLocator, radio: RadioChoice, choice: string): Adapters.SerializedLocator {
   if (radio.valued && radio.value === choice) {
     const value = cssString(radio.value);
     return { kind: 'css', value: `input[type="radio"][value=${value}], [role="radio"][value=${value}]`, within: group };
@@ -155,16 +143,16 @@ function radioLocator(group: Locator, radio: RadioChoice, choice: string): Locat
 }
 
 /**
- * A group of radio buttons, by its name or a locator: read `{ name, chosen, options, enabled }`, acted on by
+ * A group of radio buttons, by its name or a locator: read `{ label, chosen, options, enabled }`, acted on by
  * `actor.choose(group, value or name)`. A name designates an element of role `radiogroup`; a `<fieldset>` without that
  * role is a `group`, declared by `UI.by.role('group', '…')`.
  */
 export function radioGroup<T = RadioGroupReading, F extends string = never>(
   target: ElementTarget,
-  options: ElementOptions<T, F> & { chooseWith?: (value: string) => Locator } = {},
+  options: ElementOptions<T, F> & { chooseWith?: (value: string) => Adapters.SerializedLocator } = {},
 ): SelectorOf<Kind.RADIOGROUP, NoInfer<ReadingOf<T, F>>> {
   const select = noteContainer(typeof target === 'string' ? By.role('radiogroup', target) : locatorOf(target));
   const { chooseWith, ...reads } = options;
-  const gestures = { choiceRole: 'radio', ...(chooseWith === undefined ? {} : { chooseWith }) };
+  const gestures = { choiceRole: 'radio' as const, ...(chooseWith === undefined ? {} : { chooseWith }) };
   return selectorOf(Kind.RADIOGROUP, select, reading<T>(RADIO_GROUP_READING_SOURCE), reads, { ...declaredName(target), gestures });
 }

@@ -1,7 +1,8 @@
 import { Actor } from '../../actors/actor';
+import { identityOf } from '../../actors/actor-identity';
 import { type SemanticOperation } from '../../../vocabulary/steps/convention';
 import { scopeLedger } from '../../fact-checks/scope';
-import { PhraseStep, type StepBody, type StepInput } from '../phrase-step';
+import { PhraseStep, type StepBody, type StepInput, namedArgument } from '../phrase-step';
 import { FactFacets, type AppliedFacet } from '../../fact-checks/facets';
 import { refuseComputedLabel } from './refusals';
 
@@ -141,20 +142,20 @@ export function targetingResources(step: PhraseStep, act: StepBody): StepBody {
 
 export function applyingRoles(step: PhraseStep, roles: readonly string[]): StepBody {
   return function (this: unknown, input: StepInput): unknown {
-    return (step.actorOf(input.values) as Actor).hasRoles(roles);
+    return identityOf(step.actorOf(input.values) as Actor).assignRoles(roles);
   };
 }
 
 export function establishing(step: PhraseStep, property: EstablishableProperty): StepBody {
   return function (this: unknown, input: StepInput): unknown {
-    return property.establish(step.actorOf(input.values));
+    return property.establish(step.actorOf(input.values), namedArgument(input));
   };
 }
 
 /** Recognized by its `establish`. */
 interface EstablishableProperty {
   readonly name: string;
-  establish(actor: unknown): unknown;
+  establish(actor: unknown, values: unknown): unknown;
 }
 
 export function requireActorProperty(passed: readonly unknown[]): EstablishableProperty {

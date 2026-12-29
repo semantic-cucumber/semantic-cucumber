@@ -23,6 +23,11 @@
        "mark": "allowed"
       },
       {
+       "action": "Ask for the latest export, answered by a redirect",
+       "glyph": "◐",
+       "mark": "inconclusive"
+      },
+      {
        "action": "Ask the carrier for its token",
        "glyph": "✓",
        "mark": "allowed"
@@ -73,12 +78,22 @@
        "mark": "allowed"
       },
       {
+       "action": "Renew the token of the catalog",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
+       "action": "Replace a notice of the catalog",
+       "glyph": "✓",
+       "mark": "allowed"
+      },
+      {
        "action": "Upload a file as multipart",
        "glyph": "✓",
        "mark": "allowed"
       }
      ],
-     "count": 12,
+     "count": 15,
      "label": "Http"
     },
     {
@@ -199,6 +214,33 @@
        ]
       },
       {
+       "action": "Ask for the latest export, answered by a redirect",
+       "cells": [
+        {
+         "glyph": "◐",
+         "mark": "inconclusive",
+         "title": [
+          "client",
+          {
+           "key": "grant.inconclusive"
+          }
+         ],
+         "tone": "none"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
        "action": "Ask the carrier for its token",
        "cells": [
         {
@@ -496,6 +538,60 @@
        ]
       },
       {
+       "action": "Renew the token of the catalog",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "client",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
+       "action": "Replace a notice of the catalog",
+       "cells": [
+        {
+         "glyph": "✓",
+         "mark": "allowed",
+         "title": [
+          "client",
+          {
+           "key": "grant.allowed"
+          }
+         ],
+         "tone": "allowed"
+        },
+        {
+         "glyph": "–",
+         "mark": "unknown",
+         "title": [
+          "newcomer",
+          {
+           "key": "grant.unknown"
+          }
+         ],
+         "tone": "none"
+        }
+       ]
+      },
+      {
        "action": "Upload a file as multipart",
        "cells": [
         {
@@ -571,7 +667,7 @@
      "count": {
       "key": "common.actions",
       "params": {
-       "count": 14
+       "count": 17
       }
      },
      "name": "Client",

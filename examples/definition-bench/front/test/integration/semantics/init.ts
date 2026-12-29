@@ -1,5 +1,5 @@
 import { initSemantics } from '@semantic-cucumber/cucumber';
-import { front } from '@semantic-cucumber/playwright';
+import { front } from '@semantic-cucumber/system';
 
 import { Visitor } from './actors/visitor.actor';
 import { DonePage } from './pages/done.page';

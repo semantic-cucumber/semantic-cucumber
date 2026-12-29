@@ -1,3 +1,4 @@
+import type { RunFileConfig } from './schema/run-config-schema';
 import fs from 'node:fs';
 import path from 'node:path';
 import { AstBuilder, compile, GherkinClassicTokenMatcher, Parser } from '@cucumber/gherkin';
@@ -72,13 +73,11 @@ export function scenariosInPlan(
 /**
  * What the ways of doing prove. `coverage` — the default — proves every way works: each scenario
  * keeps its default way, and every other way runs once more, in the first scenario of the corpus
- * that uses its step. `exhaustive` proves the ways interchangeable everywhere: every other way runs
+ * that uses its step and expects no refusal. `exhaustive` proves the ways interchangeable everywhere: every other way runs
  * in every scenario that uses its step. Never chosen by trying: a way failing in its scenario is a
  * failure, not a reason to pick the next one.
  */
-export type WayPlan = 'coverage' | 'exhaustive';
-
-export const WAY_PLANS: readonly WayPlan[] = ['coverage', 'exhaustive'];
+export type WayPlan = NonNullable<RunFileConfig['ways']>;
 
 /**
  * The variants a plan adds to the run. A label shared by two steps of the same scenario is one way
@@ -88,6 +87,7 @@ export function planWayVariants(
   scenarios: readonly ScenarioSteps[],
   definitions: readonly WayDefinition[],
   plan: WayPlan = 'coverage',
+  expectsRefusal: (scenario: ScenarioSteps) => boolean = () => false,
 ): WayVariant[] {
   const inCorpusOrder = [...scenarios].sort((a, b) => a.uri.localeCompare(b.uri) || a.line - b.line);
   const planned = new Map<string, WayVariant>();
@@ -96,10 +96,16 @@ export function planWayVariants(
   };
   for (const definition of definitions) {
     const using = inCorpusOrder.filter((scenario) => scenario.steps.some((step) => definition.matches(step)));
-    const chosen = plan === 'exhaustive' ? using : using.slice(0, 1);
-    for (const scenario of chosen) for (const way of definition.ways) add(scenario, way);
+    for (const scenario of scenariosReplaying(using, plan, expectsRefusal)) for (const way of definition.ways) add(scenario, way);
   }
   return [...planned.values()].sort((a, b) => a.uri.localeCompare(b.uri) || a.line - b.line);
+}
+
+function scenariosReplaying(using: readonly ScenarioSteps[], plan: WayPlan, expectsRefusal: (scenario: ScenarioSteps) => boolean): readonly ScenarioSteps[] {
+  if (plan === 'exhaustive') return using;
+  // A refused When stops before its end: replayed there, a way would prove nothing.
+  const chosen = using.find((scenario) => !expectsRefusal(scenario)) ?? using[0];
+  return chosen === undefined ? [] : [chosen];
 }
 
 /** The feature source with the scenario at `line` renamed as its variant playing `way`. */

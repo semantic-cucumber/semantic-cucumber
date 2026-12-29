@@ -22,7 +22,7 @@ const RESULTS = 'git@gitlab.com:team/ti-results.git';
 function shop(): { orders: string; inventory: string; checkout: string } {
   const checkout = path.join(root, 'shop');
   for (const service of ['orders', 'inventory']) fs.mkdirSync(path.join(checkout, service), { recursive: true });
-  fs.writeFileSync(path.join(checkout, 'inventory', 'semantic-cucumber.json'), JSON.stringify({ reports: 'out/reports' }));
+  fs.writeFileSync(path.join(checkout, 'inventory', 'semantic-cucumber.json'), JSON.stringify({ reports: 'out/reports', env: { vars: { PORT: 3001 } } }));
   execFileSync('git', ['init', '--quiet', checkout]);
   execFileSync('git', ['remote', 'add', 'origin', 'git@gitlab.com:team/shop.git'], { cwd: checkout });
   return { orders: path.join(checkout, 'orders'), inventory: path.join(checkout, 'inventory'), checkout: fs.realpathSync(checkout) };
@@ -32,7 +32,7 @@ describe('what the guide shows', () => {
   it('has one pipeline to wire for the services of one repository, with where each keeps its reports', () => {
     const { orders, inventory, checkout } = shop();
 
-    const guide = ciGuideOf(RESULTS, [{ name: 'orders', path: orders }, { name: 'inventory', path: inventory }], gitWithoutPrompt);
+    const guide = ciGuideOf({ url: RESULTS, pages: true }, [{ name: 'orders', path: orders }, { name: 'inventory', path: inventory }], gitWithoutPrompt);
 
     expect(guide?.results).toEqual({ host: 'gitlab.com', path: 'team/ti-results' });
     expect(guide?.repositories).toEqual([
@@ -51,7 +51,7 @@ describe('what the guide shows', () => {
     const { orders } = shop();
     const asked: string[][] = [];
 
-    ciGuideOf(RESULTS, [{ name: 'orders', path: orders }], (args, cwd) => (asked.push([...args]), gitWithoutPrompt(args, cwd)));
+    ciGuideOf({ url: RESULTS, pages: true }, [{ name: 'orders', path: orders }], (args, cwd) => (asked.push([...args]), gitWithoutPrompt(args, cwd)));
 
     expect(asked.some((args) => args.includes(RESULTS))).toBe(false);
   });
@@ -59,7 +59,7 @@ describe('what the guide shows', () => {
   it('is none for a results repository neither on GitLab nor on GitHub', () => {
     const { orders } = shop();
 
-    expect(ciGuideOf('git@bitbucket.org:team/ti-results.git', [{ name: 'orders', path: orders }], gitWithoutPrompt)).toBeUndefined();
+    expect(ciGuideOf({ url: 'git@bitbucket.org:team/ti-results.git', pages: true }, [{ name: 'orders', path: orders }], gitWithoutPrompt)).toBeUndefined();
   });
 });
 
@@ -81,7 +81,7 @@ describe('what the guide shows for a results repository on GitHub', () => {
   it('wires the code repository on GitHub, with the reports its workflows do not upload yet and the token its .npmrc reads', () => {
     const { orders, inventory, checkout } = githubShop();
 
-    const guide = ciGuideOf(GITHUB_RESULTS, [{ name: 'orders', path: orders }, { name: 'inventory', path: inventory }], gitWithoutPrompt);
+    const guide = ciGuideOf({ url: GITHUB_RESULTS, pages: true }, [{ name: 'orders', path: orders }, { name: 'inventory', path: inventory }], gitWithoutPrompt);
 
     expect(guide?.forge).toBe('github');
     expect(guide?.results).toEqual({ host: 'github.com', path: 'team/ti-results' });
@@ -97,7 +97,7 @@ describe('what the guide shows for a results repository on GitHub', () => {
   it('leaves unwired a code repository that is not on GitHub', () => {
     const { orders } = shop();
 
-    expect(ciGuideOf(GITHUB_RESULTS, [{ name: 'orders', path: orders }], gitWithoutPrompt)?.repositories[0]?.project).toBeUndefined();
+    expect(ciGuideOf({ url: GITHUB_RESULTS, pages: true }, [{ name: 'orders', path: orders }], gitWithoutPrompt)?.repositories[0]?.project).toBeUndefined();
   });
 });
 

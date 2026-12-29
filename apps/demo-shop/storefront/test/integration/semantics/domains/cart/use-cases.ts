@@ -1,5 +1,4 @@
 import { UI, UseCases } from '@semantic-cucumber/cucumber';
-import type { Actor } from '@semantic-cucumber/cucumber';
 
 import { CartPage } from '../../pages/cart.page';
 import { CatalogPage } from '../../pages/catalog.page';
@@ -13,14 +12,14 @@ export const addToCart = UseCases.create({
   ui: {
     fromCatalog: {
       access: 'public',
-      exec: async (shopper: Actor, { name }: { name: string }) => {
+      exec: async (shopper, { name }: { name: string }) => {
         await shopper.open(CatalogPage);
         await shopper.click(UI.by.role('button', { name: `Add ${name} to cart` }));
       },
     },
     fromProduct: {
       access: 'public',
-      exec: async (shopper: Actor, { sku }: { sku: string }) => {
+      exec: async (shopper, { sku }: { sku: string }) => {
         await shopper.open(ProductPage, { sku });
         await shopper.click(ProductPage.addToCart);
       },

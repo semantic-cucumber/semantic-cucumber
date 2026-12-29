@@ -1,6 +1,6 @@
 import { Operation, Systems } from '@semantic-cucumber/system';
 
-export const inventory = Systems.ExternalAPI.create({
+export const inventory = Systems.ExternalApi.create({
   name: 'inventory',
   operations: {
     reserveStock: Operation.command({

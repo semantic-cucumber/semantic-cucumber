@@ -18,7 +18,7 @@ const releaseTheStockOfAnOrder = Operation.command({
 });
 
 /** The inventory service as orders sees it: a partner taking and giving back the stock of orders. */
-export const inventory = Systems.ExternalAPI.create({
+export const inventory = Systems.ExternalApi.create({
   backend: 'inventory',
   name: 'reservations',
   operations: {

@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { requiresJsExtension } from './import-extension';
 import { addImport, appendEntry, closingIndex, propertyOpening } from './source-edits';
 import type { DatabaseStore } from '../planning/request';
 import { rowTypeSource, STORE_SHAPES, tableParts } from '../templates/templates';
@@ -59,11 +60,11 @@ function escape(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-/** How a file imports another of the project: relative, without extension unless it writes its relative imports with `.js`: `./actors/customer.actor`. */
+/** How a file imports another of the project: relative, with `.js` where the project needs it or the file already writes it: `./actors/customer.actor`. */
 export function specifierFrom(fromFile: string, toFile: string, fromSource = ''): string {
   const relative = path.relative(path.dirname(fromFile), toFile).replace(/\\/g, '/').replace(/\.ts$/, '');
   const specifier = relative.startsWith('.') ? relative : `./${relative}`;
-  return /from\s+['"]\.[^'"]*\.js['"]/.test(fromSource) ? `${specifier}.js` : specifier;
+  return /from\s+['"]\.[^'"]*\.js['"]/.test(fromSource) || requiresJsExtension(fromFile) ? `${specifier}.js` : specifier;
 }
 
 /**

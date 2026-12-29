@@ -196,7 +196,7 @@ describe('the console of a run on its project’s page', () => {
   });
 
   it('stops spinning and says so when the run could not even be asked for: the server did not answer', () => {
-    const unreachable = played([{ kind: 'enter' }, { kind: 'unreachable' }]);
+    const unreachable = played([{ kind: 'enter' }, { kind: 'notStarted', because: 'unreachable' }]);
 
     expect(unreachable).toMatchObject({ running: false, spinning: false, status: "The server did not answer: the run did not start.", actionsShown: true });
     expect(unreachable.stop.shown).toBe(false);

@@ -22,9 +22,8 @@ export interface FamilyInfo {
 /** A base class without an entry here stays invisible to the views. */
 const KNOWN_FAMILIES: Readonly<Record<string, FamilyInfo>> = {
   MailboxSystem: { family: 'mail', label: 'Mail', icon: '✉️', outbound: true },
-  MessageBusSystem: { family: 'event', label: 'Event', icon: '📨', outbound: true },
+  MessageBusSystem: { family: 'event', label: 'Message bus', icon: '📨', outbound: true },
   PushChannelSystem: { family: 'push', label: 'Real-time push', icon: '📡', outbound: true },
-  BrowserSystem: { family: 'ui', label: 'Interface', icon: '🖥️', outbound: false },
   // Rows or documents, a database is a database: the model changes what the view writes, never what is measured.
   SqlDatabaseSystem: { family: 'database', label: 'Database', icon: '🗄️', outbound: false },
   DocumentDatabaseSystem: { family: 'database', label: 'Database', icon: '🗄️', outbound: false },
@@ -34,15 +33,18 @@ const KNOWN_FAMILIES: Readonly<Record<string, FamilyInfo>> = {
   // Without the namespace form (`extends Systems.SqlDatabase.with(…)`), a corpus that adopted `Systems.*` has no
   // classified system left.
   'Systems.Mailbox': { family: 'mail', label: 'Mail', icon: '✉️', outbound: true },
-  'Systems.MessageBus': { family: 'event', label: 'Event', icon: '📨', outbound: true },
+  'Systems.MessageBus': { family: 'event', label: 'Message bus', icon: '📨', outbound: true },
   'Systems.PushChannel': { family: 'push', label: 'Real-time push', icon: '📡', outbound: true },
-  'Systems.Browser': { family: 'ui', label: 'Interface', icon: '🖥️', outbound: false },
   'Systems.SqlDatabase': { family: 'database', label: 'Database', icon: '🗄️', outbound: false },
   'Systems.DocumentDatabase': { family: 'database', label: 'Database', icon: '🗄️', outbound: false },
   'Systems.Cache': { family: 'cache', label: 'Cache', icon: '🔑', outbound: false },
   'Systems.BrowserStorage': { family: 'storage', label: 'Browser storage', icon: '💾', outbound: false },
   'Systems.BrowserDatabase': { family: 'storage', label: 'Browser storage', icon: '💾', outbound: false },
 };
+
+export function familyInfoOf(family: string): FamilyInfo | undefined {
+  return Object.values(KNOWN_FAMILIES).find((info) => info.family === family);
+}
 
 /**
  * Provided by the library, not declared by the corpus. Without this entry,
@@ -59,11 +61,21 @@ export const BROWSER_ROUTE: SystemFamily = {
 };
 
 /** `localStorage`, provided by the library; same reason as `BROWSER_ROUTE`. */
-export const BROWSER_STORAGE: SystemFamily = {
-  variable: 'Browser.storage',
+export const BROWSER_LOCAL_STORAGE: SystemFamily = {
+  variable: 'Browser.localStorage',
   system: 'dom:storage',
   family: 'ui',
   label: 'storage',
+  icon: '🖥️',
+  outbound: false,
+};
+
+/** `sessionStorage`, provided by the library; same reason as `BROWSER_ROUTE`. */
+export const BROWSER_SESSION_STORAGE: SystemFamily = {
+  variable: 'Browser.sessionStorage',
+  system: 'dom:sessionStorage',
+  family: 'ui',
+  label: 'session storage',
   icon: '🖥️',
   outbound: false,
 };
@@ -77,6 +89,9 @@ export const BROWSER_COOKIES: SystemFamily = {
   icon: '🖥️',
   outbound: false,
 };
+
+/** What the library reads of the browser itself, which no file of a project declares. */
+export const BROWSER_STATE_FAMILIES: readonly SystemFamily[] = [BROWSER_ROUTE, BROWSER_LOCAL_STORAGE, BROWSER_SESSION_STORAGE, BROWSER_COOKIES];
 
 export interface SystemFamily {
   /** The name the sentences use: `mailbox`. */
@@ -147,10 +162,8 @@ export function readSystemFamilies(source: string, location?: SourceLocation): S
     found.push({ variable, system, ...info, ...declaredPartsOf(whole, located) });
   }
 
-  // Exported instances: `const mailbox = Mailbox.create(…)` or `new Mailbox(…)`.
-  // A system with operations goes through `create` (its operations must be bound
-  // before it can be observed), so we recognise both forms. The class may be a
-  // project family class, or a known base directly.
+  // Exported instances: `const mailbox = Mailbox.create(…)`. A source written before `new` stopped compiling, or run
+  // untyped, still says `new Mailbox(…)`: it is read too, so its family is not lost from the report.
   const instance = new RegExp(
     String.raw`(?:const|let|var)\s+(${IDENT})\s*=\s*(?:new\s+)?(${IDENT})(?:\.create)?\s*\(`,
     'gu',
@@ -199,7 +212,7 @@ function topicsOf(declaration: string, location: (SourceLocation & { readonly so
   return names.length === 0 ? undefined : names;
 }
 
-/** The subjects `messages: { key: message('subject') }` declares; a key whose subject is not one known value is left out. */
+/** The subjects `messages: { key: pushMessage('subject') }` declares; a key whose subject is not one known value is left out. */
 function messagesOf(
   declaration: string,
   location: (SourceLocation & { readonly source: string }) | undefined,
@@ -209,7 +222,7 @@ function messagesOf(
   const body = balanced(declaration, opening.index + opening[0].length - 1) ?? '';
   const subjects: Record<string, string> = {};
   for (const [key, value] of objectEntries(body)) {
-    const call = /^message\b[^(]*\(/u.exec(value);
+    const call = /^pushMessage\b[^(]*\(/u.exec(value);
     if (call === null) continue;
     const [first] = splitTopLevel(callArguments(value, call[0].length - 1) ?? '');
     const names = namesWrittenBy(first?.trim() ?? '', location);

@@ -5,17 +5,19 @@ import { radioGesture, type RadioChoices } from './elements/radio-group';
 export type PortGesture =
   | { readonly verb: 'click'; readonly target: Locator; readonly actsOn?: Locator }
   | { readonly verb: 'check'; readonly target: Locator }
-  | { readonly verb: 'select'; readonly target: Locator; readonly option: string };
+  | { readonly verb: 'select'; readonly target: Locator; readonly option: string | readonly string[] };
 
 /**
  * What `actor.choose(element, option)` does: pick a named choice in a dropdown, a tab bar, a menu or a radio group.
  * Compositions of existing gestures, so that the browser port does not grow. A group's radio is found among the
  * `radios` it was read to offer, by its value, then by its name.
  */
-export function gesturesToChoose(element: Selector, option: string, radios?: RadioChoices): PortGesture[] {
+export function gesturesToChoose(element: Selector, choice: string | readonly string[], radios?: RadioChoices): PortGesture[] {
   const scope = scopeOf(element);
   const role = element.gestures?.choiceRole;
-  if (element.kind === Kind.DROPDOWN) return [{ verb: 'select', target: scope, option }];
+  if (element.kind === Kind.DROPDOWN) return [{ verb: 'select', target: scope, option: choice }];
+  // Only a dropdown is given a list, which the types keep from the other elements.
+  const option = choice as string;
   if (element.kind === Kind.TABS && role !== undefined) {
     return [{ verb: 'click', target: { ...By.role(role, option), within: scope } }];
   }
@@ -41,12 +43,15 @@ export function gesturesToChoose(element: Selector, option: string, radios?: Rad
  * or no tab bears that name — then the ones it does show. Undefined when the tab is there. A click
  * would only wait in silence until the step times out.
  */
-export function missingTab(option: string, names: readonly string[] | undefined): Error | undefined {
+export function missingTab(option: string, names: readonly (string | undefined)[] | undefined): Error | undefined {
+  if (names !== undefined && names.length > 0 && names.every((name) => name === undefined)) {
+    return new Error(`choose "${option}": the tabs are read without a label. Give their reading a \`label\`.`);
+  }
   if (names === undefined || names.length === 0) {
     return new Error(`choose "${option}": no tab on screen — the tab bar is not displayed, or it is empty.`);
   }
   if (names.includes(option)) return undefined;
-  return new Error(`choose "${option}": no tab of that name in the tab bar — it shows ${names.map((name) => `"${name}"`).join(', ')}.`);
+  return new Error(`choose "${option}": no tab of that name in the tab bar — it shows ${names.map((name) => `"${name ?? ''}"`).join(', ')}.`);
 }
 
 /** What `actor.confirm(dialog)` or `actor.dismiss(dialog)` does: a click on the action the dialog declares. */

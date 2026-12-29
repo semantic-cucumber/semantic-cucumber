@@ -39,6 +39,18 @@ describe('the popovers a capture keeps open', () => {
     expect(node.attributes).toEqual({ popover: '', [OPEN_POPOVER_ATTRIBUTE]: '1036.5 489 162 40 0' });
   });
 
+  // A run already published carries the attribute as written here: under another name, its replay would lose its menus.
+  it('are marked with the attribute the replay of a run already published reads', () => {
+    const menu = popover({ x: 10, y: 20, width: 160, height: 40 });
+    const node: Serialized = { attributes: {} };
+    const { page, mirror } = capturedPage([menu], new Map([[menu, node]]));
+
+    markOpenPopovers(page, mirror);
+
+    expect(node.attributes).toEqual({ 'data-semantic-replay-popover-open': '10 20 160 40 0' });
+    expect(OPEN_POPOVER_ATTRIBUTE).toBe('data-semantic-replay-popover-open');
+  });
+
   it('are ranked from the lowest to the one drawn on top where two overlap, whatever their order in the page', () => {
     const submenu = popover({ x: 100, y: 100, width: 200, height: 100 });
     const menu = popover({ x: 150, y: 50, width: 200, height: 300 });

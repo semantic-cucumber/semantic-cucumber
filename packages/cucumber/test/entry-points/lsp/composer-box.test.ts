@@ -18,15 +18,15 @@ const REFUNDS: FixtureFile[] = [
   },
   {
     path: 'semantics/orders.db.ts',
-    text: "import { Systems, table } from '@semantic-cucumber/system';\nclass OrdersDb extends Systems.SqlDatabase.with({ name: 'db:orders', tables: { orders: table('orders', { key: 'id' }) } }) {}\nexport const ordersDb = new OrdersDb();\n",
+    text: "import { Systems, table } from '@semantic-cucumber/system';\nclass OrdersDb extends Systems.SqlDatabase.with({ name: 'db:orders', tables: { orders: table('orders', { key: 'id' }) } }) {}\nexport const ordersDb = OrdersDb.create();\n",
   },
-  { path: 'semantics/payments.ts', text: "import { Systems } from '@semantic-cucumber/system';\nexport const payments = Systems.ExternalAPI.create({ backend: 'payments', name: 'refunds', operations: { refundPayment } });\n" },
+  { path: 'semantics/payments.ts', text: "import { Systems } from '@semantic-cucumber/system';\nexport const payments = Systems.ExternalApi.create({ backend: 'payments', name: 'refunds', operations: { refundPayment } });\n" },
   {
     path: 'steps/steps.ts',
     text: [
       "import { Given, Then, When } from '@semantic-cucumber/cucumber';",
       "When('the clock is frozen', () => {});",
-      "Given.Actor('{actorName} is a {actorType}', ({ actorName, actorType }) => createActor(actorName, actorType));",
+      "Given.Actor('{actorName} is a {actorType}', ({ actorName, actorType }) => Actors.create(actorName, actorType));",
       "Given.Fact('{customer} paid the order {orderId:string}').applyIn(ordersDb, () => {}).applyIn(payments.refundPayment, () => {});",
       "When.ActorPerforms('(the ){actor} refunds the order {orderId:string}', ({ actor, orderId }) => actor.performs(refundOrder, { id: orderId }));",
       "Then.HttpStatus('(the ){actor} receives {int}');",

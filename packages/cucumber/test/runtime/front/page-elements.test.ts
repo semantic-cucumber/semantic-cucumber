@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { Drivers, useDrivers } from '@semantic-cucumber/system';
+import { Drivers, useDrivers } from '@semantic-cucumber/system/internal';
 import { forgetDrivers } from '@semantic-cucumber/system/internal';
-import type { BrowserClient, SerializedLocator } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { UI, Kind, elementOf, forgetDeclaredPages, locatorOf } from '../../../src/runtime/front/pages';
 import { declaredTargets, forgetDeclaredSelectors } from '../../../src/runtime/front/elements/declared-containers';
 import { gestureToAnswer } from '../../../src/runtime/front/element-gestures';
@@ -12,14 +12,14 @@ function node(text: string, attributes: Record<string, string> = {}): Element {
 }
 
 function recordingClient() {
-  const clicked: SerializedLocator[] = [];
+  const clicked: Adapters.SerializedLocator[] = [];
   const client = {
     async open() {},
     async navigate() {},
     async currentUrl() {
       return '/';
     },
-    async readStorage() {
+    async readLocalStorage() {
       return {};
     },
     async snapshot(projection: { subject: string }) {
@@ -28,13 +28,13 @@ function recordingClient() {
     async isVisible() {
       return true;
     },
-    async click(locator: SerializedLocator) {
+    async click(locator: Adapters.SerializedLocator) {
       clicked.push(locator);
     },
     async fill() {},
     async select() {},
     async close() {},
-  } as unknown as BrowserClient;
+  } as unknown as Adapters.BrowserClient;
   return { client, clicked };
 }
 
@@ -54,14 +54,14 @@ describe('a button or a link declared among the elements of a page', () => {
     expect(button.data(node('Check out', { 'aria-disabled': 'true' }))).toEqual({ text: 'Check out', enabled: false });
   });
 
-  it('reads a link as its text and the address it points to', () => {
+  it('reads a link as its text, the address it points to and whether it is disabled', () => {
     const link = UI.components.link(UI.by.testId('help'), { description: 'The help link' });
 
     expect(link.kind).toBe(Kind.LINK);
     expect(link.select).toEqual({ kind: 'testId', value: 'help' });
     expect(link.description).toBe('The help link');
-    expect(link.data(node('Help', { href: '/help' }))).toEqual({ text: 'Help', href: '/help' });
-    expect(link.data(node('Nowhere'))).toEqual({ text: 'Nowhere', href: '' });
+    expect(link.data(node('Help', { href: '/help' }))).toEqual({ text: 'Help', href: '/help', enabled: true });
+    expect(link.data(node('Nowhere'))).toEqual({ text: 'Nowhere', href: '', enabled: true });
   });
 
   it('keeps a button found by CSS among the targets the inventory compares, as a locator of the page was', () => {
@@ -100,7 +100,7 @@ describe('the locator a gesture is given', () => {
 
     expect(elementOf(handle)?.kind).toBe(Kind.BUTTON);
     expect(locatorOf(handle)).toEqual({ kind: 'role', role: 'button', name: 'Check out' });
-    expect(() => handle.since(null as never)).toThrow(/Browser/);
+    expect(() => handle.since(null as never)).toThrow(/No "browser" driver injected/);
   });
 
   it('refuses what is neither an element nor a locator, rather than pass it to the driver', () => {
@@ -111,11 +111,10 @@ describe('the locator a gesture is given', () => {
   it('clicks the button of the page handle the actor is given', async () => {
     const { client, clicked } = recordingClient();
     useDrivers({ browser: Drivers.browser(client) });
-    const { Actor } = await import('../../../src/runtime/actors/actor');
-    class Visitor extends Actor {}
+    const { screenActor } = await import('../actors/screen-actor');
 
-    await new Visitor('visitor', 'visitor').click(CartPage.checkOut);
-    await new Visitor('visitor', 'visitor').click(CartPage.giftWrap);
+    await screenActor('visitor').click(CartPage.checkOut);
+    await screenActor('visitor').click(CartPage.giftWrap);
 
     expect(clicked).toEqual([{ kind: 'role', role: 'button', name: 'Check out' }, { kind: 'label', value: 'Gift wrapping' }]);
   });

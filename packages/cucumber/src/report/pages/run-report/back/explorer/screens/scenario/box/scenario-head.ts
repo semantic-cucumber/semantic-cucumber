@@ -4,6 +4,7 @@ import { catalogText, type ViewText, type CatalogText } from '../../../../../../
 import { capitalizeFirst } from '../../../../../../../../support/text/capitalize-first';
 import { defaultWaysOf } from '../../../../../../../../model/judgements/project/coverage/way-coverage';
 import { isItsOwnCore, startingActorsOf, startingEventOf } from '../../../../../../../../model/scenario-start';
+import type { Unobserved } from '../../../../../../../../model/facts/run/observed-run';
 import { boxInputsOf } from './box-inputs';
 import { payloadsOfOutput, strippedScenarioName, uncheckedChangesApartOf, unexpectedChangesOf, type BoxContext, type BoxCore, type BoxEffect, type BoxRun, type BoxScenario } from './box-stage';
 
@@ -25,6 +26,7 @@ export interface HeadScenario extends BoxScenario {
 
 export interface HeadRun extends BoxRun {
   readonly durationMs?: number;
+  readonly unobserved?: readonly Unobserved[];
   readonly staticCalls?: readonly { readonly method: string; readonly path: string; readonly count: number; readonly operation?: string; readonly samples?: readonly string[] }[];
 }
 
@@ -197,6 +199,8 @@ export interface ScenarioHeadScreen {
   readonly lede: string | null;
   readonly where: string;
   readonly playedBy: { readonly label: CatalogText; readonly actors: string } | null;
+  /** What the run could not see of its systems, each in a sentence. */
+  readonly unobserved: readonly CatalogText[];
   readonly status: { readonly status: string; readonly label: ViewText; readonly duration: string | null } | null;
   readonly flow: { readonly read: number; readonly written: number; readonly potential: { readonly count: number; readonly title: CatalogText } | null; readonly label: CatalogText };
 }
@@ -214,6 +218,17 @@ export interface WaysBarScreen {
 export interface StacksBarScreen {
   readonly label: CatalogText;
   readonly chips: readonly { readonly stack: string; readonly on: boolean; readonly played: boolean; readonly status: string | null; readonly title: ViewText }[];
+}
+
+// A bus that cannot tell is so for the whole run: the top of the report says it once, no scenario repeats it.
+const UNOBSERVED_TEXTS = { channelRefused: 'scenario.head.unobserved.channelRefused', busLate: 'scenario.head.unobserved.busLate', viewBuiltLate: 'scenario.head.unobserved.viewBuiltLate' } as const;
+
+/** The views that read one refused channel in a single sentence: the connection is one, and so is its refusal. */
+function oncePerCause(unobserved: readonly Unobserved[]): Unobserved[] {
+  const refused = unobserved.filter(({ reason }) => reason === 'channelRefused');
+  const causes = [...new Set(refused.map(({ cause }) => cause))];
+  const grouped = causes.map((cause): Unobserved => ({ ...refused.find((fact) => fact.cause === cause)!, system: refused.filter((fact) => fact.cause === cause).map(({ system }) => system).join(', ') }));
+  return [...grouped, ...unobserved.filter(({ reason }) => reason !== 'channelRefused')];
 }
 
 function durationText(ms: number): string {
@@ -238,6 +253,7 @@ export function scenarioHeadScreenOf(
     lede: !head.lede ? null : 'journey' in head.lede ? head.lede.journey.map(labels.pageLabel).join(' › ') : capitalizeFirst(head.lede.name),
     where: `${head.feature}:${head.line}`,
     playedBy: actors ? { label: { key: 'scenario.head.playedBy' }, actors } : null,
+    unobserved: oncePerCause(run?.unobserved ?? []).flatMap(({ reason, system, cause = '', waitedMs = 0 }) => (reason === 'busUnverified' ? [] : [catalogText(UNOBSERVED_TEXTS[reason], { system, cause, waitedMs })])),
     status: head.status ? { status: head.status, label: labels.statusSaid(head.status), duration: head.durationMs !== undefined ? durationText(head.durationMs) : null } : null,
     flow: {
       read: flow.read,

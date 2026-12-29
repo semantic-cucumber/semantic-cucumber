@@ -1,3 +1,5 @@
+import { runFileOf } from '../../../../src/model/facts/run/run-file';
+import type { Measurer } from '../../../../src/workspace/history/trends/project-snapshot';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -5,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { branchRunGlimpsesOf } from '../../../../src/workspace/history/branches/branch-run-glimpses';
 import { ProjectStore } from '../../../../src/workspace/history/project-store';
 import { ALL_STACKS, RunRepository } from '../../../../src/workspace/history/run-repository';
-import { modelFileName } from '../../../../src/model/facts/run/frozen-model';
+import { modelFileName } from '../../../../src/configuration/project/reports-layout';
 import { execFileSync } from 'node:child_process';
 import { snapshot } from '../history-fixtures';
 
@@ -22,10 +24,10 @@ function runFiles(passed: number, total: number): { model: string; run: string }
 
 const evening = new Date('2026-11-04T20:00:00Z');
 
-function storeWith(runs: readonly { track: string; stack: string; passed: number; source?: { kind: 'local' | 'ci'; name: string } }[]): ProjectStore {
+function storeWith(runs: readonly { track: string; stack: string; passed: number; measuredBy?: Measurer }[]): ProjectStore {
   const store = new ProjectStore(folder());
-  for (const { track, stack, passed, source } of runs) {
-    store.history.record('shop', snapshot({ at: evening.toISOString(), stack, ...(source !== undefined ? { source } : {}) }, { branch: track, commit: `c-${track}-${stack}` }));
+  for (const { track, stack, passed, measuredBy } of runs) {
+    store.history.record('shop', snapshot({ at: evening.toISOString(), played: { stack }, ...(measuredBy !== undefined ? { measuredBy } : {}) }, { branch: track, commit: `c-${track}-${stack}` }));
     store.keepLatest('shop', track, { ...runFiles(passed, 4), at: evening }, stack);
   }
   return store;
@@ -52,9 +54,9 @@ describe("what a project's home tells of each branch's run", () => {
 
   it('tells a run the CI played, never the machine of a local one, whose name moves with the network', () => {
     const store = storeWith([
-      { track: 'main', stack: 'mysql', passed: 4, source: { kind: 'ci', name: 'nightly' } },
-      { track: 'dev', stack: 'mysql', passed: 4, source: { kind: 'local', name: 'alice-laptop' } },
-      { track: 'test', stack: 'mysql', passed: 4, source: { kind: 'local', name: 'laptop' } },
+      { track: 'main', stack: 'mysql', passed: 4, measuredBy: { kind: 'ci', id: 'nightly' } },
+      { track: 'dev', stack: 'mysql', passed: 4, measuredBy: { kind: 'local', id: 'alice-laptop' } },
+      { track: 'test', stack: 'mysql', passed: 4, measuredBy: { kind: 'local', id: 'laptop' } },
     ]);
 
     const leading = branchRunGlimpsesOf(RunRepository.stored({ id: 'shop', name: 'shop' }, store), '/x/execution')!.stacks[0]!.leading;
@@ -78,8 +80,8 @@ describe("what a project's home tells of each branch's run", () => {
     const run = path.join(reports, 'semantic-exec.json');
     const model = path.join(reports, modelFileName('shop'));
     const later = new Date(evening.getTime() + 20_000);
-    fs.writeFileSync(model, JSON.stringify({ execution: { summary: { passed: 7, failed: 1, pending: 0, skipped: 0, other: 0, total: 8, durationMs: 10 } } }));
-    fs.writeFileSync(run, JSON.stringify({ version: 1, runs: ['mysql', 'postgres'].map((stack) => ({ feature: 'f.feature', scenario: 's', line: 1, status: 'passed', durationMs: 1, stack })) }));
+    fs.writeFileSync(model, JSON.stringify({ execution: { summary: { passed: 7, failed: 1, pending: 0, skipped: 0, other: 0, total: 8, durationMs: 10, endedAt: later.getTime() } } }));
+    fs.writeFileSync(run, JSON.stringify(runFileOf(['mysql', 'postgres'].map((stack) => ({ feature: 'f.feature', scenario: 's', line: 1, status: 'passed', durationMs: 1, endedAt: later.getTime(), stack })) as never)));
     fs.utimesSync(run, later, later);
     fs.utimesSync(model, later, later);
 
@@ -87,7 +89,7 @@ describe("what a project's home tells of each branch's run", () => {
 
     expect(glimpses?.shownStack).toBe(ALL_STACKS);
     expect(glimpses?.stacks.map(({ stack }) => stack)).toEqual([ALL_STACKS, 'mysql', 'postgres']);
-    expect(glimpses?.stacks[0]).toMatchObject({ leading: [{ track: 'feat/x', current: true, run: { at: later, href: '/projects/shop/execution/feat-x/all' } }], others: [] });
+    expect(glimpses?.stacks[0]).toMatchObject({ leading: [{ track: 'feat/x', current: true, run: { at: later, href: '/projects/shop/execution/feat-x~79b4cc55/all' } }], others: [] });
     expect(glimpses?.stacks[2]!.leading.find((branch) => branch.track === 'feat/x')?.run?.tally?.passed).toBe(3);
   });
 

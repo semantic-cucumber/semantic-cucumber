@@ -25,7 +25,7 @@ describe('SqlDriver on MySQL', () => {
   it('reads a table filtered by equalities', async () => {
     const { client, executed } = fakeClient({ shipment: [{ id: 1 }] });
 
-    const rows = await new SqlDriver(client, mysqlDialect).rows('shipment', { id_order: 'O-1' });
+    const rows = await SqlDriver.of(client, mysqlDialect).rows('shipment', { id_order: 'O-1' });
 
     expect(rows).toEqual([{ id: 1 }]);
     expect(executed[0]!).toEqual({
@@ -37,7 +37,7 @@ describe('SqlDriver on MySQL', () => {
   it('reads a whole table without a condition', async () => {
     const { client, executed } = fakeClient({ shipment: [] });
 
-    await new SqlDriver(client, mysqlDialect).rows('shipment');
+    await SqlDriver.of(client, mysqlDialect).rows('shipment');
 
     expect(executed[0]!.sql).toBe('SELECT * FROM `shipment`');
   });
@@ -46,7 +46,7 @@ describe('SqlDriver on MySQL', () => {
   it('inserts a row from its named columns', async () => {
     const { client, executed } = fakeClient({});
 
-    await new SqlDriver(client, mysqlDialect).insert('shipment', { id: 'sh1', id_order: 'O-1' });
+    await SqlDriver.of(client, mysqlDialect).insert('shipment', { id: 'sh1', id_order: 'O-1' });
 
     expect(executed[0]!).toEqual({
       sql: 'INSERT INTO `shipment` (`id`, `id_order`) VALUES (?, ?)',
@@ -57,7 +57,7 @@ describe('SqlDriver on MySQL', () => {
   it('refuses an insert without a column', async () => {
     const { client } = fakeClient({});
 
-    await expect(new SqlDriver(client, mysqlDialect).insert('shipment', {})).rejects.toThrowError(
+    await expect(SqlDriver.of(client, mysqlDialect).insert('shipment', {})).rejects.toThrowError(
       /No column to insert/,
     );
   });
@@ -65,7 +65,7 @@ describe('SqlDriver on MySQL', () => {
   it('deletes to prepare a scenario', async () => {
     const { client, executed } = fakeClient({});
 
-    await new SqlDriver(client, mysqlDialect).deleteAll('shipment', { id_order: 'O-1' });
+    await SqlDriver.of(client, mysqlDialect).deleteAll('shipment', { id_order: 'O-1' });
 
     expect(executed[0]!).toEqual({
       sql: 'DELETE FROM `shipment` WHERE `id_order` = ?',
@@ -76,7 +76,7 @@ describe('SqlDriver on MySQL', () => {
   it('closes the client it was given', async () => {
     const { client, wasClosed } = fakeClient({});
 
-    await new SqlDriver(client, mysqlDialect).close();
+    await SqlDriver.of(client, mysqlDialect).close();
 
     expect(wasClosed()).toBe(true);
   });
@@ -86,7 +86,7 @@ describe('SqlDriver on MySQL', () => {
     it('returns only the rows that appeared since the mark', async () => {
       const shipment: Row[] = [{ id: 1, id_order: 'O-1' }];
       const { client } = fakeClient({ shipment });
-      const system = new SqlDriver(client, mysqlDialect).table('shipment', { id_order: 'O-1' });
+      const system = SqlDriver.of(client, mysqlDialect).table('shipment', { id_order: 'O-1' });
 
       const mark = await system.mark();
       shipment.push({ id: 2, id_order: 'O-1' });
@@ -100,14 +100,14 @@ describe('SqlDriver on MySQL', () => {
     it('is named after its table, for diagnostics', async () => {
       const { client } = fakeClient({ shipment: [] });
 
-      expect(new SqlDriver(client, mysqlDialect).table('shipment').name).toBe('mysql:shipment');
+      expect(SqlDriver.of(client, mysqlDialect).table('shipment').name).toBe('mysql:shipment');
     });
 
     // Without a key, an updated row counts as a removal and an addition; with it, as an update.
     it('follows the declared key to tell what the same row is', async () => {
       const shipment: Row[] = [{ id: 1, statut: 'ouverte' }];
       const { client } = fakeClient({ shipment });
-      const driver = new SqlDriver(client, mysqlDialect);
+      const driver = SqlDriver.of(client, mysqlDialect);
 
       const byContent = driver.table('shipment');
       const byKey = driver.table('shipment', {}, 'id');
@@ -140,7 +140,7 @@ describe('SqlDriver on MySQL', () => {
         async close() {},
       };
 
-      const table = new SqlDriver(client, mysqlDialect).table('shipment', { id_order: 'O-1' });
+      const table = SqlDriver.of(client, mysqlDialect).table('shipment', { id_order: 'O-1' });
       const fingerprint = (table as { fingerprint?: () => Promise<string> }).fingerprint;
 
       expect(typeof fingerprint).toBe('function');
@@ -162,7 +162,7 @@ describe('SqlDriver on MySQL', () => {
         },
         async close() {},
       };
-      const driver = new SqlDriver(client, mysqlDialect);
+      const driver = SqlDriver.of(client, mysqlDialect);
 
       await driver.rows('inventory.stock');
       await driver.insert('inventory.stock', { sku: 'mug-blue' });
@@ -180,7 +180,7 @@ describe('SqlDriver on MySQL', () => {
     it('also observes what a free query describes', async () => {
       const { client, executed } = fakeClient({ shipment: [] });
 
-      const system = new SqlDriver(client, mysqlDialect).select(
+      const system = SqlDriver.of(client, mysqlDialect).select(
         'mysql:accès permanents',
         'SELECT * FROM `shipment` JOIN `grant` ON 1 = 1 WHERE `expiration` IS NULL',
       );
@@ -196,7 +196,7 @@ describe('SqlDriver writes', () => {
   it('stores an object in a JSON column as its text', async () => {
     const { client, executed } = fakeClient({});
 
-    await new SqlDriver(client, mysqlDialect).insert('notification', { id: 'n1', data: { orderId: 'O-1' } });
+    await SqlDriver.of(client, mysqlDialect).insert('notification', { id: 'n1', data: { orderId: 'O-1' } });
 
     expect(executed[0]!.params).toEqual(['n1', '{"orderId":"O-1"}']);
   });
@@ -204,7 +204,7 @@ describe('SqlDriver writes', () => {
   it('updates rows with the neutral gesture, values before the condition', async () => {
     const { client, executed } = fakeClient({});
 
-    await new SqlDriver(client, mysqlDialect).update('notification', { id: 'n1' }, { date: 42 });
+    await SqlDriver.of(client, mysqlDialect).update('notification', { id: 'n1' }, { date: 42 });
 
     expect(executed[0]!).toEqual({ sql: 'UPDATE `notification` SET `date` = ? WHERE `id` = ?', params: [42, 'n1'] });
   });
@@ -212,7 +212,7 @@ describe('SqlDriver writes', () => {
   it('refuses an update without any column', async () => {
     const { client } = fakeClient({});
 
-    await expect(new SqlDriver(client, mysqlDialect).update('notification', { id: 'n1' }, {})).rejects.toThrow(
+    await expect(SqlDriver.of(client, mysqlDialect).update('notification', { id: 'n1' }, {})).rejects.toThrow(
       /No column to update/,
     );
   });
@@ -228,7 +228,7 @@ describe('SqlDriver on Postgres', () => {
       },
       async close() {},
     };
-    return { driver: new SqlDriver(client, postgresDialect), executed };
+    return { driver: SqlDriver.of(client, postgresDialect), executed };
   }
 
   it('writes the same gestures with double quotes and numbered placeholders', async () => {
@@ -298,7 +298,7 @@ describe('the tables of a database, listed for what no view declares', () => {
   it('lists the base tables of the current MySQL schema', async () => {
     const { client, executed } = catalogClient(['orders', 'stock_entry']);
 
-    await expect(new SqlDriver(client, mysqlDialect).tables()).resolves.toEqual(['orders', 'stock_entry']);
+    await expect(SqlDriver.of(client, mysqlDialect).tables()).resolves.toEqual(['orders', 'stock_entry']);
     expect(executed[0]!.sql).toBe(
       "SELECT TABLE_NAME AS table_name FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE'",
     );
@@ -307,7 +307,7 @@ describe('the tables of a database, listed for what no view declares', () => {
   it('lists the base tables of the current Postgres schema', async () => {
     const { client, executed } = catalogClient(['orders']);
 
-    await expect(new SqlDriver(client, postgresDialect).tables()).resolves.toEqual(['orders']);
+    await expect(SqlDriver.of(client, postgresDialect).tables()).resolves.toEqual(['orders']);
     expect(executed[0]!.sql).toBe(
       "SELECT table_name FROM information_schema.tables WHERE table_schema = current_schema() AND table_type = 'BASE TABLE'",
     );
@@ -317,7 +317,7 @@ describe('the tables of a database, listed for what no view declares', () => {
     const { client, executed } = catalogClient(['orders']);
     const { fingerprint: _none, ...withoutFingerprint } = mysqlDialect;
 
-    await expect(new SqlDriver(client, withoutFingerprint).tables()).resolves.toEqual([]);
+    await expect(SqlDriver.of(client, withoutFingerprint).tables()).resolves.toEqual([]);
     expect(executed).toEqual([]);
   });
 });
@@ -338,7 +338,7 @@ describe('the primary key of a table, read in the catalog, which tells an update
   it('reads the columns of the MySQL primary key, in their order', async () => {
     const { client, executed } = keyClient(['order_id', 'sku']);
 
-    await expect(new SqlDriver(client, mysqlDialect).primaryKey('order_lines')).resolves.toEqual(['order_id', 'sku']);
+    await expect(SqlDriver.of(client, mysqlDialect).primaryKey('order_lines')).resolves.toEqual(['order_id', 'sku']);
     expect(executed[0]!).toEqual({
       sql:
         'SELECT COLUMN_NAME AS column_name FROM information_schema.KEY_COLUMN_USAGE ' +
@@ -350,7 +350,7 @@ describe('the primary key of a table, read in the catalog, which tells an update
   it('reads the columns of the Postgres primary key in the current schema', async () => {
     const { client, executed } = keyClient(['id']);
 
-    await expect(new SqlDriver(client, postgresDialect).primaryKey('orders')).resolves.toEqual(['id']);
+    await expect(SqlDriver.of(client, postgresDialect).primaryKey('orders')).resolves.toEqual(['id']);
     expect(executed[0]!).toEqual({
       sql:
         'SELECT kcu.column_name FROM information_schema.table_constraints tc ' +
@@ -366,7 +366,7 @@ describe('the primary key of a table, read in the catalog, which tells an update
     const { client, executed } = keyClient(['id']);
     const { catalog: _none, ...withoutCatalog } = mysqlDialect;
 
-    await expect(new SqlDriver(client, withoutCatalog).primaryKey('orders')).resolves.toEqual([]);
+    await expect(SqlDriver.of(client, withoutCatalog).primaryKey('orders')).resolves.toEqual([]);
     expect(executed).toEqual([]);
   });
 });

@@ -42,6 +42,8 @@ export function applyMigration(direction: Direction, options: MigrationOptions):
 
 function migrate(direction: Direction, options: MigrationOptions, write: boolean): MigrationPlan {
   const { from, to } = modulesFor(direction);
+  // Read before a source is written: a manifest refused leaves the project as it was.
+  const manifestChange = planManifest(direction, options);
 
   const files = findSourceFiles(options.root).flatMap((file) => {
     const { content, occurrences } = rewriteModuleSpecifier(fs.readFileSync(file, 'utf8'), from, to);
@@ -50,7 +52,6 @@ function migrate(direction: Direction, options: MigrationOptions, write: boolean
     return [{ file: path.relative(options.root, file), occurrences }];
   });
 
-  const manifestChange = planManifest(direction, options);
   if (write && manifestChange.changed) fs.writeFileSync(manifestPath(options.root), manifestChange.content);
 
   return { direction, files, manifestChanged: manifestChange.changed };

@@ -9,7 +9,7 @@
     "useCases": null
    },
    {
-    "count": 2,
+    "count": 5,
     "node": "d|arrival",
     "open": false,
     "title": "Arrival",
@@ -20,6 +20,13 @@
     "node": "d|calls",
     "open": false,
     "title": "Calls",
+    "useCases": null
+   },
+   {
+    "count": 4,
+    "node": "d|capture",
+    "open": false,
+    "title": "Capture",
     "useCases": null
    },
    {
@@ -51,10 +58,17 @@
     "useCases": null
    },
    {
-    "count": 1,
+    "count": 2,
     "node": "d|files",
     "open": false,
     "title": "Files",
+    "useCases": null
+   },
+   {
+    "count": 35,
+    "node": "d|forms",
+    "open": false,
+    "title": "Forms",
     "useCases": null
    },
    {
@@ -65,14 +79,21 @@
     "useCases": null
    },
    {
-    "count": 2,
+    "count": 3,
     "node": "d|journal",
     "open": false,
     "title": "Journal",
     "useCases": null
    },
    {
-    "count": 7,
+    "count": 3,
+    "node": "d|scopes",
+    "open": false,
+    "title": "Scopes",
+    "useCases": null
+   },
+   {
+    "count": 10,
     "node": "d|session",
     "open": false,
     "title": "Session",
@@ -164,21 +185,21 @@
     ]
    },
    {
-    "count": 2,
+    "count": 5,
     "node": "d|arrival",
     "open": true,
     "title": "Arrival",
     "useCases": [
      {
       "apart": false,
-      "count": 2,
+      "count": 4,
       "label": "Stamp the page",
       "node": "u|arrival|Stamp the page",
       "open": true,
       "scenarios": [
        {
         "current": false,
-        "key": "arrival/late-page.feature:6|The note of a page still loading is not an effect of the gesture",
+        "key": "arrival/late-page.feature:7|The note of a page still loading is not an effect of the gesture",
         "name": "The note of a page still loading is not an effect of the gesture",
         "status": {
          "label": {
@@ -189,8 +210,52 @@
        },
        {
         "current": false,
-        "key": "arrival/late-page.feature:11|The note of a page still loading is told apart from what the gesture left unverified",
+        "key": "arrival/late-page.feature:12|The note of a page still loading is told apart from what the gesture left unverified",
         "name": "The note of a page still loading is told apart from what the gesture left unver…",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "arrival/late-page.feature:22|What a gesture must not show is read once the page drew its answer",
+        "name": "What a gesture must not show is read once the page drew its answer",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "arrival/late-page.feature:27|A warning the gesture must not raise is read once the page drew its answer",
+        "name": "A warning the gesture must not raise is read once the page drew its answer",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     },
+     {
+      "apart": true,
+      "count": 1,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|arrival|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "arrival/late-page.feature:17|The first Then after an act that ends on an opening reads the page once it settled",
+        "name": "The first Then after an act that ends on an opening reads the page once it sett…",
         "status": {
          "label": {
           "key": "status.passed"
@@ -219,6 +284,69 @@
         "current": false,
         "key": "calls/one-route-two-moments.feature:6|The price read while the page loads is read again by a refresh",
         "name": "The price read while the page loads is read again by a refresh",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 4,
+    "node": "d|capture",
+    "open": true,
+    "title": "Capture",
+    "useCases": [
+     {
+      "apart": true,
+      "count": 4,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|capture|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "capture/capture.feature:7|A member opens a page whose scope names no element of the screen",
+        "name": "A member opens a page whose scope names no element of the screen",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "capture/capture.feature:12|A member clicks a notice beside its button, the frame of a button and the label of a box",
+        "name": "A member clicks a notice beside its button, the frame of a button and the label…",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "capture/capture.feature:17|A member opens a list longer than the inventory keeps",
+        "name": "A member opens a list longer than the inventory keeps",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "capture/capture.feature:22|A member rates the shop through a web component",
+        "name": "A member rates the shop through a web component",
         "status": {
          "label": {
           "key": "status.passed"
@@ -360,14 +488,14 @@
     ]
    },
    {
-    "count": 1,
+    "count": 2,
     "node": "d|files",
     "open": true,
     "title": "Files",
     "useCases": [
      {
       "apart": true,
-      "count": 1,
+      "count": 2,
       "label": {
        "key": "tree.gesturesOnly"
       },
@@ -378,6 +506,421 @@
         "current": false,
         "key": "files/served-file.feature:6|The page shows the photo the mock served",
         "name": "The page shows the photo the mock served",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "files/served-file.feature:12|The page tells that the photo API was put down after it served the photo",
+        "name": "The page tells that the photo API was put down after it served the photo",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 35,
+    "node": "d|forms",
+    "open": true,
+    "title": "Forms",
+    "useCases": [
+     {
+      "apart": true,
+      "count": 35,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|forms|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "forms/boxes.feature:3|A native checkbox is ticked",
+        "name": "A native checkbox is ticked",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/boxes.feature:8|A native checkbox ticked by the page is unticked",
+        "name": "A native checkbox ticked by the page is unticked",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/boxes.feature:13|Switches named by aria-labelledby are turned on and off",
+        "name": "Switches named by aria-labelledby are turned on and off",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/boxes.feature:19|A checkbox hidden behind its styled label is ticked",
+        "name": "A checkbox hidden behind its styled label is ticked",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/boxes.feature:24|A switch whose box is hidden is turned on through the track its page declares",
+        "name": "A switch whose box is hidden is turned on through the track its page declares",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/boxes.feature:29|A switch already on stays on, its track not clicked",
+        "name": "A switch already on stays on, its track not clicked",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/boxes.feature:34|A switch whose box is hidden is turned off through the track its page declares",
+        "name": "A switch whose box is hidden is turned off through the track its page declares",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/fields.feature:3|A field named by aria-labelledby shows the error its aria-errormessage links",
+        "name": "A field named by aria-labelledby shows the error its aria-errormessage links",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/fields.feature:8|A field refused without a message expected reads invalid",
+        "name": "A field refused without a message expected reads invalid",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/fields.feature:13|The error of a field is every message its aria-describedby links",
+        "name": "The error of a field is every message its aria-describedby links",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/fields.feature:18|A field the browser's validation refuses once typed in reads invalid",
+        "name": "A field the browser's validation refuses once typed in reads invalid",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/fields.feature:23|A required field nobody typed in is not refused yet",
+        "name": "A required field nobody typed in is not refused yet",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/lists.feature:5|The selection of a list of several becomes exactly the options chosen",
+        "name": "The selection of a list of several becomes exactly the options chosen",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/lists.feature:10|A list a locator names is chosen without a page declaring it",
+        "name": "A list a locator names is chosen without a page declaring it",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/radios.feature:7|A radio of an ARIA widget is chosen by its name",
+        "name": "A radio of an ARIA widget is chosen by its name",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/radios.feature:12|A radio clipped out of reach is chosen through its label",
+        "name": "A radio clipped out of reach is chosen through its label",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/radios.feature:17|A radio the page hides is chosen through the star its page declares",
+        "name": "A radio the page hides is chosen through the star its page declares",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/radios.feature:22|A native radio without a value is chosen and read by its name",
+        "name": "A native radio without a value is chosen and read by its name",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/radios.feature:28|The enabled radio of a group holding a disabled one is chosen",
+        "name": "The enabled radio of a group holding a disabled one is chosen",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/radios.feature:34|A group its fieldset disables reads disabled",
+        "name": "A group its fieldset disables reads disabled",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/removals.feature:5|Rows that each show a button of one name are shown",
+        "name": "Rows that each show a button of one name are shown",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/removals.feature:10|Rows that each show a button of one name are counted",
+        "name": "Rows that each show a button of one name are counted",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/sign-in.feature:5|A password typed is read masked and the member is welcomed",
+        "name": "A password typed is read masked and the member is welcomed",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/sign-in.feature:11|A password the page shows in clear is read in clear",
+        "name": "A password the page shows in clear is read in clear",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/states.feature:8|A button disabled by its attribute reads disabled",
+        "name": "A button disabled by its attribute reads disabled",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/states.feature:13|A button marked aria-disabled reads disabled",
+        "name": "A button marked aria-disabled reads disabled",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/states.feature:18|A button whose disabled attribute reads false is disabled all the same",
+        "name": "A button whose disabled attribute reads false is disabled all the same",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/states.feature:23|A link marked aria-disabled reads disabled",
+        "name": "A link marked aria-disabled reads disabled",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/states.feature:28|An element of role button is not disabled by a disabled attribute",
+        "name": "An element of role button is not disabled by a disabled attribute",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/states.feature:33|A button in the first legend of a disabled fieldset stays enabled",
+        "name": "A button in the first legend of a disabled fieldset stays enabled",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/states.feature:38|A button of a disabled fieldset outside its legend reads disabled",
+        "name": "A button of a disabled fieldset outside its legend reads disabled",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/states.feature:43|A field in a disabled fieldset nested in an enabled one reads disabled",
+        "name": "A field in a disabled fieldset nested in an enabled one reads disabled",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/states.feature:48|A button in a toolbar marked aria-disabled reads disabled",
+        "name": "A button in a toolbar marked aria-disabled reads disabled",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/states.feature:53|A button in a group that says aria-disabled false inside a disabled toolbar stays enabled",
+        "name": "A button in a group that says aria-disabled false inside a disabled toolbar sta…",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "forms/states.feature:58|A button in a group marked aria-disabled in capitals reads disabled",
+        "name": "A button in a group marked aria-disabled in capitals reads disabled",
         "status": {
          "label": {
           "key": "status.passed"
@@ -420,14 +963,14 @@
     ]
    },
    {
-    "count": 2,
+    "count": 3,
     "node": "d|journal",
     "open": true,
     "title": "Journal",
     "useCases": [
      {
       "apart": true,
-      "count": 2,
+      "count": 3,
       "label": {
        "key": "tree.gesturesOnly"
       },
@@ -455,13 +998,76 @@
          },
          "status": "passed"
         }
+       },
+       {
+        "current": false,
+        "key": "journal/reload.feature:16|A save refused is told by the toast that would tell a success",
+        "name": "A save refused is told by the toast that would tell a success",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
        }
       ]
      }
     ]
    },
    {
-    "count": 7,
+    "count": 3,
+    "node": "d|scopes",
+    "open": true,
+    "title": "Scopes",
+    "useCases": [
+     {
+      "apart": true,
+      "count": 3,
+      "label": {
+       "key": "tree.gesturesOnly"
+      },
+      "node": "g|scopes|gesturesOnly",
+      "open": true,
+      "scenarios": [
+       {
+        "current": false,
+        "key": "scopes/scopes.feature:7|A member goes through the tabs of the club",
+        "name": "A member goes through the tabs of the club",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "scopes/scopes.feature:12|A member answers a letter shown beside the list of the letters",
+        "name": "A member answers a letter shown beside the list of the letters",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "scopes/scopes.feature:17|A member opens a locker after seeing each box, then the storage and the depot showing two boxes together",
+        "name": "A member opens a locker after seeing each box, then the storage and the depot s…",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "count": 10,
     "node": "d|session",
     "open": true,
     "title": "Session",
@@ -508,7 +1114,7 @@
      },
      {
       "apart": true,
-      "count": 5,
+      "count": 8,
       "label": {
        "key": "tree.gesturesOnly"
       },
@@ -519,6 +1125,17 @@
         "current": false,
         "key": "session/act-on-the-signed-in-page.feature:6|The first gesture after the sign-in is a click on the page it left",
         "name": "The first gesture after the sign-in is a click on the page it left",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "session/actor-locales.feature:6|Two members of different languages take turns in one browser",
+        "name": "Two members of different languages take turns in one browser",
         "status": {
          "label": {
           "key": "status.passed"
@@ -563,6 +1180,28 @@
         "current": false,
         "key": "session/refused-on-the-signed-in-page.feature:11|A member who opened the page of the session is refused the admin tools on it",
         "name": "A member who opened the page of the session is refused the admin tools on it",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "session/refused-on-the-signed-in-page.feature:16|A member refused the admin tools is still named by the page",
+        "name": "A member refused the admin tools is still named by the page",
+        "status": {
+         "label": {
+          "key": "status.passed"
+         },
+         "status": "passed"
+        }
+       },
+       {
+        "current": false,
+        "key": "session/refused-on-the-signed-in-page.feature:22|A refusal reads who the page still names",
+        "name": "A refusal reads who the page still names",
         "status": {
          "label": {
           "key": "status.passed"

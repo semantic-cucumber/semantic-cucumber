@@ -3,9 +3,16 @@ import { answerToFailure, withFields, type ControlAnswer } from './control-answe
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { RunChannel } from './runs/run-channel';
 import { SERVER_PAGE_MARK, withPageMark } from '../../report/shell/served/served-page';
-import { confideProject, locateServer, tabShowing } from './hub-client';
-import { portIsFree, startDetachedServer, stopServer } from './server-control';
-import type { ServerIdentity } from './project-hub';
+import { ServerClient, type LocatedServer, type UnprovenServer } from './access/server-client';
+import { listenFrom } from './server-listening';
+import { portIsFree, startDetachedServer } from './server-control';
+import { RIGHT_HEADER } from '../../report/shell/served/page-right';
+import { LIBRARY_VERSION } from '../../support/library-version';
+import { accessRoute } from './access/access-routes';
+import { CONTROL_PROTOCOL } from './access/server-proof';
+import { withServedApartVerified } from '../../report/shell/served/served-apart';
+import { grants, requiredRight } from './access/required-right';
+import { ServerAccess, type Right } from './access/server-access';
 import type { ProjectLaunch } from '../../workspace/registry/project-launch';
 
 export type { Runner } from './runs/run-channel';
@@ -15,32 +22,38 @@ export interface Browser {
   readonly open: (target: string) => void;
   /** `render` receives the requested path (`/`, `/analyse`…); a caller with a single view ignores it. */
   readonly serve: (render: (route: string) => string, onReady: (url: string) => void, options?: ServeOptions) => void;
-  /** The semantic-cucumber server already listening on a port; a world without one omits it. */
-  readonly locate?: (port: number) => Promise<ServerIdentity | undefined>;
+  /** The user's server already listening on a port, proven; a world without one omits it. */
+  readonly locate?: (port: number) => Promise<LocatedServer | undefined>;
   /** Confides a project to that server, answering its id there. */
   readonly confide?: (port: number, launch: ProjectLaunch) => Promise<string>;
   /** Starts the one server detached, on that port, its output in `logFile`. */
   readonly start?: (port: number, logFile: string) => Promise<void>;
   /** Stops the server on that port, answering the projects it served. */
   readonly stop?: (port: number) => Promise<ProjectLaunch[] | undefined>;
+  /** A ticket of that server, which opens one page with the right to act. */
+  readonly ticket?: (port: number) => Promise<string>;
+  /** The server on that port that did not prove itself the user's; none for any other program. */
+  readonly unproven?: (port: number) => Promise<UnprovenServer | undefined>;
   /** Whether nothing listens on that port. */
   readonly free?: (port: number) => Promise<boolean>;
   /** Whether a tab shows that project on the server at that port, waiting up to `waitMs` for one to say so. */
   readonly showing?: (port: number, id: string, waitMs: number) => Promise<boolean>;
 }
 
-/** An answer to a request a command sends the server: status, and text. */
 /** What the served page may do beyond being read, and where it listens. */
 export interface ServeOptions {
   /** The run button of the page at `prefix` (`''` for `/run`, `/projects/<id>` for `/projects/<id>/run`). */
   readonly runs?: (prefix: string) => RunChannel | undefined;
   readonly listening?: Listening;
+  /** What lets a request act; without one, nobody holds the right to. */
+  readonly access?: ServerAccess;
+  readonly version?: string;
   /** Writes one of the user's settings; answers why a value was refused, nothing when written. */
   readonly settings?: (key: string, value: string | undefined) => string | undefined;
   /** The data a page reads at `route`, answered as JSON rather than as a page; none for a page. */
   readonly data?: (route: string) => string | undefined;
   /** The dialogue between the commands and the server (`/__semantic-cucumber/…`): a route it answers, or none. */
-  readonly control?: (route: string, method: string) => ((body: string) => ControlAnswer | Promise<ControlAnswer>) | undefined;
+  readonly control?: (route: string, method: string, right: Right | undefined) => ((body: string) => ControlAnswer | Promise<ControlAnswer>) | undefined;
 }
 
 /** Writes one setting from the report's gear: `{ key, value }`, `value` absent to remove it. */
@@ -62,6 +75,12 @@ export interface Listening {
 /** How many ports after the one asked for are tried before the system picks one. */
 const PORT_ATTEMPTS = 20;
 // Far above any body a page or a command sends, a CI log pasted whole included: only a body sent to harm reaches it.
+/**
+ * No page of the library has a service worker. One was left by another program that held the port while the server was
+ * stopped, and reads all that the pages exchange: the browser asks for it again, and gets one that removes itself.
+ */
+const LEAVING_SERVICE_WORKER = "self.addEventListener('install', function(){ self.skipWaiting(); });\nself.addEventListener('activate', function(event){ event.waitUntil(self.registration.unregister()); });\n";
+
 export const MAX_BODY_BYTES = 16 * 1024 * 1024;
 // A page framed by another site can be clicked through, and its buttons start a run, publish, forget a project.
 // The report's own frames load addresses of this server, so the same origin stays allowed.
@@ -74,7 +93,7 @@ const DEFENCE_HEADERS = {
 /**
  * Whether a request that acts (runs the tests, writes a setting) comes from the report itself. Any page open in
  * the browser may send a request to localhost, and a fixed port makes ours easy to aim at; a browser always says
- * where a cross-origin request comes from. A request without `Origin` is not a browser's — curl, a script.
+ * where a cross-origin request comes from. A request without `Origin` is not a browser's: its right alone judges it.
  */
 export function isSameOrigin(origin: string | undefined, port: number): boolean {
   return origin === undefined || origin === `http://localhost:${port}` || origin === `http://127.0.0.1:${port}`;
@@ -110,7 +129,7 @@ function refusedAsForeign(request: IncomingMessage, response: ServerResponse, po
 export function serveReport(
   render: (route: string) => string,
   onReady: (url: string) => void,
-  { runs, listening, settings, control, data }: ServeOptions = {},
+  { runs, listening, settings, control, data, access = new ServerAccess(), version = LIBRARY_VERSION }: ServeOptions = {},
 ): Server {
   const listeningPort = (): number => {
     const address = server.address();
@@ -130,12 +149,22 @@ export function serveReport(
     const route = (request.url ?? '/').split('?')[0] ?? '/';
 
     if (refusedAsForeign(request, response, listeningPort())) return;
+    if (request.headers['service-worker'] === 'script') {
+      response.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-store' }).end(LEAVING_SERVICE_WORKER);
+      return;
+    }
     if (!isDecodable(route)) {
       response.writeHead(400).end('malformed address');
       return;
     }
 
-    const answer = route === '/settings' && request.method === 'POST' ? settingsWriting(settings) : control?.(route, request.method ?? 'GET');
+    const method = request.method ?? 'GET';
+    const right = access.rightOf(request.headers[RIGHT_HEADER] as string | undefined);
+    if (refusedWithoutRight(right, route, request, response)) return;
+
+    const answer =
+      accessRoute(route, method, access, { protocol: CONTROL_PROTOCOL, port: listeningPort(), version }) ??
+      (route === '/settings' && method === 'POST' ? settingsWriting(settings) : control?.(route, method, right));
     if (answer !== undefined) {
       answerWithBody(request, response, answer);
       return;
@@ -164,6 +193,14 @@ function answerWithBody(request: IncomingMessage, response: ServerResponse, answ
     .catch(answerToFailedExchange)
     .then((answered) => writeAnswer(response, answered))
     .catch((error: unknown) => answerUnexpectedFailure(response, error));
+}
+
+function refusedWithoutRight(right: Right | undefined, route: string, request: IncomingMessage, response: ServerResponse): boolean {
+  if (grants(right, requiredRight(route, request.method ?? 'GET'))) return false;
+  // The body is read and dropped: a client still sending would miss the answer on a closed connection.
+  request.resume();
+  response.writeHead(401).end('no right to act');
+  return true;
 }
 
 /** Starts, stops or follows the run of the page at the route's prefix; false for a route about no run. */
@@ -199,7 +236,7 @@ function answeredAboutRuns(route: string, request: IncomingMessage, response: Se
 function answerPage(route: string, response: ServerResponse, render: (route: string) => string): void {
   const page = render(route);
   response.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
-  response.end(withPageMark(page, SERVER_PAGE_MARK));
+  response.end(withPageMark(withServedApartVerified(page), SERVER_PAGE_MARK));
 }
 
 class BodyTooLarge extends Error {}
@@ -247,24 +284,6 @@ function isDecodable(route: string): boolean {
   }
 }
 
-/** Listens on `port`, else on the next free one, `attempts` times, then where the system says. */
-function listenFrom(server: Server, port: number, attempts: number, onListening: (port: number) => void): void {
-  // Each attempt removes its own listeners: a failed one's would otherwise fire on the next one's success.
-  const listening = (): void => {
-    server.off('error', retry);
-    const address = server.address();
-    onListening(typeof address === 'object' && address !== null ? address.port : port);
-  };
-  const retry = (error: NodeJS.ErrnoException): void => {
-    server.off('listening', listening);
-    if (error.code !== 'EADDRINUSE' || port === 0) throw error;
-    listenFrom(server, attempts > 1 ? port + 1 : 0, attempts - 1, onListening);
-  };
-  server.once('error', retry);
-  server.once('listening', listening);
-  server.listen(port, '127.0.0.1');
-}
-
 /** Never fails the command. */
 export function openInBrowser(target: string): void {
   const opener =
@@ -281,13 +300,19 @@ export function openInBrowser(target: string): void {
     .unref();
 }
 
-export const systemBrowser: Browser = {
-  open: openInBrowser,
-  serve: serveReport,
-  locate: locateServer,
-  confide: confideProject,
-  start: startDetachedServer,
-  stop: stopServer,
-  free: portIsFree,
-  showing: tabShowing,
-};
+export function networkBrowser(client: ServerClient = new ServerClient()): Browser {
+  return {
+    open: openInBrowser,
+    serve: serveReport,
+    locate: (port) => client.locate(port),
+    confide: (port, launch) => client.confide(port, launch),
+    start: (port, logFile) => startDetachedServer(port, logFile, client),
+    stop: (port) => client.stop(port),
+    ticket: (port) => client.ticket(port),
+    unproven: (port) => client.unprovenAt(port),
+    free: portIsFree,
+    showing: (port, id, waitMs) => client.tabShowing(port, id, waitMs),
+  };
+}
+
+export const systemBrowser: Browser = networkBrowser();

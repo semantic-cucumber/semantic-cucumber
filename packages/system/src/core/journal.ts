@@ -1,4 +1,5 @@
 import type { Observable, ObservableForm, SemanticFamily } from './system';
+import { BUILT_BY_SEMANTIC_CUCUMBER } from './built-by-library';
 
 const SENT = Symbol.for('@semantic-cucumber/journal-sent');
 
@@ -23,6 +24,8 @@ export interface JournalMark {
  */
 export abstract class JournalObservable<E> implements Observable<JournalMark, E[]> {
   abstract readonly name: string;
+
+  readonly [BUILT_BY_SEMANTIC_CUCUMBER] = true as const;
 
   /** A counter is cheap enough to be always watched. */
   readonly form: ObservableForm = 'journal';

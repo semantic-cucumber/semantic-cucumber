@@ -1,4 +1,4 @@
-import { keys, Systems, type KeyEntry } from '@semantic-cucumber/system';
+import { cacheKeys, Systems, type KeyEntry } from '@semantic-cucumber/system';
 
 /** A stock alert as notifications keeps it, under `stock-alert:<sku>:<id>`. */
 export interface StoredAlert {
@@ -13,7 +13,7 @@ export type AlertEntry = KeyEntry<string>;
 export class StockAlerts extends Systems.Cache.with({
   name: 'cache:stock-alerts',
   keys: {
-    alerts: keys<string>('stock-alert:*'),
+    alerts: cacheKeys<string>('stock-alert:*'),
   },
 }) {
   /** An alert already asked for, as notifications records one. */
@@ -26,4 +26,4 @@ export class StockAlerts extends Systems.Cache.with({
   }
 }
 
-export const stockAlerts = new StockAlerts();
+export const stockAlerts = StockAlerts.create();

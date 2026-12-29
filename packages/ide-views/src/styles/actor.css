@@ -1,0 +1,28 @@
+body { font-family: var(--sc-font-family); font-size: var(--sc-font-size); color: var(--sc-foreground); padding: 8px 16px; }
+a { color: var(--sc-textLink-foreground); text-decoration: none; } a:hover { text-decoration: underline; }
+code { font-family: var(--sc-editor-font-family); }
+section.actor { margin-bottom: 28px; }
+.actor-head { margin: 0 0 2px; display: flex; align-items: center; gap: 8px; }
+h2 { margin: 0 0 2px; font-size: 1.3em; display: flex; align-items: center; gap: 8px; }
+.actor-head h2 { margin: 0; }
+h2 .actor-icon { width: 20px; height: 20px; color: var(--sc-textLink-foreground); flex-shrink: 0; }
+.actor-head .kind { font-size: .78em; font-weight: normal; text-transform: uppercase; letter-spacing: .06em; color: var(--sc-descriptionForeground); border: 1px solid var(--sc-panel-border); border-radius: 3px; padding: 1px 6px; }
+.class-name, .summary, .impl { color: var(--sc-descriptionForeground); margin: 0 0 6px; font-size: .9em; }
+.warning { color: var(--sc-editorWarning-foreground); }
+h3.domain { font-size: .8em; text-transform: uppercase; letter-spacing: .06em; color: var(--sc-textLink-foreground); margin: 16px 0 4px; border-bottom: 1px solid var(--sc-panel-border); }
+details.action { margin: 4px 0; }
+details.action > summary { cursor: pointer; padding: 3px 0; }
+.action-title { font-weight: 600; }
+.badge { font-size: .8em; padding: 1px 6px; border-radius: 3px; background: var(--sc-badge-background); color: var(--sc-badge-foreground); }
+.badge.warning { background: transparent; color: var(--sc-editorWarning-foreground); }
+.action-body { padding-left: 18px; }
+.feature { margin: 6px 0 2px; }
+ul { margin: 0 0 4px; padding-left: 18px; }
+.no-evidence, .empty { color: var(--sc-descriptionForeground); font-style: italic; }
+section.others { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--sc-panel-border); }
+section.others h3 { font-size: .8em; text-transform: uppercase; letter-spacing: .06em; color: var(--sc-descriptionForeground); margin: 0 0 8px; }
+section.others ul { list-style: none; padding: 0; margin: 0; }
+section.others li { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+section.others li a { display: inline-flex; align-items: center; gap: 8px; }
+section.others .actor-icon { width: 16px; height: 16px; color: var(--sc-textLink-foreground); }
+section.others .kind { font-size: .75em; text-transform: uppercase; letter-spacing: .06em; color: var(--sc-descriptionForeground); }

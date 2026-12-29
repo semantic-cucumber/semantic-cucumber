@@ -1,8 +1,8 @@
 import type { Page } from '@playwright/test';
-import type { InterceptedRequest, InterceptedResponse } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 
 /** Only application calls (fetch/xhr) reach the handler: the document, scripts and styles go to the real server. */
-export async function routeApplicationCalls(page: Page, handle: (request: InterceptedRequest) => InterceptedResponse | null): Promise<void> {
+export async function routeApplicationCalls(page: Page, handle: (request: Adapters.InterceptedRequest) => Adapters.InterceptedResponse | null): Promise<void> {
   await page.route('**/*', async (route) => {
     const request = route.request();
     if (request.resourceType() !== 'fetch' && request.resourceType() !== 'xhr') {

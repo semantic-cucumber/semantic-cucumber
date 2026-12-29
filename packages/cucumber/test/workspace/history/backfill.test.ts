@@ -45,7 +45,7 @@ describe('the rebuilding of a past commit', () => {
       return '';
     };
     const history = new HistoryDirectory(fs.mkdtempSync(path.join(os.tmpdir(), 'backfill-')));
-    const measured = new Backfill(git, history, 'shop', place, analyse).measure([{ commit: 'c3', at: '2026-10-04T10:00:00.000Z', subject: 'Place an order' }], 'main');
+    const measured = new Backfill(git, history, 'shop', place, analyse, () => ({ kind: 'local', id: 'machine-1' })).measure([{ commit: 'c3', at: '2026-10-04T10:00:00.000Z', subject: 'Place an order' }], 'main');
     return { commands, history, measured };
   }
 
@@ -64,6 +64,7 @@ describe('the rebuilding of a past commit', () => {
     const { history, measured } = rebuilt(() => frozenModel({ execution: undefined }));
     const [point] = history.track('shop', 'main');
 
+    expect(history.track('shop', 'main')[0]!.measuredBy).toEqual({ kind: 'local', id: 'machine-1' });
     expect(measured).toEqual([{ commit: { commit: 'c3', at: '2026-10-04T10:00:00.000Z', subject: 'Place an order' }, kept: true }]);
     expect(point).toMatchObject({ at: '2026-10-04T10:00:00.000Z', origin: 'analysis', revision: { commit: 'c3', branch: 'main', subject: 'Place an order', dirty: false } });
     expect(point?.run).toBeUndefined();

@@ -27,6 +27,14 @@ const restricted = new ActorProperty(PROPERTIES.restricted, { establish: () => {
     expect(read.declarations).toEqual([{ name: 'restricted', label: 'unconfirmed email' }]);
   });
 
+  it('follows it past generics that hold a function', () => {
+    const read = readActorProperties(`
+const speaks = new ActorProperty<Customer, { format: () => string; zone: string }>('a language', { establish: () => {} });
+`);
+
+    expect(read.declarations).toEqual([{ name: 'speaks', label: 'a language' }]);
+  });
+
   it('refuses a name a function computes, with its file and line', () => {
     const read = readActorProperties(
       `\nconst x = new ActorProperty(nameOf('x'), { establish: () => {} });`,
@@ -368,7 +376,7 @@ describe('readActions — an action a message triggers', () => {
   it('reads an event declared in the entry itself as the action’s own', () => {
     const [notify] = readActions(`const notifyShortage = UseCases.create({
   description: 'Warn of a stock shortage',
-  message: Events.message<Shortage>({ topic: 'inventory', event: 'StockShortage' }),
+  message: Messages.create<Shortage>({ topic: 'inventory', name: 'StockShortage' }),
 });`);
 
     expect(notify?.message).toBe('notifyShortage');

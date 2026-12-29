@@ -6,7 +6,7 @@
  */
 
 /** A trace is read with the version that wrote it. */
-export const SEQUENCE_FORMAT_VERSION = 1;
+export const SEQUENCE_FORMAT = 2;
 
 /**
  * Derived from OpenTelemetry semantic conventions at export, not guessed. `other` keeps a span no convention covers:
@@ -51,8 +51,16 @@ export interface SequenceSpanRecord {
 
 /** Each NDJSON line carries its version, so an old file stays readable after the format moves. */
 export interface SequenceTraceLine {
-  formatVersion: typeof SEQUENCE_FORMAT_VERSION;
+  format: typeof SEQUENCE_FORMAT;
   span: SequenceSpanRecord;
+}
+
+/**
+ * Whether a line is of a format this version reads. A service may still run the instrumentation of a former version,
+ * which wrote its number, 1, under another name, and the same span.
+ */
+export function isReadableTraceLine(line: { readonly format?: unknown; readonly formatVersion?: unknown }): boolean {
+  return line.format === SEQUENCE_FORMAT || line.formatVersion === 1;
 }
 
 /** Why the instrumentation wrote no span: another OpenTelemetry SDK already holds the process. */
@@ -66,7 +74,7 @@ export type SequenceStart = 'started' | SequenceNotStartedReason;
  * may already be up: without it, a restart that succeeded could not replace a start another SDK refused.
  */
 export interface SequenceStartedLine {
-  formatVersion: typeof SEQUENCE_FORMAT_VERSION;
+  format: typeof SEQUENCE_FORMAT;
   started: true;
   /** Which process started, for a trace several processes write to. */
   pid: number;
@@ -77,18 +85,18 @@ export interface SequenceStartedLine {
  * trace, and sends the reader to instrument a service that already is.
  */
 export interface SequenceNotStartedLine {
-  formatVersion: typeof SEQUENCE_FORMAT_VERSION;
+  format: typeof SEQUENCE_FORMAT;
   notStarted: SequenceNotStartedReason;
   pid: number;
 }
 
 export function sequenceStartedLine(pid: number): string {
-  const line: SequenceStartedLine = { formatVersion: SEQUENCE_FORMAT_VERSION, started: true, pid };
+  const line: SequenceStartedLine = { format: SEQUENCE_FORMAT, started: true, pid };
   return `${JSON.stringify(line)}\n`;
 }
 
 export function sequenceNotStartedLine(reason: SequenceNotStartedReason, pid: number): string {
-  const line: SequenceNotStartedLine = { formatVersion: SEQUENCE_FORMAT_VERSION, notStarted: reason, pid };
+  const line: SequenceNotStartedLine = { format: SEQUENCE_FORMAT, notStarted: reason, pid };
   return `${JSON.stringify(line)}\n`;
 }
 
@@ -96,7 +104,7 @@ export function sequenceStartOf(line: string): SequenceStart | undefined {
   if (!line.includes('"started"') && !line.includes('"notStarted"')) return undefined;
   try {
     const parsed = JSON.parse(line) as Partial<SequenceStartedLine & SequenceNotStartedLine>;
-    if (parsed.formatVersion !== SEQUENCE_FORMAT_VERSION) return undefined;
+    if (!isReadableTraceLine(parsed)) return undefined;
     if (parsed.started === true) return 'started';
     return parsed.notStarted === 'sdk-already-started' ? parsed.notStarted : undefined;
   } catch {

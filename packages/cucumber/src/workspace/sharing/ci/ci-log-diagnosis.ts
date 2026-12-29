@@ -1,6 +1,7 @@
 import { CATALOGS, type MessageKey } from '../../../i18n';
 import type { GuideStepId } from './ci-guide';
 import { escapeRegExp } from '../../../support/escape-regexp';
+import { PROTECTED_BRANCH } from '../hub-refused';
 
 /** What a failed job's log shows went wrong, by the step of the guide that sets it right. */
 export type CiFailure = 'nothingCollected' | 'triggerProjectMissing' | 'notAHub' | 'pushRefused' | 'triggerRefused';
@@ -62,7 +63,8 @@ const RULES: readonly Rule[] = [
     then: 'retry',
     matches: (log) =>
       ownMessage('history.collect.cloneRefused')(log)
-      || any(/not allowed to push code to protected branches/i, /You are not allowed to push code/i, /pre-receive hook declined/i, /HTTP Basic: Access denied/i, /The requested URL returned error: 403/i)(log),
+      || ownMessage('hub.refusal.protectedBranch')(log)
+      || any(...PROTECTED_BRANCH, /pre-receive hook declined/i, /HTTP Basic: Access denied/i, /The requested URL returned error: 403/i)(log),
   },
   { failure: 'triggerRefused', step: 'push', then: 'retry', matches: (log) => !PROJECT_MISSING.test(log) && any(/insufficient permissions to (create a downstream pipeline|trigger)/i, /downstream pipeline can ?not be created/i)(log) },
 ];

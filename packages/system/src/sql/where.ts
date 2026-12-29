@@ -4,6 +4,22 @@ import { mysqlDialect, type SqlDialect } from './clients/sql-dialect';
 /** A dotted key (`payload.status`) follows a path in a JSON column, like a document filter: one syntax. */
 export type Where = Readonly<Record<string, SqlValue>>;
 
+// A Mongo filter matches an array field by one of its elements.
+// A driver reads a column of large integers as a bigint, and takes a number to compare with it.
+type FilterValue<V> = unknown extends V ? SqlValue : Comparable<V extends readonly (infer Item)[] ? Item : V> | null;
+type Comparable<V> = V extends bigint ? bigint | number : Extract<V, SqlValue>;
+
+type PropertyWithPath<R> = {
+  [P in keyof R & string]-?: unknown extends R[P] ? P : [Extract<NonNullable<R[P]>, object>] extends [Date] ? never : P;
+}[keyof R & string];
+
+/** A filter written on a row: its properties, or a dotted path inside a JSON one. A row of no declared type is free. */
+export type RowFilter<R> = R extends unknown ? ShapeFilter<R> : never;
+
+type ShapeFilter<R> = { readonly [P in keyof R]?: FilterValue<R[P]> } & {
+  readonly [path in `${PropertyWithPath<R>}.${string}`]?: SqlValue;
+};
+
 export interface Condition {
   readonly clause: string;
   readonly values: SqlValue[];

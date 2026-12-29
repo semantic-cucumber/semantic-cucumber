@@ -4,12 +4,13 @@ import { scopeSelectorRefusal } from '../../../vocabulary/page-scope';
 import type { MessageKey, Translate } from '../../../i18n';
 import type { SemanticsLayout } from '../../../authoring/templates/layout';
 import { kebabCase } from '../../../authoring/planning/naming';
+import { infraOfSuite } from '../../../authoring/planning/suite-infra';
 import { exploreInTerminal, type Exploration } from './explorers/terminal-explorer';
 import type { RouteChoice } from './use-case/route-tree';
 import { browseRoutesInTerminal } from './use-case/terminal-route-columns';
 import { defaultBaseUrl } from '../../../authoring/templates/templates';
 import {
-  ACTOR_KINDS,
+  actorKindsOf,
   DATABASE_STORES,
   INFRA_KINDS,
   OPERATION_FAMILIES,
@@ -137,7 +138,7 @@ export async function completeRequest(
   const ask = new Questions(translate, prompter);
   const declaration = await completeDeclaration(partial, layout, ask, translate);
   if (layout.initFile !== undefined) return declaration;
-  return { ...declaration, init: await ask.initSetup(partial) };
+  return { ...declaration, init: await ask.initSetup(declaration.kind === 'actor' ? { ...partial, infra: declaration.infra } : partial) };
 }
 
 async function completeDeclaration(
@@ -149,7 +150,9 @@ async function completeDeclaration(
   switch (partial.kind) {
     case 'actor': {
       const name = await ask.text(partial.name, '<name>', translate('generate.ask.actorName'));
-      return { kind: 'actor', name, actorKind: await ask.actorKind(partial.actorKind) };
+      const question = layout.initFile === undefined ? 'generate.ask.infra' : 'generate.ask.infraUnread';
+      const infra = infraOfSuite(layout) ?? (await ask.infra(partial.infra, question));
+      return { kind: 'actor', name, actorKind: await ask.actorKind(partial.actorKind, actorKindsOf(infra)), infra };
     }
     case 'system': {
       const name = await ask.text(partial.name, '<name>', translate('generate.ask.systemName'));
@@ -188,10 +191,10 @@ class Questions {
     private readonly prompter: Prompter | undefined,
   ) {}
 
-  async actorKind(given: string | undefined): Promise<ActorKind> {
-    if (given !== undefined) return oneOf('--kind', given, ACTOR_KINDS);
+  async actorKind(given: string | undefined, kinds: readonly ActorKind[]): Promise<ActorKind> {
+    if (given !== undefined) return oneOf('--kind', given, kinds);
     if (this.prompter === undefined) throw new MissingArgumentError('--kind');
-    return askActorKind(this.prompter, this.translate);
+    return askActorKind(this.prompter, this.translate, kinds);
   }
 
   async text(given: string | undefined, argument: string, message: string, defaultValue?: string): Promise<string> {
@@ -204,13 +207,17 @@ class Questions {
     return this.prompter === undefined ? defaultValue : this.prompter.confirm(message, defaultValue);
   }
 
+  infra(given: string | undefined, question: InfraQuestion): Promise<InfraKind> {
+    return askInfraKind(given, this.translate, this.prompter, question);
+  }
+
   initSetup(partial: PartialRequest): Promise<InitSetup> {
     return askInitSetup(partial, this.translate, this.prompter);
   }
 
   async family(given: string | undefined): Promise<OperationFamily> {
     if (given !== undefined) return oneOf('--family', given, OPERATION_FAMILIES);
-    if (this.prompter === undefined) return 'ExternalAPI';
+    if (this.prompter === undefined) return 'ExternalApi';
     return this.prompter.select(
       this.translate('generate.ask.family'),
       OPERATION_FAMILIES.map((family) => ({
@@ -279,19 +286,26 @@ export async function askInitSetup(
   return { infra, baseUrl: (await prompter.input(translate('generate.ask.baseUrl'), defaultBaseUrl(infra))).trim() };
 }
 
-async function askInfraKind(given: string | undefined, translate: Translate<MessageKey>, prompter: Prompter | undefined): Promise<InfraKind> {
+type InfraQuestion = 'generate.ask.infra' | 'generate.ask.infraUnread';
+
+async function askInfraKind(
+  given: string | undefined,
+  translate: Translate<MessageKey>,
+  prompter: Prompter | undefined,
+  question: InfraQuestion = 'generate.ask.infra',
+): Promise<InfraKind> {
   if (given !== undefined) return oneOf('--infra', given, INFRA_KINDS);
   if (prompter === undefined) throw new MissingArgumentError('--infra');
   return prompter.select(
-    translate('generate.ask.infra'),
+    translate(question),
     INFRA_KINDS.map((infra) => ({ value: infra, name: infra, description: translate(`generate.infra.${infra}` as MessageKey) })),
   );
 }
 
-export function askActorKind(prompter: Prompter, translate: Translate<MessageKey>): Promise<ActorKind> {
+export function askActorKind(prompter: Prompter, translate: Translate<MessageKey>, kinds: readonly ActorKind[]): Promise<ActorKind> {
   return prompter.select(
     translate('generate.ask.actorKind'),
-    ACTOR_KINDS.map((kind) => ({ value: kind, name: kind, description: translate(`generate.kind.${kind}` as MessageKey) })),
+    kinds.map((kind) => ({ value: kind, name: kind, description: translate(`generate.kind.${kind}` as MessageKey) })),
   );
 }
 
@@ -309,7 +323,7 @@ export async function terminalPrompter(): Promise<Prompter> {
   });
   return {
     select: (message, choices, defaultValue) =>
-      prompts.select({ message, choices: listed(choices, prompts.Separator), ...(defaultValue === undefined ? {} : { default: defaultValue }) }),
+      prompts.select({ message, choices: listed(choices, prompts.Separator), pageSize: pageSizeOf(message, choices), ...(defaultValue === undefined ? {} : { default: defaultValue }) }),
     route: (message, routes, labels) => browseRoutesInTerminal({ message, routes, ...labels }),
     choose: (message, choices, options) =>
       prompts.checkbox({
@@ -329,8 +343,22 @@ export async function terminalPrompter(): Promise<Prompter> {
   };
 }
 
+// A question only where someone can answer it: in a script or CI, a missing value is refused.
+export function interactivePrompter(): typeof terminalPrompter | undefined {
+  return process.stdin.isTTY === true && process.stdout.isTTY === true ? terminalPrompter : undefined;
+}
+
+const SHORT_LIST = 7;
+
+// A page is counted in lines: choices of several take what the question leaves of the screen.
+function pageSizeOf(message: string, choices: readonly Choice<string>[]): number {
+  if (!choices.some(({ name }) => name.includes('\n'))) return SHORT_LIST;
+  const FOOTER = 3;
+  return Math.max(SHORT_LIST, (process.stdout.rows ?? 50) - message.split('\n').length - FOOTER);
+}
+
 type Separator = import('@inquirer/prompts').Separator;
-type ListedChoice<T extends string> = Omit<Choice<T>, 'group'>;
+type ListedChoice<T extends string> = Omit<Choice<T>, 'group'> & { readonly short?: string };
 
 /** The choices under their headings, the list closed by a line: a menu that loops back shows where it ends. */
 function listed<T extends string>(choices: readonly Choice<T>[], Separator: new (separator?: string) => Separator): (ListedChoice<T> | Separator)[] {
@@ -339,7 +367,8 @@ function listed<T extends string>(choices: readonly Choice<T>[], Separator: new 
   for (const { group: heading, ...choice } of choices) {
     if (heading !== undefined && heading !== group) items.push(new Separator(`── ${heading}`));
     group = heading;
-    items.push(choice);
+    const [firstLine, ...others] = choice.name.split('\n');
+    items.push(others.length === 0 ? choice : { ...choice, short: firstLine! });
   }
   return [...items, new Separator()];
 }

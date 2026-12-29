@@ -159,7 +159,7 @@ describe('the connections of a Kafka client', () => {
     const client = confluentKafkaClient({ brokers: 'b', groupId: 'g' });
     await client.subscribe(['t'], () => undefined);
     await client.publish(message);
-    await client.backlog!([]);
+    await client.backlog([]);
     broker.consumerDisconnectFails = true;
 
     await client.close();
@@ -234,6 +234,19 @@ describe('Kafka subscription', () => {
     expect(broker.consumerConfigs[0]?.['group.id']).toBe('shop-tests');
   });
 
+  it('hands over a deletion, a key sent with no value, and says it is one', async () => {
+    const received: unknown[] = [];
+    await confluentKafkaClient({ brokers: 'b' }).subscribe(['orders'], (message) => received.push({ key: message.key?.toString(), length: message.value.length, deleted: message.deleted }));
+
+    await broker.eachMessage!({ topic: 'orders', partition: 0, message: { value: null, key: Buffer.from('o-1'), offset: '0' } });
+    await broker.eachMessage!({ topic: 'orders', partition: 0, message: { value: Buffer.from(''), key: null, offset: '1' } });
+
+    expect(received).toEqual([
+      { key: 'o-1', length: 0, deleted: true },
+      { key: undefined, length: 0, deleted: undefined },
+    ]);
+  });
+
   it('hands over nothing a partition held before the subscription, and everything published after it', async () => {
     broker.ends = { orders: [{ partition: 0, low: '0', high: '2' }, { partition: 1, low: '0', high: '1' }] };
     const received: string[] = [];
@@ -295,10 +308,10 @@ describe('what is still on its way on Kafka', () => {
     broker.ends = { customers: [{ partition: 0, low: '0', high: '2' }] };
     await deliver('customers', 0, 0);
 
-    await expect(client.backlog!([])).resolves.toBe('pending');
+    await expect(client.backlog([])).resolves.toBe('pending');
 
     await deliver('customers', 0, 1);
-    await expect(client.backlog!([])).resolves.toBe('drained');
+    await expect(client.backlog([])).resolves.toBe('drained');
   });
 
   it('is drained right after subscribing to a partition that held older messages', async () => {
@@ -306,7 +319,7 @@ describe('what is still on its way on Kafka', () => {
     const client = confluentKafkaClient({ brokers: 'b', groupId: 'suite' });
     await client.subscribe(['customers'], () => undefined);
 
-    await expect(client.backlog!([])).resolves.toBe('drained');
+    await expect(client.backlog([])).resolves.toBe('drained');
   });
 
   // A group that resumes at its committed offset, or the earliest read, goes over what preceded the subscription.
@@ -317,7 +330,7 @@ describe('what is still on its way on Kafka', () => {
 
     await deliver('customers', 0, 0);
 
-    await expect(client.backlog!([])).resolves.toBe('drained');
+    await expect(client.backlog([])).resolves.toBe('drained');
   });
 
   it('counts a partition it had no end for when it subscribed from its low mark, where the suite starts', async () => {
@@ -325,7 +338,7 @@ describe('what is still on its way on Kafka', () => {
     await client.subscribe(['customers'], () => undefined);
     broker.ends = { customers: [{ partition: 0, low: '4', high: '4' }, { partition: 1, low: '0', high: '1' }] };
 
-    await expect(client.backlog!([])).resolves.toBe('pending');
+    await expect(client.backlog([])).resolves.toBe('pending');
   });
 
   it('is consuming while a service group assigned the published topic has not committed up to its end', async () => {
@@ -334,10 +347,10 @@ describe('what is still on its way on Kafka', () => {
     broker.groups = [{ groupId: 'shipping', state: STABLE, assigned: [{ topic: 'orders', partition: 0 }] }];
     broker.committed = { shipping: [{ topic: 'orders', partitions: [{ partition: 0, offset: '2' }] }] };
 
-    await expect(client.backlog!(['orders'])).resolves.toBe('consuming');
+    await expect(client.backlog(['orders'])).resolves.toBe('consuming');
 
     broker.committed = { shipping: [{ topic: 'orders', partitions: [{ partition: 0, offset: '3' }] }] };
-    await expect(client.backlog!(['orders'])).resolves.toBe('drained');
+    await expect(client.backlog(['orders'])).resolves.toBe('drained');
   });
 
   it('reads a group that never committed from the low mark', async () => {
@@ -346,7 +359,7 @@ describe('what is still on its way on Kafka', () => {
     broker.groups = [{ groupId: 'shipping', state: STABLE, assigned: [{ topic: 'orders', partition: 0 }] }];
     broker.committed = { shipping: [{ topic: 'orders', partitions: [{ partition: 0, offset: '-1' }] }] };
 
-    await expect(client.backlog!(['orders'])).resolves.toBe('consuming');
+    await expect(client.backlog(['orders'])).resolves.toBe('consuming');
   });
 
   // The broker answers nothing for a topic its group never committed on: the first event of a run, on each topic.
@@ -356,10 +369,10 @@ describe('what is still on its way on Kafka', () => {
     broker.groups = [{ groupId: 'shipping', state: STABLE, assigned: [{ topic: 'orders', partition: 0 }] }];
 
     broker.committed = {};
-    await expect(client.backlog!(['orders'])).resolves.toBe('consuming');
+    await expect(client.backlog(['orders'])).resolves.toBe('consuming');
 
     broker.committed = { shipping: [{ topic: 'orders', partitions: [] }] };
-    await expect(client.backlog!(['orders'])).resolves.toBe('consuming');
+    await expect(client.backlog(['orders'])).resolves.toBe('consuming');
   });
 
   it('waits for no group left empty, no group of another topic, nor its own', async () => {
@@ -371,7 +384,7 @@ describe('what is still on its way on Kafka', () => {
       { groupId: 'suite', state: STABLE, assigned: [{ topic: 'orders', partition: 0 }] },
     ];
 
-    await expect(client.backlog!(['orders'])).resolves.toBe('drained');
+    await expect(client.backlog(['orders'])).resolves.toBe('drained');
   });
 
   it('is drained though a watched topic does not exist yet', async () => {
@@ -380,7 +393,7 @@ describe('what is still on its way on Kafka', () => {
     const client = confluentKafkaClient({ brokers: 'b', groupId: 'suite' });
     await client.subscribe(['refunds', 'orders'], () => undefined);
 
-    await expect(client.backlog!([])).resolves.toBe('drained');
+    await expect(client.backlog([])).resolves.toBe('drained');
   });
 
   it('is pending on a topic behind though another watched topic does not exist yet', async () => {
@@ -389,7 +402,7 @@ describe('what is still on its way on Kafka', () => {
     await client.subscribe(['refunds', 'orders'], () => undefined);
     broker.ends = { orders: [{ partition: 0, low: '0', high: '1' }] };
 
-    await expect(client.backlog!([])).resolves.toBe('pending');
+    await expect(client.backlog([])).resolves.toBe('pending');
   });
 
   it('is assigning while a watched topic exists without its partitions assigned yet, then reads it', async () => {
@@ -400,12 +413,12 @@ describe('what is still on its way on Kafka', () => {
     broker.ends = { refunds: [{ partition: 0, low: '0', high: '1' }] };
     broker.unassigned = ['refunds'];
 
-    await expect(client.backlog!([])).resolves.toBe('assigning');
+    await expect(client.backlog([])).resolves.toBe('assigning');
 
     broker.unassigned = [];
-    await expect(client.backlog!([])).resolves.toBe('pending');
+    await expect(client.backlog([])).resolves.toBe('pending');
     await deliver('refunds', 0, 0);
-    await expect(client.backlog!([])).resolves.toBe('drained');
+    await expect(client.backlog([])).resolves.toBe('drained');
   });
 
   // A partition another member of a shared group holds is never assigned: waiting for it at every scenario would cost the run.
@@ -415,18 +428,18 @@ describe('what is still on its way on Kafka', () => {
     await client.subscribe(['refunds'], () => undefined);
     broker.ends = { refunds: [{ partition: 0, low: '0', high: '1' }] };
     broker.unassigned = ['refunds'];
-    await expect(client.backlog!([])).resolves.toBe('assigning');
+    await expect(client.backlog([])).resolves.toBe('assigning');
 
     vi.setSystemTime(Date.now() + BUS_ASSIGNMENT_BOUND_MS + 1);
 
-    await expect(client.backlog!([])).resolves.toBe('pending');
+    await expect(client.backlog([])).resolves.toBe('pending');
   });
 
   it('cannot tell when the broker does not answer', async () => {
     broker.adminFails = true;
     const client = confluentKafkaClient({ brokers: 'b', groupId: 'suite' });
 
-    await expect(client.backlog!(['orders'])).resolves.toBe('unknown');
+    await expect(client.backlog(['orders'])).resolves.toBe('unknown');
   });
 });
 
@@ -506,6 +519,15 @@ describe('the tap of run --observe on Kafka', () => {
 
     expect(drained).toEqual(expect.objectContaining({ caughtUp: true }));
     expect(drained.messages.map((message) => message.topic)).toEqual(['shop.refunds']);
+  });
+
+  it('keeps a deletion, and says it is one', async () => {
+    broker.ends = { 'shop.orders': [{ partition: 0, low: '0', high: '0' }] };
+    const tap = await openTap();
+    await broker.eachMessage!({ topic: 'shop.orders', partition: 0, message: { value: null, key: Buffer.from('o-1'), offset: '0' } });
+    broker.ends = { 'shop.orders': [{ partition: 0, low: '0', high: '1' }] };
+
+    expect((await tap.drain()).messages.map((message) => message.deleted)).toEqual([true]);
   });
 
   it('says when it had not caught up with the broker at the bound', async () => {

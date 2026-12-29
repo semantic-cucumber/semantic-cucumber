@@ -13,7 +13,7 @@ const counts = {
   severalActs: 0,
   unassertedEffect: 1,
   uncalledMock: 1,
-  missedOutage: 1, unmockedQuery: 0,
+  missedOutage: 1, unmockedQuery: 0, earlyEmptiness: 0,
 };
 
 const incompleteness: Incompleteness = {

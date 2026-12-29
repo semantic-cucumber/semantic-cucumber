@@ -1,9 +1,10 @@
-import { refuseInstantFilter } from '../body-match';
+import { refuseEqualsFilter, refuseMatchesFilter } from '../body-filter-refusals';
+import { writtenFilter } from '../body-match';
 import { deepMerged, type DeepPartial } from '../deep-merge';
 import { misnamedParameters } from '../route-template';
 import type { ExternalApiDriver, RecordedRequest, StubDefinition } from '../external-api.driver';
 import { stubAnswers, type StubbedRequest } from '../stub-match';
-import type { StubbedResponse, OperationDefinition, BodyConstraint, ResponseBuilder } from './operation-types';
+import type { StubbedResponse, OperationDefinition, BodyConstraint, ResponseBuilder, AnswerBody } from './operation-types';
 import { servedFileFrom, type ServedFileOptions } from '../served-file';
 
 type ResponseOrBuilder = StubbedResponse | ((prev: unknown) => StubbedResponse);
@@ -32,7 +33,7 @@ export function outageChoice(
   const stub: StubDefinition =
     choice.body === undefined
       ? { name: stubName(name, choice.where ?? {}), match: definition.match, where: choice.where ?? {}, response }
-      : { name: bodyStubName(name, definition, choice.body), match: { method: definition.match.method, path: definition.match.path, body: choice.body }, response };
+      : { name: bodyStubName(name, definition, choice.body), match: requiringAlso(definition.match, choice.body), response };
   return { selection: stub.name, serves: (request) => stubAnswers(stub, stubbedRequestOf(request as RecordedRequest)) };
 }
 
@@ -48,7 +49,7 @@ export interface StubTarget {
   readonly stubs: () => ExternalApiDriver;
 }
 
-function mockStub(target: StubTarget, where: BoundParams, responseOrBuild: ResponseOrBuilder): Promise<void> {
+function mockStub(target: StubTarget, where: BoundParams, responseOrBuild: ResponseOrBuilder, keepsPlace = false): Promise<void> {
   const { name: operationName, definition } = target;
   const stubs = target.stubs();
   warnOfMisnamedParameters(operationName, definition.match.path, where);
@@ -63,6 +64,7 @@ function mockStub(target: StubTarget, where: BoundParams, responseOrBuild: Respo
     match: definition.match,
     where,
     response,
+    ...(keepsPlace ? { keepsPlace } : {}),
   });
 }
 
@@ -83,12 +85,36 @@ function warnOfMisnamedParameters(operationName: string, path: string, where: Bo
   }
 }
 
-export function succeedsStub(target: StubTarget, where: BoundParams, bodyOrBuild: ResponseBuilder<unknown> | undefined): Promise<void> {
-  return mockStub(target, where, (prev) => ({ status: 200, body: successBody(target.definition, bodyOrBuild, prev) }));
+const BODILESS_STATUSES: ReadonlySet<number> = new Set([204, 205]);
+
+export function isBodiless(status: number): boolean {
+  return BODILESS_STATUSES.has(status);
+}
+
+function refuseNonInteger(operationName: string, verb: string, status: number): void {
+  if (!Number.isInteger(status)) throw new Error(`${operationName}.${verb}() takes an integer status, not ${status}.`);
+}
+
+/** The status a success was given, from JavaScript, `any` or an `{int}` of the step. */
+export function successStatusGiven(operationName: string, verb: string, status: unknown): number {
+  if (typeof status !== 'number') throw new Error(`${operationName}.${verb}() takes the status to answer first, as a number: ${verb}(200, …).`);
+  refuseNonInteger(operationName, verb, status);
+  if (status < 200 || status > 299) throw new Error(`${operationName}.${verb}(${status}) is no success: write failsWith(${status}, …).`);
+  return status;
+}
+
+export function refuseBodyOfBodilessStatus(operationName: string, status: number, body: unknown): void {
+  if (BODILESS_STATUSES.has(status) && body !== undefined) throw new Error(`${operationName} cannot answer a body with a ${status}, which carries none.`);
+}
+
+export function succeedsStub(target: StubTarget, where: BoundParams, status: number, bodyOrBuild: ResponseBuilder<unknown> | undefined): Promise<void> {
+  refuseBodyOfBodilessStatus(target.name, status, bodyOrBuild);
+  return mockStub(target, where, (prev) => ({ status, body: successBody(target.definition, status, bodyOrBuild, prev) }), typeof bodyOrBuild === 'function' && Object.keys(where).length === 0);
 }
 
 /** A success given no body serves the base, when the operation declares one. */
-function successBody(definition: OperationDefinition, bodyOrBuild: unknown, prev: unknown): unknown {
+function successBody(definition: OperationDefinition, status: number, bodyOrBuild: unknown, prev: unknown): unknown {
+  if (BODILESS_STATUSES.has(status)) return undefined;
   if (typeof bodyOrBuild === 'function') return (bodyOrBuild as (p: unknown) => unknown)(prev);
   return bodyOrBuild === undefined ? baseResponse(definition) : bodyOrBuild;
 }
@@ -98,12 +124,13 @@ export function baseResponse(definition: OperationDefinition): unknown {
   return definition.response === undefined ? undefined : structuredClone(definition.response);
 }
 
-export async function succeedsWithFileStub(target: StubTarget, where: BoundParams, path: string, options?: ServedFileOptions): Promise<void> {
-  return mockStub(target, where, { status: 200, file: servedFileFrom(path, options) });
+export async function succeedsWithFileStub(target: StubTarget, where: BoundParams, status: number, path: string, options?: ServedFileOptions): Promise<void> {
+  refuseBodyOfBodilessStatus(target.name, status, path);
+  return mockStub(target, where, { status, file: servedFileFrom(path, options) });
 }
 
-export function mergesStub(target: StubTarget, where: BoundParams, partial: DeepPartial<unknown>): Promise<void> {
-  return succeedsStub(target, where, (prev: unknown) => deepMerged(prev ?? {}, partial));
+export function mergesStub(target: StubTarget, where: BoundParams, status: number, partial: DeepPartial<unknown>): Promise<void> {
+  return succeedsStub(target, where, status, (prev: unknown) => deepMerged(prev ?? {}, partial));
 }
 
 /**
@@ -111,6 +138,8 @@ export function mergesStub(target: StubTarget, where: BoundParams, partial: Deep
  * taken for the params of a former form.
  */
 export function statusGiven(operationName: string, status: unknown): number {
+  if (typeof status === 'number') refuseNonInteger(operationName, 'failsWith', status);
+  if (typeof status === 'number' && status >= 200 && status <= 299) throw new Error(`${operationName}.failsWith(${status}) is a success: write succeedsWith(${status}, …).`);
   if (typeof status === 'number') return status;
   if (status === undefined) throw new Error(`${operationName}.failsWith() takes the status to answer.`);
   if (typeof status === 'string') throw new Error(`${operationName}.failsWith() takes its status as a number, not "${status}".`);
@@ -127,7 +156,12 @@ export function failsWithStub(target: StubTarget, where: BoundParams, status: nu
 }
 
 export function bodyStubName(operationName: string, definition: OperationDefinition, body: BodyConstraint): string {
-  return `${definition.stub ?? operationName}:body:${JSON.stringify(body)}`;
+  return `${definition.stub ?? operationName}:body:${writtenFilter(body)}`;
+}
+
+export function requiringAlso(declared: StubDefinition['match'], chosen: BodyConstraint): StubDefinition['match'] {
+  const matches = [...(declared.body?.matches ?? []), ...(chosen.matches ?? [])];
+  return { ...declared, body: { ...declared.body, ...chosen, ...(matches.length === 0 ? {} : { matches }) } };
 }
 
 /** Named after the body, so two distinct bodies make two mocks and two equal ones replace each other. */
@@ -143,7 +177,7 @@ export function bodyStub(
     typeof responseOrBuild === 'function' ? responseOrBuild(stubs.placed(name) ?? baseResponse(definition)) : responseOrBuild;
   return stubs.stub({
     name,
-    match: { method: definition.match.method, path: definition.match.path, body },
+    match: requiringAlso(definition.match, body),
     response,
   });
 }
@@ -160,8 +194,13 @@ type PlaceBody = (body: BodyConstraint, response: ResponseOrBuilder) => Promise<
 type NoteBodyStub = (status: number, choice?: StubChoice) => Promise<void>;
 
 export class BodyStubber<Response = unknown> {
-  /** @internal — built by `whenBody`. */
-  constructor(
+  /** @internal */
+  static of<Response = unknown>(place: PlaceBody, body: BodyConstraint, definition: OperationDefinition, note: NoteBodyStub, operationName: string): BodyStubber<Response> {
+    return new BodyStubber<Response>(place, body, definition, note, operationName);
+  }
+
+  /** Built by `whenBody`. */
+  private constructor(
     private readonly place: PlaceBody,
     private readonly body: BodyConstraint,
     private readonly definition: OperationDefinition,
@@ -170,35 +209,48 @@ export class BodyStubber<Response = unknown> {
   ) {}
 
   /** As on the operation: the body may build on the one already placed for this request body, `prev => …`. */
-  succeeds(build: (prev: Response) => Response): Promise<void>;
-  succeeds(body?: Response): Promise<void>;
-  succeeds(body?: ResponseBuilder<Response>): Promise<void> {
-    return placedAndNoted(this.place(this.body, (prev) => ({ status: 200, body: successBody(this.definition, body, prev) })), () => this.note(200));
+  succeedsWith(status: number, build: (prev: Response) => Response): Promise<void>;
+  succeedsWith<Status extends number>(status: Status, body?: AnswerBody<Status, Response>): Promise<void>;
+  succeedsWith(status: number, body?: unknown): Promise<void> {
+    const given = successStatusGiven(this.operationName, 'succeedsWith', status);
+    refuseBodyOfBodilessStatus(this.operationName, given, body);
+    return placedAndNoted(this.place(this.body, (prev) => ({ status: given, body: successBody(this.definition, given, body, prev) })), () => this.note(given));
   }
-  async succeedsWithFile(path: string, options?: ServedFileOptions): Promise<void> {
+  async succeedsWithFile(status: number, path: string, options?: ServedFileOptions): Promise<void> {
+    const given = successStatusGiven(this.operationName, 'succeedsWithFile', status);
+    refuseBodyOfBodilessStatus(this.operationName, given, path);
     const file = servedFileFrom(path, options);
-    return placedAndNoted(this.place(this.body, { status: 200, file }), () => this.note(200));
+    return placedAndNoted(this.place(this.body, { status: given, file }), () => this.note(given));
   }
   /** As on the operation: builds on the response already placed for this request body, or else the base. */
-  merges(partial: DeepPartial<Response>): Promise<void> {
-    return this.succeeds((prev) => deepMerged((prev ?? {}) as Response, partial));
+  merges(status: number, partial: DeepPartial<Response>): Promise<void> {
+    const given = successStatusGiven(this.operationName, 'merges', status);
+    return this.succeedsWith(given, (prev) => deepMerged((prev ?? {}) as Response, partial));
   }
+  /** Answers this error status, with an optional body. */
   failsWith(status: number, body?: unknown): Promise<void>;
   failsWith(...given: unknown[]): Promise<void> {
     const status = statusGiven(this.operationName, given[0]);
     return placedAndNoted(this.place(this.body, { status, body: given[1] }), () => this.note(status, { body: this.body }));
   }
+  /** Answers 503, the service is unavailable. */
   unavailable(): Promise<void> {
     return this.failsWith(503);
   }
+  /** Answers 404, the resource does not exist. */
   unknownResource(): Promise<void> {
     return this.failsWith(404);
   }
 }
 
 export class BodyMatcher<Response = unknown> {
-  /** @internal — returned by `whenBody`. */
-  constructor(
+  /** @internal */
+  static of<Response = unknown>(place: PlaceBody, definition: OperationDefinition, note: NoteBodyStub, operationName: string): BodyMatcher<Response> {
+    return new BodyMatcher<Response>(place, definition, note, operationName);
+  }
+
+  /** Returned by `whenBody`. */
+  private constructor(
     private readonly place: PlaceBody,
     private readonly definition: OperationDefinition,
     private readonly note: NoteBodyStub,
@@ -206,17 +258,17 @@ export class BodyMatcher<Response = unknown> {
   ) {}
 
   equals(json: Record<string, unknown>): BodyStubber<Response> {
-    refuseInstantFilter(this.operationName, json);
-    return new BodyStubber<Response>(this.place, { equals: json }, this.definition, this.note, this.operationName);
+    refuseEqualsFilter(this.operationName, json);
+    return BodyStubber.of<Response>(this.place, { equals: json }, this.definition, this.note, this.operationName);
   }
-  contains(...json: Record<string, unknown>[]): BodyStubber<Response> {
-    refuseInstantFilter(this.operationName, ...json);
-    return new BodyStubber<Response>(this.place, { contains: json }, this.definition, this.note, this.operationName);
+  matches(...json: Record<string, unknown>[]): BodyStubber<Response> {
+    refuseMatchesFilter(this.operationName, ...json);
+    return BodyStubber.of<Response>(this.place, { matches: json }, this.definition, this.note, this.operationName);
   }
 }
 
 /**
- * The name makes the resource: two `succeeds()` on `order-a` hit one mock, on two orders they place two. Sorted by name,
+ * The name makes the resource: two `succeedsWith()` on `order-a` hit one mock, on two orders they place two. Sorted by name,
  * so the caller's writing order never makes two resources out of one.
  */
 export function stubName(operation: string, where: Readonly<Record<string, string>>): string {

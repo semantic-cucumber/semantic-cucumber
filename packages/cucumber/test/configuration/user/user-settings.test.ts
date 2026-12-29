@@ -57,6 +57,23 @@ describe('the user settings file', () => {
     });
   });
 
+  it('keeps a setting, or a value, it does not know when it writes another: a later version wrote it', () => {
+    fs.mkdirSync(path.dirname(settings.file), { recursive: true });
+    fs.writeFileSync(settings.file, JSON.stringify({ theme: { dark: true }, locale: 'en', port: 80 }));
+
+    expect(settings.write('locale', 'fr')).toBeUndefined();
+
+    expect(JSON.parse(fs.readFileSync(settings.file, 'utf8'))).toEqual({ theme: { dark: true }, locale: 'fr', port: 80 });
+  });
+
+  it('writes nothing over a file it cannot read, and says why', () => {
+    fs.mkdirSync(path.dirname(settings.file), { recursive: true });
+    fs.writeFileSync(settings.file, '{ locale: fr');
+
+    expect(settings.write('port', '4300')?.kind).toBe('unreadable');
+    expect(fs.readFileSync(settings.file, 'utf8')).toBe('{ locale: fr');
+  });
+
   it('reads an unreadable file as no setting, and says why', () => {
     fs.mkdirSync(path.dirname(settings.file), { recursive: true });
     fs.writeFileSync(settings.file, '{ locale: fr');

@@ -14,16 +14,15 @@ import { unverifiedCallsOf } from '../../model/facts/run/observed-run';
 import type { ReportModel } from '../../model/judgements/project/model';
 import type { ScopeFinding, UnjudgedCause } from '../../model/judgements/project/cases/scope-reading';
 import { isOutageNeverTested } from '../../model/dependencies/dependency-outage';
-import { gapLines, gapOf, hasObservationGaps, observationGapLines, observationGapsOf, placesOf, type Gap } from './observation-gaps';
+import { gapLines, gapOf, hasObservationGaps, observationGapLines, observationGapsOf, placesOf, type Gap, type ObservationGaps } from './observation-gaps';
+import { actionRows } from './action-rows';
+import { unverifiedEffectsByUseCaseOf, useCasesOfTheModel } from '../../model/judgements/project/run/gaps/unverified-effects-by-use-case';
 import { severalWhenPlacesOf } from '../../model/judgements/project/migration/several-when';
 import { scenariosReadingWritesAsState } from '../../model/judgements/project/migration/incomplete-scenarios';
 import { codeOfKind } from '../../vocabulary/outcome-kind';
 import { capitalizeFirst } from '../../support/text/capitalize-first';
 import type { CheckPointer } from './check-pointer';
 import { effectsScopeOf, type EffectsScope } from '../../model/judgements/project/run/effects-scope';
-
-// Enough to know where to start: a large suite misses cases in dozens of use cases, and the report lists them all.
-const NAMED_ACTIONS = 5;
 
 /** What the end of a run says without a browser: counts, and the first few to look at. */
 export interface RunSummary {
@@ -50,12 +49,14 @@ export interface RunSummary {
   /** The scenarios with several When, at their When too many: they count in no case and no dependency. */
   readonly severalWhen: Gap;
   readonly unverifiedEffects: Gap;
+  readonly unverifiedByUseCase?: ObservationGaps['unverifiedByUseCase'];
   readonly readAsState?: number;
   /** The suite keeps scenarios with plain Cucumber steps: they are not judged on their effects. */
   readonly effectsScope: EffectsScope;
   readonly uncalledStubs: Gap;
   readonly missedOutages: Gap;
   readonly unmockedQueries: Gap;
+  readonly earlyEmptiness: Gap;
   /** Calls on a route their backend declares under a mount point they did not reach. */
   readonly unprefixedCalls: Gap;
   readonly unmeasuredSystems: Gap;
@@ -131,7 +132,8 @@ function waysOutsideRunOf(ways: NonNullable<ReportModel['ways']>, runs: readonly
 }
 
 export function summarizeRun(
-  model: Pick<ReportModel, 'synthesis' | 'actions' | 'scopeFindings' | 'systems' | 'corpus' | 'incompleteness'> & Partial<Pick<ReportModel, 'featureDomains' | 'project' | 'http' | 'ways' | 'scenarios' | 'playedPart'>>,
+  model: Pick<ReportModel, 'synthesis' | 'actions' | 'scopeFindings' | 'systems' | 'corpus' | 'incompleteness'> &
+    Partial<Pick<ReportModel, 'featureDomains' | 'project' | 'http' | 'ways' | 'scenarios' | 'playedPart' | 'scenariosWithOneAct' | 'scenariosOfSeveralActs' | 'execution' | 'pages'>>,
   runs: readonly ScenarioRun[],
   coincidences: readonly ParameterTypeCoincidence[] = [],
   unreadValues: readonly UnreadValue[] = [],
@@ -164,6 +166,7 @@ export function summarizeRun(
     untestedDependencies: largestFirst(untested),
     severalWhen: gapOf(severalWhenPlacesOf(model.scenarios ?? [], model.incompleteness).map(({ place }) => ({ action: place, count: 1 }))),
     ...observationGapsOf(runs, defaultWayByScenario(model.scenarios ?? [])),
+    ...unverifiedByUseCaseOfTheModel(model, runs),
     readAsState: scenariosReadingWritesAsState(model.incompleteness),
     effectsScope: effectsScopeOf(runs),
     unprefixedCalls: gapOf(unprefixedCallsOf(runs)),
@@ -178,6 +181,11 @@ export function summarizeRun(
     ...unrecordedApplicationCallsOf(model, runs, application),
     ...captureLeftAsideOf(model),
   };
+}
+
+function unverifiedByUseCaseOfTheModel(model: Partial<Pick<ReportModel, 'scenarios' | 'scenariosWithOneAct' | 'scenariosOfSeveralActs' | 'execution' | 'pages'>>, runs: readonly ScenarioRun[]): Pick<ObservationGaps, 'unverifiedByUseCase'> {
+  const useCases = useCasesOfTheModel(model);
+  return useCases === undefined ? {} : { unverifiedByUseCase: unverifiedEffectsByUseCaseOf(runs, useCases, defaultWayByScenario(model.scenarios ?? [])) };
 }
 
 export interface CaptureLeftAside {
@@ -366,17 +374,6 @@ const ROLE_KEYS: Record<DependencyRole, MessageKey> = {
   written: 'dependency.role.written',
   'read-written': 'dependency.role.readWritten',
 };
-
-/** The rows of the first actions, their names in one column, then how many more actions the report holds. */
-function actionRows(rows: readonly { readonly action: string; readonly detail: string }[], translate: Translate<MessageKey>): string[] {
-  const actions = [...new Set(rows.map((row) => row.action))];
-  const named = new Set(actions.slice(0, NAMED_ACTIONS));
-  const shown = rows.filter((row) => named.has(row.action));
-  const width = Math.max(...shown.map((row) => row.action.length));
-  const lines = shown.map((row) => `${row.action.padEnd(width)}   ${row.detail}`);
-  if (actions.length > named.size) lines.push(translate('run.summary.moreActions', { count: actions.length - named.size }));
-  return lines;
-}
 
 /** An unjudged success says its scenario, the resource, and why nothing judged it. */
 function unjudgedGap(findings: readonly ScopeFinding[], translate: Translate<MessageKey>): Gap {

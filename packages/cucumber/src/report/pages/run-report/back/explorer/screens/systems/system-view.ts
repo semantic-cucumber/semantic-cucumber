@@ -2,22 +2,21 @@ import { runKeyOf } from '../../../../../../../vocabulary/scenario-identity';
 import type { MessageKey } from '../../../../../../../i18n/catalogs';
 import type { ViewText, CatalogText } from '../../../../../../../support/view-text';
 import type { SystemDown } from '../../../../../../../model/dependencies/dependency-outage';
+import { rolesOfInput, type InputOperations, type InputRole, type ScenarioSteps } from '../../../../../../../model/dependencies/input-roles';
 import { isFrontCorpus } from '../../../../../../../model/judgements/project/front-facet';
 import type { ReportModel } from '../../../../../../../model/judgements/project/model';
 import { isDataFamily } from '../../../../../../ui/families';
+import { declaredSystemsOf } from '../../../../../../../model/judgements/project/coverage/declared-systems';
+import { familyOfSystemName, type BoxSystemReading } from '../scenario/box/box-stage';
 
-/**
- * What the Explorer's Systems view shows: one entry per system any scenario touches, with the
- * figures of its card and, on a click, the scenarios and the slices of its nature.
- */
+/** The Explorer's Systems view: one entry per system a scenario touches, its figures, then its scenarios and slices. */
 
 export type SystemGroup = 'data' | 'partners' | 'messages';
-export type SystemRole = 'prepared' | 'verified' | 'failure';
+export type SystemRole = InputRole | 'failure';
 
-interface InputReading {
+interface InputReading extends InputOperations {
   readonly system: string;
   readonly family: string;
-  readonly ops: readonly string[];
   readonly kinds?: Readonly<Record<string, 'query' | 'command'>>;
   readonly tables?: readonly string[];
 }
@@ -29,7 +28,7 @@ interface EffectReading {
   readonly key?: string;
 }
 
-export interface SystemViewScenario {
+export interface SystemViewScenario extends ScenarioSteps {
   readonly key: string;
   readonly inputs: readonly InputReading[];
   readonly failures: readonly SystemDown[];
@@ -53,6 +52,7 @@ export interface ThirdPartyReading {
 export interface SystemViewSource {
   readonly scenarios: readonly SystemViewScenario[];
   readonly thirdParties: readonly ThirdPartyReading[];
+  readonly declaredSystems: readonly BoxSystemReading[];
   readonly seededOf: (scenario: SystemViewScenario) => readonly SeededReading[];
 }
 
@@ -99,12 +99,6 @@ function systemGroupOf(family: string): SystemGroup {
   return family === 'partner' ? 'partners' : 'messages';
 }
 
-function systemFamilyFromName(name: string): string {
-  const FAMILY_OF_PREFIX: Readonly<Record<string, string>> = { db: 'database', cache: 'cache', mail: 'mail', push: 'push', bus: 'event' };
-  const separator = name.indexOf(':');
-  return (separator === -1 ? undefined : FAMILY_OF_PREFIX[name.slice(0, separator)]) ?? 'partner';
-}
-
 function addToIndex<Value>(index: Map<string, Set<Value>>, name: string, value: Value): void {
   const bucket = index.get(name) ?? new Set<Value>();
   bucket.add(value);
@@ -141,22 +135,22 @@ interface Touch {
   readonly role: SystemRole;
 }
 
-function touchesOf(scenario: SystemViewScenario, knownNames: readonly string[], seeded: readonly SeededReading[]): Touch[] {
+function touchesOf(scenario: SystemViewScenario, knownNames: readonly string[], seeded: readonly SeededReading[], declaredSystems: readonly BoxSystemReading[]): Touch[] {
   const touch = (system: string, family: string, role: SystemRole): Touch => ({ scenarioKey: scenario.key, system, family, role });
   const verified = [...scenario.effects, ...(scenario.stateChanges ?? []), ...scenario.absences];
   return [
-    ...scenario.inputs.map((input) => touch(input.system, input.family, 'prepared')),
+    ...scenario.inputs.flatMap((input) => rolesOfInput(input, scenario.gherkin).map((role) => touch(input.system, input.family, role))),
     ...scenario.failures.map((failure) => touch(failure.system, failure.family, 'failure')),
     ...verified.map((effect) => touch(effect.system, effect.family, 'verified')),
     ...seeded.map((reading) => {
       const { system } = splitSeededKey(reading, knownNames);
-      return touch(system, systemFamilyFromName(system), 'prepared');
+      return touch(system, familyOfSystemName(system, declaredSystems), 'prepared');
     }),
   ];
 }
 
 function knownSystemNames(source: SystemViewSource): string[] {
-  const names = new Set<string>(source.thirdParties.map((party) => party.name));
+  const names = new Set<string>([...source.thirdParties, ...source.declaredSystems].map((system) => system.name));
   for (const scenario of source.scenarios) {
     for (const reading of [...scenario.inputs, ...scenario.effects, ...(scenario.stateChanges ?? []), ...scenario.absences]) {
       names.add(reading.system);
@@ -168,7 +162,7 @@ function knownSystemNames(source: SystemViewSource): string[] {
 export function buildSystemEntries(source: SystemViewSource): SystemEntry[] {
   const knownNames = knownSystemNames(source);
   const thirdPartyByName = new Map(source.thirdParties.map((party) => [party.name, party]));
-  const touches = source.scenarios.flatMap((scenario) => touchesOf(scenario, knownNames, source.seededOf(scenario)));
+  const touches = source.scenarios.flatMap((scenario) => touchesOf(scenario, knownNames, source.seededOf(scenario), source.declaredSystems));
 
   const families = new Map<string, string>();
   const byRole = new Map<SystemRole, Map<string, Set<string>>>([
@@ -317,6 +311,7 @@ export interface SystemCard {
   readonly scenarios: number;
   readonly prepared: number;
   readonly verified: number;
+  readonly down: number;
   readonly failureBadge?: FailureBadge;
   readonly neverObserved: boolean;
 }
@@ -366,6 +361,7 @@ function systemCardOf(entry: SystemEntry, owedFamilies: readonly string[]): Syst
     scenarios: entry.scenarioKeys.length,
     prepared: entry.preparedKeys.length,
     verified: entry.verifiedKeys.length,
+    down: entry.failingKeys.length,
     ...(failureBadge === undefined ? {} : { failureBadge }),
     neverObserved: entry.neverObserved,
   };
@@ -452,12 +448,14 @@ export function systemSourceOf(
   scenarios: readonly SystemModelScenario[],
   execution: { readonly byScenario: Readonly<Record<string, { readonly seededStates?: readonly SeededReading[] }>> } | null | undefined,
   systems: readonly ThirdPartyReading[] | undefined,
+  declaredSystems: readonly BoxSystemReading[],
 ): SystemViewSource & { readonly scenarios: readonly (SystemViewScenario & ScenarioNaming)[] } {
   const keyed = scenarios.map((scenario) => ({ ...scenario, key: runKeyOf(scenario) }));
   return {
     scenarios: keyed,
     seededOf: (scenario) => (execution && execution.byScenario[scenario.key] ? (execution.byScenario[scenario.key]!.seededStates ?? []) : []),
     thirdParties: (systems ?? []).map((system) => ({ name: system.name, family: system.family, observed: system.observed })),
+    declaredSystems,
   };
 }
 
@@ -471,7 +469,7 @@ export function systemsInputOf(model: ReportModel): SystemsInput {
   return {
     offered: !isFrontCorpus(model.pages ?? []),
     // Read as the page read them: a scenario of a model the report writes always carries its failures.
-    entries: buildSystemEntries(systemSourceOf(model.scenariosWithOneAct as readonly SystemModelScenario[], model.execution, model.systems)),
+    entries: buildSystemEntries(systemSourceOf(model.scenariosWithOneAct as readonly SystemModelScenario[], model.execution, model.systems, declaredSystemsOf(model))),
   };
 }
 
@@ -479,7 +477,7 @@ const FAILURE_KEYS: Readonly<Record<FailureBadge, MessageKey>> = { met: 'systems
 
 function systemFiguresOf(card: SystemCard): SystemFigure[] {
   const figure = (key: MessageKey, count: number): SystemFigure => ({ value: count, label: { key, params: { count } }, zero: count === 0 });
-  return [figure('systems.stat.scenarios', card.scenarios), figure('systems.stat.prepared', card.prepared), figure('systems.stat.verified', card.verified)];
+  return [figure('systems.stat.scenarios', card.scenarios), figure('systems.stat.prepared', card.prepared), figure('systems.stat.verified', card.verified), figure('systems.stat.down', card.down)];
 }
 
 export function systemsScreenOf(entries: readonly SystemEntry[], filter: { readonly text: string; readonly family: string }, owedFamilies: readonly string[], familySaid: (family: string) => ViewText): SystemsScreen {

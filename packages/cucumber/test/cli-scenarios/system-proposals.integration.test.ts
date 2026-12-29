@@ -36,6 +36,7 @@ describe('init proposes the systems the project shows', () => {
     terminal = await CliTerminal.start(project, 'init');
 
     await terminal.answer('Folder where the suite goes', 'test/integration');
+    await terminal.answer('Project name', '');
     await terminal.choose('What does the suite test?', 'back');
     await terminal.answer('The address the application under test answers on', '');
     await terminal.answer('An actor of the scenarios', '');
@@ -67,6 +68,7 @@ describe('init proposes the systems the project shows', () => {
     terminal = await CliTerminal.start(project, 'init');
 
     await terminal.answer('Folder where the suite goes', 'test/integration');
+    await terminal.answer('Project name', '');
     await terminal.choose('What does the suite test?', 'back');
     await terminal.answer('The address the application under test answers on', '');
     await terminal.answer('An actor of the scenarios', '');
@@ -90,11 +92,12 @@ describe('init proposes the systems the project shows', () => {
   it('proposes a front-end suite when the project installs Playwright', async () => {
     project = ScratchProject.create('proposals-front', {
       ...emptyProject(),
-      'package.json': manifest({}, { '@playwright/test': '^1.48.0', '@semantic-cucumber/playwright': '*' }),
+      'package.json': manifest({}, { '@playwright/test': '^1.48.0', '@semantic-cucumber/system': '*', '@semantic-cucumber/playwright': '*' }),
     });
     terminal = await CliTerminal.start(project, 'init');
 
     await terminal.answer('Folder where the suite goes', 'test/integration');
+    await terminal.answer('Project name', '');
     await terminal.accept('What does the suite test?');
     await terminal.answer('The address the application under test answers on', '');
     await terminal.answer('An actor of the scenarios', '');
@@ -118,7 +121,7 @@ describe('init on a suite that already runs proposes the systems its variables d
     const withDriver = { ...(JSON.parse(suite['package.json'] ?? '{}') as object), dependencies: { mysql2: '^3.0.0' } };
     project = ScratchProject.create('proposals-existing', { ...suite, 'package.json': JSON.stringify(withDriver, null, 2) });
 
-    const outcome = await semanticCucumber(project, 'init');
+    const outcome = await semanticCucumber(project, 'init', '--name', 'Shop');
 
     expect(outcome.exitCode).toBe(0);
     expect(project.read('semantics/init.ts')).toMatch(/withDatabase\(\{ url: [^)]*'mysql:\/\//);

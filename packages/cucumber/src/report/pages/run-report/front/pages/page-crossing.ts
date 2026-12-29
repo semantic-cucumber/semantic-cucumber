@@ -26,6 +26,7 @@ export interface UncountedOnPage {
 
 export interface CrossingLead {
   readonly label: CatalogText;
+  readonly hint?: CatalogText;
   readonly actions: readonly ViewText[];
 }
 
@@ -76,7 +77,8 @@ export function pageCrossingOf(page: CrossedPage | undefined, labelOf: (action: 
 }
 
 export function seenOnlyDisabledLeadOf(actions: readonly LeadAction[], labelOf: (action: LeadAction) => ViewText): CrossingLead | null {
-  return leadOf('front.pageCrossing.seenOnlyDisabled', actions, labelOf);
+  const lead = leadOf('front.pageCrossing.seenOnlyDisabled', actions, labelOf);
+  return lead === null ? null : { label: lead.label, hint: { key: 'front.pageCrossing.seenOnlyDisabledHint' }, actions: lead.actions };
 }
 
 function leadOf(key: LeadKey, actions: readonly LeadAction[], labelOf: (action: LeadAction) => ViewText): CrossingLead | null {

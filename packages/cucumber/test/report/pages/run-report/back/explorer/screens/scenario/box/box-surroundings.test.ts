@@ -343,6 +343,7 @@ describe('the screens of the head and its bars', () => {
   lede: 'Places an order for <items> items',
   where: 'features/order/place.feature:3',
   playedBy: { label: { key: 'scenario.head.playedBy' }, actors: 'Customer, Auditor' },
+  unobserved: [],
   status: { status: 'passed', label: { key: 'status.passed' }, duration: '1.2 s' },
   flow: {
     read: 4,
@@ -366,6 +367,7 @@ describe('the screens of the head and its bars', () => {
     lede: 'page(/) › page(/catalog)',
     where: 'features/order/place.feature:3',
     playedBy: null,
+    unobserved: [],
     status: null,
     flow: { read: 3, written: 3, potential: null, label: { key: 'scenario.head.flow' } },
   },
@@ -375,6 +377,7 @@ describe('the screens of the head and its bars', () => {
     lede: null,
     where: 'features/order/place.feature:3',
     playedBy: { label: { key: 'scenario.head.playedBy' }, actors: 'Customer, Auditor' },
+    unobserved: [],
     status: { status: 'flaky', label: 'flaky', duration: '251 ms' },
     flow: { read: 4, written: 3, potential: null, label: { key: 'scenario.head.flow' } },
   },
@@ -385,6 +388,31 @@ describe('the screens of the head and its bars', () => {
     label: { key: 'scenario.head.flowPotential' },
   },
 ]);
+  });
+
+  it('says once a refused channel several views read, and apart one refused for another cause', () => {
+    const refused = (system: string, cause: string) => ({ reason: 'channelRefused' as const, system, cause });
+    const unobserved = [refused('push:orders', 'Refused (401).'), refused('push:news', 'Refused (401).'), refused('push:alerts', 'Refused (503).')];
+
+    expect(scenarioHeadScreenOf(places, { ...run, unobserved }, { ...context, playedActions }, labels).unobserved.map(({ params }) => [params?.['system'], params?.['cause']])).toEqual([
+      ['push:orders, push:news', 'Refused (401).'],
+      ['push:alerts', 'Refused (503).'],
+    ]);
+  });
+
+  it('says each system the run could not see in the scenario', () => {
+    const unobserved = [{ reason: 'channelRefused' as const, system: 'push:live', cause: 'Refused (401).' }, { reason: 'busLate' as const, system: 'default', waitedMs: 500 }];
+
+    expect(scenarioHeadScreenOf(places, { ...run, unobserved }, { ...context, playedActions }, labels).unobserved).toMatchObject([
+      { key: 'scenario.head.unobserved.channelRefused', params: { system: 'push:live', cause: 'Refused (401).' } },
+      { key: 'scenario.head.unobserved.busLate', params: { system: 'default', waitedMs: 500 } },
+    ]);
+  });
+
+  it('leaves to the top of the report the bus that could not tell what was on its way, true of every scenario', () => {
+    const unobserved = [{ reason: 'busUnverified' as const, system: 'alerts' }];
+
+    expect(scenarioHeadScreenOf(places, { ...run, unobserved }, { ...context, playedActions }, labels).unobserved).toEqual([]);
   });
 
   it('says the bars of the ways and of the stacks', () => {

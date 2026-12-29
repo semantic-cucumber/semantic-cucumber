@@ -1,3 +1,5 @@
+import { CONFIGURATION_FILE } from '../../../configuration/project/schema/configuration-file';
+import { EXIT_CODE, exitCodeOfRefusal, type ExitCode } from '../exit-code';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { MessageKey, Translate } from '../../../i18n';
@@ -5,15 +7,16 @@ import { planMigration } from '../codemod/migration';
 import { describeError, describePlan, type GenerateConsole } from './command';
 import { readSemanticsLayout } from '../../../authoring/templates/layout';
 import { kebabCase, systemNameOf } from '../../../authoring/planning/naming';
-import { actorKey, applyPlan, declarationFile, planGeneration, type FileWrite, type GenerationPlan } from '../../../authoring/planning/plan';
+import { actorKey, applyPlan, planGeneration, type FileWrite, type GenerationPlan } from '../../../authoring/planning/plan';
 import { withSemanticTypes } from './detection/semantic-types';
-import { askPageAccess, askPageScope, type Prompter } from './questions';
+import { askActorKind, askPageAccess, askPageScope, type Prompter } from './questions';
 import { refusalPage, refusalRouteProblem } from './refusal-pages';
 import { declaresMountPath, mountPathProblem, normalizedMountPath } from '../../../authoring/planning/mount-path';
+import { featureFolder, recap } from './init-recap';
+import { configurationWithIdentity, identitySaid, settleIdentity, type IdentitySources, type ProjectIdentity } from './project-identity';
 import { mountPointsDeclaredIn, MountPointsFileError, planMountPaths } from './mount-paths-file';
 import { REFUSAL_PAGES } from '../../../vocabulary/page-access';
-import { RUN_CONFIG_FILE } from '../../../model/sequence/sequence-diagnosis-reader';
-import { ACTOR_KINDS, INFRA_KINDS, SQL_ENGINES, type ActorKind, type GenerationRequest, type InfraKind, type InitDatabase, type InitSetup, type PageScopeWritten } from '../../../authoring/planning/request';
+import { actorKindsOf, INFRA_KINDS, SQL_ENGINES, type GenerationRequest, type InfraKind, type InitDatabase, type InitSetup, type PageScopeWritten } from '../../../authoring/planning/request';
 import { installedDrivers, proposeSystems, secondProofs, suggestedInfra, type SystemProposal } from './detection/system-detection';
 import { defaultBaseUrl, DOCUMENTS_INSTANCE, initConnections, initSource } from '../../../authoring/templates/templates';
 import { INIT_SPECIFICATION, MissingOptionError, MissingPackageError, runInitExisting } from './existing/existing-init';
@@ -25,6 +28,8 @@ export interface InitDependencies {
   /** Only in a terminal: starting a suite is a conversation, never a script. */
   readonly prompter?: () => Promise<Prompter>;
   readonly cwd: string;
+  readonly knownBefore?: IdentitySources['knownBefore'];
+  readonly drawId?: IdentitySources['drawId'];
 }
 
 /** What a back suite may use; the ones with a declaration per domain make the columns of the grid. */
@@ -42,7 +47,7 @@ const OTHER_FOLDER = '\u0000other';
  * `semantic-cucumber init`: the map of a suite first (actors, kinds of systems, domains, without
  * detail), then a grid of names per domain, a recap, and only then the files, each by `generate`.
  */
-export async function runInit(argv: readonly string[], console: GenerateConsole, dependencies: InitDependencies): Promise<number> {
+export async function runInit(argv: readonly string[], console: GenerateConsole, dependencies: InitDependencies): Promise<ExitCode> {
   const { translate } = dependencies;
   const line = readCheckedCommandLine(argv, INIT_SPECIFICATION);
   const projectRoot = path.resolve(dependencies.cwd, line.value('--root') ?? '.');
@@ -53,7 +58,7 @@ export async function runInit(argv: readonly string[], console: GenerateConsole,
   }
   if (dependencies.prompter === undefined) {
     console.err(translate('wizard.interactiveOnly'));
-    return 1;
+    return EXIT_CODE.refused;
   }
 
   try {
@@ -62,15 +67,16 @@ export async function runInit(argv: readonly string[], console: GenerateConsole,
     const layout = readSemanticsLayout(testsRoot);
     if (layout.initFile !== undefined) {
       console.err(translate('wizard.alreadyStarted', { file: path.relative(projectRoot, layout.initFile) }));
-      return 1;
+      return EXIT_CODE.refused;
     }
 
+    const identity = await settleIdentity({ projectRoot, given: line.value('--name'), prompter, translate, knownBefore: dependencies.knownBefore, drawId: dependencies.drawId });
     const ask = new SuiteMap(prompter, translate, console, () => mountPointsDeclaredIn(projectRoot));
     // A blank line between blocks of a different nature: where and what, who, with what, which domains.
     const infra = await ask.infra(suggestedInfra(projectRoot));
     const baseUrl = await ask.baseUrl(infra);
     console.out('');
-    const actors = await ask.actors();
+    const actors = await ask.actors(infra);
     console.out('');
     const proposals = infra === 'back' ? proposeSystems(installedDrivers(projectRoot), secondProofs(projectRoot)) : [];
     const { setup, columns } = await ask.systems(infra, baseUrl, kebabCase(path.basename(projectRoot)) || 'app', proposals);
@@ -78,9 +84,9 @@ export async function runInit(argv: readonly string[], console: GenerateConsole,
     const domains = await ask.domains();
     const declarations = await ask.declarations(actors, domains, columns, setup);
     // Planned before the confirmation: a path the file refuses stops init before anything is written.
-    const configuration = planMountPaths(projectRoot, ask.paths);
+    const configuration = planConfiguration(projectRoot, identity, ask.paths);
 
-    console.out(`${recap(setup, declarations, ask.paths, domains, { semanticsDir: layout.semanticsDir, testsRoot }, translate)}\n`);
+    console.out(`${recap({ identity, setup, declarations, paths: ask.paths, domains, semanticsDir: layout.semanticsDir, testsRoot }, translate)}\n`);
     if (!(await prompter.confirm(translate('wizard.ask.write'), true))) {
       console.out(translate('wizard.nothingWritten'));
       return 0;
@@ -92,14 +98,21 @@ export async function runInit(argv: readonly string[], console: GenerateConsole,
     for (const domain of domains) fs.mkdirSync(path.join(testsRoot, featureFolder(domain)), { recursive: true });
     console.out(summary(plans, testsRoot, translate));
     if (configuration !== undefined) console.out(describePlan({ writes: [configuration], manual: [] }, projectRoot, false, translate));
-    console.out(nextSteps(setup, domains, path.relative(projectRoot, path.join(layout.semanticsDir, 'init.ts')), translate));
+    console.out(nextSteps(identity, setup, domains, path.relative(projectRoot, path.join(layout.semanticsDir, 'init.ts')), translate));
     return 0;
   } catch (error) {
     const message = describeError(error, translate, projectRoot);
     if (message === undefined) throw error;
     console.err(message);
-    return 1;
+    return exitCodeOfRefusal(error);
   }
+}
+
+/** One write of `semantic-cucumber.json`: which project this is, then the paths of its APIs. */
+function planConfiguration(projectRoot: string, identity: ProjectIdentity, paths: Readonly<Record<string, string>>): FileWrite | undefined {
+  const identified = configurationWithIdentity(projectRoot, identity);
+  const file = path.join(projectRoot, CONFIGURATION_FILE);
+  return planMountPaths(projectRoot, paths, identified) ?? (identified === undefined ? undefined : { file, content: identified, created: !fs.existsSync(file) });
 }
 
 /**
@@ -110,24 +123,24 @@ function hasSuiteNotHookedUp(projectRoot: string): boolean {
   return planMigration('attach', { root: projectRoot }).files.length > 0;
 }
 
-async function branchExistingSuite(line: CommandLine, console: GenerateConsole, dependencies: InitDependencies): Promise<number> {
+async function branchExistingSuite(line: CommandLine, console: GenerateConsole, dependencies: InitDependencies): Promise<ExitCode> {
   const { translate } = dependencies;
   try {
     const asked = dependencies.prompter === undefined ? undefined : await dependencies.prompter();
-    return await runInitExisting(line, console, { translate, cwd: dependencies.cwd, ...(asked === undefined ? {} : { prompter: asked }) });
+    return await runInitExisting(line, console, { translate, cwd: dependencies.cwd, knownBefore: dependencies.knownBefore, drawId: dependencies.drawId, ...(asked === undefined ? {} : { prompter: asked }) });
   } catch (error) {
     if (error instanceof MissingOptionError) {
-      console.err(translate('existing.missing', { option: error.option, reason: translate(error.reason) }));
-      return 1;
+      console.err(translate('existing.missing', { option: error.option, reason: translate(error.reason, error.params) }));
+      return EXIT_CODE.refused;
     }
     if (error instanceof MissingPackageError) {
       console.err(translate('existing.missingPackage', { package: error.packageName }));
-      return 1;
+      return EXIT_CODE.refused;
     }
     const message = describeError(error, translate, dependencies.cwd);
     if (message === undefined) throw error;
     console.err(message);
-    return 1;
+    return exitCodeOfRefusal(error);
   }
 }
 
@@ -152,7 +165,7 @@ class SuiteMap {
     );
   }
 
-  async actors(): Promise<GenerationRequest[]> {
+  async actors(infra: InfraKind): Promise<GenerationRequest[]> {
     const actors: GenerationRequest[] = [];
     for (let name = await this.name('wizard.ask.actor'); name !== ''; name = await this.name('wizard.ask.actor')) {
       // A second actor of that name would import its class twice: init.ts would compile no more.
@@ -160,11 +173,8 @@ class SuiteMap {
         this.console.err(this.translate('wizard.actorTaken', { actor: name }));
         continue;
       }
-      const actorKind = await this.prompter.select<ActorKind>(
-        this.translate('generate.ask.actorKind'),
-        ACTOR_KINDS.map((kind) => ({ value: kind, name: kind, description: this.translate(`generate.kind.${kind}` as MessageKey) })),
-      );
-      actors.push({ kind: 'actor', name, actorKind });
+      const actorKind = await askActorKind(this.prompter, this.translate, actorKindsOf(infra));
+      actors.push({ kind: 'actor', name, actorKind, infra });
     }
     return actors;
   }
@@ -334,10 +344,6 @@ function apisIn(declarations: readonly GenerationRequest[]): string[] {
   return [...new Set(declarations.flatMap((declaration) => (declaration.kind === 'system' ? [systemNameOf(declaration.name)] : [])))];
 }
 
-function mocksAddress(setup: InitSetup, translate: Translate<MessageKey>): string {
-  return setup.api === undefined ? '' : translate(`wizard.mountPath.address.${setup.api}`);
-}
-
 function declarationOf(column: Exclude<Column, 'page'>, name: string, domain: string | undefined, columns: readonly Column[]): GenerationRequest {
   const where = domain === undefined ? {} : { domain };
   switch (column) {
@@ -350,7 +356,7 @@ function declarationOf(column: Exclude<Column, 'page'>, name: string, domain: st
       // Beside a SQL database, the document one is named in the infra: the view names it too.
       return { kind: 'view', view: name, store: 'mongo', ...where, ...(columns.includes('mysql') || columns.includes('postgres') ? { database: DOCUMENTS_INSTANCE } : {}) };
     case 'http':
-      return { kind: 'system', name, family: 'ExternalAPI', withBehaviour: false, ...where };
+      return { kind: 'system', name, family: 'ExternalApi', withBehaviour: false, ...where };
   }
 }
 
@@ -376,68 +382,6 @@ function suggestedTestsRoot(projectRoot: string): string {
   // A project whose root holds semantics/ has chosen it: its tsconfig checks the suite there.
   if (fs.existsSync(path.join(projectRoot, 'semantics'))) return '.';
   return CANDIDATE_TEST_ROOTS.find((candidate) => fs.existsSync(path.join(projectRoot, candidate))) ?? 'test/integration';
-}
-
-/**
- * What will be written, each with the file it becomes, read before anything is: a typo is cheaper
- * here than on disk. Grouped by nature, the infra, then the actors, then what the domains hold.
- */
-function recap(
-  setup: InitSetup,
-  declarations: readonly GenerationRequest[],
-  paths: Readonly<Record<string, string>>,
-  domains: readonly string[],
-  { semanticsDir, testsRoot }: { readonly semanticsDir: string; readonly testsRoot: string },
-  translate: Translate<MessageKey>,
-): string {
-  const infra = [
-    setup.infra,
-    ...(setup.databases ?? []).map((database) => (database.store === 'mongo' ? 'MongoDB' : database.engine === 'postgres' ? 'PostgreSQL' : 'MySQL')),
-    ...(setup.kafka === true ? ['Kafka'] : []),
-    ...(setup.rabbitmq === true ? ['RabbitMQ'] : []),
-    ...(setup.redis === true ? ['Redis'] : []),
-    ...(setup.api === undefined ? [] : [translate(`wizard.recap.api.${setup.api}` as MessageKey)]),
-  ].join(', ');
-  const relative = (file: string) => path.relative(testsRoot, file);
-  const blocks: (readonly [string, string])[][] = [
-    [[translate('wizard.recap.infra', { infra }), relative(path.join(semanticsDir, 'init.ts'))] as const],
-    declarations.filter((declaration) => declaration.kind === 'actor').map((declaration) => line(declaration)),
-    declarations.filter((declaration) => declaration.kind !== 'actor').map((declaration) => line(declaration)),
-    // Beside the project, where check and the run read it, and not in the suite.
-    Object.entries(paths).map(([api, mountPath]) => [translate('wizard.recap.mountPath', { api, address: mocksAddress(setup, translate), path: mountPath }), RUN_CONFIG_FILE] as const),
-    domains.map((domain) => [translate('wizard.recap.domain', { domain }), featureFolder(domain)] as const),
-  ].filter((block) => block.length > 0);
-  function line(declaration: GenerationRequest): readonly [string, string] {
-    return [describeDeclaration(declaration, translate), relative(declarationFile(declaration, semanticsDir))];
-  }
-
-  const width = Math.max(...blocks.flat().map(([description]) => description.length));
-  const rendered = blocks.map((block) => block.map(([description, file]) => `  ${description.padEnd(width)}   (${file})`).join('\n'));
-  return [translate('wizard.recap.title'), ...rendered].join('\n\n');
-}
-
-function describeDeclaration(declaration: GenerationRequest, translate: Translate<MessageKey>): string {
-  const domain = 'domain' in declaration && declaration.domain !== undefined ? ` · ${declaration.domain}` : '';
-  switch (declaration.kind) {
-    case 'actor':
-      return translate('wizard.recap.actor', { name: declaration.name, kind: declaration.actorKind });
-    case 'view':
-      return `${translate(viewColumn(declaration))} ${declaration.view}${domain}`;
-    case 'system':
-      return `${translate('wizard.column.http')} ${declaration.name}${domain}`;
-    case 'page': {
-      const refusal = REFUSAL_PAGES.find((candidate) => candidate.role === declaration.role);
-      if (refusal !== undefined) return translate('wizard.recap.refusalPage', { status: refusal.status, route: declaration.route });
-      return `${translate('wizard.column.page')} ${declaration.name} (${declaration.route})`;
-    }
-    case 'table':
-      return declaration.table;
-  }
-}
-
-function viewColumn(declaration: { readonly store: string; readonly database?: string }): MessageKey {
-  if (declaration.store === 'mongo') return 'wizard.column.mongo';
-  return declaration.database === 'postgres' ? 'wizard.column.postgres' : 'wizard.column.mysql';
 }
 
 /** init.ts first, then each declaration listed in it as it is written. */
@@ -471,13 +415,8 @@ function summary(plans: readonly GenerationPlan[], testsRoot: string, translate:
   return ['', describePlan(merged, testsRoot, false, translate)].join('\n');
 }
 
-/** The folder of a domain's scenarios, relative to the suite. */
-function featureFolder(domain: string): string {
-  return `features/${domain}/`;
-}
-
 /** The connections `init.ts` reads, with their defaults, then what to do next, numbered. */
-function nextSteps(setup: InitSetup, domains: readonly string[], initFile: string, translate: Translate<MessageKey>): string {
+function nextSteps(identity: ProjectIdentity, setup: InitSetup, domains: readonly string[], initFile: string, translate: Translate<MessageKey>): string {
   const connections = initConnections(setup);
   const width = Math.max(...connections.map((connection) => connection.variable.length));
   const folders = domains.map(featureFolder).join(', ');
@@ -488,7 +427,9 @@ function nextSteps(setup: InitSetup, domains: readonly string[], initFile: strin
     translate('wizard.next.sentences'),
     translate('wizard.next.run'),
   ];
+  const said = identitySaid(identity, translate);
   return [
+    ...(said === undefined ? [] : ['', said]),
     '',
     translate('wizard.connections', { file: initFile }),
     ...connections.map((connection) => `  ${connection.variable.padEnd(width)}  ${connection.fallback}`),

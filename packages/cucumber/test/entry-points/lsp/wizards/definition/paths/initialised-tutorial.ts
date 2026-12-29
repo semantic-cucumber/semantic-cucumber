@@ -41,7 +41,7 @@ async function build(): Promise<ScratchProject> {
   const said: string[] = [];
   const console = { out: (line: string) => said.push(line), err: (line: string) => said.push(line) };
   // Without a prompter, init takes what it proposes, as `init < /dev/null` does in the tutorial's script.
-  const initialised = await runInit([], console, { translate, cwd: project.root });
+  const initialised = await runInit(['--name', 'Orders'], console, { translate, cwd: project.root });
   const options = new MigrateExpressionsOptions(readCheckedCommandLine(['--root', project.root, '--yes'], MIGRATE_EXPRESSIONS_SPECIFICATION));
   const migrated = initialised === 0 ? await migrateExpressions(options, console, translate, undefined) : initialised;
   if (migrated !== 0) throw new Error(`The tutorial could not be initialised in ${project.root}:\n${said.join('\n')}`);

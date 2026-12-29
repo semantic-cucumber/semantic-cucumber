@@ -1,3 +1,5 @@
+import { describedUnreadable } from '../core/unreadable-text';
+
 /** `application/json; charset=utf-8` → `application/json`. */
 export function mediaTypeOf(contentType: string | undefined): string | undefined {
   const type = contentType?.split(';')[0]?.trim().toLowerCase();
@@ -32,12 +34,13 @@ export function jsonOrText(text: string): unknown {
   }
 }
 
+const SHOWN_START = 120;
+
 // A body announced as JSON that does not parse is not text to compare: the service sent other than it said.
 function announcedJson(text: string, type: string): unknown {
   try {
     return JSON.parse(text) as unknown;
-  } catch {
-    const shown = text.length > 200 ? `${text.slice(0, 200)}…` : text;
-    throw new Error(`The body is announced as ${type}, but it is not JSON: ${shown}`);
+  } catch (error) {
+    throw new Error(`The body is announced as ${type}, but it is not JSON. ${describedUnreadable(text, SHOWN_START, error)}`);
   }
 }

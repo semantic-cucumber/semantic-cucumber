@@ -1,7 +1,8 @@
+import { unreadRunKey } from '../shared/glance/unread-run';
 import { failingSaid } from '../../ui/text/failing-said';
 import { coverageTier } from '../run-report/back/home/coverage-tier';
 import type { Locale } from '../../../i18n/locale';
-import { isStoredProjectPath } from '../../../workspace/history/run-repository';
+import { isStoredProjectPath } from '../../../workspace/registry/identity/project-identity';
 import { spokenDuration, type ProjectGlance } from '../../../model/judgements/project/project-glance';
 import { projectMark, type ProjectMark } from '../../ui/components/project-mark';
 import type { ProjectHomePage } from './project-home-page';
@@ -156,6 +157,7 @@ function headerOf(page: ProjectHomePage, name: string, forgettable: boolean): Pr
 
 function glanceOf(page: ProjectHomePage, locale: Locale, dates: ProjectHomeDates): GlanceView | null {
   if (!page.hasRun) return { kind: 'none', said: catalogText('splash.glance.none') };
+  if (page.unread !== undefined) return { kind: 'none', said: catalogText(unreadRunKey(page.unread)) };
   const run = page.glance?.run;
   if (run === undefined) return null;
   const partialRun = page.partialRun;

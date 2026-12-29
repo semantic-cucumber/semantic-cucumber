@@ -1,6 +1,8 @@
 import type { Observable, ObservableForm, SemanticFamily } from './system';
 import { leavesOf } from './composite';
+import { keepingMovedParts } from './moved-parts';
 import { SharedRead, SharedReads } from './shared-read';
+import { BUILT_BY_SEMANTIC_CUCUMBER } from './built-by-library';
 
 /**
  * Decodes, never judges: built at module load, a derived slice has no access to the sentence's parameters, which keeps
@@ -22,11 +24,15 @@ export function derived<M, D, P, S extends Observable<M, D> = Observable<M, D>>(
   project: (delta: D) => P,
 ): Observable<M, P> & FamilyOfSource<S> {
   const slice: Observable<M, P> = {
+    [BUILT_BY_SEMANTIC_CUCUMBER]: source[BUILT_BY_SEMANTIC_CUCUMBER],
     name: `${source.name}.${label}`,
     // A derived slice does not change what observing costs, only what is read.
     form: source.form satisfies ObservableForm,
     mark: () => markOnce(source),
-    since: async (mark: M) => project(await deltaOnce(source, mark)),
+    since: async (mark: M) => {
+      const delta = await deltaOnce(source, mark);
+      return keepingMovedParts(delta, project(delta));
+    },
   };
   // What it reads stays what the source is: a projection of stored rows is still stored.
   if (source.semanticFamily !== undefined) Object.assign(slice, { semanticFamily: source.semanticFamily });

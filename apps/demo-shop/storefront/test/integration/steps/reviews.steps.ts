@@ -9,20 +9,20 @@ const NO_RATINGS = { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 };
 Given.Fact('catalog has these reviews of {sku:string}:').applyIn(catalog.productReviews, (productReviews, { sku, table }) => {
   const reviews = table.hashes().map((row) => ({ author: row['author'], rating: Number(row['rating']), comment: row['comment'] ?? '', postedAt: row['posted'] }));
   const ratings = reviews.reduce<Record<string, number>>((counted, review) => ({ ...counted, [review.rating]: (counted[review.rating] ?? 0) + 1 }), { ...NO_RATINGS });
-  return productReviews.whenParams({ sku }).succeeds({ ratings, reviews });
+  return productReviews.whenParams({ sku }).succeedsWith(200, { ratings, reviews });
 });
 Given.Fact('catalog has no review of {sku:string}').applyIn(catalog.productReviews, (productReviews, { sku }) =>
-  productReviews.whenParams({ sku }).succeeds({ ratings: NO_RATINGS, reviews: [] }),
+  productReviews.whenParams({ sku }).succeedsWith(200, { ratings: NO_RATINGS, reviews: [] }),
 );
 Given.Fact('catalog publishes the review of {sku:string} by {author:string}: {rating:int} stars, {comment:string}')
   .applyIn(
     catalog.postReview,
-    (postReview, { sku, author, rating, comment }) => postReview.whenParams({ sku }).succeeds({ author, rating, comment, postedAt: '2026-10-10' }),
+    (postReview, { sku, author, rating, comment }) => postReview.whenParams({ sku }).succeedsWith(201, { author, rating, comment, postedAt: '2026-10-10' }),
   );
 Given.Fact('catalog cannot publish a review').applyIn(catalog.postReview, (postReview) => postReview.failsWith(503, { error: 'A partner is unavailable' }));
 
-When.ActorPerforms('the {customer} gives it {rating:int} stars', ({ customer, rating }) => customer.choose(ProductPage.rating, String(rating)));
-When.ActorPerforms('the {customer} comments {comment:string}', ({ customer, comment }) => customer.fill(ProductPage.comment, comment));
+When.ActorInteractsWithUI('the {customer} gives it {rating:int} stars', ({ customer, rating }) => customer.choose(ProductPage.rating, String(rating)));
+When.ActorInteractsWithUI('the {customer} comments {comment:string}', ({ customer, comment }) => customer.fill(ProductPage.comment, comment));
 When.ActorPerforms('the {customer} posts a review of {sku:string}: {rating:int} stars, {comment:string}', ({ customer, sku, rating, comment }) =>
   customer.performs(postReview, { sku, rating, comment }),
 );
@@ -47,5 +47,5 @@ Then.Fact('the comment {comment:string} is still there').shown(ProductPage.comme
 );
 
 Then.Fact('catalog received a review of {sku:string}: {rating:int} stars, {comment:string}').requested(catalog.postReview, within('5s'), (calls, { sku, rating, comment }) =>
-  calls.should.contain({ path: { sku }, body: { rating, comment } }),
+  calls.should.contain({ params: { sku }, body: { rating, comment } }),
 );

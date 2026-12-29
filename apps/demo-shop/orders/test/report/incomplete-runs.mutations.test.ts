@@ -7,6 +7,7 @@ import { homeViewOf } from '../../../../../packages/cucumber/src/report/pages/ru
 import { upgradedModelOf } from '../../../../../packages/cucumber/src/report/pages/run-report/document/upgraded-model';
 import { evidenceByScenario, holesOf, notPlayedCasesOf } from '../../../../../tools/report-mutations/incomplete-run-readings';
 import { reportMutations } from '../../../../../tools/report-mutations/report-suite';
+import { backWaysForwardShown, guidanceItemsShown } from '../../../../../tools/report-mutations/ways-forward';
 
 // A run of the whole orders service whose project skips one feature by a hook: it stays a run of the whole suite,
 // and what the skipped scenarios would have proven stays flagged, with that cause. Read in the sources:
@@ -17,7 +18,7 @@ import { reportMutations } from '../../../../../tools/report-mutations/report-su
 //   caller without the right (403, line 87); a scenario through the step with ways writes its cases on the trigger of
 //   each way too, the legacy route (case-subjects.ts, `played`), so the same three on both routes;
 // - `semantic-cucumber run` writes the variant of a way under the name of its feature: the hook skips it too.
-// Assumed, not read: the suite as written passes, every scenario of it.
+// The suite as written passes, every scenario of it: `ReportSuite.play()` fails otherwise.
 const orders = reportMutations('apps/demo-shop/orders');
 const integration = 'apps/demo-shop/orders/test/integration';
 const skipped = 'ordering/place-order.feature';
@@ -84,10 +85,11 @@ describe('a run of the whole orders service whose project skips one feature by a
     ]);
   });
 
-  it('asks on its home to play the ways of doing', () => {
-    const tracks = homeViewOf(upgradedModelOf(skippingPlacing.report)).tracks;
-
-    expect([...tracks.shown, ...tracks.folded].map((track) => track.kind)).toContain('unplayed');
+  it('asks on its home to play the one way of doing left unproven, and says on its sheet why it was not played', () => {
+    expect(backWaysForwardShown(skippingPlacing.report)).toContainEqual({ kind: 'unplayed', count: 1 });
+    expect(guidanceItemsShown(skippingPlacing.report, 'unplayed')).toEqual([
+      { label: expect.stringContaining('“the legacy route”'), detail: 'not played, as its variant was skipped' },
+    ]);
   });
 });
 

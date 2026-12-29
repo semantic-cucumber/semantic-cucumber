@@ -1,4 +1,4 @@
-import type { BusTap, ObservedMessage } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import type { StepWatcher } from '../observed-steps';
 import type { MessageTouch, Touch } from '../../../model/facts/run/observed-run';
 
@@ -6,7 +6,7 @@ import type { MessageTouch, Touch } from '../../../model/facts/run/observed-run'
 export interface TappedBus {
   /** The bus's name in the infra, `default` for the bus left unnamed. */
   readonly name: string;
-  readonly tap: BusTap;
+  readonly tap: Adapters.BusTap;
   topicName(topic: string): string;
 }
 
@@ -16,8 +16,8 @@ const CONFLUENT_HEADER = 5;
 
 /** The messages a step sent on the broker, on any topic, read by a tap of each bus. */
 export class MessageTouches implements StepWatcher {
-  private readonly opened = new Set<BusTap>();
-  private readonly refused = new Map<BusTap, string>();
+  private readonly opened = new Set<Adapters.BusTap>();
+  private readonly refused = new Map<Adapters.BusTap, string>();
   private readonly late = new Set<string>();
 
   constructor(
@@ -64,7 +64,7 @@ export class MessageTouches implements StepWatcher {
     }
   }
 
-  private touchOf(bus: TappedBus, message: ObservedMessage): MessageTouch {
+  private touchOf(bus: TappedBus, message: Adapters.ObservedMessage): MessageTouch {
     const declared = this.declaredTopics().find((name) => bus.topicName(DECLARED_TOPIC.exec(name)?.[1] ?? '') === message.topic);
     return {
       kind: 'message',
@@ -72,11 +72,13 @@ export class MessageTouches implements StepWatcher {
       partition: message.partition,
       ...(message.key === null ? {} : { key: new TextDecoder().decode(message.key) }),
       ...(message.headers === undefined || Object.keys(message.headers).length === 0 ? {} : { headers: message.headers }),
-      ...valueOf(message.value, this.maxText),
+      ...(message.deleted ? DELETION : valueOf(message.value, this.maxText)),
       ...(declared === undefined ? {} : { systemKey: declared }),
     };
   }
 }
+
+const DELETION: Pick<MessageTouch, 'value' | 'encoding'> = { value: null, encoding: 'deletion' };
 
 function valueOf(value: Uint8Array, maxText: number): Pick<MessageTouch, 'value' | 'encoding'> {
   if (value.length > CONFLUENT_HEADER && value[0] === 0) {
@@ -99,13 +101,13 @@ function valueOf(value: Uint8Array, maxText: number): Pick<MessageTouch, 'value'
 
 /** What a bus driver gives a tap from. */
 export interface TappableBus {
-  tap(): BusTap | undefined;
+  tap(): Adapters.BusTap | undefined;
   topicName(topic: string): string;
 }
 
 /** One tap per bus of the infra, taken on first use and kept for the whole run: each is a connection to close. */
 export class BusTaps {
-  private readonly taps = new Map<TappableBus, BusTap | undefined>();
+  private readonly taps = new Map<TappableBus, Adapters.BusTap | undefined>();
 
   constructor(private readonly drivers: () => Readonly<Record<string, TappableBus>>) {}
 

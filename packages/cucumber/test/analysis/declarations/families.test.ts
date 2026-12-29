@@ -33,7 +33,7 @@ export const mailbox = Mailbox.create();`;
 }) {
   reset() { return this.driver.deleteAll('shipment'); }
 }
-export const shippingDb = new ShippingDb();`;
+export const shippingDb = ShippingDb.create();`;
     expect(readSystemFamilies(source)[0]).toMatchObject({
       variable: 'shippingDb',
       system: 'db:shipping',
@@ -56,7 +56,7 @@ export const shippingDb = new ShippingDb();`;
     lateRefunds: table<RefundRow>('refunds', { where: { late: true } }),
   },
 }) {}
-export const shipmentsDb = new ShipmentsDb();`;
+export const shipmentsDb = ShipmentsDb.create();`;
 
     expect(readSystemFamilies(source)[0]?.slices).toEqual({ awaitingLabel: 'shipments', delivered: 'shipments' });
   });
@@ -68,7 +68,7 @@ export const shipmentsDb = new ShipmentsDb();`;
   topics: { orders: topic<OrderEvent>('orders'), shipping: topic<OrderEvent>("shipping", decode) },
 });`;
     const declared = `class Readings extends Systems.MessageBus.with({ name: 'bus:readings', topics: { readings: topic('readings', avro) } }) {}
-export const readings = new Readings();`;
+export const readings = Readings.create();`;
 
     expect(readSystemFamilies(created)[0]?.topics).toEqual(['orders', 'shipping']);
     expect(readSystemFamilies(declared)[0]?.topics).toEqual(['readings']);
@@ -91,7 +91,7 @@ export const shippingEvents = Systems.MessageBus.create({ name: 'bus:shipping', 
 
   // Without its catalogue entry a document database fell back to external API.
   it('reads a document view declared with Systems.DocumentDatabase.with({ name, collections })', () => {
-    const source = `class StockCache extends Systems.DocumentDatabase.with({ name: 'db:products', collections: { product: collection('products') } }) {}\nexport const stockCache = new StockCache();`;
+    const source = `class StockCache extends Systems.DocumentDatabase.with({ name: 'db:products', collections: { product: collection('products') } }) {}\nexport const stockCache = StockCache.create();`;
     expect(readSystemFamilies(source)[0]).toMatchObject({
       variable: 'stockCache',
       system: 'db:products',
@@ -103,11 +103,11 @@ export const shippingEvents = Systems.MessageBus.create({ name: 'bus:shipping', 
   it('reads a browser storage as the state a front keeps, not as an interface nor a third party', () => {
     const declaredClass = `class ShopStorage extends Systems.BrowserStorage.with({
   name: 'storage:shop',
-  area: 'local',
-  keys: { cart: key<CartLine[]>('cart') },
+  area: 'localStorage',
+  keys: { cart: storageKey<CartLine[]>('cart') },
 }) {}
-export const shopStorage = new ShopStorage();`;
-    const createdView = `export const preferences = BrowserStorageSystem.create({ name: 'storage:preferences', area: 'local', keys: {} });`;
+export const shopStorage = ShopStorage.create();`;
+    const createdView = `export const preferences = BrowserStorageSystem.create({ name: 'storage:preferences', area: 'localStorage', keys: {} });`;
 
     expect(readSystemFamilies(declaredClass)[0]).toEqual({
       variable: 'shopStorage',
@@ -121,9 +121,9 @@ export const shopStorage = new ShopStorage();`;
   });
 
   it('reads an IndexedDB database of the browser as a browser storage too', () => {
-    const source = `export const benchDatabase = Systems.BrowserDatabase.create({ name: 'storage:bench-db', database: 'bench', stores: { notes: store<Note>('notes', { keyPath: 'id' }) } });
-class Drafts extends BrowserDatabaseSystem.with({ name: 'storage:drafts', database: 'drafts', stores: {} }) {}
-export const drafts = new Drafts();`;
+    const source = `export const benchDatabase = Systems.BrowserDatabase.create({ name: 'storage:bench-db', databaseName: 'bench', stores: { notes: indexedStore<Note>('notes', { keyPath: 'id' }) } });
+class Drafts extends BrowserDatabaseSystem.with({ name: 'storage:drafts', databaseName: 'drafts', stores: {} }) {}
+export const drafts = Drafts.create();`;
 
     expect(readSystemFamilies(source).map(({ variable, system, family }) => ({ variable, system, family }))).toEqual([
       { variable: 'benchDatabase', system: 'storage:bench-db', family: 'storage' },
@@ -137,7 +137,7 @@ export const drafts = new Drafts();`;
   database: 'cache',
   collections: { product: collection<ProductDoc>('products', { key: 'sku' }) },
 });
-export const shopCache = Systems.Cache.create({ name: 'cache:shop', keys: { carts: keys('cart:*') } });`;
+export const shopCache = Systems.Cache.create({ name: 'cache:shop', keys: { carts: cacheKeys('cart:*') } });`;
     expect(readSystemFamilies(source)).toEqual([
       { variable: 'products', system: 'db:products', family: 'database', label: 'Database', icon: '🗄️', outbound: false },
       { variable: 'shopCache', system: 'cache:shop', family: 'cache', label: 'Cache', icon: '🔑', outbound: false },
@@ -150,7 +150,7 @@ export const shopCache = Systems.Cache.create({ name: 'cache:shop', keys: { cart
   });
 
   it('reads a bus view declared with Systems.MessageBus.with({ name, topics })', () => {
-    const source = `class Events extends Systems.MessageBus.with({ name: 'bus:shipping', topics: { shipment: topic('shipment') } }) {}\nexport const events = new Events();`;
+    const source = `class Events extends Systems.MessageBus.with({ name: 'bus:shipping', topics: { shipment: topic('shipment') } }) {}\nexport const events = Events.create();`;
     expect(readSystemFamilies(source)[0]).toMatchObject({ variable: 'events', system: 'bus:shipping', family: 'event', icon: '📨', outbound: true });
   });
 
@@ -158,9 +158,9 @@ export const shopCache = Systems.Cache.create({ name: 'cache:shop', keys: { cart
   it('reads a push view declared with Systems.PushChannel.with({ name, messages }), as an outbound family of its own', () => {
     const source = `class LiveChannel extends Systems.PushChannel.with({
   name: 'push:live',
-  messages: { orderShipped: message('orderShipped', (pushed) => pushed.payload as ShippedNews) },
+  messages: { orderShipped: pushMessage('orderShipped', (pushed) => pushed.payload as ShippedNews) },
 }) {}
-export const liveChannel = new LiveChannel();`;
+export const liveChannel = LiveChannel.create();`;
     expect(readSystemFamilies(source)).toEqual([
       {
         variable: 'liveChannel',
@@ -180,7 +180,7 @@ export const liveChannel = new LiveChannel();`;
     const source = `const SHIPPED = 'order-shipped';
 export const liveChannel = Systems.PushChannel.create({
   name: 'push:live',
-  messages: { shipped: message<ShippedNews>(SHIPPED), cancelled: message('order-cancelled', decode), other: message(subjectFor('x')) },
+  messages: { shipped: pushMessage<ShippedNews>(SHIPPED), cancelled: pushMessage('order-cancelled', decode), other: pushMessage(subjectFor('x')) },
 });`;
     const sources = { read: () => source, isFile: (candidate: string) => candidate === file, list: () => [] };
 
@@ -188,19 +188,13 @@ export const liveChannel = Systems.PushChannel.create({
   });
 
   it('reads a push view without behaviour, created with Systems.PushChannel.create', () => {
-    const source = `export const live = Systems.PushChannel.create({ name: 'push:live', messages: { stockLevels: message('stockLevelsUpdated') } });`;
+    const source = `export const live = Systems.PushChannel.create({ name: 'push:live', messages: { stockLevels: pushMessage('stockLevelsUpdated') } });`;
     expect(readSystemFamilies(source)[0]).toMatchObject({ variable: 'live', system: 'push:live', family: 'push' });
-  });
-
-  // The DOM is a front's own output, not a third party's: outbound false, like a database.
-  it('reads the browser declared with Systems.Browser.with({ name }), as its own output', () => {
-    const source = `class AppUi extends Systems.Browser.with({ name: 'ui' }) {}\nexport const ui = new AppUi();`;
-    expect(readSystemFamilies(source)[0]).toMatchObject({ variable: 'ui', system: 'ui', family: 'ui', icon: '🖥️', outbound: false });
   });
 
   // The field form no longer compiles, so a name written as a field is no declaration.
   it('reads no system from a class that extends its family directly, with a name field', () => {
-    const source = `class LiveChannel extends Systems.PushChannel { readonly name = 'push:live'; }\nexport const liveChannel = new LiveChannel();`;
+    const source = `class LiveChannel extends Systems.PushChannel { readonly name = 'push:live'; }\nexport const liveChannel = LiveChannel.create();`;
     expect(readSystemFamilies(source)).toEqual([]);
   });
 

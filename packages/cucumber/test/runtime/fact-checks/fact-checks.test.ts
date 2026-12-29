@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { immediately, Systems, table, throughout, within, type RecordedRequest } from '@semantic-cucumber/system';
 import { recordedRequest } from '@semantic-cucumber/system/internal';
 import type { SemanticOperation } from '../../../src/vocabulary/steps/convention';
@@ -7,20 +7,24 @@ import { withKeywordOperations, withOperations, type EffectDependencies } from '
 import { type ExpectedTable } from '../../../src/runtime/fact-checks/row-match';
 import type { CollectionVocabulary } from '../../../src/runtime/observed-values/vocabulary';
 import { dataTable, stepHarness } from '../steps/play-step';
+import { builtByLibrary } from '../../built-by-library';
+
+// The hand-made targets of these tests stand for declared systems: whether a real one is held is `unheld-target.test.ts`'s.
+vi.mock('../../../src/runtime/systems/unheld-target', () => ({ unheldPartOf: () => undefined }));
 
 type Operations = Record<SemanticOperation, (...args: any[]) => any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
-const placed = { name: 'bus:orders', form: 'journal' as const, mark: () => 0, since: () => [] };
-const updated = { name: 'db:orders.updated', form: 'state' as const, mark: () => 0, since: () => [] };
-const ordersDb = { name: 'db:orders', status: (_id: string) => 'REFUNDED' };
-const sessions = new (Systems.SqlDatabase.with({ name: 'db:shipping', tables: { sessions: table('sessions', { key: 'id' }) } }))().tables.sessions;
+const placed = builtByLibrary({ name: 'bus:orders', form: 'journal' as const, mark: () => 0, since: () => [] });
+const updated = builtByLibrary({ name: 'db:orders.updated', form: 'state' as const, mark: () => 0, since: () => [] });
+const ordersDb = builtByLibrary({ name: 'db:orders', status: (_id: string) => 'REFUNDED', form: 'state' as const, mark: () => 0, since: () => [] });
+const sessions = Systems.SqlDatabase.create({ name: 'db:shipping', tables: { sessions: table('sessions', { key: 'id' }) } }).tables.sessions;
 type Rows<Row = unknown> = Row[] & { readonly should: CollectionVocabulary };
 interface ReadText {
   readonly should: { equal(expected: unknown): void };
 }
 const readingStatus = (db: typeof ordersDb): string => db.status('o-2');
 const refunded = (status: ReadText): void => status.should.equal('REFUNDED');
-const section = { name: 'dom:checkout::summary', form: 'state' as const, readsPresent: true as const, screen: { projection: {} }, mark: () => null, since: () => [] };
+const section = builtByLibrary({ name: 'dom:checkout::summary', form: 'state' as const, readsPresent: true as const, screen: { projection: {} }, mark: () => null, since: () => [] });
 
 interface EntriesNoted {
   readonly system: string;
@@ -62,15 +66,15 @@ function then(effects?: EffectDependencies) {
 /** An outbound operation that records what it was asked to have received. */
 function refundPayment() {
   return {
-    operation: {
+    operation: builtByLibrary({
       name: 'payments:refundPayment',
       description: 'Refund a payment',
       semanticFamily: 'call' as const,
       form: 'journal' as const,
       mark: () => 0,
       since: () => [],
-      callOf: (request: RecordedRequest) => ({ path: {}, query: {}, body: request.body, request }),
-    },
+      callOf: (request: RecordedRequest) => ({ params: {}, query: {}, body: request.body, request }),
+    }),
   };
 }
 
@@ -106,7 +110,7 @@ describe('a fact checked in several systems', () => {
     expect(seen).toHaveLength(3);
     expect(seen).toEqual(
       expect.arrayContaining([
-        ['requested', [{ path: {}, query: {}, body: { orderId: 'o-2' }, request: refund }], { orderId: 'o-2' }],
+        ['requested', [{ params: {}, query: {}, body: { orderId: 'o-2' }, request: refund }], { orderId: 'o-2' }],
         ['changed', [{ after: { id: 'o-2', status: 'REFUNDED' } }], { orderId: 'o-2' }],
         ['holds', ordersDb, { orderId: 'o-2' }],
       ]),
@@ -222,7 +226,7 @@ describe('a fact checked in several systems', () => {
 
   it('refuses the DataTable of the step when no check has a callback to compare it', async () => {
     const { Then, play } = then(deltasBySystem({ 'db:orders.updated': [[{ id: 'o-1', status: 'PLACED' }]] }));
-    Then.Fact('the following order is recorded:').changedIn(updated);
+    Then.Fact('the following order is recorded:').sent({ ...updated, semanticFamily: 'message' as const });
 
     await expect(play('the following order is recorded:', dataTable([{ id: 'o-1', status: 'PLACED' }]))).rejects.toThrow(
       /is played with a DataTable, but its definition has no callback to compare it/,
@@ -366,12 +370,13 @@ describe('a fact holding nothing new: .unchangedIn', () => {
   });
 });
 
-describe('what the screen shows: .holdsIn on a snapshot', () => {
+describe('what the browser holds and the screen shows now: .holdsIn and .shown', () => {
   const showingTotal = { ...section, since: () => [{ total: '12.00' }] };
+  const holdingTotal = { ...showingTotal, screen: {} };
 
   it('fails a callback that verifies nothing of the state read, with no bare form to fall back on', async () => {
     const { Then, play } = then(deltasBySystem({}));
-    Then.Fact('the summary shows the total').holdsIn(showingTotal, () => undefined);
+    Then.Fact('the summary shows the total').holdsIn(holdingTotal, () => undefined);
 
     await expect(play('the summary shows the total')).rejects.toThrow(/was observed, and nothing was verified\. Call \.should on what was observed\.$/);
   });
@@ -379,7 +384,7 @@ describe('what the screen shows: .holdsIn on a snapshot', () => {
   it('reads the projection the element shows now, and hands it to the callback', async () => {
     const { Then, play } = then(deltasBySystem({}));
     const seen: unknown[] = [];
-    Then.Fact('the summary shows the total').holdsIn(showingTotal, (rows: Rows) => {
+    Then.Fact('the summary shows the total').holdsIn(holdingTotal, (rows: Rows) => {
       seen.push(rows);
       rows.should.haveCount(1);
     });
@@ -399,7 +404,7 @@ describe('what the screen shows: .holdsIn on a snapshot', () => {
 
   it('fails .not.shown on a snapshot that still shows the element', async () => {
     const { Then, play } = then(deltasBySystem({}));
-    Then.Fact('the summary is not shown').not.shown(showingTotal);
+    Then.Fact('the summary is not shown').not.shown(showingTotal, immediately());
 
     await expect(play('the summary is not shown')).rejects.toThrow();
   });
@@ -481,38 +486,38 @@ const PLACE_ORDER = 'orders:placeOrder';
 /** A command of an external API, recording what it was asked to have received. */
 function placeOrder() {
   return {
-    operation: {
+    operation: builtByLibrary({
       name: PLACE_ORDER,
       description: 'Place an order',
       semanticFamily: 'call' as const,
       form: 'journal' as const,
       mark: () => 0,
       since: () => [],
-      callOf: (request: RecordedRequest) => ({ path: {}, query: {}, body: request.body, request }),
-    },
+      callOf: (request: RecordedRequest) => ({ params: {}, query: {}, body: request.body, request }),
+    }),
   };
 }
 
 /** A mail of a mailbox: technically a request, declared as a message. */
 function reportMail() {
   return {
-    operation: {
+    operation: builtByLibrary({
       name: 'mail:outbox:report',
       description: 'Send a report mail',
       semanticFamily: 'message' as const,
       form: 'journal' as const,
       mark: () => 0,
       since: () => [],
-      callOf: (request: RecordedRequest) => ({ path: {}, query: {}, body: request.body, request }),
-    },
+      callOf: (request: RecordedRequest) => ({ params: {}, query: {}, body: request.body, request }),
+    }),
   };
 }
 
-const findProduct = { name: 'catalog:findProduct', semanticFamily: 'call' as const, form: 'journal' as const, mark: () => 0, since: () => [] };
-const ordersTopic = { name: 'bus:orders.topic', semanticFamily: 'message' as const, form: 'journal' as const, mark: () => 0, since: () => [] };
-const createdOrders = { name: 'db:orders.created', semanticFamily: 'stored' as const, form: 'state' as const, mark: () => 0, since: () => [] };
-const toasts = { name: 'dom:layout::toasts', semanticFamily: 'shown' as const, form: 'journal' as const, mark: () => 0, since: () => [] };
-const summary = {
+const findProduct = builtByLibrary({ name: 'catalog:findProduct', semanticFamily: 'call' as const, form: 'journal' as const, mark: () => 0, since: () => [] });
+const ordersTopic = builtByLibrary({ name: 'bus:orders.topic', semanticFamily: 'message' as const, form: 'journal' as const, mark: () => 0, since: () => [] });
+const createdOrders = builtByLibrary({ name: 'db:orders.created', semanticFamily: 'stored' as const, form: 'state' as const, mark: () => 0, since: () => [] });
+const toasts = builtByLibrary({ name: 'dom:layout::toasts', semanticFamily: 'shown' as const, form: 'journal' as const, mark: () => 0, since: () => [] });
+const summary = builtByLibrary({
   name: 'dom:checkout::summary',
   semanticFamily: 'state' as const,
   form: 'state' as const,
@@ -520,7 +525,7 @@ const summary = {
   screen: { projection: {} },
   mark: () => null,
   since: () => [],
-};
+});
 
 describe('a call an external API received: .requested', () => {
   it('hands a callback the calls the operation received, then the named object', async () => {
@@ -533,7 +538,7 @@ describe('a call an external API received: .requested', () => {
     });
 
     await play('orders received a gift-wrapped "mug"');
-    expect(seen).toEqual([[[{ path: {}, query: {}, body: { sku: 'mug', giftWrap: true }, request }], { sku: 'mug' }]]);
+    expect(seen).toEqual([[[{ params: {}, query: {}, body: { sku: 'mug', giftWrap: true }, request }], { sku: 'mug' }]]);
   });
 
   // The interaction may be the behaviour itself: a cache that spares the call, a search sent as typed.
@@ -620,7 +625,7 @@ describe('no call: .notRequested', () => {
 
   // `together('the outside world', inventory, mailbox)`: one verb would say one family; the fact is one check per family.
   it('refuses a composite whose parts are of different families, asking one check per family', () => {
-    const outside = { name: 'the outside world', form: 'journal' as const, mark: () => 0, since: () => [], leaves: [placeOrder().operation, reportMail().operation] };
+    const outside = builtByLibrary({ name: 'the outside world', form: 'journal' as const, mark: () => 0, since: () => [], leaves: [placeOrder().operation, reportMail().operation] });
     const { Then } = then(deltasBySystem({}));
     expect(() => Then.Fact('nothing leaves the shop').not.requested(outside, immediately())).toThrow(/one check per family/);
   });
@@ -713,11 +718,11 @@ describe('what appeared during the When: .appears / .not.appears', () => {
 
 /** A declared table: the place, whose facets say what changed in it. */
 function ordersTable(withKey = true) {
-  const facet = (genre: string) => ({ name: `db:orders.${genre}`, semanticFamily: 'stored' as const, form: 'state' as const, mark: () => 0, since: () => [] });
+  const facet = (genre: string) => builtByLibrary({ name: `db:orders.${genre}`, semanticFamily: 'stored' as const, form: 'state' as const, mark: () => 0, since: () => [] });
   const facets = withKey
     ? { created: facet('created'), updated: facet('updated'), removed: facet('removed') }
     : { created: facet('created'), removed: facet('removed') };
-  return { name: 'db:orders', semanticFamily: 'stored' as const, form: 'state' as const, mark: () => 0, since: () => [], leaves: Object.values(facets), ...facets };
+  return builtByLibrary({ name: 'db:orders', semanticFamily: 'stored' as const, form: 'state' as const, mark: () => 0, since: () => [], leaves: Object.values(facets), ...facets });
 }
 
 // `changedIn(orders.updated)` read "changed in updated": the verb says what changed, the table is the place.
@@ -834,28 +839,28 @@ describe('a verb that does not fit the family of its target', () => {
 
 });
 
-describe('a whole table, checked without a callback', () => {
-  const orders = { name: 'db:orders.orders', form: 'state' as const, semanticFamily: 'stored' as const, mark: () => 0, since: () => ({ byLeaf: {} }) };
+describe('a whole system of messages, sent without a callback', () => {
+  const orders = builtByLibrary({ name: 'db:orders.orders', form: 'state' as const, semanticFamily: 'message' as const, mark: () => 0, since: () => ({ byLeaf: {} }) });
   const untouched = { byLeaf: { 'db:orders.orders.created': [], 'db:orders.orders.updated': [], 'db:orders.orders.removed': [] } };
 
   it('fails when none of its rows changed, naming the table', async () => {
     const { Then, play } = then(deltasBySystem({ 'db:orders.orders': [untouched] }));
-    Then.Fact('the orders changed').changedIn(orders);
+    Then.Fact('the orders changed').sent(orders);
 
-    await expect(play('the orders changed')).rejects.toThrow('Nothing changed in "db:orders.orders" during this When.');
+    await expect(play('the orders changed')).rejects.toThrow('Nothing was sent to "db:orders.orders" during this When.');
   });
 
   it('fails as well for a state a project measures itself, whose delta holds its rows without parts', async () => {
     const { Then, play } = then(deltasBySystem({ 'db:orders.orders': [{ created: [], updated: [], removed: [] }, { created: [], updated: [], removed: [{ id: 'o-1' }] }] }));
-    Then.Fact('the orders changed').changedIn(orders);
+    Then.Fact('the orders changed').sent(orders);
 
-    await expect(play('the orders changed')).rejects.toThrow('Nothing changed in "db:orders.orders" during this When.');
+    await expect(play('the orders changed')).rejects.toThrow('Nothing was sent to "db:orders.orders" during this When.');
     await expect(play('the orders changed')).resolves.toBeUndefined();
   });
 
   it('passes once one of its rows changed', async () => {
     const { Then, play } = then(deltasBySystem({ 'db:orders.orders': [{ byLeaf: { ...untouched.byLeaf, 'db:orders.orders.created': [{ id: 'o-1' }] } }] }));
-    Then.Fact('the orders changed').changedIn(orders);
+    Then.Fact('the orders changed').sent(orders);
 
     await expect(play('the orders changed')).resolves.toBeUndefined();
   });
@@ -876,13 +881,16 @@ describe('a system read by a .holdsIn, then verified on what was read', () => {
 
   function shop(lines: Line[] = [{ sku: 'desk-lamp', quantity: 1 }]) {
     let reads = 0;
-    return {
+    return builtByLibrary({
       name: 'db:orders',
+      form: 'state' as const,
+      mark: () => 0,
+      since: () => [],
       linesOf: (_orderId: string): Promise<Line[]> => Promise.resolve(lines.slice(0, ++reads >= 3 ? lines.length : 0)),
       allLines: (): Line[] => lines,
       status: (_orderId: string): string => 'REFUNDED',
       reads: () => reads,
-    };
+    });
   }
 
   it('hands the check what the reading returned, each part of it bearing should', async () => {
@@ -971,7 +979,7 @@ describe('a system read by a .holdsIn, then verified on what was read', () => {
 
   it('refuses a reading on what the library reads itself', () => {
     const { Then } = then(deltasBySystem({}));
-    expect(() => Then.Fact('the summary shows the total').holdsIn(section, (rows: unknown) => rows, () => undefined)).toThrow(
+    expect(() => Then.Fact('the summary shows the total').holdsIn({ ...section, screen: {} }, (rows: unknown) => rows, () => undefined)).toThrow(
       "Then.Fact('the summary shows the total').holdsIn(dom:checkout::summary, …): the library reads \"dom:checkout::summary\" itself, so its check takes one callback, which receives what was read.",
     );
   });
@@ -1050,16 +1058,13 @@ describe('the entries a phrase tells the observation it read', () => {
     expect(effects.noted).toEqual([{ system: 'db:orders.updated', delivered, read: 'all' }]);
   });
 
-  // A verb with no callback says that something changed, never what: its content stays to verify.
-  it('are none for a verb on stored data with no callback', async () => {
-    const delivered = [{ id: 'o-1' }];
-    const effects = deltasBySystem({ 'db:orders.created': [delivered] });
+  it('refuses a callback on stored data that reads nothing', async () => {
+    const effects = deltasBySystem({ 'db:orders.created': [[{ id: 'o-1' }]] });
     const { Then, play } = then(effects);
-    Then.Fact('an order is recorded').createdIn(ordersTable());
+    Then.Fact('an order is recorded').createdIn(ordersTable(), () => undefined);
 
-    await play('an order is recorded');
-
-    expect(effects.noted).toEqual([{ system: 'db:orders.created', delivered, read: [] }]);
+    await expect(play('an order is recorded')).rejects.toThrow('db:orders.created was observed, and nothing was verified. Call .should on what was observed.');
+    await expect(play('an order is recorded')).rejects.not.toThrow(/remove the callback/);
   });
 
   it('are none for a message sent, with no callback', async () => {

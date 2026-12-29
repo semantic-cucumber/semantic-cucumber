@@ -1,6 +1,6 @@
+import { CONFIGURATION_FILE } from '../../../configuration/project/schema/configuration-file';
 import fs from 'node:fs';
 import path from 'node:path';
-import { RUN_CONFIG_FILE } from '../../../model/sequence/sequence-diagnosis-reader';
 import { parseConfiguration, withEntryAppended } from './configuration-text';
 
 /**
@@ -9,7 +9,7 @@ import { parseConfiguration, withEntryAppended } from './configuration-text';
  * unparseable file is refused rather than rewritten, a guess would lose the user's text. Answers the file written.
  */
 export function declareSequenceTrace(projectPath: string, trace: string): string {
-  const file = path.join(projectPath, RUN_CONFIG_FILE);
+  const file = path.join(projectPath, CONFIGURATION_FILE);
   const entry = `"sequenceTrace": ${JSON.stringify(trace)}`;
   if (!fs.existsSync(file)) {
     fs.writeFileSync(file, `{\n  ${entry}\n}\n`);

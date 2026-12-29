@@ -5,24 +5,38 @@ import type { SequenceMessage } from '../../sequence/sequence-view';
 
 export interface ScenarioResponse {
   readonly expected: readonly string[];
-  readonly received: string;
+  /** Absent when no response was recorded for the act the scenario checks. */
+  readonly received?: string;
   readonly unexpected: boolean;
   /** The message of the sequence whose answer is the code received: the one arrow the sequence shows as failed. */
   readonly message?: number;
   readonly answer?: Omit<ReadExchange, 'status'>;
 }
 
-/** The scenario checks the answer of its last act: the acts before it set the scene. */
-export function scenarioResponseOf(
-  expected: readonly string[],
-  answered: readonly AnsweredAct[] | undefined,
-  requests?: readonly CapturedExchange[],
-): ScenarioResponse | undefined {
-  const last = answered?.at(-1);
-  if (last === undefined || expected.length === 0) return undefined;
-  const received = String(last.status);
-  const answer = answerOf(last, requests);
+export interface JudgedRun {
+  readonly answeredActs?: readonly AnsweredAct[];
+  readonly requests?: readonly CapturedExchange[];
+  readonly status?: string;
+}
+
+/** The scenario checks the answer of the last act of its When: the other acts set the scene or clean up after it. */
+export function scenarioResponseOf(expected: readonly string[], run: JudgedRun): ScenarioResponse | undefined {
+  if (expected.length === 0) return undefined;
+  const passed = run.status === undefined || run.status === 'passed';
+  const judged = judgedActOf(run.answeredActs ?? [], passed);
+  if (judged?.status === undefined) return passed ? undefined : { expected, unexpected: false };
+  const received = String(judged.status);
+  const answer = answerOf(judged, run.requests);
   return { expected, received, unexpected: !expected.includes(received), ...(answer === undefined ? {} : { answer }) };
+}
+
+// A run that stopped may have stopped before its act: the code a setup step got is not the answer judged. In a run that
+// passed, an act of the When that gives no code back wraps the one that got it.
+function judgedActOf(acts: readonly AnsweredAct[], passed: boolean): AnsweredAct | undefined {
+  const ofTheWhen = acts.filter((act) => act.phase === 'when');
+  const last = (ofTheWhen.length > 0 ? ofTheWhen : acts).at(-1);
+  if (passed) return [...ofTheWhen].reverse().find((act) => act.status !== undefined) ?? last;
+  return last?.phase === 'given' ? undefined : last;
 }
 
 function answerOf(act: AnsweredAct, requests: readonly CapturedExchange[] | undefined): ScenarioResponse['answer'] {

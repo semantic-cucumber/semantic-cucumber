@@ -53,11 +53,11 @@ export function branchRunGlimpsesOf(runs: RunRepository, executionAddress: strin
   return { shownStack: stacks.some(({ stack }) => stack === shown) ? shown : stacks[0]!.stack, stacks };
 }
 
-function branchRunGlimpseOf({ track, current, ranOnOtherStacks, run, source }: BranchRun, stack: string, executionAddress: string): BranchRunGlimpse {
+function branchRunGlimpseOf({ track, current, ranOnOtherStacks, run, measuredBy }: BranchRun, stack: string, executionAddress: string): BranchRunGlimpse {
   if (run === undefined) return { track, current, ranOnOtherStacks };
   const read = readGlance(run)?.run;
   const tally = read === undefined ? {} : { tally: { passed: read.passed, failingTheRun: read.failingTheRun, failingByStatus: read.failingByStatus, total: read.total } };
-  // A local run is never told apart by its machine: macOS names the same machine after the network it joins.
-  const byTheCi = source?.kind === 'ci' ? { byTheCi: source.name } : {};
+  // A local run is never told apart by its machine, whose identity names nothing to a reader.
+  const byTheCi = measuredBy?.kind === 'ci' ? { byTheCi: measuredBy.id } : {};
   return { track, current, run: { at: run.at, href: branchRunAddressOf(executionAddress, track, stack), ...tally, ...byTheCi } };
 }

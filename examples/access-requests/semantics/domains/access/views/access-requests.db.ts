@@ -27,4 +27,4 @@ class AccessRequests extends Systems.SqlDatabase.with({
   }
 }
 
-export const accessRequests = new AccessRequests();
+export const accessRequests = AccessRequests.create();

@@ -1,32 +1,41 @@
 import type { DeepPartial } from '../deep-merge';
 import { JournalObservable } from '../../core/journal';
 import { noteAwaitedWrite, noteOutageStub, noteStubbedCommand, noteStubbedQuery } from '../stubbed-queries';
-import { unreadableBodyReason, type ExternalApiDriver, type RecordedRequest } from '../external-api.driver';
+import type { ExternalApiDriver, RecordedRequest } from '../external-api.driver';
 import { changedDuringAct } from '../../core/window';
-import type { ReceivedCall } from '../received-call';
+import type { CALL_COMPARED, ComparedAsCall, ReceivedCall } from '../received-call';
 import type { ObservableForm } from '../../core/system';
-import type { StubsResolver, ParamsOf, QueryNamesOf, ResponseOf, OperationMatch, OperationDefinition, CommandDeclaration, QueryDeclaration, OutboundFamily } from './operation-types';
-import { isOutage, bodyStub, BodyMatcher, outageChoice, statusGiven, type StubChoice, type StubTarget } from './stubs';
-import { checkedParams, CommandParamsStubber, formerParamsForm, ParamsStubber } from './params-stubber';
+import type { StubsResolver, ParamsOf, QueryNamesOf, ResponseOf, OperationMatch, OperationDefinition, CommandDeclaration, QueryDeclaration, OutboundFamily, AnswerBody } from './operation-types';
+import { isOutage, bodyStub, BodyMatcher, outageChoice, statusGiven, successStatusGiven, type StubChoice, type StubTarget } from './stubs';
+import { checkedParams, CommandParamsStubber, FOLLOWED_WRITE, formerParamsForm, ParamsStubber } from './params-stubber';
 import type { ServedFileOptions } from '../served-file';
-import { AfterWriteStubber } from './after-write';
-import { withoutSecrets } from '../../core/sensitive-values';
-import { recordedAll, parametersOfRequest, callOfRequest, onRouteOf, type ApiRoute, bodyMatchesDefinition } from './recorded-calls';
+import { AfterWriteStubber, WRITE_STUBS } from './after-write';
+import { parametersOfRequest, callOfRequest, type ApiRoute, recognisedCallsOf, nearMissesNoteOf, bodyMatchesDefinition } from './recorded-calls';
 
 export function routeOf(value: unknown): ApiRoute | undefined {
-  return value instanceof Operation || value instanceof Query ? value.route : undefined;
+  return value instanceof Command || value instanceof Query ? value.route : undefined;
+}
+
+export function bodyMatcherOf(operation: Command | Query): ((request: RecordedRequest) => boolean) | undefined {
+  return operation.distinguishedByBody ? (request) => operation.carriesItsBody(request) : undefined;
 }
 
 /**
  * Its call is no effect of the scenario, never a leaf of the composite: `none()` on the system ignores it. Yet
- * it is observable, mirroring an Operation: it measures what is read (the response), to capture a use case's input.
+ * it is observable, mirroring a Command: it measures what is read (the response), to capture a use case's input.
  */
-export class Query<Params extends string = string, QueryNames extends string = never, Response = unknown> extends JournalObservable<RecordedRequest> {
+export class Query<Params extends string = string, QueryNames extends string = never, Response = unknown>
+  extends JournalObservable<RecordedRequest>
+  implements ComparedAsCall<ReceivedCall<Exclude<Params, QueryNames>, QueryNames>>
+{
+  declare readonly [CALL_COMPARED]: ReceivedCall<Exclude<Params, QueryNames>, QueryNames>;
+
   readonly name: string;
 
-  /** The parent system's `backend:name`, without the operation: joins an observation to its declaration by identity. */
+  /** @internal The parent system's `backend:name`, without the operation: joins an observation to its declaration by identity. */
   readonly systemKey: string;
 
+  /** @internal */
   readonly kind = 'ResponseReceived';
 
   /** A read is still a call the external API received: whether to check it is the scenario's business. */
@@ -58,76 +67,82 @@ export class Query<Params extends string = string, QueryNames extends string = n
     return new Query<P, Q, R>(name, systemKey, declared.definition, resolveStubs);
   }
 
+  /** @internal */
   get description(): string {
     return this.definition.description;
   }
 
+  /** @internal */
   get route(): ApiRoute {
     return { method: this.definition.match.method, path: this.definition.match.path };
   }
 
-  /** Its calls are told from another operation's on the same route by the body its `match` names. */
+  /** @internal Its calls are told from another operation's on the same route by the body its `match` names. */
   get distinguishedByBody(): boolean {
     return this.definition.match.body !== undefined;
   }
 
-  /** Whether a call on its route carries the body its `match` names: what tells it from another operation's there. */
+  /** @internal Whether a call on its route carries the body its `match` names: what tells it from another operation's there. */
   carriesItsBody(request: RecordedRequest): boolean {
     return bodyMatchesDefinition(this.definition, request);
   }
 
   /**
    * The body may be a function of `prev`, the body already placed for this resource (`undefined` the first time):
-   * `succeeds(prev => ({ ...prev, … }))` accumulates across `Given`s; `prev` is forgotten each scenario.
+   * `succeedsWith(200, prev => ({ ...prev, … }))` accumulates across `Given`s; `prev` is forgotten each scenario.
    */
   // The builder's overload first: without a declared base, `Response` is `unknown`, which would swallow the function
   // and leave `prev` implicitly `any`.
-  succeeds(build: (prev: Response) => Response): Promise<void>;
-  succeeds(body?: Response): Promise<void>;
-  succeeds(...given: unknown[]): Promise<void> {
-    if (given.length > 1) throw formerParamsForm(this.name, 'succeeds');
-    return this.everyRequest().succeeds(given[0] as Response);
+  succeedsWith(status: number, build: (prev: Response) => Response): Promise<void>;
+  succeedsWith<Status extends number>(status: Status, body?: AnswerBody<Status, Response>): Promise<void>;
+  succeedsWith(...given: unknown[]): Promise<void> {
+    if (given.length > 2) throw formerParamsForm(this.name, 'succeedsWith');
+    return this.everyRequest().succeedsWith(successStatusGiven(this.name, 'succeedsWith', given[0]), given[1] as never);
   }
 
   /** A file in place of a body: its path from the root of the project, its type told by its extension. */
-  succeedsWithFile(path: string, options?: ServedFileOptions): Promise<void>;
+  succeedsWithFile(status: number, path: string, options?: ServedFileOptions): Promise<void>;
   succeedsWithFile(...given: unknown[]): Promise<void> {
-    if (typeof given[0] !== 'string') throw formerParamsForm(this.name, 'succeedsWithFile');
-    return this.everyRequest().succeedsWithFile(given[0], given[1] as ServedFileOptions | undefined);
+    const status = successStatusGiven(this.name, 'succeedsWithFile', given[0]);
+    if (typeof given[1] !== 'string') throw formerParamsForm(this.name, 'succeedsWithFile');
+    return this.everyRequest().succeedsWithFile(status, given[1], given[2] as ServedFileOptions | undefined);
   }
 
-  /** Builds on the response already placed for the resource, or else the base: `merges({ roles: ['pro'] })`. */
-  merges(partial: DeepPartial<Response>): Promise<void>;
+  /** Builds on the response already placed for the resource, or else the base: `merges(200, { roles: ['pro'] })`. */
+  merges(status: number, partial: DeepPartial<Response>): Promise<void>;
   merges(...given: unknown[]): Promise<void> {
-    if (given.length > 1) throw formerParamsForm(this.name, 'merges');
-    return this.everyRequest().merges(given[0] as DeepPartial<Response>);
+    if (given.length > 2) throw formerParamsForm(this.name, 'merges');
+    return this.everyRequest().merges(successStatusGiven(this.name, 'merges', given[0]), given[1] as DeepPartial<Response>);
   }
 
+  /** Answers this error status, with an optional body. */
   failsWith(status: number, body?: unknown): Promise<void>;
   failsWith(...given: unknown[]): Promise<void> {
     return this.everyRequest().failsWith(statusGiven(this.name, given[0]), given[1]);
   }
 
+  /** Answers 404, the resource does not exist. */
   unknownResource(): Promise<void>;
   unknownResource(...given: unknown[]): Promise<void> {
     if (given.length > 0) throw formerParamsForm(this.name, 'unknownResource');
     return this.everyRequest().unknownResource();
   }
 
+  /** Answers 503, the service is unavailable. */
   unavailable(): Promise<void>;
   unavailable(...given: unknown[]): Promise<void> {
     if (given.length > 0) throw formerParamsForm(this.name, 'unavailable');
     return this.everyRequest().unavailable();
   }
 
-  /** `whenParams({ orderId }).succeeds(…)`: only the requests that carry these params, path or query, get this answer. */
+  /** `whenParams({ orderId }).succeedsWith(…)`: only the requests that carry these params, path or query, get this answer. */
   whenParams(params: Partial<Record<Params, string>>): ParamsStubber<Params, Response> {
     return new ParamsStubber<Params, Response>(this.stubTarget, checkedParams(this.name, params), (status, choice) => this.noteStub(status, choice));
   }
 
-  /** `whenBody.equals({ … }).succeeds(…)`. */
+  /** `whenBody.equals({ … }).succeedsWith(…)`. */
   get whenBody(): BodyMatcher<Response> {
-    return new BodyMatcher<Response>((body, response) => bodyStub(this.name, this.definition, this.stubs, body, response), this.definition, (status, choice) => this.noteStub(status, choice), this.name);
+    return BodyMatcher.of<Response>((body, response) => bodyStub(this.name, this.definition, this.stubs, body, response), this.definition, (status, choice) => this.noteStub(status, choice), this.name);
   }
 
   private everyRequest(): ParamsStubber<Params, Response> {
@@ -143,24 +158,26 @@ export class Query<Params extends string = string, QueryNames extends string = n
     return noteStubbedQuery(this);
   }
 
+  /** @internal */
   get expectedBody(): OperationMatch['body'] {
     return this.definition.match.body;
   }
 
   /**
-   * `after(api.removePhotos).succeeds((album, removal) => …)`: the answer once the API accepted that write;
+   * `after(api.removePhotos).succeedsWith(200, (album, removal) => …)`: the answer once the API accepted that write;
    * `after(api.removePhotos.whenParams({ id }))`, once it accepted it for those params.
    */
-  after<W extends string, WQ extends string, WR>(write: Operation<W, WQ, WR> | CommandParamsStubber<W, WR, WQ>): AfterWriteStubber<Params, Response>;
+  after<W extends string, WQ extends string, WR>(write: Command<W, WQ, WR> | CommandParamsStubber<W, WR, WQ>): AfterWriteStubber<Params, Response>;
   after(...given: unknown[]): AfterWriteStubber<Params, Response> {
     if (given.length > 1) throw new Error(`${this.name}.after(write, where) is gone: write .after(write.whenParams(where)).`);
-    const [write, where] = given[0] instanceof CommandParamsStubber ? [given[0].command, given[0].params] : [given[0], undefined];
-    if (!(write instanceof Operation)) throw readAsTrigger((write as { name?: string }).name);
+    const [write, where] = given[0] instanceof CommandParamsStubber ? [given[0][FOLLOWED_WRITE], given[0].params] : [given[0], undefined];
+    if (!(write instanceof Command)) throw readAsTrigger((write as { name?: string }).name);
     noteAwaitedWrite(this.name, write);
-    return new AfterWriteStubber<Params, Response>(
+    return AfterWriteStubber.of<Params, Response>(
       { name: this.name, definition: this.definition, stubs: () => this.stubs, note: (status) => this.noteStub(status) },
       {
         name: write.name,
+        stubs: () => write[WRITE_STUBS],
         match: { ...write.route, ...(write.expectedBody === undefined ? {} : { body: write.expectedBody }) },
         ...(where === undefined ? {} : { where }),
       },
@@ -168,36 +185,72 @@ export class Query<Params extends string = string, QueryNames extends string = n
   }
 
   all(): Promise<readonly RecordedRequest[]> {
-    return recordedAll(this.name, this.definition, this.stubs);
+    return recognisedCallsOf(this.definition, this.stubs);
   }
 
   /**
-   * Read by route, not by mock name: a query mocked dynamically (`succeeds`, `whenBody`) is placed under a derived name
-   * `recorded(name)` cannot find. The route identifies the query whatever mock served it.
+   * Read by route, not by mock name: a query mocked dynamically (`succeedsWith`, `whenBody`) is placed under a derived name
+   * `recorded(name)` cannot find. The route and the body its `match` names identify the query whatever mock served it.
    */
   protected entries(): Promise<readonly RecordedRequest[]> {
-    return onRouteOf(this.definition, this.stubs);
+    return recognisedCallsOf(this.definition, this.stubs);
   }
 
+  /** @internal */
+  nearMissesNote(): Promise<string | undefined> {
+    return nearMissesNoteOf(this.definition, this.stubs);
+  }
+
+  /** @internal */
   parametersOf(request: RecordedRequest): Record<string, string> {
     return parametersOfRequest(this.definition, request);
   }
 
-  /** A query is checked as a command is: its route and query parameters apart, and its decoded body. */
+  /** @internal A query is checked as a command is: its route and query parameters apart, and its decoded body. */
   callOf(request: RecordedRequest): ReceivedCall<Exclude<Params, QueryNames>, QueryNames> {
     return callOfRequest(this.definition, request) as ReceivedCall<Exclude<Params, QueryNames>, QueryNames>;
   }
 }
+
+/** How a system declares its operations: a command writes, a query reads. */
+export const Operation = {
+  /**
+   * A call that writes at the external API. Its calls count when the whole system is checked, as in `.not.requested(payments, …)`.
+   *
+   * ```ts
+   * refund: Operation.command({ description: 'Refund', match: { method: 'POST', path: '/refunds/:orderId' } }),
+   * ```
+   */
+  command<const D extends OperationDefinition>(definition: D): CommandDeclaration<ParamsOf<D>, QueryNamesOf<D>, ResponseOf<D>> {
+    return { kind: 'command', definition } as CommandDeclaration<ParamsOf<D>, QueryNamesOf<D>, ResponseOf<D>>;
+  },
+
+  /**
+   * A call that only reads. You can check it on its own, but it is no effect when the whole system is checked.
+   *
+   * ```ts
+   * stock: Operation.query({ description: 'Stock', match: { method: 'GET', path: '/stock/:sku' } }),
+   * ```
+   */
+  query<const D extends OperationDefinition>(definition: D): QueryDeclaration<ParamsOf<D>, QueryNamesOf<D>, ResponseOf<D>> {
+    return { kind: 'query', definition } as QueryDeclaration<ParamsOf<D>, QueryNamesOf<D>, ResponseOf<D>>;
+  },
+};
 
 /**
  * Carries the identity of the interaction, never the external API's answer: the scenario decides whether it accepts,
  * refuses or fails. Named in the active present (`reserveStock`, not `stockReserved`): it is what the application asks;
  * the past tense belongs to the Gherkin sentence that checks it.
  */
-export class Operation<Params extends string = string, QueryNames extends string = never, Response = unknown> extends JournalObservable<RecordedRequest> {
+export class Command<Params extends string = string, QueryNames extends string = never, Response = unknown>
+  extends JournalObservable<RecordedRequest>
+  implements ComparedAsCall<ReceivedCall<Exclude<Params, QueryNames>, QueryNames>>
+{
+  declare readonly [CALL_COMPARED]: ReceivedCall<Exclude<Params, QueryNames>, QueryNames>;
+
   readonly form: ObservableForm = 'journal';
 
-  /** For the cross-cutting views: this leaves the system. */
+  /** @internal For the cross-cutting views: this leaves the system. */
   readonly kind = 'RequestSent';
 
   /** A call, unless the system declaring it says otherwise: a mailbox sends messages. */
@@ -205,7 +258,7 @@ export class Operation<Params extends string = string, QueryNames extends string
 
   private constructor(
     readonly name: string,
-    /** See `Query.systemKey`. */
+    /** @internal See `Query.systemKey`. */
     readonly systemKey: string,
     private readonly definition: OperationDefinition,
     private readonly resolveStubs: StubsResolver,
@@ -218,12 +271,9 @@ export class Operation<Params extends string = string, QueryNames extends string
     return this.resolveStubs();
   }
 
-  static command<const D extends OperationDefinition>(definition: D): CommandDeclaration<ParamsOf<D>, QueryNamesOf<D>, ResponseOf<D>> {
-    return { kind: 'command', definition } as CommandDeclaration<ParamsOf<D>, QueryNamesOf<D>, ResponseOf<D>>;
-  }
-
-  static query<const D extends OperationDefinition>(definition: D): QueryDeclaration<ParamsOf<D>, QueryNamesOf<D>, ResponseOf<D>> {
-    return { kind: 'query', definition } as QueryDeclaration<ParamsOf<D>, QueryNamesOf<D>, ResponseOf<D>>;
+  /** @internal */
+  get [WRITE_STUBS](): ExternalApiDriver {
+    return this.stubs;
   }
 
   /** @internal — through `createOperations`. */
@@ -232,81 +282,87 @@ export class Operation<Params extends string = string, QueryNames extends string
     systemKey: string,
     declared: CommandDeclaration<P, Q, R>,
     resolveStubs: StubsResolver,
-  ): Operation<P, Q, R> {
-    return new Operation<P, Q, R>(name, systemKey, declared.definition, resolveStubs);
+  ): Command<P, Q, R> {
+    return new Command<P, Q, R>(name, systemKey, declared.definition, resolveStubs);
   }
 
+  /** @internal */
   get description(): string {
     return this.definition.description;
   }
 
+  /** @internal */
   get route(): ApiRoute {
     return { method: this.definition.match.method, path: this.definition.match.path };
   }
 
-  /** Its calls are told from another operation's on the same route by the body its `match` names. */
+  /** @internal Its calls are told from another operation's on the same route by the body its `match` names. */
   get distinguishedByBody(): boolean {
     return this.definition.match.body !== undefined;
   }
 
-  /** Whether a call on its route carries the body its `match` names: what tells it from another operation's there. */
+  /** @internal Whether a call on its route carries the body its `match` names: what tells it from another operation's there. */
   carriesItsBody(request: RecordedRequest): boolean {
     return bodyMatchesDefinition(this.definition, request);
   }
 
   /**
-   * Placed with a high priority, covering the baseline mock for the scenario. `whenParams(…).succeeds(body)` answers
+   * Placed with a high priority, covering the baseline mock for the scenario. `whenParams(…).succeedsWith(status, body)` answers
    * for that resource only: without it, nothing would return Alice for `order-a` and Bob for `order-b`; two calls on
-   * the same values update the first. The body may be a function of `prev`, as on `Query.succeeds`.
+   * the same values update the first. The body may be a function of `prev`, as on `Query.succeedsWith`.
    */
   // The builder's overload first: without a declared base, `Response` is `unknown`, which would swallow the function
   // and leave `prev` implicitly `any`.
-  succeeds(build: (prev: Response) => Response): Promise<void>;
-  succeeds(body?: Response): Promise<void>;
-  succeeds(...given: unknown[]): Promise<void> {
-    if (given.length > 1) throw formerParamsForm(this.name, 'succeeds');
-    return this.everyRequest().succeeds(given[0] as Response);
+  succeedsWith(status: number, build: (prev: Response) => Response): Promise<void>;
+  succeedsWith<Status extends number>(status: Status, body?: AnswerBody<Status, Response>): Promise<void>;
+  succeedsWith(...given: unknown[]): Promise<void> {
+    if (given.length > 2) throw formerParamsForm(this.name, 'succeedsWith');
+    return this.everyRequest().succeedsWith(successStatusGiven(this.name, 'succeedsWith', given[0]), given[1] as never);
   }
 
   /** A file in place of a body: its path from the root of the project, its type told by its extension. */
-  succeedsWithFile(path: string, options?: ServedFileOptions): Promise<void>;
+  succeedsWithFile(status: number, path: string, options?: ServedFileOptions): Promise<void>;
   succeedsWithFile(...given: unknown[]): Promise<void> {
-    if (typeof given[0] !== 'string') throw formerParamsForm(this.name, 'succeedsWithFile');
-    return this.everyRequest().succeedsWithFile(given[0], given[1] as ServedFileOptions | undefined);
+    const status = successStatusGiven(this.name, 'succeedsWithFile', given[0]);
+    if (typeof given[1] !== 'string') throw formerParamsForm(this.name, 'succeedsWithFile');
+    return this.everyRequest().succeedsWithFile(status, given[1], given[2] as ServedFileOptions | undefined);
   }
 
-  /** Builds on the response already placed for the resource, or else the base: `merges({ roles: ['pro'] })`. */
-  merges(partial: DeepPartial<Response>): Promise<void>;
+  /** Builds on the response already placed for the resource, or else the base: `merges(200, { roles: ['pro'] })`. */
+  merges(status: number, partial: DeepPartial<Response>): Promise<void>;
   merges(...given: unknown[]): Promise<void> {
-    if (given.length > 1) throw formerParamsForm(this.name, 'merges');
-    return this.everyRequest().merges(given[0] as DeepPartial<Response>);
+    if (given.length > 2) throw formerParamsForm(this.name, 'merges');
+    return this.everyRequest().merges(successStatusGiven(this.name, 'merges', given[0]), given[1] as DeepPartial<Response>);
   }
 
+  /** Answers this error status, with an optional body. */
   failsWith(status: number, body?: unknown): Promise<void>;
   failsWith(...given: unknown[]): Promise<void> {
     return this.everyRequest().failsWith(statusGiven(this.name, given[0]), given[1]);
   }
 
+  /** Answers 404, the resource does not exist. */
   unknownResource(): Promise<void>;
   unknownResource(...given: unknown[]): Promise<void> {
     if (given.length > 0) throw formerParamsForm(this.name, 'unknownResource');
     return this.everyRequest().unknownResource();
   }
 
+  /** Answers 503, the service is unavailable. */
   unavailable(): Promise<void>;
   unavailable(...given: unknown[]): Promise<void> {
     if (given.length > 0) throw formerParamsForm(this.name, 'unavailable');
     return this.everyRequest().unavailable();
   }
 
-  /** `whenParams({ orderId }).succeeds(…)`: only the requests that carry these params, path or query, get this answer. */
+  /** `whenParams({ orderId }).succeedsWith(…)`: only the requests that carry these params, path or query, get this answer. */
   whenParams(params: Partial<Record<Params, string>>): CommandParamsStubber<Params, Response, QueryNames> {
     return new CommandParamsStubber<Params, Response, QueryNames>(this.stubTarget, checkedParams(this.name, params), (status, choice) => this.noteStub(status, choice), this);
   }
 
-  /** `whenBody.equals({ … }).succeeds(…)`. */
+  /** `whenBody.equals({ … }).succeedsWith(…)`. */
   get whenBody(): BodyMatcher<Response> {
-    return new BodyMatcher<Response>((body, response) => bodyStub(this.name, this.definition, this.stubs, body, response), this.definition, (status, choice) => this.noteStub(status, choice), this.name);
+    return BodyMatcher.of<Response>((body, response) => bodyStub(this.name, this.definition, this.stubs, body, response), this.definition, (status, choice) => this.noteStub(status, choice), this.name);
   }
 
   private everyRequest(): ParamsStubber<Params, Response> {
@@ -322,6 +378,7 @@ export class Operation<Params extends string = string, QueryNames extends string
     return noteStubbedCommand(this);
   }
 
+  /** @internal */
   get expectedBody(): OperationMatch['body'] {
     return this.definition.match.body;
   }
@@ -333,40 +390,24 @@ export class Operation<Params extends string = string, QueryNames extends string
 
   /** Outside any window. */
   all(): Promise<readonly RecordedRequest[]> {
-    return recordedAll(this.name, this.definition, this.stubs);
+    return recognisedCallsOf(this.definition, this.stubs);
   }
 
-  /**
-   * The calls that reached the route without the body its `match` names, said when a check found none of its own:
-   * "no call" while the application did call the route, with another template, would cost an hour of debugging.
-   */
-  async nearMissesNote(): Promise<string | undefined> {
-    if (this.definition.match.body === undefined) return undefined;
-    const onRoute = await onRouteOf(this.definition, this.stubs);
-    const nearMisses = onRoute.filter((request) => !bodyMatchesDefinition(this.definition, request));
-    if (nearMisses.length === 0) return undefined;
-    const unreadable = nearMisses.flatMap((request) => unreadableBodyReason(request) ?? []);
-    return [
-      `${nearMisses.length} call(s) reached the route without matching the expected body:`,
-      ...nearMisses.map((request) => `  ${request.method} ${request.url}`),
-      `  expected: ${JSON.stringify(withoutSecrets(this.definition.match.body.contains))}`,
-      `  received: ${nearMisses.map((request) => withoutSecrets(request.bodyText)).join(' · ') || '(empty)'}`,
-      ...unreadable.map((reason) => `  unreadable: ${reason}`),
-    ].join('\n');
+  /** @internal */
+  nearMissesNote(): Promise<string | undefined> {
+    return nearMissesNoteOf(this.definition, this.stubs);
   }
 
-  protected async entries(): Promise<readonly RecordedRequest[]> {
-    return (await onRouteOf(this.definition, this.stubs)).filter((request) =>
-      bodyMatchesDefinition(this.definition, request),
-    );
+  protected entries(): Promise<readonly RecordedRequest[]> {
+    return recognisedCallsOf(this.definition, this.stubs);
   }
 
-  /** The path wins over the query: two identical names are a declaration error, not a chance to guess. */
+  /** @internal The path wins over the query: two identical names are a declaration error, not a chance to guess. */
   parametersOf(request: RecordedRequest): Record<string, string> {
     return parametersOfRequest(this.definition, request);
   }
 
-  /** What a check of this operation compares: its route and query parameters apart, and its decoded body. */
+  /** @internal What a check of this operation compares: its route and query parameters apart, and its decoded body. */
   callOf(request: RecordedRequest): ReceivedCall<Exclude<Params, QueryNames>, QueryNames> {
     return callOfRequest(this.definition, request) as ReceivedCall<Exclude<Params, QueryNames>, QueryNames>;
   }
@@ -376,7 +417,7 @@ function readAsTrigger(name: string | undefined): Error {
   return new Error(`${name ?? 'This operation'} is a read: only a write the API accepts brings another answer in. Name a command in after().`);
 }
 
-/** An external API's operation: its mock server comes with the infra's `withApi`. */
+/** An external API's operation: its mock server comes with the infra's `withExternalApis`. */
 export function isApiOperation(value: unknown): boolean {
-  return value instanceof Operation || value instanceof Query;
+  return value instanceof Command || value instanceof Query;
 }

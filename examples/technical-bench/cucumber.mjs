@@ -15,3 +15,10 @@ export const cut = { ...suite, tags: '@cut' };
 export const failingWay = { ...suite, tags: '@failing-way' };
 
 export const refusedChannel = { ...suite, tags: '@refused-channel' };
+
+// The scenario of a pushed alert on a push client the project wrote, given to `withPush`: played by test/expect-own-driver.ts.
+export const ownDriver = {
+  ...suite,
+  import: ['test/integration/semantics/actors/**/*.ts', 'test/integration/semantics/domains/push/**/*.ts', 'test/own-driver/**/*.ts', 'test/integration/steps/{actor,http,push}.steps.ts'],
+  tags: '@own-driver',
+};

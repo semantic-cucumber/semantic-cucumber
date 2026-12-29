@@ -1,4 +1,4 @@
-import type { SerializedLocator as Locator } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { By } from './locators';
 
 /**
@@ -56,8 +56,8 @@ export function cssString(text: string): string {
 }
 
 /** Where the actor clicks a label that shows, inside the element that holds the control when one does, a radio's group. */
-export function labelLocator(label: Extract<ClickReach, { label: unknown }>['label'], within?: Locator): Locator {
-  const scoped = (locator: Locator): Locator => (within === undefined ? locator : { ...locator, within });
+export function labelLocator(label: Extract<ClickReach, { label: unknown }>['label'], within?: Adapters.SerializedLocator): Adapters.SerializedLocator {
+  const scoped = (locator: Adapters.SerializedLocator): Adapters.SerializedLocator => (within === undefined ? locator : { ...locator, within });
   if ('for' in label) return scoped(By.css(`label[for=${cssString(label.for)}]`));
   if ('id' in label) return scoped(By.css(`label[id=${cssString(label.id)}]`));
   if ('holds' in label) return scoped(By.css(`label:has([id=${cssString(label.holds)}])`));

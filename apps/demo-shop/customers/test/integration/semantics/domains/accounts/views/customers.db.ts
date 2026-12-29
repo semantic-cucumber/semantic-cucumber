@@ -75,4 +75,4 @@ class CustomersDb extends Systems.SqlDatabase.with({
   }
 }
 
-export const customersDb = new CustomersDb();
+export const customersDb = CustomersDb.create();

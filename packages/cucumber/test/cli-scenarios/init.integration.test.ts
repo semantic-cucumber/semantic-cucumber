@@ -35,7 +35,7 @@ describe('init in a project without a suite, outside a terminal', () => {
 
     const outcome = await semanticCucumber(project, 'init');
 
-    expect(outcome.exitCode).not.toBe(0);
+    expect(outcome.exitCode).toBe(2);
     expect(everythingPrinted(outcome)).toContain('generate');
     expect(project.contents()).toEqual(before);
   });
@@ -47,12 +47,16 @@ describe('init hooks into a Cucumber suite that already runs', () => {
 
   beforeAll(async () => {
     project = ScratchProject.create('init-existing', cucumberSuite());
-    outcome = await semanticCucumber(project, 'init');
+    outcome = await semanticCucumber(project, 'init', '--name', 'Shop');
   }, SCENARIO_TIMEOUT_MS);
   afterAll(() => project.remove());
 
   it('succeeds without asking anything', () => {
     expect(outcome.exitCode).toBe(0);
+  });
+
+  it('writes which project this is, under the name given and an id of its own', () => {
+    expect(JSON.parse(project.read('semantic-cucumber.json')).project).toEqual({ id: expect.stringMatching(/^[a-z][a-z0-9]{11}$/), name: 'Shop' });
   });
 
   it("writes init.ts, reading the application's address from the suite's own variable", () => {
@@ -93,11 +97,23 @@ describe('init hooks into a Cucumber suite that already runs', () => {
     expect(checked.exitCode).toBe(0);
   }, SCENARIO_TIMEOUT_MS);
 
+  it('refuses without a name, says how to give it, and writes nothing', async () => {
+    const untouched = ScratchProject.create('init-unnamed', cucumberSuite());
+    const before = untouched.contents();
+
+    const unnamed = await semanticCucumber(untouched, 'init');
+
+    expect(unnamed.exitCode).toBe(2);
+    expect(everythingPrinted(unnamed)).toContain('--name');
+    expect(untouched.contents()).toEqual(before);
+    untouched.remove();
+  }, SCENARIO_TIMEOUT_MS);
+
   it('writes nothing with --dry-run', async () => {
     const untouched = ScratchProject.create('init-dry-run', cucumberSuite());
     const before = untouched.contents();
 
-    const dryRun = await semanticCucumber(untouched, 'init', '--dry-run');
+    const dryRun = await semanticCucumber(untouched, 'init', '--name', 'Shop', '--dry-run');
 
     expect(dryRun.exitCode).toBe(0);
     expect(untouched.contents()).toEqual(before);
@@ -111,7 +127,7 @@ describe('init hooks into a suite that runs Cucumber through node and its script
 
   beforeAll(async () => {
     project = ScratchProject.create('init-through-node', cucumberSuite(CUCUMBER_THROUGH_NODE));
-    outcome = await semanticCucumber(project, 'init');
+    outcome = await semanticCucumber(project, 'init', '--name', 'Shop');
   }, SCENARIO_TIMEOUT_MS);
   afterAll(() => project.remove());
 

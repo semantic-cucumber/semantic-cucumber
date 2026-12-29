@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { eventCardsOf, eventSheetOf, offersEventsView, type EventReading, type NamedScenarioReading, type UseCaseOfEventReading } from '../../../../../../../../src/report/pages/run-report/back/explorer/screens/events/event-view';
+import { eventCardsOf, eventSheetOf, eventSheetScreenOf, offersEventsView, type EventReading, type NamedScenarioReading, type UseCaseOfEventReading } from '../../../../../../../../src/report/pages/run-report/back/explorer/screens/events/event-view';
 
 const event = (over: Partial<EventReading> & Pick<EventReading, 'id'>): EventReading => ({
   topic: 'setup',
@@ -127,5 +127,21 @@ describe('an event of a model from before the use cases of events', () => {
   it('opens its sheet with no use case and no case', () => {
     const sheet = eventSheetOf(older, useCases, []);
     expect({ coveredCases: sheet.coveredCases, expectedCases: sheet.expectedCases, useCases: sheet.useCases }).toEqual({ coveredCases: 0, expectedCases: 0, useCases: [] });
+  });
+});
+
+describe('an event that goes out on a named bus', () => {
+  const audited = event({ id: 'AuditRequested', topic: 'audits', bus: 'audit' });
+
+  it('says its bus with its topic, on its card and on its sheet', () => {
+    const [card] = eventCardsOf([audited], [], '').groups[0]!.events;
+    const sheet = eventSheetScreenOf(audited, [], [], () => '');
+
+    expect(card).toMatchObject({ topic: 'audits', bus: 'audit' });
+    expect(sheet.meta).toEqual({ key: 'events.busTopic', params: { bus: 'audit', topic: 'audits' } });
+  });
+
+  it('is found by the name of its bus', () => {
+    expect(eventCardsOf([...events, audited], [], 'audit').found).toBe(1);
   });
 });

@@ -1,3 +1,7 @@
+import type { ReportOptions } from '../../../configuration/project/schema/report-options';
+import { asSuiteCode } from '../../../support/failures/suite-code-failed';
+import { EXIT_CODE, type ExitCode } from '../exit-code';
+import { RefusedInput } from '../../../support/failures/refused-input';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -9,18 +13,19 @@ import { findStepFiles } from '../../../analysis/sources/feature-corpus';
 import { readDeclarations } from '../../../analysis/declarations/step-declarations';
 import type { MessageKey, Translate } from '../../../i18n';
 import type { RunFilter } from '../../../configuration/project/run-stacks';
-import { filterScenariosByTags, type HistoryStack, type SuitePlayed } from '../../../configuration/project/run-filter';
+import { filterScenariosByTags } from '../../../configuration/project/run-filter';
 import { migrationProgress, stackMoveFails } from '../../../model/judgements/project/migration/migration';
-import { ReportsLayout } from '../../../configuration/project/reports-layout';
+import { ReportsLayout, modelFileName } from '../../../configuration/project/reports-layout';
 import { loadRunConfig } from '../../../configuration/project/run-config';
 import { checkPointerOf } from '../../../report/generation/check-pointer';
-import { planWayVariants, scenariosInPlan, scenariosOf, WAY_PLANS, writeWayVariants, type WayDefinition, type WayPlan } from '../../../configuration/project/way-variants';
-import { readRunFile, readTestRunHookFailed } from '../../../model/facts/run/run-file';
-import { modelFileName, readReportModelFile } from '../../../model/facts/run/frozen-model';
+import { planWayVariants, scenariosInPlan, scenariosOf, writeWayVariants, type WayDefinition, type WayPlan } from '../../../configuration/project/way-variants';
+import { readRunFile, readRunHeldSystems, readTestRunHookFailed } from '../../../model/facts/run/run-file';
+import { readReportModelFile } from '../../../model/facts/run/frozen-model';
 import { buildReportModel } from '../../../model/judgements/project/model';
 import { stackMoveSection } from './stacks/stack-move';
 import { shownPath } from '../../../configuration/project/shown-path';
-import { projectName } from '../../../workspace/registry/project-name';
+import { projectFolderOf, projectName } from '../../../workspace/registry/project-name';
+import { namesOf } from '../../../workspace/registry/identity/project-identity';
 import { projectApplication } from '../../../workspace/registry/applications/project-application';
 import { SEMANTICS_GLOB } from '../../../configuration/project/semantics-glob';
 import { phraseOf } from '../../../runtime/steps/phrase-step';
@@ -38,7 +43,7 @@ interface IntegrationConfig {
   readonly require?: string[];
   readonly import?: string[];
   readonly format: (string | [string, string])[];
-  readonly formatOptions: Record<string, unknown>;
+  readonly formatOptions: ReportOptions;
 }
 
 /** What a run knows of the project before handing it to Cucumber. */
@@ -46,31 +51,11 @@ export interface RunFacts {
   readonly base: string;
   readonly reports: ReportsLayout;
   readonly hasDrivers: boolean;
-  /** A run the report's page started: the formatter streams each scenario to the page's console. */
-  readonly liveScenarios?: boolean;
   readonly sequenceTrace?: string;
   /** The project has its own Cucumber configuration: it says what to load, the run only adds its formatter. */
   readonly ownConfiguration?: boolean;
   /** Without a project configuration, how steps load: ts-node's require hook, or as ES modules. */
   readonly loading?: 'require' | 'import';
-  /** Whoever launched the run narrowed it to part of the suite: the formatter does not register it as the project's run. */
-  readonly partial?: boolean;
-  /** What the run plays of the suite, which `run` knows by its arguments and its stack: the formatter writes it on each scenario. */
-  readonly suitePlayed?: SuitePlayed;
-  /** What `run` alone knows of its end, handed to the formatter that ends every run. */
-  readonly end?: RunEndFacts;
-}
-
-export interface RunEndFacts {
-  /** A partial run writing where the suite's model lives: that model is kept, no other is written. */
-  readonly keepsSuiteModel: boolean;
-  /** The run writes where the suite's model lives: an interrupted run keeps that model too. */
-  readonly suiteModelHere?: boolean;
-  /** The stack the run's point joins; none for a partial run. */
-  readonly history: HistoryStack | undefined;
-  readonly played: PlayedSources;
-  readonly routes?: string;
-  readonly routesExclude?: string;
 }
 
 /**
@@ -80,17 +65,6 @@ export interface RunEndFacts {
  * system), `semantics/`, `steps/`. The report is written to `reports/semantic-report.html` and served; the
  * trace is kept for `report --from-run`. Pure: the caller settles what is on disk.
  */
-function endOptionsOf(end: RunEndFacts): Record<string, unknown> {
-  return {
-    ...(end.keepsSuiteModel ? { model: false } : {}),
-    ...(end.suiteModelHere ? { suiteModelHere: true } : {}),
-    history: end.history === undefined ? false : { stack: end.history.label, ...(end.history.tags !== undefined ? { tags: end.history.tags } : {}) },
-    ...end.played,
-    ...(end.routes !== undefined ? { routes: end.routes } : {}),
-    ...(end.routesExclude !== undefined ? { routesExclude: end.routesExclude } : {}),
-  };
-}
-
 export function integrationConfig(facts: RunFacts): IntegrationConfig {
   const { base, reports } = facts;
   const at = (relative: string): string => path.join(base, relative);
@@ -104,15 +78,10 @@ export function integrationConfig(facts: RunFacts): IntegrationConfig {
     formatOptions: {
       root: base,
       run: reports.runFile,
-      ...(facts.end !== undefined ? endOptionsOf(facts.end) : {}),
       // Always written, never served by the formatter: `run` hands the report to the one server.
       out: reports.page,
       serve: false,
-      announce: false,
-      ...(facts.liveScenarios === true ? { liveScenarios: true } : {}),
       ...(facts.sequenceTrace ? { trace: facts.sequenceTrace } : {}),
-      ...(facts.partial === true ? { partial: true } : {}),
-      ...(facts.suitePlayed !== undefined ? { suitePlayed: facts.suitePlayed } : {}),
     },
   };
   if (facts.ownConfiguration) return report;
@@ -161,8 +130,9 @@ export function playedSourcesOf(base: string): PlayedSources {
 }
 
 /** The suite as `run` analyses it: once per run, read by its model, its page and its summary. */
-export function suiteAnalysis(base: string): CheckResult {
-  return check({ root: base, ...playedSourcesOf(base) });
+export function suiteAnalysis(base: string, runFile: string): CheckResult {
+  const heldSystems = fs.existsSync(runFile) ? readRunHeldSystems(runFile) : undefined;
+  return check({ root: base, ...playedSourcesOf(base), heldSystems });
 }
 
 export function announceRunEnd(end: RunEndSummary, options: RunOptions, console: Console, translate: Translate<MessageKey>): void {
@@ -181,7 +151,7 @@ export function announceRunEnd(end: RunEndSummary, options: RunOptions, console:
   const modelFile = path.resolve(reports.folder, modelFileName(projectName(base)));
   // The model of the whole suite is what the report and the reference check read: part of it must not replace it.
   const model = keepsSuiteModel || !fs.existsSync(modelFile)
-    ? buildReportModel(analysis, { http, runs, project: projectName(base) })
+    ? buildReportModel(analysis, { http, runs, ...namesOf({ path: projectFolderOf(base), name: projectName(base) }) })
     : readReportModelFile(modelFile);
   const pointer = checkPointerOf(runFile, ReportsLayout.ofSuite(process.cwd(), loadRunConfig(process.cwd()).reports).runFile, process.cwd());
   const application = projectApplication(process.cwd());
@@ -194,10 +164,10 @@ type CucumberApi = typeof import('@cucumber/cucumber/api');
 
 export type RunConfiguration = Awaited<ReturnType<CucumberApi['loadConfiguration']>>['runConfiguration'];
 
-export function migrationOutcome(runFile: string, console: Console, translate: Translate<MessageKey>): number {
+export function migrationOutcome(runFile: string, console: Console, translate: Translate<MessageKey>): ExitCode {
   const progress = migrationProgress(readRunFile(runFile));
   if (progress !== undefined) console.out(`\n${stackMoveSection(progress, translate).join('\n')}`);
-  return stackMoveFails(progress, readTestRunHookFailed(runFile)) ? 1 : 0;
+  return stackMoveFails(progress, readTestRunHookFailed(runFile)) ? EXIT_CODE.projectAtFault : 0;
 }
 
 /** The run narrowed to the scenarios its stacks and `--tags` play, the filter left for the report to name. */
@@ -214,6 +184,20 @@ export async function withScenarioFilter(
   return { runConfiguration: { ...runConfiguration, sources: filtered.sources }, filter: { tags: filter, declared: filtered.declared } };
 }
 
+interface LoadedDefinition {
+  readonly pattern: string | RegExp;
+  matchesStepName(text: string): boolean;
+}
+
+function refusalExpectationOf(
+  declarations: readonly { readonly pattern: unknown; readonly expectsRefusal?: true }[],
+  stepDefinitions: readonly LoadedDefinition[],
+): (scenario: { readonly steps: readonly string[] }) => boolean {
+  const refusingPhrases = new Set<unknown>(declarations.filter((declaration) => declaration.expectsRefusal === true).map((declaration) => declaration.pattern));
+  const refusingDefinitions = stepDefinitions.filter((definition) => refusingPhrases.has(phraseOf(definition.pattern)));
+  return (scenario) => scenario.steps.some((text) => refusingDefinitions.some((definition) => definition.matchesStepName(text)));
+}
+
 /**
  * The run's configuration extended with one variant per alternative way of doing, written
  * outside the project so that the analysis never reads them as scenarios of its own. The support
@@ -228,22 +212,17 @@ export async function withWayVariants(
   console: Console,
   translate: Translate<MessageKey>,
 ): Promise<{ configuration: Parameters<CucumberApi['runCucumber']>[0]; directory?: string }> {
-  if (!WAY_PLANS.includes(plan)) {
-    throw new Error(`semantic-cucumber.json: "ways" is "${String(plan)}"; expected ${WAY_PLANS.map((known) => `"${known}"`).join(' or ')}.`);
-  }
+  const declarations = findStepFiles(base).flatMap((file) => readDeclarations(file, base));
   const declared = new Map(
-    findStepFiles(base)
-      .flatMap((file) => readDeclarations(file, base))
+    declarations
       .filter((declaration) => declaration.ways !== undefined && typeof declaration.pattern === 'string')
       .map((declaration) => [declaration.pattern as string, declaration.ways ?? []]),
   );
   if (declared.size === 0) return { configuration: runConfiguration };
 
-  const support = await cucumber.loadSupport(runConfiguration);
+  const support = await asSuiteCode(() => cucumber.loadSupport(runConfiguration));
   // The public type hides the definitions the library holds; matching through them is the point.
-  const { stepDefinitions } = support as unknown as {
-    readonly stepDefinitions: readonly { readonly pattern: string | RegExp; matchesStepName(text: string): boolean }[];
-  };
+  const { stepDefinitions } = support as unknown as { readonly stepDefinitions: readonly LoadedDefinition[] };
   const definitions: WayDefinition[] = stepDefinitions.flatMap((definition) => {
     const phrase = phraseOf(definition.pattern);
     const ways = phrase === undefined ? undefined : declared.get(phrase);
@@ -256,7 +235,7 @@ export async function withWayVariants(
     uris.flatMap((uri) => scenariosOf(uri, readSource(uri))),
     planned.map((pickle) => ({ uri: pickle.uri, line: pickle.location.line })),
   );
-  const variants = planWayVariants(scenarios, definitions, plan);
+  const variants = planWayVariants(scenarios, definitions, plan, refusalExpectationOf(declarations, stepDefinitions));
   if (variants.length === 0) return { configuration: { ...runConfiguration, support } };
 
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'semantic-ways-'));
@@ -281,7 +260,7 @@ export async function prepareTypeScript(importPaths: readonly string[]): Promise
     tsxAvailable: tsx !== undefined,
     nodeStripsTypes: nodeStripsTypes(process.features as { typescript?: unknown }),
   });
-  if (preparation === 'missing-loader') throw new Error(MISSING_TYPESCRIPT_LOADER);
+  if (preparation === 'missing-loader') throw new RefusedInput(MISSING_TYPESCRIPT_LOADER);
   if (preparation !== 'register-tsx') return;
   // Both hooks, as `--import tsx` does: a `.ts` file outside a `"type": "module"` package is CommonJS.
   for (const api of ['tsx/esm/api', 'tsx/cjs/api']) {

@@ -69,6 +69,17 @@ describe('the suite played on several stacks, side by side', () => {
     expect(stackMatrix(timed)?.verdict).toEqual({ scenarios: { passed: 1, failed: 1, other: 0, total: 2 }, endedAt: 4000, failedOn: [{ stack: 'postgres + rabbit', count: 1 }] });
   });
 
+  it('names a stack among the failing only for the scenarios that failed there, not for those skipped', () => {
+    const verdict = stackMatrix([
+      run('reserve', 'mysql + kafka', 'passed'),
+      run('release', 'mysql + kafka', 'passed'),
+      run('reserve', 'postgres + rabbit', 'failed'),
+      run('release', 'postgres + rabbit', 'skipped'),
+    ])?.verdict;
+
+    expect(verdict?.failedOn).toEqual([{ stack: 'postgres + rabbit', count: 1 }]);
+  });
+
   it('counts what each stack played: a filtered stack plays only part of the suite', () => {
     expect(matrix?.played).toEqual({ 'mysql + kafka': 3, 'postgres + rabbit': 2 });
   });

@@ -1,11 +1,12 @@
 import type { CatalogText } from '../../../../support/view-text';
 import type { PartialRunBanner } from './partial-run-banner';
 import type { SourcesChangedBanner } from './sources-changed-banner';
+import type { UnobservedNotice } from '../../../../model/judgements/project/run/unobserved/unobserved-notices';
 import type { InterruptedRunBanner } from './interrupted-run-banner';
 
 /** A banner of the served report's frame: the moment of a partial run is said by the page, at the reader's time. */
 export interface FrameBanner {
-  readonly id: 'partialRunBanner' | 'interruptedRunBanner' | 'sourcesChangedBanner';
+  readonly id: 'partialRunBanner' | 'interruptedRunBanner' | 'sourcesChangedBanner' | `unobserved-${UnobservedNotice['reason']}`;
   readonly title: CatalogText;
   readonly at?: number;
   readonly note: CatalogText;
@@ -16,14 +17,19 @@ export interface FrameScreen {
   readonly banners: readonly FrameBanner[];
 }
 
-export function frameScreenOf(partialRun: PartialRunBanner | undefined, sourcesChanged: SourcesChangedBanner | undefined, interrupted?: InterruptedRunBanner): FrameScreen {
+export function frameScreenOf(partialRun: PartialRunBanner | undefined, sourcesChanged: SourcesChangedBanner | undefined, interrupted?: InterruptedRunBanner, unobserved: readonly UnobservedNotice[] = []): FrameScreen {
   return {
     banners: [
       ...(partialRun === undefined ? [] : [partialRunBannerOf(partialRun)]),
       ...(interrupted === undefined ? [] : [interruptedRunBannerOf(interrupted)]),
+      ...unobserved.map(unobservedBannerOf),
       ...(sourcesChanged === undefined ? [] : [sourcesChangedBannerOf(sourcesChanged)]),
     ],
   };
+}
+
+function unobservedBannerOf({ reason, text }: UnobservedNotice): FrameBanner {
+  return { id: `unobserved-${reason}`, title: { key: 'report.unobserved.title' }, note: text, link: null };
 }
 
 function interruptedRunBannerOf(interrupted: InterruptedRunBanner): FrameBanner {

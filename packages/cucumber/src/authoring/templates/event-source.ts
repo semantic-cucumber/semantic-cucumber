@@ -7,7 +7,7 @@ const LIBRARY = '@semantic-cucumber/cucumber';
 
 /** An event declared on the way, in the file of the service that publishes it. */
 export interface NewEvent {
-  /** Its file under `semantics/events/`. */
+  /** Its file under `semantics/messages/`. */
   readonly producer: string;
   readonly topic: string;
   /** Its name on the wire, `StockLow`, and of its payload type. */
@@ -18,7 +18,7 @@ export interface NewEvent {
 }
 
 export function eventsFileOf(producer: string, semanticsDir: string): string {
-  return path.join(semanticsDir, 'events', `${producer}.ts`);
+  return path.join(semanticsDir, 'messages', `${producer}.ts`);
 }
 
 /** The producer's file with the event at its end, started when new; its payload type declared empty, unless the file has it. */
@@ -26,8 +26,8 @@ export function withEventDeclared(before: string | undefined, event: NewEvent): 
   const style = sourceStyleOf(before ?? '');
   const payload = pascalCase(event.id);
   const declaresPayload = new RegExp(String.raw`\b(?:interface|type)\s+${payload}\b`).test(before ?? '');
-  const address = [`topic: ${quoted(event.topic, style)}`, `event: ${quoted(event.id, style)}`, ...(event.factory === undefined ? [] : [`factory: ${quoted(event.factory, style)}`])].join(', ');
-  const declaration = [...(declaresPayload ? [] : [`export interface ${payload} {}`, '']), `export const ${event.name} = Events.message<${payload}>({ ${address} });`].join('\n');
-  const source = addImport(before ?? '', 'Events', LIBRARY);
+  const address = [`topic: ${quoted(event.topic, style)}`, `name: ${quoted(event.id, style)}`, ...(event.factory === undefined ? [] : [`factory: ${quoted(event.factory, style)}`])].join(', ');
+  const declaration = [...(declaresPayload ? [] : [`export interface ${payload} {}`, '']), `export const ${event.name} = Messages.create<${payload}>({ ${address} });`].join('\n');
+  const source = addImport(before ?? '', 'Messages', LIBRARY);
   return `${source.trimEnd()}\n\n${declaration}\n`;
 }

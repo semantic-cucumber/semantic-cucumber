@@ -1,18 +1,19 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { Drivers, useDrivers } from '@semantic-cucumber/system';
+import { Drivers, useDrivers } from '@semantic-cucumber/system/internal';
 import { forgetDrivers } from '@semantic-cucumber/system/internal';
-import type { BrowserClient, DomProjection, DomApparition, ReplayCapture } from '@semantic-cucumber/system';
+
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { UI, Kind, PageRole, usePages, registerDeclaredPages, forgetDeclaredPages } from '../../../src/runtime/front/pages';
 import { CHECKBOX_SHOWN_SOURCE } from '../../../src/runtime/front/elements/checkbox';
 import { attributesOf, isPage } from '../../../src/runtime/front/page/page-attributes';
 import { declaredScopeRoots, declaredScopes, forgetDeclaredSelectors } from '../../../src/runtime/front/elements/declared-containers';
 
 function fakeClient() {
-  let emit: ((apparition: DomApparition) => void) | null = null;
-  let installed: readonly DomProjection[] = [];
+  let emit: ((apparition: Adapters.DomApparition) => void) | null = null;
+  let installed: readonly Adapters.DomProjection[] = [];
   let opened = 0;
 
-  const client: BrowserClient = {
+  const client: Adapters.BrowserClient = {
     async open(journals, onApparition) {
       opened += 1;
       installed = journals;
@@ -22,7 +23,7 @@ function fakeClient() {
     async currentUrl() {
       return '*';
     },
-    async readStorage() {
+    async readLocalStorage() {
       return {};
     },
     async snapshot(projection) {
@@ -217,8 +218,8 @@ describe('registerDeclaredPages', () => {
       noteContainers: (selectors: readonly string[]) => notes.push(`containers ${selectors.join(' ')}`),
       noteTargets: (selectors: readonly string[]) => notes.push(`targets ${selectors.join(' ')}`),
       noteScopes: (selectors: readonly string[]) => notes.push(`scopes ${selectors.join(' ')}`),
-    } as unknown as ReplayCapture;
-    const client: BrowserClient = {
+    } as unknown as Adapters.ReplayCapture;
+    const client: Adapters.BrowserClient = {
       ...spy.client,
       replay: capture,
       async open(journals, onApparition) {
@@ -290,7 +291,7 @@ describe('registerDeclaredPages', () => {
     expect(spy.opened()).toBe(1);
   });
 
-  it('opens the driver browser without a declared Browser system', async () => {
+  it('opens the driver browser as soon as pages are listed', async () => {
     const spy = fakeClient();
     const driver = Drivers.browser(spy.client);
     useDrivers({ browser: driver });
@@ -315,7 +316,7 @@ describe('registerDeclaredPages', () => {
 
     usePages([layout]);
 
-    await expect(registerDeclaredPages()).rejects.toThrowError(/a Browser system/);
+    await expect(registerDeclaredPages()).rejects.toThrowError(/a browser \(the pages observe the DOM\)/);
   });
 });
 
@@ -477,9 +478,9 @@ describe('the names a page leaves to the user', () => {
 });
 
 describe('which of the elements it finds a page element reads', () => {
-  async function projectionsRead(): Promise<Record<string, DomProjection>> {
-    const read: Record<string, DomProjection> = {};
-    const client: BrowserClient = {
+  async function projectionsRead(): Promise<Record<string, Adapters.DomProjection>> {
+    const read: Record<string, Adapters.DomProjection> = {};
+    const client: Adapters.BrowserClient = {
       ...fakeClient().client,
       async snapshot(projection) {
         read[projection.subject.split('::')[1] ?? ''] = projection;
@@ -502,7 +503,7 @@ describe('which of the elements it finds a page element reads', () => {
     return read;
   }
 
-  const tellsShown = (projection: DomProjection | undefined) => new Function(`return (${projection?.shownWhen})`)() as (element: unknown) => boolean;
+  const tellsShown = (projection: Adapters.DomProjection | undefined) => new Function(`return (${projection?.shownWhen})`)() as (element: unknown) => boolean;
 
   it('leaves to the client which buttons are on screen', async () => {
     expect((await projectionsRead())['save']?.shownWhen).toBeUndefined();

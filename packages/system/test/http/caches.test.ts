@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { forgetCaches } from '../../src/http/caches';
-import type { HttpClient } from '../../src/http/http-client';
+import type { WiremockAdminClient } from '../../src/http/wiremock-admin-client';
 import { WiremockDriver } from '../../src/http/wiremock.driver';
 
 function fakeWiremock() {
@@ -8,7 +8,7 @@ function fakeWiremock() {
   const updated: string[] = [];
   const deleted: string[] = [];
 
-  const client: HttpClient = {
+  const client: WiremockAdminClient = {
     async getJson<T>(): Promise<T> {
       return { mappings: [] } as T;
     },
@@ -27,7 +27,7 @@ function fakeWiremock() {
     async putText(): Promise<void> {},
   };
 
-  return { driver: new WiremockDriver(client), posted, updated, deleted };
+  return { driver: WiremockDriver.of(client), posted, updated, deleted };
 }
 
 const stub = {

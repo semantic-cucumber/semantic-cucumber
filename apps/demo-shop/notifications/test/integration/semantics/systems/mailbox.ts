@@ -13,33 +13,33 @@ export const MAIL_PROVIDER_STUB = 'mail-provider-send';
 
 const sendOrderConfirmedMail = Operation.command({
   description: 'Send an order-confirmed mail',
-  match: { method: 'POST', path: MAIL_API_PATH, body: { contains: [{ kind: 'order-confirmed' }] } },
+  match: { method: 'POST', path: MAIL_API_PATH, body: { matches: [{ kind: 'order-confirmed' }] } },
   stub: MAIL_PROVIDER_STUB,
 });
 
 const sendAwaitingStockMail = Operation.command({
   description: 'Send an order-awaiting-stock mail',
-  match: { method: 'POST', path: MAIL_API_PATH, body: { contains: [{ kind: 'order-awaiting-stock' }] } },
+  match: { method: 'POST', path: MAIL_API_PATH, body: { matches: [{ kind: 'order-awaiting-stock' }] } },
 });
 
 const sendOrderShippedMail = Operation.command({
   description: 'Send an order-shipped mail',
-  match: { method: 'POST', path: MAIL_API_PATH, body: { contains: [{ kind: 'order-shipped' }] } },
+  match: { method: 'POST', path: MAIL_API_PATH, body: { matches: [{ kind: 'order-shipped' }] } },
 });
 
 const sendWelcomeMail = Operation.command({
   description: 'Send a welcome mail',
-  match: { method: 'POST', path: MAIL_API_PATH, body: { contains: [{ kind: 'welcome' }] } },
+  match: { method: 'POST', path: MAIL_API_PATH, body: { matches: [{ kind: 'welcome' }] } },
 });
 
 const sendAccountDeletedMail = Operation.command({
   description: 'Send an account-deleted mail',
-  match: { method: 'POST', path: MAIL_API_PATH, body: { contains: [{ kind: 'account-deleted' }] } },
+  match: { method: 'POST', path: MAIL_API_PATH, body: { matches: [{ kind: 'account-deleted' }] } },
 });
 
 const sendBackInStockMail = Operation.command({
   description: 'Send a back-in-stock mail',
-  match: { method: 'POST', path: MAIL_API_PATH, body: { contains: [{ kind: 'back-in-stock' }] } },
+  match: { method: 'POST', path: MAIL_API_PATH, body: { matches: [{ kind: 'back-in-stock' }] } },
 });
 
 export function sentMails(calls: readonly { readonly body: unknown }[]): SentMail[] {

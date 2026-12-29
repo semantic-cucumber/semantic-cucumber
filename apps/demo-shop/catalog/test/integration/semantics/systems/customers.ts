@@ -7,7 +7,7 @@ const readTheProfile = Operation.query({
 });
 
 /** The customers service as catalog sees it: the name of whoever reviews. */
-export const customers = Systems.ExternalAPI.create({
+export const customers = Systems.ExternalApi.create({
   backend: 'customers',
   name: 'profiles',
   operations: {

@@ -210,23 +210,23 @@ describe('what is still on its way on RabbitMQ', () => {
     const { client, queue } = await subscribed();
     broker.state.ready.set(queue, 1);
 
-    await expect(client.backlog!([])).resolves.toBe('pending');
+    await expect(client.backlog([])).resolves.toBe('pending');
 
     broker.state.ready.set(queue, 0);
-    await expect(client.backlog!([])).resolves.toBe('drained');
+    await expect(client.backlog([])).resolves.toBe('drained');
   });
 
-  it('cannot tell whether the services consumed what the suite published: their queues are theirs', async () => {
+  it('leaves the services the time to consume what the suite published, their queues being theirs', async () => {
     const { client } = await subscribed();
 
-    await expect(client.backlog!(['orders.confirmed'])).resolves.toBe('unknown');
+    await expect(client.backlog(['orders.confirmed'])).resolves.toBe('consuming');
   });
 
   it('cannot tell when the broker does not answer', async () => {
     const { client } = await subscribed();
     broker.state.checkFails = true;
 
-    await expect(client.backlog!([])).resolves.toBe('unknown');
+    await expect(client.backlog([])).resolves.toBe('unknown');
   });
 });
 

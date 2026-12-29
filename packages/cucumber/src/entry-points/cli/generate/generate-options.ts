@@ -5,7 +5,7 @@ const GENERATED = combined(ROOT, { flags: ['--dry-run'], values: ['--infra', '--
 
 /** Each form reads its own options: `--family` names a system, never a page. */
 export const GENERATE_SPECIFICATIONS: Readonly<Record<'use-case' | 'actor' | 'system' | 'table' | 'page', OptionSpecification>> = {
-  'use-case': combined(GENERATED, { flags: [], values: ['--description', '--name', '--domain', '--route', '--event', '--new-event', '--page', '--access'] }),
+  'use-case': combined(GENERATED, { flags: [], values: ['--description', '--name', '--domain', '--route', '--message', '--new-message', '--page', '--access'] }),
   actor: combined(GENERATED, { flags: [], values: ['--kind'] }),
   system: combined(GENERATED, { flags: ['--with-behaviour'], values: ['--family', '--domain', '--mount-path'] }),
   table: combined(GENERATED, { flags: [], values: ['--db', '--domain', '--store'] }),

@@ -8,6 +8,8 @@ Feature: A push channel that drops is never read as a silence
   Background:
     Given Ada is a client
 
+  # Also played by `npm run ti:own-driver`, on a push client the project wrote and gave to withPush.
+  @own-driver
   Scenario: A pushed alert is read from the channel
     When Ada raises the alert "boiler offline"
     Then Ada receives 202

@@ -11,6 +11,6 @@
     "allowImportingTsExtensions": true,
     "types": ["node"]
   },
-  "include": ["service/**/*.ts", "test/**/*.ts", "browser/**/*.ts"],
-  "exclude": ["browser/test/report", "test/report"]
+  "include": ["service/**/*.ts", "test/**/*.ts"],
+  "exclude": ["test/report"]
 }

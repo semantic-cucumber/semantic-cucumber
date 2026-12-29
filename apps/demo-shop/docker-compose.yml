@@ -14,6 +14,8 @@
 # A suite starts only its service (`up … <service>`), so it needs only its engines.
 name: demo-shop
 
+# Each service runs under `init: true`: node as the first process of a container ignores SIGTERM, and every stop would
+# wait ten seconds for Docker to kill it.
 x-service-build: &service-build
   context: .
   dockerfile: Dockerfile
@@ -118,8 +120,9 @@ services:
         for topic in shop.inventory notifications-ti.inventory shop.customers notifications-ti.customers shop.catalog
         shop.orders shipping-ti.inventory shipping-ti.orders shipping-ti.shipping notifications-ti.shipping; do
         /opt/kafka/bin/kafka-topics.sh --bootstrap-server=kafka:9092 --create --if-not-exists
-        --topic=$$topic --partitions=1 --replication-factor=1 || exit 1;
-        done
+        --topic=$$topic --partitions=1 --replication-factor=1 & creations="$$creations $$!";
+        done;
+        for creation in $$creations; do wait $$creation || exit 1; done
 
   # Services publish to the `shop` topic exchange and declare it themselves; the
   # routing keys are the Kafka topic names. Guest may only log in from localhost.
@@ -156,6 +159,7 @@ services:
 
   inventory:
     build: { <<: *service-build, args: { SERVICE: inventory } }
+    init: true
     environment:
       PORT: 3002
       AUTH_SECRET: *auth-secret
@@ -171,6 +175,7 @@ services:
 
   orders:
     build: { <<: *service-build, args: { SERVICE: orders } }
+    init: true
     environment:
       PORT: 3001
       AUTH_SECRET: *auth-secret
@@ -190,6 +195,7 @@ services:
 
   customers:
     build: { <<: *service-build, args: { SERVICE: customers } }
+    init: true
     environment:
       PORT: 3004
       AUTH_SECRET: *auth-secret
@@ -205,6 +211,7 @@ services:
 
   catalog:
     build: { <<: *service-build, args: { SERVICE: catalog } }
+    init: true
     environment:
       PORT: 3005
       AUTH_SECRET: *auth-secret
@@ -223,6 +230,7 @@ services:
 
   shipping:
     build: { <<: *service-build, args: { SERVICE: shipping } }
+    init: true
     environment:
       PORT: 3006
       AUTH_SECRET: *auth-secret
@@ -245,6 +253,7 @@ services:
 
   notifications:
     build: { <<: *service-build, args: { SERVICE: notifications } }
+    init: true
     environment:
       PORT: 3003
       AUTH_SECRET: *auth-secret

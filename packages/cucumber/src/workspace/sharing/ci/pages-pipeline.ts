@@ -23,6 +23,13 @@ export function writeHubPipeline(clone: string, url: string): void {
   fs.writeFileSync(file, pipeline.pages);
 }
 
+export function holdsPagesPipeline(clone: string, url: string): boolean {
+  const pipeline = pipelineOf(url);
+  if (pipeline === undefined) return false;
+  const file = path.join(clone, pipeline.file);
+  return fs.existsSync(file) && fs.readFileSync(file, 'utf8').startsWith(WRITTEN_BY);
+}
+
 interface HostPipeline {
   readonly file: string;
   readonly pages: string;

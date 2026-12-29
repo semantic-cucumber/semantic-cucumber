@@ -1,6 +1,5 @@
 import { subscribe, unsubscribe } from 'node:diagnostics_channel';
-import { type SentToService } from '@semantic-cucumber/system';
-import { SENT_TO_SERVICE_CHANNEL } from '@semantic-cucumber/system/internal';
+import { type SentToService, SENT_TO_SERVICE_CHANNEL } from '@semantic-cucumber/system/internal';
 import { identityOf, type ScenarioIdentity } from '../../../vocabulary/scenario-identity';
 import type { ScenarioHookParameter, StepHookParameter } from '../install';
 import { phaseOf } from '../step-place';

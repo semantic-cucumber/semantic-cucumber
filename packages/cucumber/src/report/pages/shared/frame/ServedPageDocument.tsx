@@ -71,6 +71,6 @@ export function servedPageDocumentOf(page: ServedPage): string {
   const body = withRawMarkup(render(<ServedBody page={page} />), { rail: page.rail, frameBar: page.frameBar ?? '' });
   return htmlDocumentOf(
     { locale: page.locale, title: page.title, style: page.style },
-    ['<body>', body, serverPageClient(page.locale), presenceScript(translate('presence.waiting'), false), '</body>'].join('\n'),
+    ['<body>', body, serverPageClient(page.locale), presenceScript({ waiting: translate('presence.waiting'), reopen: translate('presence.reopen') }, false), '</body>'].join('\n'),
   );
 }

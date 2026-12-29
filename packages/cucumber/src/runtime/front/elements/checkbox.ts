@@ -1,5 +1,5 @@
-import { DISABLED_SOURCE } from '@semantic-cucumber/replay';
-import type { SerializedLocator as Locator } from '@semantic-cucumber/system';
+import { DISABLED_SOURCE } from '@semantic-cucumber/replay/internal';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { ACCESSIBLE_NAME_SOURCE, LABELS_OR_TEXT_SOURCE } from './accessible-name';
 import { CLICK_REACH_SOURCE, DISPLAYED_SOURCE, labelLocator, UNREACHED, type ClickReach } from './click-reach';
 
@@ -58,7 +58,7 @@ export const BOX_STATE_SOURCE =
   `return { label: read.label, checked: read.checked, enabled: read.enabled, reach: (${CLICK_REACH_SOURCE})(element) }; }`;
 
 /** A gesture that ticks or unticks a box: on the box itself, or a click elsewhere that acts on it. */
-export type BoxGesture = { readonly verb: 'check' | 'uncheck'; readonly target: Locator } | { readonly verb: 'click'; readonly target: Locator; readonly actsOn: Locator };
+export type BoxGesture = { readonly verb: 'check' | 'uncheck'; readonly target: Adapters.SerializedLocator } | { readonly verb: 'click'; readonly target: Adapters.SerializedLocator; readonly actsOn: Adapters.SerializedLocator };
 
 /**
  * How `actor.check` (`want` true) or `uncheck` brings a declared box to the state asked, or why it cannot. A disabled
@@ -67,7 +67,7 @@ export type BoxGesture = { readonly verb: 'check' | 'uncheck'; readonly target: 
  * what the box declares the user clicks (`toggleWith`), only when its state must change. Undefined when nothing is to
  * be done.
  */
-export function boxGesture(box: Locator, state: BoxState, want: boolean, declared: { readonly name?: string; readonly toggleWith?: Locator } = {}): BoxGesture | undefined {
+export function boxGesture(box: Adapters.SerializedLocator, state: BoxState, want: boolean, declared: { readonly name?: string; readonly toggleWith?: Adapters.SerializedLocator } = {}): BoxGesture | undefined {
   const gesture = want ? 'check' : 'uncheck';
   const named = boxGestureNamed(want, state, declared);
   if (!state.enabled) throw new Error(`${named}: the checkbox is disabled, so it cannot be ${want ? 'checked' : 'unchecked'}.`);

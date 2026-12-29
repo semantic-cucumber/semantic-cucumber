@@ -1,3 +1,4 @@
+import { currentStepPhase } from '../../../src/model/current-step-phase';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { forgetStubbedQueries, noteAwaitedWrite, noteOutageStub, noteStubbedQuery } from '@semantic-cucumber/system/internal';
 import { EffectRegistry } from '../../../src/runtime/fact-checks/effects';
@@ -7,8 +8,9 @@ import { KeptNow } from '@semantic-cucumber/system/internal';
 import { installObservation, type ObservationDependencies, type ScenarioHookParameter, type StepHookParameter } from '../../../src/runtime/observation/install';
 import { ScenarioObservation, type AnyObservable, type Movement } from '../../../src/runtime/observation/observation';
 import type { UndeclaredTable, UndeclaredCall, StaticCall } from '../../../src/model/facts/run/observed-run';
+import { BUILT, builtByLibrary } from '../../built-by-library';
 
-const observableNamed = (name: string, form: 'journal' | 'state' = 'journal'): AnyObservable => ({
+const observableNamed = (name: string, form: 'journal' | 'state' = 'journal'): AnyObservable => builtByLibrary({
   name,
   form,
   mark: async () => 0,
@@ -41,16 +43,16 @@ function harness() {
       effects: EffectRegistry,
       observation: ScenarioObservation,
       nextReadTurn?: () => void,
-      declaredStates?: () => readonly AnyObservable[],
+      watchedStates?: () => readonly AnyObservable[],
       isSemanticStep?: (text: string) => boolean,
       declares?: (journal: AnyObservable) => boolean,
       frontActs?: ObservationDependencies['frontActs'],
     ) =>
-      installObservation({
+      installObservation({ ...BUILT,
         ...(declares === undefined ? {} : { declares }),
         ...(frontActs === undefined ? {} : { frontActs }),
         nextReadTurn,
-        declaredStates,
+        watchedStates,
         isSemanticStep,
         effects,
         observation,
@@ -72,7 +74,7 @@ const pickle = (steps: { text: string; type: string }[]) => ({ pickle: { name: '
 /** A key of the browser as the library reads one: what it keeps now, and whether that changed since its mark. */
 function keptByTheBrowser(name: string, kept: () => string | undefined): AnyObservable {
   const fingerprint = async () => kept() ?? 'absent';
-  return {
+  return { ...BUILT,
     name,
     form: 'state',
     keptByTheBrowser: true,
@@ -82,6 +84,19 @@ function keptByTheBrowser(name: string, kept: () => string | undefined): AnyObse
     fingerprint,
   } as AnyObservable;
 }
+
+describe('the phase of the step being played', () => {
+  it('follows the steps as they begin, a setup until the first one does', async () => {
+    const run = harness();
+    run.install(new EffectRegistry(), new ScenarioObservation());
+    await run.startScenario(pickle([{ text: 'the customer orders', type: 'Action' }]));
+    const atTheStart = currentStepPhase();
+
+    await run.step('Action');
+
+    expect([atTheStart, currentStepPhase()]).toEqual(['given', 'when']);
+  });
+});
 
 describe('installObservation', () => {
   afterEach(() => forgetStubbedQueries());
@@ -118,9 +133,9 @@ describe('installObservation', () => {
   it('reports a facet of a declared table that moved while a phrase read only another facet', async () => {
     let rows = [{ warehouseId: 'W1', accountId: 'other' }];
     const before = () => rows;
-    const created: AnyObservable = { name: 'db:orders.orderHistory.created', form: 'state', mark: async () => [], since: async () => [] };
-    const updated: AnyObservable = { name: 'db:orders.orderHistory.updated', form: 'state', mark: async () => [], since: async () => [] };
-    const orderHistory = {
+    const created: AnyObservable = { ...BUILT, name: 'db:orders.orderHistory.created', form: 'state', mark: async () => [], since: async () => [] };
+    const updated: AnyObservable = { ...BUILT, name: 'db:orders.orderHistory.updated', form: 'state', mark: async () => [], since: async () => [] };
+    const orderHistory = { ...BUILT,
       name: 'db:orders.orderHistory',
       form: 'state',
       leaves: [created, updated],
@@ -167,7 +182,7 @@ describe('installObservation', () => {
     installObservation({
       effects: new EffectRegistry(),
       observation: new ScenarioObservation(),
-      declaredPresentStates: () => [cart],
+      watchedPresentStates: () => [cart],
       before: (h) => (before = h),
       beforeStep: (h) => (beforeStep = h),
       afterStep: (h) => (afterStep = h),
@@ -200,7 +215,7 @@ describe('installObservation', () => {
     installObservation({
       effects: new EffectRegistry(),
       observation: new ScenarioObservation(),
-      declaredPresentStates: () => [cart],
+      watchedPresentStates: () => [cart],
       frontActs: acts,
       before: (h) => (before = h),
       beforeStep: (h) => (beforeStep = h),
@@ -241,7 +256,7 @@ describe('installObservation', () => {
     installObservation({
       effects: new EffectRegistry(),
       observation: new ScenarioObservation(),
-      declaredPresentStates: () => [viewed],
+      watchedPresentStates: () => [viewed],
       frontActs: acts,
       before: (h) => (before = h),
       beforeStep: (h) => (beforeStep = h),
@@ -369,7 +384,7 @@ describe('installObservation', () => {
 
   it('opens a new read turn before the marks of each step', async () => {
     const order: string[] = [];
-    const table: AnyObservable = { name: 'db:t', form: 'journal', mark: async () => (order.push('mark'), 0), since: async () => [] };
+    const table: AnyObservable = { ...BUILT, name: 'db:t', form: 'journal', mark: async () => (order.push('mark'), 0), since: async () => [] };
     const effects = new EffectRegistry();
     effects.record({ pattern: 'a row is written', system: table });
     const h = harness();
@@ -670,6 +685,60 @@ describe('installObservation, buses settled before the last reading', () => {
   });
 });
 
+describe('installObservation, the page an act left loading', () => {
+  async function waitsOf(leavesAPageLoading: boolean): Promise<string[]> {
+    let moment = 'none';
+    const waited: string[] = [];
+    let before: ((p: ScenarioHookParameter) => void | Promise<void>) | undefined;
+    let beforeStep: ((p: StepHookParameter) => Promise<void>) | undefined;
+    let afterStep: ((p: StepHookParameter) => Promise<void>) | undefined;
+    let after: ((p: ScenarioHookParameter) => Promise<void>) | undefined;
+    installObservation({
+      effects: new EffectRegistry(),
+      observation: new ScenarioObservation(),
+      before: (h) => (before = h),
+      beforeStep: (h) => (beforeStep = h),
+      afterStep: (h) => (afterStep = h),
+      after: (h) => (after = h),
+      matches: (text, pattern) => text === pattern,
+      report: () => undefined,
+      frontActs: {
+        watch: () => undefined,
+        enterStep: () => undefined,
+        sort: async () => ({ holes: [], others: [] }),
+        playedInBrowser: () => true,
+        attributesEffects: () => true,
+        leavesAnOpenedPageLoading: () => leavesAPageLoading,
+      },
+      settlePage: async () => void waited.push(`page at ${moment}`),
+      settleBuses: async () => void waited.push('buses'),
+    });
+    const steps = pickle([
+      { text: 'the visitor opens the product', type: 'Action' },
+      { text: 'the gallery has no thumbnail', type: 'Outcome' },
+      { text: 'the price is shown', type: 'Outcome' },
+      { text: 'the cart is empty', type: 'Outcome' },
+    ]);
+    await before?.(steps);
+    for (const [rank, played] of steps.pickle.steps.entries()) {
+      moment = `start of ${played.type} ${rank}`;
+      await beforeStep?.({ pickleStep: { type: played.type } });
+      moment = `end of ${played.type} ${rank}`;
+      await afterStep?.({ pickleStep: { type: played.type }, result: { status: 'PASSED' } });
+    }
+    await after?.(steps);
+    return waited;
+  }
+
+  it('is waited at rest at the start of the first step after the act, and of none of the next', async () => {
+    expect(await waitsOf(true)).toEqual(['page at start of Action 0', 'page at start of Outcome 1', 'page at end of Outcome 3', 'buses']);
+  });
+
+  it('is not waited after an act that left no page loading', async () => {
+    expect(await waitsOf(false)).toEqual(['page at start of Action 0', 'page at end of Outcome 3', 'buses']);
+  });
+});
+
 describe('installObservation, one notice per scenario', () => {
   it('reports in one go the message nobody asserted and the state written without a phrase', async () => {
     const message: Movement = { system: observableNamed('bus:orders'), delta: ['OrderCancelled'] };
@@ -754,6 +823,7 @@ describe('installObservation, on why the effects of a scenario are not judged it
       sort: async (silent) => ({ holes: [], others: silent }),
       playedInBrowser: () => true,
       attributesEffects: () => false,
+      leavesAnOpenedPageLoading: () => false,
     });
 
     await played(h, [{ text: 'Alice opens the cart', type: 'Action' }]);
@@ -987,7 +1057,7 @@ describe('installObservation, the tables no view declares', () => {
         moved: () => (calls.includes('baseline') ? moved : []),
       },
       reportUndeclaredTables: (tables, scenario) => reported.push({ scenario: scenario.scenario, tables }),
-      frontActs: { watch: () => undefined, enterStep: () => undefined, sort: async (silent) => ({ holes: silent, others: [] }), playedInBrowser: () => inBrowser, attributesEffects: () => true },
+      frontActs: { watch: () => undefined, enterStep: () => undefined, sort: async (silent) => ({ holes: silent, others: [] }), playedInBrowser: () => inBrowser, attributesEffects: () => true, leavesAnOpenedPageLoading: () => false },
       undeclaredCalls: {
         baseline: async () => void calls.push('baseline calls'),
         snapshot: async () => void calls.push('snapshot calls'),
@@ -1168,7 +1238,7 @@ describe('installObservation, each step observed with run --observe', () => {
 
 describe('what the state checks of a scenario read, for the report', () => {
   it('reports at the end of the scenario what its checks read on screen, then forgets it', async () => {
-    const panel = { name: 'dom:account::addresses', form: 'state' as const, mark: async () => null, since: async () => [] };
+    const panel = builtByLibrary({ name: 'dom:account::addresses', form: 'state' as const, mark: async () => null, since: async () => [] });
     const h = harness();
     h.install(new EffectRegistry(), new ScenarioObservation());
     const scenario = pickle([{ text: 'the addresses panel is shown', type: 'Outcome' }]);

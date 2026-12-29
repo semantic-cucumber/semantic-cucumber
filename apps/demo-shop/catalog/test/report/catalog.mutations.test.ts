@@ -1,6 +1,10 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { reportMutations, type MutationHandle } from '../../../../../tools/report-mutations/report-suite';
+import { backWaysForwardShown, guidanceItemsShown } from '../../../../../tools/report-mutations/ways-forward';
+import { holesSheetShown } from '../../../../../tools/report-mutations/holes-screen';
+import { effectsOnSheet } from '../../../../../tools/report-mutations/expectations';
+import { departuresFromTheReference } from '../../../../../tools/report-mutations/reference-screens';
 
 const catalog = reportMutations('apps/demo-shop/catalog', { stack: 'kafka' });
 const facts = catalog.sweep.without.Then.Fact().mutants;
@@ -8,6 +12,12 @@ const onTheBus = (mutant: MutationHandle) => mutant.swept?.systems.some((system)
 
 beforeAll(() => catalog.play(), 20 * 60_000);
 afterAll(() => catalog.cleanUp());
+
+describe('the screens of the suite as written', () => {
+  it('are those of the reference, read as a replay', () => {
+    expect(departuresFromTheReference('demo-shop-catalog', catalog.asPlayed)).toEqual([]);
+  });
+});
 
 describe('every fact the suite checks', () => {
   for (const mutant of facts.filter((mutant) => !onTheBus(mutant))) {
@@ -39,10 +49,31 @@ describe('the holes left on purpose', () => {
   });
 });
 
+// The twelve cases are those the score of the suite as written says missing, none of them written. The one hole is the
+// price history a change of price writes, left unchecked on purpose (the holes left on purpose, above). Browsing a
+// category, putting a product on sale and withdrawing one cover their nominal case alone and owe more; creating a
+// product covers its 409 too, and changing a price its forbidden case.
+describe('the call to action of the home', () => {
+  it('asks to write the missing cases, then to check the effect left unchecked, then to test beyond the nominal case', () => {
+    expect(backWaysForwardShown(catalog.report)).toEqual([
+      { kind: 'cases', count: 12 },
+      { kind: 'holes', count: 1 },
+      { kind: 'shallow', count: 3 },
+    ]);
+    expect(holesSheetShown(catalog.report)).toEqual([{ useCase: 'Change the price of a product', effects: ['db:catalog.priceHistory'] }]);
+    expect(guidanceItemsShown(catalog.report, 'shallow').map((item) => item.label)).toEqual(['Browse a category', 'Put a product on sale', 'Withdraw a product from sale']);
+  });
+});
+
 describe('the suite as written', () => {
   it('shows who may do what', () => {
     expect(catalog.report).toHaveRight('Create a product', 'merchandiser', 'allowed'); // Mia receives 201
     expect(catalog.report).toHaveRight('Read a product', 'visitor', 'allowed'); // the visitor receives 200
+  });
+
+  // The merchandiser's scenario checks the product row it created: the sheet once listed only writes to third parties.
+  it('lists on the sheet of a use case the table its scenarios check it writes', () => {
+    expect(effectsOnSheet(catalog.report, 'Create a product')).toEqual(['db:catalog products.created']);
   });
 });
 

@@ -25,8 +25,7 @@ export function storeWith(root: string, name: string, commits: readonly string[]
   const files = path.join(store.root, 'run-files', name);
   fs.mkdirSync(files, { recursive: true });
   fs.writeFileSync(path.join(files, 'model.json'), JSON.stringify({ project: name, commit: commits.at(-1) }));
-  fs.writeFileSync(path.join(files, 'run.json'), '{}');
-  store.keepLatest(name, 'main', { model: path.join(files, 'model.json'), run: path.join(files, 'run.json') });
+  store.keepLatest(name, 'main', { model: path.join(files, 'model.json'), at: new Date(`2026-10-0${commits.length}T10:00:00.000Z`) });
   return store;
 }
 
@@ -35,6 +34,22 @@ export function cloned(repository: string, root: string): string {
   const clone = path.join(root, `clone-${Math.random().toString(36).slice(2)}`);
   execFileSync('git', ['clone', '--quiet', repository, clone], { stdio: 'pipe' });
   return clone;
+}
+
+export function pushFile(repository: string, root: string, name: string, content: string): void {
+  pushChange(repository, root, `add ${name}`, (clone) => fs.writeFileSync(path.join(clone, name), content));
+}
+
+export function pushFolder(repository: string, root: string, folder: string): void {
+  pushChange(repository, root, `add ${path.basename(folder)}`, (clone) => fs.cpSync(folder, clone, { recursive: true }));
+}
+
+function pushChange(repository: string, root: string, message: string, change: (clone: string) => void): void {
+  const clone = cloned(repository, root);
+  change(clone);
+  execFileSync('git', ['add', '--all'], { cwd: clone });
+  execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '--quiet', '-m', message], { cwd: clone });
+  execFileSync('git', ['push', '--quiet', 'origin', 'HEAD'], { cwd: clone });
 }
 
 /**
@@ -47,4 +62,10 @@ export function pushLink(repository: string, root: string, link: string, target:
   execFileSync('git', ['update-index', '--add', '--cacheinfo', `120000,${blob},${link}`], { cwd: clone });
   execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '--quiet', '-m', 'a link'], { cwd: clone });
   execFileSync('git', ['push', '--quiet', 'origin', 'HEAD'], { cwd: clone });
+}
+
+export function refusingPushes(repository: string, words: string): void {
+  const hook = path.join(repository, 'hooks', 'pre-receive');
+  fs.writeFileSync(hook, `#!/bin/sh\necho "${words}" >&2\nexit 1\n`);
+  fs.chmodSync(hook, 0o755);
 }

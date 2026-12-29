@@ -64,6 +64,29 @@
    }
   }
  },
+ "earlyEmptiness": {
+  "all": 0,
+  "exampleKind": "earlyEmptiness",
+  "explanation": {
+   "key": "incomplete.explain.earlyEmptiness"
+  },
+  "families": [],
+  "familyKinds": [],
+  "filteredKinds": [
+   "earlyEmptiness"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 0,
+    "total": 17
+   }
+  }
+ },
  "missedOutage": {
   "all": 0,
   "exampleKind": "missedOutage",

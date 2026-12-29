@@ -1,3 +1,5 @@
+import { RefusedInput, parsedJson } from '../../../support/failures/refused-input';
+
 const DEPENDENCY_SECTIONS = ['dependencies', 'devDependencies'] as const;
 
 type DependencySection = (typeof DEPENDENCY_SECTIONS)[number];
@@ -55,8 +57,8 @@ function dependenciesIn(manifest: Manifest, section: DependencySection): Depende
 }
 
 function parse(manifest: string): Manifest {
-  const parsed: unknown = JSON.parse(manifest);
-  if (!isRecord(parsed)) throw new Error('The manifest must be a JSON object.');
+  const parsed = parsedJson(manifest, 'package.json');
+  if (!isRecord(parsed)) throw new RefusedInput('package.json must hold a JSON object.');
   return parsed;
 }
 

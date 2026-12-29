@@ -1,14 +1,15 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { Drivers, useDrivers } from '@semantic-cucumber/system';
+import { Drivers, useDrivers } from '@semantic-cucumber/system/internal';
 import { forgetDrivers } from '@semantic-cucumber/system/internal';
-import type { BrowserClient, SerializedLocator } from '@semantic-cucumber/system';
-import { Actor } from '../../../src/runtime/actors/actor';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import { makingGestures } from '../actors/screen-actor';
+import { FrontHumanActor } from '../../../src/runtime/actors/front-actors';
 import type { Credentials } from '../../../src/runtime/actors/actor';
 import { UI } from '../../../src/runtime/front/pages';
 import { expectedRefusals, forgetRefusals, stoppingAtRefusal } from '../../../src/runtime/front/access-denied';
 
-class Customer extends Actor {
+class Customer extends FrontHumanActor {
   override credentials(): Credentials {
     return { headers: { authorization: 'Bearer customer' } };
   }
@@ -33,14 +34,14 @@ const inDisabledFieldset = { textContent: 'Save', disabled: false, matches: (sel
 
 /** A browser that runs each reading on the element of the page, as the real one does in the page. */
 function pageBrowser(shown: () => Element = () => document.querySelector('#target') as Element) {
-  const clicked: SerializedLocator[] = [];
+  const clicked: Adapters.SerializedLocator[] = [];
   const client = {
     async open() {},
     async navigate() {},
     async currentUrl() {
       return '/';
     },
-    async readStorage() {
+    async readLocalStorage() {
       return {};
     },
     async snapshot(projection: { subject: string; data: string }) {
@@ -50,13 +51,13 @@ function pageBrowser(shown: () => Element = () => document.querySelector('#targe
     async isVisible() {
       return true;
     },
-    async click(locator: SerializedLocator) {
+    async click(locator: Adapters.SerializedLocator) {
       clicked.push(locator);
     },
     async fill() {},
     async select() {},
     async close() {},
-  } as unknown as BrowserClient;
+  } as unknown as Adapters.BrowserClient;
   useDrivers({ browser: Drivers.browser(client) });
   return { clicked: () => clicked };
 }
@@ -84,7 +85,7 @@ describe('one rule of disablement', () => {
       expectedRefusals.declare('the customer cannot save', { form: 'disables', target });
       expectedRefusals.enter(['the customer cannot save'], playing);
 
-      await stoppingAtRefusal(() => new Customer('customer', 'customer').click(target))();
+      await stoppingAtRefusal(() => makingGestures(new Customer('customer', 'customer')).click(target))();
 
       expect([html, browser.clicked().length]).toEqual([html, disabled ? 0 : 1]);
     }
@@ -95,7 +96,7 @@ describe('one rule of disablement', () => {
     expectedRefusals.declare('the customer cannot save', { form: 'disables', target });
     expectedRefusals.enter(['the customer cannot save'], playing);
 
-    await stoppingAtRefusal(() => new Customer('customer', 'customer').click(target))();
+    await stoppingAtRefusal(() => makingGestures(new Customer('customer', 'customer')).click(target))();
 
     expect(browser.clicked()).toEqual([]);
     expect(UI.components.button(target).data(inDisabledFieldset).enabled).toBe(false);

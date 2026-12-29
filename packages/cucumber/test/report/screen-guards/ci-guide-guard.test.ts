@@ -22,15 +22,17 @@ const off = (name: string): GuideRepository => {
 };
 const github = { host: 'github.com', path: 'team/ti-results' };
 const guides: Record<string, CiGuide | undefined> = {
-  'gitlab, nothing done': { forge: 'gitlab', results, repositories: [repository('team/shop', { reportsMissing: ['orders/reports/'] })] },
+  'gitlab, nothing done': { forge: 'gitlab', pages: true, results, repositories: [repository('team/shop', { reportsMissing: ['orders/reports/'] })] },
   'gitlab, published, one outdated, one off it': {
-    forge: 'gitlab',
+    forge: 'gitlab', pages: true,
     results,
     repositories: [repository('team/shop', { publishes: true }), repository('team/catalog', { outdated: true }), off('team/lib')],
   },
-  'gitlab, none on it': { forge: 'gitlab', results, repositories: [off('team/lib')] },
+  'gitlab, no page published': { forge: 'gitlab', pages: false, results, repositories: [repository('team/shop')] },
+  'github, no page published': { forge: 'github', pages: false, results: github, repositories: [repository('team/shop', {}, { workflow: 'name: results\n' })] },
+  'gitlab, none on it': { forge: 'gitlab', pages: true, results, repositories: [off('team/lib')] },
   'github': {
-    forge: 'github',
+    forge: 'github', pages: true,
     results: github,
     repositories: [
       repository('team/shop', { reportsMissing: ['orders/reports/'] }, { workflow: 'name: results\n' }),

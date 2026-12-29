@@ -11,9 +11,12 @@ const manifest = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(im
   testedUpTo?: Record<string, string>;
 };
 
-// The clients' ranges, from the manifest the release writes: the run checks an installed client against them.
+// The clients' ranges, from the manifest the release writes: the run checks an installed client against them. The
+// library's own optional package is no client.
 const clientRanges = Object.fromEntries(
-  Object.entries(manifest.peerDependencies ?? {}).filter(([name]) => manifest.peerDependenciesMeta?.[name]?.optional === true),
+  Object.entries(manifest.peerDependencies ?? {}).filter(
+    ([name]) => !name.startsWith('@semantic-cucumber/') && manifest.peerDependenciesMeta?.[name]?.optional === true,
+  ),
 );
 
 /**
@@ -23,12 +26,14 @@ const clientRanges = Object.fromEntries(
  * them dynamically, only when the project observes one.
  */
 export default defineConfig({
-  entry: { index: 'src/index.ts', internal: 'src/internal.ts' },
-  // The two entries share their modules in common chunks, so the library's own entry reads the same state as the
+  entry: { index: 'src/index.ts', adapters: 'src/adapters.ts', internal: 'src/internal.ts' },
+  // The entries share their modules in common chunks, so the library's own entry reads the same state as the
   // project's.
   splitting: true,
   format: ['esm', 'cjs'],
-  dts: true,
+  // Every declaration file loads the main entry: without it, a project compiling with `declaration` that imports the
+  // adapters entry alone cannot name `Row` and the other shared types it infers from it (TS2742).
+  dts: { compilerOptions: { stripInternal: true }, banner: "import type {} from '@semantic-cucumber/system';" },
   clean: true,
   sourcemap: true,
   external: ['mysql2/promise', '@confluentinc/kafka-javascript'],

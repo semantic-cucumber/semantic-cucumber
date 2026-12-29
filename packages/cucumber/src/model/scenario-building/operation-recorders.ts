@@ -1,5 +1,5 @@
 import type { ActionDeclaration } from '../../analysis/declarations/actions';
-import type { StepDeclaration } from '../../analysis/declarations/step-declarations';
+import type { ResolvedDeclaration } from './resolved-declaration';
 import type { StepOccurrence } from '../../analysis/sources/feature-corpus';
 import type { phraseSlots } from '../../analysis/phrases/matcher';
 import { composeAction, type SemanticFacts, type SemanticOperation } from '../../vocabulary/steps/convention';
@@ -13,7 +13,7 @@ const SIGNED_OUT = 'no credentials';
 
 /** A semantic step as its phrase read it: the definition, the step, and the values its placeholders took. */
 export interface SemanticReading {
-  readonly declaration: StepDeclaration;
+  readonly declaration: ResolvedDeclaration;
   readonly occurrence: StepOccurrence;
   readonly slots: ReturnType<typeof phraseSlots>;
   readonly values: readonly string[];
@@ -33,7 +33,7 @@ type OperationRecorder = (model: ModelInProgress, reading: SemanticReading, name
 /** What a step of each operation adds to its scenario's model, beyond the actor and the action it plays. */
 export const OPERATION_RECORDERS: Partial<Record<SemanticOperation, OperationRecorder>> = {
   HttpStatus: recordHttpStatus,
-  EventReceived: recordEventReceived,
+  MessageReceived: recordEventReceived,
   ActorHasRoles: recordRoles,
   ActorHasAccessToScope: recordAccess,
   ResourceInScope: recordResourceScope,
@@ -55,7 +55,7 @@ export function recordPlayedAction(model: ModelInProgress, { declaration, occurr
   model.triggerRefusal ??= refusal;
 }
 
-// The status code is the captured number, so a 403 reaches the report without relying on an `{outcome}` parameter.
+// The only phrase that records a response code: elsewhere a placeholder name records none, a business `{outcome}` is data.
 function recordHttpStatus(model: ModelInProgress, { slots, values }: SemanticReading): void {
   const named = slots.findIndex((slot) => slot.name === 'status' || slot.name === 'outcome' || slot.typeName === 'int');
   const status = named !== -1 ? values[named] : values.find((value) => /^\d+$/.test(value));

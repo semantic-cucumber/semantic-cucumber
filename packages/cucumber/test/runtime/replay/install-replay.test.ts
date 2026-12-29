@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { DomKeyframe, OutcomeHighlight, ReplayAssets, ReplayCapture, SerializedLocator } from '@semantic-cucumber/system';
+
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import {
   installReplay,
   type ReplayScenarioParameter,
@@ -11,7 +12,7 @@ import { forgetDeclaredSelectors } from '../../../src/runtime/front/elements/dec
 import { UI, forgetDeclaredPages, usePages } from '../../../src/runtime/front/pages';
 import { pageScopesLog } from '../../../src/runtime/replay/page-scopes-log';
 
-const frame = (moment: DomKeyframe['moment'], url: string): DomKeyframe => ({
+const frame = (moment: Adapters.DomKeyframe['moment'], url: string): Adapters.DomKeyframe => ({
   moment,
   url,
   viewport: { width: 1280, height: 720 },
@@ -19,20 +20,20 @@ const frame = (moment: DomKeyframe['moment'], url: string): DomKeyframe => ({
   snapshot: {},
 });
 
-const ASSETS: ReplayAssets = { byUrl: { 'http://a/logo.svg': 'h' }, contents: {}, missing: [] };
+const ASSETS: Adapters.ReplayAssets = { byUrl: { 'http://a/logo.svg': 'h' }, contents: {}, missing: [] };
 
 /** A capture driven by the test: `gesture()` plays what the client does before a gesture. */
 function fakeCapture() {
-  let listener: ((keyframe: DomKeyframe) => void) | undefined;
-  let landmarkListener: ((locator: SerializedLocator, url: string) => void) | undefined;
+  let listener: ((keyframe: Adapters.DomKeyframe) => void) | undefined;
+  let landmarkListener: ((locator: Adapters.SerializedLocator, url: string) => void) | undefined;
   let subscriptions = 0;
   const noted: (readonly string[])[] = [];
   const notedTargets: (readonly string[])[] = [];
   const notedScopes: (readonly string[])[] = [];
   let outcomes = 0;
   const arrivals: [string, string | undefined][] = [];
-  const highlighted: (readonly OutcomeHighlight[] | undefined)[] = [];
-  const capture: ReplayCapture = {
+  const highlighted: (readonly Adapters.OutcomeHighlight[] | undefined)[] = [];
+  const capture: Adapters.ReplayCapture = {
     onKeyframe: (l) => {
       subscriptions += 1;
       listener = l;
@@ -54,7 +55,7 @@ function fakeCapture() {
       highlighted.push(highlights);
       return frame('outcome', `/outcome-${outcomes}`);
     },
-    beforeEventReceived: async (eventName, channel) => {
+    beforeMessageReceived: async (eventName, channel) => {
       arrivals.push([eventName, channel]);
       listener?.(frame('gesture', `/before-${eventName}`));
     },
@@ -67,7 +68,7 @@ function fakeCapture() {
     noted,
     notedTargets,
     notedScopes,
-    waitFor: (locator: SerializedLocator) => landmarkListener?.(locator, 'http://h/orders'),
+    waitFor: (locator: Adapters.SerializedLocator) => landmarkListener?.(locator, 'http://h/orders'),
     subscriptions: () => subscriptions,
     outcomes: () => outcomes,
     arrivals,
@@ -76,10 +77,10 @@ function fakeCapture() {
 }
 
 /** Cucumber's hooks, captured instead of installed. */
-type Outcome = { onScreen: boolean; highlights: readonly OutcomeHighlight[] };
+type Outcome = { onScreen: boolean; highlights: readonly Adapters.OutcomeHighlight[] };
 const ON_SCREEN: Outcome = { onScreen: true, highlights: [] };
 
-function harness(capture: ReplayCapture | undefined, outcomeOfStep: () => Outcome = () => ON_SCREEN) {
+function harness(capture: Adapters.ReplayCapture | undefined, outcomeOfStep: () => Outcome = () => ON_SCREEN) {
   let stepReadsBegun = 0;
   let before: ((p: ReplayScenarioParameter) => void) | undefined;
   let beforeStep: ((p: ReplayStepParameter) => void) | undefined;
@@ -87,9 +88,9 @@ function harness(capture: ReplayCapture | undefined, outcomeOfStep: () => Outcom
   let after: ((p: ReplayScenarioParameter) => void) | undefined;
   let afterAll: (() => Promise<void>) | undefined;
   let afterAllTimeout: number | undefined;
-  let beforeEventPublished: ((eventName: string, channel: string | undefined) => Promise<void>) | undefined;
+  let beforeMessagePublished: ((eventName: string, channel: string | undefined) => Promise<void>) | undefined;
   const replays: { feature: string; scenario: string; keyframes: readonly ReplayKeyframe[] }[] = [];
-  const assets: ReplayAssets[] = [];
+  const assets: Adapters.ReplayAssets[] = [];
 
   installReplay({
     before: (h) => (before = h),
@@ -100,7 +101,7 @@ function harness(capture: ReplayCapture | undefined, outcomeOfStep: () => Outcom
       afterAllTimeout = options.timeout;
       afterAll = h;
     },
-    beforeEventPublished: (h) => (beforeEventPublished = h),
+    beforeMessagePublished: (h) => (beforeMessagePublished = h),
     capture: () => capture,
     recordReplay: (identity, keyframes) => replays.push({ feature: identity.feature, scenario: identity.scenario, keyframes }),
     recordAssets: (recorded) => assets.push(recorded),
@@ -124,7 +125,7 @@ function harness(capture: ReplayCapture | undefined, outcomeOfStep: () => Outcom
     endScenario: () => after?.({ pickle }),
     endRun: () => afterAll?.(),
     afterAllTimeout: () => afterAllTimeout,
-    publishEvent: (eventName: string, channel?: string) => beforeEventPublished?.(eventName, channel),
+    publishMessage: (eventName: string, channel?: string) => beforeMessagePublished?.(eventName, channel),
   };
 }
 
@@ -288,7 +289,7 @@ describe('installReplay', () => {
 
     h.startScenario();
     await h.step('s0', 'Context');
-    await h.step('s1', 'Action', () => void h.publishEvent('stockLevelsUpdated', 'WebSocket'));
+    await h.step('s1', 'Action', () => void h.publishMessage('stockLevelsUpdated', 'WebSocket'));
     h.endScenario();
 
     expect(fake.arrivals).toEqual([['stockLevelsUpdated', 'WebSocket']]);

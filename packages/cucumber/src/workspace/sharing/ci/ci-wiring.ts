@@ -48,19 +48,25 @@ const WRITTEN_BY = '# Written by semantic-cucumber';
 /**
  * The jobs that publish a pipeline's results, in GitLab's last stage, which every pipeline has without
  * declaring it, so the team's `stages` stay untouched. The first receives every earlier job's artifacts and pushes,
- * red suites too; the second has the results repository rebuild its pages, which a job token's push does not.
+ * red suites too; the second, only where the pages are published, has the results repository rebuild them, which a job
+ * token's push does not. Refused, it fails alone: the results are already published.
  */
-export function resultsJob(results: HostedProject): string {
+export function resultsJob(results: HostedProject, pages: boolean): string {
   return `${WRITTEN_BY}: publishes this pipeline's results to their repository once every job ran, red ones
-# too — the job receives the earlier jobs' artifacts: keep each suite's reports/ in them —, then rebuilds its pages.
+# too${pages ? ', then rebuilds its pages' : ''}. It receives the earlier jobs' artifacts, so keep each suite's reports/ in them.
 ${RESULTS_JOB}:
   stage: .post
   when: always
   script:
     - npx semantic-cucumber history collect --into ${results.path}
-${PAGES_JOB}:
+${pages ? pagesJob(results) : ''}`;
+}
+
+function pagesJob(results: HostedProject): string {
+  return `${PAGES_JOB}:
   stage: .post
   needs: [${RESULTS_JOB}]
+  allow_failure: true
   inherit:
     default: false
   trigger:
@@ -116,10 +122,11 @@ export function pipelineJobsOf(pipeline: string): string[] {
     .filter((name) => !name.includes(': ') && !PIPELINE_KEYWORDS.has(name));
 }
 
-export function pipelineStateOf(root: string, reports: readonly string[]): PipelineState {
+export function pipelineStateOf(root: string, reports: readonly string[], pages: boolean): PipelineState {
   const pipeline = readOrEmpty(path.join(root, PIPELINE_FILE));
   const holds = holdsResultsJob(pipeline);
-  const current = holds && new RegExp(`^${PAGES_JOB}:`, 'm').test(pipeline) && pipeline.includes('history collect --into');
+  const works = holds && pipeline.includes('history collect --into');
+  const current = works && rebuildsAsChosen(pipeline, pages);
   return {
     exists: pipeline !== '',
     publishes: current,
@@ -133,18 +140,24 @@ export function pipelineStateOf(root: string, reports: readonly string[]): Pipel
  * Adds the publishing jobs at the end of the repository's pipeline, or brings the ones an earlier guide wrote up to
  * date in place — never over a job of the team's, never rewriting their lines. Answers whether the file changed.
  */
-export function addResultsJob(root: string, results: HostedProject): { readonly file: string; readonly added: boolean } {
+export function addResultsJob(root: string, results: HostedProject, pages: boolean): { readonly file: string; readonly added: boolean } {
   const file = path.join(root, PIPELINE_FILE);
   const pipeline = readOrEmpty(file);
-  const state = pipelineStateOf(root, []);
+  const state = pipelineStateOf(root, [], pages);
   if (state.publishes) return { file, added: false };
   if (state.outdated) {
-    fs.writeFileSync(file, withJobsReplaced(pipeline, resultsJob(results)));
+    fs.writeFileSync(file, withJobsReplaced(pipeline, resultsJob(results, pages)));
     return { file, added: true };
   }
   const separator = pipeline === '' ? '' : pipeline.endsWith('\n') ? '\n' : '\n\n';
-  fs.writeFileSync(file, `${pipeline}${separator}${resultsJob(results)}`);
+  fs.writeFileSync(file, `${pipeline}${separator}${resultsJob(results, pages)}`);
   return { file, added: true };
+}
+
+/** Without `allow_failure`, a pages job the results repository refuses turns the team's pipeline red. */
+function rebuildsAsChosen(pipeline: string, pages: boolean): boolean {
+  const job = new RegExp(`^${PAGES_JOB}:.*\\n(?:(?:[ \\t#].*)?\\n)*`, 'm').exec(`${pipeline}\n`)?.[0];
+  return pages ? job !== undefined && /^\s+allow_failure: true/m.test(job) : job === undefined;
 }
 
 function holdsResultsJob(pipeline: string): boolean {

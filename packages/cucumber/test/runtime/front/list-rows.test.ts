@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Drivers, useDrivers, type BrowserClient, type SerializedLocator } from '@semantic-cucumber/system';
-import { forgetDrivers } from '@semantic-cucumber/system/internal';
-import { Actor } from '../../../src/runtime/actors/actor';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import { Drivers, useDrivers, forgetDrivers } from '@semantic-cucumber/system/internal';
+import { screenActor } from '../actors/screen-actor';
 import { UI } from '../../../src/runtime/front/pages';
 
 const sharing = () =>
@@ -20,8 +20,8 @@ const sharing = () =>
   });
 
 function listShowing(rows: readonly Record<string, string>[]) {
-  const clicks: SerializedLocator[] = [];
-  const client: BrowserClient = {
+  const clicks: Adapters.SerializedLocator[] = [];
+  const client: Adapters.BrowserClient = {
     filtersByContent: true,
     async open() {},
     async navigate() {},
@@ -82,7 +82,7 @@ describe('a row of a list, chosen by what it shows', () => {
   it('acts on the row once the list shows it', async () => {
     const spy = listShowing([{ name: 'Alice', email: 'a@x.io' }, { name: 'Bob', email: 'b@x.io' }]);
 
-    await new Actor('member', 'member').click(sharing().accesses.row({ name: 'Bob' }).withdraw);
+    await screenActor('member').click(sharing().accesses.row({ name: 'Bob' }).withdraw);
 
     expect(spy.clicks()).toHaveLength(1);
   });
@@ -91,7 +91,7 @@ describe('a row of a list, chosen by what it shows', () => {
     const spy = listShowing([{ name: 'Alice', email: 'a@x.io' }]);
 
     await failureOf(
-      new Actor('member', 'member').click(sharing().accesses.row({ name: 'Bob' }).withdraw),
+      screenActor('member').click(sharing().accesses.row({ name: 'Bob' }).withdraw),
       /no row of "Who has access to the album" holds \{ name: "Bob" \} — it shows \{ name: "Alice", email: "a@x.io" \}/,
     );
     expect(spy.clicks()).toEqual([]);
@@ -102,7 +102,7 @@ describe('a row of a list, chosen by what it shows', () => {
     const spy = listShowing([{ name: 'Bob', email: 'b@x.io' }, { name: 'Bob', email: 'bob@y.io' }]);
 
     await failureOf(
-      new Actor('member', 'member').click(sharing().accesses.row({ name: 'Bob' }).withdraw),
+      screenActor('member').click(sharing().accesses.row({ name: 'Bob' }).withdraw),
       /2 rows of "Who has access to the album" hold \{ name: "Bob" \}/,
     );
     expect(spy.clicks()).toEqual([]);

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { BrowserDriver, StorageKey, immediately, key, throughout, type BrowserClient } from '@semantic-cucumber/system';
+import { Systems, immediately, storageKey, throughout } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import { Drivers } from '@semantic-cucumber/system/internal';
 import { EffectRegistry } from '../../../src/runtime/fact-checks/effects';
 import { ScenarioObservation } from '../../../src/runtime/observation/observation';
 import { withOperations } from '../../../src/runtime/steps/semantic-operations';
@@ -24,12 +26,13 @@ function Fact(phrase: string): Chain {
   return ops.Fact(phrase);
 }
 
-const browser = new BrowserDriver({} as BrowserClient);
+const browser = Drivers.browser({} as Adapters.BrowserClient);
 const readings = {
   route: browser.route(),
-  storage: browser.storage(),
+  localStorage: browser.localStorage(),
+  sessionStorage: browser.sessionStorage(),
   cookies: browser.cookies(),
-  'a key of a declared storage': new StorageKey('storage:shop', 'local', 'cart', key('cart')),
+  'a key of a declared storage': Systems.BrowserStorage.create({ name: 'storage:shop', area: 'localStorage', keys: { cart: storageKey('cart') } }).keys.cart,
 };
 
 describe('the verbs of the screen on what the browser holds', () => {
@@ -46,7 +49,7 @@ describe('the verbs of the screen on what the browser holds', () => {
   }
 
   // A key of a declared storage is compared with its mark: these read what is there now, their mark freezing nothing.
-  for (const what of ['route', 'storage', 'cookies'] as const) {
+  for (const what of ['route', 'localStorage', 'sessionStorage', 'cookies'] as const) {
     it(`names .holdsIn, not a verb of the screen, when ${what} is read as a change`, () => {
       expect(() => Fact('it changed').changedIn(readings[what])).toThrow(/Write \.holdsIn\(/);
     });

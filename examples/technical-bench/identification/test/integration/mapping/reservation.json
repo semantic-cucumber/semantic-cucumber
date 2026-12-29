@@ -1,0 +1,5 @@
+{
+  "name": "warehouse-reservation",
+  "request": { "method": "POST", "urlPath": "/warehouse/reservations" },
+  "response": { "status": 201, "headers": { "Content-Type": "application/json" }, "jsonBody": {} }
+}

@@ -9,5 +9,8 @@ export const LatePage = UI.page({
   elements: {
     stamped: UI.components.element(UI.by.testId('stamped'), { description: 'What the page says once stamped' }),
     stamp: UI.components.button('Stamp the page'),
+    receipt: UI.components.element(UI.by.testId('receipt'), { description: 'The receipt drawn with the stamp' }),
+    stampError: UI.components.element(UI.by.testId('stamp-error'), { description: 'What the page says of a stamp refused' }),
+    seen: UI.components.element(UI.by.testId('seen'), { description: 'What the page says once its slow call answered' }),
   },
 });

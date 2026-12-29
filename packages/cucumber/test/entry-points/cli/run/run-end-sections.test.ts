@@ -11,7 +11,7 @@ function readingOf(overrides: Partial<RunEndReading> = {}): RunEndReading {
   return {
     model: catalog.model,
     runs: catalog.runs,
-    analysis: catalog.facts.analysis,
+    analysis: { ...catalog.facts.analysis, parameterTypeCoincidences: [], unreadValues: [] },
     pointer: { kind: 'check' },
     modelPath: 'reports/demo-shop-catalog.model.json',
     modelShown: 'written',

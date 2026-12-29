@@ -1,3 +1,5 @@
+import { ServiceUnavailable } from '../../../support/failures/service-unavailable';
+import { EXIT_CODE, type ExitCode } from '../exit-code';
 import { spawn, spawnSync, type SpawnOptions } from 'node:child_process';
 import fs from 'node:fs';
 /**
@@ -9,10 +11,10 @@ export function runEnvCommand(command: string, logFile?: string, where: { readon
   const log = logFile === undefined ? undefined : fs.openSync(logFile, 'a');
   return new Promise<void>((resolve, reject) => {
     const child = spawn(command, { shell: true, windowsHide: true, stdio: log === undefined ? 'inherit' : ['ignore', log, log], env: where.env ?? process.env, ...(where.cwd === undefined ? {} : { cwd: where.cwd }) });
-    child.on('error', reject);
+    child.on('error', (error) => reject(new ServiceUnavailable(error.message)));
     child.on('exit', (code) => {
       if (code === 0) return resolve();
-      reject(new Error(`"${command}" failed (code ${code ?? 'unknown'}).`));
+      reject(new ServiceUnavailable(`"${command}" failed (code ${code ?? 'unknown'}).`));
     });
   }).finally(() => {
     if (log !== undefined) fs.closeSync(log);
@@ -122,26 +124,24 @@ export async function waitUntilHealthy(
   let lastStatus: number | undefined;
   for (;;) {
     try {
-      const response = await fetch(url);
+      // A server that accepts and never answers would hold the wait well past the time allowed.
+      const response = await fetch(url, { signal: AbortSignal.timeout(Math.max(1, deadline - Date.now())) });
       if (response.ok) return;
       lastStatus = response.status;
     } catch {
       // not reachable yet
     }
     if (background !== undefined && !background.running()) {
-      throw new Error(`"${background.command}" stopped before the environment responded.`);
+      throw new ServiceUnavailable(`"${background.command}" stopped before the environment responded.`);
     }
     if (Date.now() >= deadline) {
       // Something answering, but not 2xx, is not nothing: another process may hold the address.
       const answered = lastStatus === undefined ? '' : ` (last answer: ${lastStatus})`;
-      throw new Error(`Environment still unhealthy after ${timeoutSeconds}s: ${url}${answered}`);
+      throw new ServiceUnavailable(`Environment still unhealthy after ${timeoutSeconds}s: ${url}${answered}`);
     }
     await new Promise((resolve) => setTimeout(resolve, 1000));
   }
 }
-
-// The exit status of a process ended by Ctrl-C.
-const INTERRUPTED = 130;
 
 /**
  * What the server sends a run its page stops, over the run's IPC channel. On Windows, `kill('SIGINT')` terminates the
@@ -149,9 +149,11 @@ const INTERRUPTED = 130;
  */
 export const STOP_MESSAGE = 'semantic-cucumber:stop';
 
+// SIGHUP: the terminal of the run was closed.
+const INTERRUPTIONS = ['SIGINT', 'SIGTERM', 'SIGHUP'] as const;
+
 /** The process a run lives in, as far as an interruption goes: its signals, and the channel a server may ask it on. */
 export interface InterruptedProcess {
-  once(event: string, listener: () => void): unknown;
   on(event: string, listener: (message: unknown) => void): unknown;
   off(event: string, listener: (message: unknown) => void): unknown;
   readonly channel?: { unref(): unknown } | undefined;
@@ -165,39 +167,44 @@ export interface InterruptedProcess {
  */
 export function teardownOnInterrupt(
   teardown: () => Promise<void>,
-  exit: (code: number) => void = (code) => process.exit(code),
+  exit: (code: ExitCode) => void = (code) => process.exit(code),
   host: InterruptedProcess = process,
+  exitCode: () => ExitCode = () => EXIT_CODE.interrupted,
 ): () => void {
+  let tearingDown = false;
+  // The same interruption may come twice, npm relaying the signal the terminal already sent: the second one, unheard,
+  // would end the process in the middle of its teardown.
   const interrupted = (): void => {
-    void teardown().finally(() => exit(INTERRUPTED));
+    if (tearingDown) return;
+    tearingDown = true;
+    // Read now: the run goes on as its environment comes down, and may end meanwhile, well or on what no longer answers.
+    const code = exitCode();
+    void teardown().finally(() => exit(code));
   };
   const asked = (message: unknown): void => {
     if (message === STOP_MESSAGE) interrupted();
   };
-  host.once('SIGINT', interrupted);
-  host.once('SIGTERM', interrupted);
+  for (const signal of INTERRUPTIONS) host.on(signal, interrupted);
   if (host.channel !== undefined) {
     host.on('message', asked);
     // A listened channel keeps the process alive: the run must still end when its scenarios do.
     host.channel.unref();
   }
   return () => {
-    host.off('SIGINT', interrupted);
-    host.off('SIGTERM', interrupted);
+    for (const signal of INTERRUPTIONS) host.off(signal, interrupted);
     host.off('message', asked);
   };
 }
 
-/**
- * Whether anything answers at a URL, whatever its status: before `env.start`, an answer means the address is taken —
- * most often by a dev server an interrupted run left behind, which the run would otherwise test in place of the code.
- */
-export async function somethingAnswers(url: string, timeoutMs = 2_000): Promise<boolean> {
+export type HealthAddress = 'answering' | 'silent' | 'free';
+
+/** What holds a health address, whatever the status it answers: an application too busy to answer in time holds it still. */
+export async function probeHealthAddress(url: string, timeoutMs = 2_000): Promise<HealthAddress> {
   try {
     await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
-    return true;
-  } catch {
-    return false;
+    return 'answering';
+  } catch (error) {
+    return (error as Error).name === 'TimeoutError' ? 'silent' : 'free';
   }
 }
 

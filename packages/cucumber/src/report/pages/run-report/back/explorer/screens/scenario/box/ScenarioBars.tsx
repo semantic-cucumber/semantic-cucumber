@@ -62,6 +62,29 @@ function Flow({ flow }: { readonly flow: ScenarioHeadScreen['flow'] }) {
   );
 }
 
+/** Where the scenario is written, who plays it, and what the run could not see of its systems. */
+function Provenance({ head }: { readonly head: ScenarioHeadScreen }) {
+  const { translate } = usePageContext();
+  return (
+    <>
+      <div class="scn-where" {...(head.playedBy ? shownAt('playedBy.label') : {})}>
+        <code {...shownAt('where')}>{head.where}</code>
+        {head.playedBy ? (
+          <>
+            {` · ${translate(head.playedBy.label)} `}
+            <b {...shownAt('playedBy.actors')}>{head.playedBy.actors}</b>
+          </>
+        ) : null}
+      </div>
+      {head.unobserved.map((text, index) => (
+        <p class="scn-unobserved" {...shownAt(`unobserved.${index}`)}>
+          {translate(text)}
+        </p>
+      ))}
+    </>
+  );
+}
+
 /** The head of the scenario the explorer shows: its domain and core, its name, where it comes from, its status and flow. */
 export function ScenarioHeadScreen({ view }: { readonly view: ExplorerModel }) {
   const { translate } = usePageContext();
@@ -97,15 +120,7 @@ export function ScenarioHeadScreen({ view }: { readonly view: ExplorerModel }) {
             {head.lede}
           </p>
         ) : null}
-        <div class="scn-where" {...(head.playedBy ? shownAt('playedBy.label') : {})}>
-          <code {...shownAt('where')}>{head.where}</code>
-          {head.playedBy ? (
-            <>
-              {` · ${translate(head.playedBy.label)} `}
-              <b {...shownAt('playedBy.actors')}>{head.playedBy.actors}</b>
-            </>
-          ) : null}
-        </div>
+        <Provenance head={head} />
       </div>
       <div class="scn-verdict">
         <Flow flow={head.flow} />

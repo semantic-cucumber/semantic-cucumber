@@ -1,3 +1,4 @@
+import type { StepOccurrence } from '../../analysis/sources/feature-corpus';
 import type { UseCaseTagRefusal } from '../events/event-use-case';
 import type { TriggerChoice, TriggerRefusal } from '../triggers/trigger-choice';
 import type { OperationKind } from '../../analysis/phrases/operations';
@@ -10,6 +11,8 @@ export interface ModelInProgress {
   scenario: string;
   line: number;
   key: string;
+  rule?: string;
+  exampleLine?: number;
   actors: Set<string>;
   /** Name to type, as the scenario established it: « Alice » is a « customer ». */
   types: Map<string, string>;
@@ -39,12 +42,14 @@ export interface ModelInProgress {
   gherkin: GherkinStep[];
 }
 
-export function startedModel(feature: string, scenario: string, line: number, key: string): ModelInProgress {
+export function startedModel({ feature, scenario, scenarioLine, key, rule, exampleLine }: StepOccurrence): ModelInProgress {
   return {
     feature,
     scenario,
-    line,
+    line: scenarioLine,
     key,
+    ...(rule === undefined ? {} : { rule }),
+    ...(exampleLine === undefined ? {} : { exampleLine }),
     actors: new Set(),
     types: new Map(),
     actions: new Set(),
@@ -90,7 +95,6 @@ export function absorb(model: ModelInProgress, facts: SemanticFacts, action: str
 
   if (action !== undefined) model.actions.add(action);
   if (action !== undefined && designated !== undefined) model.performances.push({ designated, action });
-  if (facts.outcome !== undefined) model.outcomes.add(facts.outcome);
   if (facts.entity !== undefined) model.entities.add(facts.entity);
 }
 
@@ -115,6 +119,8 @@ export function freeze(
     scenario: model.scenario,
     line: model.line,
     key: model.key,
+    ...(model.rule === undefined ? {} : { rule: model.rule }),
+    ...(model.exampleLine === undefined ? {} : { exampleLine: model.exampleLine }),
     actors: sorted(namesByType.keys()),
     actions: sorted(model.actions),
     performances: resolvedPerformances(model),
@@ -198,6 +204,7 @@ function frozenStep(step: GherkinStep): GherkinStep {
     ...(step.performs === undefined ? {} : { performs: step.performs }),
     ...(step.expectsRefusal ? { expectsRefusal: true as const } : {}),
     ...(step.businessRefusal ? { businessRefusal: true as const } : {}),
+    ...(step.pattern === undefined ? {} : { pattern: step.pattern }),
     ...(step.ways === undefined ? {} : { ways: step.ways }),
     ...(step.legacy ? { legacy: true as const } : {}),
   };

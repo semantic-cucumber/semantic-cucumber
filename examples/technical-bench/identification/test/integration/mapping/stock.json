@@ -1,0 +1,5 @@
+{
+  "name": "warehouse-stock",
+  "request": { "method": "GET", "urlPathPattern": "/warehouse/stock/.*" },
+  "response": { "status": 200, "headers": { "Content-Type": "application/json" }, "jsonBody": { "available": 5 } }
+}

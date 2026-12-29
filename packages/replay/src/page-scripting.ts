@@ -1,4 +1,4 @@
-import type { DomProjection } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 
 /**
  * All a browser automation tool must offer for replay capture: run a script in the page,
@@ -15,7 +15,7 @@ export interface PageScripting<Element> {
    * Optional, for outcome highlights: the elements a DOM projection selects, as one handle — or
    * undefined when the tool cannot resolve that kind of projection. Without it nothing is highlighted.
    */
-  locate?(projection: DomProjection): Element | undefined;
+  locate?(projection: Adapters.DomProjection): Element | undefined;
 
   /** Optional, with `locate`: runs the function once in the page with every element the handle designates. */
   runOnAll?<Result>(functionSource: string, elements: Element): Promise<Result>;

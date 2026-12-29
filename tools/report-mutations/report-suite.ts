@@ -5,7 +5,7 @@ import path from 'node:path';
 import type { ReportModel } from '../../packages/cucumber/src/model/judgements/project/model';
 import { withSequenceViews } from '../../packages/cucumber/src/model/sequence/sequence-views';
 import type { Everywhere, ScenarioEverywhere } from './everywhere';
-import type { ScenarioInReport } from './expectations';
+import { scenariosNotPassed, type ScenarioInReport } from './expectations';
 import { cleanLeftovers, copyToTheRootForOneRun, featureFileOf, replaceForOneRun, twinForOneRun, writePairBeside } from './mutation-files';
 import { serveProject, type PlayedProject, type ServedProject } from './served-project';
 import { historyKeptBy } from './kept-history';
@@ -447,13 +447,20 @@ export class ReportSuite {
     const tracedRuns = Math.max(0, ...this.scenarios.filter((handle) => handle.tracedRun).map((handle) => handle.runs));
     const groupedRuns = grouped.length === 0 ? 0 : Math.max(...grouped.map((handle) => handle.runs));
 
-    const asWritten = times(asWrittenRuns, (run) => shownOf(this.player({ name: `as-written-${run}`, targets: [] })));
-    const traced = times(tracedRuns, (run) => shownOf(this.player({ name: `traced-${run}`, targets: [], traced: true })));
+    const asWrittenPlays = times(asWrittenRuns, (run) => this.playUnchanged(`as-written-${run}`, false));
+    const tracedPlays = times(tracedRuns, (run) => this.playUnchanged(`traced-${run}`, true));
+    requirePassedAsWritten([...asWrittenPlays, ...tracedPlays]);
+    const asWritten = asWrittenPlays.map(({ model }) => model);
+    const traced = tracedPlays.map(({ model }) => model);
     const groupedPlays = groupedRuns === 0 ? [] : this.playGrouped(grouped, groupedRuns);
     const alonePlays = new Map(alone.map((handle) => [handle.id, times(handle.runs, (run) => shownOf(this.playAlone(handle, run)))]));
     const editedPlays = new Map(this.edits.map((handle) => [handle.id, this.playEdited(handle)]));
     const histories = new Map(this.histories.map(({ id, runs }) => [id, this.playHistory(id, runs)]));
     this.plays = { asWritten, traced, grouped: groupedPlays, alone: alonePlays, edited: editedPlays, histories };
+  }
+
+  private playUnchanged(name: string, traced: boolean): NamedRun {
+    return { name, model: shownOf(this.player({ name, targets: [], ...(traced ? { traced: true } : {}) })) };
   }
 
   played(): Plays {
@@ -537,7 +544,7 @@ export class ReportSuite {
         const mutant = byOperation[writtenNameOf(kind.operation)]!(step.text);
         mutant.swept = {
           systems: systems.filter((system) => !isUnmeasured(system)).map((system) => system.key),
-          triggeredByEvent: scenario.gherkin.some((other) => other.role === 'action' && other.operation === 'EventReceived'),
+          triggeredByEvent: scenario.gherkin.some((other) => other.role === 'action' && other.operation === 'MessageReceived'),
         };
         mutants.push(mutant);
       }
@@ -574,6 +581,20 @@ function whyNotRemovable(featuresFolder: string, scenario: string, step: string)
   }
 }
 
+interface NamedRun {
+  readonly name: string;
+  readonly model: Shown;
+}
+
+/** Mutants fail on purpose: only the runs that change no file, as written and traced, must pass. */
+function requirePassedAsWritten(runs: readonly NamedRun[]): void {
+  const notPassed = runs.flatMap(({ name, model }) =>
+    scenariosNotPassed(model).map(({ key, status, brokenStep }) => `"${key}" did not pass (${status}) in ${name}${brokenStep === undefined ? '' : `: ${brokenStep}`}`),
+  );
+  if (notPassed.length === 0) return;
+  throw new Error(`A scenario of the suite as written must pass, before any mutant is judged:\n${notPassed.join('\n')}\nKeep the runs' play.log with REPORT_MUTATIONS_KEEP=1.`);
+}
+
 function times<T>(count: number, make: (run: number) => T): T[] {
   return Array.from({ length: count }, (_, index) => make(index + 1));
 }
@@ -581,6 +602,7 @@ function times<T>(count: number, make: (run: number) => T): T[] {
 export interface SuiteOptions {
   /** A stack of the service (`mysql,kafka`); its default stack when absent. */
   readonly stack?: string;
+  readonly allScenarios?: boolean;
 }
 
 /**
@@ -606,6 +628,7 @@ export function reportMutations(
       ...(traced === true ? { traced } : {}),
       ...(keepsHistory === true ? { keepsHistory } : {}),
       ...((ownStack ?? stack) === undefined ? {} : { stack: ownStack ?? stack }),
+      ...(options.allScenarios === true ? { allScenarios: true } : {}),
     });
 
   let analysis: ReportModel | undefined;

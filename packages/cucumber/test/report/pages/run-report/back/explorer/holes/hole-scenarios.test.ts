@@ -111,10 +111,10 @@ describe('the screen of the scenarios of a hole', () => {
     statusSaid: statusSaidOf,
     scriptOf: (scenario: { name: string }) => `script(${scenario.name})`,
   };
-  const runOf = (scenario: { name: string }) => runs[scenario.name];
+  const runsOf = (scenario: { name: string }) => (runs[scenario.name] === undefined ? [] : [runs[scenario.name]!]);
 
   it('says each scenario of the use case: whether it produces the hole, its strip, its status and its script', () => {
-    expect(holeScenariosScreenOf('Place an order', placeHoles, scenarios, runOf, labels)).toEqual({
+    expect(holeScenariosScreenOf('Place an order', placeHoles, scenarios, runsOf, labels)).toEqual({
   title: 'Place an order',
   cards: [
     {
@@ -147,6 +147,6 @@ describe('the screen of the scenarios of a hole', () => {
   });
 
   it('says a use case no scenario plays', () => {
-    expect(holeScenariosScreenOf('Ship a parcel', placeHoles, scenarios, runOf, labels)).toEqual({ title: 'Ship a parcel', cards: [], empty: { key: 'explore.noScenario' } });
+    expect(holeScenariosScreenOf('Ship a parcel', placeHoles, scenarios, runsOf, labels)).toEqual({ title: 'Ship a parcel', cards: [], empty: { key: 'explore.noScenario' } });
   });
 });

@@ -1,6 +1,12 @@
 import type { MessageKey, Translate } from '../../../i18n';
 import { performedArgumentAt } from './performed-argument';
+import { withImportMoved } from '../../../authoring/source/source-edits';
+import { importsOf } from '../../../authoring/source/written-imports';
+import { ACTORS_NAMES, isActorsModule, SEMANTIC_CUCUMBER_FRONT_MODULE, SEMANTIC_CUCUMBER_MODULE } from '../../../support/module-specifier';
 import type { Command, Range, WizardKind } from '../protocol';
+import { positionAt } from '../workspace/locations';
+import { changesEdit } from '../workspace/workspace-edits';
+import type { EditAction } from './value-actions';
 
 export interface QuickFix {
   readonly title: string;
@@ -32,6 +38,26 @@ export function quickFixes(uri: string, diagnostics: readonly FixableDiagnostic[
     if (argument === undefined || argument.start !== start.character) return [];
     return [{ ...wizardFix(translate('editor.action.createUseCase', { name: argument.typed }), 'useCase', uri, diagnostic.range), isPreferred: true }];
   });
+}
+
+/** What each line underlined imports of the actors moved to the other entry, its other names staying where they are. */
+export function misplacedActorsImportActions(diagnostics: readonly FixableDiagnostic[], uri: string, text: string | undefined, translate: Translate<MessageKey>): EditAction[] {
+  if (text === undefined) return [];
+  return diagnostics.flatMap(({ code, range }): EditAction[] => {
+    const misplaced = code === 'misplacedActorsImport' ? actorsImportedAt(text, range.start.line) : undefined;
+    if (misplaced === undefined) return [];
+    const { from, names } = misplaced;
+    const to = from === SEMANTIC_CUCUMBER_MODULE ? SEMANTIC_CUCUMBER_FRONT_MODULE : SEMANTIC_CUCUMBER_MODULE;
+    const after = names.reduce((source, { localName }) => withImportMoved(source, localName, { from, to }), text);
+    const title = translate('editor.action.importActorsFrom', { names: names.map(({ importedName }) => importedName).join(', '), module: to });
+    return [{ title, kind: 'quickfix', edit: changesEdit([{ uri, before: text, after }]) }];
+  });
+}
+
+function actorsImportedAt(text: string, line: number) {
+  const written = importsOf(text).imports.find(({ start }) => positionAt(text, start).line === line);
+  const names = written?.named?.names.filter(({ importedName }) => ACTORS_NAMES.includes(importedName)) ?? [];
+  return written === undefined || names.length === 0 || !isActorsModule(written.specifier) ? undefined : { from: written.specifier, names };
 }
 
 function wizardFix(title: string, kind: WizardKind, uri: string, range: Range): QuickFix {

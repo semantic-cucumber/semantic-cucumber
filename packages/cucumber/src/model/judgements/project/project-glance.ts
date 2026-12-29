@@ -1,9 +1,12 @@
+import { modelFileName } from '../../../configuration/project/reports-layout';
+import { OtherFormat } from '../../../support/failures/other-format';
+import { versionedReading } from '../../../support/files/versioned-reading';
 import fs from 'node:fs';
 import path from 'node:path';
-import { modelFileName, reportModelOf, revisionOfFrozen, type SourcesRevision } from '../../facts/run/frozen-model';
+import { frozenReportOf, type SourcesRevision } from '../../facts/run/frozen-model';
 import { type ExecutionSummary, type ScenarioStatus } from '../../facts/run/execution';
 import { failingByStatusOf, scenariosFailingTheRun, summaryPlayedStrictly, type FailingStatus } from './run/run-failure';
-import { lastRunTallyOf, type StacksVerdict } from './run/stack-matrix';
+import { lastRunTallyOf, runEndOf, type StacksVerdict } from './run/stack-matrix';
 import { frontSynthesis, isFrontCorpus, rightsTested } from './front-facet';
 import { percentOf } from './coverage/percent';
 import { measuresOfTheSuiteLeftOut } from './run/coverage-shown';
@@ -25,7 +28,7 @@ export interface ProjectGlance {
     readonly executions: number;
     readonly variants: number;
     readonly durationMs: number;
-    /** When the run file was written. */
+    /** When Cucumber ended, on the last stack when it played several. */
     readonly at: Date;
     readonly failing: readonly string[];
   };
@@ -54,7 +57,7 @@ export interface FrozenModelGlimpse {
   readonly quality?: { readonly percent: number; readonly scenarios?: number } | null;
   readonly incompleteness?: { readonly semantic: number; readonly total: number } | null;
   readonly execution?: {
-    readonly summary?: (Pick<ExecutionSummary, 'passed' | 'failed' | 'total' | 'durationMs' | 'scenarios' | 'notStrict'> & { readonly variants?: number }) | null;
+    readonly summary?: (Pick<ExecutionSummary, 'passed' | 'failed' | 'total' | 'durationMs' | 'endedAt' | 'scenarios' | 'notStrict'> & { readonly variants?: number }) | null;
     readonly byScenario?: Readonly<Record<string, { readonly status?: ScenarioStatus }>> | null;
     readonly variants?: ExecutionsRead['variants'];
     readonly matrix?: { readonly verdict?: StacksVerdict } | null;
@@ -145,15 +148,19 @@ export function readProjectGlance(runFile: string, project: string): ProjectGlan
   return readGlance(frozenFilesBeside(runFile, project));
 }
 
-/** Where a project's last run left its run file and its model: side by side, in its reports. */
+/** Where a run left what it froze. */
 export interface FrozenFiles {
   readonly model: string;
-  readonly run: string;
-  /** When the run was, where its file's date would not say: a copy in a store is dated by its history. */
+  /** Its run file, in the project; a store keeps the model alone. */
+  readonly run?: string;
+  /** When the run was, when it is known without reading its model. */
   readonly at?: Date;
 }
 
-export function frozenFilesBeside(runFile: string, project: string): FrozenFiles {
+/** Where a project's last run left its run file and its model: side by side, in its reports. */
+export type CloneFiles = FrozenFiles & { readonly run: string };
+
+export function frozenFilesBeside(runFile: string, project: string): CloneFiles {
   return { run: runFile, model: path.join(path.dirname(runFile), modelFileName(project)) };
 }
 
@@ -161,34 +168,62 @@ export function frozenFilesBeside(runFile: string, project: string): FrozenFiles
 export function readGlance(files: FrozenFiles): ProjectGlance | undefined {
   const model = readFrozenModel(files);
   if (model === undefined) return undefined;
-  // The model is frozen at the run's end: it dates the run whose file is gone.
-  const runAt = files.at ?? (fs.existsSync(files.run) ? fs.statSync(files.run).mtime : fs.statSync(files.model).mtime);
-  return glanceOf(model as FrozenModelGlimpse, runAt);
+  return glanceOf(model as FrozenModelGlimpse, files.at ?? frozenRunDate(files));
 }
 
-const builtModels = new Map<string, { readonly version: string; readonly model: unknown; readonly revision: SourcesRevision | undefined }>();
+/** When the run of a frozen model ended, as the model says it; none for a model that holds no run. */
+export function frozenRunDate(files: FrozenFiles): Date | undefined {
+  const endedAt = runEndOf((readFrozenModel(files) as FrozenModelGlimpse | undefined)?.execution);
+  return endedAt === undefined ? undefined : new Date(endedAt);
+}
+
+/** A model file there is, and this version cannot read: another wrote it, or it is damaged. */
+export interface UnreadModel {
+  readonly newer: boolean;
+}
+
+interface FrozenReading {
+  readonly model?: unknown;
+  readonly revision?: SourcesRevision;
+  readonly unread?: UnreadModel;
+}
 
 /** The revision of the sources the run of a model file read, read with its model. */
 export function readFrozenRevision(files: FrozenFiles): SourcesRevision | undefined {
-  return readFrozenModel(files) === undefined ? undefined : builtModels.get(files.model)?.revision;
+  return readingOf(files)?.revision;
 }
 
-/**
- * The report's model of what a run froze; none before a first run, or unreadable. Built once per version of the file:
- * a model frozen as its facts is judged again at each reading, and a page reads every project's.
- */
+/** The report's model of what a run froze; none before a first run, or when it cannot be read (`unreadModelOf`). */
 export function readFrozenModel(files: FrozenFiles): unknown {
+  return readingOf(files)?.model;
+}
+
+/** What a page says of the last run: its glance, or why it has none. */
+export function lastRunIn(files: FrozenFiles | undefined): { readonly glance?: ProjectGlance; readonly unread?: UnreadModel } {
+  if (files === undefined) return {};
+  const unread = unreadModelOf(files);
+  if (unread !== undefined) return { unread };
+  const glance = readGlance(files);
+  return glance === undefined ? {} : { glance };
+}
+
+/** Why the model a run froze is not read; none when it is, and before a first run. */
+export function unreadModelOf(files: FrozenFiles): UnreadModel | undefined {
+  return readingOf(files)?.unread;
+}
+
+// A model frozen as its facts is judged again at each reading, and a page reads every project's.
+const frozenReadingIn = versionedReading(frozenIn);
+
+function readingOf(files: FrozenFiles): FrozenReading | undefined {
+  return frozenReadingIn(files.model);
+}
+
+function frozenIn(file: string): FrozenReading {
   try {
-    const stat = fs.statSync(files.model);
-    const version = `${stat.mtimeMs}:${stat.ctimeMs}:${stat.size}`;
-    const known = builtModels.get(files.model);
-    if (known?.version === version) return known.model;
-    const frozen: unknown = JSON.parse(fs.readFileSync(files.model, 'utf8'));
-    const model = reportModelOf(frozen);
-    builtModels.set(files.model, { version, model, revision: revisionOfFrozen(frozen) });
-    return model;
-  } catch {
-    return undefined;
+    return frozenReportOf(JSON.parse(fs.readFileSync(file, 'utf8')), file);
+  } catch (error) {
+    return { unread: { newer: error instanceof OtherFormat && error.format > error.known } };
   }
 }
 

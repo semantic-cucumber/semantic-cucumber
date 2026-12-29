@@ -2,8 +2,12 @@ import * as http from 'node:http';
 import type { Server } from 'node:http';
 import { afterEach, describe, expect, it } from 'vitest';
 import { MAX_BODY_BYTES, serveReport, type ServeOptions } from '../../../src/entry-points/server/serve';
+import { ServerAccess } from '../../../src/entry-points/server/access/server-access';
+import { RIGHT_HEADER } from '../../../src/report/shell/served/page-right';
 import { SERVER_PAGE_MARK } from '../../../src/report/shell/served/served-page';
 
+const access = new ServerAccess('the-token');
+const WITH_A_RIGHT = { [RIGHT_HEADER]: 'the-token' };
 let server: Server | undefined;
 
 afterEach(async () => {
@@ -63,15 +67,15 @@ describe('serveReport', () => {
   it('refuses the sequence declaration POST from another origin, without running it', async () => {
     let declared = 0;
     const url = await new Promise<string>((resolve) => {
-      server = serveReport(() => 'page', resolve, { control: (route, method) => (route === '/__semantic-cucumber/sequence-trace/back' && method === 'POST' ? () => ((declared += 1), { status: 200 }) : undefined) });
+      server = serveReport(() => 'page', resolve, { access, control: (route, method) => (route === '/__semantic-cucumber/sequence-trace/back' && method === 'POST' ? () => ((declared += 1), { status: 200 }) : undefined) });
     });
     const address = `${url}__semantic-cucumber/sequence-trace/back`;
 
-    const foreign = await fetch(address, { method: 'POST', headers: { origin: 'http://evil.example' } });
+    const foreign = await fetch(address, { method: 'POST', headers: { ...WITH_A_RIGHT, origin: 'http://evil.example' } });
     expect(foreign.status).toBe(403);
     expect(declared).toBe(0);
 
-    const own = await fetch(address, { method: 'POST', headers: { origin: url.replace(/\/$/, '') } });
+    const own = await fetch(address, { method: 'POST', headers: { ...WITH_A_RIGHT, origin: url.replace(/\/$/, '') } });
     expect(own.status).toBe(200);
     expect(declared).toBe(1);
   });
@@ -109,6 +113,7 @@ describe('serveReport', () => {
     const failing = (fail: () => never | Promise<never>) =>
       new Promise<string>((resolve) => {
         server = serveReport(() => 'page', resolve, {
+          access,
           control: (route) => (route === '/__semantic-cucumber/failing' ? () => fail() : route === '/__semantic-cucumber/alive' ? () => ({ status: 200, body: 'alive' }) : undefined),
         });
       });
@@ -119,7 +124,7 @@ describe('serveReport', () => {
     ])('answers 500 with the reason when it fails by $how, and the server still answers', async ({ fail }) => {
       const url = await failing(fail);
 
-      const response = await fetch(`${url}__semantic-cucumber/failing`, { method: 'POST', body: '{}' });
+      const response = await fetch(`${url}__semantic-cucumber/failing`, { method: 'POST', headers: WITH_A_RIGHT, body: '{}' });
 
       expect(response.status).toBe(500);
       expect(await response.text()).toBe('the registry is unreadable');
@@ -136,7 +141,7 @@ describe('serveReport', () => {
       route === '/__semantic-cucumber/settings-like' ? (body) => (handed.push(body), { status: 200 }) : undefined;
     const serving = (options: ServeOptions) =>
       new Promise<string>((resolve) => {
-        server = serveReport(() => 'page', resolve, options);
+        server = serveReport(() => 'page', resolve, { access, ...options });
       });
 
     it('answers 400 to an address that does not decode, and still answers', async () => {
@@ -152,7 +157,7 @@ describe('serveReport', () => {
     ])('answers 500 when reading $route fails, and still answers', async ({ route, options }) => {
       const url = await serving(options);
 
-      expect((await fetch(`${url}${route}`)).status).toBe(500);
+      expect((await fetch(`${url}${route}`, { headers: WITH_A_RIGHT })).status).toBe(500);
       expect(await (await fetch(url)).text()).toContain('page');
     });
 
@@ -160,8 +165,8 @@ describe('serveReport', () => {
       const handed: string[] = [];
       const url = await serving({ control: recordingControl(handed) });
 
-      const tooLarge = await fetch(`${url}__semantic-cucumber/settings-like`, { method: 'POST', body: 'x'.repeat(MAX_BODY_BYTES + 1) });
-      const largest = await fetch(`${url}__semantic-cucumber/settings-like`, { method: 'POST', body: 'x'.repeat(MAX_BODY_BYTES) });
+      const tooLarge = await fetch(`${url}__semantic-cucumber/settings-like`, { method: 'POST', headers: WITH_A_RIGHT, body: 'x'.repeat(MAX_BODY_BYTES + 1) });
+      const largest = await fetch(`${url}__semantic-cucumber/settings-like`, { method: 'POST', headers: WITH_A_RIGHT, body: 'x'.repeat(MAX_BODY_BYTES) });
 
       expect([tooLarge.status, largest.status, handed.map((body) => body.length)]).toEqual([413, 200, [MAX_BODY_BYTES]]);
     });
@@ -171,7 +176,7 @@ describe('serveReport', () => {
       const url = await serving({ control: recordingControl(handed) });
 
       await new Promise<void>((resolve) => {
-        const request = http.request(`${url}__semantic-cucumber/settings-like`, { method: 'POST', headers: { 'content-length': '1000' } });
+        const request = http.request(`${url}__semantic-cucumber/settings-like`, { method: 'POST', headers: { ...WITH_A_RIGHT, 'content-length': '1000' } });
         request.on('error', () => resolve());
         request.write('x'.repeat(10), () => setTimeout(() => (request.destroy(), resolve()), 50));
       });
@@ -183,14 +188,14 @@ describe('serveReport', () => {
 
   it('refuses to be framed by another site and to have its answers sniffed, whatever it answers', async () => {
     const url = await new Promise<string>((resolve) => {
-      server = serveReport(() => 'page', resolve, { control: (route) => (route === '/__semantic-cucumber/settings' ? () => ({ status: 200, body: '{}' }) : undefined) });
+      server = serveReport(() => 'page', resolve, { access, control: (route) => (route === '/__semantic-cucumber/settings' ? () => ({ status: 200, body: '{}' }) : undefined) });
     });
 
     const answers = await Promise.all([
       fetch(url),
       fetch(`${url}__semantic-cucumber/settings`),
-      fetch(`${url}projects/shop/run`, { method: 'POST' }),
-      fetch(`${url}projects/shop/run`, { method: 'POST', headers: { origin: 'http://evil.example' } }),
+      fetch(`${url}projects/shop/run`, { method: 'POST', headers: WITH_A_RIGHT }),
+      fetch(`${url}projects/shop/run`, { method: 'POST', headers: { ...WITH_A_RIGHT, origin: 'http://evil.example' } }),
     ]);
 
     expect(answers.map((answer) => answer.status)).toEqual([200, 200, 404, 403]);

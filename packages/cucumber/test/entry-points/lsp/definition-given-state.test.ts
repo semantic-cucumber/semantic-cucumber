@@ -53,7 +53,7 @@ describe('creating a Given, from what the author wants to do', () => {
   });
 
   it('previews the stub as soon as its call is known', () => {
-    expect(preview([['intent', 'mock'], ['target1', 'customers.addAddress']])).toBe("Given.Fact(\n  'customers is unavailable',\n).applyIn(\n  customers.addAddress,\n  (addAddress) => addAddress.succeeds({}),\n);");
+    expect(preview([['intent', 'mock'], ['target1', 'customers.addAddress']])).toBe("Given.Fact(\n  'customers is unavailable',\n).applyIn(\n  customers.addAddress,\n  (addAddress) => addAddress.succeedsWith(200, {}),\n);");
   });
 
   it('declares an API down, an unknown resource, or an error with the status asked', () => {
@@ -118,8 +118,8 @@ describe('creating a Given, from what the author wants to do', () => {
       path: 'semantics/apis.ts',
       text: `
         import { Systems } from '@semantic-cucumber/system';
-        export const catalog = Systems.ExternalAPI.create({ backend: 'catalog', name: 'products', operations: { readProduct } });
-        export const payments = Systems.ExternalAPI.create({ backend: 'payments', name: 'refunds', operations: { refundPayment } });
+        export const catalog = Systems.ExternalApi.create({ backend: 'catalog', name: 'products', operations: { readProduct } });
+        export const payments = Systems.ExternalApi.create({ backend: 'payments', name: 'refunds', operations: { refundPayment } });
       `,
     };
 
@@ -143,7 +143,7 @@ describe('describing a business entity', () => {
 
     expect(answer).toMatchObject({ id: 'answer1', question: 'What does customers answer?' });
     expect(optionIds(answer)).toEqual(['succeeds', 'unknownResource', 'failsWith', 'unavailable']);
-    expect(given.walk([['intent', 'entity'], ['target1', 'customers.addAddress'], ['answer1', 'succeeds']]).preview?.code).toContain('(addAddress, { value }) => addAddress.succeeds({}),');
+    expect(given.walk([['intent', 'entity'], ['target1', 'customers.addAddress'], ['answer1', 'succeeds']]).preview?.code).toContain('(addAddress, { value }) => addAddress.succeedsWith(200, {}),');
     expect(given.walk([['intent', 'entity'], ['target1', 'customers.addAddress'], ['answer1', 'failsWith'], ['status1', '404']]).preview?.code).toContain('addAddress.failsWith(404)');
   });
 
@@ -165,13 +165,13 @@ describe('what a mock answers, or the row inserted, asked in the walk', () => {
   });
 
   it('writes the answer typed in succeeds', () => {
-    expect(given.walk([...answered, ['payload1', '{ users: [{ role: "customer" }] }']]).preview?.code).toContain('(addAddress, { value }) => addAddress.succeeds({ users: [{ role: "customer" }] }),');
+    expect(given.walk([...answered, ['payload1', '{ users: [{ role: "customer" }] }']]).preview?.code).toContain('(addAddress, { value }) => addAddress.succeedsWith(200, { users: [{ role: "customer" }] }),');
   });
 
   it('leaves succeeds empty when the answer waits for later, and says so', () => {
     const later = given.walk([...answered, ['payload1', '']]);
 
-    expect(later.preview?.code).toContain('addAddress.succeeds({}),');
+    expect(later.preview?.code).toContain('addAddress.succeedsWith(200, {}),');
     expect(walkRecap(later.trail, later.current).lines.map((line) => line.text)).toContain('… its answer left for later');
   });
 
@@ -216,5 +216,24 @@ describe('the phrase of a Given, for an actor its scenario presented', () => {
 
   it('reads a presented name whole, never the shorter name it begins with', () => {
     expect(phraseOf('customers is unavailable for Alice-Marie', new Map([['Alice', 'customer'], ['Alice-Marie', 'customer']]))).toContain("'customers is unavailable for {customer}'");
+  });
+});
+
+describe('a table declared as a slice', () => {
+  const declaring = (tables: string): readonly FixtureFile[] => SOURCES.map((source) => ({ ...source, text: source.text.replace("order: table('order', { key: 'id' }) }", `${tables} }`) }));
+  const insertTargets = (tables: string) => optionIds(givenOn('an order is waiting', declaring(tables)).wizard.walk([['intent', 'data']]).current);
+
+  it('is never offered to add data to, whether a factory or a plain object declares it', () => {
+    expect(insertTargets("order: table('order', { key: 'id' }), held: table<Order>('order', { key: 'id', where: { state: 'held' } }), late: { table: 'order', where: { state: 'late' } }")).toEqual(['orderDb.tables.order']);
+  });
+
+  it('is not mistaken for a table holding a column named where', () => {
+    expect(insertTargets("order: table('order', { key: 'id', columns: { where: 'location' }, types: { where: 'string' } })")).toEqual(['orderDb.tables.order']);
+  });
+
+  it('is no place to add data in a second system when every table is a slice', () => {
+    const { wizard } = givenOn('customers is unavailable', declaring("held: table('order', { where: { state: 'held' } })"));
+
+    expect(optionIds(wizard.walk([['intent', 'apiDown'], ['target1', 'customers.addAddress'], ['more1', 'more']]).current)).not.toContain('data');
   });
 });

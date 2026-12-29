@@ -108,7 +108,7 @@ describe('the explanation of the cases (home.explain.cases)', () => {
     });
   });
 
-  it('adds the sentence of the events when the score counts cases of events, and leaves out the run without one', () => {
+  it('adds the sentence of the messages when the score counts cases of messages, and leaves out the run without one', () => {
     expect(
       explained({
         synthesis: { score: score({ events: 2 }), domains: [] },
@@ -117,16 +117,16 @@ describe('the explanation of the cases (home.explain.cases)', () => {
     ).toEqual({
       definition: [
         '<b>Case coverage.</b> It is the depth of your tests. Each use case should test the nominal case, the unauthenticated and the resource not found when they apply, and the forbidden when its access asks for a particular right (restricted). This is the share of these cases a scenario checks: 12 of 20. It is about these answers. A computation, a state transition or a duplicate does not count in it. On a route, a 403 answer covers the forbidden case, whatever the reason of the refusal.',
-        ' A use case an event triggers expects the nominal case and the failure of an external API or a mail provider it calls after the event, when a Then after the event checks that system. Otherwise another handler of the same event may have made the call, and the failure is only suggested.',
+        ' A use case a message triggers expects the nominal case and the failure of an external API or a mail provider it calls after the message, when a Then after the message checks that system. Otherwise another handler of the same message may have made the call, and the failure is only suggested.',
       ],
       reading: 'The plane crosses, for the project and each of its domains, this depth with the breadth, the covered routes.',
     });
   });
 
-  it('leaves out the sentence of the events for a service that only publishes its events', () => {
+  it('leaves out the sentence of the messages for a service that only publishes its messages', () => {
     const publishing = buildSynthesis([], [], [{ id: 'OrderConfirmed', topic: 'orders', domain: 'orders', scenarios: 1, reactions: [], useCases: [], covered: true }]);
 
-    expect(explained({ synthesis: { score: publishing.score, domains: [] }, execution: null }).cases).not.toMatchObject({ definition: expect.arrayContaining([' A use case an event triggers expects the nominal case and the failure of an external API or a mail provider it calls after the event, when a Then after the event checks that system. Otherwise another handler of the same event may have made the call, and the failure is only suggested.']) });
+    expect(explained({ synthesis: { score: publishing.score, domains: [] }, execution: null }).cases).not.toMatchObject({ definition: expect.arrayContaining([' A use case a message triggers expects the nominal case and the failure of an external API or a mail provider it calls after the message, when a Then after the message checks that system. Otherwise another handler of the same message may have made the call, and the failure is only suggested.']) });
     expect(explained({ synthesis: { score: publishing.score, domains: [] }, execution: null }).cases).toBeDefined();
   });
 
@@ -197,7 +197,7 @@ describe('the explanation of the semantic rating (home.explain.quality)', () => 
 
     expect(explained({ quality }).quality).toEqual({
       definition: [
-        "<b>Semantic rating.</b> This rating measures the share of the scenario's information the library can analyse. The scale is 10 points: 3 for a named use case, 2 for a recognised actor, 2 for a checked result, up to 2 by the share of semantic steps, and 1 for measured inputs or effects.<br>For a scenario an event triggers, with neither actor nor result, the rating is computed on the 6 points left. For a scenario of a front, where no status is captured, it is computed on 8 points. A scenario of a front that plays no use case therefore cannot go above 5 points out of 8. The ratings are turned into percentages, and their average gives the project's rating.",
+        "<b>Semantic rating.</b> This rating measures the share of the scenario's information the library can analyse. The scale is 10 points: 3 for a named use case, 2 for a recognised actor, 2 for a checked result, up to 2 by the share of semantic steps, and 1 for measured inputs or effects.<br>For a scenario a message triggers, with neither actor nor result, the rating is computed on the 6 points left. For a scenario of a front, where no status is captured, it is computed on 8 points. A scenario of a front that plays no use case therefore cannot go above 5 points out of 8. The ratings are turned into percentages, and their average gives the project's rating.",
         ' 2 scenarios remain without a semantic model.',
       ],
       byDomain: [
@@ -215,7 +215,7 @@ describe('the explanation of the semantic rating (home.explain.quality)', () => 
       }).quality,
     ).toEqual({
       definition: [
-        "<b>Semantic rating.</b> This rating measures the share of the scenario's information the library can analyse. The scale is 10 points: 3 for a named use case, 2 for a recognised actor, 2 for a checked result, up to 2 by the share of semantic steps, and 1 for measured inputs or effects.<br>For a scenario an event triggers, with neither actor nor result, the rating is computed on the 6 points left. For a scenario of a front, where no status is captured, it is computed on 8 points. A scenario of a front that plays no use case therefore cannot go above 5 points out of 8. The ratings are turned into percentages, and their average gives the project's rating.",
+        "<b>Semantic rating.</b> This rating measures the share of the scenario's information the library can analyse. The scale is 10 points: 3 for a named use case, 2 for a recognised actor, 2 for a checked result, up to 2 by the share of semantic steps, and 1 for measured inputs or effects.<br>For a scenario a message triggers, with neither actor nor result, the rating is computed on the 6 points left. For a scenario of a front, where no status is captured, it is computed on 8 points. A scenario of a front that plays no use case therefore cannot go above 5 points out of 8. The ratings are turned into percentages, and their average gives the project's rating.",
       ],
       byDomain: [],
     });

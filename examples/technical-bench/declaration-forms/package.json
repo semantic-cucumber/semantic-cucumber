@@ -1,0 +1,7 @@
+{
+  "name": "@examples/technical-bench-declaration-forms",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The report names each system however the project wrote it: one shop, one system or one reference per way of writing."
+}

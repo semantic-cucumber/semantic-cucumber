@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import type { EnvironmentSession, EnvironmentSessionFile } from './environment-session';
 import { runEnvCommand, signalProcessTree } from './run-environment';
 
@@ -11,7 +12,7 @@ export interface IdleWatch {
   now(): number;
   sleep(ms: number): Promise<void>;
   alive(pid: number): boolean;
-  stop(session: EnvironmentSession): Promise<void>;
+  stop(session: EnvironmentSession): Promise<unknown>;
 }
 
 const POLL_MS = 15_000;
@@ -37,11 +38,15 @@ export async function watchIdleEnvironment(watch: IdleWatch): Promise<'stopped' 
 
 const STOP_GRACE_MS = 5_000;
 
-/** Stops what a kept environment holds: what `env.start` started, then `env.down`, run where and as the run did. */
-export async function stopKeptEnvironment(session: EnvironmentSession, logFile?: string): Promise<void> {
+/**
+ * Stops what a kept environment holds: what `env.start` started, then `env.down`, run where and as the run did. A
+ * folder removed since, such as a worktree, has nowhere to run its `down`: refused, it would block every later run.
+ */
+export async function stopKeptEnvironment(session: EnvironmentSession, logFile?: string): Promise<'stopped' | 'folderGone'> {
   if (session.backgroundPid !== undefined) await stopProcessGroup(session.backgroundPid);
-  if (session.down === undefined) return;
-  await runEnvCommand(session.down, logFile, { cwd: session.project, env: { ...process.env, ...session.variables } });
+  if (!fs.existsSync(session.project)) return 'folderGone';
+  if (session.down !== undefined) await runEnvCommand(session.down, logFile, { cwd: session.project, env: { ...process.env, ...session.variables } });
+  return 'stopped';
 }
 
 async function stopProcessGroup(pid: number): Promise<void> {

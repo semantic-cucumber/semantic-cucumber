@@ -1,8 +1,10 @@
 import type { Actor } from '../actors/actor';
+import { refuseBackActorOnAScreen, type UIActor } from '../actors/actor-acts';
 import { presentForRequest } from '../actors/authentication';
 import { displayedRoute, httpClientFor, type HttpClient, type HttpResponse, type HttpRoute } from '../systems/http-client';
+import { localeOf } from '../../vocabulary/locale/actor-locale';
 import { isEmptyResponseBody } from './response-emptiness';
-import type { MessageEvent } from './event';
+import type { Message } from './event';
 import type { TriggeredByMessage } from '../systems/event-transport';
 import { accessesSaid, HTTP_ACCESSES, type HttpAccess } from '../../vocabulary/outcome-kind';
 import { uiOpenings } from './ui-openings';
@@ -16,7 +18,7 @@ export interface UseCaseBehaviour<I, R> {
   readonly description: string;
   readonly exec: (actor: Actor, input: I) => R | Promise<R>;
   /** The event of its `message` entry, when a message triggers it. */
-  readonly message?: MessageEvent<unknown>;
+  readonly message?: Message<unknown>;
   /** The trigger it plays, and the use case it is a trigger of, when several endpoints serve that use case. */
   readonly trigger?: string;
   readonly of?: UseCase<never, never>;
@@ -38,7 +40,7 @@ export class UseCase<I = never, R = unknown> {
     return this.definition.description;
   }
 
-  get message(): MessageEvent<unknown> | undefined {
+  get message(): Message<unknown> | undefined {
     return this.definition.message;
   }
 
@@ -60,7 +62,10 @@ export class UseCase<I = never, R = unknown> {
     return (this.definition.emptyWhen ?? isEmptyResponseBody)(result.body);
   }
 
-  /** @internal — goes through `actor.performs(…)`, which logs the call. */
+  /**
+   * Goes through `actor.performs(…)`, which logs the call. Left in the published declarations all the same: the only
+   * member carrying `I` and `R`, which `performs` infers from a use case a message triggers too.
+   */
   run(actor: Actor, input: I): R | Promise<R> {
     return this.definition.exec(actor, input);
   }
@@ -79,8 +84,8 @@ export type InputOf<I> = IsAny<I> extends true ? [input: I] : [I] extends [never
  * How a use case is triggered over HTTP: the route belongs to the service under test, so it is declared here. The
  * `route` is a declared fact, read statically: it serves the route coverage, whatever the `exec` writes.
  */
-export interface HttpEntry<I, R> {
-  readonly route: HttpRoute;
+export interface HttpEntry<I, R, P extends string = string> {
+  readonly route: HttpRoute & { readonly path: P };
   /**
    * Who may call the route: `authenticated` when a caller needs a token, `public` when nobody does, `login` for the
    * route that takes credentials. Required: nothing written having meant "protected" without anyone deciding
@@ -91,7 +96,7 @@ export interface HttpEntry<I, R> {
    * Receives an `http` bound to the route and to the credentials of the actor who performs, then the input the step
    * passed. Never the actor: whoever plays it, the application decides who may.
    */
-  readonly exec: (http: HttpClient, input: I) => R | Promise<R>;
+  readonly exec: (http: HttpClient<P>, input: I) => R | Promise<R>;
   /**
    * When a response that holds nothing of someone else is not empty by the default rule (`null`, `""`, no byte, `[]`, an
    * object of empty fields or of a single empty list), as an envelope `{ results: [], size: 0 }`: a read of
@@ -108,9 +113,9 @@ type BodyOf<R> = 0 extends 1 & R ? any : Awaited<R> extends HttpResponse<infer B
  * A use case is what the service does; a request and a message are two ways to trigger it. The folder gives
  * its domain.
  */
-export interface UseCaseDefinition<I, R> {
+export interface UseCaseDefinition<I, R, P extends string = string> {
   readonly description: string;
-  readonly http: HttpEntry<I, R>;
+  readonly http: HttpEntry<I, R, P>;
 }
 
 /**
@@ -121,11 +126,11 @@ export interface UiEntry<I, R> {
   /** Who may play it, as for a route: it sets the cases the use case is expected to cover. */
   readonly access: HttpAccess;
   /**
-   * Receives the actor who makes the gestures, then the input the step passed. The actor is the library's `Actor`, a
+   * Receives the actor who makes the gestures, then the input the step passed. The actor is the library's `UIActor`, a
    * class of the project with members of its own being refused: whoever plays it, the application decides who may, and
    * what the exec needs of them comes through the input.
    */
-  readonly exec: (actor: Actor, input: I) => R | Promise<R>;
+  readonly exec: (actor: UIActor, input: I) => R | Promise<R>;
 }
 
 export interface UiUseCaseDefinition<I, R> {
@@ -133,19 +138,19 @@ export interface UiUseCaseDefinition<I, R> {
   readonly ui: UiEntry<I, R>;
 }
 
-/** A use case a message triggers: it names the event, declared once by its producer (`Events.message`). */
+/** A use case a message triggers: it names the event, declared once by its producer (`Messages.create`). */
 export interface MessageEntry<Payload> {
-  readonly message: MessageEvent<Payload>;
+  readonly message: Message<Payload>;
 }
 
 /**
- * What only a message triggers: no actor performs it, a `When.EventReceived` delivers its event. Its result is
+ * What only a message triggers: no actor performs it, a `When.MessageReceived` delivers its event. Its result is
  * `unknown`: `never` would let what `resultOf` hands back of it cross any assertion unchecked.
  */
 export type MessageUseCase<Payload> = UseCase<never, unknown> & TriggeredByMessage<Payload>;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type AnyHttpEntry = HttpEntry<any, any>;
+type AnyHttpEntry = HttpEntry<any, any, any>;
 
 /** The endpoints of a use case several of them serve, each a complete trigger, by its name. */
 export type HttpTriggers = Readonly<Record<string, AnyHttpEntry>>;
@@ -162,6 +167,16 @@ export interface TriggersDefinition<T extends HttpTriggers> {
   readonly description: string;
   readonly http: T;
 }
+
+type RoutePaths = Readonly<Record<string, string>>;
+
+// `T` stays unconstrained and the paths are inferred apart: a table typed by `T` alone checks no parameter, silently.
+type CheckedTriggers<P extends RoutePaths, T> = {
+  readonly description: string;
+  readonly http: { readonly [K in keyof P]: HttpEntry<any, any, P[K] & string> } & T;
+};
+
+type Triggers<T> = T extends HttpTriggers ? T : never;
 
 export interface UiTriggersDefinition<T extends UiTriggers> {
   readonly description: string;
@@ -184,7 +199,7 @@ export type ResultOfTriggers<T extends AnyTriggers> = { [K in keyof T]: TriggerU
 export class UseCaseOfTriggers<T extends AnyTriggers = HttpTriggers> extends UseCase<never, never> {
   private readonly byName = new Map<string, UseCase<unknown, unknown>>();
 
-  constructor(description: string, entries: T, execOf: (entry: T[keyof T]) => (actor: Actor, input: unknown) => unknown, message?: MessageEvent<unknown>) {
+  constructor(description: string, entries: T, execOf: (entry: T[keyof T]) => (actor: Actor, input: unknown) => unknown, message?: Message<unknown>) {
     const names = Object.keys(entries);
     super({
       description,
@@ -210,14 +225,44 @@ export class UseCaseOfTriggers<T extends AnyTriggers = HttpTriggers> extends Use
   }
 }
 
+/** The use cases of the application, played by `When.ActorPerforms` or triggered by a message. */
 export const UseCases = {
+  /**
+   * Declares what the service or the screen does, and how it is triggered. An `http` or `ui` entry may also be a table
+   * of named triggers, chosen with `.by(name)`.
+   *
+   * ```ts
+   * // http: a route of the service. `access` is 'public', 'authenticated' or 'login'.
+   * UseCases.create({ description: 'Place an order', http: { route: { method: 'POST', path: '/orders' },
+   *   access: 'authenticated', exec: (http, order: Order) => http.call({ body: order }) } });
+   * // ui: gestures of the actor on the screen.
+   * UseCases.create({ description: 'Add to the cart', ui: { access: 'public', exec: async (customer, sku: string) => {
+   *   await customer.open(ProductPage, { sku });
+   *   await customer.click(ProductPage.addToCart);
+   * } } });
+   * // message: only a message triggers it, no actor performs it.
+   * UseCases.create({ description: 'Ship a paid order', message: orderPaid });
+   * ```
+   */
   create: createUseCase as {
-    <R, I = void, Payload = unknown>(definition: UseCaseDefinition<I, R> & MessageEntry<Payload>): UseCase<I, R> & TriggeredByMessage<Payload>;
-    <R, I = void>(definition: UseCaseDefinition<I, R>): UseCase<I, R>;
-    <T extends HttpTriggers, Payload>(definition: TriggersDefinition<T> & MessageEntry<Payload>): UseCaseOfTriggers<T> & TriggeredByMessage<Payload>;
-    <T extends HttpTriggers>(definition: TriggersDefinition<T>): UseCaseOfTriggers<T>;
+    /** A use case triggered by a route of the service. `exec: (http, order: Order) => http.call({ body: order })`. A `message` also triggers it. */
+    <R, I = void, Payload = unknown, const P extends string = string>(definition: UseCaseDefinition<I, R, P> & MessageEntry<Payload>): UseCase<I, R> & TriggeredByMessage<Payload>;
+    /** A use case triggered by a route of the service. `exec: (http, order: Order) => http.call({ body: order })` */
+    <R, I = void, const P extends string = string>(definition: UseCaseDefinition<I, R, P>): UseCase<I, R>;
+    // The next two only answer a type argument written by hand: inferred, `T` is `never` and no table fits.
+    /** Several routes serve this use case, one named trigger each, chosen with `.by(name)`. A `message` also triggers it. */
+    <T extends HttpTriggers = never, Payload = never>(definition: TriggersDefinition<NoInfer<T>> & MessageEntry<NoInfer<Payload>>): UseCaseOfTriggers<T> & TriggeredByMessage<Payload>;
+    /** Several routes serve this use case, one named trigger each, chosen with `.by(name)`. */
+    <T extends HttpTriggers = never>(definition: TriggersDefinition<NoInfer<T>>): UseCaseOfTriggers<T>;
+    /** Several routes serve this use case, one named trigger each, chosen with `.by(name)`. A `message` also triggers it. */
+    <const P extends RoutePaths, T, Payload>(definition: CheckedTriggers<P, T> & MessageEntry<Payload>): UseCaseOfTriggers<Triggers<T>> & TriggeredByMessage<Payload>;
+    /** Several routes serve this use case, one named trigger each, chosen with `.by(name)`. */
+    <const P extends RoutePaths, T>(definition: CheckedTriggers<P, T>): UseCaseOfTriggers<Triggers<T>>;
+    /** A use case of the screen. `exec: async (customer) => customer.click(CartPage.order)` */
     <R, I = void>(definition: UiUseCaseDefinition<I, R>): UseCase<I, R>;
+    /** Several ways on the screen, one named trigger each, chosen with `.by(name)`. */
     <T extends UiTriggers>(definition: UiTriggersDefinition<T>): UseCaseOfTriggers<T>;
+    /** Triggered by a message only, no actor performs it. `{ description: 'Ship a paid order', message: orderPaid }` */
     <Payload>(definition: { readonly description: string } & MessageEntry<Payload>): MessageUseCase<Payload>;
   },
 };
@@ -239,13 +284,13 @@ function createUseCase(
     readonly description: string;
     readonly http?: AnyHttpEntry | HttpTriggers;
     readonly ui?: AnyUiEntry | UiTriggers;
-    readonly message?: MessageEvent<unknown>;
+    readonly message?: Message<unknown>;
   },
 ): UseCase<unknown, unknown> {
   const { http, ui, message, description } = definition;
   if (ui !== undefined) return createUiUseCase(description, ui, http !== undefined || message !== undefined);
   if (http === undefined && message === undefined) throw noEntry(description);
-  if (message !== undefined) triggeredByEvent.set(message.event, [...useCasesTriggeredBy(message.event), description]);
+  if (message !== undefined) triggeredByEvent.set(message.name, [...useCasesTriggeredBy(message.name), description]);
   if (http !== undefined && isTriggerTable(http)) {
     for (const [name, entry] of Object.entries(http)) refuseIncompleteEntry(description, entry, name);
     return new UseCaseOfTriggers(description, http, httpExecOf, message) as unknown as UseCase<unknown, unknown>;
@@ -283,6 +328,7 @@ function isTriggerTable<E extends AnyHttpEntry | AnyUiEntry>(entry: E | Readonly
 
 function uiExecOf(description: string): (entry: AnyUiEntry) => (actor: Actor, input: unknown) => unknown {
   return (entry) => async (actor, input) => {
+    refuseBackActorOnAScreen(actor, description);
     if (entry.access === 'login') await screenAccess.beginSignIn(actor);
     return uiOpenings.during(actor, description, () => entry.exec(actor, input));
   };
@@ -307,7 +353,7 @@ function screenAndRoute(description: string): Error {
 }
 
 function httpExecOf(entry: AnyHttpEntry): (actor: Actor, input: unknown) => unknown {
-  return (actor, input) => entry.exec(httpClientFor(entry.route, () => presentForRequest(actor)), input);
+  return (actor, input) => entry.exec(httpClientFor(entry.route, () => presentForRequest(actor), () => localeOf(actor)), input);
 }
 
 function refuseIncompleteEntry(description: string, entry: AnyHttpEntry, trigger?: string): void {
@@ -330,14 +376,18 @@ function unknownTrigger(description: string, name: string, triggers: readonly st
 
 function triggeredByMessageOnly(description: string): Error {
   return new Error(
-    `The use case "${description}" is triggered by a message, not by an actor: deliver its event with incoming.deliver(<event>, payload) in a When.EventReceived, ` +
+    // night-review:start message-rename
+    `The use case "${description}" is triggered by a message, not by an actor: deliver its message with incoming.deliver(<message>, payload) in a When.MessageReceived, ` +
       'and tag the scenario @use-case:<its name>.',
+    // night-review:end
   );
 }
 
 function noEntry(description: string): Error {
   return new Error(
-    `The use case "${description}" says no way to trigger it: give it an http section (route, access, exec), a ui section (access, exec) or a message (an event declared with Events.message).`,
+    // night-review:start message-rename
+    `The use case "${description}" says no way to trigger it: give it an http section (route, access, exec), a ui section (access, exec) or a message (declared with Messages.create).`,
+    // night-review:end
   );
 }
 
@@ -352,12 +402,15 @@ function undeclaredAccess(description: string, route: HttpRoute, trigger?: strin
  */
 export function nothingPerformed(actorName: string | undefined): Error {
   return new Error(
+    // night-review:start message-rename
     `${actorName === undefined ? 'No use case was played' : `"${actorName}" played no use case`} in this scenario. A Then observes ` +
       'the act the When produced — check that the When comes first, and that it goes ' +
-      'through a declared use case by performs, which a When that calls the application itself does not. A phrase ' +
-      'shared with scenarios not migrated yet keeps its former body for them, with .forLegacyScenarios. If the scenario is triggered by an event ' +
-      '(When.EventReceived), it has no Result: an event returns no business ' +
+      'through a declared use case by performs, which a When that calls the application itself does not, nor a ' +
+      'When.ActorInteractsWithUI, made of gestures only. A phrase ' +
+      'shared with scenarios not migrated yet keeps its former body for them, with .forLegacyScenarios. If the scenario is triggered by a message ' +
+      '(When.MessageReceived), it has no Result: a message returns no business ' +
       'result — describe its reaction through its effects (Then.Fact).',
+    // night-review:end
   );
 }
 

@@ -52,7 +52,8 @@ export function proposeConnections(variables: readonly SuiteVariable[], dependen
   const reference = (name: string | undefined) => (name === undefined ? undefined : `\${${name}}`);
 
   const mock = first(/(MOCK|WIREMOCK|STUB)[A-Z0-9_]*URL$/);
-  const baseUrl = first(/(BASE_URL|API_URL|APP_URL)$/, /MOCK|WIREMOCK|STUB/);
+  // `SERVICE_URL` only as a whole name: `PAYMENT_SERVICE_URL` is the address of a dependency.
+  const baseUrl = first(/(BASE_URL|API_URL|APP_URL)$/, /MOCK|WIREMOCK|STUB/) ?? first(/^(TEST_|E2E_|INTEGRATION_)?(SERVICE|SERVER|APPLICATION)_URL$/);
   const databaseUrl = first(/^(DATABASE|DB)_URL$|_DATABASE_URL$|_DB_URL$/);
   const brokerUrl = first(/BROKER_URL$/);
   const broker = first(/KAFKA_BROKERS?$|_BROKERS?$/);

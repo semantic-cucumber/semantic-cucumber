@@ -1,4 +1,5 @@
-import type { DomProjection, OutcomeHighlight } from '@semantic-cucumber/system';
+
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 
 /** One system a step read, and what it saw — the last read wins, which is the one a `within` passed on. */
 export interface StepRead {
@@ -28,7 +29,7 @@ export class StepReads {
 /** What an outcome keyframe must show: whether the step read the screen, and what to mark. */
 export interface OutcomePlan {
   readonly onScreen: boolean;
-  readonly highlights: readonly OutcomeHighlight[];
+  readonly highlights: readonly Adapters.OutcomeHighlight[];
 }
 
 /**
@@ -38,9 +39,9 @@ export interface OutcomePlan {
  */
 export function outcomePlan(reads: readonly StepRead[], matchedIn: (observed: unknown) => readonly unknown[] | undefined): OutcomePlan {
   let onScreen = false;
-  const highlights: OutcomeHighlight[] = [];
+  const highlights: Adapters.OutcomeHighlight[] = [];
   for (const read of reads) {
-    const screen = (read.system as { screen?: { projection?: DomProjection } } | null)?.screen;
+    const screen = (read.system as { screen?: { projection?: Adapters.DomProjection } } | null)?.screen;
     if (screen === undefined) continue;
     onScreen = true;
     if (screen.projection === undefined) continue;

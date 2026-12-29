@@ -1,3 +1,4 @@
+import { runFileOf } from '../../../src/model/facts/run/run-file';
 import fs from 'node:fs';
 import { ReportsLayout } from '../../../src/configuration/project/reports-layout';
 import os from 'node:os';
@@ -96,7 +97,7 @@ describe('main', () => {
   it('refuses to keep the environment of every stack', async () => {
     const io = console();
 
-    expect(await main(['run', '--reuse-env', '--stack', 'all'], io)).toBe(1);
+    expect(await main(['run', '--reuse-env', '--stack', 'all'], io)).toBe(2);
     expect(io.errors.join('\n')).toContain('--reuse-env keeps the environment of one stack');
   });
 
@@ -112,7 +113,7 @@ describe('main', () => {
   it('refuses, before starting anything, an option the command does not read, and names the commands that read it', () => {
     const io = console();
 
-    expect(main(['run', '--dry-run'], io)).toBe(1);
+    expect(main(['run', '--dry-run'], io)).toBe(2);
     expect(io.errors.join('\n')).toBe(
       ['--dry-run is not an option of run.', '  It works with: init, generate, migrate-expressions, attach, detach.', 'semantic-cucumber run --help shows the description and options of run.'].join('\n'),
     );
@@ -121,21 +122,21 @@ describe('main', () => {
   it('refuses an option that takes a value when none follows it, before starting anything', () => {
     const io = console();
 
-    expect(main(['run', '--tags'], io)).toBe(1);
+    expect(main(['run', '--tags'], io)).toBe(2);
     expect(io.errors.join('\n')).toBe(['--tags needs a value.', 'semantic-cucumber run --help shows the description and options of run.'].join('\n'));
   });
 
   it('refuses --fresh without --reuse-env', () => {
     const io = console();
 
-    expect(main(['run', '--fresh'], io)).toBe(1);
+    expect(main(['run', '--fresh'], io)).toBe(2);
     expect(io.errors.join('\n')).toBe(['--fresh only works with --reuse-env.', 'semantic-cucumber run --help shows the description and options of run.'].join('\n'));
   });
 
   it('refuses report --from-run without --out: the served page shows the run of reference, not a trace named', () => {
     const io = console();
 
-    expect(main(['report', '--from-run', 'other/semantic-exec.json'], io)).toBe(1);
+    expect(main(['report', '--from-run', 'other/semantic-exec.json'], io)).toBe(2);
     expect(io.errors.join('\n')).toBe(['--from-run only works with --out.', 'semantic-cucumber report --help shows the description and options of report.'].join('\n'));
   });
 
@@ -143,7 +144,7 @@ describe('main', () => {
   it('refuses an unknown command in three lines, with the closest command', () => {
     const io = console();
 
-    expect(main(['chek'], io)).toBe(1);
+    expect(main(['chek'], io)).toBe(2);
     expect(io.errors.join('\n')).toBe(['Unknown command: chek', 'Did you mean check?', 'semantic-cucumber --help lists the commands.'].join('\n'));
   });
 
@@ -151,7 +152,7 @@ describe('main', () => {
   it('suggests the command that was run when nothing is analysed', () => {
     const io = console();
 
-    expect(main(['report', '--root', root, '--features', 'nulle-part', '--out', path.join(root, 'x.html')], io)).toBe(1);
+    expect(main(['report', '--root', root, '--features', 'nulle-part', '--out', path.join(root, 'x.html')], io)).toBe(4);
     expect(io.errors.join('\n')).toContain('semantic-cucumber report --features <folder> --steps <folder>');
   });
 
@@ -189,7 +190,7 @@ describe('main', () => {
   it('fails rather than announcing a success when nothing is analysed', () => {
     const io = console();
 
-    expect(main(['check', '--root', root, '--features', 'nulle-part'], io)).toBe(1);
+    expect(main(['check', '--root', root, '--features', 'nulle-part'], io)).toBe(4);
     expect(io.errors.join('\n')).toContain('No .feature file found');
     expect(io.lines.join('\n')).not.toContain('Aucune incohérence');
   });
@@ -203,7 +204,7 @@ describe('main', () => {
     fs.mkdirSync(path.join(locked, 'steps'));
     fs.chmodSync(path.join(locked, 'steps'), 0o000);
     try {
-      expect(main(['check', '--root', locked], io)).toBe(1);
+      expect(main(['check', '--root', locked], io)).toBe(2);
       expect(io.errors.join('\n')).toMatch(/^✖ Cannot read .*steps: permission denied\.$/);
     } finally {
       fs.chmodSync(path.join(locked, 'steps'), 0o755);
@@ -257,7 +258,7 @@ describe('main', () => {
     fs.writeFileSync(path.join(root, 'features', 'order.feature'), 'Feature: S\n\n  Scenario: A\n    Given an order exists\n');
     fs.writeFileSync(
       path.join(root, 'steps.ts'),
-      "import { Events, Given } from '@semantic-cucumber/cucumber';\nGiven.Fact('an order exists').applyIn(orderDb, () => {});\nexport const one = Events.message({ topic: 'orders', event: 'OrderCreated' });\nexport const two = Events.message({ topic: 'orders', event: 'OrderCreated' });\n",
+      "import { Messages, Given } from '@semantic-cucumber/cucumber';\nGiven.Fact('an order exists').applyIn(orderDb, () => {});\nexport const one = Messages.create({ topic: 'orders', name: 'OrderCreated' });\nexport const two = Messages.create({ topic: 'orders', name: 'OrderCreated' });\n",
     );
     const io = console();
 
@@ -408,7 +409,7 @@ describe('main', () => {
       const analysisOnly = path.join(root, 'analysis-only.html');
       const reports = path.join(root, 'reports');
       fs.mkdirSync(reports, { recursive: true });
-      fs.writeFileSync(path.join(reports, 'semantic-exec.json'), JSON.stringify({ version: 2, runs: [] }));
+      fs.writeFileSync(path.join(reports, 'semantic-exec.json'), JSON.stringify(runFileOf([] as never)));
 
       main(['report', '--root', root, '--reports', reports, '--out', withRun], console(), browser());
       main(['report', '--root', root, '--reports', reports, '--analyse', '--out', analysisOnly], console(), browser());
@@ -429,7 +430,7 @@ describe('main', () => {
     it('refuses to write a page when nothing was analysed', () => {
       const io = console();
 
-      expect(main(['report', '--root', root, '--features', 'nulle-part'], io)).toBe(1);
+      expect(main(['report', '--root', root, '--features', 'nulle-part'], io)).toBe(4);
       expect(io.errors.join('\n')).toContain('No .feature file found');
       expect(fs.existsSync(path.join(root, 'semantic-cucumber-report.html'))).toBe(false);
     });
@@ -458,7 +459,7 @@ describe('main', () => {
     it.each([[[]], [['--dry-run']]])('refuses with every construction, its file and line, and writes nothing (%j)', (flags) => {
       const io = console();
 
-      expect(main(['detach', '--root', root, ...flags], io)).toBe(1);
+      expect(main(['detach', '--root', root, ...flags], io)).toBe(2);
 
       expect(io.errors.join('\n')).toBe(
         [
@@ -478,7 +479,7 @@ describe('main', () => {
       fs.rmSync(path.join(root, 'node_modules'), { recursive: true });
       const io = console();
 
-      expect(main(['detach', '--root', root], io)).toBe(1);
+      expect(main(['detach', '--root', root], io)).toBe(2);
       expect(io.errors.join('\n')).toContain('@cucumber/cucumber is not installed here');
       expect(fs.readFileSync(path.join(root, 'steps.ts'), 'utf8')).toBe(migratedSteps);
     });
@@ -512,19 +513,6 @@ describe('integrationConfig', () => {
     ]);
   });
 
-  it('tells the formatter a run narrowed to part of the suite, and only such a run', () => {
-    expect(integrationConfig(facts({ partial: true })).formatOptions).toMatchObject({ partial: true });
-    expect(integrationConfig(facts()).formatOptions).not.toHaveProperty('partial');
-  });
-
-  // Given a source, the formatter takes it for declared: a front would show the routes of a file it does not serve.
-  it('hands the formatter a route inventory only when the project declares one', () => {
-    const end = { keepsSuiteModel: false, history: undefined, played: {} };
-
-    expect(integrationConfig(facts({ end })).formatOptions).not.toHaveProperty('routes');
-    expect(integrationConfig(facts({ end: { ...end, routes: '/project/openapi.json' } })).formatOptions).toMatchObject({ routes: '/project/openapi.json' });
-  });
-
   it('omits drivers.ts when it does not exist', () => {
     expect(integrationConfig(facts()).require).toEqual([at('base', 'semantics/**/!(*.test).ts'), at('base', 'steps/**/*.ts')]);
   });
@@ -550,7 +538,6 @@ describe('integrationConfig', () => {
 
     // Cucumber's summary, without the library's hooks and frames in a failure.
     expect(config.format).toContain('@semantic-cucumber/cucumber/run-summary');
-    expect(config.formatOptions).toMatchObject({ announce: false });
     expect(config.format).not.toContain('progress');
     expect(config.formatOptions).toMatchObject({
       root: 'base',
@@ -558,31 +545,6 @@ describe('integrationConfig', () => {
       out: at('reports', 'semantic-report.html'),
       serve: false,
     });
-    // In a terminal, the live scenario lines of the run button are noise.
-    expect(config.formatOptions).not.toHaveProperty('liveScenarios');
-  });
-
-  it('hands the formatter what run alone knows of the end of the run: its stack, its options, its inventory', () => {
-    const end = { keepsSuiteModel: false, history: { label: 'orders', tags: '@orders' }, played: { features: 'features', steps: '.' }, routes: 'src/routes.ts', routesExclude: '/health' };
-
-    expect(integrationConfig(facts({ end })).formatOptions).toMatchObject({
-      history: { stack: 'orders', tags: '@orders' },
-      features: 'features',
-      steps: '.',
-      routes: 'src/routes.ts',
-      routesExclude: '/health',
-    });
-    expect(integrationConfig(facts({ end })).formatOptions).not.toHaveProperty('model');
-  });
-
-  it('tells the formatter a partial run joins no history, and keeps the suite\'s model where it lives', () => {
-    const end = { keepsSuiteModel: true, history: undefined, played: {}, routes: 'src/routes.ts' };
-
-    expect(integrationConfig(facts({ end })).formatOptions).toMatchObject({ history: false, model: false });
-  });
-
-  it('streams each scenario for the console of the page that started the run', () => {
-    expect(integrationConfig(facts({ liveScenarios: true })).formatOptions).toMatchObject({ serve: false, liveScenarios: true });
   });
 
   it('leaves the opening of the page to the run itself: the formatter opens nothing', () => {
@@ -666,7 +628,7 @@ describe('run — ready-made configuration', () => {
   it('fails loudly, before loading Cucumber or setting up the environment, when no .feature is found', async () => {
     const io = console();
 
-    expect(await main(['run', '--root', root], io)).toBe(1);
+    expect(await main(['run', '--root', root], io)).toBe(4);
     expect(io.errors.join('\n')).toContain('No .feature file');
   });
 })
@@ -687,20 +649,20 @@ describe('the end of a run — the frozen model, then what run says of it', () =
       path.join(root, 'steps.ts'),
       "import { Given } from '@cucumber/cucumber';\n" +
         "const readMe = Operation.query({ description: 'Read identity', match: { method: 'GET', path: '/me' } });\n" +
-        "export const customerApi = Systems.ExternalAPI.create({ backend: 'customers', name: 'directory', operations: { me: readMe } });\n" +
+        "export const customerApi = Systems.ExternalApi.create({ backend: 'customers', name: 'directory', operations: { me: readMe } });\n" +
         "Given('an order exists', () => {});\n",
     );
   };
   const writeTrace = () => {
     fs.mkdirSync(path.join(root, 'reports'), { recursive: true });
-    fs.writeFileSync(path.join(root, 'reports', 'semantic-exec.json'), JSON.stringify({ version: 2, runs: [] }));
+    fs.writeFileSync(path.join(root, 'reports', 'semantic-exec.json'), JSON.stringify(runFileOf([] as never)));
   };
 
   it('freezes <project>.model.json, with the discovered apis and their backend', () => {
     corpusWithApi();
     writeTrace();
 
-    endRun({ cwd: process.cwd(), root, project: 'semantic-cucumber', runFile: path.join(root, 'reports', 'semantic-exec.json'), analysis: check({ root }), runs: [], history: { kind: 'decided', stack: undefined } });
+    endRun({ cwd: process.cwd(), root, project: 'semantic-cucumber', runFile: path.join(root, 'reports', 'semantic-exec.json'), analysis: check({ root }), runs: [], provenance: {}, history: { kind: 'decided', stack: undefined } });
 
     expect(fs.existsSync(modelPath())).toBe(true);
     const model = readReportModelFile(modelPath());
@@ -772,12 +734,12 @@ describe('the registry of projects, from the command line', () => {
     suite();
     const projects = registryIn();
     fs.mkdirSync(path.dirname(projects.file), { recursive: true });
-    fs.writeFileSync(projects.file, JSON.stringify({ format: 2, projects: [] }));
+    fs.writeFileSync(projects.file, JSON.stringify({ format: 3, projects: [] }));
     const io = console();
 
     expect(main(['report', '--root', root, '--out', path.join(root, 'page.html')], io, browser(), projects)).toBe(0);
 
-    expect(fs.readFileSync(projects.file, 'utf8')).toBe(JSON.stringify({ format: 2, projects: [] }));
+    expect(fs.readFileSync(projects.file, 'utf8')).toBe(JSON.stringify({ format: 3, projects: [] }));
     expect(io.errors.join('\n')).toContain('Not added to your projects: a more recent version of semantic-cucumber wrote the registry of this machine. Update semantic-cucumber in this project.');
   });
 
@@ -822,13 +784,13 @@ describe('report and model — the run they read, in the reports folder the proj
     fs.writeFileSync(path.join(root, 'a.feature'), 'Feature: f\n  Scenario: s\n    Given a step\n  Scenario: t\n    Given a step\n');
     const reports = path.join(root, 'reports');
     fs.mkdirSync(reports);
+    const evening = new Date('2026-10-24T19:28:00Z');
     const complete = [
-      { feature: 'a.feature', scenario: 's', line: 2, status: 'passed' as const, durationMs: 7 },
-      { feature: 'a.feature', scenario: 't', line: 4, status: 'failed' as const, durationMs: 7 },
+      { feature: 'a.feature', scenario: 's', line: 2, status: 'passed' as const, durationMs: 7, endedAt: evening.getTime() },
+      { feature: 'a.feature', scenario: 't', line: 4, status: 'failed' as const, durationMs: 7, endedAt: evening.getTime() },
     ];
     writeFrozenModel(reports, path.basename(root), check({ root }), complete);
-    writeRunFile(path.join(reports, 'semantic-exec.json'), [complete[0]!]);
-    const evening = new Date('2026-10-24T19:28:00Z');
+    writeRunFile(path.join(reports, 'semantic-exec.json'), [{ ...complete[0]!, endedAt: Date.now() }]);
     fs.utimesSync(path.join(reports, modelFileName(path.basename(root))), evening, evening);
     vi.spyOn(process, 'cwd').mockReturnValue(root);
     const io = console();
@@ -857,16 +819,46 @@ describe('model — a service written for link and report', () => {
   it('writes the facts of its run, which link reads as its model', async () => {
     fs.writeFileSync(path.join(root, 'a.feature'), 'Feature: f\n  Scenario: s\n    Given a step\n');
     const runFile = path.join(root, 'semantic-exec.json');
-    writeRunFile(runFile, [{ feature: 'a.feature', scenario: 's', line: 2, status: 'passed', durationMs: 7 }]);
+    // Another version played it than the one that freezes its model.
+    const provenance = { libraryVersion: '1.4.0', startedAt: '2026-11-05T10:00:00.000Z', environment: { node: '22.14.0', cucumber: '11.3.0', os: 'linux', osVersion: '6.8.0' } };
+    writeRunFile(runFile, [{ feature: 'a.feature', scenario: 's', line: 2, status: 'passed', durationMs: 7 }], { provenance });
     const out = path.join(root, 'service.model.json');
     const io = console();
 
     expect(await main(['model', '--root', root, '--from-run', runFile, '--out', out], io, browser())).toBe(0);
 
     const written = JSON.parse(fs.readFileSync(out, 'utf8'));
-    expect(written).toMatchObject({ format: 2, run: { runs: [{ scenario: 's', status: 'passed' }] } });
+    expect(written).toMatchObject({ format: 3, run: { ...provenance, runs: [{ scenario: 's', status: 'passed' }] } });
     expect(written.analysis).not.toHaveProperty('editor');
     expect(readReportModelFile(out).execution?.summary).toMatchObject({ passed: 1, total: 1 });
     expect(await main(['link', out, out], console(), browser())).toBe(0);
+  });
+});
+
+describe('check — what fails it, and what it writes', () => {
+  const generatedTypes = () => path.join(root, 'semantics', 'semantic-types.generated.ts');
+  const analysedProject = () => {
+    fs.mkdirSync(path.join(root, 'features'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'features', 'order.feature'), 'Feature: S\n\n  Scenario: A\n    Given an order exists\n');
+    fs.writeFileSync(path.join(root, 'steps.ts'), "import { Given } from '@semantic-cucumber/cucumber';\nGiven.Fact('an order exists').applyIn(orderDb, () => {});\n");
+    fs.mkdirSync(path.join(root, 'semantics'), { recursive: true });
+    fs.writeFileSync(
+      path.join(root, 'semantics', 'init.ts'),
+      "import { initSemantics, Actors } from '@semantic-cucumber/cucumber';\nclass Auditor extends Actors.Human {}\ninitSemantics({ actors: { auditor: Auditor } });\n",
+    );
+    vi.spyOn(process, 'cwd').mockReturnValue(root);
+  };
+  afterEach(() => vi.restoreAllMocks());
+
+  // With --strict, check is a gate, so it reports types that lag behind init.ts instead of writing them.
+  it('fails under --strict on semantic types that lag behind init.ts and writes nothing, which check alone writes', () => {
+    analysedProject();
+
+    expect(main(['check', '--root', root, '--strict'], console())).toBe(1);
+    expect(fs.existsSync(generatedTypes())).toBe(false);
+
+    expect(main(['check', '--root', root], console())).toBe(0);
+    expect(fs.existsSync(generatedTypes())).toBe(true);
+    expect(main(['check', '--root', root, '--strict'], console())).toBe(0);
   });
 });

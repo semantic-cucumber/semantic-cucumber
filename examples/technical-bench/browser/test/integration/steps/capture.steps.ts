@@ -2,9 +2,9 @@ import { Then, When, within } from '@semantic-cucumber/cucumber';
 
 import { CrowdPage, DraftsPage, MisplacedPage, WidgetsPage } from '../semantics/pages/capture.page';
 
-When.ActorPerforms('{actor} opens the notes', ({ actor }) => actor.open(MisplacedPage));
+When.ActorInteractsWithUI('{actor} opens the notes', ({ actor }) => actor.open(MisplacedPage));
 
-When.ActorPerforms('{actor} clicks the notice, the frame of the save button and the label of the box', async ({ actor }) => {
+When.ActorInteractsWithUI('{actor} clicks the notice, the frame of the save button and the label of the box', async ({ actor }) => {
   await actor.open(DraftsPage);
   await actor.click(DraftsPage.notice);
   await actor.click(DraftsPage.saveFrame);
@@ -12,9 +12,9 @@ When.ActorPerforms('{actor} clicks the notice, the frame of the save button and 
   await actor.click(DraftsPage.rememberRow);
 });
 
-When.ActorPerforms('{actor} opens the crowd', ({ actor }) => actor.open(CrowdPage));
+When.ActorInteractsWithUI('{actor} opens the crowd', ({ actor }) => actor.open(CrowdPage));
 
-When.ActorPerforms('{actor} rates the shop five', async ({ actor }) => {
+When.ActorInteractsWithUI('{actor} rates the shop five', async ({ actor }) => {
   await actor.open(WidgetsPage);
   await actor.click(WidgetsPage.rateFive);
 });

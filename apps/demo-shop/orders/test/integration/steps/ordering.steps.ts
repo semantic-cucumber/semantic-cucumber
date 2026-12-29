@@ -12,7 +12,7 @@ import { payments } from '../semantics/systems/payments';
 
 // The catalogue keeps prices in cents; a phrase writes them as a shopper reads them.
 Given.Fact('the catalog sells {sku:string} at {price:float}').applyIn(catalog.readProduct, (readProduct, { sku, price }) =>
-  readProduct.whenParams({ sku }).succeeds({ sku, price: Math.round(price * 100), status: 'ON_SALE' }),
+  readProduct.whenParams({ sku }).succeedsWith(200, { sku, price: Math.round(price * 100), status: 'ON_SALE' }),
 );
 
 Given.Fact('the catalog no longer sells {sku:string}').applyIn(catalog.readProduct, (readProduct, { sku }) => readProduct.whenParams({ sku }).unknownResource());
@@ -20,11 +20,11 @@ Given.Fact('the catalog no longer sells {sku:string}').applyIn(catalog.readProdu
 Given.Fact('the catalog is unavailable').applyIn(catalog, (catalog) => catalog.unavailable());
 
 Given.Fact('inventory can reserve the stock').applyIn(inventory.reserveStock, (reserveStock) =>
-  reserveStock.succeeds({ outcome: 'RESERVED' }),
+  reserveStock.succeedsWith(200, { outcome: 'RESERVED' }),
 );
 
 Given.Fact('inventory is out of stock').applyIn(inventory.reserveStock, (reserveStock) =>
-  reserveStock.succeeds({ outcome: 'SHORTAGE' }),
+  reserveStock.succeedsWith(200, { outcome: 'SHORTAGE' }),
 );
 
 Given.Fact('{customer} has an order {orderId:string} that is {status:string}').applyIn(ordersDb, (ordersDb, { customer, orderId, status }) =>
@@ -57,7 +57,7 @@ Given.Fact('{customer} placed the order {orderId:string} under the idempotency k
 
 Given.Fact('inventory is unavailable').applyIn(inventory, (inventory) => inventory.unavailable());
 
-Given.Fact('inventory can release the stock').applyIn(inventory.releaseStock, (releaseStock) => releaseStock.succeeds());
+Given.Fact('inventory can release the stock').applyIn(inventory.releaseStock, (releaseStock) => releaseStock.succeedsWith(204));
 
 Given.Fact('inventory cannot release the stock').applyIn(inventory.releaseStock, (releaseStock) => releaseStock.unavailable());
 
@@ -67,7 +67,7 @@ Given.Fact('{customer} paid the order {orderId:string}, since cancelled')
   .applyIn(ordersDb, (db, { customer, orderId }) =>
     db.tables.orders.insert({ id: orderId, customer: customer.email, sku: 'mug-blue', quantity: 1, status: 'CANCELLED', visibility: 'SHOWN' }),
   )
-  .applyIn(payments.refundPayment, (refundPayment, { orderId }) => refundPayment.whenBody.contains({ orderId }).succeeds({ orderId }));
+  .applyIn(payments.refundPayment, (refundPayment, { orderId }) => refundPayment.whenBody.matches({ orderId }).succeedsWith(200, { orderId }));
 
 // The order is placed in its owner's scope, which the customer's scopes() compare with.
 Given.ResourceInScope('an order {orderId:resource} placed by {owner:scope}').applyIn(ordersDb, (db, { orderId, owner }) =>

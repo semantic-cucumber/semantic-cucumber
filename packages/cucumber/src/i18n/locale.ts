@@ -33,12 +33,18 @@ function isSet(value: string | undefined): value is string {
   return value !== undefined && value.trim() !== '';
 }
 
+export class UnsupportedLocaleError extends Error {
+  constructor(value: string, source: string) {
+    super(`Unsupported locale "${value}" in ${source}; supported: ${SUPPORTED_LOCALES.join(', ')}.`);
+  }
+}
+
 /** A regional tag (`fr-FR`) settles on its language: the catalogs are per language. */
 function supportedLocale(value: string, source: string): Locale {
   const language = value.trim().split(/[-_]/)[0]?.toLowerCase();
   const supported = SUPPORTED_LOCALES.find((locale) => locale === language);
   if (supported === undefined) {
-    throw new Error(`Unsupported locale "${value}" in ${source}; supported: ${SUPPORTED_LOCALES.join(', ')}.`);
+    throw new UnsupportedLocaleError(value, source);
   }
   return supported;
 }

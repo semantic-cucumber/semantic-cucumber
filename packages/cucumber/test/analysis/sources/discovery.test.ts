@@ -78,7 +78,7 @@ describe('discover', () => {
   it('lists every source file searched, whatever it imports', () => {
     writeProject({
       'test/steps/order.steps.ts': STEPS,
-      'test/semantics/browser.ts': "import { front } from '@semantic-cucumber/playwright';\n",
+      'test/semantics/browser.ts': "import { front } from '@semantic-cucumber/system';\n",
     });
 
     expect(discover(root).sourceFiles.map((f) => path.basename(f)).sort()).toEqual(['browser.ts', 'order.steps.ts']);
@@ -91,6 +91,12 @@ describe('discover', () => {
     });
 
     expect(discover(root).featureFiles).toHaveLength(1);
+  });
+
+  it('keeps a file that imports only the entry of the front', () => {
+    writeProject({ 'semantics/customer.actor.ts': "import { Actors } from '@semantic-cucumber/cucumber/front';\nexport class Customer extends Actors.Human {}\n" });
+
+    expect(discover(root).stepFiles).toEqual([path.join(root, 'semantics/customer.actor.ts')]);
   });
 });
 
@@ -131,16 +137,16 @@ describe('check', () => {
 
 describe('check — the use case a scenario of an event tests', () => {
   const sources = {
-    'test/integration/semantics/events/orders.ts': `import { Events } from '@semantic-cucumber/cucumber';
-export const orderCancelled = Events.message<{ orderId: string }>({ topic: 'orders', event: 'OrderCancelled' });
+    'test/integration/semantics/messages/orders.ts': `import { Messages } from '@semantic-cucumber/cucumber';
+export const orderCancelled = Messages.create<{ orderId: string }>({ topic: 'orders', name: 'OrderCancelled' });
 `,
     'test/integration/semantics/domains/shipping/use-cases.ts': `import { UseCases } from '@semantic-cucumber/cucumber';
-import { orderCancelled } from '../../events/orders';
+import { orderCancelled } from '../../messages/orders';
 export const stopShipment = UseCases.create({ description: 'Stop the shipment of a cancelled order', message: orderCancelled });
 `,
     'test/integration/steps/shipping.steps.ts': `import { When } from '@semantic-cucumber/cucumber';
-import { orderCancelled } from '../semantics/events/orders';
-When.EventReceived('orders cancels the order {word}', (incoming, { word }) => incoming.deliver(orderCancelled, { orderId: word }));
+import { orderCancelled } from '../semantics/messages/orders';
+When.MessageReceived('orders cancels the order {word}', (incoming, { word }) => incoming.deliver(orderCancelled, { orderId: word }));
 `,
   };
 
@@ -278,6 +284,17 @@ export const ${name} = UseCases.create({ description: '${name}', http: { route: 
     expect(check({ root }).orphanDomains).toEqual([
       { domain: 'housekeeping', directory: 'test/integration/semantics/domains/housekeeping' },
     ]);
+  });
+
+  it('does not take a file directly under semantics/domains/ for a domain', () => {
+    writeProject({
+      'test/integration/features/order/a.feature': FEATURE,
+      'test/integration/steps/order.steps.ts': STEPS,
+      'test/integration/semantics/domains/order/use-cases.ts': useCase('readOrder'),
+      'test/integration/semantics/domains/shared-use-cases.ts': useCase('ping'),
+    });
+
+    expect(check({ root }).orphanDomains).toEqual([]);
   });
 
   it('takes a folder of features/ that semantics/ has not yet as a migration under way, not a fault', () => {

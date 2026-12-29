@@ -29,3 +29,7 @@ const misplacedCommandQuery = Operation.command({
   },
 });
 void misplacedCommandQuery;
+
+Operation.query({ description: 'Read the orders', match: { method: 'GET', path: '/api/orders' } });
+// @ts-expect-error a mistyped method would leave a mock that never answers.
+Operation.query({ description: 'Read the orders', match: { method: 'PSOT', path: '/api/orders' } });

@@ -573,6 +573,24 @@
       "key": "family.partner"
      },
      "system": "inventory:reservations"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "events.created",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:audit"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "orders.updated",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:orders"
     }
    ],
    "eyebrow": {
@@ -790,7 +808,17 @@
     ],
     "summary": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "family": "database",
+     "generic": false,
+     "label": "orders.updated",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:orders"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {
@@ -1495,6 +1523,24 @@
       "key": "family.partner"
      },
      "system": "inventory:reservations"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "events.created",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:audit"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "orders.created",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:orders"
     }
    ],
    "eyebrow": {
@@ -1787,6 +1833,24 @@
       "key": "family.partner"
      },
      "system": "payments:refunds"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "events.created",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:audit"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "orders.updated",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:orders"
     }
    ],
    "eyebrow": {

@@ -1,5 +1,6 @@
-import { Actors, initSemantics } from '@semantic-cucumber/cucumber';
-import { front } from '@semantic-cucumber/playwright';
+import { initSemantics } from '@semantic-cucumber/cucumber';
+import { Actors } from '@semantic-cucumber/cucumber/front';
+import { front } from '@semantic-cucumber/system';
 
 import { DeskPage } from './pages/desk.page.ts';
 

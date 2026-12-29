@@ -310,7 +310,7 @@ export class EditorProject {
   }
 
   /** The events the project declares, each with the file a step imports it from. */
-  declaredEvents(): (EventDeclaration & { readonly file: string })[] {
+  declaredMessages(): (EventDeclaration & { readonly file: string })[] {
     return this.analysis.events.flatMap((event) => {
       const site = this.analysis.editor.sites.events.find((candidate) => candidate.name === event.name);
       return site === undefined ? [] : [{ ...event, file: site.file }];

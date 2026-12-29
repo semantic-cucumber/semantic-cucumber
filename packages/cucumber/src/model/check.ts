@@ -1,9 +1,10 @@
 import path from 'node:path';
 import { discover, fromDirectory } from '../analysis/sources/discovery';
-import { diskSources, type ProjectSources } from '../analysis/sources/project-sources';
+import { diskSources, whenAFile, type ProjectSources } from '../analysis/sources/project-sources';
 import { posixPath } from '../support/posix-path';
+import { withSourcesFollowed } from '../analysis/phrases/followed-sources';
 import { readDeclarationSites, type DeclarationSites } from '../analysis/declarations/declaration-sites';
-import { readInfra, type InfraRead } from '../analysis/declarations/infra';
+import { readInfra, shapeOfEverySuite, type InfraRead } from '../analysis/declarations/infra';
 import { readSystemDeclarations, resolveSystemSites, type SystemSite } from '../analysis/declarations/system-sites';
 import { readFeature, type StepOccurrence } from '../analysis/sources/feature-corpus';
 import { buildModels, type ScenarioModel } from './scenario-model';
@@ -16,10 +17,11 @@ import { domainOfPath, readActions, type AccessProblem, type ActionDeclaration, 
 import { readActorProperties } from '../analysis/declarations/actor-properties';
 import { eventAddressProblems, producerOfPath, readEvents, type EventDeclaration } from '../analysis/declarations/events';
 import { messageFactoryProblems, type MessageFactoryProblems } from '../analysis/checks/message-factories';
+import { sharedMessageNames, type SharedMessageName } from '../analysis/checks/shared-message-names';
 import { actorRegistrations, readActorKinds, readActorRoles, readActorTypeByClass, type ActorKind } from '../analysis/declarations/actor-kinds';
-import { readSystemFamilies, BROWSER_ROUTE, BROWSER_STORAGE, BROWSER_COOKIES, type SystemFamily } from '../analysis/declarations/families';
+import { readSystemFamilies, BROWSER_STATE_FAMILIES, type SystemFamily } from '../analysis/declarations/families';
 import { familiesOfPage } from '../analysis/declarations/page-families';
-import { miswrittenPageRoutesOf, pageVariableOf, readPages, unreadLocatorsOf, type PageDeclaration } from '../analysis/declarations/pages';
+import { miswrittenPageRoutesOf, readPages, unreadLocatorsOf, type PageDeclaration } from '../analysis/declarations/pages';
 import { readOperations, readOperationBindings, buildApiInventory, declaredRoutes, type ApiSystem } from '../analysis/phrases/operations';
 import { routeOverlaps, type DeclaredRoute, type RouteOverlap } from '../vocabulary/route-overlaps';
 import { mountPointProblems, type MountPointProblem } from '@semantic-cucumber/system/internal';
@@ -30,8 +32,14 @@ import { readActorTypes, readParameterTypes } from '../analysis/phrases/paramete
 import { readDeclarations, readStubHelpers, type StepDeclaration } from '../analysis/declarations/step-declarations';
 import type { UnreadHelperMock } from '../analysis/declarations/helper-calls/helper-calls';
 import { SystemResolver } from './scenario-building/system-resolver';
+import { withHeldSystems, type SystemsOfSteps } from './scenario-building/held-reading';
+import type { HeldSystems } from './facts/run/held-systems';
+import { actionProblemsOf, uiStartsUnread, uiWiderThanPage } from './action-problems';
 import { unresolvedMocksOf, type UnresolvedMock } from './scenario-building/unresolved-mocks';
 import { unusedLegacyBodies, type UnusedLegacyBody } from '../analysis/declarations/legacy-bodies';
+import { misplacedActorsImports, type MisplacedActorsImport } from '../analysis/checks/misplaced-actors-imports';
+import { publicIdentityMembers, type PublicIdentityMember } from '../analysis/checks/public-identity-members';
+import { misplacedActs, type MisplacedAct } from '../analysis/checks/misplaced-acts';
 import { refusalsByRoute, type RefusalByRoute } from '../analysis/checks/refusal-by-route';
 import type { UnreadValue } from '../analysis/sources/written-values';
 import { StepMatcher } from '../analysis/phrases/matcher';
@@ -48,6 +56,7 @@ export interface CheckOptions {
   readonly sources?: ProjectSources;
   /** `mocks.mountPoints` of `semantic-cucumber.json`, by backend: only routes at one address can be shared. */
   readonly mountPoints?: Readonly<Record<string, string>>;
+  readonly heldSystems?: HeldSystems;
 }
 
 export interface CheckResult extends Analysis, MessageFactoryProblems {
@@ -88,6 +97,10 @@ export interface CheckResult extends Analysis, MessageFactoryProblems {
   /** A use case of the screen a visitor may play, starting on a page only a signed-in user sees: the page beside it. */
   readonly uiWiderThanPage: readonly { readonly file: string; readonly line: number; readonly action: string; readonly expression: string }[];
   readonly refusalsByRoute: readonly RefusalByRoute[];
+  readonly misplacedActs: readonly MisplacedAct[];
+  /** `Actors` imported on a front from the entry of a back, or the reverse. */
+  readonly misplacedActorsImports: readonly MisplacedActorsImport[];
+  readonly publicIdentityMembers: readonly PublicIdentityMember[];
   readonly unreadLocators: readonly { readonly file: string; readonly element: string; readonly expression: string }[];
   /** The pages whose route is not written from its first `/`, which the run refuses to declare. */
   readonly miswrittenPageRoutes: readonly MiswrittenPageRoute[];
@@ -95,7 +108,9 @@ export interface CheckResult extends Analysis, MessageFactoryProblems {
   readonly infraShape?: 'front' | 'back';
   /** The events declared more than once, with every place. */
   readonly duplicateEvents: readonly DuplicateEvent[];
-  /** The events whose topic or event is not written in plain. */
+  /** Not refused: the report matches a received message on its name alone. */
+  readonly sharedMessageNames: readonly SharedMessageName[];
+  /** The events whose topic or name is not written in plain. */
   readonly unreadEventAddresses: readonly UnreadEventAddress[];
   /** The scenarios of an event whose `@use-case` tag is missing or names no use case they can test. */
   readonly useCaseTagProblems: readonly UseCaseTagProblem[];
@@ -172,13 +187,14 @@ export interface ActionShapeProblem extends ShapeProblem {
 export function check(options: CheckOptions): CheckResult {
   const sources = options.sources ?? diskSources;
   const reading = projectReadingOf(options, sources);
-  const models = modelsOf(reading);
+  const systems = systemsOfSteps(reading, options.heldSystems);
+  const models = modelsOf(reading, systems);
   const editor = editorAnalysisOf(reading, sources, options.mountPoints ?? {});
   return {
     ...analyse(reading.declarations, reading.occurrences, reading.types),
     models,
-    ...declaredOf(reading),
-    ...problemsOf(reading, models, options.mountPoints),
+    ...declaredOf(reading, systems),
+    ...problemsOf(reading, systems, models, options.mountPoints, shapeOfEverySuite(reading.declarationFiles, whenAFile(sources))),
     featureFiles: reading.featureFiles.length,
     stepFiles: reading.steps.length,
     ...(editor.infra?.shape === undefined ? {} : { infraShape: editor.infra.shape }),
@@ -241,13 +257,13 @@ function projectReadingOf(options: CheckOptions, sources: ProjectSources): Proje
     channelSources: sourceFiles.map((file) => sources.read(file)),
     occurrences: featureFiles.flatMap((file) => readFeature(file, options.root, sources)),
     declarations: stepFiles.flatMap((file) => readDeclarations(file, options.root, stubHelpers, sources, pages)),
-    types: projectTypesOf(steps, declarationFiles),
+    types: projectTypesOf(declarationFiles),
     // An action's domain comes from its folder (`domains/<d>/`), hence the path and not only the content.
-    actionsByFile: steps.map(({ file, relative, source }) => ({ file: relative, actions: readActions(source, domainOfPath(file), file, sources) })),
-    // An event is declared once by its producer, in `semantics/events/<producer>.ts` or in an action's entry: read on
+    actionsByFile: declarationFiles.map(({ file, relative, source }) => ({ file: relative, actions: readActions(source, domainOfPath(file), file, sources) })),
+    // An event is declared once by its producer, in `semantics/messages/<producer>.ts` or in an action's entry: read on
     // every source, steps and systems alike.
     eventsByFile: declarationFiles.map(({ relative, source }) => ({ file: relative, events: readEvents(source, { domain: domainOfPath(relative), producer: producerOfPath(relative) }) })),
-    propertyReadings: steps.map(({ file, relative, source }) => readActorProperties(source, { file, relative, sources })),
+    propertyReadings: declarationFiles.map(({ file, relative, source }) => readActorProperties(source, { file, relative, sources })),
     systems,
   };
 }
@@ -256,13 +272,10 @@ function readFileOf(file: string, root: string, sources: ProjectSources): ReadFi
   return { file, relative: posixPath(path.relative(root, file)), source: sources.read(file) };
 }
 
-function projectTypesOf(steps: readonly ReadFile[], declarationFiles: readonly ReadFile[]): Required<ProjectTypes> {
+function projectTypesOf(declarationFiles: readonly ReadFile[]): Required<ProjectTypes> {
   // The actor types the phrases name: the `actors` map of `initSemantics`, read where it is declared.
-  const actorTypes = [
-    ...steps.flatMap(({ source }) => readActorTypes(source)),
-    ...declarationFiles.flatMap(({ source }) => actorRegistrations(source).map(([type]) => type)),
-  ];
-  return { parameterTypes: steps.flatMap(({ source }) => readParameterTypes(source)), actorTypes: [...new Set(actorTypes)] };
+  const actorTypes = declarationFiles.flatMap(({ source }) => [...readActorTypes(source), ...actorRegistrations(source).map(([type]) => type)]);
+  return { parameterTypes: declarationFiles.flatMap(({ source }) => readParameterTypes(source)), actorTypes: [...new Set(actorTypes)] };
 }
 
 function systemsOf(declarationFiles: readonly ReadFile[], sources: ProjectSources): SystemsReading {
@@ -276,9 +289,7 @@ function systemsOf(declarationFiles: readonly ReadFile[], sources: ProjectSource
     families: [
       ...declarationFiles.flatMap(({ file, source }) => readSystemFamilies(source, { file, sources })),
       ...pagesByFile.flatMap(({ pages }) => pages.flatMap(familiesOfPage)),
-      BROWSER_ROUTE,
-      BROWSER_STORAGE,
-      BROWSER_COOKIES,
+      ...BROWSER_STATE_FAMILIES,
     ],
     // Actor classes and the registration map may live in separate files: read across all sources.
     actorKinds: Object.fromEntries(readActorKinds(declared)),
@@ -290,43 +301,44 @@ function systemsOf(declarationFiles: readonly ReadFile[], sources: ProjectSource
   };
 }
 
-function modelsOf(reading: ProjectReading): ScenarioModel[] {
-  const { operations, operationBindings, families, defaultRoles } = reading.systems;
+function systemsOfSteps(reading: ProjectReading, held: HeldSystems | undefined): SystemsOfSteps {
+  const { operations, operationBindings: bindings, families } = reading.systems;
+  const declarations = withSourcesFollowed(reading.declarations, reading.declarationFiles.map(({ source }) => source));
+  return withHeldSystems({ declarations, operations, bindings, families }, held);
+}
+
+function modelsOf(reading: ProjectReading, { declarations, operations, bindings, families }: SystemsOfSteps): ScenarioModel[] {
   return buildModels(
-    reading.declarations,
+    declarations,
     reading.occurrences,
     reading.types.parameterTypes,
     reading.types.actorTypes,
     reading.actionsByFile.flatMap(({ actions }) => actions),
     operations,
-    operationBindings,
+    bindings,
     families,
-    defaultRoles,
-    reading.propertyReadings.flatMap(({ declarations }) => declarations),
+    reading.systems.defaultRoles,
+    reading.propertyReadings.flatMap(({ declarations: properties }) => properties),
     reading.eventsByFile.flatMap(({ events }) => events),
   );
 }
 
-function declaredOf(reading: ProjectReading): Pick<CheckResult, 'actions' | 'events' | 'families' | 'actorKinds' | 'actorTypeByClass' | 'apis' | 'pages'> {
-  const { operations, operationBindings, families, actorKinds, actorTypeByClass, pages } = reading.systems;
+function declaredOf(reading: ProjectReading, { operations, bindings, families }: SystemsOfSteps): Pick<CheckResult, 'actions' | 'events' | 'families' | 'actorKinds' | 'actorTypeByClass' | 'apis' | 'pages'> {
+  const { actorKinds, actorTypeByClass, pages } = reading.systems;
   return {
     actions: reading.actionsByFile.flatMap(({ actions }) => actions),
     events: reading.eventsByFile.flatMap(({ events }) => events),
     families,
     actorKinds,
     actorTypeByClass,
-    apis: buildApiInventory(operations, operationBindings, families),
+    apis: buildApiInventory(operations, bindings, families),
     pages,
   };
 }
 
 type CheckProblems = Omit<CheckResult, keyof Analysis | keyof ReturnType<typeof declaredOf> | 'models' | 'featureFiles' | 'stepFiles' | 'editor'>;
 
-function resolverOf({ systems }: ProjectReading): SystemResolver {
-  return new SystemResolver(systems.operations, systems.operationBindings, systems.families);
-}
-
-function problemsOf(reading: ProjectReading, models: readonly ScenarioModel[], mountPoints: CheckOptions['mountPoints']): CheckProblems {
+function problemsOf(reading: ProjectReading, systems: SystemsOfSteps, models: readonly ScenarioModel[], mountPoints: CheckOptions['mountPoints'], infraShape: InfraRead['shape']): CheckProblems {
   const { declarations, occurrences, types, eventsByFile, declarationFiles } = reading;
   const matcher = StepMatcher.shared(types.parameterTypes, types.actorTypes);
   const actions = reading.actionsByFile.flatMap(({ actions }) => actions);
@@ -336,15 +348,19 @@ function problemsOf(reading: ProjectReading, models: readonly ScenarioModel[], m
     unusedLegacyBodies: unusedLegacyBodies(declarations, occurrences, matcher),
     unreadValues: [...declarations.flatMap((declaration) => declaration.unreadValues ?? []), ...reading.propertyReadings.flatMap(({ unread }) => unread)],
     unreadHelperMocks: declarations.flatMap(({ file, line, unreadHelperMocks }) => (unreadHelperMocks ?? []).map((mock) => ({ file, line, ...mock }))),
-    unresolvedMocks: unresolvedMocksOf(declarations, resolverOf(reading)),
+    unresolvedMocks: unresolvedMocksOf(systems.declarations, new SystemResolver(systems.operations, systems.bindings, systems.families)),
     accessProblems: actionProblemsOf(reading.actionsByFile, 'accessProblem'),
     shapeProblems: actionProblemsOf(reading.actionsByFile, 'shapeProblem'),
     uiStartsUnread: uiStartsUnread(reading.actionsByFile),
     uiWiderThanPage: uiWiderThanPage(reading.actionsByFile, reading.systems.pages),
     refusalsByRoute: refusalsByRoute(declarations, reading.systems.pages),
+    misplacedActs: misplacedActs(declarations, reading.actionsByFile, (typeName) => matcher.isActorType(typeName)),
+    misplacedActorsImports: misplacedActorsImports(declarationFiles, infraShape),
+    publicIdentityMembers: publicIdentityMembers(declarationFiles),
     unreadLocators: reading.systems.unreadLocators,
     miswrittenPageRoutes: reading.systems.miswrittenPageRoutes,
     duplicateEvents: duplicateEvents(eventsByFile),
+    sharedMessageNames: sharedMessageNames(eventsByFile),
     ...messageFactoryProblems(eventsByFile, actions, reading.channelSources),
     useCaseTagProblems: useCaseTagProblems(models),
     scenarioCollisions: scenarioCollisions(occurrences),
@@ -371,36 +387,6 @@ function mountPointFindings(reading: ProjectReading, mountPoints: Readonly<Recor
     unknownMountBackends: unknownMountBackends(mountPoints, declaredBackendsOf(reading)),
     routeOverlaps: problems.length === 0 ? routeOverlaps(routes) : [],
   };
-}
-
-function actionProblemsOf<Kind extends 'accessProblem' | 'shapeProblem'>(
-  actionsByFile: ProjectReading['actionsByFile'],
-  kind: Kind,
-): (NonNullable<ActionDeclaration[Kind]> & { file: string; action: string })[] {
-  return actionsByFile.flatMap(({ file, actions }) =>
-    actions.flatMap((action) => {
-      const problem = action[kind];
-      return problem === undefined ? [] : [{ ...problem, file, action: action.description }];
-    }),
-  );
-}
-
-function uiStartsUnread(actionsByFile: ProjectReading['actionsByFile']): CheckResult['uiStartsUnread'] {
-  return actionsByFile.flatMap(({ file, actions }) =>
-    actions.flatMap((action) => (action.ui?.startUnread === undefined ? [] : [{ file, line: action.ui.startUnread.line, action: action.description }])),
-  );
-}
-
-// A page and a use case declare two accesses; the only bond between them is that a visitor must be able to see where it starts.
-function uiWiderThanPage(actionsByFile: ProjectReading['actionsByFile'], pages: readonly PageDeclaration[]): CheckResult['uiWiderThanPage'] {
-  const reserved = new Set(pages.filter((page) => page.access === 'authenticated' || page.access === 'restricted').map((page) => page.variable));
-  const opensReserved = (start: { readonly page: string; readonly access?: string }): boolean =>
-    (start.access === 'public' || start.access === 'login') && reserved.has(pageVariableOf(start.page));
-  return actionsByFile.flatMap(({ file, actions }) =>
-    actions.flatMap(({ ui, description }) =>
-      ui === undefined ? [] : ui.starts.filter(opensReserved).map((start) => ({ file, line: ui.line, action: description, expression: start.page })),
-    ),
-  );
 }
 
 function declaredBackendsOf(reading: ProjectReading): string[] {
@@ -431,7 +417,7 @@ function editorAnalysisOf(reading: ProjectReading, sources: ProjectSources, moun
 }
 
 function infraOf(files: readonly { file: string; source: string }[], sources: ProjectSources): { infra?: InfraRead } {
-  const infra = readInfra(files, (file) => (sources.isFile(file) ? sources.read(file) : undefined));
+  const infra = readInfra(files, whenAFile(sources));
   return infra === undefined ? {} : { infra };
 }
 
@@ -451,7 +437,7 @@ function duplicateEvents(eventsByFile: readonly { readonly file: string; readonl
   const sitesByAddress = new Map<string, { topic: string; event: string; sites: SourceSite[] }>();
   for (const { file, events } of eventsByFile) {
     for (const event of events) {
-      const address = `${event.topic}\u0000${event.id}`;
+      const address = `${event.bus ?? ''}\u0000${event.topic}\u0000${event.id}`;
       const found = sitesByAddress.get(address) ?? { topic: event.topic, event: event.id, sites: [] };
       found.sites.push({ file, line: event.line });
       sitesByAddress.set(address, found);

@@ -7,17 +7,18 @@
  * directory, and the two need not agree.
  */
 import { gravestStatusOf, UNTALLIED_STATUSES } from './run-statuses';
-import type { DomKeyframe, ReplayAssets, SerializedLocator } from '@semantic-cucumber/system';
+
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import type { NarrativeRole } from '../../../vocabulary/steps/narrative-role';
 import type { SequenceDiagram, SequenceView } from '../../sequence';
 import type { ScenarioResponse } from '../../judgements/project/scenario-response';
-import type { SharedNode } from '@semantic-cucumber/replay';
+import type { SharedNode } from '@semantic-cucumber/replay/internal';
 import { ReplayProjector, type ReplayAssetContent, type ReplayView } from './replay-view';
 import { scenarioKey } from '../../../vocabulary/scenario-identity';
 import type { MigrationProgress } from '../../judgements/project/migration/migration';
 import type { StackMatrix } from '../../judgements/project/run/stack-matrix';
-import type { StepOutcome } from './step-outcomes';
-import type { ActRecord, AnsweredAct, OperationCalls, UndeclaredCall, StaticCall, UnmockedQuery, SentMessage, ObservedScenario, UndeclaredTable, OutageMet, ScopedAct, UnverifiedCalls } from './observed-run';
+import type { FailedHook, StepOutcome } from './step-outcomes';
+import type { ActRecord, AnsweredAct, OperationCalls, UndeclaredCall, StaticCall, EarlyEmptiness, UnmockedQuery, SentMessage, ObservedScenario, UndeclaredTable, OutageMet, ScopedAct, UnverifiedCalls, Unobserved, RefusalFacts } from './observed-run';
 import { parseVariantName } from '../../../configuration/project/variant-names';
 import type { RunFilter } from '../../../configuration/project/run-stacks';
 import type { SuitePlayed } from '../../../configuration/project/run-filter';
@@ -55,6 +56,8 @@ export interface SilentEffect {
   readonly systemKey?: string;
   /** The real name of a leaf whose `system` label shortens it, `inventory:reservations:reserveStock`: the name a declared output is matched by. */
   readonly systemName?: string;
+  /** The operations read by a slice whose own name is not theirs. */
+  readonly partsRead?: readonly string[];
   readonly change: EffectChange;
   /** Bounded. */
   readonly samples: readonly string[];
@@ -71,6 +74,8 @@ export interface ObservedEffect {
   readonly systemKey?: string;
   /** See `SilentEffect.systemName`. */
   readonly systemName?: string;
+  /** See `SilentEffect.partsRead`. */
+  readonly partsRead?: readonly string[];
   readonly change: EffectChange;
   readonly samples: readonly string[];
   /** See `SilentEffect.capture`. */
@@ -127,7 +132,7 @@ export interface CapturedExchange {
 }
 
 /** A replay keyframe tied to the scenario step during which it was taken. */
-export interface ReplayKeyframe extends DomKeyframe {
+export interface ReplayKeyframe extends Adapters.DomKeyframe {
   /** The step's index in the scenario, background steps included. */
   readonly step: number;
   readonly role?: NarrativeRole;
@@ -150,12 +155,12 @@ export type EffectsNotJudged = 'noAct' | 'eventReceived' | 'notOneUseCase' | 'fo
 /** A target a scenario waited for, shown, without acting on it: the sign the page was ready. */
 export interface Landmark {
   readonly step: number;
-  readonly locator: SerializedLocator;
+  readonly locator: Adapters.SerializedLocator;
   /** The address of the page it showed on. */
   readonly url: string;
 }
 
-export interface ScenarioRun {
+export interface ScenarioRun extends RefusalFacts {
   readonly feature: string;
   readonly scenario: string;
   /** The line of the scenario, or of its `Examples` row: what tells two homonyms apart. */
@@ -191,6 +196,7 @@ export interface ScenarioRun {
   /** The act calls a static mapping of the suite served: the scenario relied on them without preparing them. */
   readonly staticCalls?: readonly StaticCall[];
   readonly unmockedQueries?: readonly UnmockedQuery[];
+  readonly earlyEmptiness?: readonly EarlyEmptiness[];
   /** `run --observe`: what each step touched, declared or not. */
   readonly observed?: ObservedScenario;
   /**
@@ -211,6 +217,8 @@ export interface ScenarioRun {
   readonly sutCalls?: readonly { readonly method: string; readonly path: string }[];
   /** The infra gave no address of the application: its calls were not recorded, `sutCalls` tells nothing. */
   readonly sutCallsUnrecorded?: true;
+  /** When Cucumber started it, its last attempt when it was played again, in milliseconds since the epoch. */
+  readonly startedAt?: number;
   /** When the run that played it ended, in milliseconds since the epoch; absent from a run written by an older version. */
   readonly endedAt?: number;
   readonly seededStates?: readonly SeededState[];
@@ -223,11 +231,6 @@ export interface ScenarioRun {
   readonly replay?: readonly ReplayKeyframe[];
   /** Each actor's authentication state as its acts showed it — once per (actor, state). */
   readonly acts?: readonly ActRecord[];
-  /**
-   * The refusal a `Then.UI.AccessDenied` confirmed, its kind told by the identity the actor presented; `atOpening` when
-   * the last gesture tried before it was the opening of a page, which is then the page refused.
-   */
-  readonly refusal?: { readonly kind: 'unauthenticated' | 'forbidden'; readonly atOpening?: true };
   /** The acts that targeted resources, with the scopes declared for actor and resources. */
   readonly scopedActs?: readonly ScopedAct[];
   /** The code each act got, in the order they ran: what the scenario's response is judged on. */
@@ -248,6 +251,10 @@ export interface ScenarioRun {
   readonly playedOutsideRun?: true;
   /** Each step and how it went: the report marks the failing one in the Gherkin, with its error. */
   readonly steps?: readonly StepOutcome[];
+  /** What the run could not see of its systems, and why; absent when it saw them all, or was played before it was kept. */
+  readonly unobserved?: readonly Unobserved[];
+  /** The hooks that failed: what stopped a scenario none of whose steps failed. */
+  readonly failedHooks?: readonly FailedHook[];
 }
 
 export interface ExecutionSummary {
@@ -348,11 +355,14 @@ export interface Execution {
         readonly sutCalls?: ScenarioRun['sutCalls'];
         /** The frames to replay, pointed at `replayAssets`. */
         readonly replay?: ReplayView;
+        readonly failedHooks?: readonly FailedHook[];
+        /** What the run could not see of its systems, and why; absent when it saw them all, or was played before it was kept. */
+  readonly unobserved?: readonly Unobserved[];
         readonly steps?: readonly StepOutcome[];
         readonly answeredActs?: readonly AnsweredAct[];
         /** The code the scenario's act got, judged against the one it expects. */
         readonly response?: ScenarioResponse;
-      }
+      } & Pick<ScenarioRun, 'earlyEmptiness' | 'cutWaySteps'>
     >
   >;
   /** No call to the application was recorded, the infra giving no address of it: what scenarios played of the API is unknown. */
@@ -380,6 +390,7 @@ export interface ScenarioVariant {
   readonly way: string;
   readonly key: string;
   readonly status: ScenarioStatus;
+  readonly cutWaySteps?: readonly string[];
 }
 
 /**
@@ -406,7 +417,7 @@ export function referenceKeyOf(run: Pick<ScenarioRun, 'feature' | 'line' | 'scen
 }
 
 // A list nothing filled says nothing: the model keeps it only once something is in it.
-const LISTS_KEPT_WHEN_FILLED = ['landmarks', 'silentEffects', 'otherReactions', 'effectsWhileNotMigrated', 'uncalledStubs', 'outages', 'undeclaredTables', 'undeclaredCalls', 'answeredActs', 'screenReads', 'unmockedQueries'] as const;
+const LISTS_KEPT_WHEN_FILLED = ['landmarks', 'silentEffects', 'otherReactions', 'effectsWhileNotMigrated', 'uncalledStubs', 'outages', 'undeclaredTables', 'undeclaredCalls', 'answeredActs', 'screenReads', 'unmockedQueries', 'earlyEmptiness', 'steps', 'failedHooks', 'unobserved', 'cutWaySteps'] as const;
 
 function filledListsOf(run: ScenarioRun, names: readonly (typeof LISTS_KEPT_WHEN_FILLED)[number][]): Partial<ScenarioRun> {
   return Object.fromEntries(names.flatMap((name) => ((run[name]?.length ?? 0) > 0 ? [[name, run[name]]] : [])));
@@ -419,7 +430,12 @@ function shareOfTheSuiteOf(runs: readonly ScenarioRun[], played: number): Pick<E
   return { ...(filter !== undefined ? { filter: { ...filter, played } } : {}), ...(suitePlayed !== undefined ? { suitePlayed } : {}) };
 }
 
-export function buildExecution(runs: readonly ScenarioRun[], replayAssets?: ReplayAssets): Execution {
+/** When a run ended, on the last of its stacks: each scenario bears the end of the run of its stack; none when none tells. */
+export function latestEndOf(runs: readonly Pick<ScenarioRun, 'endedAt'>[]): number | undefined {
+  return runs.reduce<number | undefined>((latest, { endedAt }) => (endedAt === undefined || (latest !== undefined && latest > endedAt) ? latest : endedAt), undefined);
+}
+
+export function buildExecution(runs: readonly ScenarioRun[], replayAssets?: Adapters.ReplayAssets): Execution {
   const byScenario: Record<
     string,
     { status: ScenarioStatus; durationMs: number; traceId?: string; sequence?: SequenceDiagram; notStarted?: true }
@@ -433,7 +449,7 @@ export function buildExecution(runs: readonly ScenarioRun[], replayAssets?: Repl
     const { scenario, way } = parseVariantName(run.scenario);
     if (way !== undefined) {
       const reference = runKey(run, scenario);
-      (variants[reference] ??= []).push({ way, key: runKey(run), status: run.status });
+      (variants[reference] ??= []).push({ way, key: runKey(run), status: run.status, ...filledListsOf(run, ['cutWaySteps']) });
       summary.variants += 1;
     }
     byScenario[runKey(run)] = {
@@ -455,7 +471,6 @@ export function buildExecution(runs: readonly ScenarioRun[], replayAssets?: Repl
       ...(run.requests && run.requests.length > 0 ? { requests: run.requests } : {}),
       ...(run.sutCalls && run.sutCalls.length > 0 ? { sutCalls: run.sutCalls } : {}),
       ...(run.replay && run.replay.length > 0 ? { replay: replays.view(run.replay) } : {}),
-      ...(run.steps && run.steps.length > 0 ? { steps: run.steps } : {}),
     };
     if (run.replay && run.replay.length > 0) replayed = true;
     summary.total += 1;
@@ -467,10 +482,10 @@ export function buildExecution(runs: readonly ScenarioRun[], replayAssets?: Repl
     else summary.other += 1;
   }
 
-  const ends = runs.flatMap((run) => (run.endedAt === undefined ? [] : [run.endedAt]));
+  const end = latestEndOf(runs);
   const stacks = [...new Set(runs.flatMap((run) => (run.stack === undefined ? [] : [run.stack])))];
   return {
-    summary: { ...summary, ...(ends.length > 0 ? { endedAt: Math.max(...ends) } : {}), scenarios: scenarioTally(runs), ...(runs.some((run) => run.notStrict === true) ? { notStrict: true as const } : {}), ...(runs.some((run) => run.playedOutsideRun === true) ? { playedOutsideRun: true as const } : {}) },
+    summary: { ...summary, ...(end === undefined ? {} : { endedAt: end }), scenarios: scenarioTally(runs), ...(runs.some((run) => run.notStrict === true) ? { notStrict: true as const } : {}), ...(runs.some((run) => run.playedOutsideRun === true) ? { playedOutsideRun: true as const } : {}) },
     byScenario,
     ...(runs.some((run) => run.sutCallsUnrecorded === true) ? { sutCallsUnrecorded: true as const } : {}),
     ...(stacks.length > 0 ? { stacks } : {}),

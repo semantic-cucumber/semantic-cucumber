@@ -64,7 +64,7 @@ describe('the names of a radio group read in a browser', () => {
 
     expect(await browserNames(page, 'radiogroup', 'Delivery')).toBe(true);
     expect(await browserNames(page, 'radio', 'Pickup')).toBe(true);
-    expect(await read(page, RADIO_GROUP_READING_SOURCE, '#group')).toMatchObject({ name: 'Delivery', options: [{ value: 'pickup', label: 'Pickup' }] });
+    expect(await read(page, RADIO_GROUP_READING_SOURCE, '#group')).toMatchObject({ label: 'Delivery', options: [{ value: 'pickup', label: 'Pickup' }] });
     await page.close();
   });
 });

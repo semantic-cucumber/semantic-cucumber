@@ -290,8 +290,8 @@ describe('the stage of the Box', () => {
         state: 'observed',
         payloads: [run.silentEffects![2]],
       },
-      { kind: 'absence', family: 'mail', system: 'mail:audit', label: 'Mail', check: 'unplayed' },
-      { kind: 'absence', family: 'database', system: 'db:archive', label: 'Database', check: 'unplayed' },
+      { kind: 'absence', family: 'mail', system: 'mail:audit', heading: { title: 'audit', sub: '' }, label: 'Mail', check: 'unplayed' },
+      { kind: 'absence', family: 'database', system: 'db:archive', heading: { title: 'archive', sub: '' }, label: 'Database', check: 'unplayed' },
       {
         kind: 'tile',
         family: 'partner',
@@ -332,6 +332,13 @@ describe('the stage of the Box', () => {
     const passed = boxStageOf(places, { ...run, response: { expected: ['201'], received: '201', unexpected: false } }, context);
 
     expect([failed.unexpected, passed.unexpected]).toEqual([{ expected: ['201'], received: '404' }, undefined]);
+    expect([failed.unanswered, passed.unanswered]).toEqual([undefined, undefined]);
+  });
+
+  it('keeps the codes expected apart when no answer was recorded', () => {
+    const stage = boxStageOf(places, { ...run, status: 'failed', response: { expected: ['201'], unexpected: false } }, context);
+
+    expect([stage.unanswered, stage.unexpected]).toEqual([{ expected: ['201'] }, undefined]);
   });
 
   it('puts behind the code the request the act sent and the body it got back, as the dialog of a payload reads them', () => {
@@ -618,6 +625,13 @@ describe('the stage of the Box, against what the run saw', () => {
       'db:orders.lines.removed',
       'db:orders.order.removed',
     ]);
+  });
+
+  it('heads the absence of a page element with the element it names, not with the route and selector that identify it', () => {
+    const screenAbsence = { ...mailing, absences: [{ system: 'dom:/orders/:orderId::cancelDialog', family: 'screen', label: 'Cancel dialog' }] };
+    const absence = boxStageOf(screenAbsence, { status: 'passed' }, context).outputs.find((tile) => tile.kind === 'absence');
+
+    expect(absence).toMatchObject({ heading: { title: 'cancelDialog', sub: '' } });
   });
 
   it('breaks an absence whose step failed, and only that one', () => {

@@ -64,7 +64,7 @@ function FailureLine({ row, path }: { readonly row: FailureRow; readonly path: s
       </div>
       {row.step !== null && (
         <div class="fail-step" {...shownAt(`${path}.step`)}>
-          {row.step}
+          {typeof row.step === 'string' ? row.step : translate(row.step)}
         </div>
       )}
       {row.status !== null && (

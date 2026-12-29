@@ -53,7 +53,7 @@ export const MAIN_TRACK = 'main';
  * populations: one curve through both drew falls that never happened.
  */
 export function trackLine(history: HistoryDirectory, projectId: string, track: string, stack: string, forkAt?: string): ProjectSnapshot[] {
-  const onStack = (snapshot: ProjectSnapshot): boolean => snapshot.stack === stack;
+  const onStack = (snapshot: ProjectSnapshot): boolean => snapshot.played.stack === stack;
   const own = history.track(projectId, track).filter(onStack);
   if (track === MAIN_TRACK) return own;
   // A branch that took main in since it ran left it later than its first points: those stay its own.

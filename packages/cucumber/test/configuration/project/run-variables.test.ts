@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readRunVariables, writeRunVariables } from '../../../src/configuration/project/run-variables';
+import { takeReportFacts, readRunVariables, writeReportFacts, writeRunVariables } from '../../../src/configuration/project/run-variables';
 
 describe('the variables run hands to the suite it plays', () => {
   it('reads back, on the suite side, what the run wrote', () => {
@@ -62,5 +62,31 @@ describe('the variables run hands to the suite it plays', () => {
     const environment: NodeJS.ProcessEnv = { SEMANTIC_CUCUMBER_FILTER: '@smoke' };
 
     expect(readRunVariables(environment).filter).toBeUndefined();
+  });
+});
+
+describe('what run tells the formatter of the report it writes', () => {
+  const facts = { partial: false, suitePlayed: 'whole', keepsSuiteModel: false, suiteModelHere: true, history: { label: 'mysql', tags: '@mysql' }, features: 'features', routes: 'openapi.yaml' } as const;
+
+  it('reads back what the run wrote', () => {
+    const environment: NodeJS.ProcessEnv = {};
+
+    writeReportFacts(environment, facts);
+
+    expect(takeReportFacts(environment)).toEqual(facts);
+  });
+
+  it('is nothing under the project own command', () => {
+    expect(takeReportFacts({ PATH: '/usr/bin' })).toBeUndefined();
+  });
+
+  // A Cucumber the suite starts itself would take them for its own, and write where this run writes.
+  it('leaves nothing to the processes the suite starts', () => {
+    const environment: NodeJS.ProcessEnv = { PATH: '/usr/bin' };
+    writeReportFacts(environment, facts);
+
+    takeReportFacts(environment);
+
+    expect(environment).toEqual({ PATH: '/usr/bin' });
   });
 });

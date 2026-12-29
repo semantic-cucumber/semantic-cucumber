@@ -1,12 +1,12 @@
 /**
  * What the source says of the events it declares, without running anything: an event is declared once by its
- * producer, `Events.message({ topic, event, factory, key })`, in a constant or in the `message` entry of an action.
+ * producer, `Messages.create({ topic, name, factory, key })`, in a constant or in the `message` entry of an action.
  * A textual, conservative reading: an address not written in plain is never guessed, and `check` names it.
  */
 
 import { balanced, IDENT } from './actions';
-import { splitTopLevel } from '../sources/constant-values';
-import { blankComments, lineAt, literalField } from '../sources/source-text';
+import { endOfLiteral, splitTopLevel } from '../sources/constant-values';
+import { blankComments, blankCommentTokens, blankTokens, lineAt, literalField } from '../sources/source-text';
 
 export interface EventDeclaration {
   /** The constant that holds it, or the action whose `message` entry declares it: the link with the steps. */
@@ -14,12 +14,14 @@ export interface EventDeclaration {
   /** The event on the wire, the label of the report. */
   readonly id: string;
   readonly topic: string;
+  /** The named bus it goes out on; absent on the default one. */
+  readonly bus?: string;
   /** The message factory it names, when it names one. */
   readonly factory?: string;
   readonly line: number;
   /** The domain of the folder it is declared in (`domains/<d>/`); absent outside one, as an event has no domain. */
   readonly domain?: string;
-  /** Who publishes it: the file or folder under `semantics/events/` that declares it; absent when an action does. */
+  /** Who publishes it: the file or folder under `semantics/messages/` that declares it; absent when an action does. */
   readonly producer?: string;
 }
 
@@ -29,7 +31,7 @@ export interface EventPlace {
   readonly producer?: string;
 }
 
-/** An event whose topic or event is not a literal: the report and `check` cannot read its address. */
+/** An event whose topic or name is not a literal: the report and `check` cannot read its address. */
 export interface EventAddressProblem {
   readonly line: number;
   readonly name: string;
@@ -38,20 +40,23 @@ export interface EventAddressProblem {
 interface EventCall {
   readonly name: string;
   readonly line: number;
-  readonly body: string;
+  /** The fields of the declaration itself: a `name` nested in one of their values is no part of the address. */
+  readonly fields: readonly string[];
 }
 
 export function readEvents(source: string, { domain, producer }: EventPlace = {}): EventDeclaration[] {
-  return eventCalls(source).flatMap(({ name, line, body }) => {
-    const id = literalField(body, 'event');
-    const topic = literalField(body, 'topic');
-    if (id === undefined || topic === undefined) return [];
-    const factory = literalField(body, 'factory');
+  return eventCalls(source).flatMap(({ name, line, fields }) => {
+    const id = declaredLiteral(fields, 'name');
+    const topic = declaredLiteral(fields, 'topic');
+    if (id === undefined || topic === undefined || writesUnreadBus(fields)) return [];
+    const factory = declaredLiteral(fields, 'factory');
+    const bus = declaredLiteral(fields, 'bus');
     return [
       {
         name,
         id,
         topic,
+        ...(bus === undefined ? {} : { bus }),
         ...(factory === undefined ? {} : { factory }),
         line,
         ...(domain === undefined ? {} : { domain }),
@@ -61,18 +66,27 @@ export function readEvents(source: string, { domain, producer }: EventPlace = {}
   });
 }
 
-/** The producer `semantics/events/<producer>.ts` (or `<producer>/…`) names; none elsewhere. */
+/** The producer `semantics/messages/<producer>.ts` (or `<producer>/…`) names; none elsewhere. */
 export function producerOfPath(filePath: string): string | undefined {
   const parts = filePath.split(/[\\/]/);
-  const at = parts.findIndex((part, index) => part === 'semantics' && parts[index + 1] === 'events');
+  const at = parts.findIndex((part, index) => part === 'semantics' && parts[index + 1] === 'messages');
   const named = at >= 0 ? parts[at + 2] : undefined;
   return named === undefined ? undefined : named.replace(/\.[cm]?[jt]s$/u, '');
 }
 
 export function eventAddressProblems(source: string): EventAddressProblem[] {
   return eventCalls(source)
-    .filter(({ body }) => literalField(body, 'event') === undefined || literalField(body, 'topic') === undefined)
+    .filter(({ fields }) => declaredLiteral(fields, 'name') === undefined || declaredLiteral(fields, 'topic') === undefined || writesUnreadBus(fields))
     .map(({ name, line }) => ({ line, name }));
+}
+
+function writesUnreadBus(fields: readonly string[]): boolean {
+  return fields.some((field) => /^(?:bus|'bus'|"bus")\s*(?::|$)/u.test(field)) && declaredLiteral(fields, 'bus') === undefined;
+}
+
+function declaredLiteral(fields: readonly string[], key: string): string | undefined {
+  const written = fields.find((field) => new RegExp(String.raw`^${key}\s*:\s*['"\x60]`, 'u').test(field));
+  return written === undefined ? undefined : literalField(written, key);
 }
 
 /** The names of the message factories the channels declare (`messageFactories: { name: … }`). */
@@ -152,19 +166,31 @@ export function eventSentIn(body: string): string | undefined {
   return new RegExp(String.raw`\.deliver\s*\(\s*(${IDENT})`, 'u').exec(body)?.[1];
 }
 
-// A constant `const x = Events.message(…)`, or a use case's entry `const a = UseCases.create({ … message: Events.message(…) })`.
+// A constant `const x = Messages.create(…)`, or a use case's entry `const a = UseCases.create({ … message: Messages.create(…) })`.
+// The structure is found where no string, regular expression or comment can open or close anything, the values are
+// then read in the source, at the same positions.
 function eventCalls(source: string): EventCall[] {
-  const content = blankComments(source);
+  const content = blankCommentTokens(source);
+  const structure = blankTokens(source);
   const calls: EventCall[] = [];
-  for (const call of content.matchAll(/Events\.message\s*/gu)) {
+  for (const call of structure.matchAll(/Messages\.create\s*/gu)) {
     const at = call.index ?? 0;
-    const opening = objectArgumentOf(content, at + call[0].length);
-    const body = opening === undefined ? undefined : balanced(content, opening);
+    const opening = objectArgumentOf(structure, at + call[0].length);
+    const body = opening === undefined ? undefined : balanced(structure, opening);
     const name = declaringName(content, at);
-    if (body === undefined || name === undefined) continue;
-    calls.push({ name, line: content.slice(0, at).split('\n').length, body });
+    if (opening === undefined || body === undefined || name === undefined) continue;
+    calls.push({ name, line: content.slice(0, at).split('\n').length, fields: fieldsOf(content, body, structure.indexOf(body, opening)) });
   }
   return calls;
+}
+
+function fieldsOf(content: string, structure: string, start: number): string[] {
+  let from = 0;
+  return splitTopLevel(structure).map((field) => {
+    const at = structure.indexOf(field, from);
+    from = at + field.length;
+    return content.slice(start + at, start + from);
+  });
 }
 
 function declaringName(content: string, at: number): string | undefined {
@@ -183,13 +209,14 @@ function topLevelKeys(inside: string): string[] {
   for (let index = 0; index < inside.length; index += 1) {
     const char = inside[index]!;
     if (char === "'" || char === '"' || char === '`') {
-      const end = inside.indexOf(char, index + 1);
+      const end = endOfLiteral(inside, index);
       if (depth === 0 && expectingKey) {
         keys.push(inside.slice(index + 1, end));
         expectingKey = false;
       }
       index = end;
-    } else if ('([{'.includes(char)) depth += 1;
+    } else if (char === '\\') index += 1;
+    else if ('([{'.includes(char)) depth += 1;
     else if (')]}'.includes(char)) depth -= 1;
     else if (char === ',' && depth === 0) expectingKey = true;
     else if (depth === 0 && expectingKey && /[\p{L}_$]/u.test(char)) {
@@ -202,7 +229,7 @@ function topLevelKeys(inside: string): string[] {
   return keys;
 }
 
-// The typed form `Events.message<Payload, Message>({ … })` is the one the API invites: its type
+// The typed form `Messages.create<Payload, Message>({ … })` is the one the API invites: its type
 // arguments are skipped, whatever they nest, before the object the call takes.
 function objectArgumentOf(content: string, from: number): number | undefined {
   let index = from;

@@ -1,3 +1,4 @@
+import { serverRequest } from '../../../../../../../shell/served/server-request';
 import type { Ref } from 'preact';
 import { useState } from 'preact/hooks';
 import type { SequenceScreen, SequenceSetupStepShown } from './sequence-screen-view';
@@ -45,7 +46,7 @@ function DeclareButton({ label, path, address }: { readonly label: string; reado
   const declare = () => {
     if (address === null) return;
     const refusal = (reason: string) => setRefused(translateKey('sequence.setup.refused', { reason }));
-    fetch(address, { method: 'POST' }).then(
+    serverRequest(address, { method: 'POST' }).then(
       (response) => (response.ok ? location.reload() : response.text().then((text) => refusal(text || String(response.status)))),
       (error: unknown) => refusal(String(error)),
     );

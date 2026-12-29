@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { ConsoleEvent } from '../../../../../src/report/pages/project/console/run-console-state';
-import { followRun, requestRun, type RunStream } from '../../../../../src/report/pages/project/console/run-client';
+import { followRun, requestRun } from '../../../../../src/report/pages/project/console/run-client';
+import type { RunStream } from '../../../../../src/report/pages/project/console/run-stream';
 
 class FakeStream implements RunStream {
   readyState = 1;
   closed = false;
   onmessage: ((event: { readonly data: string }) => void) | null = null;
   onerror: (() => void) | null = null;
+  onrefusal: (() => void) | null = null;
   private readonly listeners = new Map<string, (event: { readonly data: string }) => void>();
 
   addEventListener(name: string, listener: (event: { readonly data: string }) => void): void {
@@ -27,15 +29,26 @@ describe('starting a run from its project’s page', () => {
   it('follows the run once the server took the request', async () => {
     const steps: string[] = [];
 
-    await requestRun('/run', { post: async () => (steps.push('posted'), new Response(null, { status: 202 })), follow: () => steps.push('followed'), unreachable: () => steps.push('unreachable') });
+    await requestRun('/run', { post: async () => (steps.push('posted'), new Response(null, { status: 202 })), follow: () => steps.push('followed'), notStarted: (because) => steps.push(because) });
 
     expect(steps).toEqual(['posted', 'followed']);
+  });
+
+  it.each([
+    ['follows the run already going on', 409, ['followed']],
+    ['follows nothing when the server refuses the run', 401, ['refused']],
+  ])('%s', async (_, status, expected) => {
+    const steps: string[] = [];
+
+    await requestRun('/run', { post: async () => new Response(null, { status }), follow: () => steps.push('followed'), notStarted: (because) => steps.push(because) });
+
+    expect(steps).toEqual(expected);
   });
 
   it('says the server is unreachable, and follows nothing, when the request fails', async () => {
     const steps: string[] = [];
 
-    await requestRun('/run', { post: () => Promise.reject(new TypeError('Failed to fetch')), follow: () => steps.push('followed'), unreachable: () => steps.push('unreachable') });
+    await requestRun('/run', { post: () => Promise.reject(new TypeError('Failed to fetch')), follow: () => steps.push('followed'), notStarted: (because) => steps.push(because) });
 
     expect(steps).toEqual(['unreachable']);
   });
@@ -71,6 +84,14 @@ describe('following a run’s stream', () => {
 
     expect(events).toEqual([{ kind: 'done', done: { success: true } }]);
     expect(stream.closed).toBe(true);
+  });
+
+  it('leaves the console, saying nothing of the run, when the page may not follow it', () => {
+    const { stream, events } = followed();
+
+    stream.onrefusal?.();
+
+    expect(events).toEqual([{ kind: 'leave' }]);
   });
 
   it('ends the run when the stream drops without its last word', () => {

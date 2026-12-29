@@ -220,7 +220,7 @@ describe("an application's home", () => {
             href: "/projects/orders/home",
             tone: "down",
             meters: [
-              { percent: 75, tier: "plain" },
+              { percent: 75, tier: "mid" },
               null,
               { percent: 30, tier: "low" },
             ],
@@ -237,7 +237,7 @@ describe("an application's home", () => {
             mark: { letters: "ST", hue: 55 },
             href: "/projects/stock/",
             tone: "plain",
-            meters: [null, { percent: 90, tier: "plain" }, null],
+            meters: [null, { percent: 90, tier: "high" }, null],
             said: [{ text: "12 / 12 green, at 2026-10-30T09:00" }],
             copies: null,
             branch: null,

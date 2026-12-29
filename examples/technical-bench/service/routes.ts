@@ -98,6 +98,8 @@ export async function answer(request: BenchRequest, context: BenchContext): Prom
         status: 200,
         headers: { 'set-cookie': ['session=bench-session; Path=/; HttpOnly', 'theme=dark; Path=/'] },
       };
+    case 'GET /exports/latest.csv':
+      return { status: 302, headers: { location: '/exports/orders.csv' } };
     case 'GET /exports/orders.csv':
       return { status: 200, headers: { 'content-type': 'text/csv; charset=utf-8' }, body: ORDERS_CSV };
     case 'GET /exports/invoice.pdf':
@@ -120,6 +122,8 @@ export async function answer(request: BenchRequest, context: BenchContext): Prom
       return { status: 202 };
     case 'POST /tokens':
       return json(200, { catalog: await tokenFrom(context.partners.catalog), payments: await tokenFrom(context.partners.payments) });
+    case 'POST /tokens/catalog/renewed':
+      return json(200, await renewedToken(context.partners.catalog));
     case 'POST /tokens/all':
       return json(200, {
         catalog: await tokenFrom(context.partners.catalog),
@@ -143,6 +147,12 @@ export async function answer(request: BenchRequest, context: BenchContext): Prom
 async function tokenFrom(partner: string): Promise<string> {
   const response = await fetch(`${partner}/oauth/token`, { method: 'POST' });
   return ((await response.json()) as { access_token: string }).access_token;
+}
+
+async function renewedToken(partner: string): Promise<{ before: string; after: string }> {
+  const before = await tokenFrom(partner);
+  await fetch(`${partner}/oauth/revoke`, { method: 'POST' });
+  return { before, after: await tokenFrom(partner) };
 }
 
 async function tokenIfAnyFrom(partner: string): Promise<string | null> {

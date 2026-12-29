@@ -1,8 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { Drivers, useDrivers } from '@semantic-cucumber/system';
+import { Drivers, useDrivers } from '@semantic-cucumber/system/internal';
 import { forgetDrivers } from '@semantic-cucumber/system/internal';
-import type { BrowserClient, SerializedLocator } from '@semantic-cucumber/system';
-import { Actor, AnonymousActor } from '../../../src/runtime/actors/actor';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import type { UIActor } from '../../../src/runtime/actors/actor-acts';
+import { HumanActor } from '../../../src/runtime/actors/actor';
+import { FrontAnonymousActor, FrontHumanActor } from '../../../src/runtime/actors/front-actors';
+import { makingGestures } from '../actors/screen-actor';
 import { screenAccess } from '../../../src/runtime/front/screen-access';
 import { UI } from '../../../src/runtime/front/pages';
 import type { RoutedPage } from '../../../src/runtime/front/page/route-params';
@@ -15,8 +18,9 @@ import { currentObservation } from '../../../src/runtime/observation/current-obs
 import { noteChangeCheckedOn } from '../../../src/runtime/fact-checks/screen-occurrences';
 import { browserSessions } from '../../../src/runtime/front/browser-session';
 import { useSessionCapture } from '../../../src/runtime/actors/authentication';
+import { builtByLibrary } from '../../built-by-library';
 
-class Customer extends Actor {}
+class Customer extends FrontHumanActor {}
 
 const SignInPage = UI.page({
   route: '/sign-in',
@@ -50,10 +54,10 @@ const OrderPage = UI.page({
   elements: { status: UI.components.element(UI.by.testId('status')), cancel: UI.components.button('Cancel the order') },
 });
 
-function plugBrowser(replaced: Partial<BrowserClient> = {}) {
+function plugBrowser(replaced: Partial<Adapters.BrowserClient> = {}) {
   const visited: string[] = [];
-  const clicked: SerializedLocator[] = [];
-  const client: BrowserClient = {
+  const clicked: Adapters.SerializedLocator[] = [];
+  const client: Adapters.BrowserClient = {
     async open() {},
     async navigate(to) {
       visited.push(to);
@@ -61,7 +65,7 @@ function plugBrowser(replaced: Partial<BrowserClient> = {}) {
     async currentUrl() {
       return visited.at(-1) ?? 'about:blank';
     },
-    async readStorage() {
+    async readLocalStorage() {
       return {};
     },
     async snapshot(projection) {
@@ -82,11 +86,26 @@ function plugBrowser(replaced: Partial<BrowserClient> = {}) {
   return { visited: () => visited, clicked: () => clicked };
 }
 
-const newCustomer = () => new Customer('customer', 'customer');
+const newCustomer = () => makingGestures(new Customer('customer', 'customer'));
 
 afterEach(() => {
   forgetDrivers();
   screenAccess.forget();
+});
+
+describe('an actor of a back playing a use case of the screen', () => {
+  class Clerk extends HumanActor {}
+
+  it.each(['public', 'login'] as const)('is refused before any gesture, the import to write said, its access being %s', async (access) => {
+    const browser = plugBrowser();
+    const openCart = UseCases.create({ description: 'Open the cart', ui: { access, exec: (shopper) => shopper.open(CartPage) } });
+
+    await expect(new Clerk('Alice', 'clerk').performs(openCart)).rejects.toThrow(
+      'Alice (Clerk) cannot play "Open the cart", a use case of the screen, because an actor of a back makes no gesture. ' +
+        "Import the actors from the entry of the front: import { Actors } from '@semantic-cucumber/cucumber/front';",
+    );
+    expect(browser.visited()).toEqual([]);
+  });
 });
 
 describe('an actor opening a page', () => {
@@ -244,7 +263,7 @@ describe('a use case of the screen', () => {
       UseCases.create({
         description: 'Check out',
         http: { route: { method: 'POST', path: '/checkout' }, access: 'authenticated', exec: (http: { call: () => Promise<unknown> }) => http.call() },
-        ui: { access: 'authenticated', exec: (customer: Actor) => customer.open(CartPage) },
+        ui: { access: 'authenticated', exec: (customer: UIActor) => customer.open(CartPage) },
       } as never),
     ).toThrow('The use case "Check out" has both an http and a ui entry: a front and a back use case are two use cases.');
   });
@@ -257,8 +276,8 @@ describe('the gestures a use case of the screen plays, told to the judgement of 
   it('tells the gesture of the use case after its page opened, apart from what the opening wrote', async () => {
     const browser = plugBrowser();
     let kept = 'absent';
-    const viewed = { name: 'storage:tab.recentlyViewed', form: 'state', readsPresent: true, mark: async () => kept, since: async () => kept, fingerprint: async () => kept } as AnyObservable;
-    const cart = { name: 'storage:shop.cart', form: 'state', readsPresent: true, mark: async () => null, since: async () => null, fingerprint: async () => `${browser.clicked().length}` } as AnyObservable;
+    const viewed = builtByLibrary({ name: 'storage:tab.recentlyViewed', form: 'state', readsPresent: true, mark: async () => kept, since: async () => kept, fingerprint: async () => kept }) as AnyObservable;
+    const cart = builtByLibrary({ name: 'storage:shop.cart', form: 'state', readsPresent: true, mark: async () => null, since: async () => null, fingerprint: async () => `${browser.clicked().length}` }) as AnyObservable;
     const checkOut = UseCases.create({
       description: 'Check out',
       ui: {
@@ -284,7 +303,7 @@ describe('the gestures a use case of the screen plays, told to the judgement of 
 
   it('tells a gesture outside a use case as one, so that its effects are claimed by nobody', async () => {
     plugBrowser();
-    const mail = { name: 'mail:outbox', form: 'journal', mark: async () => 0, since: async () => ['a mail'] } as AnyObservable;
+    const mail = builtByLibrary({ name: 'mail:outbox', form: 'journal', mark: async () => 0, since: async () => ['a mail'] }) as AnyObservable;
     frontActs.watch([mail], []);
     frontActs.enterStep(true);
 
@@ -304,9 +323,9 @@ describe('the screen a use case of the screen starts its gesture on', () => {
   });
 
   /** A page journal of toasts, fed as the page loads, renders once its calls are done, then answers the gesture. */
-  async function toastsAfter(exec: (customer: Customer) => Promise<void>, { inAWhen = true, checked = true, customer = newCustomer() } = {}): Promise<unknown> {
+  async function toastsAfter(exec: (customer: UIActor) => Promise<void>, { inAWhen = true, checked = true, customer = newCustomer() } = {}): Promise<unknown> {
     const toasts: string[] = [];
-    const journal = { name: 'dom:layout::toasts', form: 'journal', semanticFamily: 'shown', mark: async () => toasts.length, since: async (mark: number) => toasts.slice(mark) } as unknown as AnyObservable;
+    const journal = builtByLibrary({ name: 'dom:layout::toasts', form: 'journal', semanticFamily: 'shown', mark: async () => toasts.length, since: async (mark: number) => toasts.slice(mark) }) as unknown as AnyObservable;
     let rendering: Promise<void> = Promise.resolve();
     let token: Record<string, string> = {};
     useSessionCapture(browserSessions.capture);
@@ -321,7 +340,7 @@ describe('the screen a use case of the screen starts its gesture on', () => {
         token = { token: 'customer' };
         toasts.push('signed in');
       },
-      readSession: async () => ({ cookies: {}, storage: {}, sessionStorage: token }),
+      readSession: async () => ({ cookies: {}, localStorage: {}, sessionStorage: token }),
       applySession: async () => {},
       removeSession: async () => {},
     });
@@ -350,7 +369,7 @@ describe('the screen a use case of the screen starts its gesture on', () => {
     expect(await toastsAfter(async (customer) => {
       await customer.open(CartPage);
       await customer.click(CartPage.checkOut);
-    }, { customer: new SigningInCustomer('customer', 'customer') })).toEqual(['saved']);
+    }, { customer: makingGestures(new SigningInCustomer('customer', 'customer')) })).toEqual(['saved']);
   });
 
   it('is the same for a page reached by navigate', async () => {
@@ -375,7 +394,7 @@ describe('the screen a use case of the screen starts its gesture on', () => {
   // A page writes once its calls are done, after the browser said it was there.
   it('holds the use case to what its gesture wrote, not to what its page wrote while it was still loading', async () => {
     const kept = { viewed: 'absent', cart: 'absent' };
-    const keyOf = (name: string, read: () => string) => ({ name, form: 'state', readsPresent: true, mark: async () => read(), since: async () => read(), fingerprint: async () => read() }) as unknown as AnyObservable;
+    const keyOf = (name: string, read: () => string) => builtByLibrary({ name, form: 'state', readsPresent: true, mark: async () => read(), since: async () => read(), fingerprint: async () => read() }) as unknown as AnyObservable;
     const viewed = keyOf('storage:tab.recentlyViewed', () => kept.viewed);
     const cart = keyOf('storage:shop.cart', () => kept.cart);
     let loading: Promise<void> = Promise.resolve();
@@ -386,7 +405,7 @@ describe('the screen a use case of the screen starts its gesture on', () => {
       },
       settled: () => loading,
       click: async () => void (kept.cart = 'desk-lamp'),
-      readSession: async () => ({ cookies: {}, storage: {}, sessionStorage: {} }),
+      readSession: async () => ({ cookies: {}, localStorage: {}, sessionStorage: {} }),
       applySession: async () => {},
       removeSession: async () => {},
     });
@@ -394,7 +413,7 @@ describe('the screen a use case of the screen starts its gesture on', () => {
       description: 'Add to cart',
       ui: {
         access: 'public',
-        exec: async (customer: Customer) => {
+        exec: async (customer: UIActor) => {
           await customer.open(CartPage);
           await customer.click(CartPage.checkOut);
         },
@@ -440,13 +459,13 @@ describe('the failure of a navigation the sign-in of an actor just preceded', ()
         if ('name' in locator && locator.name === 'Sign in') token = { token: 'customer' };
         else if (clickFails) throw new Error('locator.click: Timeout 30000ms exceeded.');
       },
-      readSession: async () => ({ cookies: {}, storage: {}, sessionStorage: token }),
+      readSession: async () => ({ cookies: {}, localStorage: {}, sessionStorage: token }),
       applySession: async () => {},
       removeSession: async () => {},
     });
   }
 
-  const checkOut = (exec: (customer: Customer) => Promise<void>) => UseCases.create({ description: 'Check out', ui: { access: 'public', exec } });
+  const checkOut = (exec: (customer: UIActor) => Promise<void>) => UseCases.create({ description: 'Check out', ui: { access: 'public', exec } });
 
   // The same navigation fails when the application is not started: the note must not read as the diagnosis.
   it('says, after the error, that if a redirect caused it the sign-in returned too early, and how to wait for it', async () => {
@@ -478,7 +497,7 @@ describe('the failure of a navigation the sign-in of an actor just preceded', ()
       click: async () => {
         throw new Error('locator.click: Timeout 30000ms exceeded.');
       },
-      readSession: async () => ({ cookies: {}, storage: {}, sessionStorage: token }),
+      readSession: async () => ({ cookies: {}, localStorage: {}, sessionStorage: token }),
       applySession: async () => {},
       removeSession: async () => {},
     });
@@ -490,7 +509,7 @@ describe('the failure of a navigation the sign-in of an actor just preceded', ()
 
   it('gives once the advice of a sign-in that left nothing visible, which says it already', async () => {
     useSessionCapture(browserSessions.capture);
-    plugBrowser({ readSession: async () => ({ cookies: {}, storage: {}, sessionStorage: {} }), applySession: async () => {}, removeSession: async () => {} });
+    plugBrowser({ readSession: async () => ({ cookies: {}, localStorage: {}, sessionStorage: {} }), applySession: async () => {}, removeSession: async () => {} });
 
     const error = await new SigningInCustomer('customer', 'customer').performs(checkOut((customer) => customer.open(CartPage))).catch((caught: Error) => caught);
 
@@ -538,17 +557,17 @@ describe('a use case of the screen declared as a sign-in', () => {
   // The application stores its token when the sign-in answers: the click that sends the form places it here.
   function plugSigningBrowser() {
     const storage: Record<string, string> = {};
-    const client: BrowserClient = {
+    const client: Adapters.BrowserClient = {
       async open() {},
       async navigate() {},
       async currentUrl() {
         return '/login';
       },
-      async readStorage() {
+      async readLocalStorage() {
         return { ...storage };
       },
       async readSession() {
-        return { cookies: {}, storage: { ...storage } };
+        return { cookies: {}, localStorage: { ...storage } };
       },
       async applySession() {},
       async removeSession() {},
@@ -573,7 +592,7 @@ describe('a use case of the screen declared as a sign-in', () => {
       description: 'Sign in',
       ui: {
         access,
-        exec: async (visitor: Actor) => {
+        exec: async (visitor: UIActor) => {
           await visitor.open(LoginPage);
           await visitor.click(LoginPage.signIn);
         },
@@ -583,7 +602,7 @@ describe('a use case of the screen declared as a sign-in', () => {
   it('takes the visitor for signed in once the application placed its session', async () => {
     plugSigningBrowser();
 
-    await new AnonymousActor('visitor', 'visitor').performs(signInThrough('login'));
+    await new FrontAnonymousActor('visitor', 'visitor').performs(signInThrough('login'));
     await screenAccess.settle();
 
     expect(screenAccess.actingNow()).toEqual({ actor: 'visitor', authenticated: true, throughSignIn: true });
@@ -592,7 +611,7 @@ describe('a use case of the screen declared as a sign-in', () => {
   it('never guesses a sign-in from a use case that does not declare one', async () => {
     plugSigningBrowser();
 
-    await new AnonymousActor('visitor', 'visitor').performs(signInThrough('public'));
+    await new FrontAnonymousActor('visitor', 'visitor').performs(signInThrough('public'));
     await screenAccess.settle();
 
     expect(screenAccess.actingNow()).toEqual({ actor: 'visitor', authenticated: false });

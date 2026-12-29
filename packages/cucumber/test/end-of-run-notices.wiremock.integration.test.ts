@@ -32,16 +32,15 @@ const FEATURE = `Feature: Borrow a book
 `;
 
 const INIT = `import { initSemantics } from '../../../../src/index';
-import { back, Engines } from '@semantic-cucumber/system';
+import { back } from '@semantic-cucumber/system';
 import { sqlite, sqlitePathOf } from '${EXAMPLE}/test/integration/semantics/systems/engines/sqlite';
 import { Library } from '${EXAMPLE}/service/library';
 import { Member } from './member';
 
-Engines.register(sqlite);
 const databaseUrl = process.env['DATABASE_URL']!;
 const library = new Library(sqlitePathOf(databaseUrl));
-const service = back({ send: async (request) => ({ headers: {}, ...(await library.handle(request)) }) }).withDatabase({ url: databaseUrl });
-const infra = process.env['WIREMOCK_URL'] === undefined ? service : service.withApi({ baseUrl: process.env['WIREMOCK_URL'] });
+const service = back({ send: async (request) => ({ headers: {}, ...(await library.handle(request)) }), extraEngines: [sqlite] }).withDatabase({ url: databaseUrl });
+const infra = process.env['WIREMOCK_URL'] === undefined ? service : service.withExternalApis({ mockUrl: process.env['WIREMOCK_URL'] });
 
 initSemantics({ actors: { member: Member }, infra });
 `;
@@ -56,7 +55,7 @@ export class Member extends Actors.Human {
 `;
 
 const STEPS = `import { Systems, table } from '@semantic-cucumber/system';
-import { createActor, Given, Then, UseCases, When } from '../../../../src/index';
+import { Actors, Given, Then, UseCases, When } from '../../../../src/index';
 import type { Member } from './member';
 
 type LoanRow = { id: number; book: string; member: string; details: string };
@@ -66,14 +65,14 @@ class LibraryDb extends Systems.SqlDatabase.with({ name: 'db:library', tables: {
     return this.driver.deleteAll('loans');
   }
 }
-const libraryDb = new LibraryDb();
+const libraryDb = LibraryDb.create();
 
 export const borrowBook = UseCases.create({
   description: 'Borrow a book',
   http: { route: { method: 'POST', path: '/loans' }, access: 'authenticated', exec: (http, { book }: { book: string }) => http.call({ body: { book } }) },
 });
 
-Given.Actor('{actorName} is a {actorType}', ({ actorName, actorType }) => createActor(actorName, actorType));
+Given.Actor('{actorName} is a {actorType}', ({ actorName, actorType }) => Actors.create(actorName, actorType));
 When.ActorPerforms('{actor} borrows {book:string}', ({ actor, book }) => actor.performs(borrowBook, { book }));
 Then.HttpStatus('{actor} receives {int}');
 Then.Fact('a loan of {book:string} is recorded for {actor}').createdIn(libraryDb.tables.loans, (created, { book, actor }) =>
@@ -85,12 +84,12 @@ Then.Fact('a loan of {book:string} is recorded for {actor}').createdIn(libraryDb
 const CARRIER_STEPS = `import { Operation, Systems } from '@semantic-cucumber/system';
 import { Given } from '../../../../src/index';
 
-const carrier = Systems.ExternalAPI.create({
+const carrier = Systems.ExternalApi.create({
   backend: 'carrier',
   name: 'labels',
   operations: { createLabel: Operation.query({ description: 'Create a label', match: { method: 'POST', path: '/labels' } }) },
 });
-Given.Fact('the carrier makes labels').applyIn(carrier.createLabel, (createLabel) => createLabel.succeeds({ id: 'l-1' }));
+Given.Fact('the carrier makes labels').applyIn(carrier.createLabel, (createLabel) => createLabel.succeedsWith(200, { id: 'l-1' }));
 Given.Fact('the carrier is down').applyIn(carrier.createLabel, (createLabel) => createLabel.unavailable());
 `;
 

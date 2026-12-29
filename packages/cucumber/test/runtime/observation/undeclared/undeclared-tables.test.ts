@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { SqlDriver, mysqlDialect, type Row, type SqlClient } from '@semantic-cucumber/system';
+import { type Row } from '@semantic-cucumber/system';
+import { Adapters } from '@semantic-cucumber/system/adapters';
+import { Drivers } from '@semantic-cucumber/system/internal';
 import { UndeclaredTables } from '../../../../src/runtime/observation/undeclared/undeclared-tables';
+import { SystemRegistry } from '../../../../src/runtime/systems/systems';
 import { WatchCost } from '../../../../src/runtime/observation/watch-cost';
 import type { AnyObservable } from '../../../../src/runtime/observation/observation';
+import { builtByLibrary } from '../../../built-by-library';
 
 /** A database listing its tables and fingerprinting each, `count:hash`; the test moves a table by changing its fingerprint. */
 function database(fingerprints: Record<string, string>) {
   const queries: string[] = [];
-  const client: SqlClient = {
+  const client: Adapters.SqlClient = {
     async query(sql) {
       queries.push(sql);
       if (sql.includes('information_schema.TABLES')) return Object.keys(fingerprints).map((table_name) => ({ table_name }));
@@ -18,12 +22,13 @@ function database(fingerprints: Record<string, string>) {
     },
     async close() {},
   };
-  return { driver: new SqlDriver(client, mysqlDialect), fingerprints, catalogReads: () => queries.filter((sql) => sql.includes('information_schema.TABLES')).length };
+  return { driver: Drivers.sqlOver(client, Adapters.dialects.mysql), fingerprints, catalogReads: () => queries.filter((sql) => sql.includes('information_schema.TABLES')).length };
 }
 
-const declaredTable = (instance: string, table: string): AnyObservable => ({
+const declaredTable = (instance: string, table: string): AnyObservable => builtByLibrary({
   name: `db:view.${table}`,
   form: 'state',
+  leaves: [],
   storedTable: { database: 'db:view', instance, table, sliced: false },
   mark: async () => [],
   since: async () => [],
@@ -32,7 +37,7 @@ const declaredTable = (instance: string, table: string): AnyObservable => ({
 describe('the tables no view declares, watched during the When', () => {
   it('names a table no view declares that the act wrote, with its database instance and the rows it gained', async () => {
     const { driver, fingerprints } = database({ shipment: '1:1', order_history: '0:0' });
-    const watch = new UndeclaredTables({}, () => ({ default: driver }), () => [declaredTable('default', 'shipment')]);
+    const watch = new UndeclaredTables({}, () => ({ default: driver }), { declaredStates: () => [declaredTable('default', 'shipment')] });
 
     await watch.baseline();
     fingerprints.order_history = '1:4';
@@ -42,9 +47,22 @@ describe('the tables no view declares, watched during the When', () => {
     expect(watch.moved()).toEqual([{ database: 'default', table: 'order_history', countChange: 1 }]);
   });
 
+  it('counts as declared a table of a view that asked not to be watched', async () => {
+    const { driver, fingerprints } = database({ audit_log: '0:0' });
+    const registry = new SystemRegistry();
+    registry.define('db:audit', { tables: { entries: declaredTable('default', 'audit_log') } } as never, { watchUnassertedWrites: false });
+    const watch = new UndeclaredTables({}, () => ({ default: driver }), registry);
+
+    await watch.baseline();
+    fingerprints.audit_log = '1:1';
+    await watch.snapshot();
+
+    expect(watch.moved()).toEqual([]);
+  });
+
   it('still watches a table of the same name that a view declares in another database', async () => {
     const { driver, fingerprints } = database({ events: '0:0' });
-    const watch = new UndeclaredTables({}, () => ({ audit: driver }), () => [declaredTable('default', 'events')]);
+    const watch = new UndeclaredTables({}, () => ({ audit: driver }), { declaredStates: () => [declaredTable('default', 'events')] });
 
     await watch.baseline();
     fingerprints.events = '1:1';
@@ -55,7 +73,7 @@ describe('the tables no view declares, watched during the When', () => {
 
   it('counts as declared a table a view names with its schema', async () => {
     const { driver, fingerprints } = database({ shipment: '0:0' });
-    const watch = new UndeclaredTables({}, () => ({ default: driver }), () => [declaredTable('default', 'shop.shipment')]);
+    const watch = new UndeclaredTables({}, () => ({ default: driver }), { declaredStates: () => [declaredTable('default', 'shop.shipment')] });
 
     await watch.baseline();
     fingerprints.shipment = '1:1';
@@ -66,7 +84,7 @@ describe('the tables no view declares, watched during the When', () => {
 
   it('leaves out the tables the project ignores, by name or by pattern', async () => {
     const { driver, fingerprints } = database({ flyway_schema_history: '0:0', audit_log: '0:0', audit: '0:0' });
-    const watch = new UndeclaredTables({ ignore: ['flyway_schema_history', 'audit_*'] }, () => ({ default: driver }), () => []);
+    const watch = new UndeclaredTables({ ignore: ['flyway_schema_history', 'audit_*'] }, () => ({ default: driver }), { declaredStates: () => [] });
 
     await watch.baseline();
     for (const table of Object.keys(fingerprints)) fingerprints[table] = '1:1';
@@ -77,7 +95,7 @@ describe('the tables no view declares, watched during the When', () => {
 
   it('reads no table at all when the project turns the watch off', async () => {
     const { driver, fingerprints, catalogReads } = database({ order_history: '0:0' });
-    const watch = new UndeclaredTables({ tables: false }, () => ({ default: driver }), () => []);
+    const watch = new UndeclaredTables({ tables: false }, () => ({ default: driver }), { declaredStates: () => [] });
 
     await watch.baseline();
     fingerprints.order_history = '1:1';
@@ -89,7 +107,7 @@ describe('the tables no view declares, watched during the When', () => {
 
   it('lists the tables of a database once in the run, not at every scenario', async () => {
     const { driver, catalogReads } = database({ order_history: '0:0' });
-    const watch = new UndeclaredTables({}, () => ({ default: driver }), () => []);
+    const watch = new UndeclaredTables({}, () => ({ default: driver }), { declaredStates: () => [] });
 
     await watch.baseline();
     await watch.snapshot();
@@ -100,7 +118,7 @@ describe('the tables no view declares, watched during the When', () => {
 
   it('names nothing where no snapshot followed the baseline', async () => {
     const { driver, fingerprints } = database({ order_history: '0:0' });
-    const watch = new UndeclaredTables({}, () => ({ default: driver }), () => []);
+    const watch = new UndeclaredTables({}, () => ({ default: driver }), { declaredStates: () => [] });
 
     await watch.baseline();
     fingerprints.order_history = '1:1';
@@ -110,7 +128,7 @@ describe('the tables no view declares, watched during the When', () => {
 
   it('forgets the previous scenario at the next baseline', async () => {
     const { driver, fingerprints } = database({ order_history: '0:0' });
-    const watch = new UndeclaredTables({}, () => ({ default: driver }), () => []);
+    const watch = new UndeclaredTables({}, () => ({ default: driver }), { declaredStates: () => [] });
     await watch.baseline();
     fingerprints.order_history = '1:1';
     await watch.snapshot();
@@ -124,7 +142,7 @@ describe('the tables no view declares, watched during the When', () => {
     const { driver, fingerprints } = database({ order_history: '0:0', audit_log: '0:0' });
     let now = 0;
     const cost = new WatchCost(() => (now += 5));
-    const watch = new UndeclaredTables({}, () => ({ default: driver }), () => [], cost);
+    const watch = new UndeclaredTables({}, () => ({ default: driver }), { declaredStates: () => [] }, cost);
 
     await watch.baseline();
     fingerprints.order_history = '1:1';
@@ -138,7 +156,7 @@ describe('the tables no view declares, watched during the When', () => {
   });
 
   it('watches nothing in a suite without a SQL database', async () => {
-    const watch = new UndeclaredTables({}, () => ({}), () => []);
+    const watch = new UndeclaredTables({}, () => ({}), { declaredStates: () => [] });
 
     await watch.baseline();
     await watch.snapshot();

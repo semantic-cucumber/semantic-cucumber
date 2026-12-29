@@ -365,6 +365,27 @@ describe('buildReportModel — coverage checklist', () => {
     expect(cases['forbidden']).toMatchObject({ covered: true, facts: ['restricted'], authentications: [] });
   });
 
+  // An actor of the Background who plays another use case sets nothing on this one's case: a merchant logged out to open
+  // the shop does not make the comment of a logged-in customer an unauthenticated case.
+  it('carries into the case nothing of an actor who plays another use case in the same scenario', () => {
+    const cases = casesOf([
+      scenario({
+        actors: ['customer', 'merchant'],
+        actions: ['Commenter'],
+        outcomes: ['403'],
+        performances: [{ actor: 'customer', action: 'Commenter' }, { actor: 'merchant', action: 'Ouvrir la boutique' }],
+        actorSettings: [actorSetting('customer', { facts: ['restricted'] }), actorSetting('merchant', { facts: ['on holiday'], authentications: ['no credentials'] })],
+      }),
+    ]);
+    expect(cases['forbidden']).toMatchObject({ covered: true, facts: ['restricted'], authentications: [] });
+  });
+
+  // Two codes of one kind in a scenario are one tested case, so the case counts the scenario once.
+  it('counts a scenario once on a case two of its codes fall under', () => {
+    const cases = casesOf([scenario({ actors: ['customer'], actions: ['Offrir'], outcomes: ['200', '204'] })]);
+    expect(cases['nominal']).toMatchObject({ covered: true, scenarios: 1 });
+  });
+
   it('carries no fact nor authentication into the case of a use case an event triggers, which no actor plays', () => {
     const cases = casesOf([
       scenario({ actors: ['customer'], actions: ['Commenter'], outcomes: ['200'] }),
@@ -627,6 +648,13 @@ describe('buildReportModel — naming and domain', () => {
       scenario({ feature: 'test/integration/features/shipping/sub/a.feature', actors: ['customer'], actions: ['Démarrer'] }),
     ]));
     expect(model.scenarios[0]?.domain).toBe('shipping');
+  });
+
+  it('keeps the domain of a flat features/ when the project chooses another name to be shown under', () => {
+    const model = buildReportModel(resultOf([scenario({ feature: 'features/cancel-order.feature', actors: ['customer'], actions: ['Cancel'] })]), { project: '@shop/orders', shownName: 'Commandes' });
+
+    expect(model.project).toBe('Commandes');
+    expect(model.scenarios[0]?.domain).toBe('orders');
   });
 
   it('puts every scenario of a flat features/ in one domain named after the project, and says it is flat', () => {
@@ -2111,6 +2139,19 @@ describe('buildReportModel — the cases each stack proves', () => {
 
     expect(model.execution?.matrix?.coverage).toEqual({ mysql: { covered: 2, total: 4 }, postgres: { covered: 1, total: 4 } });
   });
+
+  // The total does not shrink with the stack, and the cases of a use case of the screen are cases like any other: a
+  // restricted one owes its nominal case, the signed-out one and the forbidden one, three on each stack.
+  it('counts on every stack the cases of a use case of the screen', () => {
+    const cancelOrder = { name: 'cancelOrder', description: 'Cancel an order', routes: [], ui: { access: 'restricted', pages: ['OrderPage'] } };
+    const cancelled = scenario({ actors: ['customer'], actions: ['Cancel an order'], scenario: 'cancelled', line: 1 });
+    const on = (stack: string, status: ScenarioRun['status']): ScenarioRun =>
+      ({ feature: cancelled.feature, scenario: cancelled.scenario, line: cancelled.line, status, durationMs: 1, stack }) as ScenarioRun;
+
+    const model = buildReportModel(resultOf([cancelled], [cancelOrder] as unknown as CheckResult['actions']), { runs: [on('chromium', 'passed'), on('firefox', 'failed')] });
+
+    expect(model.execution?.matrix?.coverage).toEqual({ chromium: { covered: 1, total: 3 }, firefox: { covered: 0, total: 3 } });
+  });
 });
 
 describe('buildReportModel — the routes the suite plays', () => {
@@ -2243,6 +2284,21 @@ describe('buildReportModel — a checklist per trigger of a use case', () => {
     expect(caseOf([model], 'v1', 'nominal', [runOf(model.scenario)])).toMatchObject({ proof: 'notPlayed', notPlayedThrough: ['the old API'] });
     expect(caseOf([model], 'v1', 'nominal', [runOf('another scenario')])).not.toHaveProperty('notPlayedThrough');
     expect(caseOf([model], 'v2', 'nominal', [runOf('another scenario')])).not.toHaveProperty('notPlayedThrough');
+  });
+
+  // What is missing is put down to a way only when the scenario was played: one that did not run at all leaves the case
+  // not played, whatever way another scenario of the case went without.
+  it('names no way when another scenario of the case did not run at all', () => {
+    const played = lists('v2', '200', 1);
+    const replayed = lists('v1', '200', 1, 'the old API');
+    const model = { ...played, triggerChoices: [...played.triggerChoices!, ...replayed.triggerChoices!] };
+    const neverRun = lists('v1', '200', 5);
+    const runOf = (name: string): ScenarioRun => ({ feature: model.feature, scenario: name, line: model.line, status: 'passed', durationMs: 1 }) as ScenarioRun;
+
+    const nominal = caseOf([model, neverRun], 'v1', 'nominal', [runOf(model.scenario)]);
+
+    expect(nominal).toMatchObject({ proof: 'notPlayed', scenarios: 2 });
+    expect(nominal).not.toHaveProperty('notPlayedThrough');
   });
 
   it('counts apart, in the score, the cases not played only for want of their way', () => {
@@ -2388,7 +2444,7 @@ describe('buildReportModel — the incomplete scenarios', () => {
       total: 1,
       complete: 0,
       semantic: 0,
-      counts: { noUseCase: 0, classicGiven: 1, classicThen: 0, undefinedStep: 1, severalActs: 0, unassertedEffect: 0, uncalledMock: 0, missedOutage: 0, unmockedQuery: 0 },
+      counts: { noUseCase: 0, classicGiven: 1, classicThen: 0, undefinedStep: 1, severalActs: 0, unassertedEffect: 0, uncalledMock: 0, missedOutage: 0, unmockedQuery: 0, earlyEmptiness: 0 },
       scenarios: [
         {
           key: classic.key,

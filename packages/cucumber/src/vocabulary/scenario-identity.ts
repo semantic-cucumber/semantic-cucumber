@@ -16,6 +16,10 @@ export interface ScenarioIdentity {
  * two files of one name in two folders, their steps added up. The scenario's name stays
  * in the key, after the last separator, so that a reader can show it and a way variant — same file,
  * same line — stays apart.
+ *
+ * It holds within one run: a line added above moves it, and the line of an example row with it. A scenario followed
+ * from one run to the next is told by its feature, its `Rule`, its name and the patterns its steps play, which a model
+ * file keeps apart.
  */
 export function scenarioKey(feature: string, line: number, scenario: string): string {
   return `${keyedFeature(feature)}:${line}|${scenario}`;

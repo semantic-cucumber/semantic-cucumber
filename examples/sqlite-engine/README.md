@@ -9,7 +9,7 @@ public API of `@semantic-cucumber/system`.
 service/library.ts      the service under test, a lending desk that writes its loans to SQLite
 test/integration/       the semantic-cucumber suite, with a Systems.SqlDatabase view that stays the same from one engine to another
   semantics/systems/engines/
-    sqlite.ts                 the engine: dialect, client on node:sqlite (nothing to install), Engines.sql(…)
+    sqlite.ts                 the engine: dialect, client on node:sqlite (nothing to install), Adapters.sqlEngine(…)
     sqlite.contract.test.ts   the library's SQL contract played on this engine (Vitest, in npm run test:unit)
     sqlite.test.ts            its own tests
                               (the suite loads semantics/**/!(*.test).ts, so Cucumber does not load them)

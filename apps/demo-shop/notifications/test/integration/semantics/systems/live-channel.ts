@@ -1,4 +1,4 @@
-import { message, retrying, Systems } from '@semantic-cucumber/system';
+import { pushMessage, retrying, Systems } from '@semantic-cucumber/system';
 
 /** The customer whose live channel the suite keeps open: their parcels' news reaches it, nobody else's. */
 export const LIVE_CUSTOMER = 'grace@demo-shop.test';
@@ -20,9 +20,9 @@ export interface MutedNews {
 class LiveChannel extends Systems.PushChannel.with({
   name: 'push:live',
   messages: {
-    orderShipped: message<ShippedNews>('orderShipped'),
-    orderDelivered: message<DeliveredNews>('orderDelivered'),
-    muted: message<MutedNews>('muted'),
+    orderShipped: pushMessage<ShippedNews>('orderShipped'),
+    orderDelivered: pushMessage<DeliveredNews>('orderDelivered'),
+    muted: pushMessage<MutedNews>('muted'),
   },
 }) {
   // News consumed before the server holds the mute would still be told: the answer marks that moment.
@@ -36,4 +36,4 @@ class LiveChannel extends Systems.PushChannel.with({
   }
 }
 
-export const liveChannel = new LiveChannel();
+export const liveChannel = LiveChannel.create();

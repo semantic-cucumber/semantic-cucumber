@@ -1,5 +1,5 @@
 import type { BusMessage } from './clients/message-bus-client';
-import { withoutSecrets } from '../core/sensitive-values';
+import { describedUnreadable } from '../core/unreadable-text';
 
 const SHOWN_START = 80;
 
@@ -16,7 +16,12 @@ export class TopicMessage {
   readonly key: Uint8Array | null;
   readonly headers: Readonly<Record<string, string>>;
 
-  constructor(message: BusMessage) {
+  /** @internal */
+  static of(message: BusMessage): TopicMessage {
+    return new TopicMessage(message);
+  }
+
+  private constructor(message: BusMessage) {
     this.topic = message.topic;
     this.value = message.value;
     this.key = message.key;
@@ -28,13 +33,13 @@ export class TopicMessage {
     return utf8(this.value);
   }
 
-  /** The value parsed as JSON; a value that is not JSON fails, showing how it starts. */
+  /** The value parsed as JSON; a value that is not JSON fails. */
   json<T = unknown>(): T {
     const text = this.text();
     try {
       return JSON.parse(text) as T;
-    } catch {
-      throw notJson(this.topic, text);
+    } catch (error) {
+      throw notJson(this.topic, text, error);
     }
   }
 
@@ -48,11 +53,9 @@ function utf8(bytes: Uint8Array): string {
   return new TextDecoder().decode(bytes);
 }
 
-function notJson(topic: string, received: string): Error {
-  const text = withoutSecrets(received);
-  const start = text.length > SHOWN_START ? `${text.slice(0, SHOWN_START)}…` : text;
+function notJson(topic: string, received: string, error: unknown): Error {
   return new Error(
-    `A message received on "${topic}" is not JSON: ${JSON.stringify(start)}. ` +
+    `A message received on "${topic}" is not JSON. ${describedUnreadable(received, SHOWN_START, error)} ` +
       `A topic that carries another format reads it in its decode, from message.value: topic('…', (message) => …).`,
   );
 }

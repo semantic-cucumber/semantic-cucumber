@@ -23,7 +23,7 @@
          "method": "POST",
          "response": "{\n  \"sku\": \"floor-lamp\",\n  \"name\": \"Floor lamp\",\n  \"category\": \"lamps\",\n  \"price\": 8990,\n  \"status\": \"DRAFT\"\n}",
          "status": {
-          "code": 200,
+          "code": 201,
           "tone": "ok"
          },
          "url": "http://localhost:4320/api/catalog/products"
@@ -32,7 +32,7 @@
        "kind": "samples"
       }
      },
-     "sample": "{\"url\":\"http://localhost:4320/products\",\"method\":\"POST\",\"bodyText\":\"{\\\"sku\\\":\\\"floor-lamp\\\",\\\"name\\\":\\\"Floor lamp\\\",\\\"category\\\":\\\"lamps\\\",\\\"price\\\":8990}\",\"responseStatus\":200,\"responseBodyText\":\"{\\\"sku\\\":\\\"floor-lamp\\\",\\\"name\\\":\\\"Floor lamp\\\",\\\"category\\\":\\\"lamps\\\",\\\"price\\\":8990,\\\"status\\\":\\\"DRAFT\\\"}\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"content-type\":\"application/json\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/admin\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"body\":{\"sku\":\"floor-lamp\",\"name\":\"Floor lamp\",\"category\":\"lamps\",\"price\":8990},\"responseBody\":{\"sku\":\"floor-lamp\",\"name\":\"Floor lamp\",\"category\":\"lamps\",\"price\":8990,\"status\":\"DRAFT\"},\"calledUrl\":\"http://localhost:4320/api/catalog/products\"}",
+     "sample": "{\"url\":\"http://localhost:4320/products\",\"method\":\"POST\",\"bodyText\":\"{\\\"sku\\\":\\\"floor-lamp\\\",\\\"name\\\":\\\"Floor lamp\\\",\\\"category\\\":\\\"lamps\\\",\\\"price\\\":8990}\",\"responseStatus\":201,\"responseBodyText\":\"{\\\"sku\\\":\\\"floor-lamp\\\",\\\"name\\\":\\\"Floor lamp\\\",\\\"category\\\":\\\"lamps\\\",\\\"price\\\":8990,\\\"status\\\":\\\"DRAFT\\\"}\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"content-type\":\"application/json\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/admin\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"body\":{\"sku\":\"floor-lamp\",\"name\":\"Floor lamp\",\"category\":\"lamps\",\"price\":8990},\"responseBody\":{\"sku\":\"floor-lamp\",\"name\":\"Floor lamp\",\"category\":\"lamps\",\"price\":8990,\"status\":\"DRAFT\"},\"calledUrl\":\"http://localhost:4320/api/catalog/products\"}",
      "title": "catalog records \"floor-lamp\" named \"Floor lamp\" at \"89.90\" as a draft"
     }
    ],
@@ -406,7 +406,7 @@
          "method": "POST",
          "response": "{\n  \"sku\": \"floor-lamp\",\n  \"name\": \"Floor lamp\",\n  \"category\": \"lamps\",\n  \"price\": 8990,\n  \"status\": \"DRAFT\"\n}",
          "status": {
-          "code": 200,
+          "code": 201,
           "tone": "ok"
          },
          "url": "http://localhost:4320/api/catalog/products"
@@ -415,7 +415,7 @@
        "kind": "samples"
       }
      },
-     "sample": "{\"url\":\"http://localhost:4320/products\",\"method\":\"POST\",\"bodyText\":\"{\\\"sku\\\":\\\"floor-lamp\\\",\\\"name\\\":\\\"Floor lamp\\\",\\\"category\\\":\\\"lamps\\\",\\\"price\\\":8990}\",\"responseStatus\":200,\"responseBodyText\":\"{\\\"sku\\\":\\\"floor-lamp\\\",\\\"name\\\":\\\"Floor lamp\\\",\\\"category\\\":\\\"lamps\\\",\\\"price\\\":8990,\\\"status\\\":\\\"DRAFT\\\"}\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"content-type\":\"application/json\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/admin\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"body\":{\"sku\":\"floor-lamp\",\"name\":\"Floor lamp\",\"category\":\"lamps\",\"price\":8990},\"responseBody\":{\"sku\":\"floor-lamp\",\"name\":\"Floor lamp\",\"category\":\"lamps\",\"price\":8990,\"status\":\"DRAFT\"},\"calledUrl\":\"http://localhost:4320/api/catalog/products\"}",
+     "sample": "{\"url\":\"http://localhost:4320/products\",\"method\":\"POST\",\"bodyText\":\"{\\\"sku\\\":\\\"floor-lamp\\\",\\\"name\\\":\\\"Floor lamp\\\",\\\"category\\\":\\\"lamps\\\",\\\"price\\\":8990}\",\"responseStatus\":201,\"responseBodyText\":\"{\\\"sku\\\":\\\"floor-lamp\\\",\\\"name\\\":\\\"Floor lamp\\\",\\\"category\\\":\\\"lamps\\\",\\\"price\\\":8990,\\\"status\\\":\\\"DRAFT\\\"}\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"content-type\":\"application/json\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/admin\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"body\":{\"sku\":\"floor-lamp\",\"name\":\"Floor lamp\",\"category\":\"lamps\",\"price\":8990},\"responseBody\":{\"sku\":\"floor-lamp\",\"name\":\"Floor lamp\",\"category\":\"lamps\",\"price\":8990,\"status\":\"DRAFT\"},\"calledUrl\":\"http://localhost:4320/api/catalog/products\"}",
      "title": "catalog records \"floor-lamp\" named \"Floor lamp\" at \"89.90\" as a draft"
     }
    ],

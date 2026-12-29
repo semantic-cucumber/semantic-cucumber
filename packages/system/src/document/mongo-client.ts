@@ -9,7 +9,6 @@ import type { Where } from '../sql/where';
  */
 export interface MongoCollection {
   find(filter: Record<string, unknown>): { toArray(): Promise<Row[]> };
-  aggregate(pipeline: readonly Record<string, unknown>[]): { toArray(): Promise<Row[]> };
   insertMany(docs: readonly Row[]): Promise<unknown>;
   deleteMany(filter: Record<string, unknown>): Promise<unknown>;
 }
@@ -46,17 +45,8 @@ function mongoDocumentClient(collection: (name: string) => Promise<MongoCollecti
     async deleteAll(name: string, where: Where): Promise<void> {
       await (await collection(name)).deleteMany({ ...where });
     },
-    // Count + a sum of per-document hashes, computed by the server: order-independent and
-    // content-sensitive, like SQL's, so a watched collection is never read whole.
-    async fingerprint(name: string, where: Where): Promise<string> {
-      const [summary] = await (await collection(name))
-        .aggregate([
-          { $match: { ...where } },
-          { $group: { _id: null, n: { $sum: 1 }, h: { $sum: { $toHashedIndexKey: '$$ROOT' } } } },
-        ])
-        .toArray();
-      return `${String(summary?.['n'] ?? 0)}:${String(summary?.['h'] ?? 0)}`;
-    },
+    // No fingerprint: the only hash the server gives, that of an index, drops the decimals of a number, and a price
+    // going from 19.1 to 19.9 left it unchanged. The collection is read whole instead.
     close,
   };
 }

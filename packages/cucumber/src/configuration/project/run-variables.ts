@@ -1,3 +1,4 @@
+import type { HistoryStack, SuitePlayed } from './run-filter';
 import {
   DECLARED_SCENARIOS_ENVIRONMENT_VARIABLE,
   FILTER_ENVIRONMENT_VARIABLE,
@@ -10,6 +11,63 @@ import {
 const OBSERVE_ENVIRONMENT_VARIABLE = 'SEMANTIC_CUCUMBER_OBSERVE';
 const NOT_STRICT_ENVIRONMENT_VARIABLE = 'SEMANTIC_CUCUMBER_NOT_STRICT';
 const WAYS_PLAYED_ENVIRONMENT_VARIABLE = 'SEMANTIC_CUCUMBER_WAYS_PLAYED';
+
+const REPORT_ENVIRONMENT_VARIABLE = 'SEMANTIC_CUCUMBER_REPORT';
+
+/** Set by the server on a run its page starts: each scenario is streamed to that page's console. */
+export const LIVE_SCENARIOS_VARIABLE = 'SEMANTIC_CUCUMBER_LIVE_SCENARIOS';
+
+// The matrix alone speaks to the user's server: a stack's page, confided, would stand there for the matrix's.
+export const STACK_OF_A_MATRIX_VARIABLE = 'SEMANTIC_CUCUMBER_STACK_OF_A_MATRIX';
+
+export function playsAStackOfAMatrix(environment: NodeJS.ProcessEnv): boolean {
+  return environment[STACK_OF_A_MATRIX_VARIABLE] === '1';
+}
+
+// Set as the environment comes down: scenarios that end after it ran against services going away, and prove nothing.
+const RUN_STOPPED_VARIABLE = 'SEMANTIC_CUCUMBER_RUN_STOPPED';
+
+export function markRunStopped(environment: NodeJS.ProcessEnv): void {
+  environment[RUN_STOPPED_VARIABLE] = '1';
+}
+
+export function clearRunStopped(environment: NodeJS.ProcessEnv): void {
+  delete environment[RUN_STOPPED_VARIABLE];
+}
+
+export function isRunStopped(environment: NodeJS.ProcessEnv): boolean {
+  return environment[RUN_STOPPED_VARIABLE] === '1';
+}
+
+/** What `run` alone knows of the report the formatter writes: its arguments, its stack, what it analyses. */
+export interface RunReportFacts {
+  readonly partial: boolean;
+  /** What the run plays of the suite; none under a Cucumber profile, which the formatter reads from what was played. */
+  readonly suitePlayed?: SuitePlayed;
+  /** A partial run writing where the suite's model lives: that model is kept, no other is written. */
+  readonly keepsSuiteModel: boolean;
+  /** The run writes where the suite's model lives: an interrupted run keeps that model too. */
+  readonly suiteModelHere: boolean;
+  readonly history?: HistoryStack;
+  readonly features?: string;
+  readonly steps?: string;
+  readonly routes?: string;
+  readonly routesExclude?: string;
+}
+
+export function writeReportFacts(environment: NodeJS.ProcessEnv, facts: RunReportFacts): void {
+  environment[REPORT_ENVIRONMENT_VARIABLE] = JSON.stringify(facts);
+}
+
+/**
+ * None under the project's own command. Taken, not read: a Cucumber the suite starts itself would inherit them, and
+ * write its report as this run does.
+ */
+export function takeReportFacts(environment: NodeJS.ProcessEnv): RunReportFacts | undefined {
+  const written = environment[REPORT_ENVIRONMENT_VARIABLE];
+  delete environment[REPORT_ENVIRONMENT_VARIABLE];
+  return written === undefined ? undefined : (JSON.parse(written) as RunReportFacts);
+}
 
 /** What `run` hands to the suite it plays, through the environment: the suite runs in the same process or a child. */
 export interface RunVariables {

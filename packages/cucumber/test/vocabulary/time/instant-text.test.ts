@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Instant } from '@semantic-cucumber/system';
+import { Instant } from '../../../src/vocabulary/time/instant';
 import { INSTANT_PATTERN, instantNamed } from '../../../src/vocabulary/time/instant-text';
 
 const SCENARIO_NOW = new Date('2026-12-05T10:00:00.000Z');

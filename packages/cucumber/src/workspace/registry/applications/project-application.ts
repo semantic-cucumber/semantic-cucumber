@@ -1,4 +1,5 @@
-import { loadRunConfig, type RunFileConfig } from '../../../configuration/project/run-config';
+import { RefusedInput } from '../../../support/failures/refused-input';
+import { usableRunConfig, type RunFileConfig } from '../../../configuration/project/run-config';
 
 /**
  * The application a project declares itself part of: the projects that give the same name make one. A
@@ -8,8 +9,8 @@ import { loadRunConfig, type RunFileConfig } from '../../../configuration/projec
 export function declaredApplication(config: RunFileConfig): string | undefined {
   const { application } = config;
   if (application === undefined) return undefined;
-  if (typeof application !== 'string' || application.trim() === '') {
-    throw new Error(`semantic-cucumber.json: "application" is ${JSON.stringify(application)}; expected the application's name, a non-empty string.`);
+  if (application.trim() === '') {
+    throw new RefusedInput(`semantic-cucumber.json: "application" is ${JSON.stringify(application)}; expected the application's name, a non-empty string.`);
   }
   return application.trim();
 }
@@ -21,7 +22,7 @@ export function declaredApplication(config: RunFileConfig): string | undefined {
  */
 export function projectApplication(projectPath: string): string | undefined {
   try {
-    return declaredApplication(loadRunConfig(projectPath));
+    return declaredApplication(usableRunConfig(projectPath));
   } catch {
     return undefined;
   }

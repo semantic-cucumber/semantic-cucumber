@@ -1,0 +1,33 @@
+# A stack of its own, on ports apart from the other benches and from demo-shop: service 3914, MySQL 3915, mock 9201.
+name: technical-bench-declaration-forms
+
+services:
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: shop
+    ports: ["3915:3306"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-proot"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  partners:
+    image: wiremock/wiremock:3.13.2
+    ports: ["9201:8080"]
+
+  shop:
+    build: { context: ., dockerfile: Dockerfile }
+    # Node as the first process of a container ignores SIGTERM: every stop would wait ten seconds for Docker to kill it.
+    init: true
+    depends_on:
+      mysql: { condition: service_healthy }
+      partners: { condition: service_started }
+    ports: ["3914:3914"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3914/health"]
+      interval: 2s
+      timeout: 5s
+      retries: 60

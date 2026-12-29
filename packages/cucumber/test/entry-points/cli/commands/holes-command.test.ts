@@ -10,7 +10,7 @@ const holes: MapHole[] = [
 
 type Branches = { readonly branch: string; readonly services: readonly string[] }[];
 
-function play(argv: string[], { running = true, known = true, branches }: { running?: boolean; known?: boolean; branches?: Branches } = {}) {
+function play(argv: string[], { running = true, known = true, branches, unread, found = holes }: { running?: boolean; known?: boolean; branches?: Branches; unread?: readonly string[]; found?: readonly MapHole[] } = {}) {
   const out: string[] = [];
   const err: string[] = [];
   const started: number[] = [];
@@ -27,7 +27,7 @@ function play(argv: string[], { running = true, known = true, branches }: { runn
     },
     fetchHoles: async (port, application) => {
       asked.push(`${port} ${application}`);
-      return known ? { application, holes, ...(branches !== undefined ? { branches } : {}) } : undefined;
+      return known ? { application, holes: found, ...(branches !== undefined ? { branches } : {}), ...(unread !== undefined ? { unread } : {}) } : undefined;
     },
   });
   return promise.then((code) => ({ code, out: out.join('\n'), err: err.join('\n'), started, asked }));
@@ -43,7 +43,7 @@ describe('semantic-cucumber holes', () => {
       [
         'shop: 2 holes in the map, what no test plays yet.',
         '',
-        'Events emitted with no tested receiver · 1',
+        'Messages emitted with no tested receiver · 1',
         '  OrderPlaced ← orders',
         '',
         'Routes played for a service, with no tested caller · 1',
@@ -61,6 +61,12 @@ describe('semantic-cucumber holes', () => {
     expect(out.split('\n')[1]).toBe('The services are not read on one branch: orders on feature/returns, shipping and inventory on main. A hole may come from this gap.');
   });
 
+  it('says first which services it could not read, what they play missing from the list', async () => {
+    const { out } = await play(['shop'], { unread: ['shipping'] });
+
+    expect(out.split('\n')[1]).toBe('The last run of shipping cannot be read by this version, so what its tests play is missing here.');
+  });
+
   it('never takes the value of an option for the application', async () => {
     const { asked } = await play(['--port', '4300', 'demo-shop']);
 
@@ -70,7 +76,30 @@ describe('semantic-cucumber holes', () => {
   it('gives them as JSON with --json, for a skill to read', async () => {
     const { out } = await play(['shop', '--json']);
 
-    expect(JSON.parse(out)).toEqual({ application: 'shop', holes });
+    expect(JSON.parse(out)).toEqual({
+      format: 1,
+      application: 'shop',
+      holes: [
+        { id: 'unreceivedEvent:orders:OrderPlaced', kind: 'unreceivedEvent', fromService: 'orders', eventId: 'OrderPlaced' },
+        { id: 'uncalledRoute:orders:POST /orders/{id}/invoice', kind: 'uncalledRoute', toService: 'orders', route: { method: 'POST', path: '/orders/{id}/invoice', scenarioKeys: ['invoice.feature:4|An order is invoiced'] } },
+      ],
+    });
+  });
+
+  // Both were named `scenario`: a reader could not tell which one to look up.
+  it('names the keys of the scenarios that call a route apart from the titles of its samples', async () => {
+    const sample = { scenario: 'An order is invoiced', url: '/invoices' };
+    const unplayed: MapHole = {
+      id: 'unplayedRoute:orders>billing:POST /invoices',
+      kind: 'unplayedRoute',
+      fromService: 'orders',
+      toService: 'billing',
+      route: { system: 'billing', method: 'POST', path: '/invoices', calls: { count: 2, scenarios: ['invoice.feature:4|An order is invoiced'], samples: [sample] } },
+    };
+
+    const { out } = await play(['shop', '--json'], { found: [unplayed] });
+
+    expect(JSON.parse(out).holes[0].route.calls).toEqual({ count: 2, scenarioKeys: ['invoice.feature:4|An order is invoiced'], samples: [sample] });
   });
 
   it('starts the server when none runs: the holes are read from what it serves', async () => {
@@ -81,7 +110,7 @@ describe('semantic-cucumber holes', () => {
   });
 
   it('says so for an application no project declares, and without an application', async () => {
-    expect(await play(['Nowhere'], { known: false })).toMatchObject({ code: 1, err: 'No project of this server declares the application “Nowhere”.' });
-    expect(await play([])).toMatchObject({ code: 1, err: 'Usage: semantic-cucumber holes <application> [--json]' });
+    expect(await play(['Nowhere'], { known: false })).toMatchObject({ code: 2, err: 'No project of this server declares the application “Nowhere”.' });
+    expect(await play([])).toMatchObject({ code: 2, err: 'Usage: semantic-cucumber holes <application> [--json]' });
   });
 });

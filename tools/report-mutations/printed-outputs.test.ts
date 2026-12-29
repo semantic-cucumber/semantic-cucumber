@@ -5,10 +5,12 @@ import { createTranslator } from '../../packages/cucumber/src/i18n/translate';
 import { describeLastRun } from '../../packages/cucumber/src/entry-points/cli/run/last-run-findings';
 import { formatRunSummary, type RunSummary } from '../../packages/cucumber/src/report/generation/run-summary';
 import { countOf } from './printed-lines';
+import type { UnverifiedEffectsByUseCase } from '../../packages/cucumber/src/model/judgements/project/run/gaps/unverified-effects-by-use-case';
 import {
   checkReadTheRun,
   missingCasesInRunConsole,
   runConsoleNamesUnverifiedEffectsOf,
+  holesInRunConsole,
   scoreInRunConsole,
   uncalledStubsInCheck,
   uncalledStubsInRunConsole,
@@ -46,6 +48,7 @@ function summary(overrides: Partial<RunSummary> = {}): RunSummary {
     uncalledStubs: nothing,
     missedOutages: nothing,
     unmockedQueries: nothing,
+    earlyEmptiness: nothing,
     unprefixedCalls: nothing,
     unmeasuredSystems: nothing,
     convertedRegexGroups: nothing,
@@ -137,6 +140,35 @@ describe('the end of a run, read back', () => {
   });
 });
 
+describe('the unchecked effects said by use case, read back', () => {
+  const producer = (scenario: string) => ({ scenario, feature: 'delete-account.feature' });
+  const deleted = { system: 'db:customers.customers', change: 'removed', samples: [], example: producer('A customer deletes the account'), producers: [producer('A customer deletes the account'), producer('Support deletes an account, then its orders')] };
+  const unverifiedByUseCase = {
+    holes: [{ action: 'Delete an account', gaps: [deleted] }],
+    checkedElsewhere: [{ scenario: 'A customer renames the account', names: ['bus:customers'] }],
+    severalUseCases: [],
+    unsorted: [],
+  } as unknown as UnverifiedEffectsByUseCase;
+
+  it('gives the effects of each use case from the end of the run, and the scenarios it names apart', () => {
+    const printed = endOfRun({ unverifiedEffects: { count: 2, places: [] }, unverifiedByUseCase });
+
+    expect(holesInRunConsole(printed).named.get('Delete an account')).toEqual(['db:customers.customers']);
+    expect([...unverifiedEffectsInRunConsole(printed).named.keys()]).toEqual(['A customer renames the account']);
+  });
+
+  it('names under each effect of check the scenarios that leave it, a name holding a comma among them, then the scenarios apart', () => {
+    const findings = { scenarios: 3, notPassed: 0, leaks: [], unjudgedSuccesses: [], unverifiedEffects: [], uncalledStubs: [], missedOutages: [], earlyEmptiness: [], unmockedQueries: [], unverifiedByUseCase };
+    const printed = describeLastRun(findings, '10/10/26', translate, EVERY_ONE_JUDGED, false).join('\n');
+
+    expect(Object.fromEntries(unverifiedEffectsInCheck(printed).named)).toEqual({
+      'A customer deletes the account': ['db:customers.customers'],
+      'Support deletes an account, then its orders': ['db:customers.customers'],
+      'A customer renames the account': ['bus:customers'],
+    });
+  });
+});
+
 describe('check, read back', () => {
   const findings = {
     scenarios: 20,
@@ -147,6 +179,7 @@ describe('check, read back', () => {
     uncalledStubs: scenarios(7).map((scenario) => ({ scenario, names: ['carrier:labels:cancelLabel'] })),
     missedOutages: [],
     unmockedQueries: [{ scenario: 'A product no longer sold is refused', names: ['catalog:products:readProduct'] }],
+    earlyEmptiness: [],
   };
   const printed = `Checked 6 .feature files.\n\n${describeLastRun(findings, '10/10/26', translate, EVERY_ONE_JUDGED, false).join('\n')}\n\n✔ No problem in the analysis.`;
 

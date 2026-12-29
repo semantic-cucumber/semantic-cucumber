@@ -200,11 +200,30 @@ function enumMember(enumeration: Located, member: string): Located | undefined {
 function withoutTypeAssertion(expression: string): string {
   let current = expression.trim();
   for (;;) {
-    const stripped = current.replace(/\s+(?:as|satisfies)\s+[\p{L}\p{N}_$.<>[\]\s,'"|]+$/u, '').trim();
+    const stripped = beforeAssertion(current);
     const unwrapped = stripped.startsWith('(') && closingOf(stripped, 0) === stripped.length - 1 ? stripped.slice(1, -1).trim() : stripped;
     if (unwrapped === current) return current;
     current = unwrapped;
   }
+}
+
+// The words "as" or "satisfies" inside a string assert nothing.
+function beforeAssertion(expression: string): string {
+  for (const keyword of expression.matchAll(/\s(?=(?:as|satisfies)\s)/g)) {
+    const assertion = /^\s(?:as|satisfies)\s+[\p{L}\p{N}_$.<>[\]\s,'"|]+$/u;
+    if (!isInsideLiteral(expression, keyword.index) && assertion.test(expression.slice(keyword.index))) return expression.slice(0, keyword.index).trim();
+  }
+  return expression;
+}
+
+function isInsideLiteral(expression: string, position: number): boolean {
+  for (let index = 0; index < position; index += 1) {
+    const char = expression[index];
+    if (char !== "'" && char !== '"' && char !== '`') continue;
+    index = endOfLiteral(expression, index);
+    if (index >= position) return true;
+  }
+  return false;
 }
 
 function computesByCall(expression: string): boolean {
@@ -273,7 +292,7 @@ function blankTemplate(template: string): string {
 }
 
 /** The index of a string's or a template's closing quote, the template's holes skipped. */
-function endOfLiteral(source: string, opening: number): number {
+export function endOfLiteral(source: string, opening: number): number {
   const quote = source[opening];
   for (let index = opening + 1; index < source.length; index += 1) {
     const char = source[index];

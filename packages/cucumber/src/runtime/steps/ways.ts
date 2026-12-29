@@ -44,7 +44,12 @@ export interface WayDependencies {
   readonly declared: () => boolean;
 }
 
-/** The chain `When.ActorPerforms` returns: each `.via` adds an alternative to its default way. */
+export interface StepWithWays {
+  readonly pattern: string;
+  readonly operation: string;
+}
+
+/** The chain a When of an actor returns: each `.via` adds an alternative to its default way. */
 export interface Ways<Code = Callback> extends Legacy {
   via(label: string, way: Code): Ways<Code>;
 }
@@ -63,11 +68,12 @@ export interface WayAlternatives {
  */
 export function choosingWay(
   reference: Callback,
-  pattern: string,
+  step: StepWithWays,
   dependencies: WayDependencies | undefined,
   supplied: number = reference.length,
   defaultLabel?: string,
-): { readonly code: Callback; readonly ways: WayAlternatives } {
+): { readonly code: Callback; readonly ways: WayAlternatives; readonly leftUnplayed: () => void } {
+  const { pattern } = step;
   const alternatives = new Map<string, Callback>();
   if (defaultLabel !== undefined) refuseInvalidLabel(pattern, defaultLabel);
 
@@ -82,7 +88,7 @@ export function choosingWay(
   const ways: WayAlternatives = {
     via(label, way) {
       if (dependencies === undefined) throw waysUnavailable(pattern);
-      if (defaultLabel === undefined) throw unnamedDefaultWay(pattern, label);
+      if (defaultLabel === undefined) throw unnamedDefaultWay(step, label);
       refuseInvalidWay(pattern, label, way, Math.max(supplied, reference.length), new Set([defaultLabel, ...alternatives.keys()]));
       dependencies.install();
       alternatives.set(label, way);
@@ -90,7 +96,12 @@ export function choosingWay(
     },
   };
 
-  return { code: code as Callback, ways };
+  // A step a refusal skipped knows the way of its variant all the same: the variant proves nothing, and must not fail.
+  const leftUnplayed = (): void => {
+    if (alternatives.has(dependencies?.selection.current() ?? '')) dependencies?.selection.markPlayed();
+  };
+
+  return { code: code as Callback, ways, leftUnplayed };
 }
 
 function refuseInvalidWay(
@@ -127,16 +138,16 @@ function refuseInvalidLabel(pattern: string, label: unknown): void {
   }
 }
 
-function unnamedDefaultWay(pattern: string, label: string): Error {
+function unnamedDefaultWay({ pattern, operation }: StepWithWays, label: string): Error {
   return new Error(
     `"${pattern}" declares way "${label}" without naming its default way: all ways are ` +
-      `equal and all are named. Write When.ActorPerforms('${pattern}', '‹default way›', callback).via('${label}', …).`,
+      `equal and all are named. Write When.${operation}('${pattern}', '‹default way›', callback).via('${label}', …).`,
   );
 }
 
 function waysUnavailable(pattern: string): Error {
   return new Error(
-    `"${pattern}": ways (.via) are only available on When.ActorPerforms.`,
+    `"${pattern}": ways (.via) are only available on When.ActorPerforms and When.ActorInteractsWithUI.`,
   );
 }
 

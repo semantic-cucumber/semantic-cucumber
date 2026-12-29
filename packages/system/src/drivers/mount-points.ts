@@ -1,8 +1,8 @@
-import { recordedRequestWith, type ExternalApiDriver, type RecordedRequest, type StubDefinition } from '../http/external-api.driver';
+import { recordedRequestWith, type BackendMount, type ExternalApiDriver, type RecordedRequest, type StubDefinition } from '../http/external-api.driver';
 
 /** Where a backend's mocks live: under a path of the shared mock server, or on a mock server of its own. */
 export interface ResolvedMount {
-  /** Absent: the mock server `withApi` declares. */
+  /** Absent: the mock server `withExternalApis` declares. */
   readonly server: string | undefined;
   /** Without a trailing slash; empty at the root of its server. */
   readonly prefix: string;
@@ -63,17 +63,26 @@ function nestedMountPoints(readable: readonly (readonly [string, ResolvedMount])
  * reached it, the prefix taken off, so its operations keep matching the routes they declare.
  */
 export class MountedApiDriver implements ExternalApiDriver {
+  /** @internal */
+  readonly mount: BackendMount;
+
   constructor(
     private readonly server: ExternalApiDriver,
     private readonly prefix: string,
-  ) {}
+  ) {
+    this.mount = {
+      server,
+      pathOnServer: (path) => `${prefix}${path}`,
+      asDeclared: (request) => this.underPrefix([request])[0] ?? request,
+    };
+  }
 
   loadBaseline(): Promise<void> {
     return this.server.loadBaseline();
   }
 
   stub(stub: StubDefinition): Promise<void> {
-    return this.server.stub({ ...stub, match: { ...stub.match, path: `${this.prefix}${stub.match.path}` } });
+    return this.server.stub({ ...stub, match: { ...stub.match, path: this.mount.pathOnServer(stub.match.path) } });
   }
 
   placed(name: string): unknown {

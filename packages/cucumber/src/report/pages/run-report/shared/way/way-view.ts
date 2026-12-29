@@ -2,7 +2,7 @@ import { capitalizeFirst } from '../../../../../support/text/capitalize-first';
 import { runKeyOf } from '../../../../../vocabulary/scenario-identity';
 import type { CatalogText } from '../../../../../support/view-text';
 import type { WayCoverage, WayRun, WayRuns } from '../../../../../model/judgements/project/coverage/way-coverage';
-import { scenariosPlayedOf, stepLeftOutOfRun, wayRunFailed, wayStateOf, type WayState } from '../../../../../model/judgements/project/coverage/way-judgements';
+import { scenariosPlayedOf, stepLeftOutOfRun, stoppedByRefusal, unprovenWayIsAFault, wayRunFailed, wayStateOf, type WayState } from '../../../../../model/judgements/project/coverage/way-judgements';
 
 export interface WayCard {
   readonly step: string;
@@ -46,7 +46,7 @@ export function wayCardsOf(ways: readonly WayCoverage[], executed: boolean, name
     if (!executed) return { count: way.isDefault ? { key: 'ways.scenarios', params: { count: way.runs.length } } : { key: 'ways.toPlay' }, countFails: false };
     const runs = scenariosPlayedOf(way).length;
     const state = wayStateOf(way);
-    if (state === 'unproven') return { count: { key: 'ways.neverPlayed' }, countFails: true };
+    if (state === 'unproven') return { count: { key: stoppedByRefusal(way) ? 'ways.stoppedByRefusal' : 'ways.neverPlayed' }, countFails: unprovenWayIsAFault(way) };
     if (state === 'broken') return { count: { key: 'ways.failedOf', params: { failed: failuresOf(way).length, total: runs } }, countFails: true };
     return { count: { key: 'ways.scenarios', params: { count: runs } }, countFails: false };
   };

@@ -3,7 +3,7 @@ import type { FeatureDomains } from '../../../../analysis/sources/feature-domain
 import { referenceKeyOf, type ScenarioRun } from '../../../facts/run/execution';
 import type { ScenarioModel } from '../../../scenario-model';
 import { proofOfStatus } from '../cases/case-proof';
-import type { ReportAnalysis } from '../model';
+import type { AnalysisFacts } from '../model';
 import type { HttpRoutesInput } from '../route-reading';
 import type { UseCaseIndex } from '../use-cases/use-case-index';
 import { buildHttpCoverage, domainRouteCoverage, routeOfCall, type DomainCoverage, type HttpCoverage, type PlayedRoutes } from './http-coverage';
@@ -12,7 +12,7 @@ import { domainUseCasesOf, routesTaggedElsewhereOf } from './routes-tagged-elsew
 /** What the coverage of the routes reads beside the inventory. */
 export interface RouteCoverageReading {
   /** The analysis whose scenarios play one act at most: the ones a coverage counts. */
-  readonly counted: ReportAnalysis;
+  readonly counted: AnalysisFacts;
   readonly index: UseCaseIndex;
   readonly featureDomains: FeatureDomains;
   /** The runs of the counted scenarios, on every stack played. */
@@ -69,7 +69,7 @@ function domainCoverageOf(http: HttpRoutesInput, { counted, index, featureDomain
  * The routes the suite plays: declared by an action a scenario performs; with a run, each scenario that passed, a way
  * of a front's scenario counted for that scenario, with the routes of the actions it performs and the requests it sent.
  */
-function playedRoutes(result: ReportAnalysis, execution: readonly ScenarioRun[] | undefined): PlayedRoutes {
+function playedRoutes(result: AnalysisFacts, execution: readonly ScenarioRun[] | undefined): PlayedRoutes {
   const routesOf = new Map(result.actions.map((action) => [action.description, action.routes]));
   const declaredBy = (model: ScenarioModel): HttpRoute[] => model.actions.flatMap((action) => routesOf.get(action) ?? []);
   const written = result.models.flatMap(declaredBy);

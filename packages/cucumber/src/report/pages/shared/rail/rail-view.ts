@@ -1,10 +1,11 @@
 import type { Locale } from '../../../../i18n/locale';
-import { isStoredProjectPath } from "../../../../workspace/history/run-repository";
+import { isStoredProjectPath } from "../../../../workspace/registry/identity/project-identity";
+import { clonesByProject } from "../../../../workspace/registry/identity/project-clones";
 import {
   applicationGroups,
   type ApplicationGroup,
 } from "../../../../workspace/registry/applications/application-groups";
-import type { ProjectChoice } from "../../../../workspace/registry/applications/project-choices";
+import { playedLast, type ProjectChoice } from "../../../../workspace/registry/applications/project-choices";
 import { localDateTime } from "../../../../workspace/registry/local-date-time";
 import type { GroupingHint } from "../../../../model/judgements/application/application-exchanges";
 import { distinguishingFolders } from "./project-folders";
@@ -23,12 +24,17 @@ export interface RailEntry {
   readonly mark: RailMark;
   readonly said: string;
   readonly folder: string | null;
-  readonly run: CatalogText;
+  /** None for a project of several clones, each telling its own. */
+  readonly run: CatalogText | null;
   readonly running: boolean;
   readonly front: CatalogText | null;
   readonly href: string | null;
   readonly state: "" | "current" | "disabled";
+  /** The folders that hold it, when there are several; its own entry leads to the one played last. */
+  readonly clones: readonly RailClone[];
 }
+
+export type RailClone = Pick<RailEntry, "folder" | "said" | "run" | "running" | "href" | "state">;
 
 export interface RailApplication {
   readonly name: string;
@@ -92,7 +98,7 @@ export function railViewOf(
     shortNames: shortNamesOf(projects),
     folders: distinguishingFolders(projects),
   };
-  const groups = applicationGroups(projects);
+  const groups = applicationGroups(underOneApplication(projects));
   const named = groups.some((group) => group.application !== undefined);
   const firstApplication = groups.findIndex(
     (group) => group.application !== undefined,
@@ -104,7 +110,11 @@ export function railViewOf(
         group.application === undefined
           ? null
           : railApplicationOf(group, group.application, currentApplication),
-      projects: group.projects.map((project) => railEntryOf(project, naming)),
+      projects: clonesByProject(group.projects).map((clones) =>
+        clones.length === 1
+          ? railEntryOf(clones[0]!, naming)
+          : railEntryOfClones(clones, naming),
+      ),
     })),
     hint:
       hint === undefined
@@ -133,11 +143,62 @@ function railApplicationOf(
     name: application,
     href: applicationHref(application),
     count: catalogText("server.applicationProjects", {
-      count: group.projects.length,
+      count: clonesByProject(group.projects).length,
     }),
     fold: catalogText("server.fold", { application }),
     shown: shownByPage,
     current: shownByPage || group.projects.some((project) => project.current),
+  };
+}
+
+// A branch may not declare the application yet: a project stands under one heading, with all its clones.
+function underOneApplication(
+  projects: readonly ProjectChoice[],
+): readonly ProjectChoice[] {
+  const applications = new Map(
+    clonesByProject(projects).flatMap((clones) => {
+      const { application } =
+        playedLast(clones.filter((clone) => clone.application !== undefined)) ??
+        {};
+      return application === undefined
+        ? []
+        : clones.map(({ path }) => [path, application] as const);
+    }),
+  );
+  return projects.map((project) => {
+    const application = applications.get(project.path);
+    return application === undefined ? project : { ...project, application };
+  });
+}
+
+function railEntryOfClones(
+  clones: readonly ProjectChoice[],
+  naming: RailNaming,
+): RailEntry {
+  const latest = playedLast(clones)!;
+  const shown = clones.find((clone) => clone.current);
+  // A branch may give the project another name: its folders are told apart whatever each clone calls it.
+  const folders = distinguishingFolders(
+    clones.map(({ path }) => ({ path, name: latest.name })),
+  );
+  return {
+    ...railEntryOf(latest, naming),
+    mark: projectMark(latest.name, (shown ?? latest).path),
+    folder: null,
+    run: null,
+    running: false,
+    ...(shown === undefined ? {} : { state: "current" }),
+    clones: clones.map((clone) => {
+      const { said, run, running, href, state } = railEntryOf(clone, naming);
+      return {
+        folder: folders.get(clone.path) ?? clone.path,
+        said,
+        run,
+        running,
+        href,
+        state,
+      };
+    }),
   };
 }
 
@@ -168,6 +229,7 @@ function railEntryOf(
     front: project.front === true ? catalogText("server.front") : null,
     href,
     state: project.current ? "current" : href === null ? "disabled" : "",
+    clones: [],
   };
 }
 

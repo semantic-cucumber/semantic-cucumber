@@ -8,6 +8,7 @@ export const reportCommon = {
   "ways.scenarios": { one: "{count} scenario", other: "{count} scenarios" },
   "ways.toPlay": "to play",
   "ways.neverPlayed": "never played",
+  "ways.stoppedByRefusal": "stopped by a refusal",
   "ways.notPlayedByThisRun": "not played by this run",
   "ways.failedOf": "{failed}/{total} failing",
   "view.box": "Box",
@@ -24,7 +25,9 @@ export const reportCommon = {
   "common.untested": "Not tested",
   "common.partlyTested": "Partly tested",
   "family.mail": "Mail",
-  "family.event": "Event",
+  // night-review:start message-rename
+  "family.event": "Message bus",
+  // night-review:end
   "family.partner": "External API",
   "family.ui": "Interface",
   "common.actions": { one: "{count} use case", other: "{count} use cases" },
@@ -50,7 +53,9 @@ export const reportCommon = {
   "actorKind.webhook": "Webhook",
   "actorKind.system": "System",
   "systemType.mail": "Mailbox",
-  "systemType.event": "Event",
+  // night-review:start message-rename
+  "systemType.event": "Message bus",
+  // night-review:end
   "systemType.partner": "External API",
   "systemType.base": "Database",
   "systemType.cache": "Cache",
@@ -103,9 +108,13 @@ export const reportCommon = {
   "explore.source.polish": "To polish",
   "explore.source.paths": "Scenarios with paths",
   "explore.source.silent": "Unchecked effects",
-  "explore.group.events": "Events",
+  // night-review:start message-rename
+  "explore.group.events": "Messages",
+  // night-review:end
   "explore.group.byDomain": "Scenarios by domain",
-  "explore.triggeredByEvent": "Triggered by an event",
+  // night-review:start message-rename
+  "explore.triggeredByEvent": "Triggered by a message",
+  // night-review:end
   "explore.httpAction": "HTTP use case",
   "explore.noScenario": "No scenario.",
   "explore.kind.all": "All",
@@ -132,18 +141,25 @@ export const reportCommon = {
   "chain.receiversZoom": { one: "{count} scenario · zoom ⤢", other: "{count} scenarios · zoom ⤢" },
   "chain.zoomUnavailable": "details unavailable",
   "chain.reactionOf": { one: "reaction", other: "reaction of its {count} scenarios" },
-  "chain.seenIn": "seen in {seen} of the {total} scenarios receiving the event",
-  "chain.seenInAll": { one: "seen in the scenario receiving the event", other: "seen in the {count} scenarios receiving the event" },
-  "chain.neverSeen": { one: "expected, never seen in the scenario receiving the event", other: "expected, never seen in the {count} scenarios receiving the event" },
+  // night-review:start message-rename
+  "chain.seenIn": "seen in {seen} of the {total} scenarios receiving the message",
+  "chain.seenInAll": { one: "seen in the scenario receiving the message", other: "seen in the {count} scenarios receiving the message" },
+  "chain.neverSeen": { one: "expected, never seen in the scenario receiving the message", other: "expected, never seen in the {count} scenarios receiving the message" },
+  // night-review:end
   "chain.checkedAbsent": { one: "{count} checks it does not happen", other: "{count} check it does not happen" },
   "box.noInput": "no input",
+  // night-review:start J-drivers
+  "box.http.unanswered": { one: "{expected} expected · no answer recorded", other: "{expected} expected · no answer recorded" },
+  // night-review:end
   "box.http.unexpected": "{expected} expected · {received} received",
   "box.notProduced": "not produced",
   "box.noSideEffect": "no side effect",
   "box.inputs": "Inputs",
   "box.outputs": "Outputs",
-  "box.eventReceived": "Event received",
-  "box.calledDuringTheEvent": "{operations} · called during the event, provenance unverified",
+  // night-review:start message-rename
+  "box.eventReceived": "Message received",
+  "box.calledDuringTheEvent": "{operations} · called while the message was handled, provenance unverified",
+  // night-review:end
   "box.otherReaction": "observed",
   "box.sentByPage": "Sent by the page",
   "sheet.openInExplorer": "Open in the Explorer →",
@@ -159,8 +175,10 @@ export const reportCommon = {
   "unverified.duringLoading": "While the page loaded",
   "box.staticCalls.title": { one: "{count} call served by a static mapping", other: "{count} calls served by static mappings" },
   "box.staticCalls.why": "This scenario uses static mappings. Ideally they are kept to plumbing, not business preparation. If not, write dedicated Givens so your scenarios reflect your business logic. A call served here may also be one the service should not make.",
-  "box.handlers.question": "Do you have several handlers wired to this event?",
-  "box.handlers.ifSo": "If several handlers process this event, the effects the Thens check may come from a handler other than the use case's. The information available does not tell their origin for certain.",
+  // night-review:start message-rename
+  "box.handlers.question": "Do you have several handlers wired to this message?",
+  "box.handlers.ifSo": "If several handlers process this message, the effects the Thens check may come from a handler other than the use case's. The information available does not tell their origin for certain.",
+  // night-review:end
   "box.handlers.ifSoList": "If so:",
   "box.handlers.provenance": "the effects the Thens check may come from a handler other than the use case's, with no way to tell their origin for certain.",
   "box.handlers.unchecked": "the effects your Then steps do not check, shown for information, may come from another handler: they are not necessarily gaps in your scenario.",
@@ -182,7 +200,9 @@ export const reportCommon = {
   "sequence.testedApp": "the tested application",
   "sequence.requestReceived": "Request received by {app}",
   "sequence.responseOf": "Response of {app}",
-  "sequence.eventEmitted": "Event emitted",
+  // night-review:start message-rename
+  "sequence.eventEmitted": "Message emitted",
+  // night-review:end
   "sequence.rowsWritten": { one: "{count} row written — real values of this INSERT", other: "{count} rows written — real values of this INSERT" },
   "sequence.status": "status {status}",
   "sequence.detail.declared": "{system} — {description}",
@@ -200,7 +220,9 @@ export const reportCommon = {
   "replay.verb.dragTo": "drag and drop",
   "replay.verb.navigate": "navigation",
   "replay.messageReceived": "message {channel} received",
-  "replay.eventReceived": "event received",
+  // night-review:start message-rename
+  "replay.eventReceived": "message received",
+  // night-review:end
   "replay.value": "“{value}”",
   "replay.towards": "to {destination}",
   "replay.failsHere": "fails on this screen",
@@ -232,7 +254,9 @@ export const reportCommon = {
   "replay.checkedBy": "Checked by: {assertion}",
   "replay.zoneReadBy": "Zone read by: {assertion}",
   "replay.messageKind": "Message {channel} received",
-  "replay.eventKind": "Event received",
+  // night-review:start message-rename
+  "replay.eventKind": "Message received",
+  // night-review:end
   "replay.signsIn": "{actor} signs in",
   "replay.failsWhileSigningIn": "fails on this screen, while {actor} signs in",
   "sequence.unnamedActor": "Caller",
@@ -269,10 +293,10 @@ export const reportCommon = {
   "sequence.technicalCalls": { one: "{count} technical call (auth, infra) — outside the use case", other: "{count} technical calls (auth, infra) — outside the use case" },
   "sequence.foot": { one: "{count} exchange of the use case, in the SUT’s real order (time flows down). Click an arrow for its details.", other: "{count} exchanges of the use case, in the SUT’s real order (time flows down). Click an arrow for its details." },
   "holes.noAssertedEffect": "no side effect checked",
-  "holes.producesHint": "This scenario triggers an effect that no effect phrase checks",
+  "holes.producesHint": "This scenario triggers an effect that no scenario of the use case checks in full",
   "holes.strip.title": "{type} — {names}",
   "holes.produces": "produces an unchecked effect",
-  "holes.none": "No hole detected. A hole is an effect no scenario of its use case checks.",
+  "holes.none": "No hole detected. A hole is an effect observed during a use case that none of its scenarios checks in full.",
   "holes.seeScenarios": "See the scenarios",
   "holes.count": { one: "effect not checked", other: "effects not checked" },
   "apis.noReadEndpoint": "No read endpoint.",
@@ -317,7 +341,9 @@ export const reportCommon = {
   "question.access.detail.forbiddenOnAuthenticated": "caller refused on an authenticated access",
   "question.access.detail.openWithoutToken": "reserved, open to anyone",
   "question.dependency.mail": "“{action}” — what happens if the mail is not sent ({system} failing)? Never tested.",
-  "question.dependency.event": "“{action}” — how should the service behave if publishing the event fails ({system})? No scenario tests this failure.",
+  // night-review:start message-rename
+  "question.dependency.event": "“{action}” — how should the service behave if publishing the message fails ({system})? No scenario tests this failure.",
+  // night-review:end
   "question.dependency.other": "“{action}” — what happens if {system} is unavailable? Its failure is never tested.",
   "question.failing": "{system} failing",
   "effect.entries": { one: "{count} entry", other: "{count} entries" },
@@ -337,4 +363,14 @@ export const reportCommon = {
   "family.cache": "Cache",
   "family.storage": "Browser storage",
   "apis.untagged": "(no tag)",
+  "effects.busLate": { one: "{count} scenario still had bus messages on their way {boundMs} ms after its last step: the report may not show all of its effects ({scenarios}).", other: "{count} scenarios still had bus messages on their way {boundMs} ms after their last step: the report may not show all of their effects ({scenarios})." },
+  "effects.busUnverified": { one: "The bus {buses} could not tell whether messages were still on their way, because its engine does not know or the bus did not answer. A late message may be missing, or counted in the next scenario.", other: "The buses {buses} could not tell whether messages were still on their way, because their engine does not know or the bus did not answer. A late message may be missing, or counted in the next scenario." },
+  "effects.channelUnobserved": { one: "{count} scenario ran without observing the push channel ({scenarios}). {reason} A check on the channel or a message sent on it fails in such a scenario, and its other steps run as usual.", other: "{count} scenarios ran without observing the push channel ({scenarios}). {reason} A check on the channel or a message sent on it fails in such a scenario, and its other steps run as usual." },
+  "effects.viewsBuiltLate": { one: "{count} view was built once the run had started, so it was neither reset nor subscribed: build it when its module loads ({views}).", other: "{count} views were built once the run had started, so they were neither reset nor subscribed: build them when their module loads ({views})." },
+  // night-review:start j12
+  "report.unobserved.title": "Incomplete observation",
+  "scenario.head.unobserved.channelRefused": "Push channel not observed ({system}). {cause}",
+  "scenario.head.unobserved.busLate": "The bus {system} still had messages on their way {waitedMs} ms after the last step, so some effects may be missing.",
+  "scenario.head.unobserved.viewBuiltLate": "The view {system} was built once the run had started, so it was neither reset nor subscribed.",
+  // night-review:end
 };

@@ -1,15 +1,13 @@
-import { secretNamesRefusal } from '../../../../configuration/project/secret-names';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { MessageKey, Translate } from '../../../../i18n';
-import { loadRunConfig } from '../../../../configuration/project/run-config';
+import { loadRunConfig, type RunFileConfig } from '../../../../configuration/project/run-config';
 import { isPartialRun, leavesTheSuiteModel, selectScenarios } from '../../../../configuration/project/run-filter';
 import { resolveStack, stackNarrowsTheSuite, type ResolvedStack } from '../../../../configuration/project/run-stacks';
 import { resolveRunTargets } from '../../../../configuration/project/run-targets';
 import { shownPath } from '../../../../configuration/project/shown-path';
 import { servedPort } from '../../../../configuration/user/user-settings';
 import { userSettings } from '../../../../configuration/user/user-settings-access';
-import { declaredApplication } from '../../../../workspace/registry/applications/project-application';
 import { projectName } from '../../../../workspace/registry/project-name';
 import { describeProblem } from '../../commands/config-command';
 import { refreshedSemanticTypesLine } from '../../commands/types-command';
@@ -17,7 +15,9 @@ import { composeNamesItself, composeProjectName } from '../../environment/enviro
 import { declaredVariables } from '../../environment/run-environment';
 import { integrationRootOf } from '../../options';
 import type { RunOptions } from '../run-options';
-import { mountRefusal, mountVariables, type MountVariables } from '../mount-variables';
+import { mountVariables, type MountVariables } from '../mount-variables';
+import { refusalOfDeclarations } from '../../refused-declarations';
+import { undeclaredIdOf } from '../../../../workspace/registry/identity/project-identity';
 import { applyProcessVariables, runProcessVariables, type ProcessVariables } from './process-variables';
 import { hasFeatureFiles } from '../run-configuration';
 import { cucumberProfilesOf, profilesWithoutConfiguration, suiteConfigurationFile } from '../run-loader';
@@ -25,9 +25,8 @@ import { writeRunVariables } from '../../../../configuration/project/run-variabl
 import type { EnvironmentFacts } from './environment-plan';
 import type { RunContext } from './run-context';
 import { ReportsLayout } from '../../../../configuration/project/reports-layout';
-import { refusalOf, isRefusal, type RunRefusal } from './run-refusal';
+import { isRefusal, nothingToPlay, refusalOf, refused, type RunRefusal } from './run-refusal';
 
-type RunFileConfig = ReturnType<typeof loadRunConfig>;
 type CucumberApi = typeof import('@cucumber/cucumber/api');
 
 export interface RunProject {
@@ -65,31 +64,29 @@ export async function prepareRun(context: RunContext): Promise<PreparedRun | Run
   const { options, console, translate, host } = context;
   const config = loadRunConfig(host.cwd);
   const base = integrationRootOf(options.sources);
-  const projectRefusal = projectRefusalOf(config, base, translate);
-  if (projectRefusal !== undefined) return projectRefusal;
+  const refusedByTheFile = refusalOfDeclarations(config, translate, undeclaredIdOf(base));
+  if (refusedByTheFile !== undefined) return refused(refusedByTheFile);
+  const withoutScenario = nothingToPlayIn(base, translate);
+  if (withoutScenario !== undefined) return withoutScenario;
   const typesRefreshed = refreshedSemanticTypesLine(base, translate);
   if (typesRefreshed !== undefined) console.out(typesRefreshed);
   const cucumber = await import('@cucumber/cucumber/api');
   const scope = runScopeOf(config, options, base, host.cwd);
   if (isRefusal(scope)) return scope;
-  const refusedMount = mountRefusal(config.mocks, translate);
-  if (refusedMount !== undefined) return { refusal: refusedMount };
-  const refusedSecretNames = secretNamesRefusal(config.secrets, translate);
-  if (refusedSecretNames !== undefined) return { refusal: refusedSecretNames };
   const mounts = mountVariables(config.mocks);
   const variables = exportRunVariables({ config, base, stack: scope.stack, mounts }, context);
   const givenPort = servedPort(options.port, userSettings());
-  if (typeof givenPort !== 'number') return { refusal: describeProblem(givenPort, translate) };
+  if (typeof givenPort !== 'number') return refused(describeProblem(givenPort, translate));
   const reports = ReportsLayout.ofRun(host.cwd, options.sources.reports, config.reports);
   fs.mkdirSync(path.resolve(reports.folder), { recursive: true });
   const suiteConfiguration = suiteConfigurationFile(base);
   if (profilesWithoutConfiguration(cucumberProfilesOf(options.profile), suiteConfiguration)) {
-    return {
-      refusal: translate('run.profileWithoutConfiguration', {
+    return refused(
+      translate('run.profileWithoutConfiguration', {
         profiles: options.profile ?? '',
         base: shownPath(path.resolve(base)),
       }),
-    };
+    );
   }
   const output = {
     reports,
@@ -110,19 +107,11 @@ export async function prepareRun(context: RunContext): Promise<PreparedRun | Run
   return { project: { config, base, suiteConfiguration }, scope, output, environment, cucumber };
 }
 
-function projectRefusalOf(config: RunFileConfig, base: string, translate: Translate<MessageKey>): RunRefusal | undefined {
-  // Told here, where the project is played: the server's pages only leave a project they cannot read ungrouped.
-  try {
-    declaredApplication(config);
-  } catch (error) {
-    return refusalOf(error);
-  }
+function nothingToPlayIn(base: string, translate: Translate<MessageKey>): RunRefusal | undefined {
   // Before loading Cucumber: a glob matching nothing would silently serve an empty report, worse than an error. A suite
   // with its own configuration may keep its scenarios anywhere: the refusal of a run that plays nothing waits for it.
   if (suiteConfigurationFile(base) === undefined && !hasFeatureFiles(base)) {
-    return {
-      refusal: `${translate('nothing.in', { features: shownPath(path.resolve(base, 'features')) })}\n${translate('run.whereFeatures')}`,
-    };
+    return nothingToPlay(`${translate('nothing.in', { features: shownPath(path.resolve(base, 'features')) })}\n${translate('run.whereFeatures')}`);
   }
   return undefined;
 }

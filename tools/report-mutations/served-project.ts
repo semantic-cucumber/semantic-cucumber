@@ -1,5 +1,7 @@
 /// <reference path="../../packages/cucumber/src/report/pages/run-report/document/css.d.ts" />
 import type { Server } from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
 
 import { CATALOGS, createTranslator } from '../../packages/cucumber/src/i18n';
 import type { CrossingChain } from '../../packages/cucumber/src/model/judgements/application/crossing-scenarios';
@@ -85,6 +87,8 @@ async function raiseServer(projects: readonly PlayedProject[], store?: string): 
   const base = await new Promise<string>((resolve) => {
     const { server, hub } = runForegroundServer({
       port: 0,
+      // Outside the developer's own state: their commands would find this server.
+      accessFile: (port) => path.join(os.tmpdir(), `report-mutations-server-${port}.json`),
       hub: {
         version: 'report-mutations',
         ...(store === undefined ? {} : { store: new ProjectStore(store) }),
@@ -98,6 +102,7 @@ async function raiseServer(projects: readonly PlayedProject[], store?: string): 
         }),
       },
       writeSetting: undefined,
+      onUnreachable: (error) => { throw error; },
       onReady: resolve,
       exit: () => undefined,
     });

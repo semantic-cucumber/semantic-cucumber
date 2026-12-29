@@ -1,3 +1,6 @@
+import { splitTopLevel } from '../sources/constant-values';
+import { callArguments } from '../sources/source-text';
+
 /**
  * The params a stub answers for choose its requests and say nothing of its answer: taken out, `op.whenParams(…).verb(`
  * reads as `op.verb(`. Matched by parenthesis, a filter written over several lines or holding a call included.
@@ -32,4 +35,12 @@ function closingParenthesis(text: string, from: number): number | undefined {
     else if (character === ')' && --depth === 0) return at;
   }
   return undefined;
+}
+
+const NO_BODY: ReadonlySet<string | undefined> = new Set([undefined, 'undefined', 'null', 'void 0']);
+
+/** `succeedsWith(204)` and `succeedsWith(status, undefined)` write a status and no body after it. */
+export function writesBodyAfterStatus(afterParenthesis: string): boolean {
+  const inside = callArguments(`(${afterParenthesis}`, 0);
+  return !NO_BODY.has(inside === undefined ? undefined : splitTopLevel(inside)[1]);
 }

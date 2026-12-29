@@ -1651,7 +1651,7 @@
          "name": {
           "key": "front.action.named",
           "params": {
-           "name": "o-1002",
+           "name": "o-1001",
            "role": {
             "key": "front.role.link"
            }
@@ -1669,7 +1669,7 @@
          "name": {
           "key": "front.action.named",
           "params": {
-           "name": "Hide o-1002 from my history",
+           "name": "Hide o-1001 from my history",
            "role": {
             "key": "front.role.button"
            }
@@ -1733,7 +1733,7 @@
     {
      "key": "front.actions.untraced",
      "params": {
-      "count": 2
+      "count": 3
      }
     }
    ],

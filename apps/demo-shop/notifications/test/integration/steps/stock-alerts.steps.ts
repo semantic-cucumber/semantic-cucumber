@@ -1,8 +1,8 @@
 import { Given, immediately, Then, throughout, When, within } from '@semantic-cucumber/cucumber';
-import type { IncomingEvent, Observed } from '@semantic-cucumber/cucumber';
+import type { MessageDelivery, Observed } from '@semantic-cucumber/cucumber';
 
 import { askStockAlert, cancelStockAlert } from '../semantics/domains/notification/use-cases';
-import { stockReplenished } from '../semantics/events/inventory';
+import { stockReplenished } from '../semantics/messages/inventory';
 import { stockAlerts, type AlertEntry, type StoredAlert } from '../semantics/domains/notification/views/stock-alerts.cache';
 import { mailbox, sentMails } from '../semantics/systems/mailbox';
 
@@ -18,7 +18,7 @@ When.ActorPerforms('(the ){actor} asks to be told when {sku:string} is back, at 
 
 When.ActorPerforms('(the ){actor} takes back the alert {alertId:string}', ({ actor, alertId }) => actor.performs(cancelStockAlert, { alertId }));
 
-When.EventReceived('inventory announces that a product is back in stock:', (incoming: IncomingEvent, { docString: payload }) =>
+When.MessageReceived('inventory announces that a product is back in stock:', (incoming: MessageDelivery, { docString: payload }) =>
   incoming.deliver(stockReplenished, payload),
 );
 

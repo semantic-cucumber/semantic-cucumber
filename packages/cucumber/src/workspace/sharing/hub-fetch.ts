@@ -7,13 +7,15 @@ import { headOf } from './hub-head';
 import { hubTakes, readHubDescriptor } from './hub-descriptor';
 import { HubRefused } from './hub-refused';
 import type { HubTarget } from './hub-target';
-import { mergeProject } from './store-merge';
+import { repositoryPublishesPages } from './publication/repository-pages';
+import { mergeProject, refuseAnotherAddress } from './store-merge';
 
 /** What a fetch brought: the snapshots the store lacked, over the projects the repository holds, as of its commit. */
 export interface Fetched {
   readonly added: number;
   readonly projects: number;
   readonly commit?: string;
+  readonly publishesPages?: boolean;
 }
 
 /**
@@ -33,10 +35,10 @@ function mergeClone(clone: string, target: HubTarget, store: ProjectStore, git: 
   const commit = headOf(clone, git);
   const at = commit === undefined ? {} : { commit };
   if (found === undefined) return { added: 0, projects: 0, ...at };
-  const names = store.projects().filter((project) => target.projects.includes(project.id)).map((project) => project.name);
-  if (!hubTakes(found, target.descriptor, names)) throw new HubRefused(...occupiedBy(found));
+  if (!hubTakes(found, target.descriptor, target.projects)) throw new HubRefused(...occupiedBy(found));
   const hub = new ProjectStore(clone);
   const projects = hub.projects();
+  refuseAnotherAddress(hub, store, projects.map(({ id }) => id));
   const added = projects.reduce((sum, project) => sum + mergeProject(hub, store, project.id), 0);
-  return { added, projects: projects.length, ...at };
+  return { added, projects: projects.length, ...at, publishesPages: repositoryPublishesPages(clone, target.url) };
 }

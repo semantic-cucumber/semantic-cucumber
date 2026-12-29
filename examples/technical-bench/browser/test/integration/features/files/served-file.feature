@@ -8,3 +8,10 @@ Feature: A mock answers with a file the page shows
     And the photo API serves the photo "7" from "fixtures/lighthouse.png"
     When Ada opens the photo page
     Then the page shows a photo 3 pixels wide
+
+  Scenario: The page tells that the photo API was put down after it served the photo
+    Given Ada is a member
+    And the photo API serves the photo "7" from "fixtures/lighthouse.png"
+    And the photo API is unavailable
+    When Ada opens the photo page
+    Then the page tells that the photo is unavailable

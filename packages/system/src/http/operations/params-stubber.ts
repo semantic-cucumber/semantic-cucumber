@@ -1,8 +1,8 @@
 import type { DeepPartial } from '../deep-merge';
 import type { ServedFileOptions } from '../served-file';
-import type { Operation } from './operation';
-import type { ResponseBuilder } from './operation-types';
-import { failsWithStub, placedAndNoted, mergesStub, statusGiven, succeedsStub, succeedsWithFileStub, type BoundParams, type StubChoice, type StubTarget } from './stubs';
+import type { Command } from './operation';
+import type { AnswerBody, ResponseBuilder } from './operation-types';
+import { failsWithStub, placedAndNoted, mergesStub, statusGiven, succeedsStub, succeedsWithFileStub, successStatusGiven, type BoundParams, type StubChoice, type StubTarget } from './stubs';
 
 /** Called by the verb that places the stub: only then is it known whether it answers or puts the operation down. */
 export type NoteStub = (status: number, choice?: StubChoice) => Promise<void>;
@@ -22,25 +22,29 @@ export class ParamsStubber<Params extends string, Response> {
 
   // The builder's overload first: without a declared base, `Response` is `unknown`, which would swallow the function
   // and leave `prev` implicitly `any`.
-  succeeds(build: (prev: Response) => Response): Promise<void>;
-  succeeds(body?: Response): Promise<void>;
-  succeeds(...given: unknown[]): Promise<void> {
-    if (given.length > 1) throw secondAnswer(this.target.name, 'succeeds');
-    return placedAndNoted(succeedsStub(this.target, this.params, given[0] as ResponseBuilder<unknown> | undefined), () => this.note(200));
+  succeedsWith(status: number, build: (prev: Response) => Response): Promise<void>;
+  succeedsWith<Status extends number>(status: Status, body?: AnswerBody<Status, Response>): Promise<void>;
+  succeedsWith(...given: unknown[]): Promise<void> {
+    if (given.length > 2) throw secondAnswer(this.target.name, 'succeedsWith');
+    const status = successStatusGiven(this.target.name, 'succeedsWith', given[0]);
+    return placedAndNoted(succeedsStub(this.target, this.params, status, given[1] as ResponseBuilder<unknown> | undefined), () => this.note(status));
   }
 
   /** A file in place of a body: its path from the root of the project, its type told by its extension. */
-  succeedsWithFile(path: string, options?: ServedFileOptions): Promise<void> {
-    return placedAndNoted(succeedsWithFileStub(this.target, this.params, path, options), () => this.note(200));
+  succeedsWithFile(status: number, path: string, options?: ServedFileOptions): Promise<void> {
+    const given = successStatusGiven(this.target.name, 'succeedsWithFile', status);
+    return placedAndNoted(succeedsWithFileStub(this.target, this.params, given, path, options), () => this.note(given));
   }
 
   /** Builds on the response already placed for the same params, or else the base. */
-  merges(partial: DeepPartial<Response>): Promise<void>;
+  merges(status: number, partial: DeepPartial<Response>): Promise<void>;
   merges(...given: unknown[]): Promise<void> {
-    if (given.length > 1) throw secondAnswer(this.target.name, 'merges');
-    return placedAndNoted(mergesStub(this.target, this.params, given[0] as DeepPartial<unknown>), () => this.note(200));
+    if (given.length > 2) throw secondAnswer(this.target.name, 'merges');
+    const status = successStatusGiven(this.target.name, 'merges', given[0]);
+    return placedAndNoted(mergesStub(this.target, this.params, status, given[1] as DeepPartial<unknown>), () => this.note(status));
   }
 
+  /** Answers this error status, with an optional body. */
   failsWith(status: number, body?: unknown): Promise<void>;
   failsWith(...given: unknown[]): Promise<void> {
     const status = statusGiven(this.target.name, given[0]);
@@ -48,27 +52,34 @@ export class ParamsStubber<Params extends string, Response> {
     return placedAndNoted(failsWithStub(this.target, this.params, status, given[1]), () => this.note(status, Object.keys(this.params).length === 0 ? undefined : { where: this.params }));
   }
 
+  /** Answers 404, the resource does not exist. */
   unknownResource(): Promise<void> {
     return this.failsWith(404);
   }
 
+  /** Answers 503, the service is unavailable. */
   unavailable(): Promise<void> {
     return this.failsWith(503);
   }
 }
 
+export const FOLLOWED_WRITE: unique symbol = Symbol.for('@semantic-cucumber/followed-write');
+
 /** The params of a write, which `after(write.whenParams(…))` follows: a command's, never a read's. */
 export class CommandParamsStubber<Params extends string, Response, QueryNames extends string = never> extends ParamsStubber<Params, Response> {
-  /** @internal — through `Operation.whenParams`. */
+  /** @internal — through `Command.whenParams`. */
   constructor(
     target: StubTarget,
     params: BoundParams,
     note: NoteStub,
-    /** @internal */
-    readonly command: Operation<Params, QueryNames, Response>,
+    command: Command<Params, QueryNames, Response>,
   ) {
     super(target, params, note);
+    this[FOLLOWED_WRITE] = command;
   }
+
+  // Left in the published declarations: it alone tells a command's params from a read's, which `after` refuses.
+  readonly [FOLLOWED_WRITE]: Command<Params, QueryNames, Response>;
 }
 
 /** Refused before anything is placed, the value naming what is missing. */

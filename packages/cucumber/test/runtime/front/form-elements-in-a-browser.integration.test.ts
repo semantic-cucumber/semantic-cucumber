@@ -36,7 +36,7 @@ async function readingOf<T>(source: string, html: string, options: { find?: stri
 }
 
 type CheckboxReading = { label: string; checked: boolean | 'mixed'; enabled: boolean };
-type RadioGroupReading = { name: string; chosen: { value: string; label: string } | null; options: { value: string; label: string }[]; enabled: boolean };
+type RadioGroupReading = { label: string; chosen: { value: string; label: string } | null; options: { value: string; label: string }[]; enabled: boolean };
 type TextboxReading = { value: string; invalid: boolean; error: string | null; enabled: boolean; danglingLink?: { attribute: string; ids: string[] } };
 
 /** That the browser itself, which computes accessible names by accname, gives this name to one element of this role. */
@@ -209,7 +209,7 @@ describe('a radio group read in a browser', () => {
         </div>`;
       const reading = await radioGroup(html, { act: (p) => p.getByText('Express').click() });
       expect(reading).toEqual({
-        name: 'Delivery',
+        label: 'Delivery',
         chosen: { value: 'express', label: 'Express' },
         options: [{ value: 'standard', label: 'Standard' }, { value: 'express', label: 'Express' }],
         enabled: true,
@@ -222,7 +222,7 @@ describe('a radio group read in a browser', () => {
           <mat-radio-button><div class="mdc-form-field"><div class="mdc-radio"><input type="radio" id="r2" class="mdc-radio__native-control" name="d" value="express" checked><div class="mdc-radio__background"></div></div><label class="mdc-label" for="r2">Express</label></div></mat-radio-button>
         </mat-radio-group>`;
       const reading = await radioGroup(html);
-      expect(reading.name).toBe('Delivery');
+      expect(reading.label).toBe('Delivery');
       expect(reading.chosen).toEqual({ value: 'express', label: 'Express' });
       expect(reading.options).toHaveLength(2);
     });
@@ -259,28 +259,28 @@ describe('a radio group read in a browser', () => {
   describe('its name', () => {
     it('is the legend of a fieldset of role radiogroup, extra markup and white space of the legend included', async () => {
       const html = '<fieldset id="target" role="radiogroup"><legend>\n    Delivery <small>(required)</small>\n  </legend><label><input type="radio" name="d" value="x"> Express</label></fieldset>';
-      expect((await radioGroup(html)).name).toBe('Delivery (required)');
+      expect((await radioGroup(html)).label).toBe('Delivery (required)');
     });
 
     it('is the legend of a fieldset without role, the group UI.by.role(\'group\') finds', async () => {
-      expect((await radioGroup('<fieldset id="target"><legend>Delivery</legend><label><input type="radio" name="d" value="x"> Express</label></fieldset>')).name).toBe('Delivery');
+      expect((await radioGroup('<fieldset id="target"><legend>Delivery</legend><label><input type="radio" name="d" value="x"> Express</label></fieldset>')).label).toBe('Delivery');
     });
 
     it('joins the texts of every id aria-labelledby lists', async () => {
       const reading = await radioGroup('<h3 id="a">Delivery</h3><p id="b">options</p><div id="target" role="radiogroup" aria-labelledby="a b"><label><input type="radio" name="d" value="x"> Express</label></div>');
-      expect(reading.name).toBe('Delivery options');
+      expect(reading.label).toBe('Delivery options');
     });
 
     it('comes from aria-labelledby before the legend of its fieldset', async () => {
       const reading = await radioGroup('<h3 id="a">How should we ship?</h3><fieldset id="target" role="radiogroup" aria-labelledby="a"><legend>Delivery</legend><label><input type="radio" name="d" value="x"> Express</label></fieldset>');
-      expect(reading.name).toBe('How should we ship?');
+      expect(reading.label).toBe('How should we ship?');
     });
 
     // accname 1.2, step 2I.
     it('is the title of a radiogroup that has nothing else to name it', async () => {
       const reading = await radioGroup('<div id="target" role="radiogroup" title="Delivery"><label><input type="radio" name="d" value="x"> Express</label></div>');
       await browserNames('radiogroup', 'Delivery');
-      expect(reading.name).toBe('Delivery');
+      expect(reading.label).toBe('Delivery');
     });
   });
 

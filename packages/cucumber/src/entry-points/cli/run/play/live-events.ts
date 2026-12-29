@@ -1,4 +1,4 @@
-import { LIVE_SCENARIOS_VARIABLE } from '../../../server/runs/delegated-run';
+import { LIVE_SCENARIOS_VARIABLE } from '../../../../configuration/project/run-variables';
 import type { RunHost } from './run-host';
 
 export class LiveEvents {

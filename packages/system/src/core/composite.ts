@@ -1,4 +1,5 @@
 import type { Observable, ObservableForm, SemanticFamily } from './system';
+import { BUILT_BY_SEMANTIC_CUCUMBER, isBuiltBySemanticCucumber } from './built-by-library';
 
 /**
  * A map rather than a total: "inventory moved, it was `reserveStock`, three times" names the culprit. The `byLeaf` shape is
@@ -41,6 +42,7 @@ export type CompositeMark = ReadonlyMap<string, unknown>;
  * observation must then untangle.
  */
 export class CompositeObservable implements Observable<CompositeMark, CompositeDelta> {
+  declare readonly [BUILT_BY_SEMANTIC_CUCUMBER]: true;
   readonly leaves: readonly Observable<unknown, unknown>[];
 
   /**
@@ -57,6 +59,7 @@ export class CompositeObservable implements Observable<CompositeMark, CompositeD
     if (RESERVED_PART in parts) throw reservedPart(name);
 
     this.leaves = leaves;
+    if (leaves.every(isBuiltBySemanticCucumber)) Object.defineProperty(this, BUILT_BY_SEMANTIC_CUCUMBER, { value: true });
   }
 
   /**
@@ -114,7 +117,7 @@ export class CompositeObservable implements Observable<CompositeMark, CompositeD
 
 /**
  * ```ts
- * Then.Fact('inventory is never called').unchangedIn(together('inventory', inventory.reserveStock, inventory.releaseStock), immediately());
+ * Then.Fact('inventory is never called').not.requested(together('inventory', inventory.reserveStock, inventory.releaseStock), immediately());
  * ```
  */
 export function together<L extends readonly Observable<unknown, unknown>[]>(name: string, ...leaves: L): CompositeObservable & SharedFamily<L> {
@@ -140,8 +143,7 @@ export function isComposite(delta: unknown): delta is CompositeDelta {
 }
 
 export function leavesOf(observable: Observable<unknown, unknown>): readonly Observable<unknown, unknown>[] {
-  // A property rather than `instanceof`: the package boundary can hold two copies of a class, and a project must be able
-  // to write its own composite without extending ours.
+  // A property rather than `instanceof`: the package boundary can hold two copies of a class.
   const leaves = (observable as Partial<CompositeObservable>).leaves;
 
   return Array.isArray(leaves) ? leaves : [];

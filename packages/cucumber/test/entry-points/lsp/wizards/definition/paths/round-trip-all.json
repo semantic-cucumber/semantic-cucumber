@@ -29,7 +29,7 @@
   "line": 14,
   "pattern": "the catalog sells {sku:string} at {price:float}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value",
     "number"
@@ -42,7 +42,7 @@
   "line": 18,
   "pattern": "the catalog no longer sells {sku:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -54,7 +54,7 @@
   "line": 20,
   "pattern": "the catalog is unavailable",
   "writing": {
-   "family": "State · applyIn ExternalAPI",
+   "family": "State · applyIn ExternalApi",
    "traits": []
   }
  },
@@ -64,7 +64,7 @@
   "line": 22,
   "pattern": "inventory can reserve the stock",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": []
   }
  },
@@ -74,7 +74,7 @@
   "line": 26,
   "pattern": "inventory is out of stock",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": []
   }
  },
@@ -126,7 +126,7 @@
   "line": 58,
   "pattern": "inventory is unavailable",
   "writing": {
-   "family": "State · applyIn ExternalAPI",
+   "family": "State · applyIn ExternalApi",
    "traits": []
   }
  },
@@ -136,7 +136,7 @@
   "line": 60,
   "pattern": "inventory can release the stock",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": []
   }
  },
@@ -146,7 +146,7 @@
   "line": 62,
   "pattern": "inventory cannot release the stock",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": []
   }
  },
@@ -156,7 +156,7 @@
   "line": 66,
   "pattern": "{customer} paid the order {orderId:string}, since cancelled",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation · applyIn SqlDatabase",
+   "family": "State · applyIn ExternalApi operation · applyIn SqlDatabase",
    "traits": [
     "{type of actor}",
     "quoted value",
@@ -183,7 +183,7 @@
   "line": 77,
   "pattern": "the payment provider is unavailable",
   "writing": {
-   "family": "State · applyIn ExternalAPI",
+   "family": "State · applyIn ExternalApi",
    "traits": []
   }
  },
@@ -473,7 +473,7 @@
   "line": 168,
   "pattern": "inventory is asked to reserve {quantity:int} {sku:string} for {customer}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "{type of actor}",
     "quoted value",
@@ -487,7 +487,7 @@
   "line": 175,
   "pattern": "inventory is asked to release {quantity:int} {sku:string} of the order {orderId:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value",
     "number"
@@ -500,7 +500,7 @@
   "line": 181,
   "pattern": "inventory is never called",
   "writing": {
-   "family": "Fact · notRequested ExternalAPI",
+   "family": "Fact · notRequested ExternalApi",
    "traits": []
   }
  },
@@ -510,7 +510,7 @@
   "line": 183,
   "pattern": "the payment provider is asked to refund the order {orderId:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value"
    ]
@@ -522,7 +522,7 @@
   "line": 188,
   "pattern": "the order {orderId:string} is refunded",
   "writing": {
-   "family": "Fact · requested ExternalAPI · updatedIn SqlDatabase",
+   "family": "Fact · requested ExternalApi · updatedIn SqlDatabase",
    "traits": [
     "quoted value",
     "names a table"
@@ -906,7 +906,7 @@
   "line": 13,
   "pattern": "customers delivers {email:string} in {city:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -918,7 +918,7 @@
   "line": 17,
   "pattern": "customers knows no address for {email:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -930,7 +930,7 @@
   "line": 21,
   "pattern": "customers is unavailable",
   "writing": {
-   "family": "State · applyIn ExternalAPI",
+   "family": "State · applyIn ExternalApi",
    "traits": []
   }
  },
@@ -981,7 +981,7 @@
   "line": 43,
   "pattern": "the carrier labels the parcel {trackingNumber:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "actor in clear",
     "quoted value"
@@ -994,7 +994,7 @@
   "line": 48,
   "pattern": "the carrier does not deliver to {city:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "actor in clear",
     "quoted value"
@@ -1007,7 +1007,7 @@
   "line": 50,
   "pattern": "the carrier accepts to cancel the label {trackingNumber:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "actor in clear",
     "quoted value"
@@ -1033,7 +1033,7 @@
   "line": 56,
   "pattern": "inventory announces that the order {orderId:string} of {customer:string} is confirmed",
   "writing": {
-   "family": "EventReceived · deliver",
+   "family": "MessageReceived · deliver",
    "traits": [
     "actor in clear",
     "quoted value"
@@ -1046,7 +1046,7 @@
   "line": 61,
   "pattern": "orders announces that the order {orderId:string} of {customer:string} is cancelled",
   "writing": {
-   "family": "EventReceived · deliver",
+   "family": "MessageReceived · deliver",
    "traits": [
     "actor in clear",
     "quoted value"
@@ -1230,7 +1230,7 @@
   "line": 126,
   "pattern": "the carrier is asked for a label for the order {reference:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "actor in clear",
     "quoted value"
@@ -1760,7 +1760,7 @@
   "line": 32,
   "pattern": "customers knows the customer as {name:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "actor in clear",
     "quoted value"
@@ -1773,7 +1773,7 @@
   "line": 34,
   "pattern": "the customer's account no longer exists",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "actor in clear"
    ]
@@ -1785,7 +1785,7 @@
   "line": 36,
   "pattern": "customers is unavailable",
   "writing": {
-   "family": "State · applyIn ExternalAPI",
+   "family": "State · applyIn ExternalApi",
    "traits": []
   }
  },
@@ -2126,7 +2126,7 @@
   "line": 9,
   "pattern": "shipping announces that an order is delivered:",
   "writing": {
-   "family": "EventReceived · deliver",
+   "family": "MessageReceived · deliver",
    "traits": [
     "doc string"
    ]
@@ -2186,7 +2186,7 @@
   "line": 17,
   "pattern": "inventory announces that an order is confirmed:",
   "writing": {
-   "family": "EventReceived · deliver",
+   "family": "MessageReceived · deliver",
    "traits": [
     "doc string"
    ]
@@ -2198,7 +2198,7 @@
   "line": 21,
   "pattern": "inventory announces a stock shortage:",
   "writing": {
-   "family": "EventReceived · deliver",
+   "family": "MessageReceived · deliver",
    "traits": [
     "doc string"
    ]
@@ -2258,7 +2258,7 @@
   "line": 54,
   "pattern": "customers announces that a customer registered:",
   "writing": {
-   "family": "EventReceived · deliver",
+   "family": "MessageReceived · deliver",
    "traits": [
     "doc string"
    ]
@@ -2270,7 +2270,7 @@
   "line": 58,
   "pattern": "customers announces that an account was deleted:",
   "writing": {
-   "family": "EventReceived · deliver",
+   "family": "MessageReceived · deliver",
    "traits": [
     "doc string"
    ]
@@ -2306,7 +2306,7 @@
   "line": 76,
   "pattern": "shipping announces that an order is shipped:",
   "writing": {
-   "family": "EventReceived · deliver",
+   "family": "MessageReceived · deliver",
    "traits": [
     "doc string"
    ]
@@ -2371,7 +2371,7 @@
   "line": 21,
   "pattern": "inventory announces that a product is back in stock:",
   "writing": {
-   "family": "EventReceived · deliver",
+   "family": "MessageReceived · deliver",
    "traits": [
     "doc string"
    ]
@@ -2457,7 +2457,7 @@
   "line": 7,
   "pattern": "a {actor} asks for {address:string}",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}",
     "quoted value"
@@ -2470,7 +2470,7 @@
   "line": 8,
   "pattern": "a {actor} opens an unknown page",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}"
    ]
@@ -2482,7 +2482,7 @@
   "line": 11,
   "pattern": "the {customer} opens catalog management",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}"
    ]
@@ -2494,7 +2494,7 @@
   "line": 13,
   "pattern": "the {actor} chooses to sign in to continue",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}"
    ]
@@ -2595,7 +2595,7 @@
   "line": 7,
   "pattern": "customers knows the addresses of the customer:",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "actor in clear",
     "data table"
@@ -2608,7 +2608,7 @@
   "line": 15,
   "pattern": "customers accepts a new address as {addressId:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -2620,7 +2620,7 @@
   "line": 18,
   "pattern": "customers accepts {addressId:string} as the default address",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -2632,7 +2632,7 @@
   "line": 21,
   "pattern": "customers accepts to close the account",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": []
   }
  },
@@ -2668,7 +2668,7 @@
   "line": 27,
   "pattern": "the {customer} starts closing their account",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}"
    ]
@@ -2724,7 +2724,7 @@
   "line": 36,
   "pattern": "customers received the address {line:string}, {postalCode:string} {city:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value"
    ]
@@ -2736,7 +2736,7 @@
   "line": 42,
   "pattern": "customers received {addressId:string} as the default address",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value"
    ]
@@ -2748,14 +2748,14 @@
   "line": 45,
   "pattern": "customers received the closing of the account",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": []
   }
  },
  {
   "project": "storefront",
   "file": "steps/actors.steps.ts",
-  "line": 3,
+  "line": 4,
   "pattern": "{actorName} is a {actorType}",
   "writing": {
    "family": "ActorIs",
@@ -2767,7 +2767,7 @@
  {
   "project": "storefront",
   "file": "steps/actors.steps.ts",
-  "line": 6,
+  "line": 7,
   "pattern": "the {actor} is signed in",
   "writing": {
    "family": "ActorSignedIn",
@@ -2779,7 +2779,7 @@
  {
   "project": "storefront",
   "file": "steps/actors.steps.ts",
-  "line": 8,
+  "line": 9,
   "pattern": "the {actor} is signed in as a merchandiser",
   "writing": {
    "family": "ActorHasRoles",
@@ -2791,7 +2791,7 @@
  {
   "project": "storefront",
   "file": "steps/actors.steps.ts",
-  "line": 10,
+  "line": 11,
   "pattern": "the {actor} is signed out",
   "writing": {
    "family": "ActorSignedOut",
@@ -2803,7 +2803,7 @@
  {
   "project": "storefront",
   "file": "steps/actors.steps.ts",
-  "line": 12,
+  "line": 13,
   "pattern": "the {customer}'s session has expired",
   "writing": {
    "family": "ActorHasInvalidCredentials",
@@ -2913,7 +2913,7 @@
   "line": 30,
   "pattern": "the {customer} chooses gift wrapping",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}"
    ]
@@ -2925,7 +2925,7 @@
   "line": 31,
   "pattern": "the {customer} no longer wants gift wrapping",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}"
    ]
@@ -3124,7 +3124,7 @@
   "line": 68,
   "pattern": "orders received a gift-wrapped order for {quantity:int} {sku:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value",
     "number"
@@ -3137,7 +3137,7 @@
   "line": 71,
   "pattern": "orders received no gift wrapping",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": []
   }
  },
@@ -3147,7 +3147,7 @@
   "line": 9,
   "pattern": "catalog records {sku:string} named {name:string} at {price:string} as a draft",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -3159,7 +3159,7 @@
   "line": 12,
   "pattern": "catalog publishes {sku:string} named {name:string} at {price:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -3171,7 +3171,7 @@
   "line": 15,
   "pattern": "catalog withdraws {sku:string} named {name:string} at {price:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -3183,7 +3183,7 @@
   "line": 18,
   "pattern": "catalog reprices {sku:string} named {name:string} at {price:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -3259,7 +3259,7 @@
   "line": 36,
   "pattern": "catalog received the product {sku:string} named {name:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value"
    ]
@@ -3271,7 +3271,7 @@
   "line": 39,
   "pattern": "catalog was asked to publish {sku:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value"
    ]
@@ -3283,7 +3283,7 @@
   "line": 40,
   "pattern": "catalog was asked to withdraw {sku:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value"
    ]
@@ -3295,7 +3295,7 @@
   "line": 41,
   "pattern": "catalog was asked to reprice {sku:string} at {price:int} cents",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value",
     "number"
@@ -3308,7 +3308,7 @@
   "line": 15,
   "pattern": "catalog sells in {category:string}:",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value",
     "data table"
@@ -3321,7 +3321,7 @@
   "line": 18,
   "pattern": "catalog cannot list {category:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -3333,7 +3333,7 @@
   "line": 21,
   "pattern": "catalog sells {sku:string} named {name:string} at {price:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -3345,7 +3345,7 @@
   "line": 24,
   "pattern": "catalog sells {sku:string} named {name:string} at {price:string} with the photo {photo:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -3357,7 +3357,7 @@
   "line": 27,
   "pattern": "catalog no longer sells {sku:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -3369,7 +3369,7 @@
   "line": 31,
   "pattern": "a/the {actor} opens the catalog",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}",
     "optional or alternative text"
@@ -3382,7 +3382,7 @@
   "line": 33,
   "pattern": "the {actor} chooses the category {label:string}",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}",
     "quoted value"
@@ -3395,7 +3395,7 @@
   "line": 34,
   "pattern": "the {actor} retries loading the catalog",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}"
    ]
@@ -3407,7 +3407,7 @@
   "line": 35,
   "pattern": "the {actor} searches for {term:string}",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}",
     "quoted value"
@@ -3420,7 +3420,7 @@
   "line": 36,
   "pattern": "the {actor} clears the search",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}"
    ]
@@ -3432,7 +3432,7 @@
   "line": 37,
   "pattern": "the {actor} picks the suggestion {name:string}",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}",
     "quoted value"
@@ -3458,7 +3458,7 @@
   "line": 40,
   "pattern": "a/the {actor} opens the product {sku:string}",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}",
     "quoted value",
@@ -3472,7 +3472,7 @@
   "line": 41,
   "pattern": "the {actor} hovers the price details",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}"
    ]
@@ -3614,7 +3614,7 @@
   "line": 64,
   "pattern": "catalog was asked for the products of {category:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value"
    ]
@@ -3626,7 +3626,7 @@
   "line": 67,
   "pattern": "catalog was asked for the product {sku:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value"
    ]
@@ -3638,7 +3638,7 @@
   "line": 71,
   "pattern": "catalog sells {sku:string} named {name:string} at {price:string} with the photos:",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value",
     "data table"
@@ -3651,7 +3651,7 @@
   "line": 75,
   "pattern": "catalog sells {sku:string} named {name:string} at {price:string}, described as {description:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -3663,7 +3663,7 @@
   "line": 79,
   "pattern": "the {actor} looks at photo {index:int}",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}",
     "number"
@@ -3744,7 +3744,7 @@
   "line": 92,
   "pattern": "the {actor} clicks the photo of {sku:string}",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}",
     "quoted value"
@@ -3779,7 +3779,7 @@
   "line": 7,
   "pattern": "the {actor} closes the delivery offer",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}"
    ]
@@ -3846,7 +3846,7 @@
   "line": 7,
   "pattern": "a {actor} opens the home page",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}"
    ]
@@ -3858,7 +3858,7 @@
   "line": 8,
   "pattern": "the {actor} chooses to sign in",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}"
    ]
@@ -3870,7 +3870,7 @@
   "line": 9,
   "pattern": "the {actor} chooses to browse the catalog",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}"
    ]
@@ -3882,7 +3882,7 @@
   "line": 11,
   "pattern": "the {customer} opens their cart",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}"
    ]
@@ -3894,7 +3894,7 @@
   "line": 15,
   "pattern": "the {customer} follows a link to their cart",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}"
    ]
@@ -3926,7 +3926,7 @@
   "line": 24,
   "pattern": "the {customer} goes to the {tab:string} tab",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}",
     "quoted value"
@@ -3991,7 +3991,7 @@
   "line": 23,
   "pattern": "customers knows the customer's default address {address:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "actor in clear",
     "quoted value"
@@ -4004,7 +4004,7 @@
   "line": 27,
   "pattern": "orders accepts the order as {orderId:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -4016,7 +4016,7 @@
   "line": 30,
   "pattern": "orders refuses the order: the product is no longer sold",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": []
   }
  },
@@ -4026,7 +4026,7 @@
   "line": 33,
   "pattern": "orders is unavailable",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": []
   }
  },
@@ -4036,7 +4036,7 @@
   "line": 35,
   "pattern": "orders shows {orderId:string}: {quantity:int} {sku:string} at {price:string}, {status:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value",
     "number"
@@ -4049,7 +4049,7 @@
   "line": 41,
   "pattern": "orders lists the orders:",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "data table"
    ]
@@ -4061,7 +4061,7 @@
   "line": 44,
   "pattern": "orders accepts the cancellation of {orderId:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -4073,7 +4073,7 @@
   "line": 47,
   "pattern": "orders refuses the cancellation of {orderId:string}: it has shipped",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -4085,7 +4085,7 @@
   "line": 50,
   "pattern": "orders cannot cancel {orderId:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -4097,7 +4097,7 @@
   "line": 53,
   "pattern": "orders accepts to hide {orderId:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -4109,7 +4109,7 @@
   "line": 55,
   "pattern": "shipping has no parcel for {orderId:string} yet",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -4121,7 +4121,7 @@
   "line": 58,
   "pattern": "shipping shows the parcel of {orderId:string} {status:string} with tracking {tracking:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -4133,7 +4133,7 @@
   "line": 65,
   "pattern": "the {customer} checks out",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}"
    ]
@@ -4169,7 +4169,7 @@
   "line": 68,
   "pattern": "the {actor} presses {key:string}",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}",
     "quoted value"
@@ -4182,7 +4182,7 @@
   "line": 70,
   "pattern": "the {customer} opens their orders",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}"
    ]
@@ -4194,7 +4194,7 @@
   "line": 73,
   "pattern": "the {customer} opens the order {orderId:string}",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}",
     "quoted value"
@@ -4207,7 +4207,7 @@
   "line": 74,
   "pattern": "the {customer} stops following the parcel",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}"
    ]
@@ -4219,7 +4219,7 @@
   "line": 75,
   "pattern": "the {customer} starts cancelling the order",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}"
    ]
@@ -4257,7 +4257,7 @@
   "line": 80,
   "pattern": "the parcel of {orderId:string} ships with tracking {tracking:string}",
   "writing": {
-   "family": "EventReceived · deliver",
+   "family": "MessageReceived · deliver",
    "traits": [
     "quoted value"
    ]
@@ -4269,7 +4269,7 @@
   "line": 83,
   "pattern": "the parcel of {orderId:string} is delivered",
   "writing": {
-   "family": "EventReceived · deliver",
+   "family": "MessageReceived · deliver",
    "traits": [
     "quoted value"
    ]
@@ -4281,7 +4281,7 @@
   "line": 85,
   "pattern": "orders received an order for {quantity:int} {sku:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value",
     "number"
@@ -4294,7 +4294,7 @@
   "line": 88,
   "pattern": "orders received the cancellation of {orderId:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value"
    ]
@@ -4510,7 +4510,7 @@
   "line": 6,
   "pattern": "the {actor} opens the menu",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}"
    ]
@@ -4638,7 +4638,7 @@
   "line": 9,
   "pattern": "catalog has these reviews of {sku:string}:",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value",
     "data table"
@@ -4651,7 +4651,7 @@
   "line": 14,
   "pattern": "catalog has no review of {sku:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -4663,7 +4663,7 @@
   "line": 17,
   "pattern": "catalog publishes the review of {sku:string} by {author:string}: {rating:int} stars, {comment:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value",
     "number"
@@ -4676,7 +4676,7 @@
   "line": 22,
   "pattern": "catalog cannot publish a review",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": []
   }
  },
@@ -4686,7 +4686,7 @@
   "line": 24,
   "pattern": "the {customer} gives it {rating:int} stars",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}",
     "number"
@@ -4699,7 +4699,7 @@
   "line": 25,
   "pattern": "the {customer} comments {comment:string}",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}",
     "quoted value"
@@ -4840,7 +4840,7 @@
   "line": 49,
   "pattern": "catalog received a review of {sku:string}: {rating:int} stars, {comment:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value",
     "number"
@@ -4853,7 +4853,7 @@
   "line": 10,
   "pattern": "customers accepts the password of {email:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -4865,7 +4865,7 @@
   "line": 13,
   "pattern": "customers refuses the password",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": []
   }
  },
@@ -4888,7 +4888,7 @@
   "line": 21,
   "pattern": "(the ){actor} opens their account",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}",
     "optional or alternative text"
@@ -4913,7 +4913,7 @@
   "line": 25,
   "pattern": "customers received a sign-in for {email:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value"
    ]
@@ -4991,7 +4991,7 @@
   "line": 39,
   "pattern": "the {customer} opens their account menu",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}"
    ]
@@ -5003,7 +5003,7 @@
   "line": 40,
   "pattern": "the {customer} chooses {entry:string} in their account menu",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}",
     "quoted value"
@@ -5016,7 +5016,7 @@
   "line": 41,
   "pattern": "the {customer} clicks elsewhere on the page",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}"
    ]
@@ -5060,7 +5060,7 @@
   "line": 8,
   "pattern": "inventory has no {sku:string} left",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -5072,7 +5072,7 @@
   "line": 11,
   "pattern": "inventory has no {sku:string} left, expected back on {date:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -5084,7 +5084,7 @@
   "line": 14,
   "pattern": "inventory cannot tell the stock",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": []
   }
  },
@@ -5094,7 +5094,7 @@
   "line": 16,
   "pattern": "notifications accepts the alert as {alertId:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -5106,7 +5106,7 @@
   "line": 19,
   "pattern": "notifications cannot take the alert",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": []
   }
  },
@@ -5116,7 +5116,7 @@
   "line": 22,
   "pattern": "notifications accepts to cancel {alertId:string}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value"
    ]
@@ -5247,7 +5247,7 @@
   "line": 48,
   "pattern": "notifications received an alert for {sku:string} to {email:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value"
    ]
@@ -5259,7 +5259,7 @@
   "line": 51,
   "pattern": "notifications received the cancellation of {alertId:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "quoted value"
    ]
@@ -5271,7 +5271,7 @@
   "line": 55,
   "pattern": "notifications was asked for the deals of the category too",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": []
   }
  },
@@ -5281,7 +5281,7 @@
   "line": 59,
   "pattern": "notifications received no alert",
   "writing": {
-   "family": "Fact · notRequested ExternalAPI",
+   "family": "Fact · notRequested ExternalApi",
    "traits": []
   }
  },

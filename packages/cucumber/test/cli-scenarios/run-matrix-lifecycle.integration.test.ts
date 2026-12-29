@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { readRunFile } from '../../src/model/facts/run/run-file';
-import { RAISED_AND_TORN_DOWN, SCENARIO_TIMEOUT_MS, ScratchRuns, TAGGED_FEATURE, eventsOf, journalOf, run } from './run-environment-project';
+import { RAISED_AND_TORN_DOWN, SCENARIO_TIMEOUT_MS, ScratchRuns, TAGGED_FEATURE, WAITING_SCENARIO, eventsOf, interruptedRun, journalOf, run } from './run-environment-project';
 import type { ScratchProject } from './scratch-project';
 
 const STACK_FEATURE = `Feature: Stack
@@ -49,6 +49,21 @@ describe('a run on every stack of the matrix', () => {
       expect(outcome.exitCode).toBe(0);
       expect(eventsOf(project)).toEqual(['up', 'scenarios', 'down', 'up', 'scenarios', 'down']);
       expect(stacksRaised(project)).toEqual(['mysql', 'postgres']);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
+  it(
+    'says once a key of the configuration that nothing reads, a failing stack showing its log included',
+    async () => {
+      const project = runs.project(
+        { env: RAISED_AND_TORN_DOWN, sequenceTrce: 'trace.ndjson', stacks: { ...TWO_STACKS, postgres: { vars: { DB: 'postgres', BROKEN: '1' } } } },
+        { 'features/stack/stack.feature': STACK_FEATURE, 'steps/stack.steps.ts': STACK_STEPS },
+      );
+
+      const { stdout, stderr } = await run(project, ['--stack', 'all']);
+
+      expect(`${stdout}${stderr}`.match(/sequenceTrce is not read/g)).toHaveLength(1);
     },
     SCENARIO_TIMEOUT_MS,
   );
@@ -108,6 +123,72 @@ describe('a run on every stack of the matrix', () => {
   );
 
   it(
+    'plays every stack, then exits with the most severe of their codes',
+    async () => {
+      const project = runs.project(
+        {
+          env: { ...RAISED_AND_TORN_DOWN, up: 'node env/up-unless-refused.mjs' },
+          stacks: { mysql: { vars: { DB: 'mysql', BROKEN: '1' } }, postgres: { vars: { DB: 'postgres', REFUSED: '1' } }, sqlite: { vars: { DB: 'sqlite' } } },
+        },
+        {
+          'features/stack/stack.feature': STACK_FEATURE,
+          'steps/stack.steps.ts': STACK_STEPS,
+          'env/up-unless-refused.mjs': "import './up.mjs';\nif (process.env['REFUSED'] === '1') process.exitCode = 1;\n",
+        },
+      );
+
+      const outcome = await run(project, ['--stack', 'all']);
+
+      expect(outcome.exitCode).toBe(3);
+      expect(stacksRaised(project)).toEqual(['mysql', 'postgres', 'sqlite']);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
+  it.skipIf(process.platform === 'win32')(
+    'interrupted, lets the stack it plays tear its environment down, plays no other, and exits with 130',
+    async () => {
+      const project = runs.project({ env: RAISED_AND_TORN_DOWN, stacks: TWO_STACKS }, WAITING_SCENARIO);
+
+      const outcome = await interruptedRun(project, 'SIGTERM', ['--stack', 'all']);
+
+      expect(outcome.stderr).toContain('The matrix was interrupted, so it wrote no common report. The report of each stack played is in its folder under reports/stacks.');
+
+      expect(outcome.exitCode).toBe(130);
+      expect(eventsOf(project)).toEqual(['up', 'scenarios', 'down']);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
+  it.skipIf(process.platform === 'win32')(
+    'interrupted as a stack comes down, plays no other and exits with 130',
+    async () => {
+      const project = runs.project({ env: { ...RAISED_AND_TORN_DOWN, down: 'node env/slow-down.mjs' }, stacks: TWO_STACKS });
+
+      const outcome = await interruptedRun(project, 'SIGTERM', ['--stack', 'all'], 'down');
+
+      expect(outcome.exitCode).toBe(130);
+      expect(eventsOf(project)).toEqual(['up', 'scenarios', 'down']);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
+  it(
+    'starts no stack for a declaration it cannot use, and keeps the last common run',
+    async () => {
+      const project = runs.project({ env: RAISED_AND_TORN_DOWN, stacks: TWO_STACKS, application: ' ' }, { 'reports/semantic-exec.json': 'the last run' });
+
+      const outcome = await run(project, ['--stack', 'all']);
+
+      expect(outcome.exitCode).toBe(2);
+      expect(outcome.stderr.match(/"application" is " "/g)).toHaveLength(1);
+      expect(project.has('reports/stacks')).toBe(false);
+      expect(project.read('reports/semantic-exec.json')).toBe('the last run');
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
+  it(
     'plays the stacks the matrix lists combined, in one run',
     async () => {
       const project = runs.project({
@@ -148,15 +229,16 @@ describe('a run on every stack refused before anything is raised', () => {
   it.each<{ refused: string; configuration: Readonly<Record<string, unknown>>; args: string[] }>([
     { refused: 'a matrix naming a stack the project does not declare', configuration: { stacks: TWO_STACKS, matrix: [['oracle']] }, args: [] },
     { refused: 'a project that declares no stack', configuration: {}, args: [] },
+    { refused: 'a port its server cannot listen on', configuration: { stacks: TWO_STACKS }, args: ['--port', '80'] },
     { refused: 'keeping the environment of every stack', configuration: { stacks: TWO_STACKS }, args: ['--reuse-env'] },
   ])(
-    'refuses $refused, exits with 1 and raises nothing',
+    'refuses $refused, exits with 2 and raises nothing',
     async ({ configuration, args }) => {
       const project = runs.project({ env: RAISED_AND_TORN_DOWN, ...configuration });
 
       const outcome = await run(project, ['--stack', 'all', ...args]);
 
-      expect(outcome.exitCode).toBe(1);
+      expect(outcome.exitCode).toBe(2);
       expect(eventsOf(project)).toEqual([]);
     },
     SCENARIO_TIMEOUT_MS,

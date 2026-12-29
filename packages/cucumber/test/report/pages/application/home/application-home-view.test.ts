@@ -135,6 +135,16 @@ describe('the row of a service', () => {
     expect(sentence(serviceRowOf(service, 'en', momentOf).said)).toEqual([{ text: '3 failing, 5 undefined', bold: true }, { text: ' of 212, at 2026-10-30T10:00' }]);
   });
 
+  it('tones down the row of a service whose measure fell, as one that failed', () => {
+    const fell: ApplicationService = {
+      project: choice('orders'),
+      glance: measured(10, 10, 60, 65, 70),
+      move: { kind: 'fall', gauge: 'cases', value: 60, change: -5, values: [65, 60] },
+    };
+
+    expect(serviceRowOf(fell, 'en', momentOf).tone).toBe('down');
+  });
+
   it('tones the row by what moved, and each measure by its percent', () => {
     const services: ApplicationService[] = [
       {
@@ -146,7 +156,7 @@ describe('the row of a service', () => {
       { project: choice('catalog'), glance: { ...measured(10, 10, 60, 100, 0), gauges: [{ key: 'routes', percent: 60 }] }, trend: [5] },
       { project: choice('shipping'), glance: measured(9, 10, 80, 50, 49), move: { kind: 'stale', at: new Date('2026-10-10T12:00:00Z'), passed: 9, total: 10 } },
       { project: choice('billing'), glance: measured(10, 10, 100, 100, 100), move: { kind: 'stale', at: new Date('2026-10-10T12:00:00Z'), passed: 10, total: 10 } },
-      { project: choice('customers'), glance: measured(5, 5, 70, 70, 70), move: { kind: 'rise', gauge: 'cases', value: 70, change: 5, values: [65, 70] } },
+      { project: choice('customers'), glance: measured(5, 5, 70, 70, 79), move: { kind: 'rise', gauge: 'cases', value: 70, change: 5, values: [65, 70] } },
       { project: choice('ledger') },
     ];
 
@@ -155,7 +165,7 @@ describe('the row of a service', () => {
         tone: 'down',
         meters: [
           { percent: 39, tier: 'low' },
-          { percent: 40, tier: 'mid' },
+          { percent: 40, tier: 'low' },
           { percent: 59, tier: 'mid' },
         ],
         trend: [1, 2],
@@ -165,7 +175,7 @@ describe('the row of a service', () => {
       },
       {
         tone: 'quiet',
-        meters: [null, { percent: 60, tier: 'plain' }, null],
+        meters: [null, { percent: 60, tier: 'mid' }, null],
         said: [{ text: '10 / 10 green, at 2026-10-30T09:00' }],
         copies: null,
         branch: null,
@@ -173,9 +183,9 @@ describe('the row of a service', () => {
       {
         tone: 'stale',
         meters: [
-          { percent: 80, tier: 'plain' },
+          { percent: 80, tier: 'high' },
           { percent: 50, tier: 'mid' },
-          { percent: 49, tier: 'mid' },
+          { percent: 49, tier: 'low' },
         ],
         said: [{ text: 'No run since October 10', bold: true }, { text: ' — it had 1 failure' }],
         copies: null,
@@ -184,9 +194,9 @@ describe('the row of a service', () => {
       {
         tone: 'stale',
         meters: [
-          { percent: 100, tier: 'plain' },
-          { percent: 100, tier: 'plain' },
-          { percent: 100, tier: 'plain' },
+          { percent: 100, tier: 'high' },
+          { percent: 100, tier: 'high' },
+          { percent: 100, tier: 'high' },
         ],
         said: [{ text: 'No run since October 10', bold: true }, { text: ' — the last one was green' }],
         copies: null,
@@ -195,9 +205,9 @@ describe('the row of a service', () => {
       {
         tone: 'plain',
         meters: [
-          { percent: 70, tier: 'plain' },
-          { percent: 70, tier: 'plain' },
-          { percent: 70, tier: 'plain' },
+          { percent: 70, tier: 'mid' },
+          { percent: 70, tier: 'mid' },
+          { percent: 79, tier: 'mid' },
         ],
         said: [{ text: '5 / 5 green, at 2026-10-30T09:00' }],
         copies: null,

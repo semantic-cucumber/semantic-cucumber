@@ -18,7 +18,7 @@ export function servedRunOfLaunch(launch: ProjectLaunch, store: ProjectStore | u
 export function servedRunOf(runs: ShownRuns, cloneRunFile: string, playedAtOf: (at: Date) => string): ReferenceRun | undefined {
   const { complete, partial } = runs;
   if (complete === undefined) return undefined;
-  if (partial === undefined && path.resolve(complete.run) === path.resolve(cloneRunFile)) return undefined;
+  if (partial === undefined && complete.run !== undefined && path.resolve(complete.run) === path.resolve(cloneRunFile)) return undefined;
   const run = readGlance(complete)?.run;
   if (run === undefined) return undefined;
   const since = partial === undefined ? {} : { partialSince: { played: partial.played.played, total: partial.played.total, playedAt: playedAtOf(partial.at) } };

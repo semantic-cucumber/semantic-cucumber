@@ -1,10 +1,8 @@
 import type { TransportsConfig } from './transports';
+import type { BackInfra, FrontInfra } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 
-/**
- * Hides the driver/transport split from the corpus: `activate()` registers the drivers, the transports are
- * carried along. `activate()` lives in the adapter package, the only one allowed to import `system`; cucumber only
- * calls it, and the builder's object fits `Infra` by structural typing, so no import goes the wrong way.
- */
+// back() and front() leave their wiring out of their published types: a project is offered what it writes, nothing else.
 export interface Infra extends TransportsConfig {
   /**
    * Registers only, never connects: the lifecycle (Chromium, Kafka/Mongo connections, `loadBaseline`) stays in the
@@ -12,3 +10,5 @@ export interface Infra extends TransportsConfig {
    */
   activate(): void;
 }
+
+export type DeclaredInfra = Infra | BackInfra | FrontInfra<Adapters.BrowserSurface>;

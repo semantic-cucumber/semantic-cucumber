@@ -36,7 +36,8 @@ describe('atCucumberBoundary', () => {
   it('declares to Cucumber an arity of captures + 1, valid with or without an attachment', async () => {
     const seen: StepInput[] = [];
     const boundary = atCucumberBoundary(compiledStep('{count:int} items'), (input) => {
-      seen.push(input);
+      seen.push({ values: input.values, ...(input.docString === undefined ? {} : { docString: input.docString }) });
+      input.attachmentRead?.();
     });
 
     expect(boundary.length).toBe(2);

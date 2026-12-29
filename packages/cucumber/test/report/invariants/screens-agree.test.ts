@@ -23,7 +23,8 @@ import { runKeyOf } from '../../../src/vocabulary/scenario-identity';
 import type { ReportModel } from '../../../src/model/judgements/project/model';
 import { glanceOf } from '../../../src/model/judgements/project/project-glance';
 import { isOutageOwed } from '../../../src/model/dependencies/dependency-outage';
-import { everyBenchModel, oneScenarioGettingAnUnexpectedCode, UNEXPECTED_CODE_SCENARIO, type BenchModel } from './bench-models';
+import { everyBenchModel, oneScenarioGettingAnUnexpectedCode, UNEXPECTED_CODE_SCENARIO, withScenarioStatus, type BenchModel } from './bench-models';
+import { useCaseSheetOf } from '../../../src/report/pages/run-report/back/explorer/screens/use-cases/sheet/use-case-sheet';
 
 const MODELS = everyBenchModel();
 const MIGRATING = MODELS.filter(({ model }) => model.incompleteness !== undefined && model.incompleteness !== null);
@@ -158,7 +159,8 @@ function shownAsFailure(code: string) {
   };
 }
 
-const DISAGREEMENTS_STILL_TO_FIX: Readonly<Record<'O6' | 'O7' | 'O112' | 'O1' | 'O50' | 'C1', readonly string[]>> = {
+const DISAGREEMENTS_STILL_TO_FIX: Readonly<Record<'O6' | 'O7' | 'O112' | 'O1' | 'O50' | 'C1' | 'G1', readonly string[]>> = {
+  G1: [],
   O6: [],
   O7: [],
   O112: [],
@@ -184,6 +186,61 @@ function checkEachCase<Subject>(invariant: keyof typeof DISAGREEMENTS_STILL_TO_F
 }
 
 const benchCases = (models: readonly BenchModel[]): Case<BenchModel>[] => models.map((bench) => [bench.name, bench]);
+
+type GridCell = { readonly state: string; readonly text?: { readonly key?: string } | null; readonly hint?: { readonly key?: string } | null };
+
+// The grid and the sheet read one judgement of a case: each state of a cell of the grid is the status the sheet gives
+// the same case, an unproven or unowed cell telling by its text whether its scenario failed or was not played, a case
+// with no object telling by its hint why, and an empty cell standing for a case the sheet has no row for.
+function sheetStatusOfACell(cell: GridCell): string {
+  const failed = cell.text?.key === 'home.matrix.unowedFailed';
+  if (cell.state === 'covered') return 'covered';
+  if (cell.state === 'uncovered') return 'untested';
+  if (cell.state === 'unproven') return failed ? 'failed' : 'notPlayed';
+  if (cell.state === 'notOwed') return cell.text?.key === 'action.observed' ? 'observed' : failed ? 'failed' : 'notPlayed';
+  if (cell.hint?.key === 'case.notApplicable') return 'notApplicableNotFound';
+  return cell.hint?.key === 'case.notApplicableAccessHint' ? 'notApplicableAccess' : 'no row';
+}
+
+function gridCellsTheSheetContradicts(frozen: ReportModel): string[] {
+  const model = upgradedModelOf(frozen);
+  const contradicted: string[] = [];
+  for (const domain of homeViewOf(model).domains.rows) {
+    if (domain.matrix.state !== 'tables') continue;
+    for (const table of domain.matrix.tables) {
+      for (const row of table.rows) {
+        const [useCaseName, trigger] = row.name.split(' · ');
+        const action = (model.actions ?? []).find((each) => each.name === useCaseName) ?? (model.actions ?? []).find((each) => each.name === row.name)!;
+        const sheetCases = useCaseSheetOf(action, model).cases;
+        const eventRows = (action.eventCases ?? []).filter((each) => each.expected || each.covered);
+        const callCases = sheetCases.slice(0, action.cases.length).map((shown, index) => ({ ...shown, trigger: action.cases[index]!.trigger, expected: action.cases[index]!.expected }));
+        const eventCases = sheetCases.slice(action.cases.length, action.cases.length + eventRows.length).map((shown, index) => ({ ...shown, trigger: undefined, expected: eventRows[index]!.expected }));
+        const candidates = table.head.key === 'home.matrix.useCaseByEvent' ? eventCases : callCases.filter((shown) => trigger === undefined || shown.trigger === trigger);
+        table.columns.forEach((column, index) => {
+          const kind = (column.key ?? '').replace(/^case\./, '');
+          const status = candidates.find((shown) => shown.kind === kind && shown.expected)?.status ?? 'no row';
+          const cell = row.cells[index]! as GridCell;
+          if (sheetStatusOfACell(cell) !== status) contradicted.push(`${row.name} · ${kind}: grid ${cell.state}, sheet ${status}`);
+        });
+      }
+    }
+  }
+  return contradicted;
+}
+
+const unprovenCellsOf = (model: ReportModel): number =>
+  homeViewOf(upgradedModelOf(model)).domains.rows.flatMap((domain) => (domain.matrix.state === 'tables' ? domain.matrix.tables : [])).flatMap((table) => table.rows).flatMap((row) => row.cells).filter((cell) => cell.state === 'unproven').length;
+
+// Each played bench with a scenario of a use case failed, a state its green run never shows: kept only where the failure
+// leaves a case unproven on the grid, the others reading as their green run does.
+function withAFailedScenario(benches: readonly BenchModel[]): Case<BenchModel>[] {
+  return benches.flatMap((bench) => {
+    const playing = bench.model.scenarios.find((scenario) => (scenario.actions ?? []).length > 0);
+    if (playing === undefined) return [];
+    const failed = withScenarioStatus(bench, { feature: playing.feature, line: playing.line }, 'failed');
+    return unprovenCellsOf(failed.model) > unprovenCellsOf(bench.model) ? [[`${bench.name}, ${playing.scenario} failed`, failed] as const] : [];
+  });
+}
 
 /** The reactions whose checklist owes an input down while their dependencies owe no outage, or the reverse. */
 function reactionsWhoseDependenciesContradictTheirChecklist({ model }: BenchModel): void {
@@ -268,12 +325,16 @@ function codeShownAsFailure(bench: BenchModel): { box: string[]; sequence: strin
 describe('the screens of a report agree with one another', () => {
   it('reads the bench in its current facts and the two states the bench never plays', () => {
     expect(MODELS.length).toBeGreaterThanOrEqual(12);
-    expect(MODELS.every(({ facts }) => facts.format === 2)).toBe(true);
+    expect(MODELS.every(({ facts }) => facts.run !== undefined)).toBe(true);
   });
 
   it('lists as still to fix only cases the bench plays', () => {
     const names = new Set([...MODELS.map(({ name }) => name), ...outcomeCodesOfTheBench()]);
     expect(Object.values(DISAGREEMENTS_STILL_TO_FIX).flat().filter((name) => !names.has(name))).toEqual([]);
+  });
+
+  describe('G1 · the grid of cases of the home gives each case the state the use case sheet gives it', () => {
+    checkEachCase('G1', [...benchCases(MODELS), ...withAFailedScenario(PLAYED)], ({ model }) => expect(gridCellsTheSheetContradicts(model)).toEqual([]));
   });
 
   describe('O6 · the tree and the incomplete view count the same scenarios without use case', () => {

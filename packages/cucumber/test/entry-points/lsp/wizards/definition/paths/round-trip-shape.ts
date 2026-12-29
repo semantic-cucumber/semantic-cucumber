@@ -36,8 +36,8 @@ export function signatureOf(code: string): WritingSignature | undefined {
   };
 }
 
-/** What the assistant opens to any actor, whoever the step names: any actor may try a use case, and what it got back follows it. Its author may narrow it. */
-const OPEN_TO_ANY_ACTOR: ReadonlySet<string> = new Set(['When.ActorPerforms', 'Then.Result', 'Then.UI.AccessDenied']);
+/** What the assistant opens to any actor, whoever the step names: any actor may try a use case or a gesture, and what it got back follows it. Its author may narrow it. */
+const OPEN_TO_ANY_ACTOR: ReadonlySet<string> = new Set(['When.ActorPerforms', 'When.ActorInteractsWithUI', 'Then.Result', 'Then.UI.AccessDenied']);
 
 /**
  * What the definition written chose otherwise than the one expected, a line each; nothing when it chose the same. The

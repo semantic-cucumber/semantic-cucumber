@@ -7,6 +7,7 @@ import type { ReportModel } from '../../../../../packages/cucumber/src/model/jud
 import { homeViewOf } from '../../../../../packages/cucumber/src/report/pages/run-report/back/home/home-view';
 import { upgradedModelOf } from '../../../../../packages/cucumber/src/report/pages/run-report/document/upgraded-model';
 import { holeShown } from '../../../../../tools/report-mutations/expectations';
+import { homeGaugeShown } from '../../../../../tools/report-mutations/home-gauges';
 import { evidenceByScenario, holesOf } from '../../../../../tools/report-mutations/incomplete-run-readings';
 import { reportMutations } from '../../../../../tools/report-mutations/report-suite';
 
@@ -19,7 +20,7 @@ import { reportMutations } from '../../../../../tools/report-mutations/report-su
 //   from the history;
 // - a run of part of the suite keeps no point in the history, a run of the whole suite does, whatever it skipped
 //   (decisions of 2026-11-28).
-// Assumed, not read: the suite as written passes, every scenario of it.
+// The suite as written passes, every scenario of it: `ReportSuite.play()` fails otherwise.
 const orders = reportMutations('apps/demo-shop/orders');
 const integration = 'apps/demo-shop/orders/test/integration';
 const CANCELLING = 'features/ordering/cancel-order.feature';
@@ -37,6 +38,8 @@ const PLACING = scenariosIn(path.join(FEATURES, 'place-order.feature'));
 
 // The audit trail left unchecked, in the scenario played alone.
 const auditUnchecked = orders.mutate(SCENARIO).without('And the audit trail records the order as "CANCELLED"').narrowedTo(target);
+// The same scenario expecting a status the cancel never answers: it calls its one route, then fails.
+const cancelFailing = orders.mutate(SCENARIO).replacing('Alice receives 200', 'Then Alice receives 201').failing().narrowedTo(target);
 const history = orders.history([
   { stack: STACK },
   { stack: STACK, edited: { file: 'steps/ordering.steps.ts', replacements: [[ASSERT_IMPORT, `${ASSERT_IMPORT}${SKIPPING_HOOK}`]] } },
@@ -118,6 +121,24 @@ describe('the same scenario played alone, its audit trail left unchecked', () =>
 
   it('is still a run of part of the suite', () => {
     expect(auditUnchecked.inRuns().map(({ mutant }) => mutant.model.execution?.suitePlayed)).toEqual(['part']);
+  });
+});
+
+// « Cancel an order » declares one route, POST /orders/:id/cancel (semantics/domains/ordering/use-cases.ts), and is the
+// only use case this run plays: the scenario that calls it failing, the route is attached and left uncovered by a failure.
+describe('the same scenario played alone, failing after it called its route', () => {
+  it('writes under the gauge of the routes the route it attached, uncovered by the scenario that failed', () => {
+    const routes = homeGaugeShown(cancelFailing.inRuns()[0]!.mutant.model, 'routes');
+
+    expect(routes?.fraction).toEqual({ key: 'home.stat.routesFraction', params: { covered: 0, total: 1 } });
+    expect(routes?.gap).toEqual([
+      { key: 'home.stat.routesAttached', params: { count: 1 } },
+      { key: 'home.stat.routesUncoveredFailed', params: { count: 1, failed: 1 } },
+    ]);
+  });
+
+  it('writes no gap under it when the same scenario passes', () => {
+    expect(homeGaugeShown(alone, 'routes')?.gap).toEqual([]);
   });
 });
 

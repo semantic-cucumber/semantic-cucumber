@@ -64,7 +64,7 @@ describe('the checks an element carries', () => {
   };
 
   it('are those of its kind, with what any observed object carries', async () => {
-    expect(await offered(Kind.LINK)).toEqual(['equal', 'match', 'satisfy']);
+    expect(await offered(Kind.LINK)).toEqual(['beDisabled', 'beEnabled', 'equal', 'match', 'satisfy']);
     expect(await offered(Kind.BUTTON)).toEqual(['beDisabled', 'beEnabled', 'equal', 'match', 'satisfy']);
     expect(await offered(Kind.TEXTBOX)).toEqual(['beDisabled', 'beEnabled', 'beInvalid', 'equal', 'match', 'satisfy']);
     expect(await offered(Kind.CHECKBOX)).toEqual(['beChecked', 'beDisabled', 'beEnabled', 'beUnchecked', 'equal', 'match', 'satisfy']);
@@ -172,7 +172,7 @@ const OPTIONS = [
   { value: '4', label: '4 stars' },
   { value: '5', label: '5 stars' },
 ];
-const group = (chosen: string | null) => ({ name: 'Your rating (required)', chosen: OPTIONS.find((option) => option.value === chosen) ?? null, options: OPTIONS, enabled: true });
+const group = (chosen: string | null) => ({ label: 'Your rating (required)', chosen: OPTIONS.find((option) => option.value === chosen) ?? null, options: OPTIONS, enabled: true });
 const onGroup = (chosen: string | null, verify: (should: Checks) => void) => checking(Kind.RADIOGROUP, 'Your rating', group(chosen), verify);
 const NOT_CHOSEN = 'should.haveChosen failed on "Your rating".';
 
@@ -190,6 +190,39 @@ describe('should.haveChosen on a group of radios', () => {
   it('lists the radios of the group when none has the value or the name expected', async () => {
     await expect(onGroup('4', (should) => should['haveChosen']!('3'))).rejects.toThrow(
       `${NOT_CHOSEN} None of its radios has the value or the name "3". It offers "1" (1 star), "4" (4 stars), "5" (5 stars).`,
+    );
+  });
+});
+
+describe('should.haveChosen on a dropdown', () => {
+  const options = [
+    { value: 'cheese', label: 'Cheese' },
+    { value: 'ham', label: 'Ham' },
+    { value: 'egg', label: 'Egg' },
+  ];
+  const several = { label: 'Toppings', chosen: [options[0], options[2]], options, enabled: true };
+  const onToppings = (read: object, verify: (should: Checks) => void) => checking(Kind.DROPDOWN, 'Toppings', read, verify);
+
+  it('passes on exactly the options selected, by value or label, in any order', async () => {
+    await expect(onToppings(several, (should) => should['haveChosen']!(['Egg', 'cheese']))).resolves.toHaveLength(1);
+  });
+
+  it('fails when an option more or less is selected', async () => {
+    await expect(onToppings(several, (should) => should['haveChosen']!(['cheese']))).rejects.toThrow(
+      'Expected "cheese" (Cheese), but "cheese" (Cheese), "egg" (Egg) is chosen.',
+    );
+  });
+
+  it('refuses a text where several may be chosen', async () => {
+    await expect(onToppings(several, (should) => should['haveChosen']!('cheese'))).rejects.toThrow('give haveChosen a list');
+  });
+
+  it('says why the choice could not be read rather than passing on nothing', async () => {
+    const unreadable = { label: 'Toppings', enabled: true, unreadableChoices: 'This element is a <div>.' };
+
+    await expect(onToppings(unreadable, (should) => should['haveChosen']!([]))).rejects.toThrow('This element is a <div>.');
+    expect(() => (observed(unreadable, readingOf('"Toppings"'), elementVocabulary(Kind.DROPDOWN)) as unknown as { options: unknown }).options).toThrow(
+      'This element is a <div>.',
     );
   });
 });

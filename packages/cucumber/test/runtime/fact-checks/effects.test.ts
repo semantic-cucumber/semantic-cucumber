@@ -1,8 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { deliveringDelta, EffectRegistry } from '../../../src/runtime/fact-checks/effects';
 import { ScenarioObservation, type AnyObservable } from '../../../src/runtime/observation/observation';
+import { builtByLibrary } from '../../built-by-library';
 
-const system = (name: string): AnyObservable => ({
+const system = (name: string): AnyObservable => builtByLibrary({
   name,
   form: 'journal',
   mark: async () => 0,
@@ -85,12 +86,12 @@ describe('deliveringDelta', () => {
   // The callback gets what the When group produced, not the system state: "a mail went out" versus "what the
   // scenario just did sent a mail".
   it('delivers the delta as the first argument', async () => {
-    const mailbox: AnyObservable = {
+    const mailbox: AnyObservable = builtByLibrary({
       name: 'boîte',
       form: 'journal',
       mark: async () => 0,
       since: async () => ['courriel du groupe'],
-    };
+    });
     const observation = new ScenarioObservation();
     observation.watch([mailbox]);
     await observation.enterActionGroup();

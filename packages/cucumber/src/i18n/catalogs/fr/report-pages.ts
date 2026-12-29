@@ -55,7 +55,9 @@ export const reportPages: Catalog<keyof typeof reference> = {
   "exchange.zoom.leave": "✕ Quitter",
   "exchange.note": "Ce que les tests de chaque service montrent de leurs échanges, d'après leurs derniers runs.",
   "exchange.clicks": "Cliquez un service pour voir ses liens, une flèche pour voir ce qu'elle porte, sa fiabilité et les scénarios qui la font passer.",
-  "exchange.none": "Aucun événement ni appel HTTP ne passe entre ces services, d'après leurs derniers runs.",
+  // night-review:start message-rename
+  "exchange.none": "Aucun message ni appel HTTP ne passe entre ces services, d'après leurs derniers runs.",
+  // night-review:end
   "exchange.node": "émet {emits} · reçoit {receives}",
   "exchange.node.unrecordedCalls": "émet {emits} · reçoit {receives} · appels non mesurés",
   "exchange.unrecordedCalls": "{service} : les appels que ses tests lui adressent ne sont pas observés, si bien que la carte n'affiche pas les routes qu'ils jouent. Pour les observer, définissez le champ baseUrl de back() dans l'init.ts de {service} : back({ baseUrl }).",
@@ -68,18 +70,26 @@ export const reportPages: Catalog<keyof typeof reference> = {
   "exchange.kinds.all": "Tous",
   "exchange.kinds.counted": "{kind} · {count}",
   "exchange.kinds.http": "HTTP",
-  "exchange.kinds.event": "Événements",
-  "exchange.legend.edge": "un événement publié dans les tests d'un service, reçu dans ceux d'un autre",
+  // night-review:start message-rename
+  "exchange.kinds.event": "Messages",
+  "exchange.legend.edge": "un message publié dans les tests d'un service, reçu dans ceux d'un autre",
+  // night-review:end
   "exchange.legend.loose": "émis, aucun récepteur testé dans l'application",
   "exchange.legend.ambiguous": "appel HTTP que plusieurs services servent : la carte ne sait pas lequel il atteint",
   "exchange.ambiguous.call": "{from} appelle ces routes ; {servers} les servent tous, et rien ne dit lequel l'appel atteint : la carte ne peut pas tracer la flèche.",
   "exchange.service.ambiguousCall": "destinataire incertain",
   "exchange.flags.button": { one: "{count} point de la carte à vérifier : ce qu'elle ne sait pas dessiner", other: "{count} points de la carte à vérifier : ce qu'elle ne sait pas dessiner" },
-  "exchange.trunk": "{from} émet cet événement vers {count} services de l'application ; chaque branche a sa propre fiabilité.",
+  // night-review:start message-rename
+  "exchange.trunk": "{from} émet ce message vers {count} services de l'application ; chaque branche a sa propre fiabilité.",
+  // night-review:end
   "exchange.theApplication": "l'application",
-  "exchange.legend.incoming": "événement reçu sans émetteur testé dans {application}",
+  // night-review:start message-rename
+  "exchange.legend.incoming": "message reçu sans émetteur testé dans {application}",
+  // night-review:end
   "exchange.incoming.title": "Reçu sans émetteur testé dans {application}",
-  "exchange.incoming.said": "{to} reçoit ces événements ; aucun service de l'application ne les émet dans ses tests.",
+  // night-review:start message-rename
+  "exchange.incoming.said": "{to} reçoit ces messages ; aucun service de l'application ne les émet dans ses tests.",
+  // night-review:end
   "exchange.incoming.producer": "Leur émetteur, tel que {to} le déclare : {producer} ; aucun service de l'application ne porte ce nom.",
   "exchange.incoming.producerInside": "Leur émetteur, tel que {to} le déclare : {producer}, un service de l'application dont aucun test ne les émet.",
   "exchange.incoming.unknown": "{to} ne déclare pas leur émetteur.",
@@ -95,7 +105,9 @@ export const reportPages: Catalog<keyof typeof reference> = {
   "exchange.holes.count": { one: "{count} trou", other: "{count} trous" },
   "exchange.hole.withCause": "{line} — {cause}",
   "exchange.holes.countOf": { one: "{count} trou sur {total}", other: "{count} trous sur {total}" },
-  "exchange.holes.group.unreceivedEvent": "Événements émis sans récepteur testé · {count}",
+  // night-review:start message-rename
+  "exchange.holes.group.unreceivedEvent": "Messages émis sans récepteur testé · {count}",
+  // night-review:end
   "exchange.holes.group.unplayedRoute": "Routes appelées, jamais jouées par les tests du service appelé · {count}",
   "exchange.holes.group.unmeasuredRoute": "Routes appelées dont on ignore si les tests du service appelé les jouent, car son dernier run était partiel ou n'a pas observé les routes que ses tests appellent (son adresse manque dans back({ baseUrl })) · {count}",
   "exchange.unmeasuredCause.unrecordedCalls": "appels non relevés : définissez le champ baseUrl de back() dans l'init.ts de {service}",
@@ -118,18 +130,24 @@ export const reportPages: Catalog<keyof typeof reference> = {
   "exchange.proof.level.name": "faible",
   "exchange.proof.level.unmeasured": "non mesurée",
   "exchange.proof.level.unjudged": "inconnue",
-  "exchange.proof.method.content": "nom de l'événement et contenu des messages",
-  "exchange.proof.method.name": "nom de l'événement seulement",
+  // night-review:start message-rename
+  "exchange.proof.method.content": "nom et contenu des messages",
+  "exchange.proof.method.name": "nom du message seulement",
+  // night-review:end
   "exchange.proof.method.route": "routes appelées et servies",
   "exchange.proof.method.played": "routes appelées, déclarées et jouées par le service appelé",
   "exchange.proof.method.unmeasured": "routes appelées et déclarées par le service appelé, mais son dernier run était partiel ou n'a pas observé les routes que ses tests appellent (son adresse manque dans back({ baseUrl }))",
   "exchange.proof.method.declared": "routes appelées et déclarées par le service appelé, pas toutes jouées par ses tests",
-  "exchange.proof.content": { one: "{count} scénario de {to} sur {total} reçoit un message de même forme que ce que {from} publie dans ses tests (mêmes champs, mêmes types) : l'événement a de bonnes chances d'être traité par les use cases de {to} qui le reçoivent. Les deux suites restent jouées séparément.", other: "{count} scénarios de {to} sur {total} reçoivent un message de même forme que ce que {from} publie dans ses tests (mêmes champs, mêmes types) : l'événement a de bonnes chances d'être traité par les use cases de {to} qui le reçoivent. Les deux suites restent jouées séparément." },
-  "exchange.proof.name": "Aucun scénario de {to} ne reçoit un message de la forme de ce que {from} publie dans ses tests : le lien ne repose que sur le nom de l'événement.",
-  "exchange.proof.unjudged": "Rien à comparer : le lien ne repose que sur le nom de l'événement.",
-  "exchange.proof.unjudged.published": "{from} n'a publié aucun message de cet événement dans son dernier run : rien à comparer, le lien ne repose que sur le nom de l'événement.",
+  // night-review:start message-rename
+  "exchange.proof.content": { one: "{count} scénario de {to} sur {total} reçoit un message de même forme que ce que {from} publie dans ses tests (mêmes champs, mêmes types) : le message a de bonnes chances d'être traité par les use cases de {to} qui le reçoivent. Les deux suites restent jouées séparément.", other: "{count} scénarios de {to} sur {total} reçoivent un message de même forme que ce que {from} publie dans ses tests (mêmes champs, mêmes types) : le message a de bonnes chances d'être traité par les use cases de {to} qui le reçoivent. Les deux suites restent jouées séparément." },
+  "exchange.proof.name": "Aucun scénario de {to} ne reçoit un message de la forme de ce que {from} publie dans ses tests : le lien ne repose que sur le nom du message.",
+  "exchange.proof.unjudged": "Rien à comparer : le lien ne repose que sur le nom du message.",
+  "exchange.proof.unjudged.published": "{from} n'a pas publié ce message dans son dernier run : rien à comparer, le lien ne repose que sur le nom du message.",
+  // night-review:end
   "exchange.proof.unattributed": { one: "{from} envoie ce message dans {count} scénario, sans que le run puisse l'attribuer à un use case. Aucun scénario ne le vérifie.", other: "{from} envoie ce message dans {count} scénarios, sans que le run puisse l'attribuer à un use case. Aucun scénario ne le vérifie." },
-  "exchange.proof.unjudged.received": "Aucun scénario de {to} n'a de message enregistré dans son dernier run, peut-être plus ancien que ses scénarios : rien à comparer, le lien ne repose que sur le nom de l'événement.",
+  // night-review:start message-rename
+  "exchange.proof.unjudged.received": "Aucun scénario de {to} n'a de message enregistré dans son dernier run, peut-être plus ancien que ses scénarios : rien à comparer, le lien ne repose que sur le nom du message.",
+  // night-review:end
   "exchange.proof.route": "{from} appelle ces routes dans ses tests et {to} les sert ; les corps envoyés ne sont pas encore comparés à ceux que reçoivent les scénarios de {to}.",
   "exchange.proof.route.played": "{from} appelle ces routes dans ses tests, {to} les déclare et ses tests les jouent ; les corps envoyés ne sont pas encore comparés à ceux que reçoivent les scénarios de {to}.",
   "exchange.proof.route.unrecordedCalls": { one: "{to} déclare cette route que {from} appelle : {routes}. Comme les appels de {to} ne sont pas relevés, son dernier run ne permet pas de savoir si ses tests la jouent. Pour les relever, définissez le champ baseUrl de back() dans l'init.ts de {to} : back({ baseUrl }).", other: "{to} déclare ces routes que {from} appelle : {routes}. Comme les appels de {to} ne sont pas relevés, son dernier run ne permet pas de savoir si ses tests les jouent. Pour les relever, définissez le champ baseUrl de back() dans l'init.ts de {to} : back({ baseUrl })." },
@@ -161,7 +179,9 @@ export const reportPages: Catalog<keyof typeof reference> = {
   "exchange.proof.value": "{path} vaut {received} ; {from} envoie {expected}",
   "exchange.proof.noCredible": "aucun scénario crédible pour ce use case",
   "exchange.proof.differences": { one: "{count} différence", other: "{count} différences" },
-  "exchange.legend.unproven": "lien établi par le seul nom de l'événement, car aucun scénario du récepteur ne reçoit un message de la forme de ceux que publie l'émetteur",
+  // night-review:start message-rename
+  "exchange.legend.unproven": "lien établi par le seul nom du message, car aucun scénario du récepteur ne reçoit un message de la forme de ceux que publie l'émetteur",
+  // night-review:end
   "exchange.detail.suspect": "Rien que des routes génériques : {to} les sert peut-être par coïncidence, sans que {from} en dépende.",
   "exchange.detail.spread": "Les routes de {system} sont servies par plusieurs services ({services}) : {system} est sans doute un point d'entrée unique qui les répartit, comme une passerelle d'API.",
   "exchange.detail.outside": "{from} appelle {system} sur ces routes ; aucun service de l'application ne les sert : une API externe.",
@@ -175,7 +195,9 @@ export const reportPages: Catalog<keyof typeof reference> = {
   "exchange.unlinked": "{from} appelle {service}, un service de l'application, sur des routes qu'il ne sert pas telles quelles ({routes}) : un préfixe devant ses routes ? un point de montage à déclarer ?",
   "exchange.ambiguous": "{route}, que {from} attend de {system}, est servie par {servers} : aucune flèche ne la porte.",
   "exchange.flow.title": "Ce que cet appel peut lancer, d'après les use cases qui servent ses routes",
-  "exchange.causes.title": "Ce qui mène à cet événement",
+  // night-review:start message-rename
+  "exchange.causes.title": "Ce qui mène à ce message",
+  // night-review:end
   "exchange.flow.useCases": "use case « {names} »",
   "exchange.flow.reached": "{step} · {useCases}",
   "exchange.hint": "{count} projets communiquent entre eux :",
@@ -221,14 +243,20 @@ export const reportPages: Catalog<keyof typeof reference> = {
   "hub.create.say": "Suivez ces étapes dans votre outil, puis collez l'URL du dépôt. Rien ne part de votre poste avant que vous ne cliquiez « Publier ».",
   "hub.gitlab.create": "Créez un projet vide et privé : New project → Create blank project, visibilité Private (un README ne gêne pas).",
   "hub.gitlab.createNote": "Dans le groupe de l'équipe, pour que tous ses membres y aient accès. Un nom parlant, par exemple shop-semantic.",
-  "hub.gitlab.pages": "Restreignez sa page : Settings → General → Visibility → Pages : Only project members.",
+  // night-review:start j18
+  "hub.gitlab.pages": "Si vous publiez les pages du rapport, restreignez-les : Settings → General → Visibility → Pages : Only project members.",
+  // night-review:end
   "hub.gitlab.pagesNote": "Les rapports contiennent des noms de scénarios, des routes et des payloads réels.",
   "hub.gitlab.url": "Copiez son URL SSH : Code → Clone with SSH, par exemple git@gitlab.com:equipe/shop-semantic.git.",
   "hub.gitlab.urlNote": "Votre poste doit pouvoir y pousser avec votre clé SSH, comme pour vos autres dépôts.",
   "hub.github.create": "Créez un dépôt vide et privé : New repository, Private (un README ne gêne pas).",
   "hub.github.createNote": "Dans l'organisation de l'équipe. Un nom parlant, par exemple shop-semantic.",
-  "hub.github.pages": "Rendez sa page privée : Settings → Pages, source GitHub Actions, visibilité Private.",
-  "hub.github.pagesNote": "La page privée demande GitHub Enterprise Cloud ; sans elle, ne publiez pas la page d'un dépôt public.",
+  // night-review:start j18
+  "hub.github.pages": "Si vous publiez les pages du rapport, rendez-les privées : Settings → Pages, source GitHub Actions, visibilité Private.",
+  // night-review:end
+  // night-review:start j18
+  "hub.github.pagesNote": "Sans GitHub Enterprise Cloud, la page d'un dépôt privé est elle aussi publique sur internet.",
+  // night-review:end
   "hub.github.url": "Copiez son URL SSH : Code → SSH, par exemple git@github.com:equipe/shop-semantic.git.",
   "hub.github.urlNote": "Votre poste doit pouvoir y pousser avec votre clé SSH.",
   "hub.url.label": "URL du dépôt",
@@ -242,7 +270,9 @@ export const reportPages: Catalog<keyof typeof reference> = {
   "hub.saved.warning": "« Publier » pousse hors de votre poste les rapports des services : noms de scénarios, routes, payloads observés. Vérifiez que le dépôt est privé.",
   "hub.saved.later": "Plus tard",
   "hub.publish": "Publier maintenant",
-  "hub.publishing": "Copie du dépôt, ajout des résultats de ce poste, mise à jour des pages, envoi : quelques secondes.",
+  // night-review:start j18
+  "hub.publishing": "Copie du dépôt, ajout des résultats de ce poste, envoi : quelques secondes.",
+  // night-review:end
   "hub.publishing.title": "Publication en cours",
   "hub.publishing.failed": "Publication échouée",
   "hub.guide.open": "Brancher la CI",
@@ -269,7 +299,9 @@ export const reportPages: Catalog<keyof typeof reference> = {
   "hub.guide.wait.say": "Commitez .gitlab-ci.yml et poussez : le pipeline lance les tests, publie les résultats dans {results}, puis en fait reconstruire les pages.",
   "hub.guide.wait.waiting": "En attente du premier résultat publié par la CI…",
   "hub.guide.wait.arrived": "La CI a publié : de nouveaux résultats sont sur le dépôt.",
-  "hub.guide.diagram.title": "Le chemin des résultats, de vos tests aux pages : chaque numéro est une étape du guide.",
+  // night-review:start j18
+  "hub.guide.diagram.title": "Le chemin des résultats, de vos tests à leur dépôt : chaque numéro est une étape du guide.",
+  // night-review:end
   "hub.guide.diagram.tests": "Jobs de tests",
   "hub.guide.diagram.artifacts": "reports/ gardé en artefact",
   "hub.guide.diagram.pages": "Job pages : les pages en ligne",
@@ -291,7 +323,9 @@ export const reportPages: Catalog<keyof typeof reference> = {
   "hub.guide.trouble.then.retry": "Puis relancez le job en échec dans GitLab, avec son bouton ↻ (Retry) : il relit les réglages.",
   "hub.guide.trouble.then.push": "Puis commitez et poussez : rejoué, le job relancerait l'ancien commit, un nouveau pipeline prend le fichier corrigé.",
   "hub.guide.pipeline.publishes": "{file} publie les résultats.",
-  "hub.guide.pipeline.outdated": "{file} contient les jobs d'une version précédente du guide, qui ne peuvent plus marcher : remplacez-les par ceux-ci.",
+  // night-review:start j18
+  "hub.guide.pipeline.outdated": "{file} contient les jobs d'une version précédente du guide, ou d'un autre choix pour les pages. Remplacez-les par ceux-ci :",
+  // night-review:end
   "hub.guide.pipeline.update": "Mettre à jour {file}",
   "hub.guide.allowlist.title": "Le dépôt de résultats accueille le projet",
   "hub.guide.allowlist.why": "Le job du projet pousse dans {results} avec son propre jeton de job. GitLab le refuse tant que {results} n'a pas ajouté le projet à sa liste d'autorisation.",
@@ -335,6 +369,25 @@ export const reportPages: Catalog<keyof typeof reference> = {
   "hub.guide.github.wait.say": "Commitez {file} et poussez-le sur la branche par défaut : GitHub ne déclenche un workflow_run que depuis elle. À la fin du prochain run de vos tests, le workflow publie les résultats dans {results}, et le workflow des pages de {results} reconstruit sa page.",
   "hub.done.title": "Publié",
   "hub.done.pushed": { one: "{count} projet publié sur {url}, avec ses pages : le pipeline du dépôt les met en ligne.", other: "{count} projets publiés sur {url}, avec leurs pages : le pipeline du dépôt les met en ligne." },
+  // night-review:start j18
+  "hub.pages.question": "Que doit contenir le dépôt ?",
+  "hub.pages.without": "Les résultats seuls",
+  "hub.pages.withoutSay": "Vos collègues les récupèrent et lisent le rapport sur leur poste.",
+  "hub.pages.with": "Les résultats et les pages du rapport",
+  "hub.pages.warning": "Les pages montrent tout le rapport, avec les noms des scénarios, les routes, les requêtes, les réponses et leurs données. GitLab Pages et GitHub Pages peuvent être ouvertes à tout internet, même pour un dépôt privé. Vérifiez qui peut les lire dans les réglages du dépôt.",
+  "hub.pages.undecided": "Les pages du rapport n'ont pas été publiées. Pour les publier aussi, cliquez sur Modifier à côté de l'adresse du dépôt.",
+  "hub.pages.declined": "Les pages du rapport n'ont pas été publiées. Ce choix est gardé dans le dépôt, pour tous les postes et la CI.",
+  "hub.pages.unserved": "Les pages sont dans le dossier public/ du dépôt, mais la bibliothèque n'a pas ajouté de job pour les mettre en ligne, car le dépôt a son propre pipeline ou n'est ni sur GitLab ni sur GitHub.",
+  "hub.guide.push.userAlone": "Le push se fait avec les droits de la personne qui a lancé le pipeline du projet. Elle doit être au moins Developer sur {results}, et pouvoir pousser sur sa branche par défaut, protégée par défaut. Sinon, préférez le jeton ci-dessous.",
+  "hub.pages.left": "Les pages déjà publiées restent en ligne et cette publication ne les a pas mises à jour. Pour les retirer, dépubliez-les chez l'hébergeur (Deploy → Pages sur GitLab, Settings → Pages sur GitHub), puis supprimez du dépôt le dossier public/ et le pipeline des pages.",
+  "hub.guide.introAlone": "Le pipeline de chaque dépôt de code lancera les tests, puis publiera les résultats dans {results}. La page relit vos fichiers chaque fois que vous y revenez.",
+  "hub.guide.pipeline.whyAlone": "Votre pipeline doit garder les rapports de chaque suite en artefact. Un job ajouté à la fin les publie dans {results} une fois les tests passés, rouges compris.",
+  "hub.guide.pipeline.addAlone": "Le job à ajouter à la fin de {file}. Il reçoit les artefacts des jobs précédents et les publie.",
+  "hub.guide.wait.sayAlone": "Commitez .gitlab-ci.yml et poussez. Le pipeline lance les tests, puis publie les résultats dans {results}.",
+  "hub.guide.github.wait.sayAlone": "Commitez {file} et poussez-le sur la branche par défaut, car GitHub ne déclenche un workflow_run que depuis elle. À la fin du prochain run de vos tests, le workflow publie les résultats dans {results}.",
+  "hub.guide.diagram.received": "Résultats reçus",
+  "hub.done.pushedAlone": { one: "{count} projet publié sur {url}.", other: "{count} projets publiés sur {url}." },
+  // night-review:end
   "hub.done.unchanged": "Rien de nouveau à publier : {url} a déjà tout.",
   "hub.fetching": "Copie du dépôt et ajout de ses résultats à ce poste : quelques secondes.",
   "hub.fetching.title": "Récupération en cours",
@@ -374,7 +427,9 @@ export const reportPages: Catalog<keyof typeof reference> = {
   "applicationBox.failed": "en échec au dernier run",
   "applicationBox.open": "ouvrir dans le rapport de {service} ↗",
   "applicationBox.frame": "La Box du scénario choisi, tirée du rapport de son service",
-  "applicationBox.note": "La bande d'un autre service dit ce que ses propres scénarios testent quand il reçoit l'événement, pas ce qui s'est passé dans celui-ci : chaque service est testé de son côté, la chaîne joint deux tests.",
+  // night-review:start message-rename
+  "applicationBox.note": "La bande d'un autre service dit ce que ses propres scénarios testent quand il reçoit le message, pas ce qui s'est passé dans celui-ci : chaque service est testé de son côté, la chaîne joint deux tests.",
+  // night-review:end
   "applicationBox.key": "Réactions couvertes par les tests de chaque service — exécutions indépendantes.",
   "applicationBox.published": "Publié par {service}, à son run",
   "applicationBox.received": "Reçu par {service}, dans ses tests",
@@ -403,6 +458,10 @@ export const reportPages: Catalog<keyof typeof reference> = {
   "arrange.refused": "Rien n'a été écrit — {project} : {reason}",
   "arrange.failed": "Le serveur n'a pas répondu : rien n'a été écrit.",
   "splash.glance.none": "Aucun run n'a encore été effectué sur ce jeu de tests.",
+  // night-review:start j9
+  "splash.glance.newer": "Une version plus récente de semantic-cucumber a écrit le dernier run gardé ici. Mettez à jour semantic-cucumber dans ce projet pour le voir.",
+  "splash.glance.unread": "Le dernier run gardé ici ne se lit pas. Relancez les scénarios.",
+  // night-review:end
   "report.partialRun.title": { one: "Run partiel · {played} scénario sur {total} · {date}", other: "Run partiel · {played} scénarios sur {total} · {date}" },
   "report.partialRun.note": "Les statistiques de couverture de ce run portent sur toute la suite, alors que le run n'en a joué qu'une partie. Elles sont donc plus basses que celles d'un run complet.",
   "report.partialRun.noteOfAPart": "Les statistiques de couverture de ce run sont calculées sur les use cases joués, avec tous leurs cas attendus.",
@@ -542,6 +601,9 @@ export const reportPages: Catalog<keyof typeof reference> = {
   "splash.finished": "Exécution terminée",
   "splash.failed": "Exécution en échec",
   "splash.unreachable": "Le serveur n'a pas répondu : l'exécution n'a pas démarré.",
+  // night-review:start j17
+  "splash.refused": "Le serveur a refusé de démarrer l’exécution. Rouvrez cette page avec semantic-cucumber report.",
+  // night-review:end
   "splash.seeReport": "Voir le rapport",
   "splash.relaunch": "Relancer",
   "splash.stop": "Arrêter le run",

@@ -1,7 +1,12 @@
+import { RefusedInput, parsedJson } from '../../../support/failures/refused-input';
+import { OtherFormat } from '../../../support/failures/other-format';
+import { numberIn, readFormat, type PersistedFormat } from '../../../support/files/persisted-format';
 import * as fs from 'node:fs';
-import type { ReplayAssets } from '@semantic-cucumber/system';
-import { restoreKeyframe, SharedNodeTable, type SharedNode } from '@semantic-cucumber/replay';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import { restoreKeyframe, SharedNodeTable, type SharedNode } from '@semantic-cucumber/replay/internal';
 import type { ScenarioRun, ScenarioStatus } from './execution';
+import type { HeldSystems } from './held-systems';
+import { persistedRunOf, runRead, type PersistedRun } from './persisted-run';
 
 /**
  * The durable trace of a run — the raw per-scenario outcomes, on disk.
@@ -14,16 +19,28 @@ import type { ScenarioRun, ScenarioStatus } from './execution';
  *
  * Versioned so a later shape change is a decision, not a silent misread.
  */
-const FORMAT_VERSION = 2;
+export const RUN_FORMAT = 3;
 
-export interface RunFile {
-  readonly version: number;
-  readonly runs: readonly ScenarioRun[];
+const PERSISTED: PersistedFormat = { current: RUN_FORMAT, numberOf: (content) => numberIn(content, 'format') ?? numberIn(content, 'version') };
+
+/** What played a run, and when it started: whoever reads the run back or merges it keeps it, never the version that reads. */
+export interface RunProvenance {
+  readonly libraryVersion?: string;
+  /** In ISO. */
+  readonly startedAt?: string;
+  readonly environment?: { readonly node: string; readonly cucumber: string; readonly os: string; readonly osVersion: string };
+}
+
+export interface RunFile extends RunProvenance {
+  readonly format: typeof RUN_FORMAT;
+  readonly runs: readonly PersistedRun[];
   /** The assets the replays reference, shared by the whole run. */
-  readonly assets?: ReplayAssets;
+  readonly assets?: Adapters.ReplayAssets;
   /** The replays' DOM subtrees, each kept once: a keyframe holds only its root's hash. */
   readonly replayNodes?: Readonly<Record<string, SharedNode>>;
   readonly testRunHookFailed?: true;
+  /** What the loaded steps held: absent from an earlier run, its analysis then reads the sources alone. */
+  readonly heldSystems?: HeldSystems;
 }
 
 const STATUSES: ReadonlySet<string> = new Set<ScenarioStatus>([
@@ -36,24 +53,35 @@ const STATUSES: ReadonlySet<string> = new Set<ScenarioStatus>([
   'unknown',
 ]);
 
+export interface RunCircumstances {
+  readonly assets?: Adapters.ReplayAssets;
+  readonly testRunHookFailed?: boolean;
+  readonly provenance?: RunProvenance;
+  readonly heldSystems?: HeldSystems;
+}
+
 export function writeRunFile(
   target: string,
   runs: readonly ScenarioRun[],
-  { assets, testRunHookFailed = false }: { readonly assets?: ReplayAssets; readonly testRunHookFailed?: boolean } = {},
+  { assets, testRunHookFailed = false, provenance = {}, heldSystems }: RunCircumstances = {},
 ): void {
   // Compact: replay snapshots are deep trees that indentation more than doubles.
-  fs.writeFileSync(target, JSON.stringify({ ...runFileOf(runs, assets), ...(testRunHookFailed ? { testRunHookFailed: true } : {}) }));
+  fs.writeFileSync(target, JSON.stringify({ ...withProvenance(runFileOf(runs, assets), provenance), ...(testRunHookFailed ? { testRunHookFailed: true } : {}), ...(heldSystems === undefined ? {} : { heldSystems }) }));
 }
 
 /** What a run file holds: the frozen model keeps the same, so that both read back alike. */
-export function runFileOf(runs: readonly ScenarioRun[], assets?: ReplayAssets): RunFile {
+export function runFileOf(runs: readonly ScenarioRun[], assets?: Adapters.ReplayAssets): RunFile {
   const { shared, replayNodes } = sharedRuns(runs);
   return {
-    version: FORMAT_VERSION,
-    runs: shared,
+    format: RUN_FORMAT,
+    runs: shared.map(persistedRunOf),
     ...(assets !== undefined ? { assets } : {}),
     ...(Object.keys(replayNodes).length > 0 ? { replayNodes } : {}),
   };
+}
+
+export function withProvenance({ format, ...run }: RunFile, provenance: RunProvenance): RunFile {
+  return { format, ...provenance, ...run };
 }
 
 function sharedRuns(runs: readonly ScenarioRun[]): { shared: ScenarioRun[]; replayNodes: Readonly<Record<string, SharedNode>> } {
@@ -73,40 +101,52 @@ export function runsAsShared(runs: readonly ScenarioRun[]): ScenarioRun[] {
 }
 
 /** The assets the run's replays reference, or undefined for a run that captured none. */
-export function readRunAssets(source: string): ReplayAssets | undefined {
-  const parsed = JSON.parse(fs.readFileSync(source, 'utf8')) as { assets?: ReplayAssets };
-  return parsed.assets;
+export function readRunAssets(source: string): Adapters.ReplayAssets | undefined {
+  return (contentOf(source) as { assets?: Adapters.ReplayAssets }).assets;
+}
+
+export function readRunProvenance(source: string): RunProvenance {
+  const { libraryVersion, startedAt, environment } = contentOf(source) as RunProvenance;
+  return { ...(libraryVersion === undefined ? {} : { libraryVersion }), ...(startedAt === undefined ? {} : { startedAt }), ...(environment === undefined ? {} : { environment }) };
+}
+
+/** The runs as they are written, their replays not rebuilt. */
+export function runsWrittenIn(source: string): readonly ScenarioRun[] | undefined {
+  const { runs } = contentOf(source) as Partial<RunFile>;
+  return Array.isArray(runs) ? runs.map(runRead) : undefined;
 }
 
 export function readTestRunHookFailed(source: string): boolean {
-  const parsed = JSON.parse(fs.readFileSync(source, 'utf8')) as { testRunHookFailed?: true };
-  return parsed.testRunHookFailed === true;
+  return (contentOf(source) as { testRunHookFailed?: true }).testRunHookFailed === true;
+}
+
+export function readRunHeldSystems(source: string): HeldSystems | undefined {
+  return (contentOf(source) as { heldSystems?: HeldSystems }).heldSystems;
 }
 
 export function readRunFile(source: string): readonly ScenarioRun[] {
-  const parsed: unknown = JSON.parse(fs.readFileSync(source, 'utf8'));
-  refuseEarlierFormat(source, parsed);
-  if (!isRunFile(parsed)) {
-    throw new Error(`Unreadable run file: ${source} (expected format: { version, runs[] })`);
+  const content = contentOf(source);
+  if (!isRunFile(content)) {
+    throw new RefusedInput(`Unreadable run file: ${source} (expected format: { format, runs[] })`);
   }
-  return runsOf(parsed);
+  return runsOf(content);
 }
 
-// A file of an earlier format is refused rather than read as best it can: format 1 records no scope of the pages, and
-// every element of its replays would count for no page.
-function refuseEarlierFormat(source: string, parsed: unknown): void {
-  const version = typeof parsed === 'object' && parsed !== null ? (parsed as { version?: unknown }).version : undefined;
-  if (typeof version !== 'number' || version >= FORMAT_VERSION) return;
-  throw new Error(
-    `The run file ${source} was written by an earlier version of semantic-cucumber (format ${version}, this one reads format ${FORMAT_VERSION}). Run the scenarios again to write it anew.`,
-  );
+// An earlier format is refused rather than brought up to date: the scenarios write the file again, and nothing else
+// is lost with it. What a store keeps of a run is its model.
+function contentOf(source: string): unknown {
+  const content = parsedJson(fs.readFileSync(source, 'utf8'), source);
+  const reading = readFormat(content, PERSISTED);
+  if (reading.kind === 'newer' || reading.kind === 'older') throw new OtherFormat(source, reading.format, RUN_FORMAT);
+  return reading.kind === 'read' ? reading.content : content;
 }
 
 /** The runs of a run file, each replay keyframe given back its nodes. */
 export function runsOf(file: RunFile): readonly ScenarioRun[] {
+  const runs = file.runs.map(runRead);
   const nodes = file.replayNodes;
-  if (nodes === undefined) return file.runs;
-  return file.runs.map((run) => (run.replay === undefined ? run : { ...run, replay: run.replay.map((keyframe) => restoreKeyframe(keyframe, nodes)) }));
+  if (nodes === undefined) return runs;
+  return runs.map((run) => (run.replay === undefined ? run : { ...run, replay: run.replay.map((keyframe) => restoreKeyframe(keyframe, nodes)) }));
 }
 
 export function isRunFile(value: unknown): value is RunFile {

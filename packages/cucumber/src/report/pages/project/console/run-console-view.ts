@@ -8,6 +8,7 @@ export interface RunWords {
   readonly failed: string;
   /** The run could not even be asked for: the server did not answer. */
   readonly unreachable: string;
+  readonly refused: string;
   readonly noStep: string;
   readonly copy: string;
   readonly copied: string;
@@ -133,6 +134,7 @@ export function runWordsOf(translate: Translate<MessageKey>): RunWords {
     finished: translate('splash.finished'),
     failed: translate('splash.failed'),
     unreachable: translate('splash.unreachable'),
+    refused: translate('splash.refused'),
     noStep: translate('splash.noStep'),
     copy: translate('splash.copy'),
     copied: translate('splash.copied'),

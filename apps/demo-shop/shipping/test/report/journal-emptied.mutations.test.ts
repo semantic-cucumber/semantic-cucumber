@@ -8,7 +8,7 @@ import { reportMutations } from '../../../../../tools/report-mutations/report-su
 // plays it before the After of the library. The route of the label cancellation is called once before its stub is set
 // up: the mark of the stub then counts one call, which the emptied journal no longer holds.
 const CANCELLED = 'An order cancelled before the hand-over is not shipped';
-const STEPS_IMPORT = "import { Given, immediately, Then, throughout, When, within, type IncomingEvent } from '@semantic-cucumber/cucumber';\n";
+const STEPS_IMPORT = "import { Given, immediately, Then, throughout, When, within, type MessageDelivery } from '@semantic-cucumber/cucumber';\n";
 const PARTNERS = "process.env['PARTNERS_URL'] ?? 'http://localhost:9091'";
 const EMPTYING_THE_JOURNAL = `import { After, Given as PlainGiven } from '@cucumber/cucumber';
 After(async () => {

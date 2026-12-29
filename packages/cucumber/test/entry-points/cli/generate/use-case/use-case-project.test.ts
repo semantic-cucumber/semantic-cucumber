@@ -50,17 +50,17 @@ describe('what a project offers a new use case', () => {
     const root = projectWith(SHOP);
 
     expect(readUseCaseProject(root).events).toEqual([
-      { name: 'stockShortage', file: path.join(root, 'semantics/events/inventory.ts'), id: 'StockShortage', topic: 'inventory', producer: 'inventory' },
+      { name: 'stockShortage', file: path.join(root, 'semantics/messages/inventory.ts'), id: 'StockShortage', topic: 'inventory', producer: 'inventory' },
     ]);
   });
 
   it('knows the factory an event names', () => {
     const root = projectWith({
       ...SHOP,
-      'semantics/events/carrier.ts': "import { Events } from '@semantic-cucumber/cucumber';\n\nexport const pickupBooked = Events.message({ topic: 'pickups', event: 'PickupBooked', factory: 'avro' });\n",
+      'semantics/messages/carrier.ts': "import { Messages } from '@semantic-cucumber/cucumber';\n\nexport const pickupBooked = Messages.create({ topic: 'pickups', name: 'PickupBooked', factory: 'avro' });\n",
     });
 
-    expect(readUseCaseProject(root).events).toContainEqual({ name: 'pickupBooked', file: path.join(root, 'semantics/events/carrier.ts'), id: 'PickupBooked', topic: 'pickups', producer: 'carrier', factory: 'avro' });
+    expect(readUseCaseProject(root).events).toContainEqual({ name: 'pickupBooked', file: path.join(root, 'semantics/messages/carrier.ts'), id: 'PickupBooked', topic: 'pickups', producer: 'carrier', factory: 'avro' });
   });
 
   it('knows the message formats the channels declare', () => {

@@ -1,6 +1,6 @@
 import type { Subset } from '../fact-checks/row-match';
 import type { Kind, SingleKind } from '../front/elements/kinds';
-import type { CheckedChecks, CheckedState, ChosenChecks, ChosenState, EnabledChecks, EnabledState, InvalidChecks, InvalidState } from './element-states';
+import type { CheckedChecks, CheckedState, ChosenChecks, ChosenState, ManyChosenState, ManyChosenChecks, EnabledChecks, EnabledState, InvalidChecks, InvalidState } from './element-states';
 import type { AbsenceCheck } from './kept-value';
 import type { CollectionVocabulary, ObjectVocabulary, ValueVocabulary } from './vocabulary';
 
@@ -47,10 +47,12 @@ type ObservedObject<Read> = { readonly [Field in keyof Read]: Observed<Read[Fiel
  */
 export type ObservedElement<Read, Nature extends Kind> = ObservedObject<Read> & Verifiable<StatesOf<Read, Nature>>;
 
-type StatesOf<Read, Nature extends Kind> = ChecksOf<Nature, Exclude<SingleKind, Kind.LINK>, Read, EnabledState, EnabledChecks> &
+type StatesOf<Read, Nature extends Kind> = ChecksOf<Nature, SingleKind, Read, EnabledState, EnabledChecks> &
   ChecksOf<Nature, Kind.TEXTBOX, Read, InvalidState, InvalidChecks> &
   ChecksOf<Nature, Kind.CHECKBOX, Read, CheckedState, CheckedChecks> &
-  ChecksOf<Nature, Kind.RADIOGROUP, Read, ChosenState, ChosenChecks>;
+  ChecksOf<Nature, Kind.RADIOGROUP, Read, ChosenState, ChosenChecks> &
+  ChecksOf<Nature, Kind.DROPDOWN, Read, ChosenState, ChosenChecks> &
+  ChecksOf<Nature, Kind.DROPDOWN, Read, ManyChosenState, ManyChosenChecks>;
 
 type ChecksOf<Nature extends Kind, Having extends Kind, Read, State, Checks> = [Nature] extends [Having] ? (Read extends State ? Checks : unknown) : unknown;
 

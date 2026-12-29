@@ -19,8 +19,8 @@ const stage: BoxStage = {
   outputs: [
     { kind: 'tile', family: 'mail', system: 'mail:outbox', heading: { title: 'outbox', sub: '' }, label: { systemLabel: 'Mail' }, state: 'notProduced', payloads: [] },
     { kind: 'tile', family: 'queue', system: 'jobs', heading: { title: 'jobs', sub: 'retry' }, label: { systemLabel: 'Retry jobs' }, state: 'unasserted', payloads: [{ system: 'jobs', samples: ['{}'] }] },
-    { kind: 'absence', family: 'mail', system: 'mail:audit', label: 'Mail', check: 'broken' },
-    { kind: 'absence', family: 'event', system: 'bus:orders', label: 'Order placed', check: 'verified' },
+    { kind: 'absence', family: 'mail', system: 'mail:audit', heading: { title: 'audit', sub: '' }, label: 'Mail', check: 'broken' },
+    { kind: 'absence', family: 'screen', system: 'dom:/orders/:orderId::cancelDialog', heading: { title: 'cancelDialog', sub: '' }, label: 'Order placed', check: 'verified' },
   ],
   returns: [],
   core: { kind: 'useCase', name: { text: 'Place an order' }, sub: { route: 'POST /v1/orders' }, drafts: 2 },
@@ -98,8 +98,8 @@ describe('the screen of the scene of a Box', () => {
       payloads: [{ system: 'jobs', samples: ['{}'] }],
       payloadBadge: '◉ payload',
     },
-    { kind: 'absence', family: 'mail', system: 'mail:audit', check: 'broken', label: { key: 'family.mail' }, state: { key: 'box.absenceBroken' } },
-    { kind: 'absence', family: 'event', system: 'bus:orders', check: 'verified', label: 'Order placed', state: { key: 'box.absenceVerified' } },
+    { kind: 'absence', family: 'mail', system: 'mail:audit', title: 'audit', sub: null, check: 'broken', label: { key: 'family.mail' }, state: { key: 'box.absenceBroken' } },
+    { kind: 'absence', family: 'screen', system: 'dom:/orders/:orderId::cancelDialog', title: 'cancelDialog', sub: null, check: 'verified', label: 'Order placed', state: { key: 'box.absenceVerified' } },
   ],
   returns: [],
   noInput: null,
@@ -138,6 +138,12 @@ describe('the screen of the scene of a Box', () => {
     const scene = boxSceneScreenOf({ ...stage, unexpected: { expected: ['201'], received: '404' } }, run, 'failed', false, actorKinds, labels);
 
     expect(scene.http).toEqual({ codes: [{ code: '404', tone: 'failed' }], label: { key: 'box.http.unexpected', params: { expected: '201', received: '404' } } });
+  });
+
+  it('shows no code, and says the one expected, when no answer was recorded', () => {
+    const scene = boxSceneScreenOf({ ...stage, unanswered: { expected: ['201'] } }, run, 'failed', false, actorKinds, labels);
+
+    expect(scene.http).toEqual({ codes: [], label: { key: 'box.http.unanswered', params: { count: 1, expected: '201' } } });
   });
 
   it('opens behind the code the response the act got', () => {

@@ -4,6 +4,7 @@ import { browserDriver } from '../drivers/driver-registry';
 import { KeptNow } from '../core/delta';
 import type { KeptByTheBrowser } from './kept-by-the-browser';
 import type { IndexedDbShape } from './browser-client';
+import { BUILT_BY_SEMANTIC_CUCUMBER } from '../core/built-by-library';
 
 /** What `createObjectStore` receives when the library creates the store before the app does. */
 export interface StoreOptions {
@@ -23,13 +24,13 @@ export interface StoreDeclaration<R> {
  * Declares a store of an IndexedDB database, and the type of its records.
  *
  * ```ts
- * stores: { notes: store<Note>('notes', { keyPath: 'id' }) },
+ * stores: { notes: indexedStore<Note>('notes', { keyPath: 'id' }) },
  * ```
  *
  * The options are those the app gives `createObjectStore`. The generic types the records expected; it does not check
  * them.
  */
-export function store<R = unknown>(name: string, options: StoreOptions = {}): StoreDeclaration<R> {
+export function indexedStore<R = unknown>(name: string, options: StoreOptions = {}): StoreDeclaration<R> {
   return { store: name, options };
 }
 
@@ -38,12 +39,19 @@ export function store<R = unknown>(name: string, options: StoreOptions = {}): St
  * with what it held at its mark. The fingerprint serves the watch of the writes no phrase checked.
  */
 export class IndexedDbStore<R> implements Observable<string, KeptNow<readonly R[]> | undefined>, KeptByTheBrowser<readonly R[]> {
+  readonly [BUILT_BY_SEMANTIC_CUCUMBER] = true as const;
+
   readonly name: string;
   readonly form: ObservableForm = 'state';
   readonly keptByTheBrowser = true;
   readonly semanticFamily = 'state' as const;
 
-  constructor(
+  /** @internal */
+  static of<R>(view: string, name: string, database: IndexedDbShape, store: string): IndexedDbStore<R> {
+    return new IndexedDbStore<R>(view, name, database, store);
+  }
+
+  private constructor(
     view: string,
     name: string,
     private readonly database: IndexedDbShape,

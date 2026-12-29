@@ -8,6 +8,7 @@ const manifest = JSON.parse(fs.readFileSync(path.join(packageRoot, 'package.json
   files?: string[];
   bin?: Record<string, string>;
   exports?: Record<string, Record<string, Record<string, string>>>;
+  typesVersions?: Record<string, Record<string, string[]>>;
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
   peerDependencies?: Record<string, string>;
@@ -79,5 +80,14 @@ describe('packaging', () => {
 
   it('exposes the binary under a short name, independent of the package name', () => {
     expect(manifest.bin).toEqual({ 'semantic-cucumber': './bin/semantic-cucumber.js' });
+  });
+
+  // `moduleResolution: node10` reads no `exports`: without typesVersions, the entry resolves for Node and not for it.
+  it('offers the entry of the front to every way of resolving it', () => {
+    expect(manifest.exports?.['./front']).toEqual({
+      import: { types: './dist/front.d.ts', default: './dist/front.js' },
+      require: { types: './dist/front.d.cts', default: './dist/front.cjs' },
+    });
+    expect(manifest.typesVersions).toEqual({ '*': { front: ['./dist/front.d.ts'] } });
   });
 });

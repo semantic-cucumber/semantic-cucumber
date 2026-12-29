@@ -1,6 +1,6 @@
 import { chromium, type Browser, type Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { ReplayInteractive } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { DISABLED_SOURCE } from '../src/disablement';
 import { IS_PASSWORD_SOURCE } from '../src/password-field';
 import { INVENTORY_SOURCE } from '../src/action-inventory';
@@ -45,11 +45,11 @@ async function isPassword(html: string): Promise<boolean> {
   return found;
 }
 
-async function inventoryOf(html: string): Promise<ReplayInteractive[]> {
+async function inventoryOf(html: string): Promise<Adapters.ReplayInteractive[]> {
   const page = await shown(html);
   const found = await page.evaluate(`(${INVENTORY_SOURCE})(document, () => true, () => ({}), null)`);
   await page.close();
-  return found as ReplayInteractive[];
+  return found as Adapters.ReplayInteractive[];
 }
 
 const radiosOf = async (html: string) => (await inventoryOf(html)).filter((element) => element.role === 'radio');

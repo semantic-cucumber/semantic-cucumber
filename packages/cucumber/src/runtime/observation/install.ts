@@ -1,4 +1,5 @@
 import { assertAwaitedWritesStubbed } from '@semantic-cucumber/system/internal';
+import { earlyEmptinessLog } from './closing/early-emptiness-log';
 import { identityOf, type PickledScenario, type ScenarioIdentity } from '../../vocabulary/scenario-identity';
 import { statesHolding } from './holding-states';
 import { isInheritedScenario } from '../steps/legacy';
@@ -12,6 +13,7 @@ import type { RecordedRequest } from '@semantic-cucumber/system';
 import type { UndeclaredWatch } from './undeclared/undeclared-watch';
 import { UNCALLED_GRACE_MS } from './undeclared/uncalled-stubs';
 import type { StepObserving } from './observed-steps';
+import { enterStepPhase } from '../../model/current-step-phase';
 import { stepPlaceOf, type GherkinDocumentLike } from './step-place';
 import { ScenarioObservationState } from './scenario-observation-state';
 import { CLOSING_FINDINGS } from './scenario-closing';
@@ -31,6 +33,8 @@ export interface StepHookParameter {
   readonly pickleStep?: { readonly type?: string; readonly text?: string; readonly astNodeIds?: readonly string[] };
   readonly result?: { readonly status?: string };
 }
+
+type ObservedFrontActs = Pick<FrontActs, 'watch' | 'enterStep' | 'sort' | 'playedInBrowser' | 'attributesEffects' | 'leavesAnOpenedPageLoading'>;
 
 export interface ObservationDependencies {
   readonly effects: EffectRegistry;
@@ -102,11 +106,11 @@ export interface ObservationDependencies {
    * Watched by a cheap fingerprint rather than reading rows, which makes watching a table in every scenario
    * affordable. A write no phrase measures becomes a silent effect, like an unasserted email.
    */
-  readonly declaredStates?: () => readonly AnyObservable[];
+  readonly watchedStates?: () => readonly AnyObservable[];
   /** The browser's storages: watched by their fingerprint only, having no rows the seed window could diff. */
-  readonly declaredPresentStates?: () => readonly AnyObservable[];
+  readonly watchedPresentStates?: () => readonly AnyObservable[];
   /** The gestures of a front scenario's `When`, which say whether an effect nobody checked is a hole; the library's by default. */
-  readonly frontActs?: Pick<FrontActs, 'watch' | 'enterStep' | 'sort' | 'playedInBrowser' | 'attributesEffects'>;
+  readonly frontActs?: ObservedFrontActs;
   /** The tables no view declares, fingerprinted around the `When`: shown, never blamed. */
   readonly undeclaredTables?: UndeclaredWatch<UndeclaredTable>;
   readonly reportUndeclaredTables?: (tables: readonly UndeclaredTable[], scenario: ScenarioIdentity) => void;
@@ -135,7 +139,7 @@ export interface ObservationDependencies {
  * The measuring window is the `When` group: a mark on entry, a delta asked by the following `Then`. `Given` steps stay
  * outside any measure, which is non-negotiable: an email sent by a setup step is the effect of no act.
  *
- * Explicit opt-in, like the diagnostics: installing hooks is not neutral.
+ * Explicit opt-in: installing hooks is not neutral.
  */
 export function installObservation(deps: ObservationDependencies): void {
   const state = new ScenarioObservationState();
@@ -153,14 +157,16 @@ async function beginScenario(deps: ObservationDependencies, state: ScenarioObser
 
   const inherited = deps.isSemanticStep !== undefined && isInheritedScenario(stepTexts(parameter), deps.isSemanticStep);
   state.begin(identityOf(parameter), parameter.pickle?.steps?.length ?? 0, inherited && formerStepFromTheAct(parameter, deps));
+  // A project's Before hook runs after this one: what it performs sets the scenario up.
+  enterStepPhase('given');
   const named = deps.effects.systemsFor(outcomeTexts(parameter), deps.matches, inherited);
-  const declared = deps.declaredStates?.() ?? [];
+  const declared = deps.watchedStates?.() ?? [];
 
   deps.observation.reset();
   // The whole corpus's journals too: otherwise the findings would be blind where they matter, the scenario that
   // produces an effect without ever observing it.
   const watched = [...named, ...statesHolding(named, declared), ...deps.effects.journals().filter((journal) => deps.declares?.(journal) ?? true), ...(deps.declaredJournals?.() ?? [])];
-  const present = deps.declaredPresentStates?.() ?? [];
+  const present = deps.watchedPresentStates?.() ?? [];
   deps.observation.watch(watched);
   deps.observation.openedPage.checkTheScreenOf(named);
   deps.observation.watchForHoles(declared, present);
@@ -170,11 +176,15 @@ async function beginScenario(deps: ObservationDependencies, state: ScenarioObser
 async function beginStep(deps: ObservationDependencies, state: ScenarioObservationState, type: string | undefined): Promise<void> {
   // First: the marks this step takes must not reuse a read taken before the previous step wrote.
   deps.nextReadTurn?.();
+  enterStepPhase(state.phaseOfStep(type));
   if (state.opensStepWindow()) {
     await deps.observeSteps?.beginScenario();
     await deps.staticMappings?.mark();
   }
   const isAction = type === 'Action';
+  const move = state.enterStepOfKind(isAction);
+  // A page the act opened may still be loading: an absence read there passed before the page showed anything.
+  if (move === 'closes' && actsOf(deps).leavesAnOpenedPageLoading()) await deps.settlePage?.();
   actsOf(deps).enterStep(isAction);
   currentScreenReads.enterStep(state.stepRank);
 
@@ -187,7 +197,7 @@ async function beginStep(deps: ObservationDependencies, state: ScenarioObservati
 
   if (isAction && state.actBaselined) await deps.observation.markActStep();
 
-  if (state.stepOpensActionGroup(isAction) && !deps.observation.idle) await deps.observation.enterActionGroup();
+  if (move === 'opens' && !deps.observation.idle) await deps.observation.enterActionGroup();
 }
 
 async function baselineTheAct(deps: ObservationDependencies, state: ScenarioObservationState): Promise<void> {
@@ -228,7 +238,14 @@ async function endStep(deps: ObservationDependencies, state: ScenarioObservation
   // call, or fail the re-read and leave a stub never called unnamed. An unknown step count leaves it to the After.
   if (isLastStep || stopsTheScenario) await deps.observation.rereadUncalled(UNCALLED_GRACE_MS, deps.wait);
   await deps.observation.snapshotReaction();
+  warnOfEarlyEmptiness(state, parameter);
   if (deps.observeSteps !== undefined) await endObservedStep(deps.observeSteps, state, parameter);
+}
+
+function warnOfEarlyEmptiness(state: ScenarioObservationState, parameter: StepHookParameter): void {
+  const place = stepPlaceOf(parameter.gherkinDocument, parameter.pickleStep?.astNodeIds ?? []);
+  const step = { line: place?.line ?? 0, text: parameter.pickleStep?.text ?? '' };
+  earlyEmptinessLog.endStep(state.scenario, step, parameter.result?.status === 'PASSED');
 }
 
 async function readTheLastGroup(deps: ObservationDependencies, state: ScenarioObservationState): Promise<void> {
@@ -280,6 +297,6 @@ function outcomeTexts(parameter: ScenarioHookParameter): string[] {
     .filter((text) => text !== '');
 }
 
-export function actsOf(deps: ObservationDependencies): Pick<FrontActs, 'watch' | 'enterStep' | 'sort' | 'playedInBrowser' | 'attributesEffects'> {
+export function actsOf(deps: ObservationDependencies): ObservedFrontActs {
   return deps.frontActs ?? frontActs;
 }

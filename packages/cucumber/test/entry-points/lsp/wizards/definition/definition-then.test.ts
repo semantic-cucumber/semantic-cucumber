@@ -84,7 +84,7 @@ describe('creating a Then', () => {
     const details = Object.fromEntries(operation?.kind === 'choice' ? operation.sections.flatMap((section) => section.options.map((option) => [option.id, option.detail])) : []);
 
     expect(details['createdIn']).toBe('Checks the rows the use case created in a table, or that none was');
-    expect(details['sent']).toBe('Checks the messages the application sent — a mail, an event on a bus, a push — or that none was');
+    expect(details['sent']).toBe('Checks the messages the application sent — a mail, a message on a bus, a push — or that none was');
     expect(details['holdsIn']).toBe('Reads a system after the use case — a state, not a change');
   });
 
@@ -312,11 +312,11 @@ describe('creating a Then on a message, by what carries it', () => {
     {
       path: 'semantics/carriers.ts',
       text: `
-        import { message, Systems, topic } from '@semantic-cucumber/system';
+        import { pushMessage, Systems, topic } from '@semantic-cucumber/system';
         export const orderEvents = Systems.MessageBus.create({ name: 'bus:orders', topics: { placed: topic('orders.placed'), cancelled: topic('orders.cancelled') } });
-        export const live = Systems.PushChannel.create({ name: 'live', messages: { mute: message('mute'), ring: message('ring') } });
+        export const live = Systems.PushChannel.create({ name: 'live', messages: { mute: pushMessage('mute'), ring: pushMessage('ring') } });
         export const mailbox = Systems.Mailbox.create({ name: 'mail:outbox', operations: { confirmation: {} } });
-        export const payments = Systems.ExternalAPI.create({ name: 'payments', operations: { refund: {} } });
+        export const payments = Systems.ExternalApi.create({ name: 'payments', operations: { refund: {} } });
       `,
     },
   ];
@@ -361,9 +361,9 @@ describe('creating a Then on a message whose carrier declares its parts out of r
   const shared: FixtureFile = {
     path: 'semantics/shared.ts',
     text: `
-      import { message, Systems, topic } from '@semantic-cucumber/system';
+      import { pushMessage, Systems, topic } from '@semantic-cucumber/system';
       const TOPICS = { placed: topic('orders.placed'), cancelled: topic('orders.cancelled') };
-      const MESSAGES = { mute: message('mute') };
+      const MESSAGES = { mute: pushMessage('mute') };
       export const sharedEvents = Systems.MessageBus.create({ name: 'bus:shared', topics: TOPICS });
       export const sharedLive = Systems.PushChannel.create({ name: 'push:shared', messages: MESSAGES });
     `,
@@ -411,7 +411,7 @@ describe('creating a Then on a system the project does not declare yet', () => {
       text: `
         import { Systems, table } from '@semantic-cucumber/system';
         export const shopDb = Systems.SqlDatabase.create({ name: 'db:shop', tables: { orders: table('orders', { key: 'id' }) } });
-        export const payments = Systems.ExternalAPI.create({ name: 'payments', operations: { refund: {} } });
+        export const payments = Systems.ExternalApi.create({ name: 'payments', operations: { refund: {} } });
         export const mailbox = Systems.Mailbox.create({ name: 'mail:outbox' });
       `,
     },
@@ -436,7 +436,7 @@ describe('creating a Then on a system the project does not declare yet', () => {
     const walk = then.walk([...NEW_API, ['more1', 'done'], ['file', 'steps/fact.steps.ts']]);
 
     expect(walk.preview?.code).toContain(').requested(\n  billing.chargeCard,');
-    expect(writtenInto(walk.result?.edit, root, 'semantics/systems/billing.ts')).toContain('export const billing = Systems.ExternalAPI.create({');
+    expect(writtenInto(walk.result?.edit, root, 'semantics/systems/billing.ts')).toContain('export const billing = Systems.ExternalApi.create({');
     expect(writtenInto(walk.result?.edit, root, 'steps/fact.steps.ts')).toContain("import { billing } from '../semantics/systems/billing';");
   });
 
@@ -472,7 +472,7 @@ describe('creating a Then on a system the project does not declare yet', () => {
       const walk = then.walk([...SENT, ['systemKind1', 'PushChannel'], ['systemName1', 'live'], ['message1', 'order-shipped'], ...END]);
 
       expect(walk.preview?.code).toContain(').sent(\n  live.messages.orderShipped,');
-      expect(writtenInto(walk.result?.edit, root, 'semantics/systems/live.ts')).toContain("export const live = Systems.PushChannel.create({\n  name: 'push:live',\n  messages: { orderShipped: message('order-shipped') },\n});");
+      expect(writtenInto(walk.result?.edit, root, 'semantics/systems/live.ts')).toContain("export const live = Systems.PushChannel.create({\n  name: 'push:live',\n  messages: { orderShipped: pushMessage('order-shipped') },\n});");
     });
 
     it('declares a mailbox with the mail sent, a command the application makes to its provider, and checks that mail', () => {
@@ -563,7 +563,7 @@ describe('the Then verbs a project is offered', () => {
     return optionIds(technical ? wizard.walk([['operation', 'technical']]).current : first);
   };
   const database = { path: 'semantics/db.ts', text: `import { Systems } from '@semantic-cucumber/system';\nexport const shopDb = Systems.SqlDatabase.create({ name: 'db:shop' });` };
-  const api = { path: 'semantics/api.ts', text: `import { Systems } from '@semantic-cucumber/system';\nexport const customers = Systems.ExternalAPI.create({ name: 'customers', operations: {} });` };
+  const api = { path: 'semantics/api.ts', text: `import { Systems } from '@semantic-cucumber/system';\nexport const customers = Systems.ExternalApi.create({ name: 'customers', operations: {} });` };
   const mailbox = { path: 'semantics/mail.ts', text: `import { Systems } from '@semantic-cucumber/system';\nexport const mailbox = Systems.Mailbox.create({ name: 'mail:outbox' });` };
   const init = (infra: string) => ({ path: 'semantics/init.ts', text: `import { initSemantics } from '@semantic-cucumber/cucumber';\ninitSemantics({ actors: {}, infra: ${infra} });` });
 
@@ -575,7 +575,7 @@ describe('the Then verbs a project is offered', () => {
   });
 
   it('declares on a front only what a front is wired with: an API it calls, a channel pushed to it', () => {
-    const front = thenOn([api, init('front({ baseUrl }).withApi(customers)')], 'it is done', []).wizard;
+    const front = thenOn([api, init('front({ baseUrl }).withExternalApis(customers)')], 'it is done', []).wizard;
     const declaring = (check: string) => front.walk([['operation', 'technical'], ['check', check], ['occurrence', 'present'], ['system', 'newSystem']]).current;
 
     expect(declaring('sent')).toMatchObject({ id: 'systemName1', example: 'live' });
@@ -591,7 +591,7 @@ describe('the Then verbs a project is offered', () => {
   });
 
   it('offers what the screen showed and a refusal of the screen on a front only', () => {
-    expect(verbs([api, init('front({ baseUrl }).withApi(customers).withPush(live)')])).toEqual(['AccessDenied', 'appears', 'requested', 'sent', 'holdsIn']);
+    expect(verbs([api, init('front({ baseUrl }).withExternalApis(customers).withPush(live)')])).toEqual(['AccessDenied', 'appears', 'requested', 'sent', 'holdsIn']);
     expect(verbs([api, init('back({ url })')])).not.toContain('appears');
     expect(verbs([api, init('back({ url })')])).not.toContain('AccessDenied');
   });
@@ -607,7 +607,20 @@ describe('the Then verbs a project is offered', () => {
 
 describe('an observable that declares its family', () => {
   const liveOrders = { path: 'semantics/live.ts', text: "import { JournalObservable } from '@semantic-cucumber/system';\nclass LiveOrders extends JournalObservable<string> {\n  readonly semanticFamily = 'message' as const;\n}\nexport const liveOrders = new LiveOrders();" };
-  const api = { path: 'semantics/api.ts', text: `import { Systems } from '@semantic-cucumber/system';\nexport const customers = Systems.ExternalAPI.create({ name: 'customers', operations: {} });` };
+  const api = { path: 'semantics/api.ts', text: `import { Systems } from '@semantic-cucumber/system';\nexport const customers = Systems.ExternalApi.create({ name: 'customers', operations: {} });` };
+
+  it('does not offer to .holdsIn an observable that says it holds messages', () => {
+    const system = thenOn([liveOrders], 'it is done', []).wizard.walk([['operation', 'holdsIn'], ['occurrence', 'present']]).current;
+
+    expect(optionIds(system)).not.toContain('liveOrders');
+  });
+
+  it('offers to .holdsIn an observable written by hand that says no family', () => {
+    const stock = { path: 'semantics/stock.ts', text: "import { JournalObservable } from '@semantic-cucumber/system';\nclass Stock extends JournalObservable<string> {}\nexport const stock = new Stock();" };
+    const system = thenOn([stock], 'it is done', []).wizard.walk([['operation', 'holdsIn'], ['occurrence', 'present']]).current;
+
+    expect(optionIds(system)).toContain('stock');
+  });
 
   it('does not make the project one that reads the screen', () => {
     expect(optionIds(thenOn([liveOrders], 'it is done', []).wizard.walk([]).current)).not.toContain('appears');

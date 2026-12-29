@@ -15,7 +15,7 @@ Given.Fact('{customer} has a third address {addressId:string} in {city:string}')
   customersDb.tables.addresses.insert({}),
 );
 
-Given.Fact('the mailer accepts the mail').applyIn(mailer.send, (send) => send.succeeds({}));
+Given.Fact('the mailer accepts the mail').applyIn(mailer.send, (send) => send.succeedsWith(200, {}));
 
 Then.Result('the {actor} sees the addresses').of([], (result) => {});
 `;
@@ -99,14 +99,14 @@ describe('writing a row a definition left empty', () => {
 
 describe('writing an answer a definition left empty', () => {
   it('asks what the API answers', async () => {
-    const state = await start(8, 88);
+    const state = await start(8, 97);
 
     expect(state.step).toMatchObject({ kind: 'text', id: 'content', label: 'Answer', question: 'What does mailer.send answer?', hint: 'The body it answers, as the code writes it: an object, a list.' });
     expect(state.step?.kind === 'text' && state.step.chips).toEqual([]);
   });
 
   it('recalls the answer', async () => {
-    const state = await answer(await start(8, 88), '{ accepted: true }');
+    const state = await answer(await start(8, 97), '{ accepted: true }');
 
     expect(state.recap.lines).toEqual([{ text: 'Answering { accepted: true }', index: 0 }]);
     expect(state.summary).toEqual([`What mailer.send answers is written in ${LEFT_STEPS}.`]);

@@ -1,7 +1,7 @@
 import * as http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { ReplayAssets } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { PlaywrightBrowserClient } from '../src/playwright-browser-client';
 
 const PHOTO = Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108020000009077533de00000000c4944415408d763f8cfc000000301010018dd8db40000000049454e44ae426082', 'hex');
@@ -20,7 +20,7 @@ const PAGE = `<!doctype html><html><body>
 </body></html>`;
 
 let server: http.Server;
-let assets: ReplayAssets;
+let assets: Adapters.ReplayAssets;
 let blobAddresses: string[];
 
 beforeAll(async () => {

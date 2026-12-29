@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { Drivers } from '../../src/drivers/drivers';
-import { forgetDrivers, useDrivers } from '../../src/drivers/driver-registry';
+import { browserDriver, forgetDrivers, useDrivers } from '../../src/drivers/driver-registry';
 import { forgetDeclaredViews, declaredViews } from '../../src/core/declared-views';
-import { Systems, key } from '../../src/index';
+import { Systems, storageKey } from '../../src/index';
 import { KeptNow } from '../../src/core/delta';
+import { withoutSecrets } from '../../src/core/sensitive-values';
 import type { BrowserClient } from '../../src/browser/browser-client';
 
 interface CartLine {
@@ -27,7 +28,7 @@ function browserKeepingAll(initial: Partial<KeptByTheBrowser> = {}, options: { s
     options.seeds === false
       ? {}
       : {
-          async seedStorage(entries: Record<string, string>) {
+          async seedLocalStorage(entries: Record<string, string>) {
             Object.assign(kept.local, entries);
           },
           async seedSessionStorage(entries: Record<string, string>) {
@@ -43,7 +44,7 @@ function browserKeepingAll(initial: Partial<KeptByTheBrowser> = {}, options: { s
     async currentUrl() {
       return '/';
     },
-    async readStorage() {
+    async readLocalStorage() {
       return { ...kept.local };
     },
     async readSessionStorage() {
@@ -71,8 +72,8 @@ function browserKeepingAll(initial: Partial<KeptByTheBrowser> = {}, options: { s
 const shopStorage = () =>
   Systems.BrowserStorage.create({
     name: 'storage:shop',
-    area: 'local',
-    keys: { cart: key<CartLine[]>('cart'), theme: key<string>('pref.theme', { format: 'text' }) },
+    area: 'localStorage',
+    keys: { cart: storageKey<CartLine[]>('cart'), theme: storageKey<string>('pref.theme', { format: 'text' }) },
   });
 
 afterEach(() => {
@@ -95,7 +96,7 @@ describe('a browser storage declared as a system', () => {
   });
 
   it('leaves the watch of unchecked writes when it says so, like a database view', () => {
-    const preferences = Systems.BrowserStorage.create({ name: 'storage:prefs', area: 'local', keys: {}, watchUnassertedWrites: false });
+    const preferences = Systems.BrowserStorage.create({ name: 'storage:prefs', area: 'localStorage', keys: {}, watchUnassertedWrites: false });
 
     expect(declaredViews().find(({ view }) => view === preferences)?.watchUnassertedWrites).toBe(false);
   });
@@ -136,6 +137,12 @@ describe('a browser storage declared as a system', () => {
     browserKeeping({ cart: 'oak-chair x2' });
 
     await expect(shopStorage().keys.cart.read()).rejects.toThrow(/storage:shop.*"cart".*oak-chair x2/su);
+  });
+
+  it('never quotes an unreadable value that opens like JSON, which may hold a secret', async () => {
+    browserKeeping({ cart: '{"password":hunter2}' });
+
+    await expect(shopStorage().keys.cart.read()).rejects.toThrow(expect.objectContaining({ message: expect.not.stringContaining('hunter2') }));
   });
 
   it('says nothing changed since its mark while the browser keeps the same value under its key', async () => {
@@ -217,7 +224,7 @@ describe('a browser storage declared as a system', () => {
   it('says which method the browser client lacks when it cannot write the storage', async () => {
     browserKeeping({}, { seeds: false });
 
-    await expect(shopStorage().keys.cart.write([])).rejects.toThrow(/seedStorage\(\)/u);
+    await expect(shopStorage().keys.cart.write([])).rejects.toThrow(/seedLocalStorage\(\)/u);
   });
 
   it('is not declared without a name or keys', () => {
@@ -226,8 +233,8 @@ describe('a browser storage declared as a system', () => {
 });
 
 describe('the other areas a browser storage declares', () => {
-  const tabStorage = () => Systems.BrowserStorage.create({ name: 'storage:tab', area: 'session', keys: { draft: key<string>('bench.draft', { format: 'text' }) } });
-  const cookieJar = () => Systems.BrowserStorage.create({ name: 'storage:cookies', area: 'cookies', keys: { theme: key<string>('bench.theme', { format: 'text' }) } });
+  const tabStorage = () => Systems.BrowserStorage.create({ name: 'storage:tab', area: 'sessionStorage', keys: { draft: storageKey<string>('bench.draft', { format: 'text' }) } });
+  const cookieJar = () => Systems.BrowserStorage.create({ name: 'storage:cookies', area: 'cookies', keys: { theme: storageKey<string>('bench.theme', { format: 'text' }) } });
 
   it('writes and reads sessionStorage, leaving localStorage alone', async () => {
     const kept = browserKeepingAll();
@@ -253,5 +260,23 @@ describe('the other areas a browser storage declares', () => {
 
     await expect(tabStorage().keys.draft.write('x')).rejects.toThrow(/seedSessionStorage\(\)/u);
     await expect(cookieJar().keys.theme.write('x')).rejects.toThrow(/seedCookie\(\)/u);
+  });
+});
+
+describe('a value the browser keeps under a secret name', () => {
+  it('leaves shown a text that reads like it, where no name makes that text a secret', async () => {
+    browserKeepingAll({ cookies: { consentCookie: 'accepted' } });
+
+    await browserDriver().cookies().since(null);
+
+    expect(withoutSecrets({ status: 'accepted' })).toEqual({ status: 'accepted' });
+  });
+});
+
+describe('a storage declared in an area that does not exist', () => {
+  it('is refused with the areas there are', () => {
+    expect(() => Systems.BrowserStorage.create({ name: 'storage:old', area: 'local' as never, keys: {} })).toThrow(
+      'The storage "storage:old" declares the area "local", which does not exist. Write localStorage, sessionStorage or cookies.',
+    );
   });
 });

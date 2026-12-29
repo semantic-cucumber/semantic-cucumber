@@ -6,7 +6,7 @@ const CARRIER_WEBHOOK_TOKEN = process.env['CARRIER_WEBHOOK_TOKEN'] ?? 'demo-carr
 
 /** The carrier, calling back when a parcel is delivered. */
 export class Carrier extends Actors.Webhook {
-  credentials(): Credentials {
+  protected credentials(): Credentials {
     return { headers: { Authorization: `Bearer ${CARRIER_WEBHOOK_TOKEN}` } };
   }
 }

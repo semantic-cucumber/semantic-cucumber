@@ -1,4 +1,4 @@
-import { createActor, Given, When } from '@semantic-cucumber/cucumber';
+import { Actors, Given, When } from '@semantic-cucumber/cucumber';
 
 import {
   announce,
@@ -19,7 +19,7 @@ import {
 import { benchDocs } from '../semantics/systems/bench-docs';
 import { benchDb } from '../semantics/systems/bench.db';
 
-Given.Actor('{actorName} is an {actorType}', ({ actorName: name, actorType: type }) => createActor(name, type));
+Given.Actor('{actorName} is an {actorType}', ({ actorName: name, actorType: type }) => Actors.create(name, type));
 
 Given.Fact('the item {id:string} named {name:string} exists').applyIn(benchDb, (db, { id, name }) => db.tables.items.insert({ id, name }));
 

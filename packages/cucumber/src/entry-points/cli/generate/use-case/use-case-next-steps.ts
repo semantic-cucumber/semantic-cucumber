@@ -56,7 +56,7 @@ function missingFactory(file: string, translate: Translate<MessageKey>): string[
     translate('generate.useCase.next.noFactory'),
     `  ${translate('generate.useCase.next.factoryExplained')}`,
     `  ${translate('generate.useCase.next.factoryIn', { file })}`,
-    '    .withBus({ url, messageFactories: { json: (eventName, payload) => ({ type: eventName, payload }) } })',
+    '    .withBus({ url, messageFactories: { json: (messageName, payload) => ({ type: messageName, payload }) } })',
     `  ${translate('generate.useCase.next.factoryArguments')}`,
   ];
 }
@@ -87,7 +87,7 @@ function namedInThePhrase(parameters: readonly string[]): string[] {
 }
 
 function deliveringPhrase(answers: UseCaseAnswers, event: string): [string, string] {
-  return [`When.EventReceived('${sentenceOf(answers.description)}:',`, `(incoming: IncomingEvent, { docString: payload }) => incoming.deliver(${event}, payload));`];
+  return [`When.MessageReceived('${sentenceOf(answers.description)}:',`, `(incoming: MessageDelivery, { docString: payload }) => incoming.deliver(${event}, payload));`];
 }
 
 /** The description in the middle of a phrase, in a string literal. */

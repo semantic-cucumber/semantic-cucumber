@@ -14,8 +14,7 @@ import { readable, readExchange } from '../runs/run-payloads';
 import { featureTextOf, runAtLine } from '../runs/run-at-line';
 import { actorIntention, durationOf, revealLink, splitTarget, translateOr } from './view-texts';
 import { describeChange } from './change-said';
-import { scenarioResponseOf } from '../../../model/judgements/project/scenario-response';
-import type { AnsweredAct } from '../../../model/facts/run/observed-run';
+import { scenarioResponseOf, type JudgedRun } from '../../../model/judgements/project/scenario-response';
 import type { DeclaredUse, FoundRun, MeasuredSystem, RunExecution, RunModels, RunScenario } from '../runs/run-models';
 import { systemOwner } from '../workspace/system-owner';
 import { owns } from '../../../vocabulary/system-ownership';
@@ -55,7 +54,7 @@ function drawBox(project: EditorProject, file: string, line: number, found: Foun
     run: {
       ...(execution.status === undefined ? {} : { status: statusBadge(execution.status, translate) }),
       ...(execution.durationMs === undefined ? {} : { duration: durationOf(execution.durationMs) }),
-      date: translate('editor.box.lastRun', { date: localDateTime(new Date(found.modified).toISOString()) }),
+      date: translate('editor.box.lastRun', { date: localDateTime(new Date(found.ranAt).toISOString()) }),
     },
     triggers: startingEvent !== undefined ? [eventTrigger(startingEvent, execution, translate)] : actorTriggers(project, scenario, translate),
     inputs: boxInputs(project, scenario, execution, translate),
@@ -65,7 +64,7 @@ function drawBox(project: EditorProject, file: string, line: number, found: Foun
       alsoPerforms: others.map((description) => useCaseText(project, description)),
     },
     outputs: boxOutputs(project, scenario, execution, translate),
-    ...answeredOutcome(scenario.outcomes ?? [], execution.answeredActs, translate),
+    ...answeredOutcome(scenario.outcomes ?? [], execution, translate),
     labels: { ...boxLabels(translate), useCase: coreLabel(scenario, translate) },
     sections: {
       requests: { heading: translate('editor.box.requests'), requests: (execution.requests ?? []).map(boxRequest) },
@@ -76,11 +75,13 @@ function drawBox(project: EditorProject, file: string, line: number, found: Foun
 }
 
 /** The status the act got, judged as the report judges it: a failed scenario shows what came back, not what it wanted. */
-export function answeredOutcome(expected: readonly string[], answered: readonly AnsweredAct[] | undefined, translate: Translator): Pick<Exclude<BoxView, { unavailable: string }>, 'outcomes' | 'expectedOutcome'> {
-  const response = scenarioResponseOf(expected, answered);
+export function answeredOutcome(expected: readonly string[], run: JudgedRun, translate: Translator): Pick<Exclude<BoxView, { unavailable: string }>, 'outcomes' | 'expectedOutcome'> {
+  const response = scenarioResponseOf(expected, run);
   if (response === undefined) return { outcomes: expected };
+  const codes = { count: expected.length, codes: expected.join(', ') };
+  if (response.received === undefined) return { outcomes: [], expectedOutcome: translate('editor.box.unanswered', codes) };
   if (!response.unexpected) return { outcomes: [response.received] };
-  return { outcomes: [response.received], expectedOutcome: translate('editor.box.expectedStatus', { count: expected.length, codes: expected.join(', ') }) };
+  return { outcomes: [response.received], expectedOutcome: translate('editor.box.expectedStatus', codes) };
 }
 
 export function coreLabel(scenario: { readonly actions?: readonly unknown[]; readonly events?: readonly unknown[] }, translate: Translator): string {

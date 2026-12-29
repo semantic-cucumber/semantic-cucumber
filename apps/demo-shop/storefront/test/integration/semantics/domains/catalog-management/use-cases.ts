@@ -1,4 +1,4 @@
-import { type Actor, UI, UseCases } from '@semantic-cucumber/cucumber';
+import { type UIActor, UI, UseCases } from '@semantic-cucumber/cucumber';
 
 import { CatalogManagementPage } from '../../pages/catalog-management.page';
 
@@ -10,7 +10,7 @@ export interface NewProduct {
 
 const onSale = (name: string) => UI.by.role('checkbox', { name: `On sale: ${name}` });
 
-async function recordDraft(merchandiser: Actor, { sku, name, price }: NewProduct): Promise<void> {
+async function recordDraft(merchandiser: UIActor, { sku, name, price }: NewProduct): Promise<void> {
   await merchandiser.fill(CatalogManagementPage.sku, sku);
   await merchandiser.fill(CatalogManagementPage.name, name);
   await merchandiser.fill(CatalogManagementPage.price, price);

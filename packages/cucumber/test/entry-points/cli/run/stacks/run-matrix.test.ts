@@ -2,11 +2,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { writeMergedRun } from '../../../../../src/entry-points/cli/run/stacks/matrix-output';
 import { forwardedOptionsOf, mergeStackRuns, stackRunArguments, StackPlayer, StackRun } from '../../../../../src/entry-points/cli/run/stacks/run-matrix';
 import { readCheckedCommandLine } from '../../../../../src/entry-points/cli/command-line/command-line';
 import { RUN_SPECIFICATION, RunOptions } from '../../../../../src/entry-points/cli/run/run-options';
+import type { ExitCode } from '../../../../../src/entry-points/cli/exit-code';
 import type { ResolvedStack } from '../../../../../src/configuration/project/run-stacks';
-import { writeRunFile } from '../../../../../src/model/facts/run/run-file';
+import { readRunHeldSystems, writeRunFile } from '../../../../../src/model/facts/run/run-file';
 import { ReportsLayout } from '../../../../../src/configuration/project/reports-layout';
 
 const stack = (...names: string[]): ResolvedStack => ({ names, label: names.join(' + '), vars: {} });
@@ -14,8 +16,8 @@ const stack = (...names: string[]): ResolvedStack => ({ names, label: names.join
 describe('playing every stack of the matrix', () => {
   const launched: string[][] = [];
   const launching =
-    (codeOf: (args: readonly string[]) => number = () => 0) =>
-    async (args: readonly string[]): Promise<number> => {
+    (codeOf: (args: readonly string[]) => ExitCode = () => 0) =>
+    async (args: readonly string[]): Promise<ExitCode> => {
       launched.push([...args]);
       return codeOf(args);
     };
@@ -51,6 +53,16 @@ describe('playing every stack of the matrix', () => {
     expect(overlapped).toBe(false);
   });
 
+  it('plays no other stack once one was interrupted', async () => {
+    const played: string[] = [];
+    const player = new StackPlayer(ReportsLayout.of('/reports'), { allScenarios: false }, (next) => played.push(next.label), async () => 130);
+
+    const runs = await player.playAll([stack('mysql'), stack('postgres')]);
+
+    expect(played).toEqual(['mysql']);
+    expect(runs.map((run) => run.code)).toEqual([130]);
+  });
+
   it('announces each stack with the log its run writes, before playing it', async () => {
     const said: string[] = [];
     const player = new StackPlayer(ReportsLayout.of('/reports'), { allScenarios: false }, (played, log) => said.push(`${played.label} ${log} after ${launched.length}`), launching());
@@ -80,6 +92,7 @@ describe('a stack whose run cannot even start', () => {
 
     expect(tried).toEqual(['mysql', 'postgres']);
     expect(first?.succeeded).toBe(false);
+    expect(first?.code).toBe(70);
     expect(first?.log()).toBe('No semantic-cucumber command to start the stack with.');
     expect(second?.succeeded).toBe(true);
   });
@@ -201,6 +214,32 @@ describe('merging the runs of every stack', () => {
   it('keeps every run, each with the stack it played on', () => {
     const { runs } = mergeStackRuns([ranOn('kafka', 'passed'), ranOn('rabbit', 'failed')]);
     expect(runs.map((run) => `${run.stack}:${run.status}`)).toEqual(['kafka:passed', 'rabbit:failed']);
+  });
+
+  it('starts with the first of its stacks, and keeps what played them', () => {
+    const startedAt = (name: string, at: string) => {
+      const reports = path.join(directory, name);
+      fs.mkdirSync(reports, { recursive: true });
+      writeRunFile(path.join(reports, 'semantic-exec.json'), [], { provenance: { libraryVersion: '1.0.0', startedAt: at } });
+      return StackRun.read(stack(name), ReportsLayout.of(reports), 0);
+    };
+
+    expect(mergeStackRuns([startedAt('kafka', '2026-11-05T10:01:00.000Z'), startedAt('rabbit', '2026-11-05T10:00:00.000Z')]).provenance).toEqual({ libraryVersion: '1.0.0', startedAt: '2026-11-05T10:00:00.000Z' });
+  });
+
+  it('unites what the stacks held, in the merged run file too', () => {
+    const holding = (name: string, system: string) => {
+      const reports = ReportsLayout.of(path.join(directory, name));
+      fs.mkdirSync(path.dirname(reports.runFile), { recursive: true });
+      writeRunFile(reports.runFile, [], { heldSystems: { views: [{ system, family: 'database' }], phrases: [] } });
+      return StackRun.read(stack(name), reports, 0);
+    };
+    const merged = ReportsLayout.of(path.join(directory, 'merged'));
+    fs.mkdirSync(path.dirname(merged.runFile), { recursive: true });
+
+    writeMergedRun([holding('kafka', 'db:orders'), holding('rabbit', 'db:invoices')], merged);
+
+    expect(readRunHeldSystems(merged.runFile)?.views.map((view) => view.system)).toEqual(['db:orders', 'db:invoices']);
   });
 
   it('skips a stack whose run left no trace — its environment never came up', () => {

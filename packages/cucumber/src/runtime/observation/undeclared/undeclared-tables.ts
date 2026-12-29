@@ -1,6 +1,6 @@
-import { type Instances, type SqlDriver, type TableFingerprints } from '@semantic-cucumber/system';
-import { fingerprintTables, movedTables } from '@semantic-cucumber/system/internal';
-import type { AnyObservable } from '../observation';
+import { type SqlDriver } from '@semantic-cucumber/system';
+import { type Instances, type TableFingerprints, fingerprintTables, movedTables } from '@semantic-cucumber/system/internal';
+import type { SystemRegistry } from '../../systems/systems';
 import type { UndeclaredWatch } from './undeclared-watch';
 import { bareNameOf, ignoredTables } from '../touches/table-names';
 import type { WatchCost } from '../watch-cost';
@@ -21,7 +21,7 @@ export class UndeclaredTables implements UndeclaredWatch<UndeclaredTable> {
   constructor(
     private readonly settings: WatchUndeclaredSettings,
     private readonly drivers: () => Instances<SqlDriver>,
-    private readonly declaredStates: () => readonly AnyObservable[],
+    private readonly systems: Pick<SystemRegistry, 'declaredStates'>,
     private readonly cost?: WatchCost,
   ) {}
 
@@ -76,7 +76,7 @@ export class UndeclaredTables implements UndeclaredWatch<UndeclaredTable> {
 
   private declaredTablesIn(instance: string): ReadonlySet<string> {
     return new Set(
-      this.declaredStates()
+      this.systems.declaredStates()
         .map((state) => state.storedTable)
         .filter((stored) => stored?.instance === instance)
         .map((stored) => bareNameOf(stored!.table)),

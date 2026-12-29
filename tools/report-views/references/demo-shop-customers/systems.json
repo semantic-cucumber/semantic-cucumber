@@ -43,6 +43,16 @@
         },
         "value": 10,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "db:customers",
@@ -96,6 +106,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "bus:customers",
@@ -177,6 +197,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -232,7 +262,7 @@
          }
         }
        ],
-       "name": "Event"
+       "name": "Message bus"
       }
      ],
      "title": {
@@ -282,6 +312,16 @@
      },
      "value": 10,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],

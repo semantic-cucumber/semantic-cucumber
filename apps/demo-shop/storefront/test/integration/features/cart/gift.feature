@@ -39,4 +39,5 @@ Feature: Gift wrapping
     And orders accepts the order as "o-1001"
     When the customer places the order
     Then orders received an order for 2 "desk-lamp"
+    And orders received an order for 1 "floor-lamp"
     And orders received no gift wrapping

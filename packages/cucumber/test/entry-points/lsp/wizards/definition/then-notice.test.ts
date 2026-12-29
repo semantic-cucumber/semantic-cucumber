@@ -55,7 +55,7 @@ const FRONT: FixtureFile[] = [
     path: 'semantics/systems/customers.ts',
     text: `
       import { Systems } from '@semantic-cucumber/system';
-      export const customers = Systems.ExternalAPI.create({ backend: 'customers', name: 'profiles', operations: { addAddress } });
+      export const customers = Systems.ExternalApi.create({ backend: 'customers', name: 'profiles', operations: { addAddress } });
     `,
   },
   {
@@ -64,20 +64,20 @@ const FRONT: FixtureFile[] = [
       import { Systems, table } from '@semantic-cucumber/system';
       class BaseOrderDb extends Systems.SqlDatabase.with({ name: 'db:order', tables: { order: table('order', { key: 'id' }) } }) {}
       export class OrderDb extends BaseOrderDb {}
-      export const orderDb = new OrderDb();
+      export const orderDb = OrderDb.create();
     `,
   },
   {
     path: 'semantics/init.ts',
     text: `
       import { initSemantics } from '@semantic-cucumber/cucumber';
-      import { front } from '@semantic-cucumber/playwright';
+      import { front } from '@semantic-cucumber/system';
       import { Customer } from './actors';
       import { Layout } from './pages/layout.page';
       import { OrderPage } from './pages/order.page';
       import { PaymentPage } from './pages/payment.page';
       import { customers } from './systems/customers';
-      initSemantics({ actors: { customer: Customer }, pages: [Layout, OrderPage, PaymentPage], infra: front({ baseUrl }).withApi(customers) });
+      initSemantics({ actors: { customer: Customer }, pages: [Layout, OrderPage, PaymentPage], infra: front({ baseUrl }).withExternalApis(customers) });
     `,
   },
   {
@@ -169,7 +169,7 @@ describe('a Then on a front, chosen by what the user notices', () => {
   it('writes the check the answer stands for', () => {
     expect(written([['operation', 'appears'], ['occurrence', 'present'], ['message', 'Layout.toasts'], ['content', 'says'], ['appear', 'immediately']])).toContain(').appears(\n  Layout.toasts,');
     expect(written([['operation', 'appears'], ['occurrence', 'absent'], ['budget', 'immediately'], ['message', 'Layout.toasts'], ['content', 'any']])).toContain(').not.appears(\n  Layout.toasts,\n  immediately(),\n)');
-    expect(written([['operation', 'pageShows'], ['occurrence', 'absent'], ['budget', 'immediately'], ['page', 'OrderPage'], ['element', 'lines']])).toContain(').not.shown(\n  OrderPage.lines,\n);');
+    expect(written([['operation', 'pageShows'], ['occurrence', 'absent'], ['budget', 'immediately'], ['page', 'OrderPage'], ['element', 'lines']])).toContain(').not.shown(\n  OrderPage.lines,\n  immediately(),\n);');
   });
 
   it('reads the browser at once for the browser, and offers it no longer among the pages', () => {
@@ -177,7 +177,7 @@ describe('a Then on a front, chosen by what the user notices', () => {
     const page = thenOn('it is checked').walk([['operation', 'pageShows'], ['occurrence', 'present']]).current;
 
     expect(browser).toMatchObject({ id: 'element' });
-    expect(browser?.kind === 'choice' && browser.sections[0]?.options.map((option) => option.id)).toEqual(['route', 'storage', 'cookies']);
+    expect(browser?.kind === 'choice' && browser.sections[0]?.options.map((option) => option.id)).toEqual(['route', 'localStorage', 'sessionStorage', 'cookies']);
     expect(sections(page).flatMap(([, ids]) => ids)).not.toContain('Browser');
   });
 
@@ -279,7 +279,7 @@ describe('how long an absence is watched, asked as a behaviour', () => {
     const watched = thenOn('it is checked').walk([['operation', 'pageShows'], ['occurrence', 'absent'], ['budget', 'throughout'], ['duration', '3s'], ['page', 'OrderPage'], ['element', 'lines'], ['more1', 'done'], ['file', 'steps/order.steps.ts']]);
 
     expect(budgetOf([['operation', 'pageShows'], ['occurrence', 'absent'], ['page', 'OrderPage'], ['element', 'lines']])).toMatchObject({ id: 'budget' });
-    expect(once).toContain(').not.shown(\n  OrderPage.lines,\n);');
+    expect(once).toContain(').not.shown(\n  OrderPage.lines,\n  immediately(),\n);');
     expect(watched.preview?.code).toContain(").not.shown(\n  OrderPage.lines,\n  throughout('3s'),\n);");
   });
 });

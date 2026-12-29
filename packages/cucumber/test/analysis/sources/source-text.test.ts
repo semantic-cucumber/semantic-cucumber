@@ -110,12 +110,12 @@ describe('the end of a call chain', () => {
   const chainOf = (source: string, opening = source.indexOf('(')) => source.slice(opening, endOfCallChain(source, opening));
 
   it('ends at the parenthesis that closes the call, not at what follows it', () => {
-    expect(chainOf(`Then.Result('done', () => ok());\n\nfunction serve(api) { api.read.succeeds({}); }`)).toBe(`('done', () => ok())`);
+    expect(chainOf(`Then.Result('done', () => ok());\n\nfunction serve(api) { api.read.succeedsWith(200, {}); }`)).toBe(`('done', () => ok())`);
   });
 
   it('takes in each call chained to it, on its line or the next ones', () => {
-    expect(chainOf(`Given.Fact('a {x}').applyIn(catalog, (c) => c.read.succeeds({}))\n  .applyIn(orders, (o) => o.list.succeeds([]));\nconst after = 1;`)).toBe(
-      `('a {x}').applyIn(catalog, (c) => c.read.succeeds({}))\n  .applyIn(orders, (o) => o.list.succeeds([]))`,
+    expect(chainOf(`Given.Fact('a {x}').applyIn(catalog, (c) => c.read.succeedsWith(200, {}))\n  .applyIn(orders, (o) => o.list.succeedsWith(200, []));\nconst after = 1;`)).toBe(
+      `('a {x}').applyIn(catalog, (c) => c.read.succeedsWith(200, {}))\n  .applyIn(orders, (o) => o.list.succeedsWith(200, []))`,
     );
   });
 
@@ -139,14 +139,14 @@ describe('the end of a call chain', () => {
   });
 
   it('takes in a chained call given its type arguments', () => {
-    expect(chainOf(`Given.Fact('a').applyIn<Catalog>(catalog, (c) => c.read.succeeds({})); after();`)).toBe(`('a').applyIn<Catalog>(catalog, (c) => c.read.succeeds({}))`);
+    expect(chainOf(`Given.Fact('a').applyIn<Catalog>(catalog, (c) => c.read.succeedsWith(200, {})); after();`)).toBe(`('a').applyIn<Catalog>(catalog, (c) => c.read.succeedsWith(200, {}))`);
   });
 
   // A slash after the parenthesis that closes a condition is read as a division: a regular expression holding a
   // closing parenthesis there ends the step inside its body. Seen in no project, kept as a known limit.
   it.fails('reads a regular expression written right after the condition of an if', () => {
-    expect(chainOf(`Then('x', () => {\n  if (ok) /\\)/.test(s);\n  api.read.succeeds({});\n}).via('m', go); after();`)).toBe(
-      `('x', () => {\n  if (ok) /\\)/.test(s);\n  api.read.succeeds({});\n}).via('m', go)`,
+    expect(chainOf(`Then('x', () => {\n  if (ok) /\\)/.test(s);\n  api.read.succeedsWith(200, {});\n}).via('m', go); after();`)).toBe(
+      `('x', () => {\n  if (ok) /\\)/.test(s);\n  api.read.succeedsWith(200, {});\n}).via('m', go)`,
     );
   });
 

@@ -9,7 +9,9 @@ export const reportBack = {
   "explore.view.scenario": "Scenario",
   "explore.view.systems": "Systems",
   "explore.view.apis": "APIs",
-  "explore.view.events": "Events",
+  // night-review:start message-rename
+  "explore.view.events": "Messages",
+  // night-review:end
   "explore.view.incomplete": "Incomplete",
   "explore.view.failures": "Failures",
   "explore.facet.actor": "… involves the actor",
@@ -18,7 +20,9 @@ export const reportBack = {
   "explore.facet.all": "All",
   "explore.facet.allFeminine": "All",
   "explore.facet.sendsMail": "sends a mail",
-  "explore.facet.emitsEvent": "emits an event",
+  // night-review:start message-rename
+  "explore.facet.emitsEvent": "emits a message",
+  // night-review:end
   "explore.facet.freeText": "… free text",
   "explore.facet.actionName": "use case name…",
   "explore.systems.title": "Systems",
@@ -36,6 +40,7 @@ export const reportBack = {
   "systems.stat.scenarios": { one: "scenario", other: "scenarios" },
   "systems.stat.prepared": { one: "prepared", other: "prepared" },
   "systems.stat.verified": { one: "verified", other: "verified" },
+  "systems.stat.down": { one: "down", other: "down" },
   "systems.failure.simulated": "failure simulated",
   "systems.failure.never": "failure never simulated",
   "systems.failure.neverMet": "failure posed, never met",
@@ -56,7 +61,9 @@ export const reportBack = {
   "systems.verifiedBy": { one: "verified by {count} scenario", other: "verified by {count} scenarios" },
   "systems.usedBy": { one: "{count} scenario", other: "{count} scenarios" },
   "systems.seeApis": "See in APIs",
-  "systems.seeEvents": "See in Events",
+  // night-review:start message-rename
+  "systems.seeEvents": "See in Messages",
+  // night-review:end
   "explore.scenario.domain": "Domain",
   "explore.scenario.action": "Use case",
   "explore.scenario.view": "View of the scenario",
@@ -76,14 +83,18 @@ export const reportBack = {
   "scenario.head.flow": "inputs read → effects written",
   "scenario.head.flowPotential": "inputs read → potential outputs",
   "scenario.head.flowWithPotential": "inputs read → effects written + potential outputs",
-  "scenario.head.potential": { one: "{count} write observed, which another handler of the event may have made", other: "{count} writes observed, which other handlers of the event may have made" },
+  // night-review:start message-rename
+  "scenario.head.potential": { one: "{count} write observed, which another handler of the message may have made", other: "{count} writes observed, which other handlers of the message may have made" },
+  // night-review:end
   "explore.semanticProblem": "Semantic problem",
   "explore.apis.queries": "Inputs (read)",
   "explore.apis.title": "APIs",
   "explore.apis.sub": "The external API endpoints the scenarios stub: what the service reads from them and what it writes to them, with each response a scenario gives.",
   "explore.apis.commands": "Outputs (written)",
-  "explore.events.title": "Events received (Event / Reaction)",
-  "explore.events.sub": "The facts the service consumes, by producer — for each event, the scenarios that receive it, and how many prove it is handled and that it holds when a dependency is down. An event no scenario receives is declared but never exercised.",
+  // night-review:start message-rename
+  "explore.events.title": "Messages received (Message / Reaction)",
+  "explore.events.sub": "The facts the service consumes, by producer — for each message, the scenarios that receive it, and how many prove it is handled and that it holds when a dependency is down. A message no scenario receives is declared but never exercised.",
+  // night-review:end
   "rights.view.actor": "By actor",
   "rights.view.table": "Table",
   "rights.title": "Rights",
@@ -107,10 +118,10 @@ export const reportBack = {
   "rights.legend.unmeasured": "effect not measured: nothing tells whether the request touched or exposed the resource beyond the actor's scope (possible leak) or not (neutralised)",
   "rights.legend.unmeasured.write": "Can happen on a write request if no change was observed, but no effect phrase checks that the resource stayed intact. If a phrase checked it, the cell would turn “neutralised”.",
   "rights.legend.unmeasured.read": "Can happen on a read request if the library could not access the response body, and so could not check that it exposes no data beyond the actor's scope.",
-  "holes.title": "Effects no scenario checks",
+  "holes.title": "Effects observed but not checked",
   "holes.eyebrow": "Summary · holes",
   "holes.backHome": "Back to the summary",
-  "holes.sub": "An effect a use case produces that none of its scenarios checks with an effect phrase (for example .createdIn or .updatedIn).<br> Only the scenarios semantic-cucumber can analyse are taken into account. An effect checked by a scenario left out therefore shows here as a hole.<br> A scenario is left out in two cases:<br> – one of its Whens or Thens is a plain Cucumber step, and semantic-cucumber cannot tell what that step checks.<br> – only its Givens are plain Cucumber steps, but a When or a Then carries a .forLegacyScenarios, and the library then runs that callback, which is not semantic.<br> In both cases, migrate the plain Cucumber steps of the scenario for it to be taken into account.<br> Sorted by number of effects.",
+  "holes.sub": "An effect observed during a use case that none of its scenarios checks in full with effect phrases (for example .createdIn or .updatedIn).<br> It may be checked by no phrase at all, or only for some of its rows, calls or messages.<br> Only the scenarios semantic-cucumber can analyse are taken into account. An effect checked by a scenario left out therefore shows here as a hole.<br> A scenario is left out in two cases:<br> – one of its Whens or Thens is a plain Cucumber step, and semantic-cucumber cannot tell what that step checks.<br> – only its Givens are plain Cucumber steps, but a When or a Then carries a .forLegacyScenarios, and the library then runs that callback, which is not semantic.<br> In both cases, migrate the plain Cucumber steps of the scenario for it to be taken into account.<br> Sorted by number of effects.",
   "apis.mockedIn": { one: "stubbed in {count} scenario", other: "stubbed in {count} scenarios" },
   "apis.checkedIn": { one: "checked in {count} scenario", other: "checked in {count} scenarios" },
   "apis.noScenario": "no scenario",
@@ -121,7 +132,9 @@ export const reportBack = {
   "apis.compare.uncaptured": "answer not captured",
   "apis.compare.servedFile": "file {name} · {type} · {size} bytes",
   "box.severalActs.title": { one: "This scenario has {count} When", other: "This scenario has {count} Whens" },
-  "box.severalActs.why": "A Box describes one When: the inputs read, the effects produced and the service's response. To fill it, the library measures these throughout the scenario. This scenario has several Whens, and the library cannot always attribute each effect to one of them. For example, an event triggered by the first When may be consumed during the next one. It is therefore left out of the coverage statistics. It still runs normally, and its result counts in the run's verdict.",
+  // night-review:start message-rename
+  "box.severalActs.why": "A Box describes one When: the inputs read, the effects produced and the service's response. To fill it, the library measures these throughout the scenario. This scenario has several Whens, and the library cannot always attribute each effect to one of them. For example, a message triggered by the first When may be consumed during the next one. It is therefore left out of the coverage statistics. It still runs normally, and its result counts in the run's verdict.",
+  // night-review:end
   "box.severalActs.actsHeading": "Its Whens, in order",
   "box.severalActs.see.sequence": "See its sequence",
   "box.severalActs.see.replay": "See its replay",
@@ -133,13 +146,18 @@ export const reportBack = {
   "events.neverReceived": "never received",
   "events.noUseCase": "no use case declared",
   "events.topic": "topic {topic}",
-  "events.filter.text": "… event, topic or producer",
-  "events.found": { one: "{count} event", other: "{count} events" },
-  "events.count": { one: "{count} event", other: "{count} events" },
-  "events.noMatch": "No event matches.",
+  "events.busTopic": "bus {bus}, topic {topic}",
+  // night-review:start message-rename
+  "events.filter.text": "… message, topic or producer",
+  "events.found": { one: "{count} message", other: "{count} messages" },
+  "events.count": { one: "{count} message", other: "{count} messages" },
+  "events.noMatch": "No message matches.",
+  // night-review:end
   "events.noDomain": "Outside a domain",
   "events.noProducer": "No declared producer",
-  "events.dialog.eyebrow": "Event · {producer}",
+  // night-review:start message-rename
+  "events.dialog.eyebrow": "Message · {producer}",
+  // night-review:end
   "events.dialog.scenario": "Scenario",
   "events.figure.scenarios": { one: "scenario receives it", other: "scenarios receive it" },
   "events.figure.cases": "expected cases covered",
@@ -165,8 +183,10 @@ export const reportBack = {
   "action.table.scenarios": "Scen.",
   "action.observed": "observed",
   "action.authVariation": "authentication variation",
-  "action.casesNote": "The expected cases depend on what triggers the use case (an HTTP request, an event or a gesture on screen) and on the declared access. Cases that cannot happen for this use case (such as a resource not found for a list) are marked “not applicable”: they stay shown, but do not count in the score. “Not tested” means no scenario checks this case. When a run is available, a written case is covered only if at least one scenario checking it passed. The other observed cases, such as a refused request (400), are shown outside the score: the HTTP code classifies the response, but does not say why it was refused.",
-  "action.case.withEvent": "{case} · by event",
+  // night-review:start message-rename
+  "action.casesNote": "The expected cases depend on what triggers the use case (an HTTP request, a message or a gesture on screen) and on the declared access. Cases that cannot happen for this use case (such as a resource not found for a list) are marked “not applicable”: they stay shown, but do not count in the score. “Not tested” means no scenario checks this case. When a run is available, a written case is covered only if at least one scenario checking it passed. The other observed cases, such as a refused request (400), are shown outside the score: the HTTP code classifies the response, but does not say why it was refused.",
+  "action.case.withEvent": "{case} · by message",
+  // night-review:end
   "case.notApplicable": "not applicable",
   "case.observedNotOwed": "observed by a scenario, though its access does not owe it",
   "case.writtenNotOwed": "written by a scenario, though its access does not owe it",
@@ -183,7 +203,9 @@ export const reportBack = {
   "action.failureTested": "✓ failure tested",
   "action.failureNeverMet": "failure posed, never met",
   "action.failureUnverified": "failure posed, unverified",
-  "action.failureSuggested": "called during the event, provenance unverified · failure suggested",
+  // night-review:start message-rename
+  "action.failureSuggested": "called while the message was handled, provenance unverified · failure suggested",
+  // night-review:end
   "action.untestedLower": "not tested",
   "action.role.read": "read",
   "action.role.written": "written",
@@ -204,7 +226,9 @@ export const reportBack = {
   "context.withinScope": "within the actor's scope",
   "context.beyondScope": "beyond the actor's scope",
   "context.leak": "possible leak",
-  "context.leakHint.write": "The scenario expects a 2xx on a resource beyond the actor's scope, and something changed during the run. This change may be legitimate, such as an event announcing the refusal: check it before restricting access.",
+  // night-review:start message-rename
+  "context.leakHint.write": "The scenario expects a 2xx on a resource beyond the actor's scope, and something changed during the run. This change may be legitimate, such as a message announcing the refusal: check it before restricting access.",
+  // night-review:end
   "context.leakHint.read": "The scenario expects a 2xx on a resource beyond the actor's scope, and the response was not empty. If it holds no data beyond their scope, declare what an empty response is with emptyWhen, on the http entry of the use case.",
   "context.outOfScope": "out of scope",
   "context.accessLimitedTo": "access limited to {phrase}",
@@ -216,7 +240,9 @@ export const reportBack = {
   "explore.segment.systems": "Systems",
   "explore.segment.unclassified": "Unclassified",
   "explore.facet.actors": { one: "{count} actor", other: "{count} actors" },
-  "explore.facet.triggeredByEvent": "Triggered by an event",
+  // night-review:start message-rename
+  "explore.facet.triggeredByEvent": "Triggered by a message",
+  // night-review:end
   "explore.actionsFound": { one: "<b>{count}</b> use case", other: "<b>{count}</b> use cases" },
   "explore.noUseCaseScenarios": { one: "{count} scenario without a use case", other: "{count} scenarios without a use case" },
   "explore.noAction": "No use case.",
@@ -237,14 +263,18 @@ export const reportBack = {
   "home.exp.routesDetail": " — {covered} of {total}",
   "home.exp.complete": "<b>Semantic scenarios.</b> The library can analyse these scenarios in full. All their steps are semantic and recognised, and their single When plays a declared use case. The observed effects can thus be attributed to that When. The gaps in their tests, such as a stub never called or an outage never met, are counted in the way forward Fill the holes.",
   "home.exp.completeGo": { one: "See the {count} scenario to migrate", other: "See the {count} scenarios to migrate" },
-  "home.exp.quality": "<b>Semantic rating.</b> This rating measures the share of the scenario's information the library can analyse. The scale is 10 points: 3 for a named use case, 2 for a recognised actor, 2 for a checked result, up to 2 by the share of semantic steps, and 1 for measured inputs or effects.<br>For a scenario an event triggers, with neither actor nor result, the rating is computed on the 6 points left. For a scenario of a front, where no status is captured, it is computed on 8 points. A scenario of a front that plays no use case therefore cannot go above 5 points out of 8. The ratings are turned into percentages, and their average gives the project's rating.",
+  // night-review:start message-rename
+  "home.exp.quality": "<b>Semantic rating.</b> This rating measures the share of the scenario's information the library can analyse. The scale is 10 points: 3 for a named use case, 2 for a recognised actor, 2 for a checked result, up to 2 by the share of semantic steps, and 1 for measured inputs or effects.<br>For a scenario a message triggers, with neither actor nor result, the rating is computed on the 6 points left. For a scenario of a front, where no status is captured, it is computed on 8 points. A scenario of a front that plays no use case therefore cannot go above 5 points out of 8. The ratings are turned into percentages, and their average gives the project's rating.",
+  // night-review:end
   "home.exp.withoutModel": { one: " {count} scenario remains without a semantic model.", other: " {count} scenarios remain without a semantic model." },
   "home.stat.cases": "Case coverage",
   "home.stat.casesFraction": "{covered}/{total} cases",
   "home.stat.written": { one: "{count} written", other: "{count} written" },
   "home.stat.notPlayed": { one: "{count} not played", other: "{count} not played" },
   "home.stat.failed": { one: "{count} failed", other: "{count} failed" },
-  "home.exp.casesEvents": " A use case an event triggers expects the nominal case and the failure of an external API or a mail provider it calls after the event, when a Then after the event checks that system. Otherwise another handler of the same event may have made the call, and the failure is only suggested.",
+  // night-review:start message-rename
+  "home.exp.casesEvents": " A use case a message triggers expects the nominal case and the failure of an external API or a mail provider it calls after the message, when a Then after the message checks that system. Otherwise another handler of the same message may have made the call, and the failure is only suggested.",
+  // night-review:end
   "home.exp.casesProven": " With a run, only a passed scenario counts.",
   "home.plane.readCases": "The plane crosses, for the project and each of its domains, this depth with the breadth, the covered routes.",
   "home.plane.readRoutes": "The plane crosses, for the project and each of its domains, this breadth with the depth, the case coverage.",
@@ -331,7 +361,11 @@ export const reportBack = {
   "home.branch": "branch {branch}",
   "home.stack": "on {stack}",
   "failures.title": { one: "{count} scenario out of {total} fails the run", other: "{count} scenarios out of {total} fail the run" },
-  "failures.lede": "Each with the step that stopped it, and its message when it failed.",
+  // night-review:start j12
+  "failures.lede": "Each with the step or the hook that stopped it, and its message when it failed.",
+  "failures.hook.before": "Before hook",
+  "failures.hook.after": "After hook",
+  // night-review:end
   "failures.open": "Open the scenario",
   "home.run.seeFailures": { one: "See the scenario at fault", other: "See the {count} scenarios at fault" },
   "home.filter": "{tags} · {played}/{declared}",
@@ -377,10 +411,11 @@ export const reportBack = {
   "cta.title": "Ways to improve",
   "cta.none": "✓ Nothing urgent: breadth, assertions and edge cases are green.",
   "cta.noneWithoutRun": "No run found. This report relies on the analysis of your scenarios alone, which reports nothing urgent. Run your suite with <code>semantic-cucumber run</code> to find any test gaps.",
-  "testGap.holes": { one: "{count} effect no scenario of its use case checks", other: "{count} effects no scenario of their use case checks" },
+  "testGap.holes": { one: "{count} effect observed but not checked in the scenarios played", other: "{count} effects observed but not checked in the scenarios played" },
   "testGap.unmockedQuery": { one: "{count} scenario with a query called without a stub", other: "{count} scenarios with a query called without a stub" },
   "testGap.missedOutage": { one: "{count} scenario with an outage never met", other: "{count} scenarios with an outage never met" },
   "testGap.uncalledMock": { one: "{count} scenario with a stub never called", other: "{count} scenarios with a stub never called" },
+  "testGap.earlyEmptiness": { one: "{count} scenario with an emptiness true from the start", other: "{count} scenarios with an emptiness true from the start" },
   "cta.count": { one: "{count}", other: "{count}" },
   "cta.cases.verb": "Cover the expected cases",
   "cta.cases.unit": { one: "expected case without a scenario", other: "expected cases without a scenario" },
@@ -420,7 +455,9 @@ export const reportBack = {
   "incomplete.group.problems": { one: "{count} problem", other: "{count} problems" },
   "incomplete.group.density": "{percent}% of the steps",
   "incomplete.explain.all": "Click the badge naming the problem to see how to fix it.",
-  "incomplete.explain.noUseCase": "These scenarios play no declared use case. Their cases do not count in the coverage, and their calls cover no route: a route is covered only by a scenario playing the use case that declares it.\n→ For an HTTP request, declare the use case with UseCases.create if needed, then play it with a semantic When. For an event, add to the scenario the @use-case:<name> tag of the use case it tests.",
+  // night-review:start message-rename
+  "incomplete.explain.noUseCase": "These scenarios play no declared use case. Their cases do not count in the coverage, and their calls cover no route: a route is covered only by a scenario playing the use case that declares it.\n→ For an HTTP request, declare the use case with UseCases.create if needed, then play it with a semantic When. For a message, add to the scenario the @use-case:<name> tag of the use case it tests.",
+  // night-review:end
   "incomplete.explain.classicGiven": "The library cannot analyse the state these classic Cucumber Givens set up. These inputs are missing from the Box. The actor's scope or a dependency failure may then go unidentified, which can skew how the tested case is classified.\n→ Rewrite these steps as semantic Givens.",
   "incomplete.explain.classicThen": "The library cannot identify what these classic Cucumber Thens check. It therefore cannot classify the case from the expected response, nor show the effects concerned as checked.\n→ Rewrite these steps as semantic Thens.",
   "incomplete.explain.undefinedStep": "No step definition recognizes the text of these steps. Cucumber does not play these scenarios, and the report measures nothing of them.\n→ Write the missing definition, or fix the text so it matches an existing definition.",
@@ -428,6 +465,7 @@ export const reportBack = {
   "incomplete.explain.missedOutage": "The scenario simulates a failure, but the When never met it. The service did not call the operation concerned, or called it only with other params than the failure's. This failure therefore does not count as tested.\n→ Check the path under test and the params of the failure, so that it falls on a call the service actually makes.",
   "incomplete.explain.unmockedQuery": "During the When, the service called a query no stub answered, and the mock server returned its own response. The scenario was therefore played with a response nobody prepared.\n→ Prepare this call in a Given if the use case needs it. If a Given already prepares it, the filter of its stub (whenParams, whenBody or headers) does not recognise the call, and the Box shows the call received to compare with that filter. Otherwise, this call should not be made.",
   "incomplete.explain.uncalledMock": "These scenarios set a stub the service never called, from its setup to the end of the scenario. The library counts it as a defect, not as a dependency of the use case.\n→ Four causes are possible. The application did not take the path that makes this call. It kept the answer in a cache the suite does not reset. It makes the call after the end of the scenario. The route of the stub is not the one it calls, or the scenario does not need this stub.",
+  "incomplete.explain.earlyEmptiness": "These scenarios check on screen that there is nothing, and that was true from the first read. The page may not have been drawn yet.\n→ Read after an anchor with once.shown(element), which waits for what the When brings. Without an anchor, hold the emptiness with throughout(duration).",
   "incomplete.explain.severalActs": "These scenarios have several Whens, whose inputs, effects and status codes mix, so the report cannot use them as they stand and they enter no coverage statistic. They are still run and count in the run's verdict.\n→ Keep a single When and turn what the Whens before it set up into a Given.",
   "incomplete.example.show": "See an example",
   "incomplete.example.filter": "Filter on this kind",
@@ -451,6 +489,8 @@ export const reportBack = {
   "incomplete.example.unmockedQuery.ok": "# orders.feature — the Given prepares the answer of the catalogue the use case reads.\nScenario: A product the catalogue no longer sells cannot be ordered\n  Given the catalog no longer sells \"mug-old\"\n  When the customer orders 1 unit of \"mug-old\"\n  Then the customer receives 422",
   "incomplete.example.uncalledMock.bad": "# catalog.feature — the stub of the inventory is set, and reading the catalog never calls it.\nScenario: A customer reads the catalog\n  Given inventory can reserve the stock\n  When the customer reads the catalog\n  Then the customer receives 200",
   "incomplete.example.uncalledMock.ok": "# catalog.feature — only the calls this use case needs are stubbed.\nScenario: A customer reads the catalog\n  When the customer reads the catalog\n  Then the customer receives 200",
+  "incomplete.example.earlyEmptiness.bad": "// Passes before the list is drawn.\nThen.Fact('nothing is saved for later')\n  .shown(Cart.saved, within('5s'), (rows) => rows.should.beEmpty());",
+  "incomplete.example.earlyEmptiness.ok": "// The total comes with the list: read once it is there.\nThen.Fact('nothing is saved for later')\n  .shown(Cart.saved, once.shown(Cart.total), (rows) => rows.should.beEmpty());",
   "incomplete.kind.noUseCase": "Without use case",
   "incomplete.readAsState": "{detail}, which “{step}” only reads as it stands: write .{verb}(…) there to check the write",
   "incomplete.readAsStateGuessed": "{detail}, which “{step}” may read as it stands. If so, write .{verb}(…) there to check the write",
@@ -462,6 +502,7 @@ export const reportBack = {
   "incomplete.kind.unassertedEffect": "Effect not checked",
   "incomplete.kind.missedOutage": "Failure never met",
   "incomplete.kind.uncalledMock": "Stub never called",
+  "incomplete.kind.earlyEmptiness": "Empty from the start",
   "incomplete.kind.unmockedQuery": "Query without a stub",
   "incomplete.kind.severalActs": "Several Whens",
   "cta.broken.go": "See the ways of doing",
@@ -504,7 +545,9 @@ export const reportBack = {
   "home.matrix.useCase": "Use case",
   "home.matrix.unowedNotPlayed": "not played",
   "home.matrix.unowedFailed": "failed",
-  "home.matrix.useCaseByEvent": "Use case triggered by an event",
+  // night-review:start message-rename
+  "home.matrix.useCaseByEvent": "Use case triggered by a message",
+  // night-review:end
   "home.domain.routes": "{covered} / {total}",
   "home.domain.associateTag": "Associate a tag…",
   "home.domain.tagWritten": "Written in {file}: commit it.",

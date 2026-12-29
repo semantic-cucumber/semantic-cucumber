@@ -4,15 +4,18 @@ import { ScenarioObservation } from '../../../src/runtime/observation/observatio
 import { EffectRegistry } from '../../../src/runtime/fact-checks/effects';
 import { withOperations } from '../../../src/runtime/steps/semantic-operations';
 import { stepHarness } from './play-step';
+import { once } from '../../../src/runtime/front/once';
 import { currentScreenReads } from '../../../src/runtime/fact-checks/screen-reads';
 import { assertionEvidence } from '../../../src/runtime/fact-checks/assertion-evidence';
 import { Dom, withElement } from '../../../src/runtime/front/elements/dom';
+import { earlyEmptinessLog } from '../../../src/runtime/observation/closing/early-emptiness-log';
+import { builtByLibrary } from '../../built-by-library';
 
 /** An element read as it stands: what it shows changes when the test says so. */
 function element(name: string, ...shown: unknown[]) {
   let now = shown;
   const reads: unknown[][] = [];
-  const system = {
+  const system = builtByLibrary({
     name,
     form: 'state' as const,
     semanticFamily: 'state' as const,
@@ -23,14 +26,14 @@ function element(name: string, ...shown: unknown[]) {
       const read = reads.shift() ?? now;
       return [...read];
     },
-  };
+  });
   return { system, show: (...items: unknown[]) => (now = items), thenShow: (...items: unknown[]) => reads.push(items) };
 }
 
 /** A journal: what it noted since its mark. */
 function journal(name: string, semanticFamily: 'shown' | 'message' | 'stored') {
   const entries: unknown[] = [];
-  const system = { name, form: 'journal' as const, semanticFamily, mark: async () => entries.length, since: async (mark: number) => entries.slice(mark) };
+  const system = builtByLibrary({ name, form: 'journal' as const, semanticFamily, mark: async () => entries.length, since: async (mark: number) => entries.slice(mark) });
   return { system, note: (entry: unknown) => entries.push(entry) };
 }
 
@@ -281,7 +284,7 @@ describe('.not before a verb', () => {
   });
 
   it('names, under .not, the verb of the family the target is of', () => {
-    const calls = { name: 'payments:refund', form: 'journal' as const, semanticFamily: 'call' as const, mark: async () => 0, since: async () => [] };
+    const calls = builtByLibrary({ name: 'payments:refund', form: 'journal' as const, semanticFamily: 'call' as const, mark: async () => 0, since: async () => [] });
 
     expect(() => scenario().Fact('no refund is announced').not.sent(calls, immediately())).toThrow(/\.not\.requested\(payments:refund/);
   });
@@ -471,16 +474,6 @@ describe('.shown on an element read as it stands', () => {
       expect(run.recorded()).toEqual({ verified: [], unchanged: [] });
     }
   });
-
-  it('records a .holdsIn on a page element the same way: a state, neither a change nor its absence', async () => {
-    const panel = visibleElement('dom:account::addresses', true);
-    const run = scenario();
-    run.Fact('the addresses panel shows no address').holdsIn(panel.system, (rows: Checked) => rows.should['beEmpty']!());
-    await run.beginWhen('the addresses panel shows no address');
-    await run.play('the addresses panel shows no address');
-
-    expect(run.recorded()).toEqual({ verified: [], unchanged: [] });
-  });
 });
 
 describe('.shown on an element declared as one: a button, a link, a field, a box, a group of radios', () => {
@@ -556,7 +549,7 @@ describe('.shown on an element declared as one: a button, a link, a field, a box
     const run = scenario();
     const shown = visibleElement('dom:cart::remove', true, ...Array.from({ length: 3 }, () => ({ text: 'Remove', enabled: true })));
     withElement(shown.system, Dom.button('Remove'));
-    run.Fact('no line can be removed').not.shown(shown.system);
+    run.Fact('no line can be removed').not.shown(shown.system, immediately());
     await run.beginWhen('no line can be removed');
 
     await expect(run.play('no line can be removed')).rejects.toThrow(/visible/);
@@ -736,10 +729,12 @@ describe('a callback that returns a check instead of calling it', () => {
 });
 
 describe('.not.shown', () => {
-  it('passes when the element is not visible at the check, without saying when to read', async () => {
+  const later = (change: () => void) => setTimeout(change, 30);
+
+  it('passes when the element is not visible at the check', async () => {
     const dialog = visibleElement('dom:payment::confirm', false);
     const run = scenario();
-    run.Fact('no confirmation is shown').not.shown(dialog.system);
+    run.Fact('no confirmation is shown').not.shown(dialog.system, immediately());
     await run.beginWhen('no confirmation is shown');
 
     await expect(run.play('no confirmation is shown')).resolves.toBeUndefined();
@@ -748,27 +743,242 @@ describe('.not.shown', () => {
   it('fails when the element is visible at the check, even if it already was before the When', async () => {
     const dialog = visibleElement('dom:payment::confirm', true, { title: 'Confirm' });
     const run = scenario();
-    run.Fact('no confirmation is shown').not.shown(dialog.system, within('20ms'));
+    run.Fact('no confirmation is shown').not.shown(dialog.system, immediately());
     await run.beginWhen('no confirmation is shown');
 
     await expect(run.play('no confirmation is shown')).rejects.toThrow(/visible/);
   });
 
+  it.each([
+    ['nothing', []],
+    ['a within', [within('5s')]],
+    ['two moments', [immediately(), throughout('1s')]],
+  ])('refuses %s to say when to read, and names what to write instead', (_, moments) => {
+    const dialog = visibleElement('dom:payment::confirm', false);
+
+    expect(() => scenario().Fact('no confirmation is shown').not.shown(dialog.system, ...moments)).toThrow(
+      /once\.shown\(element\).*throughout.*immediately\(\).*\.disappears/s,
+    );
+  });
+
   it('refuses a callback: what is not shown has nothing to check', () => {
     const dialog = visibleElement('dom:payment::confirm', false);
 
-    expect(() => scenario().Fact('no confirmation is shown').not.shown(dialog.system, (rows: unknown) => rows)).toThrow(/not\.shown/);
+    expect(() => scenario().Fact('no confirmation is shown').not.shown(dialog.system, immediately(), (rows: unknown) => rows)).toThrow(
+      'write .not.shown(dom:payment::confirm, immediately()), or .shown(dom:payment::confirm, (shown) => …)',
+    );
   });
 
   it('reads a toaster by what it shows now', async () => {
     const visible = visibleElement('dom:layout::toasts', true, { text: 'Saved' });
     const toasts = { ...journal('dom:layout::toasts', 'shown').system, visible: visible.system };
     const run = scenario();
-    run.Fact('no toast is left').not.shown(toasts);
+    run.Fact('no toast is left').not.shown(toasts, immediately());
     await run.beginWhen('no toast is left');
     visible.setVisible(false);
 
     await expect(run.play('no toast is left')).resolves.toBeUndefined();
+  });
+
+  describe('once.shown', () => {
+    const page = () => ({ title: visibleElement('dom:details::title', true), remove: visibleElement('dom:details::remove', false) });
+
+    async function played(run: ReturnType<typeof scenario>, change: () => void): Promise<void> {
+      await run.beginWhen('no line can be removed');
+      later(change);
+      await run.play('no line can be removed');
+    }
+
+    it('waits for the anchor the act brings, then reads the absence: an element drawn with it fails', async () => {
+      const { title, remove } = page();
+      const run = scenario();
+      run.Fact('no line can be removed').not.shown(remove.system, once.shown(title.system));
+
+      await expect(
+        played(run, () => {
+          title.show({ text: 'Details' });
+          remove.setVisible(true);
+        }),
+      ).rejects.toThrow(/visible/);
+    });
+
+    it('passes when the anchor comes without the element', async () => {
+      const { title, remove } = page();
+      const run = scenario();
+      run.Fact('no line can be removed').not.shown(remove.system, once.shown(title.system));
+
+      await expect(played(run, () => title.show({ text: 'Details' }))).resolves.toBeUndefined();
+    });
+
+    it('takes an anchor whose content the act changed', async () => {
+      const { title, remove } = page();
+      title.show({ text: '10 €' });
+      const run = scenario();
+      run.Fact('no line can be removed').not.shown(remove.system, once.shown(title.system));
+
+      await expect(played(run, () => title.show({ text: '15 €' }))).resolves.toBeUndefined();
+    });
+
+    it('fails on an anchor the act neither brought nor changed: it tells nothing of the page', { timeout: 10_000 }, async () => {
+      const { title, remove } = page();
+      title.show({ text: 'Shop' });
+      const run = scenario();
+      run.Fact('no line can be removed').not.shown(remove.system, once.shown(title.system));
+
+      await expect(played(run, () => undefined)).rejects.toThrow(/dom:details::title.*neither appeared nor changed/s);
+    });
+
+    it('waits for the anchor to be shown when no When came before', async () => {
+      const { title, remove } = page();
+      const run = scenario();
+      run.Fact('no line can be removed').not.shown(remove.system, once.shown(title.system));
+      later(() => {
+        title.show({ text: 'Details' });
+        remove.setVisible(true);
+      });
+
+      await expect(run.play('no line can be removed')).rejects.toThrow(/visible/);
+    });
+
+    it('takes a toast the act raised', async () => {
+      const toasts = journal('dom:layout::toasts', 'shown');
+      const visible = visibleElement('dom:layout::toasts', true);
+      const { remove } = page();
+      const run = scenario();
+      run.Fact('no line can be removed').not.shown(remove.system, once.shown({ ...toasts.system, visible: visible.system } as never));
+
+      await expect(played(run, () => toasts.note({ text: 'Removed' }))).resolves.toBeUndefined();
+    });
+
+    it('does not count the anchor among what the phrase verified', async () => {
+      const { title, remove } = page();
+      const run = scenario();
+      run.Fact('no line can be removed').not.shown(remove.system, once.shown(title.system));
+      await played(run, () => title.show({ text: 'Details' }));
+
+      expect([...run.recorded().verified, ...run.recorded().unchanged]).not.toContain('dom:details::title');
+    });
+
+    it('refuses the element it checks as its own anchor', () => {
+      const { remove } = page();
+
+      expect(() => scenario().Fact('no line can be removed').not.shown(remove.system, once.shown(remove.system))).toThrow(/anchor/);
+    });
+
+    it('refuses a toaster that cannot say what it shows now as an anchor', () => {
+      const { remove } = page();
+      const toasts = journal('dom:layout::toasts', 'shown');
+
+      expect(() => scenario().Fact('no line can be removed').not.shown(remove.system, once.shown(toasts.system as never))).toThrow(/cannot say what it shows now/);
+    });
+
+    it('refuses an anchor no page shows', () => {
+      const { remove } = page();
+      const orders = journal('db:orders', 'stored');
+
+      expect(() => scenario().Fact('no line can be removed').not.shown(remove.system, once.shown(orders.system as never))).toThrow(/db:orders/);
+    });
+  });
+});
+
+describe('.shown read once an anchor has come', () => {
+  const later = (change: () => void) => setTimeout(change, 30);
+  const page = () => ({ total: visibleElement('dom:cart::total', true), lines: visibleElement('dom:cart::lines', true, { name: 'Lamp' }) });
+  const withoutLamp = (rows: Checked) => (rows as unknown as { filter: (keep: (row: { name: string }) => boolean) => Checked }).filter((row) => row.name === 'Lamp').should['beEmpty']!();
+
+  it('runs its callback on what the page shows once the anchor came', async () => {
+    const { total, lines } = page();
+    const run = scenario();
+    run.Fact('the lamp is gone').shown(lines.system, once.shown(total.system), withoutLamp);
+    await run.beginWhen('the lamp is gone');
+    later(() => {
+      total.show({ text: '0 €' });
+      lines.show({ name: 'Mug' });
+    });
+
+    await expect(run.play('the lamp is gone')).resolves.toBeUndefined();
+  });
+
+  it('fails on what is still there when the anchor came', async () => {
+    const { total, lines } = page();
+    const run = scenario();
+    run.Fact('the lamp is gone').shown(lines.system, once.shown(total.system), withoutLamp);
+    await run.beginWhen('the lamp is gone');
+    later(() => total.show({ text: '24 €' }));
+
+    await expect(run.play('the lamp is gone')).rejects.toThrow(/beEmpty/);
+  });
+
+  it('refuses a budget beside the anchor', () => {
+    const { total, lines } = page();
+
+    expect(() => scenario().Fact('the lamp is gone').shown(lines.system, once.shown(total.system), within('5s'), withoutLamp)).toThrow(/once\.shown.*within/s);
+  });
+});
+
+describe('an emptiness on screen true from the first read', () => {
+  const empty = (rows: Checked) => rows.should['beEmpty']!();
+  const drawnLater = () => visibleElement('dom:cart::saved', false);
+
+  async function playedOn(write: (run: ReturnType<typeof scenario>, list: ReturnType<typeof visibleElement>) => void, list = drawnLater(), during?: () => void) {
+    earlyEmptinessLog.reset();
+    const run = scenario();
+    write(run, list);
+    await run.beginWhen('nothing is saved');
+    during?.();
+    await run.play('nothing is saved').catch(() => undefined);
+    return earlyEmptinessLog.noticedInStep();
+  }
+
+  it.each([
+    ['within a budget', (run: ReturnType<typeof scenario>, list: ReturnType<typeof visibleElement>) => run.Fact('nothing is saved').shown(list.system, within('1s'), empty)],
+    ['read once', (run: ReturnType<typeof scenario>, list: ReturnType<typeof visibleElement>) => run.Fact('nothing is saved').shown(list.system, empty)],
+  ])('is noticed %s', async (_case, write) => {
+    await expect(playedOn(write)).resolves.toBe(true);
+  });
+
+  it('is noticed for its own check, whatever a check chained beside it reads', async () => {
+    const title = visibleElement('dom:cart::title', true);
+
+    await expect(playedOn((run, list) => run.Fact('nothing is saved').shown(list.system, within('1s'), empty).shown(title.system))).resolves.toBe(true);
+    await expect(playedOn((run, list) => run.Fact('nothing is saved').shown(title.system).shown(list.system, within('1s'), empty))).resolves.toBe(true);
+  });
+
+  it('is not passed on to a slower check chained beside an emptiness held', async () => {
+    const title = visibleElement('dom:cart::title', true, { text: 'Your cart' });
+    const slow = { ...title.system, since: () => new Promise<unknown[]>((read) => setTimeout(() => read([{ text: 'Your cart' }]), 30)) };
+    const titled = (rows: Checked) => rows.should['haveCount']!(1);
+
+    await expect(playedOn((run, list) => run.Fact('nothing is saved').shown(slow, within('1s'), titled).shown(list.system, throughout('10ms'), empty))).resolves.toBe(false);
+  });
+
+  it('is not noticed for no line of a kind in a list that shows others', async () => {
+    const list = visibleElement('dom:cart::saved', true, { name: 'Mug' });
+    const noLamp = (rows: Checked) => (rows as unknown as { where: (row: { name: string }) => Checked }).where({ name: 'Lamp' }).should['beEmpty']!();
+
+    await expect(playedOn((run) => run.Fact('nothing is saved').shown(list.system, within('1s'), noLamp), list)).resolves.toBe(false);
+  });
+
+  it('is not noticed once the list was seen filled, then emptied', async () => {
+    const list = visibleElement('dom:cart::saved', true, { name: 'Lamp' });
+    const noticed = playedOn((run) => run.Fact('nothing is saved').shown(list.system, within('1s'), empty), list, () => setTimeout(() => list.show(), 60));
+
+    await expect(noticed).resolves.toBe(false);
+  });
+
+  it('is not noticed when the emptiness is held', async () => {
+    await expect(playedOn((run, list) => run.Fact('nothing is saved').shown(list.system, throughout('50ms'), empty))).resolves.toBe(false);
+  });
+
+  it('is not noticed once an anchor has come', async () => {
+    const total = visibleElement('dom:cart::total', true);
+    const noticed = playedOn(
+      (run, list) => run.Fact('nothing is saved').shown(list.system, once.shown(total.system), empty),
+      drawnLater(),
+      () => total.show({ text: '0 €' }),
+    );
+
+    await expect(noticed).resolves.toBe(false);
   });
 });
 
@@ -828,7 +1038,7 @@ describe('what a state check read, for the report', () => {
     currentScreenReads.take();
     const dialog = visibleElement('dom:payment::confirm', false);
     const absence = scenario();
-    absence.Fact('no confirmation is shown').not.shown(dialog.system);
+    absence.Fact('no confirmation is shown').not.shown(dialog.system, immediately());
     await absence.beginWhen('no confirmation is shown');
     await absence.play('no confirmation is shown');
     const failing = scenario();

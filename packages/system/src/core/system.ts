@@ -1,3 +1,5 @@
+import type { BuiltBySemanticCucumber } from './built-by-library';
+
 /**
  * What can be measured of a system, not a system itself: a system has observables, and is one only if it chooses to (a
  * journal is; a database, which cannot be snapshotted whole, is not). Only the domain view knows what is worth
@@ -6,15 +8,14 @@
  * `since` rereads the system when called: a `diff(before, after)` would make the caller take the second snapshot, and
  * know when, i.e. know the system. The delta is the proof of causality the step order only suggests.
  */
-export interface Observable<M, D> {
+export interface Observable<M, D> extends BuiltBySemanticCucumber {
   /** Shown in diagnostics: `mysql:shipping`, `kafka:shipping`. */
   readonly name: string;
 
   /**
    * A `journal` costs a counter, so it is always watched, even where no sentence names it: that is the blind spot of a
    * scenario sending a mail without any mail `Then`. A `state` costs a query, snapshotted only when a sentence names it.
-   * A declared property rather than `instanceof`: the package boundary can hold two copies of a class, and a project
-   * must be able to write its own journal without inheriting ours.
+   * A declared property rather than `instanceof`: the package boundary can hold two copies of a class.
    */
   readonly form: ObservableForm;
 
@@ -80,7 +81,7 @@ export async function during<M, D, R>(
 
 /**
  * `reset` is written by the project, never guessed: the library cannot tell scenario residue from permanent setting in
- * a database. It only guarantees to call it before each scenario on every system `defineSystems` declares.
+ * a database. It only guarantees to call it before each scenario on every system the suite declares.
  */
 export interface System {
   readonly name: string;

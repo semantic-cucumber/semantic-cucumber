@@ -1,4 +1,4 @@
-import { type ReplayAssets } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { hasMoved, isComposite, sentOf, withoutSecrets } from '@semantic-cucumber/system/internal';
 import type {
   CapturedExchange,
@@ -9,10 +9,13 @@ import type {
   SeededState,
   SilentEffect,
 } from '../../model/facts/run/execution';
-import { scenarioKey, type ScenarioIdentity } from '../../vocabulary/scenario-identity';
+import type { ScenarioIdentity } from '../../vocabulary/scenario-identity';
+import { forgetRecordsOf } from './attempts/forget-records';
+import { forgetSideLogsOf } from './attempts/forget-side-logs';
 import type { ReceivedMessage } from '../systems/event-transport';
 import type { ScreenRead } from '../fact-checks/screen-reads';
 import type { ConsumedMovement, Movement } from './observation';
+import { movementsBySystem, partsReadUnderFreeName, systemKeyOf, viewsOfSuite, type HoldingViews } from './reading/movement-system';
 import { carriedEntriesOf, changeOf } from './effect-change';
 import type { SutCall } from './touches/sut-calls';
 import { sentKeyOf } from './touches/sent-messages';
@@ -154,7 +157,6 @@ const STORE_REPLAY = Symbol.for('@semantic-cucumber/execution-log-replay');
 const STORE_ACTS = Symbol.for('@semantic-cucumber/execution-log-acts');
 const STORE_SCOPED_ACTS = Symbol.for('@semantic-cucumber/execution-log-scoped-acts');
 const STORE_ANSWERED_ACTS = Symbol.for('@semantic-cucumber/execution-log-answered-acts');
-const STORE_LATE_ON_THE_BUS = Symbol.for('@semantic-cucumber/execution-log-late-on-the-bus');
 const STORE_OUTCOMES = Symbol.for('@semantic-cucumber/execution-log-outcomes');
 
 export interface ScenarioOutcome extends ScenarioIdentity {
@@ -164,11 +166,6 @@ export interface ScenarioOutcome extends ScenarioIdentity {
 function outcomeRecords(): ScenarioOutcome[] {
   const host = globalThis as Record<symbol, unknown>;
   return (host[STORE_OUTCOMES] ??= [] as ScenarioOutcome[]) as ScenarioOutcome[];
-}
-
-function lateOnTheBusRecords(): ScenarioIdentity[] {
-  const host = globalThis as Record<symbol, unknown>;
-  return (host[STORE_LATE_ON_THE_BUS] ??= [] as ScenarioIdentity[]) as ScenarioIdentity[];
 }
 
 function answeredActRecords(): ScenarioAnsweredAct[] {
@@ -315,7 +312,6 @@ function perScenarioStores(): ScenarioIdentity[][] {
     receivedRecords(),
     traceRecords(),
     replayRecords(),
-    lateOnTheBusRecords(),
     outcomeRecords(),
   ];
 }
@@ -419,11 +415,8 @@ class ExecutionLog {
    * as the last one's, a stub it never called reported on a scenario that passed.
    */
   beginAttempt(scenario: ScenarioIdentity, traceId: string): void {
-    const key = scenarioKey(scenario.feature, scenario.line, scenario.scenario);
-    for (const store of perScenarioStores()) {
-      const kept = store.filter((record) => scenarioKey(record.feature, record.line, record.scenario) !== key);
-      store.splice(0, store.length, ...kept);
-    }
+    for (const store of perScenarioStores()) forgetRecordsOf(store, scenario);
+    forgetSideLogsOf(scenario);
     this.recordTraceId(scenario, traceId);
   }
 
@@ -459,16 +452,12 @@ class ExecutionLog {
     outcomeRecords().push({ feature: scenario.feature, line: scenario.line, scenario: scenario.scenario, status });
   }
 
-  recordLateOnTheBus(scenario: ScenarioIdentity): void {
-    lateOnTheBusRecords().push({ feature: scenario.feature, line: scenario.line, scenario: scenario.scenario });
-  }
-
   recordReplay(scenario: ScenarioIdentity, keyframes: readonly ReplayKeyframe[]): void {
     if (keyframes.length > 0) replayRecords().push({ ...scenario, keyframes });
   }
 
   /** The assets every replay of the run shares — one store for the run, not one per scenario. */
-  recordReplayAssets(assets: ReplayAssets): void {
+  recordReplayAssets(assets: Adapters.ReplayAssets): void {
     (globalThis as Record<symbol, unknown>)[STORE_REPLAY_ASSETS] = assets;
   }
 
@@ -598,16 +587,12 @@ class ExecutionLog {
     return outcomeRecords();
   }
 
-  snapshotLateOnTheBus(): readonly ScenarioIdentity[] {
-    return lateOnTheBusRecords();
-  }
-
   snapshotReplay(): readonly ScenarioReplay[] {
     return replayRecords();
   }
 
-  snapshotReplayAssets(): ReplayAssets | undefined {
-    return (globalThis as Record<symbol, unknown>)[STORE_REPLAY_ASSETS] as ReplayAssets | undefined;
+  snapshotReplayAssets(): Adapters.ReplayAssets | undefined {
+    return (globalThis as Record<symbol, unknown>)[STORE_REPLAY_ASSETS] as Adapters.ReplayAssets | undefined;
   }
 
   reset(): void {
@@ -635,7 +620,6 @@ class ExecutionLog {
     scopedActRecords().length = 0;
     answeredActRecords().length = 0;
     replayRecords().length = 0;
-    lateOnTheBusRecords().length = 0;
     outcomeRecords().length = 0;
     delete (globalThis as Record<symbol, unknown>)[STORE_REPLAY_ASSETS];
     delete (globalThis as Record<symbol, unknown>)[STORE_SUT_CALLS_UNRECORDED];
@@ -644,18 +628,15 @@ class ExecutionLog {
 
 export const executionLog = new ExecutionLog();
 
-/**
- * `backend:name`, without the operation. An operation exposes it (`Operation.systemKey`); a composite's name already
- * is it. Carried by every leaf so the sequence view and the box join on identity, not on a label.
- */
-function systemKeyOf(system: Movement['system']): string {
-  const identified = system as { systemKey?: string };
-  return typeof identified.systemKey === 'string' ? identified.systemKey : system.name;
+/** One entry per leaf of a composite. */
+export function projectMovement(movement: Movement, views: HoldingViews = viewsOfSuite()): SilentEffect[] {
+  return movementsBySystem(movement, views).flatMap((own) => projectWhole(own, views));
 }
 
-/** One entry per leaf of a composite. */
-export function projectMovement(movement: Movement): SilentEffect[] {
-  const effects = project(systemKeyOf(movement.system), movement.system.name, movement.system.name, movement.delta);
+function projectWhole(movement: Movement, views: HoldingViews): SilentEffect[] {
+  const partsRead = partsReadUnderFreeName(movement, views);
+  const measured = project(systemKeyOf(movement.system, views), movement.system.name, movement.system.name, movement.delta);
+  const effects = partsRead === undefined ? measured : measured.map((effect) => ({ ...effect, partsRead }));
 
   // A DOM surface also carries a capture of what it showed, duck-typed like `isJournal`: a database or a bus has
   // no such method. Capture and description go on the first leaf, beside the payload, never the assertion.

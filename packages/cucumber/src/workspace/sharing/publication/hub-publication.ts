@@ -3,21 +3,25 @@ import { storeIsNewer } from '../../history/store-format';
 import type { Git } from '../git-runner';
 import { occupiedBy } from '../hub-access';
 import { withFreshClone } from '../hub-clone';
-import { hubTakes, readHubDescriptor, writeHubDescriptor, type HubDescriptor } from '../hub-descriptor';
-import { HubRefused, refusalOf } from '../hub-refused';
+import { hubTakes, readHubDescriptor, refuseUnusableName, writeHubDescriptor, type HubDescriptor } from '../hub-descriptor';
+import { HubRefused, pushFailureOf } from '../hub-refused';
 import { headOf } from '../hub-head';
-import { writeHubPipeline } from '../ci/pages-pipeline';
-import { mergeProject } from '../store-merge';
-
+import { holdsPagesPipeline, writeHubPipeline } from '../ci/pages-pipeline';
+import { shareAnAddress } from '../../registry/identity/project-origin';
+import { mergeProject, projectsAtAnotherAddress, refuseAnotherAddress } from '../store-merge';
+import { publishesPages, type RepositoryPages } from './pages-outcome';
+import { holdsPages, pagesDecisionOf, type PagesAsked } from './repository-pages';
 
 /** What is published: where, as what, the projects of the store it carries. */
-export interface Publication {
+export interface Publication extends PagesAsked {
   readonly url: string;
   readonly descriptor: HubDescriptor;
   /** The ids in the store of the projects published: the application's services, or the project alone. */
   readonly projects: readonly string[];
   readonly store: ProjectStore;
-  /** Writes the repository's pages in a clone; none, the repository gets the data alone. */
+  /** The project a person said is the one the repository holds, by an address of either: any other proves a slip. */
+  readonly sameProject?: { readonly id: string; readonly address: string };
+  /** Writes the repository's pages in a clone, when the team chose to publish them. */
   readonly site?: (clone: string) => void;
 }
 
@@ -25,6 +29,9 @@ export interface Publication {
 export interface Published {
   readonly pushed: boolean;
   readonly projects: number;
+  readonly pages: RepositoryPages;
+  /** The projects a CI job left out, at an address nobody said is theirs: there is no one to ask. */
+  readonly leftOut?: readonly string[];
   /** The commit the repository stands on afterwards, whether this publication pushed it or found it there. */
   readonly commit?: string;
 }
@@ -41,39 +48,55 @@ const IDENTITY = ['-c', 'user.name=semantic-cucumber', '-c', 'user.email=semanti
  * committed when nothing changed.
  */
 export function publishToHub(publication: Publication, git: Git, now: Date = new Date()): Published {
+  refuseUnusableName(publication.descriptor);
   for (let attempt = 1; ; attempt += 1) {
     const cloned = withFreshClone(publication.url, git, 'whole-history', (clone) => publishOnce(publication, clone, git, now));
     if ('refusal' in cloned) throw new HubRefused(cloned.refusal, cloned.said);
-    if (cloned.result !== 'rejected') return cloned.result;
+    if (cloned.result !== 'race') return cloned.result;
     if (attempt === ATTEMPTS) throw new HubRefused('kept-moving', '');
   }
 }
 
-function publishOnce({ url, descriptor, projects, store, site }: Publication, clone: string, git: Git, now: Date): Published | 'rejected' {
+function publishOnce({ url, descriptor, projects: asked, store, sameProject, site, ...pagesAsked }: Publication, clone: string, git: Git, now: Date): Published | 'race' {
   if (storeIsNewer(clone)) throw new HubRefused('newer-format', '');
   const found = readHubDescriptor(clone);
-  const names = store.projects().filter((project) => projects.includes(project.id)).map((project) => project.name);
-  if (found !== undefined && !hubTakes(found, descriptor, names)) throw new HubRefused(...occupiedBy(found));
+  if (found !== undefined && !hubTakes(found, descriptor, asked)) throw new HubRefused(...occupiedBy(found));
   const hub = new ProjectStore(clone);
+  if (sameProject !== undefined) acceptAddressesOf(sameProject, hub, store);
+  if (pagesAsked.unattended !== true) refuseAnotherAddress(store, hub, asked);
+  const elsewhere = projectsAtAnotherAddress(store, hub, asked);
+  const projects = asked.filter((id) => !elsewhere.some((project) => project.id === id));
   for (const project of projects) mergeProject(store, hub, project);
-  writeHubDescriptor(clone, descriptor);
+  const decision = pagesDecisionOf(clone, url, pagesAsked);
+  writeHubDescriptor(clone, descriptor, decision.choice);
   // Written again at each publication: the same data gives the same pages, so they commit only when the data or
   // the library that renders them changed.
-  if (site !== undefined) {
+  if (publishesPages(decision.outcome) && site !== undefined) {
     site(clone);
     writeHubPipeline(clone, url);
   }
+  const pages = { outcome: decision.outcome, left: !publishesPages(decision.outcome) && holdsPages(clone), served: holdsPagesPipeline(clone, url) };
   git(['add', '--all'], clone);
-  if (git(['status', '--porcelain'], clone).stdout.trim() === '') return { pushed: false, projects: projects.length, ...commitOf(headOf(clone, git)) };
+  if (git(['status', '--porcelain'], clone).stdout.trim() === '') return { pushed: false, projects: projects.length, pages, ...leftOutOf(elsewhere), ...commitOf(headOf(clone, git)) };
   const message = `semantic-cucumber: ${descriptor.name}, published ${now.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
   const committed = git([...(hasIdentity(clone, git) ? [] : IDENTITY), 'commit', '--quiet', '-m', message], clone);
   if (!committed.ok) throw new HubRefused('commit-failed', committed.stderr.trim());
   const pushed = git(['push', '--quiet', 'origin', 'HEAD'], clone);
   if (!pushed.ok) {
-    if (/rejected|fetch first|non-fast-forward/i.test(pushed.stderr)) return 'rejected';
-    throw new HubRefused(refusalOf(pushed.stderr), pushed.stderr.trim());
+    const failure = pushFailureOf(pushed.stderr);
+    if (failure === 'race') return 'race';
+    throw new HubRefused(failure, pushed.stderr.trim());
   }
-  return { pushed: true, projects: projects.length, ...commitOf(headOf(clone, git)) };
+  return { pushed: true, projects: projects.length, pages, ...leftOutOf(elsewhere), ...commitOf(headOf(clone, git)) };
+}
+
+function acceptAddressesOf({ id, address }: { readonly id: string; readonly address: string }, hub: ProjectStore, store: ProjectStore): void {
+  const [held, here] = [hub.described(id), store.described(id)];
+  if (held !== undefined && [held, here].some((known) => known?.repository !== undefined && shareAnAddress({ repository: address }, known))) store.acceptOrigin(id, held);
+}
+
+function leftOutOf(elsewhere: readonly { readonly said: string }[]): { leftOut?: readonly string[] } {
+  return elsewhere.length === 0 ? {} : { leftOut: elsewhere.map(({ said }) => said) };
 }
 
 function commitOf(commit: string | undefined): { commit?: string } {

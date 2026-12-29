@@ -1,26 +1,19 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-  Drivers,
-  MessageBusDriver,
-  DocumentDriver,
-  RedisDriver,
-  SqlDriver,
-  PushDriver,
-  WiremockDriver,
-  back,
-  cacheDriver,
-  documentDriver,
-  httpDriver,
-  busDriver,
-  sqlDriver,
-} from '../../src';
+import { back } from '../../src';
+import { MessageBusDriver } from '../../src/bus/message-bus.driver';
+import { CacheDriver } from '../../src/cache/cache.driver';
+import { DocumentDriver } from '../../src/document/document.driver';
+import { WiremockDriver } from '../../src/http/wiremock.driver';
+import { PushDriver } from '../../src/push/push.driver';
+import { SqlDriver } from '../../src/sql/sql.driver';
+import type { Adapters } from '../../src/adapters';
+import { cacheDriver, documentDriver, httpDriver, busDriver, sqlDriver, forgetDrivers } from '../../src/internal';
 import { pushDriver } from '../../src/internal';
-import type { PushClient } from '../../src';
 
-const fakePushClient: PushClient = { async open() {}, async close() {} };
+const fakePushClient: Adapters.PushClient = { async open() {}, async close() {} };
 
 // `activate()` fills the global registry: each test starts from an empty one, or a driver leaks into the next.
-afterEach(() => Drivers.forget());
+afterEach(() => forgetDrivers());
 
 const dbConfig = { url: 'mysql://u:p@localhost:3306/d' };
 
@@ -36,8 +29,8 @@ describe('back() registers the drivers of its families', () => {
     expect(sqlDriver()).toBeInstanceOf(SqlDriver);
   });
 
-  it('withApi registers the http driver (WireMock)', () => {
-    back().withApi({ baseUrl: 'http://localhost:8081' }).activate();
+  it('withExternalApis registers the http driver (WireMock)', () => {
+    back().withExternalApis({ mockUrl: 'http://localhost:8081' }).activate();
     expect(httpDriver()).toBeInstanceOf(WiremockDriver);
   });
 
@@ -51,9 +44,9 @@ describe('back() registers the drivers of its families', () => {
     expect(busDriver('audit')).not.toBe(busDriver());
   });
 
-  it('refuses a second withApi rather than replacing the first, naming both and the mount point a second mock server needs', () => {
-    const declaringTwice = () => back().withApi({ baseUrl: 'http://mock-a:8081' }).withApi({ baseUrl: 'http://mock-b:8082' });
-    expect(declaringTwice).toThrow(/withApi is declared twice[\s\S]*http:\/\/mock-a:8081[\s\S]*http:\/\/mock-b:8082/);
+  it('refuses a second withExternalApis rather than replacing the first, naming both and the mount point a second mock server needs', () => {
+    const declaringTwice = () => back().withExternalApis({ mockUrl: 'http://mock-a:8081' }).withExternalApis({ mockUrl: 'http://mock-b:8082' });
+    expect(declaringTwice).toThrow(/withExternalApis is declared twice[\s\S]*http:\/\/mock-a:8081[\s\S]*http:\/\/mock-b:8082/);
     expect(declaringTwice).toThrow(/mocks\.mountPoints/);
     expect(declaringTwice).not.toThrow(/tell them apart by their paths/);
   });
@@ -67,10 +60,32 @@ describe('back() registers the drivers of its families', () => {
     expect(pushDriver()).toBeInstanceOf(PushDriver);
   });
 
+  it('refuses a second withPush rather than replacing the first channel', () => {
+    expect(() => back().withPush(fakePushClient).withPush('websocket', { url: 'ws://localhost:8080' })).toThrow(/withPush is declared twice/);
+  });
+
   it('accumulates several families in one activate', () => {
-    back().withDatabase(dbConfig).withApi({ baseUrl: 'http://localhost:8081' }).activate();
+    back().withDatabase(dbConfig).withExternalApis({ mockUrl: 'http://localhost:8081' }).activate();
     expect(sqlDriver()).toBeInstanceOf(SqlDriver);
     expect(httpDriver()).toBeInstanceOf(WiremockDriver);
+  });
+});
+
+describe('back() declared family after family', () => {
+  it('keeps every family declared before the last one', () => {
+    back()
+      .withExternalApis({ mockUrl: 'http://localhost:8081' })
+      .withDatabase(dbConfig)
+      .withCache({ url: 'redis://localhost:6379' })
+      .withBus({ url: 'kafka://localhost:9094' })
+      .withPush(fakePushClient)
+      .activate();
+
+    expect(httpDriver()).toBeInstanceOf(WiremockDriver);
+    expect(sqlDriver()).toBeInstanceOf(SqlDriver);
+    expect(cacheDriver()).toBeInstanceOf(CacheDriver);
+    expect(busDriver()).toBeInstanceOf(MessageBusDriver);
+    expect(pushDriver()).toBeInstanceOf(PushDriver);
   });
 });
 
@@ -129,7 +144,7 @@ describe('the URL of a database chooses its engine, inside the model of the view
   it('declares caches by URL, named like databases', () => {
     back().withCache({ url: 'redis://localhost:6379' }).withCache('sessions', { url: 'redis://localhost:6380' }).activate();
 
-    expect(cacheDriver()).toBeInstanceOf(RedisDriver);
+    expect(cacheDriver()).toBeInstanceOf(CacheDriver);
     expect(cacheDriver('sessions')).not.toBe(cacheDriver());
     expect(() => cacheDriver('other', 'cache:other')).toThrow(/No cache "other" in the infra, needed by the view "cache:other".*withCache\('other', /);
   });
@@ -150,7 +165,7 @@ describe('back() carries the outgoing transport (how the library calls the SUT)'
   });
 
   it('keeps the address through the families added after it', () => {
-    expect(back({ send: vi.fn(), baseUrl: 'http://sut:8080' }).withApi({ baseUrl: 'http://mock' }).baseUrl).toBe('http://sut:8080');
+    expect(back({ send: vi.fn(), baseUrl: 'http://sut:8080' }).withExternalApis({ mockUrl: 'http://mock' }).baseUrl).toBe('http://sut:8080');
   });
 
   it('back({ baseUrl }) carries the sendRequest as a baseUrl shorthand', () => {
@@ -167,17 +182,26 @@ describe('back() carries the outgoing transport (how the library calls the SUT)'
   });
 });
 
-describe('back() carries the event transport of the emitting families', () => {
-  it('has no publishEvent while no emitting family is wired', () => {
-    expect(back().withDatabase(dbConfig).publishEvent).toBeUndefined();
+describe('back() carries the message transport of the emitting families', () => {
+  it('has no publishMessage while no emitting family is wired', () => {
+    expect(back().withDatabase(dbConfig).publishMessage).toBeUndefined();
   });
 
-  it('withBus wires a publishEvent on the default bus', () => {
-    expect(typeof back().withBus({ url: 'kafka://b:9092' }).publishEvent).toBe('function');
+  it('withBus wires a publishMessage on the default bus', () => {
+    expect(typeof back().withBus({ url: 'kafka://b:9092' }).publishMessage).toBe('function');
   });
 
-  it('a named bus alone wires no publishEvent: events go out on the default bus', () => {
-    expect(back().withBus('audit', { url: 'kafka://b:9092' }).publishEvent).toBeUndefined();
+  it('a named bus alone wires no publishMessage: events go out on the default bus', () => {
+    expect(back().withBus('audit', { url: 'kafka://b:9092' }).publishMessage).toBeUndefined();
+  });
+
+  it('offers each named bus to the messages that name it, with its own factories', () => {
+    const orders = (eventName: string, payload: unknown) => ({ type: eventName, payload });
+    const infra = back().withBus({ url: 'kafka://a:9092' }).withBus('audit', { url: 'kafka://b:9092', messageFactories: { orders } });
+
+    expect(Object.keys(infra.namedBuses)).toEqual(['audit']);
+    expect(infra.namedBuses['audit']!.messageFactories).toEqual({ orders });
+    expect(typeof infra.namedBuses['audit']!.publishMessage).toBe('function');
   });
 
   // The format of a message is its producer's, declared where its channel is.

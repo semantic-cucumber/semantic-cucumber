@@ -3,20 +3,20 @@ import { actorSource, databaseViewSource, pageSource, systemSource, tableParts }
 
 describe('the generated sources', () => {
   it('declares an actor as a class of its kind', () => {
-    expect(actorSource('catalog merchandiser', 'Human')).toBe(
+    expect(actorSource('catalog merchandiser', 'Human', 'back')).toBe(
       "import { Actors } from '@semantic-cucumber/cucumber';\n\nexport class CatalogMerchandiser extends Actors.Human {}\n",
     );
   });
 
   it('declares a system without behaviour with create, its name written once', () => {
-    const source = systemSource('order-api', 'ExternalAPI', false, '  ');
-    expect(source).toContain('export const orderApi = Systems.ExternalAPI.create({');
+    const source = systemSource('order-api', 'ExternalApi', false, '  ');
+    expect(source).toContain('export const orderApi = Systems.ExternalApi.create({');
     expect(source).toContain("  name: 'order-api',\n  operations: {},");
     expect(source.match(/order-api/g)).toHaveLength(1);
   });
 
   it('declares a system with behaviour as a subclass of with, a mailbox as any other system', () => {
-    expect(systemSource('order-api', 'ExternalAPI', true, '  ')).toContain('class OrderApi extends Systems.ExternalAPI.with({');
+    expect(systemSource('order-api', 'ExternalApi', true, '  ')).toContain('class OrderApi extends Systems.ExternalApi.with({');
     const mailbox = systemSource('outbox', 'Mailbox', true, '    ');
     expect(mailbox).toContain('class Outbox extends Systems.Mailbox.with({\n    name: \'outbox\',');
     expect(mailbox).toContain('export const outbox = Outbox.create();');
@@ -39,7 +39,7 @@ describe('the generated sources', () => {
   it('declares a database view without a reset: deleting is written by the project', () => {
     const source = databaseViewSource('orders', 'orders', '  ');
     expect(source).toContain("class OrdersDb extends Systems.SqlDatabase.with({\n  name: 'db:orders',\n  tables: {\n    orders: table<OrdersRow>('orders'),\n  },\n}) {}");
-    expect(source).toContain('export const ordersDb = new OrdersDb();');
+    expect(source).toContain('export const ordersDb = OrdersDb.create();');
     expect(source).not.toContain('reset');
   });
 

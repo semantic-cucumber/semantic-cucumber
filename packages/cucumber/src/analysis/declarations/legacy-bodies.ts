@@ -13,7 +13,7 @@ export interface UnusedLegacyBody {
 /** The scenarios with a step no semantic phrase plays: there, a `.forLegacyScenarios` body plays instead. */
 export function scenariosWithPlainSteps(
   occurrences: readonly StepOccurrence[],
-  declarations: readonly StepDeclaration[],
+  declarations: readonly Pick<StepDeclaration, 'operation' | 'pattern'>[],
   matcher: StepMatcher,
 ): Set<string> {
   const semantic = declarations.filter((declaration) => declaration.operation !== undefined && !(declaration.pattern instanceof RegExp));

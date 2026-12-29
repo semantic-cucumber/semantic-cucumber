@@ -236,14 +236,17 @@ describe('the dependencies, rights and contexts of a use case sheet', () => {
 });
 
 describe('the effects and the undeclared of a use case sheet', () => {
-  it('draws the icon of a mail, of an event and of a page, none for another family', () => {
+  it('draws the icon of a mail, of an event, of a page and of the states of the service, none for another family', () => {
     const effect = (family: string) => ({ family, label: family, generic: false, system: 'outbox', nature: family });
-    const body = drawn({ effects: ['mail', 'event', 'ui', 'database'].map(effect) });
+    const body = drawn({ effects: ['mail', 'event', 'ui', 'database', 'cache', 'storage', 'grpc'].map(effect) });
 
     expect(Array.from(body.querySelectorAll('.fx')).map((line) => line.querySelector('svg')?.getAttribute('class') ?? null)).toEqual([
       'fxi mail',
       'fxi evt',
       'fxi ui',
+      'fxi db',
+      'fxi store',
+      'fxi store',
       null,
     ]);
   });

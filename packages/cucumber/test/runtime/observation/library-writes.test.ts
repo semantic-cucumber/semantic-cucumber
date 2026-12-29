@@ -1,17 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import type { Observable } from '@semantic-cucumber/system';
 import { ScenarioObservation } from '../../../src/runtime/observation/observation';
+import { builtByLibrary } from '../../built-by-library';
 
 function storageKey(name: string) {
   let kept = 'nothing';
-  const system = {
+  const system = builtByLibrary({
     name,
     form: 'state',
     readsPresent: true,
     mark: async () => kept,
     since: async () => kept,
     fingerprint: async () => kept,
-  } as Observable<unknown, unknown>;
+  }) as Observable<unknown, unknown>;
   return { system, keep: (value: string) => (kept = value) };
 }
 

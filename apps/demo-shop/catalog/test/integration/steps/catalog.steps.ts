@@ -29,7 +29,7 @@ Given.Fact('{sku:string} has these reviews:').applyIn(catalogDb, (catalogDb, { s
   }),
 );
 
-Given.Fact('customers knows the customer as {name:string}').applyIn(customers.readProfile, (readProfile, { name }) => readProfile.succeeds({ name }));
+Given.Fact('customers knows the customer as {name:string}').applyIn(customers.readProfile, (readProfile, { name }) => readProfile.succeedsWith(200, { name }));
 
 Given.Fact("the customer's account no longer exists").applyIn(customers.readProfile, (readProfile) => readProfile.failsWith(401));
 

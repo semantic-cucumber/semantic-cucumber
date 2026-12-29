@@ -12,7 +12,7 @@ describe('the infra a project builds', () => {
   });
 
   it('follows an infra given by name to its constant, in the same file', () => {
-    const source = `${init('infra: browser')}\nconst browser = front({ baseUrl: 'http://localhost:4200' }).withApi(api);\n`;
+    const source = `${init('infra: browser')}\nconst browser = front({ baseUrl: 'http://localhost:4200' }).withExternalApis(api);\n`;
 
     expect(readInfra([{ file: '/p/semantics/init.ts', source }])).toEqual({ initFile: '/p/semantics/init.ts', shape: 'front' });
   });
@@ -29,7 +29,7 @@ describe('the infra a project builds', () => {
 
   it('follows an infra to a module of the project the analysis did not read, a front that imports no step library', () => {
     const source = `import { infra } from './browser';\n${init('infra')}`;
-    const modules = new Map([['/p/semantics/browser.ts', "import { front } from '@semantic-cucumber/playwright';\n\nexport const infra = front({ baseUrl: 'http://localhost:4200' });\n"]]);
+    const modules = new Map([['/p/semantics/browser.ts', "import { front } from '@semantic-cucumber/system';\n\nexport const infra = front({ baseUrl: 'http://localhost:4200' });\n"]]);
 
     expect(readInfra([{ file: '/p/semantics/init.ts', source }], (file) => modules.get(file))).toEqual({ initFile: '/p/semantics/init.ts', shape: 'front' });
   });
@@ -44,6 +44,14 @@ describe('the infra a project builds', () => {
     const later = "infra: async () => {\n    const { databaseUrl } = await startContainers();\n    return back({ baseUrl: 'http://localhost:3011' }).withDatabase({ url: databaseUrl });\n  }";
 
     expect(readInfra([{ file: '/p/semantics/init.ts', source: init(later) }])).toEqual({ initFile: '/p/semantics/init.ts', shape: 'back' });
+  });
+
+  it.each([
+    ['returned at once by a function', init('infra: async () => front({ url })')],
+    ['returned at once by a function that says its type', init('infra: async (): Promise<Infra> => front({ url })')],
+    ['held by a constant that says its type', `${init('infra')}\nconst infra: Front = front({ url });\n`],
+  ])('reads the builder of an infra %s', (_form, source) => {
+    expect(readInfra([{ file: '/p/semantics/init.ts', source }])?.shape).toBe('front');
   });
 
   it('knows the file that calls initSemantics even when its infra cannot be read', () => {

@@ -30,7 +30,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/customers/me\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"c-alice\\\",\\n  \\\"email\\\": \\\"alice@demo-shop.test\\\",\\n  \\\"name\\\": \\\"Alice\\\",\\n  \\\"addresses\\\": []\\n}\"}"
+       ],
+       "system": "GET /customers/me"
+      }
+     ]
     },
     "inputs": [
      {
@@ -85,6 +96,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/customers/me\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"c-alice\\\",\\n  \\\"email\\\": \\\"alice@demo-shop.test\\\",\\n  \\\"name\\\": \\\"Alice\\\",\\n  \\\"addresses\\\": []\\n}\"}"
+      ],
+      "system": "GET /customers/me"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -317,7 +339,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/customers/me\",\"responseStatus\":\"401\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"A signed-in customer is required.\\\"\\n}\"}"
+       ],
+       "system": "GET /customers/me"
+      }
+     ]
     },
     "inputs": [
      {
@@ -372,6 +405,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/customers/me\",\"responseStatus\":\"401\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"A signed-in customer is required.\\\"\\n}\"}"
+      ],
+      "system": "GET /customers/me"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -604,7 +648,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/customers/me/addresses\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Paris\\\"}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"<uuid>\\\",\\n  \\\"preference\\\": \\\"DEFAULT\\\"\\n}\"}"
+       ],
+       "system": "POST /customers/me/addresses"
+      }
+     ]
     },
     "inputs": [
      {
@@ -686,6 +741,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/customers/me/addresses\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"75002\\\",\\\"city\\\":\\\"Paris\\\"}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"<uuid>\\\",\\n  \\\"preference\\\": \\\"DEFAULT\\\"\\n}\"}"
+      ],
+      "system": "POST /customers/me/addresses"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -966,7 +1032,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/customers/me/addresses\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"7500\\\",\\\"city\\\":\\\"Paris\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"postalCode must be five digits.\\\"\\n}\"}"
+       ],
+       "system": "POST /customers/me/addresses"
+      }
+     ]
     },
     "inputs": [
      {
@@ -1009,7 +1086,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:customers"
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers"
      }
     ],
     "returns": [],
@@ -1030,6 +1109,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/customers/me/addresses\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"line\\\":\\\"1 rue de la Paix\\\",\\\"postalCode\\\":\\\"7500\\\",\\\"city\\\":\\\"Paris\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"postalCode must be five digits.\\\"\\n}\"}"
+      ],
+      "system": "POST /customers/me/addresses"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -1080,6 +1170,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
       "kind": "absence",
       "label": "no address is recorded",
       "system": "db:customers"
@@ -1278,7 +1372,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/customers/me/addresses/a-work/default\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"a-work\\\",\\n  \\\"preference\\\": \\\"DEFAULT\\\"\\n}\"}"
+       ],
+       "system": "POST /customers/me/addresses/a-work/default"
+      }
+     ]
     },
     "inputs": [
      {
@@ -1374,6 +1479,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/customers/me/addresses/a-work/default\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"a-work\\\",\\n  \\\"preference\\\": \\\"DEFAULT\\\"\\n}\"}"
+      ],
+      "system": "POST /customers/me/addresses/a-work/default"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -1729,7 +1845,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"DELETE\",\"url\":\"/customers/me\",\"responseStatus\":\"204\"}"
+       ],
+       "system": "DELETE /customers/me"
+      }
+     ]
     },
     "inputs": [
      {
@@ -1880,6 +2007,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"DELETE\",\"url\":\"/customers/me\",\"responseStatus\":\"204\"}"
+      ],
+      "system": "DELETE /customers/me"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -2297,7 +2435,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"DELETE\",\"url\":\"/customers/me\",\"responseStatus\":\"401\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"A signed-in customer is required.\\\"\\n}\"}"
+       ],
+       "system": "DELETE /customers/me"
+      }
+     ]
     },
     "inputs": [
      {
@@ -2352,7 +2501,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:customers"
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers"
      }
     ],
     "returns": [],
@@ -2373,6 +2524,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"DELETE\",\"url\":\"/customers/me\",\"responseStatus\":\"401\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"A signed-in customer is required.\\\"\\n}\"}"
+      ],
+      "system": "DELETE /customers/me"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -2435,6 +2597,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
       "kind": "absence",
       "label": "no account is changed",
       "system": "db:customers"
@@ -2679,7 +2845,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/delivery-addresses/alice%40demo-shop.test\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"a-home\\\",\\n  \\\"line\\\": \\\"1 rue de la Paix\\\",\\n  \\\"postalCode\\\": \\\"75002\\\",\\n  \\\"city\\\": \\\"Paris\\\",\\n  \\\"preference\\\": \\\"DEFAULT\\\"\\n}\"}"
+       ],
+       "system": "GET /delivery-addresses/alice%40demo-shop.test"
+      }
+     ]
     },
     "inputs": [
      {
@@ -2746,6 +2923,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/delivery-addresses/alice%40demo-shop.test\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"a-home\\\",\\n  \\\"line\\\": \\\"1 rue de la Paix\\\",\\n  \\\"postalCode\\\": \\\"75002\\\",\\n  \\\"city\\\": \\\"Paris\\\",\\n  \\\"preference\\\": \\\"DEFAULT\\\"\\n}\"}"
+      ],
+      "system": "GET /delivery-addresses/alice%40demo-shop.test"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -3074,7 +3262,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/delivery-addresses/alice%40demo-shop.test\",\"responseStatus\":\"404\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No default address for alice@demo-shop.test.\\\"\\n}\"}"
+       ],
+       "system": "GET /delivery-addresses/alice%40demo-shop.test"
+      }
+     ]
     },
     "inputs": [
      {
@@ -3129,6 +3328,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/delivery-addresses/alice%40demo-shop.test\",\"responseStatus\":\"404\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No default address for alice@demo-shop.test.\\\"\\n}\"}"
+      ],
+      "system": "GET /delivery-addresses/alice%40demo-shop.test"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -3385,7 +3595,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/delivery-addresses/alice%40demo-shop.test\",\"responseStatus\":\"403\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"The read-addresses right is required.\\\"\\n}\"}"
+       ],
+       "system": "GET /delivery-addresses/alice%40demo-shop.test"
+      }
+     ]
     },
     "inputs": [
      {
@@ -3452,6 +3673,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/delivery-addresses/alice%40demo-shop.test\",\"responseStatus\":\"403\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"The read-addresses right is required.\\\"\\n}\"}"
+      ],
+      "system": "GET /delivery-addresses/alice%40demo-shop.test"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -3720,7 +3952,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/sessions\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"email\\\":\\\"alice@demo-shop.test\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"token\\\": \\\"<redacted>\\\"\\n}\"}"
+       ],
+       "system": "POST /sessions"
+      }
+     ]
     },
     "inputs": [
      {
@@ -3775,6 +4018,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/sessions\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"email\\\":\\\"alice@demo-shop.test\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"token\\\": \\\"<redacted>\\\"\\n}\"}"
+      ],
+      "system": "POST /sessions"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4007,7 +4261,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/sessions\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"email\\\":\\\"alice@demo-shop.test\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Wrong e-mail or password.\\\"\\n}\"}"
+       ],
+       "system": "POST /sessions"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4089,6 +4354,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/sessions\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"email\\\":\\\"alice@demo-shop.test\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Wrong e-mail or password.\\\"\\n}\"}"
+      ],
+      "system": "POST /sessions"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4325,7 +4601,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/sessions\",\"responseStatus\":\"429\",\"bodyText\":\"{\\\"email\\\":\\\"alice@demo-shop.test\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Too many failed attempts: try again later.\\\"\\n}\"}"
+       ],
+       "system": "POST /sessions"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4368,7 +4655,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:customers"
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers"
      }
     ],
     "returns": [],
@@ -4389,6 +4678,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/sessions\",\"responseStatus\":\"429\",\"bodyText\":\"{\\\"email\\\":\\\"alice@demo-shop.test\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Too many failed attempts: try again later.\\\"\\n}\"}"
+      ],
+      "system": "POST /sessions"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4439,6 +4739,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
       "kind": "absence",
       "label": "no account is changed",
       "system": "db:customers"
@@ -4667,7 +4971,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/sessions\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Wrong e-mail or password.\\\"\\n}\"}"
+       ],
+       "system": "POST /sessions"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4723,6 +5038,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/sessions\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"email\\\":\\\"bob@demo-shop.test\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Wrong e-mail or password.\\\"\\n}\"}"
+      ],
+      "system": "POST /sessions"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4990,7 +5316,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/customers\",\"responseStatus\":\"409\",\"bodyText\":\"{\\\"email\\\":\\\"alice@demo-shop.test\\\",\\\"name\\\":\\\"Alice\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"An account already uses this e-mail.\\\"\\n}\"}"
+       ],
+       "system": "POST /customers"
+      }
+     ]
     },
     "inputs": [
      {
@@ -5033,7 +5370,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "bus:customers"
+      "sub": null,
+      "system": "bus:customers",
+      "title": "customers"
      },
      {
       "check": "verified",
@@ -5043,7 +5382,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:customers"
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers"
      }
     ],
     "returns": [],
@@ -5064,6 +5405,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/customers\",\"responseStatus\":\"409\",\"bodyText\":\"{\\\"email\\\":\\\"alice@demo-shop.test\\\",\\\"name\\\":\\\"Alice\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"An account already uses this e-mail.\\\"\\n}\"}"
+      ],
+      "system": "POST /customers"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5114,6 +5466,10 @@
      {
       "check": "verified",
       "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
       "kind": "absence",
       "label": "customers announces nothing",
       "system": "bus:customers"
@@ -5121,6 +5477,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
       "kind": "absence",
       "label": "no account is created",
       "system": "db:customers"
@@ -5369,7 +5729,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/customers\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"email\\\":\\\"carol\\\",\\\"name\\\":\\\"Carol\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"email must be an e-mail address.\\\"\\n}\"}"
+       ],
+       "system": "POST /customers"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -5385,7 +5756,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:customers"
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers"
      }
     ],
     "returns": [],
@@ -5406,6 +5779,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/customers\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"email\\\":\\\"carol\\\",\\\"name\\\":\\\"Carol\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"email must be an e-mail address.\\\"\\n}\"}"
+      ],
+      "system": "POST /customers"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5428,6 +5812,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
       "kind": "absence",
       "label": "no account is created",
       "system": "db:customers"
@@ -5586,7 +5974,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/customers\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"email\\\":\\\"carol@demo-shop.test\\\",\\\"name\\\":\\\"Carol\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"password must hold at least 8 characters.\\\"\\n}\"}"
+       ],
+       "system": "POST /customers"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -5602,7 +6001,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:customers"
+      "sub": null,
+      "system": "db:customers",
+      "title": "customers"
      }
     ],
     "returns": [],
@@ -5623,6 +6024,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/customers\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"email\\\":\\\"carol@demo-shop.test\\\",\\\"name\\\":\\\"Carol\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"password must hold at least 8 characters.\\\"\\n}\"}"
+      ],
+      "system": "POST /customers"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5645,6 +6057,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "customers"
+      },
       "kind": "absence",
       "label": "no account is created",
       "system": "db:customers"
@@ -5803,7 +6219,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/customers\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"email\\\":\\\"carol@demo-shop.test\\\",\\\"name\\\":\\\"Carol\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"<uuid>\\\"\\n}\"}"
+       ],
+       "system": "POST /customers"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -5887,6 +6314,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/customers\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"email\\\":\\\"carol@demo-shop.test\\\",\\\"name\\\":\\\"Carol\\\",\\\"password\\\":\\\"<redacted>\\\"}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"<uuid>\\\"\\n}\"}"
+      ],
+      "system": "POST /customers"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5914,7 +6352,7 @@
       },
       "kind": "tile",
       "label": {
-       "systemLabel": "Event"
+       "systemLabel": "Message bus"
       },
       "payloads": [
        {
@@ -6171,7 +6609,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/customers/c-alice\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"c-alice\\\",\\n  \\\"email\\\": \\\"alice@demo-shop.test\\\",\\n  \\\"name\\\": \\\"Alice\\\",\\n  \\\"addresses\\\": []\\n}\"}"
+       ],
+       "system": "GET /customers/c-alice"
+      }
+     ]
     },
     "inputs": [
      {
@@ -6227,6 +6676,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/customers/c-alice\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"c-alice\\\",\\n  \\\"email\\\": \\\"alice@demo-shop.test\\\",\\n  \\\"name\\\": \\\"Alice\\\",\\n  \\\"addresses\\\": []\\n}\"}"
+      ],
+      "system": "GET /customers/c-alice"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -6542,7 +7002,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/customers/c-alice\",\"responseStatus\":\"403\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Not allowed on this account.\\\"\\n}\"}"
+       ],
+       "system": "GET /customers/c-alice"
+      }
+     ]
     },
     "inputs": [
      {
@@ -6598,6 +7069,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/customers/c-alice\",\"responseStatus\":\"403\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Not allowed on this account.\\\"\\n}\"}"
+      ],
+      "system": "GET /customers/c-alice"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",

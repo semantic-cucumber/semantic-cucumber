@@ -1,4 +1,6 @@
 dialog.sheet.uc-dlg-wide, dialog.sheet#detail { width:min(760px,100vw); }
+/* A table of a real database has a dozen columns: at the width of a sheet, each value broke a letter a line. */
+dialog.sheet#ucPayloadDlg { width:min(980px,100vw); }
 dialog.sheet.inc-box-dlg, dialog.sheet#eventDlg { width:min(1240px,100vw); }
 dialog.sheet.inc-example-dlg { width:min(980px,100vw); }
 .inc-example-dlg .inc-example { min-width:0; }

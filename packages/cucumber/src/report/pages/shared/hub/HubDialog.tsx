@@ -1,7 +1,7 @@
 import type { Ref } from 'preact';
 import { usePageContext } from '../../../shell/start/page-context';
 import { shownAt } from '../../../ui/text/shown';
-import type { ExchangeShown, HubScreen, HubStep, WrittenFiles } from './hub-view';
+import type { ExchangeShown, HubScreen, HubStep, PagesChoiceTexts, WrittenFiles } from './hub-view';
 import { GuideLink } from './GuideLink';
 
 /** The bodies of the dialog, one shown at a time. */
@@ -14,10 +14,12 @@ export interface HubDialogState {
   readonly kindChosen: boolean;
   readonly tool: 'gitlab' | 'github';
   readonly toolChosen: boolean;
-  readonly check: { readonly failed: boolean; readonly said: string } | null;
+  readonly check: { readonly failed: boolean; readonly said: string; readonly detail?: string } | null;
   readonly checking: boolean;
   readonly written: WrittenFiles | null;
   readonly url: string;
+  /** Whether the pages go with the results. */
+  readonly pages: boolean;
   readonly exchange: ExchangeShown | null;
   readonly closable: boolean;
   readonly invited: boolean;
@@ -29,6 +31,7 @@ export interface HubDialogGestures {
   readonly next: () => void;
   readonly chooseTool: (tool: 'gitlab' | 'github') => void;
   readonly save: () => void;
+  readonly choosePages: (pages: boolean) => void;
 }
 
 /** A class toggled on an element: none before the first gesture, empty once taken off. */
@@ -66,6 +69,51 @@ function FilesList({ files, path }: { readonly files: WrittenFiles; readonly pat
 }
 
 /** The guided procedure: what the repository holds (a project of none), its creation, the files written, the exchange. */
+function GitDetail({ detail, id, path }: { readonly detail: string | undefined; readonly id: string; readonly path: string }) {
+  return detail === undefined ? null : (
+    <pre class="hub-detail" id={id} {...shownAt(path)}>
+      {detail}
+    </pre>
+  );
+}
+
+function ExchangeOutcome({ exchange }: { readonly exchange: ExchangeShown | null }) {
+  return (
+    <>
+      <p
+        class={exchange === null ? 'hub-check' : `hub-check ${exchange.state}`}
+        id="hubOutcome"
+        role="status"
+        {...(exchange === null || exchange.files !== null ? {} : shownAt('exchange.said'))}
+      >
+        {exchange === null ? null : exchange.files === null ? exchange.said : <FilesList files={exchange.files} path="exchange.files" />}
+      </p>
+      <GitDetail detail={exchange?.detail} id="hubDetail" path="exchange.detail" />
+    </>
+  );
+}
+
+function PagesChoice(props: { readonly texts: PagesChoiceTexts; readonly pages: boolean; readonly hidden: boolean; readonly onChoose: (pages: boolean) => void }) {
+  const { translate } = usePageContext();
+  const { texts, pages, hidden, onChoose } = props;
+  const option = (value: boolean, name: 'with' | 'without', say: 'withSay' | 'withoutSay') => (
+    <label class={pages === value ? 'on' : undefined}>
+      <input type="radio" name="hubPages" value={name} checked={pages === value} onChange={() => onChoose(value)} />
+      <b {...shownAt(`saved.pages.${name}`)}>{translate(texts[name])}</b>
+      <small {...shownAt(`saved.pages.${say}`)}>{translate(texts[say])}</small>
+    </label>
+  );
+  return (
+    <div class="hub-choice" id="hubPages" role="radiogroup" aria-labelledby="hubPagesQuestion" hidden={hidden}>
+      <p id="hubPagesQuestion" {...shownAt('saved.pages.question')}>
+        {translate(texts.question)}
+      </p>
+      {option(false, 'without', 'withoutSay')}
+      {option(true, 'with', 'withSay')}
+    </div>
+  );
+}
+
 export function HubDialog(props: {
   readonly screen: HubScreen;
   readonly guide: string;
@@ -174,6 +222,7 @@ export function HubDialog(props: {
         >
           {state.check?.said ?? ''}
         </p>
+        <GitDetail detail={state.check?.detail} id="hubErrorDetail" path="check.detail" />
         <div class="hub-row">
           {close('create.cancel', translate(create.cancel))}
           <button class="btn primary" type="button" id="hubSave" disabled={state.checking} {...shownAt('create.verify')} onClick={gestures.save}>
@@ -190,6 +239,7 @@ export function HubDialog(props: {
         <p class="hub-warn" id="hubWarning" hidden={state.written !== null && !state.url} {...shownAt('saved.warning')}>
           {translate(saved.warning)}
         </p>
+        <PagesChoice texts={saved.pages} pages={state.pages} hidden={state.written !== null && !state.url} onChoose={gestures.choosePages} />
         <div class="hub-row">
           {close('saved.later', translate(saved.later))}
           <button class="btn primary" type="button" data-hub-publish="" hidden={state.written !== null && !state.url} {...shownAt('saved.publish')}>
@@ -201,18 +251,7 @@ export function HubDialog(props: {
         <h2 id="hubDoneTitle" {...shownAt(state.exchange === null ? 'done.title' : 'exchange.title')}>
           {state.exchange === null ? translate(done.title) : state.exchange.title}
         </h2>
-        <p
-          class={state.exchange === null ? 'hub-check' : `hub-check ${state.exchange.state}`}
-          id="hubOutcome"
-          role="status"
-          {...(state.exchange === null || state.exchange.files !== null ? {} : shownAt('exchange.said'))}
-        >
-          {state.exchange === null ? null : state.exchange.files === null ? (
-            state.exchange.said
-          ) : (
-            <FilesList files={state.exchange.files} path="exchange.files" />
-          )}
-        </p>
+        <ExchangeOutcome exchange={state.exchange} />
         {done.invite === null ? null : (
           <div class="hub-invite" id="hubInvite" hidden={!state.invited}>
             <p {...shownAt('done.invite.said')}>{translate(done.invite.said)}</p>

@@ -45,7 +45,7 @@ export function siblingSteps(
     const onSystem = others.flatMap((other) => touchesOf(other).filter((touch) => touch.system === system).map((touch) => ({ other, part: touch.part })));
     // A step on a whole external API (`api.unavailable()`) sets each of its operations; on a view, a whole-system call is
     // one of its own methods, not every part.
-    const coversEveryPart = (touch: { part?: string }): boolean => touch.part === undefined && system.kind === 'ExternalAPI';
+    const coversEveryPart = (touch: { part?: string }): boolean => touch.part === undefined && system.kind === 'ExternalApi';
     const samePart = unique(onSystem.filter((touch) => touch.part === part || coversEveryPart(touch)).map((touch) => touch.other));
     const otherParts = unique(onSystem.filter((touch) => touch.part !== part).map((touch) => touch.other)).filter((other) => !samePart.includes(other));
     return [

@@ -25,4 +25,4 @@ const hideOrder = Operation.command({
   match: { method: 'POST', path: '/orders/:orderId/hide' },
 });
 
-export const orders = Systems.ExternalAPI.create({ name: 'orders', operations: { placeOrder, myOrders, orderById, cancelOrder, hideOrder } });
+export const orders = Systems.ExternalApi.create({ name: 'orders', operations: { placeOrder, myOrders, orderById, cancelOrder, hideOrder } });

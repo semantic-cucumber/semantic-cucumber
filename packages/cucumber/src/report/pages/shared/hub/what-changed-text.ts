@@ -1,6 +1,6 @@
 import type { MessageKey } from '../../../../i18n/catalogs';
 import type { Translate } from '../../../../i18n/translate';
-import type { ActionCasesMove, Change, DomainMove } from '../../../../workspace/history/trends/what-changed';
+import type { UseCaseCasesMove, Change, DomainMove } from '../../../../workspace/history/trends/what-changed';
 import type { ProjectCasesNews } from '../../../../workspace/sharing/publication/hub-news';
 import { percentOf, pointsBetween } from '../../../../model/judgements/project/coverage/percent';
 import { signed, signOf } from '../signed-change';
@@ -112,12 +112,12 @@ function toldAttachedRoutes(change: Extract<Change, { kind: 'attachedRoutes' }>,
   };
 }
 
-function casesOf(move: ActionCasesMove, form: 'splash.changes.gained' | 'splash.changes.lost', translate: ChangesTranslate): string {
+function casesOf(move: UseCaseCasesMove, form: 'splash.changes.gained' | 'splash.changes.lost', translate: ChangesTranslate): string {
   return translate(form, { action: move.action, cases: move.cases.map((kind) => caseName(kind, translate)).join(', ') });
 }
 
 /** The action that moved most, its cases named; the others counted. */
-function casesDetail(moves: readonly ActionCasesMove[], form: 'splash.changes.gained' | 'splash.changes.lost', translate: ChangesTranslate): string | undefined {
+function casesDetail(moves: readonly UseCaseCasesMove[], form: 'splash.changes.gained' | 'splash.changes.lost', translate: ChangesTranslate): string | undefined {
   const first = moves[0];
   if (first === undefined) return undefined;
   const said = casesOf(first, form, translate);

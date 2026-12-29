@@ -142,7 +142,7 @@ describe("the map of an application, the scenarios behind its arrows and their B
     expect([shown(document), key.defaultPrevented]).toEqual(['Withdrawals are published', true]);
   });
 
-  it('says of an event no service is tested receiving that no receiver is tested', async () => {
+  it('says of a message no service is tested receiving that no receiver is tested', async () => {
     const document = await page('', [chains[1]!, { ...chains[1]!, scenarios: [{ ...chains[1]!.scenarios[0]!, address: 'features/delete.feature:30', title: 'Deleting twice says so' }] }]);
 
     clickEdge(document, 'OrderDeleted');
@@ -383,7 +383,7 @@ describe("the map of an application, the scenarios behind its arrows and their B
     expect(onPath('.node.origin', 'data-service')).toEqual(['api']);
   });
 
-  it('draws what starts the shown scenario on its service: its actor with the icon of its kind, or the event it receives', async () => {
+  it('draws what starts the shown scenario on its service: its actor with the icon of its kind, or the message it receives', async () => {
     const document = await page();
 
     clickEdge(document, 'ProductWithdrawn');
@@ -438,7 +438,7 @@ describe("the map of an application, the scenarios behind its arrows and their B
     expect(few.querySelector('#amapArrow .amap-filter')).toBeNull();
   });
 
-  describe('what an event arrow proves', () => {
+  describe('what a message arrow proves', () => {
     const proof = (level: ArrowProof['level'], receivers: ArrowProof['receivers']): ArrowProof => ({ fromService: 'catalog', toService: 'api', eventId: 'ProductWithdrawn', level, deciding: [], receivers });
     const message = (payload: object) => JSON.stringify({ type: 'ProductWithdrawn', payload });
     const proven = proof('content', [
@@ -462,10 +462,10 @@ describe("the map of an application, the scenarios behind its arrows and their B
       const document = await proofPage([proven]);
 
       clickEdge(document, 'ProductWithdrawn');
-      expect(rated(document)).toEqual(['Fiabilité du lien : bonne', "Méthode : nom de l'événement et contenu des messages"]);
+      expect(rated(document)).toEqual(['Fiabilité du lien : bonne', "Méthode : nom et contenu des messages"]);
       expect(document.querySelector('#amapArrow .amap-proof-level b')?.className).toBe('content');
       expect(said(document)).toBe(
-        "1 scénario de api sur 4 reçoit un message de même forme que ce que catalog publie dans ses tests (mêmes champs, mêmes types) : l'événement a de bonnes chances d'être traité par les use cases de api qui le reçoivent. Les deux suites restent jouées séparément.",
+        "1 scénario de api sur 4 reçoit un message de même forme que ce que catalog publie dans ses tests (mêmes champs, mêmes types) : le message a de bonnes chances d'être traité par les use cases de api qui le reçoivent. Les deux suites restent jouées séparément.",
       );
       expect(document.querySelector('.amap-map .edge[data-event="ProductWithdrawn"]')?.classList.contains('unproven')).toBe(false);
     });
@@ -522,7 +522,7 @@ describe("the map of an application, the scenarios behind its arrows and their B
       expect(panelOf(document, 'Withdrawals are read').querySelector('.amap-differences')).toBeNull();
     });
 
-    it('names the step of a scenario sent the event to prepare it, not to play its reception', async () => {
+    it('names the step of a scenario sent the message to prepare it, not to play its reception', async () => {
       const prepared = proof('content', [
         { title: 'Watching a product', useCases: ['Push withdrawals'], status: 'credible', mismatches: [], step: 'given' },
         { title: 'Watching nothing', useCases: ['Push withdrawals'], status: 'hypothetical', mismatches: [{ kind: 'extra', path: 'sku' }], step: 'given' },
@@ -603,10 +603,10 @@ describe("the map of an application, the scenarios behind its arrows and their B
       const document = await proofPage([proof('name', [{ title: 'Withdrawals refused', useCases: ['Refuse withdrawals'], status: 'hypothetical', mismatches: [{ kind: 'extra', path: 'reason' }] }])]);
 
       expect(document.querySelector('.amap-map .edge[data-event="ProductWithdrawn"]')?.classList.contains('unproven')).toBe(true);
-      expect(document.querySelector('.map-legend i.unproven')?.parentElement?.textContent).toBe("lien établi par le seul nom de l'événement, car aucun scénario du récepteur ne reçoit un message de la forme de ceux que publie l'émetteur");
+      expect(document.querySelector('.map-legend i.unproven')?.parentElement?.textContent).toBe("lien établi par le seul nom du message, car aucun scénario du récepteur ne reçoit un message de la forme de ceux que publie l'émetteur");
       clickEdge(document, 'ProductWithdrawn');
-      expect(rated(document)).toEqual(['Fiabilité du lien : faible', "Méthode : nom de l'événement seulement"]);
-      expect(said(document)).toBe("Aucun scénario de api ne reçoit un message de la forme de ce que catalog publie dans ses tests : le lien ne repose que sur le nom de l'événement.");
+      expect(rated(document)).toEqual(['Fiabilité du lien : faible', "Méthode : nom du message seulement"]);
+      expect(said(document)).toBe("Aucun scénario de api ne reçoit un message de la forme de ce que catalog publie dans ses tests : le lien ne repose que sur le nom du message.");
     });
 
     it('says on which side messages are missing to compare, and keys no arrow apart', async () => {
@@ -615,26 +615,26 @@ describe("the map of an application, the scenarios behind its arrows and their B
 
       expect(document.querySelector('.map-legend i.unproven')).toBeNull();
       clickEdge(document, 'ProductWithdrawn');
-      expect(rated(document)).toEqual(['Fiabilité du lien : inconnue', "Méthode : nom de l'événement seulement"]);
+      expect(rated(document)).toEqual(['Fiabilité du lien : inconnue', "Méthode : nom du message seulement"]);
       expect(said(document)).toBe(
-        "Aucun scénario de api n'a de message enregistré dans son dernier run, peut-être plus ancien que ses scénarios : rien à comparer, le lien ne repose que sur le nom de l'événement.",
+        "Aucun scénario de api n'a de message enregistré dans son dernier run, peut-être plus ancien que ses scénarios : rien à comparer, le lien ne repose que sur le nom du message.",
       );
 
       const silent = await proofPage([{ ...stale, missing: 'published' }]);
       clickEdge(silent, 'ProductWithdrawn');
-      expect(said(silent)).toBe("catalog n'a publié aucun message de cet événement dans son dernier run : rien à comparer, le lien ne repose que sur le nom de l'événement.");
+      expect(said(silent)).toBe("catalog n'a pas publié ce message dans son dernier run : rien à comparer, le lien ne repose que sur le nom du message.");
     });
 
     it('says no more than the name joins an arrow it was given no proof for', async () => {
       const document = await proofPage([]);
 
       clickEdge(document, 'ProductWithdrawn');
-      expect(said(document)).toBe("Rien à comparer : le lien ne repose que sur le nom de l'événement.");
+      expect(said(document)).toBe("Rien à comparer : le lien ne repose que sur le nom du message.");
       expect(document.querySelector('#amapArrow .amap-receivers')).toBeNull();
     });
   });
 
-  it('draws the map even where no scenario crosses the services: an event arrow then lights alone, with no scenario under it', async () => {
+  it('draws the map even where no scenario crosses the services: a message arrow then lights alone, with no scenario under it', async () => {
     const document = await page('', []);
 
     clickEdge(document, 'ProductWithdrawn');
@@ -703,7 +703,7 @@ describe('the HTTP arrows of the map, and their scenarios', () => {
     expect(document.querySelectorAll('.amap-map .edge.path')).toHaveLength(0);
   });
 
-  it('follows the flow of the call into the events it leads to, telling them and lighting their arrows', async () => {
+  it('follows the flow of the call into the messages it leads to, telling them and lighting their arrows', async () => {
     const http = withHttp.http!;
     const flows = [[http.flows[0]![0]!, { fromService: 'catalog', toService: 'api', eventId: 'ProductWithdrawn', useCases: ['Read withdrawals'], depth: 1 }], []];
     const document = await render({ services, chains, exchanges: { ...withHttp, http: { ...http, flows } }, arrows, callScenarios: callers });
@@ -754,13 +754,13 @@ describe('the HTTP arrows of the map, and their scenarios', () => {
     expect(document.querySelectorAll('.amap-map .step-badge')).toHaveLength(0);
   });
 
-  it('tells on an event arrow what leads to it, from the call that started it, lighting and numbering the path', async () => {
+  it('tells on a message arrow what leads to it, from the call that started it, lighting and numbering the path', async () => {
     const http = withHttp.http!;
     const path = [http.flows[0]![0]!, { fromService: 'catalog', toService: 'api', eventId: 'ProductWithdrawn', useCases: ['Read withdrawals'], depth: 1 }];
     const document = await render({ services, chains, exchanges: { ...withHttp, http: { ...http, causes: [[path], []] } }, arrows, callScenarios: callers });
 
     clickEdge(document, 'ProductWithdrawn');
-    expect(document.querySelector('#amapArrow .amap-causes-title')?.textContent).toBe('Ce qui mène à cet événement');
+    expect(document.querySelector('#amapArrow .amap-causes-title')?.textContent).toBe('Ce qui mène à ce message');
     expect(Array.from(document.querySelectorAll('#amapArrow .amap-causes li')).map((line) => line.textContent)).toEqual([
       'api → catalog · GET /products/:sku · use case « Read a product »',
       'catalog → api · ProductWithdrawn · use case « Read withdrawals »',
@@ -805,7 +805,7 @@ describe('the HTTP arrows of the map, and their scenarios', () => {
       expect(document.querySelector('.amap-map .call[data-call="0"]')?.classList.contains('path')).toBe(true);
     });
 
-    it('draws who starts what leads to an event on the service where the path starts, from the scenario that makes its first call', async () => {
+    it('draws who starts what leads to a message on the service where the path starts, from the scenario that makes its first call', async () => {
       const document = await render({ services, chains, exchanges: twoRoutes([[[toStock, published]], []]), arrows, callScenarios: shopperReadsStock });
 
       clickEdge(document, 'ProductWithdrawn');
@@ -846,7 +846,7 @@ describe('the HTTP arrows of the map, and their scenarios', () => {
     expect(document.querySelectorAll('.amap-map .step-badge')).toHaveLength(0);
   });
 
-  it('tells nothing of what leads to an event arrow it knows no path to', async () => {
+  it('tells nothing of what leads to a message arrow it knows no path to', async () => {
     const document = await render({ services, chains, exchanges: withHttp, arrows, callScenarios: callers });
 
     clickEdge(document, 'ProductWithdrawn');
@@ -1031,7 +1031,7 @@ describe('a service clicked on the map: its links alone', () => {
   });
 });
 
-describe('the way to a clicked event arrow, and not the branches beside it', () => {
+describe('the way to a clicked message arrow, and not the branches beside it', () => {
   const broadcast: CrossingChain = {
     eventId: 'ProductWithdrawn',
     route: ['catalog', 'api', 'front'],
@@ -1058,7 +1058,7 @@ describe('the way to a clicked event arrow, and not the branches beside it', () 
     expect(lit(document)).toEqual(['catalog → front']);
   });
 
-  it('lights the trunk of an event with any of its branches, its name being theirs', async () => {
+  it('lights the trunk of a message with any of its branches, its name being theirs', async () => {
     const document = await render({ services, chains: [broadcast], exchanges: fanned, arrows });
 
     clickEdge(document, 'withdrawalsPushed');
@@ -1077,12 +1077,12 @@ describe('the way to a clicked event arrow, and not the branches beside it', () 
     expect(document.querySelector('.amap-map .trunk[data-event="ProductWithdrawn"]')?.classList.contains('path')).toBe(false);
   });
 
-  it('lists, on a click on the trunk, each receiver of the event with its own reliability, one click from its panel', async () => {
+  it('lists, on a click on the trunk, each receiver of the message with its own reliability, one click from its panel', async () => {
     const document = await render({ services, chains: [broadcast], exchanges: fanned, arrows });
 
     (document.querySelector('.amap-map .trunk[data-event="ProductWithdrawn"]') as HTMLElement).dispatchEvent(new window.Event('click') as unknown as Event);
     expect(document.querySelector('#amapArrow h3')?.textContent).toBe('ProductWithdrawn');
-    expect(document.querySelector('#amapArrow > p')?.textContent).toBe("catalog émet cet événement vers 2 services de l'application ; chaque branche a sa propre fiabilité.");
+    expect(document.querySelector('#amapArrow > p')?.textContent).toBe("catalog émet ce message vers 2 services de l'application ; chaque branche a sa propre fiabilité.");
     expect(lit(document)).toEqual(['catalog → api', 'catalog → front']);
     const links = Array.from(document.querySelectorAll('#amapArrow .amap-service-link'));
     expect(links.map((link) => link.textContent)).toEqual(['ProductWithdrawn → api inconnue', 'ProductWithdrawn → front inconnue']);
@@ -1098,7 +1098,7 @@ describe('the way to a clicked event arrow, and not the branches beside it', () 
   });
 });
 
-describe('the events that come from outside the application', () => {
+describe('the messages that come from outside the application', () => {
   const fromOutside: ApplicationExchanges = {
     ...exchanges,
     services: exchanges.services.map((service) => (service.name === 'front' ? { ...service, front: true as const } : service)),
@@ -1111,23 +1111,23 @@ describe('the events that come from outside the application', () => {
   const clickIncoming = (document: Document, index: number) => (document.querySelector(`.amap-map .incoming[data-incoming="${index}"]`) as HTMLElement).dispatchEvent(new window.Event('click') as unknown as Event);
   const paragraphs = (document: Document) => Array.from(document.querySelectorAll('#amapArrow > p')).map((line) => line.textContent);
 
-  it('tells, of an arrow from outside, the events its receiver gets that the application never emits, and the emitter it declares', async () => {
+  it('tells, of an arrow from outside, the messages its receiver gets that the application never emits, and the emitter it declares', async () => {
     const document = await outsidePage();
 
     clickIncoming(document, 0);
     expect(document.querySelector('#amapArrow h3')?.textContent).toBe('pricing → catalog');
     expect(paragraphs(document)).toEqual([
-      "catalog reçoit ces événements ; aucun service de l'application ne les émet dans ses tests.",
+      "catalog reçoit ces messages ; aucun service de l'application ne les émet dans ses tests.",
       "Leur émetteur, tel que catalog le déclare : pricing ; aucun service de l'application ne porte ce nom.",
     ]);
     expect(Array.from(document.querySelectorAll('#amapArrow .call-routes li')).map((line) => line.textContent)).toEqual(['PriceChanged', 'PriceDropped']);
     expect(Array.from(document.querySelectorAll('.amap-map .node.path')).map((node) => node.getAttribute('data-service'))).toEqual(['catalog']);
   });
 
-  it('says the map knows of no tested emitter in the application, never that the event comes from outside it', async () => {
+  it('says the map knows of no tested emitter in the application, never that the message comes from outside it', async () => {
     const document = await outsidePage();
 
-    expect(Array.from(document.querySelectorAll('.map-legend span')).map((item) => item.textContent)).toContain('événement reçu sans émetteur testé dans Acme');
+    expect(Array.from(document.querySelectorAll('.map-legend span')).map((item) => item.textContent)).toContain('message reçu sans émetteur testé dans Acme');
     expect(document.querySelector('.amap-map .incoming title')?.textContent).toBe('Reçu sans émetteur testé dans Acme');
   });
 
@@ -1149,7 +1149,7 @@ describe('the events that come from outside the application', () => {
     expect(document.querySelector('#amapArrow h3')?.textContent).toBe('pricing → catalog');
   });
 
-  it('says a chain started by an event its front receives is started by a push', async () => {
+  it('says a chain started by a message its front receives is started by a push', async () => {
     const [first] = chains;
     const pushed: CrossingChain = { ...first!, scenarios: first!.scenarios.map((scenario) => (scenario.received === undefined ? scenario : { ...scenario, received: { ...scenario.received, push: true as const } })) };
     const document = await page('', [pushed, chains[1]!]);
@@ -1265,10 +1265,10 @@ describe('the links of the map, filtered by their nature', () => {
   const pick = (document: Document, kind: string) => (document.querySelector(`.amap-kinds button[data-kind="${kind}"]`) as HTMLElement).click();
   const showing = (document: Document) => document.getElementById('amapBoard')?.getAttribute('data-showing');
 
-  it('offers all the links, the HTTP calls or the events, each with how many arrows it shows, all at first', async () => {
+  it('offers all the links, the HTTP calls or the messages, each with how many arrows it shows, all at first', async () => {
     const document = await render(view);
 
-    expect(switchOf(document)).toEqual(['Tous ✓', 'HTTP · 2', 'Événements · 3']);
+    expect(switchOf(document)).toEqual(['Tous ✓', 'HTTP · 2', 'Messages · 3']);
     expect(showing(document)).toBe('all');
   });
 
@@ -1282,7 +1282,7 @@ describe('the links of the map, filtered by their nature', () => {
     pick(document, 'http');
 
     expect(showing(document)).toBe('http');
-    expect(switchOf(document)).toEqual(['Tous', 'HTTP · 2 ✓', 'Événements · 3']);
+    expect(switchOf(document)).toEqual(['Tous', 'HTTP · 2 ✓', 'Messages · 3']);
     expect(Array.from(document.querySelectorAll('.amap-map .node')).map((node) => `${node.getAttribute('data-service')}: ${node.getAttribute('data-links')}`)).toEqual([
       'catalog: event http',
       'api: event http',
@@ -1492,7 +1492,7 @@ describe('the holes of the map, listed on demand by kind, each one click from it
     holesButton(document)!.click();
     expect(document.querySelector('#amapArrow h3')?.textContent).toBe("Ce qu'aucun test ne joue encore");
     expect(Array.from(document.querySelectorAll('#amapArrow h4')).map((heading) => heading.textContent)).toEqual([
-      "Événements émis sans récepteur testé · 1",
+      "Messages émis sans récepteur testé · 1",
       'Routes appelées, jamais jouées par les tests du service appelé · 1',
       "Routes jouées pour un service, sans appelant testé · 1",
     ]);
@@ -1608,7 +1608,7 @@ describe('the map of an application of one service, exchanging with no other pro
     exchanges: { services: [{ name: 'orders', measured: true, emits: 0, receives: 1 }], edges: [], loose: [], ...more },
     arrows: [],
   });
-  const saysNothingGoes = (document: Document) => (document.getElementById('exchanges')?.textContent ?? '').includes('Aucun événement ni appel HTTP');
+  const saysNothingGoes = (document: Document) => (document.getElementById('exchanges')?.textContent ?? '').includes('Aucun message ni appel HTTP');
 
   it('draws the routes it plays for a caller no service shows, instead of saying nothing goes between its services', async () => {
     const document = await render(
@@ -1619,7 +1619,7 @@ describe('the map of an application of one service, exchanging with no other pro
     expect(document.querySelector('.amap-map .map')).not.toBeNull();
   });
 
-  it('draws the events it receives from outside, instead of saying nothing goes between its services', async () => {
+  it('draws the messages it receives from outside, instead of saying nothing goes between its services', async () => {
     const document = await render(alone({ incoming: [{ toService: 'orders', eventIds: ['PaymentCaptured'] }] }));
 
     expect(saysNothingGoes(document)).toBe(false);

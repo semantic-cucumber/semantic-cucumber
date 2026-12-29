@@ -117,7 +117,7 @@ describe('a use case in a project that has no init.ts yet', () => {
   });
 
   it('starts init.ts for a use case an event starts', () => {
-    const { root, plan } = planned({ 'package.json': '{ "name": "shop-tests" }\n', 'semantics/events/inventory.ts': INVENTORY_EVENTS }, {
+    const { root, plan } = planned({ 'package.json': '{ "name": "shop-tests" }\n', 'semantics/messages/inventory.ts': INVENTORY_EVENTS }, {
       description: 'Reorder the missing stock',
       name: 'reorderStock',
       trigger: { kind: 'event', event: 'stockShortage' },
@@ -134,24 +134,24 @@ describe('a use case triggered by an event it creates', () => {
   it('declares the event in the file of its producer, its payload type to complete, and names it', () => {
     const { root, plan } = planned(SHOP, { ...REORDER, trigger: { kind: 'event', event: 'stockLow', newEvent: { producer: 'inventory', topic: 'inventory', id: 'StockLow', name: 'stockLow' } } });
 
-    const events = written(plan, root, 'semantics/events/inventory.ts') ?? '';
+    const events = written(plan, root, 'semantics/messages/inventory.ts') ?? '';
     expect(events.startsWith(INVENTORY_EVENTS)).toBe(true);
-    expect(events).toContain("export interface StockLow {}\n\nexport const stockLow = Events.message<StockLow>({ topic: 'inventory', event: 'StockLow' });\n");
+    expect(events).toContain("export interface StockLow {}\n\nexport const stockLow = Messages.create<StockLow>({ topic: 'inventory', name: 'StockLow' });\n");
     const useCases = written(plan, root, 'semantics/domains/catalog/use-cases.ts') ?? '';
-    expect(useCases).toContain("import { stockLow } from '../../events/inventory';");
+    expect(useCases).toContain("import { stockLow } from '../../messages/inventory';");
     expect(useCases).toContain('message: stockLow,');
   });
 
   it('starts the file of a new producer, with its format when one is chosen', () => {
     const { root, plan } = planned(SHOP, { ...REORDER, trigger: { kind: 'event', event: 'pickupBooked', newEvent: { producer: 'carrier', topic: 'pickups', id: 'PickupBooked', name: 'pickupBooked', factory: 'avro' } } });
 
-    expect(written(plan, root, 'semantics/events/carrier.ts')).toBe(
+    expect(written(plan, root, 'semantics/messages/carrier.ts')).toBe(
       [
-        "import { Events } from '@semantic-cucumber/cucumber';",
+        "import { Messages } from '@semantic-cucumber/cucumber';",
         '',
         'export interface PickupBooked {}',
         '',
-        "export const pickupBooked = Events.message<PickupBooked>({ topic: 'pickups', event: 'PickupBooked', factory: 'avro' });",
+        "export const pickupBooked = Messages.create<PickupBooked>({ topic: 'pickups', name: 'PickupBooked', factory: 'avro' });",
         '',
       ].join('\n'),
     );
@@ -160,9 +160,9 @@ describe('a use case triggered by an event it creates', () => {
   it('keeps a payload type the file already declares', () => {
     const { root, plan } = planned(SHOP, { ...REORDER, trigger: { kind: 'event', event: 'stockBack', newEvent: { producer: 'inventory', topic: 'inventory', id: 'StockShortage2', name: 'stockBack' } } });
 
-    expect(written(plan, root, 'semantics/events/inventory.ts')).toContain('export interface StockShortage2 {}');
+    expect(written(plan, root, 'semantics/messages/inventory.ts')).toContain('export interface StockShortage2 {}');
     const reused = planned(SHOP, { ...REORDER, trigger: { kind: 'event', event: 'stockBack', newEvent: { producer: 'inventory', topic: 'inventory2', id: 'StockShortage', name: 'stockBack' } } });
-    expect(written(reused.plan, reused.root, 'semantics/events/inventory.ts')?.match(/interface StockShortage\b/g)).toHaveLength(1);
+    expect(written(reused.plan, reused.root, 'semantics/messages/inventory.ts')?.match(/interface StockShortage\b/g)).toHaveLength(1);
   });
 });
 
@@ -171,7 +171,7 @@ describe('a use case triggered by an event', () => {
     const { root, plan } = planned(SHOP, { description: 'Reorder the missing stock', name: 'reorderStock', domain: 'catalog', trigger: { kind: 'event', event: 'stockShortage' } });
 
     const content = written(plan, root, 'semantics/domains/catalog/use-cases.ts') ?? '';
-    expect(content).toContain("import { stockShortage } from '../../events/inventory';");
+    expect(content).toContain("import { stockShortage } from '../../messages/inventory';");
     expect(content).toContain(
       ['export const reorderStock = UseCases.create({', "    description: 'Reorder the missing stock',", '    message: stockShortage,', '});'].join('\n'),
     );

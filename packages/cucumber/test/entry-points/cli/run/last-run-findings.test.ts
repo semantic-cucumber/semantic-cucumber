@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { CATALOGS, createTranslator } from '../../../../src/i18n';
-import type { ScenarioRun } from '../../../../src/model/facts/run/execution';
+import { buildExecution, type ScenarioRun } from '../../../../src/model/facts/run/execution';
+import { scenarioKey } from '../../../../src/vocabulary/scenario-identity';
 import { describeLastRun } from '../../../../src/entry-points/cli/run/last-run-findings';
 import { effectsScopeOf } from '../../../../src/model/judgements/project/run/effects-scope';
-import { lastRunFindings } from '../../../../src/model/judgements/project/run/last-run-findings';
+import { lastRunFindings } from '../../../../src/model/judgements/project/run/gaps/last-run-findings';
 
 const en = createTranslator(CATALOGS.en, 'en');
 const defaultWay = (): string => 'the address';
@@ -98,7 +99,7 @@ describe('what check repeats of the last run', () => {
 
     expect(describeLastRun(lastRunFindings(runs, [], defaultWay), 'today', en, effectsScopeOf(runs), false).slice(0, 2)).toEqual([
       'From the last run (today, 3 scenarios)',
-      `  The only scenario judged, out of 3, left no unverified effect on a declared system. ${UNDECLARED_ROUTES} A scenario that did not pass is not judged on its effects. Scenarios triggered by an event are not judged on their effects.`,
+      `  The only scenario judged, out of 3, left no unverified effect on a declared system. ${UNDECLARED_ROUTES} A scenario that did not pass is not judged on its effects. Scenarios triggered by a message are not judged on their effects.`,
     ]);
   });
 
@@ -120,7 +121,7 @@ describe('what check repeats of the last run', () => {
 
     expect(describeLastRun(lastRunFindings(runs, [], defaultWay), 'today', en, effectsScopeOf(runs), false)).toEqual([
       '✔ Last run (today, 2 scenarios): no stub left uncalled, no access out of scope.',
-      `  The only scenario judged, out of 2, left no unverified effect on a declared system. ${UNDECLARED_ROUTES} Scenarios triggered by an event are not judged on their effects.`,
+      `  The only scenario judged, out of 2, left no unverified effect on a declared system. ${UNDECLARED_ROUTES} Scenarios triggered by a message are not judged on their effects.`,
     ]);
   });
 
@@ -131,6 +132,38 @@ describe('what check repeats of the last run', () => {
       'From the last run (today, 2 scenarios)',
       '  This result does not cover what plain Cucumber steps do, which the library does not analyse.',
       '  This count covers the only scenario judged, out of 2. A scenario with a step, from the When on, that is plain or plays a .forLegacyScenarios body is not judged on its effects.',
+    ]);
+  });
+});
+
+describe('the unchecked effects check repeats by use case, when the model knows its use cases', () => {
+  const fr = createTranslator(CATALOGS.fr, 'fr');
+  const FEATURE = 'test/features/ordering/cancel-order.feature';
+  const audit = { system: 'db:audit.events', change: 'created', samples: [] };
+  const cancelled = (scenario: string, line: number, effects: Record<string, unknown>) => ({ feature: FEATURE, line, scenario, status: 'passed', durationMs: 1, ...effects }) as unknown as ScenarioRun;
+  const cancelling = (scenario: string, line: number) => ({ key: scenarioKey(FEATURE, line, scenario), feature: FEATURE, scenario, actions: ['Cancel an order'], outcomes: ['200'], gherkin: [] });
+
+  it('names each effect of a use case with the scenarios that leave it, then apart the scenario whose effect another one checks', () => {
+    const runs = [
+      cancelled('Alice cancels an order', 3, { silentEffects: [audit] }),
+      cancelled('Bob cancels an order', 9, { silentEffects: [audit] }),
+      cancelled('Carol cancels a paid order', 15, { silentEffects: [{ system: 'db:shop.refunds', change: 'created', samples: [] }] }),
+      cancelled('Dan refunds a paid order', 21, { observedEffects: [{ system: 'db:shop.refunds', change: 'created', samples: [] }] }),
+    ];
+    const scenariosWithOneAct = [cancelling('Alice cancels an order', 3), cancelling('Bob cancels an order', 9), cancelling('Carol cancels a paid order', 15), cancelling('Dan refunds a paid order', 21)];
+    const findings = lastRunFindings(runs, [], defaultWay, { scenariosWithOneAct, scenariosOfSeveralActs: [], execution: buildExecution(runs) });
+
+    expect(describeLastRun(findings, "aujourd'hui", fr, { executions: 4, judged: 4, scenarios: 4, reasons: [] }, false).slice(1)).toEqual([
+      '',
+      '⚠ 1 effet observé mais non vérifié dans les scénarios exécutés (1 use case concerné) :',
+      '    Cancel an order',
+      '      db:audit.events',
+      '        Alice cancels an order',
+      '        Bob cancels an order',
+      '',
+      "⚠ Dans 1 scénario, des effets observés ne sont pas vérifiés, mais d'autres scénarios du même use case les vérifient :",
+      '    Carol cancels a paid order   db:shop.refunds',
+      "  → Vérifiez ce qui a changé par une phrase d'effet, ou dites que ça ne doit pas changer.",
     ]);
   });
 });

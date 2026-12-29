@@ -35,14 +35,20 @@ const BASE_KINDS: Readonly<Record<string, ActorKind>> = {
 };
 
 export function readActorKinds(sources: readonly string[]): Map<string, ActorKind> {
-  const base = new Map<string, string>();
-  const typeToClass = new Map<string, string>();
-  for (const source of sources) {
-    for (const [cls, parent] of classExtends(source)) base.set(cls, parent);
-    for (const [type, cls] of actorRegistrations(source)) typeToClass.set(type, cls);
-  }
+  const kindOf = kindsByClass(sources);
+  const typeToClass = new Map(sources.flatMap(actorRegistrations));
 
-  // Up the whole chain: `ReminderClient extends BasicAuthClient extends SystemActor` gets its kind at the end.
+  const kinds = new Map<string, ActorKind>();
+  for (const [type, cls] of typeToClass) {
+    const kind = kindOf(cls);
+    if (kind !== undefined) kinds.set(type, kind);
+  }
+  return kinds;
+}
+
+// Up the whole chain: `ReminderClient extends BasicAuthClient extends SystemActor` gets its kind at the end.
+function kindsByClass(sources: readonly string[]): (cls: string) => ActorKind | undefined {
+  const base = new Map(sources.flatMap(classExtends));
   const kindOf = (cls: string, seen = new Set<string>()): ActorKind | undefined => {
     const known = BASE_KINDS[cls];
     if (known !== undefined) return known;
@@ -51,13 +57,22 @@ export function readActorKinds(sources: readonly string[]): Map<string, ActorKin
     const parent = base.get(cls);
     return parent === undefined ? undefined : kindOf(parent, seen);
   };
+  return (cls) => kindOf(cls);
+}
 
-  const kinds = new Map<string, ActorKind>();
-  for (const [type, cls] of typeToClass) {
-    const kind = kindOf(cls);
-    if (kind !== undefined) kinds.set(type, kind);
-  }
-  return kinds;
+/** A class of the project that extends an actor of the library, itself or through others of the project. */
+export interface ActorClass {
+  readonly name: string;
+  readonly body: string;
+  /** Where the body begins in the source it was read from. */
+  readonly bodyOffset: number;
+}
+
+/** Reads the actor classes a source declares, their chain followed through every source of the project. */
+export function actorClassesOf(sources: readonly string[]): (source: string) => ActorClass[] {
+  const kindOf = kindsByClass(sources);
+  // Judged by the parent each one writes: a class that is no actor may bear the name of one, in another file.
+  return (source) => classBodies(source).filter(({ parent }) => kindOf(parent) !== undefined);
 }
 
 /**
@@ -105,17 +120,8 @@ export function readActorTypeByClass(sources: readonly string[]): Map<string, st
  * `customerRoles: [...]` is not taken for an actor default. Only a literal array of strings.
  */
 function classRoles(source: string): [string, string[]][] {
-  const content = blankComments(source);
-  const header = new RegExp(
-    String.raw`\bclass\s+(${IDENT})\s+extends\s+${QUALIFIED_IDENT}(?:\s+implements\s+[^{]+)?\s*\{`,
-    'gu',
-  );
   const found: [string, string[]][] = [];
-  let match: RegExpExecArray | null;
-  while ((match = header.exec(content)) !== null) {
-    const cls = match[1];
-    const body = balanced(content, header.lastIndex - 1);
-    if (cls === undefined || body === undefined) continue;
+  for (const { name: cls, body } of classBodies(blankComments(source))) {
     const array = /\broles\s*(?::[^=;]*)?=\s*\[([^\]]*)\]/.exec(body)?.[1];
     if (array === undefined) continue;
     const roles = [...array.matchAll(/(['"`])([^'"`]+)\1/g)].map((entry) => entry[2] ?? '');
@@ -124,10 +130,24 @@ function classRoles(source: string): [string, string[]][] {
   return found;
 }
 
+const TYPE_PARAMETERS = String.raw`(?:\s*<(?:[^{}()]|\{[^{}]*\})*?>)?`;
+
+const CLASS_EXTENDS = String.raw`\bclass\s+(${IDENT})${TYPE_PARAMETERS}\s+extends\s+(${QUALIFIED_IDENT})`;
+
+function classBodies(content: string): (ActorClass & { readonly parent: string })[] {
+  const header = new RegExp(String.raw`${CLASS_EXTENDS}${TYPE_PARAMETERS}(?:\s+implements\s+[^{]+)?\s*\{`, 'gu');
+  return [...content.matchAll(header)].flatMap((match) => {
+    const [written, name = '', parent = ''] = match;
+    const bodyOffset = match.index + written.length;
+    const body = balanced(content, bodyOffset - 1);
+    return body === undefined ? [] : [{ name, parent, body, bodyOffset }];
+  });
+}
+
 /** `class X extends Y` → [X, Y], any base. */
 function classExtends(source: string): [string, string][] {
   const content = blankComments(source);
-  const re = new RegExp(String.raw`\bclass\s+(${IDENT})\s+extends\s+(${QUALIFIED_IDENT})`, 'gu');
+  const re = new RegExp(CLASS_EXTENDS, 'gu');
   const found: [string, string][] = [];
   let match: RegExpExecArray | null;
   while ((match = re.exec(content)) !== null) {

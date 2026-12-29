@@ -1,11 +1,7 @@
+import type { Adapters } from '../../adapters';
 import type { SqlValue } from './sql-client';
 
-/**
- * What differs from one SQL engine to another, and nothing more: quoting, placeholders,
- * JSON paths, the catalog of columns, the content hash. The driver writes its statements
- * once against this, so a view never knows which engine runs below it.
- */
-export interface SqlDialect {
+export interface SqlDialectShape {
   /** The engine's name, for diagnostics and `driver.engine`: `mysql`, `postgres`, `sqlite`. */
   readonly engine: string;
   /** Quotes a checked identifier. */
@@ -25,8 +21,9 @@ export interface SqlDialect {
   readonly fingerprint?: SqlFingerprint;
 }
 
-/** The engine's catalog, each query answering for a table named by its namespace (a base, a schema) and its name. */
-export interface SqlCatalog {
+export type SqlDialect = Adapters.SqlDialect;
+
+export interface SqlCatalogShape {
   /** The columns of a table, in order: a query whose rows carry `column_name`. */
   columnsOf?(namespace: string | undefined, table: string): CatalogQuery;
   /**
@@ -40,16 +37,21 @@ export interface SqlCatalog {
   readonly tables?: CatalogQuery;
 }
 
-/** How an engine hashes a table's rows without returning them. */
-export interface SqlFingerprint {
+export type SqlCatalog = Adapters.SqlCatalog;
+
+export interface SqlFingerprintShape {
   /** One row `{ n, h }`: the row count and an order-independent hash of the given content, a NULL told from a value. */
   select(content: readonly string[]): string;
 }
 
-export interface CatalogQuery {
+export type SqlFingerprint = Adapters.SqlFingerprint;
+
+export interface CatalogQueryShape {
   readonly sql: string;
   readonly params: readonly SqlValue[];
 }
+
+export type CatalogQuery = Adapters.CatalogQuery;
 
 const toParameter = (value: unknown): SqlValue =>
   typeof value === 'object' && value !== null && !(value instanceof Date) ? JSON.stringify(value) : (value as SqlValue);

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { en } from '../../packages/cucumber/src/i18n/catalogs/en';
 import { createTranslator } from '../../packages/cucumber/src/i18n/translate';
 import { describeLastRun } from '../../packages/cucumber/src/entry-points/cli/run/last-run-findings';
-import type { LastRunFindings } from '../../packages/cucumber/src/model/judgements/project/run/last-run-findings';
+import type { LastRunFindings } from '../../packages/cucumber/src/model/judgements/project/run/gaps/last-run-findings';
 import type { ReportModel } from '../../packages/cucumber/src/model/judgements/project/model';
 import { formatRunSummary, type RunSummary } from '../../packages/cucumber/src/report/generation/run-summary';
 import { caseEverywhere, holeEverywhere, scoreEverywhere, uncalledStubEverywhere, noUnmockedQueryEverywhere, unmockedQueryEverywhere } from './everywhere';
@@ -17,7 +17,7 @@ const READ_CUSTOMER = 'customers:directory:readCustomer';
 const report = {
   project: '@demo-shop/customers',
   synthesis: { score: { coveredCases: 14, totalCases: 30, percent: 47, actions: 8, complete: 0 } },
-  scenarios: [{ scenario: DELETES, key: 'a.feature:3|' + DELETES, inputs: [], effects: [], stateChanges: [] }],
+  scenarios: [{ scenario: DELETES, key: 'a.feature:3|' + DELETES, actions: ['Delete my account'], inputs: [], effects: [], stateChanges: [] }],
   incompleteness: { scenarios: [{ key: 'a.feature:3|' + DELETES, problems: [{ kind: 'unmockedQuery', line: 3, detail: READ_CUSTOMER }] }] },
   execution: {
     byScenario: {
@@ -49,6 +49,7 @@ function runConsole(overrides: Partial<RunSummary> = {}): string {
     uncalledStubs: { count: 1, places: [DELETES] },
     missedOutages: nothing,
     unmockedQueries: nothing,
+    earlyEmptiness: nothing,
     unprefixedCalls: { count: 0, places: [] },
     unmeasuredSystems: nothing,
     convertedRegexGroups: nothing,
@@ -72,6 +73,7 @@ function check(overrides: Partial<LastRunFindings> = {}): string {
     unverifiedEffects: [{ scenario: DELETES, names: ['bus:customers'] }],
     missedOutages: [],
     unmockedQueries: [],
+    earlyEmptiness: [],
     uncalledStubs: [{ scenario: DELETES, names: ['carrier:labels:cancelLabel'] }],
     ...overrides,
   };
@@ -142,6 +144,23 @@ describe('a hole expected everywhere', () => {
   it('is not judged on an end of run that named only the first scenarios', () => {
     const cut = runConsole({ unverifiedEffects: { count: 4, places: ['One', 'Two', 'Three', DELETES] } });
     expect(holeEverywhere(scenario({ runConsole: cut }), 'bus:customers')).toBeUndefined();
+  });
+});
+
+describe('a hole expected everywhere, the end of the run counting by use case', () => {
+  const byUseCase = (action: string, effect: string, checkedElsewhere: readonly string[] = []) =>
+    runConsole({ unverifiedByUseCase: { holes: [{ action, gaps: [{ system: effect, change: 'created', samples: [], example: { scenario: DELETES, feature: 'a.feature' }, producers: [] }] }], checkedElsewhere: checkedElsewhere.map((scenario) => ({ scenario, names: [] })), severalUseCases: [], unsorted: [] } as never });
+
+  it('holds when the end of the run lists the effect under the use case of the scenario', () => {
+    expect(holeEverywhere(scenario({ runConsole: byUseCase('Delete my account', 'bus:customers') }), 'bus:customers')).toBeUndefined();
+  });
+
+  it('holds when the end of the run names the scenario apart, its effect checked by another scenario', () => {
+    expect(holeEverywhere(scenario({ runConsole: byUseCase('Sign in', 'db:customers.customers', [DELETES]) }), 'bus:customers')).toBeUndefined();
+  });
+
+  it('names the end of the run when the effect is listed under another use case only', () => {
+    expect(holeEverywhere(scenario({ runConsole: byUseCase('Sign in', 'bus:customers') }), 'bus:customers')).toContain('On the end of the run: bus:customers is among the effects of none of Delete my account');
   });
 });
 

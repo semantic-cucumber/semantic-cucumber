@@ -262,7 +262,7 @@ export class StepMatcher {
   }
 
   /**
-   * The library's semantic names (`{verb}`, `{outcome}`…) stay readable before their type exists;
+   * The library's semantic names (`{verb}`, `{action}`…) stay readable before their type exists;
    * under the lenient policy, any unknown type matches one or more words.
    */
   private coverUnknownTypes(phrase: ParsedPhrase): void {

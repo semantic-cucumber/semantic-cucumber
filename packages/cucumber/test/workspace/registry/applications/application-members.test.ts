@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { applicationMembersOf, foldersSetAside } from '../../../../src/workspace/registry/applications/application-members';
+import { applicationMembersOf, namedApartFrom, foldersSetAside } from '../../../../src/workspace/registry/applications/application-members';
+import { storedProjectPath } from '../../../../src/workspace/registry/identity/project-identity';
 
 const project = (path: string, name: string, application: string | undefined, lastRun?: string) => ({
   path,
@@ -19,6 +20,26 @@ describe('the members of an application', () => {
     const projects = [project('/work/orders', 'orders', 'shop', '2026-11-10T10:00:00.000Z'), project('/work/mail', 'mail', 'shop'), project('/exports/orders', 'orders', 'shop', '2026-11-02T10:00:00.000Z')];
 
     expect(applicationMembersOf(projects, 'shop').members.map((member) => member.path)).toEqual(['/work/orders', '/work/mail']);
+  });
+
+  it('are known by their ids: two names of one id are one service', () => {
+    const projects = [project('/work/orders', '@shop/orders', 'shop', '2026-11-10T10:00:00.000Z'), project('/exports/orders', 'shop-orders', 'shop')];
+
+    expect(applicationMembersOf(projects, 'shop')).toEqual({ members: [projects[0]], copies: [{ name: '@shop/orders', read: '/work/orders', setAside: ['/exports/orders'] }] });
+  });
+
+  it('are named apart when two services chose one name, for the map to draw each its own', () => {
+    const projects = [project('/work/api', 'API', 'shop'), project(storedProjectPath('k3v9x2mq4tza'), 'API', 'shop'), project('/work/mail', 'mail', 'shop')];
+
+    expect(applicationMembersOf(projects, 'shop').members.map((member) => member.name)).toEqual(['API (API)', 'API (k3v9x2mq4tza)', 'mail']);
+  });
+
+  it('keep their names beside a project of another application that chose the same one, which is told apart from them', () => {
+    const services = [project('/work/api', 'API', 'shop')];
+    const beside = [project(storedProjectPath('k3v9x2mq4tza'), 'API', 'billing'), project('/exports/api', 'API', 'billing'), project('/work/mail', 'mail', 'billing')];
+
+    expect(namedApartFrom(services, beside).map(({ name }) => name)).toEqual(['API (k3v9x2mq4tza)', 'API (API)', 'mail']);
+    expect(namedApartFrom(services, [beside[1]!])).toEqual([beside[1]]);
   });
 
   it('read the folder whose run is the most recent', () => {

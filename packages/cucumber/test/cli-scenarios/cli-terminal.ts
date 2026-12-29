@@ -40,7 +40,7 @@ export class CliTerminal {
       cwd: project.root,
       env: definedVariables(environment),
       cols: 160,
-      rows: 50,
+      rows: 70,
     });
     return new CliTerminal(terminal);
   }
@@ -114,6 +114,11 @@ export class CliTerminal {
 
   async pressKey(key: string): Promise<void> {
     await this.press(key);
+  }
+
+  async interrupt(question: string): Promise<void> {
+    await this.waitForQuestion(question);
+    await this.terminal.write('\x03');
   }
 
   async accept(question: string): Promise<void> {

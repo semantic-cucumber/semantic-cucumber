@@ -2,9 +2,11 @@ import { createHash } from 'node:crypto';
 import type { Observable, ObservableForm } from '../core/system';
 import { browserDriver } from '../drivers/driver-registry';
 import { KeptNow } from '../core/delta';
-import { withoutSecrets } from '../core/sensitive-values';
+import { describedUnreadable } from '../core/unreadable-text';
+import { isSensitiveName } from '../core/sensitive-values';
 import type { KeptByTheBrowser } from './kept-by-the-browser';
 import type { StorageArea } from './browser-client';
+import { BUILT_BY_SEMANTIC_CUCUMBER } from '../core/built-by-library';
 
 /** How a value is kept in the browser, which only stores text. */
 export type StorageFormat = 'json' | 'text';
@@ -21,13 +23,13 @@ export interface StorageKeyDeclaration<V> {
  * Declares a key of a browser storage, and the type of its value.
  *
  * ```ts
- * keys: { cart: key<CartLine[]>('cart'), theme: key<string>('pref.theme', { format: 'text' }) },
+ * keys: { cart: storageKey<CartLine[]>('cart'), theme: storageKey<string>('pref.theme', { format: 'text' }) },
  * ```
  *
  * The value is written and read as JSON; `format: 'text'` keeps a plain text as is. The generic types the value
  * expected; it does not check it.
  */
-export function key<V = unknown>(name: string, options: { readonly format?: StorageFormat } = {}): StorageKeyDeclaration<V> {
+export function storageKey<V = unknown>(name: string, options: { readonly format?: StorageFormat } = {}): StorageKeyDeclaration<V> {
   return { key: name, format: options.format ?? 'json' };
 }
 
@@ -38,12 +40,19 @@ const START_SHOWN = 60;
  * compared with what it kept at its mark. The fingerprint serves the watch of the writes no phrase checked.
  */
 export class StorageKey<V> implements Observable<string, KeptNow<V | undefined> | undefined>, KeptByTheBrowser<V | undefined> {
+  readonly [BUILT_BY_SEMANTIC_CUCUMBER] = true as const;
+
   readonly name: string;
   readonly form: ObservableForm = 'state';
   readonly keptByTheBrowser = true;
   readonly semanticFamily = 'state' as const;
 
-  constructor(
+  /** @internal */
+  static of<V>(view: string, area: StorageArea, name: string, declaration: StorageKeyDeclaration<V>): StorageKey<V> {
+    return new StorageKey<V>(view, area, name, declaration);
+  }
+
+  private constructor(
     private readonly view: string,
     private readonly area: StorageArea,
     name: string,
@@ -91,13 +100,17 @@ export class StorageKey<V> implements Observable<string, KeptNow<V | undefined> 
     if (this.declaration.format === 'text') return stored as V;
     try {
       return JSON.parse(stored) as V;
-    } catch {
+    } catch (error) {
       throw new Error(
-        `The browser storage "${this.view}" keeps under "${this.declaration.key}" a value that is not JSON: ` +
-          `${JSON.stringify(withoutSecrets(stored).slice(0, START_SHOWN))}. Declare the key with { format: 'text' } if the app keeps text there.`,
+        `The browser storage "${this.view}" keeps under "${this.declaration.key}" a value that is not JSON. ` +
+          `${describedStored(this.declaration.key, stored, error)} Declare the key with { format: 'text' } if the app keeps text there.`,
       );
     }
   }
+}
+
+function describedStored(key: string, stored: string, error: unknown): string {
+  return isSensitiveName(key) ? 'It is not quoted here, since its key names a secret.' : describedUnreadable(stored, START_SHOWN, error);
 }
 
 function fingerprintOf(stored: string | undefined): string {

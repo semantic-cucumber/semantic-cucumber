@@ -1,3 +1,4 @@
+import { EXIT_CODE, type ExitCode } from '../exit-code';
 import type { MessageKey, Translate } from '../../../i18n';
 import { readSemanticsLayout } from '../../../authoring/templates/layout';
 import { refreshSemanticTypes, semanticTypesFileOf, type SemanticTypesDrift, type SemanticTypesRefresh } from '../generate/detection/semantic-types';
@@ -24,11 +25,11 @@ interface TypesConsole {
  * `semantic-cucumber types`: writes the generated file. Out of the help: `run`, `check` and `generate` keep it
  * in step; the command stays for the editor, which types the phrases before any run.
  */
-export function runTypes(root: string, console: TypesConsole, translate: Translate<MessageKey>): number {
+export function runTypes(root: string, console: TypesConsole, translate: Translate<MessageKey>): ExitCode {
   const { initFile } = readSemanticsLayout(root);
   if (initFile === undefined) {
     console.err(translate('types.noInit', { root }));
-    return 1;
+    return EXIT_CODE.refused;
   }
 
   const refresh = refreshSemanticTypes(initFile);

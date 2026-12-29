@@ -823,7 +823,7 @@ describe('the incomplete scenarios in the report', () => {
     expect(shown.breaks).toBe(1);
     expect(['', 'none']).toContain(shown.definitionWidth);
     expect(shown.percentWidth).toBe('5ch');
-    expect(shown.definition).toContain("Semantic rating. This rating measures the share of the scenario's information the library can analyse. The scale is 10 points: 3 for a named use case, 2 for a recognised actor, 2 for a checked result, up to 2 by the share of semantic steps, and 1 for measured inputs or effects.For a scenario an event triggers, with neither actor nor result, the rating is computed on the 6 points left. For a scenario of a front, where no status is captured, it is computed on 8 points. A scenario of a front that plays no use case therefore cannot go above 5 points out of 8. The ratings are turned into percentages, and their average gives the project's rating.");
+    expect(shown.definition).toContain("Semantic rating. This rating measures the share of the scenario's information the library can analyse. The scale is 10 points: 3 for a named use case, 2 for a recognised actor, 2 for a checked result, up to 2 by the share of semantic steps, and 1 for measured inputs or effects.For a scenario a message triggers, with neither actor nor result, the rating is computed on the 6 points left. For a scenario of a front, where no status is captured, it is computed on 8 points. A scenario of a front that plays no use case therefore cannot go above 5 points out of 8. The ratings are turned into percentages, and their average gives the project's rating.");
   });
 
   it('says, without a run, that the gaps a run reveals are not measured', async () => {
@@ -1303,7 +1303,7 @@ describe('the last run on the home', () => {
 });
 
 describe('the matrix of a domain, a table for each nature of use case', () => {
-  it('sets the use cases an event triggers in a table of their own, with their own cases', async () => {
+  it('sets the use cases a message triggers in a table of their own, with their own cases', async () => {
     const model = buildReportModel(result, { http: http as never, runs: [run] });
     const eventCase = (kind: EventCaseKind, covered: boolean) => ({ kind, expected: true, covered, scenarios: covered ? 1 : 0 });
     const welcome = { ...model.actions[0]!, name: 'Welcome a new customer', constant: 'welcomeCustomer', cases: [], eventCases: [eventCase('nominal', true), eventCase('inputDown', false)] };
@@ -1322,7 +1322,7 @@ describe('the matrix of a domain, a table for each nature of use case', () => {
         ['Read an order', '✓', '—', '—', '—'],
       ],
       [
-        ['Use case triggered by an event', 'nominal', 'dependency down'],
+        ['Use case triggered by a message', 'nominal', 'dependency down'],
         ['Welcome a new customer', '✓', '—'],
       ],
     ]);

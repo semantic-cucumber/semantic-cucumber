@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 import { Systems } from '../../../src/index';
-import type { HttpClient } from '../../../src/http/http-client';
-import { isApiOperation, Operation, Query } from '../../../src/http/operations/operation';
+import type { WiremockAdminClient } from '../../../src/http/wiremock-admin-client';
+import { isApiOperation, Operation, Query, type Command } from '../../../src/http/operations/operation';
 import { backendOf, createOperations, isOperationSystem, ExternalApiSystem } from '../../../src/http/operations/operation-composite';
 import { pathParameters, pathPattern } from '../../../src/http/operations/paths';
 import { WiremockDriver } from '../../../src/http/wiremock.driver';
@@ -12,7 +12,8 @@ import { MailboxSystem } from '../../../src/mail/mailbox';
 import { forgetDrivers, useDrivers } from '../../../src/drivers/driver-registry';
 import { forgetWindow, useWindow } from '../../../src/core/window';
 import { countOf } from '../../../src/core/delta';
-import { Instant } from '../../../src/core/instant';
+import { EXPECTED_RULE } from '../../../src/core/expected-rule';
+import { oneOf } from '../one-of.fixture';
 import { recordedRequest } from '../../../src/http/external-api.driver';
 import { forgetStubbedQueries, outageStubs, stubbedCommands, stubbedQueries } from '../../../src/http/stubbed-queries';
 
@@ -23,7 +24,7 @@ function fakeWiremock(received: { url: string; method: string; body?: unknown }[
   const updated: { path: string; body: unknown }[] = [];
   const deleted: string[] = [];
 
-  const client: HttpClient = {
+  const client: WiremockAdminClient = {
     async getJson<T>(): Promise<T> {
       return { requests: received.map((request) => ({ request })) } as T;
     },
@@ -42,7 +43,7 @@ function fakeWiremock(received: { url: string; method: string; body?: unknown }[
     async putText(): Promise<void> {},
   };
 
-  return { driver: new WiremockDriver(client), posted, updated, deleted };
+  return { driver: WiremockDriver.of(client), posted, updated, deleted };
 }
 
 /** Declared in its domain file, bound by the view, like an action. */
@@ -51,7 +52,7 @@ const declaredReserveStock = Operation.command({
   match: { method: 'POST', path: '/orders/:orderId/reservation' },
 });
 
-const reserveStock = (driver: WiremockDriver): Operation =>
+const reserveStock = (driver: WiremockDriver): Command =>
   createOperations({ name: 'inventory' }, driver, { reserveStock: declaredReserveStock }).reserveStock;
 
 /** Two path parameters, to exercise the binding and the resource name. */
@@ -94,6 +95,25 @@ const adminOrderOf = (driver: WiremockDriver) =>
     }),
   }).adminOrder;
 
+describe('a body filter written with a key the library does not read', () => {
+  const declaredWith = (body: unknown) => () =>
+    createOperations({ name: 'inventory' }, fakeWiremock().driver, {
+      reserveStock: Operation.command({ match: { method: 'POST', path: '/reservations', body } } as never),
+    });
+
+  it('is refused, and the former contains is said to be written matches', () => {
+    expect(declaredWith({ contains: [{ sku: 'MUG-1' }] })).toThrow(
+      'The mock of inventory:reserveStock filters its body with contains, which the library does not read. contains is now written matches. A body filter has two keys, equals for the whole body and matches for some of its fields. A field of the body goes under one of them.',
+    );
+  });
+
+  it('is refused when a field of the body is written straight under body', () => {
+    expect(declaredWith({ sku: 'MUG-1', equals: {} })).toThrow(
+      'The mock of inventory:reserveStock filters its body with sku, which the library does not read. A body filter has two keys',
+    );
+  });
+});
+
 describe('pathPattern', () => {
   it('matches a variable segment, and only one', () => {
     const pattern = pathPattern('/orders/:orderId/reservation');
@@ -116,8 +136,8 @@ describe('a where that names a path parameter otherwise', () => {
     vi.spyOn(process.stderr, 'write').mockImplementation((text) => (said.push(String(text)), true));
     const { driver, posted } = fakeWiremock();
 
-    await reserveStock(driver).whenParams({ order: 'A' }).succeeds({ reserved: true });
-    await reserveStock(driver).whenParams({ order: 'B' }).succeeds({ reserved: true });
+    await reserveStock(driver).whenParams({ order: 'A' }).succeedsWith(200, { reserved: true });
+    await reserveStock(driver).whenParams({ order: 'B' }).succeedsWith(200, { reserved: true });
 
     expect(posted[0]!.body).toMatchObject({ request: { queryParameters: { order: { equalTo: 'A' } } } });
     expect(said).toEqual([
@@ -127,10 +147,10 @@ describe('a where that names a path parameter otherwise', () => {
 });
 
 describe('whenBody', () => {
-  it('equals(…).succeeds() stubs by body, as a 2xx', async () => {
+  it('equals(…).succeedsWith(200) stubs by body, as a 2xx', async () => {
     const { driver, posted } = fakeWiremock();
 
-    await reserveStock(driver).whenBody.equals({ warehouseIds: ['w1'] }).succeeds({ results: [] });
+    await reserveStock(driver).whenBody.equals({ warehouseIds: ['w1'] }).succeedsWith(200, { results: [] });
 
     expect(posted[0]!.body).toMatchObject({
       request: { bodyPatterns: [{ equalToJson: { warehouseIds: ['w1'] }, ignoreArrayOrder: true }] },
@@ -138,25 +158,62 @@ describe('whenBody', () => {
     });
   });
 
-  it('succeeds(prev => …) builds on the response already placed for the same body', async () => {
-    const { driver, updated } = fakeWiremock();
+  it('succeedsWith(200, prev => …) builds on the response already placed for the same body', async () => {
+    const { driver, posted } = fakeWiremock();
     const byBody = reserveStock(driver).whenBody.equals({ warehouseIds: ['w1'] });
 
-    await byBody.succeeds({ results: [] });
-    await byBody.succeeds((prev: unknown) => ({ ...(prev as object), total: 0 }));
+    await byBody.succeedsWith(200, { results: [] });
+    await byBody.succeedsWith(200, (prev: unknown) => ({ ...(prev as object), total: 0 }));
 
-    expect(updated[0]!.body).toMatchObject({ response: { status: 200, jsonBody: { results: [], total: 0 } } });
+    expect(posted[1]!.body).toMatchObject({ response: { status: 200, jsonBody: { results: [], total: 0 } } });
   });
 
-  // WireMock compares the body as written: an instant there would hold for the very millisecond only.
-  it('refuses an instant of the scenario, which a mock cannot compare within a second', () => {
+  it('refuses a rule a Then expects, which a mock cannot compare, quoting the words of the rule', () => {
     const { driver } = fakeWiremock();
-    const placedAt = new Instant(Date.parse('2026-11-27T10:00:00.000Z'), '8 days ago', 'relative');
+    const ruleOf = (written: string) => ({ [EXPECTED_RULE]: { written, nature: 'an instant of the scenario', mockLimit: 'never within a second', verifiedInThen: 'the date', carriesWrittenValues: false } });
+    const placedAt = ruleOf('8 days ago');
 
     expect(() => reserveStock(driver).whenBody.equals({ placedAt })).toThrow(
       'The mock of inventory:reserveStock filters its body on 8 days ago, an instant of the scenario. A mock compares a body as it is written, never within a second. Filter on another field, and verify the date in a Then.',
     );
-    expect(() => reserveStock(driver).whenBody.contains({ order: { placedAt: placedAt.orLater() } })).toThrow('filters its body on 8 days ago or later, an instant of the scenario');
+    expect(() => reserveStock(driver).whenBody.matches({ order: { placedAt: ruleOf('8 days ago or later') } })).toThrow('filters its body on 8 days ago or later, an instant of the scenario');
+  });
+
+  it('refuses an expression in a body compared whole, where only a body that holds it can match it', () => {
+    const { driver } = fakeWiremock();
+
+    expect(() => reserveStock(driver).whenBody.equals({ sku: /^MUG-/ })).toThrow(
+      'The mock of inventory:reserveStock compares its body whole with equals, and gives an expression for sku. Use matches, which compares a text with an expression.',
+    );
+    expect(() => reserveStock(driver).whenBody.matches({ sku: /^MUG-/ })).not.toThrow();
+  });
+
+  it('makes two mocks of two filters that differ by their expression alone', async () => {
+    const { driver, posted } = fakeWiremock();
+
+    await reserveStock(driver).whenBody.matches({ sku: /^MUG-/ }).succeedsWith(200, { reserved: true });
+    await reserveStock(driver).whenBody.matches({ sku: /^LAMP-/i }).succeedsWith(200, { reserved: false });
+
+    expect(posted.map(({ body }) => (body as { name: string }).name)).toEqual(['inventory:reserveStock:body:{"matches":[{"sku":"RegExp(/^MUG-/)"}]}', 'inventory:reserveStock:body:{"matches":[{"sku":"RegExp(/^LAMP-/i)"}]}']);
+  });
+
+  it('makes two mocks of two oneOf filters, each named by its values', async () => {
+    const { driver, posted } = fakeWiremock();
+
+    await reserveStock(driver).whenBody.matches({ status: oneOf('PAID', 'SHIPPED') }).succeedsWith(200, { reserved: true });
+    await reserveStock(driver).whenBody.matches({ status: oneOf('NEW') }).succeedsWith(200, { reserved: false });
+
+    expect(posted.map(({ body }) => (body as { name: string }).name)).toEqual([
+      'inventory:reserveStock:body:{"matches":[{"status":"ValueIs.oneOf(\\"PAID\\", \\"SHIPPED\\")"}]}',
+      'inventory:reserveStock:body:{"matches":[{"status":"ValueIs.oneOf(\\"NEW\\")"}]}',
+    ]);
+  });
+
+  it('refuses at declaration a body filter it would refuse on the mock', () => {
+    const { driver } = fakeWiremock();
+    const declared = { reserveStock: Operation.command({ description: 'Reserve stock', match: { method: 'POST', path: '/reservations', body: { matches: [{ order: { sku: /^MUG-/ } }] } } }) };
+
+    expect(() => createOperations({ name: 'inventory' }, driver, declared)).toThrow('The mock of inventory:reserveStock filters its body on the object given for order, which a mock compares as it is written');
   });
 
   it('unavailable() sets a 503 for that body', async () => {
@@ -180,15 +237,15 @@ describe('a success answered by a file', () => {
   it('serves the bytes of the file, its type told by its extension', async () => {
     const { driver, posted } = fakeWiremock();
 
-    await reserveStock(driver).succeedsWithFile(fixtureFile('beach.jpg', JPEG));
+    await reserveStock(driver).succeedsWithFile(200, fixtureFile('beach.jpg', JPEG));
 
     expect(posted[0]!.body).toMatchObject({ response: { status: 200, headers: { 'Content-Type': 'image/jpeg' }, base64Body: '/9j/' } });
   });
 
-  it('answers for one resource when given its parameters, like succeeds(where, body)', async () => {
+  it('answers for one resource when given its parameters, like succeedsWith(200, body) behind whenParams', async () => {
     const { driver, posted } = fakeWiremock();
 
-    await linesOf(driver).whenParams({ orderId: 'order-a' }).succeedsWithFile(fixtureFile('export.bin', JPEG), { contentType: 'application/octet-stream' });
+    await linesOf(driver).whenParams({ orderId: 'order-a' }).succeedsWithFile(200, fixtureFile('export.bin', JPEG), { contentType: 'application/octet-stream' });
 
     expect(posted[0]!.body).toMatchObject({
       request: { urlPathPattern: '/orders/order-a/lines/[^/]+' },
@@ -199,14 +256,14 @@ describe('a success answered by a file', () => {
   it('is refused at the Given when the file does not exist', async () => {
     const { driver, posted } = fakeWiremock();
 
-    await expect(reserveStock(driver).succeedsWithFile('fixtures/missing.png')).rejects.toThrow(/fixtures\/missing\.png/);
+    await expect(reserveStock(driver).succeedsWithFile(200, 'fixtures/missing.png')).rejects.toThrow(/fixtures\/missing\.png/);
     expect(posted).toEqual([]);
   });
 
   it('answers a request told by its body with a file', async () => {
     const { driver, posted } = fakeWiremock();
 
-    await reserveStock(driver).whenBody.equals({ warehouseIds: ['w1'] }).succeedsWithFile(fixtureFile('beach.jpg', JPEG));
+    await reserveStock(driver).whenBody.equals({ warehouseIds: ['w1'] }).succeedsWithFile(200, fixtureFile('beach.jpg', JPEG));
 
     expect(posted[0]!.body).toMatchObject({
       request: { bodyPatterns: [{ equalToJson: { warehouseIds: ['w1'] }, ignoreArrayOrder: true }] },
@@ -221,7 +278,7 @@ describe('a success answered by a file', () => {
       thumbnail: Operation.query({ description: 'Read a thumbnail', match: { method: 'GET', path: '/thumbnails/:id' } }),
     }).thumbnail;
 
-    await thumbnails.succeedsWithFile(fixtureFile('beach.jpg', JPEG));
+    await thumbnails.succeedsWithFile(200, fixtureFile('beach.jpg', JPEG));
 
     expect(stubbedQueries().map((query) => query.name)).toContain(thumbnails.name);
   });
@@ -245,7 +302,7 @@ describe('a system declared with Systems.X.with({ name, operations })', () => {
     const inventoryPublic = InventoryPublic.create();
     const { driver, posted } = fakeWiremock();
     useDrivers({ http: driver });
-    await inventoryPublic.readStockOfWarehouses.succeeds();
+    await inventoryPublic.readStockOfWarehouses.succeedsWith(200);
 
     expect(inventoryPublic.name).toBe('inventory-public');
     expect(posted).toHaveLength(1);
@@ -297,7 +354,7 @@ describe('a system declared with Systems.X.with({ name, operations })', () => {
   describe('the calls on its routes that no command recognises', () => {
     const orderConfirmed = Operation.command({
       description: 'Send an order-confirmed mail',
-      match: { method: 'POST', path: '/mail', body: { contains: [{ template: 'order-confirmed' }] } },
+      match: { method: 'POST', path: '/mail', body: { matches: [{ template: 'order-confirmed' }] } },
     });
 
     async function deltaAfter(calls: { url: string; method: string; body?: unknown }[]) {
@@ -389,7 +446,7 @@ describe('Query — observed input', () => {
     match: { method: 'GET', path: '/orders/:orderId' },
   });
 
-  it('is observable, mirroring an Operation: mark/since and the journal shape', () => {
+  it('is observable, mirroring a Command: mark/since and the journal shape', () => {
     const { readOrder } = createOperations({ name: 'inventory' }, fakeWiremock().driver, { readOrder: readOrderDecl });
 
     expect(typeof readOrder.mark).toBe('function');
@@ -399,7 +456,7 @@ describe('Query — observed input', () => {
 
   it('its delta returns what was read during the window, the consumed response', async () => {
     const received: { request: { url: string; method: string }; response: { status: number; body: string } }[] = [];
-    const client: HttpClient = {
+    const client: WiremockAdminClient = {
       async getJson<T>(path: string): Promise<T> {
         if (path.startsWith('/__admin/mappings')) return { mappings: [{ name: 'inventory:readOrder', id: 'stub-1' }] } as T;
         return { requests: received } as T;
@@ -415,7 +472,7 @@ describe('Query — observed input', () => {
       },
       async putText(): Promise<void> {},
     };
-    const { readOrder } = createOperations({ name: 'inventory' }, new WiremockDriver(client), { readOrder: readOrderDecl });
+    const { readOrder } = createOperations({ name: 'inventory' }, WiremockDriver.of(client), { readOrder: readOrderDecl });
 
     const mark = await readOrder.mark();
     // Reading by route shares the call journal, and that cache is released on the next loop turn: let it go, as a real
@@ -444,7 +501,7 @@ describe('Query — observed input', () => {
   });
 });
 
-describe('Operation', () => {
+describe('Command', () => {
   it('carries the business description, not the route', () => {
     expect(reserveStock(fakeWiremock().driver).description).toBe(
       'Reserve the stock of an order',
@@ -470,7 +527,7 @@ describe('Operation', () => {
   it('succeeds sets a 2xx response with the given body', async () => {
     const { driver, posted } = fakeWiremock();
 
-    await reserveStock(driver).succeeds({ reserved: true });
+    await reserveStock(driver).succeedsWith(200, { reserved: true });
 
     expect(posted[0]!.body).toMatchObject({ response: { status: 200, jsonBody: { reserved: true } } });
   });
@@ -496,7 +553,7 @@ describe('Operation', () => {
   it('succeeds and failsWith target a resource like mock', async () => {
     const { driver, posted } = fakeWiremock();
 
-    await linesOf(driver).whenParams({ orderId: 'order-a' }).succeeds({ lines: ['mug'] });
+    await linesOf(driver).whenParams({ orderId: 'order-a' }).succeedsWith(200, { lines: ['mug'] });
     await linesOf(driver).whenParams({ orderId: 'order-b' }).failsWith(404);
 
     expect(posted[0]!.body).toMatchObject({
@@ -513,7 +570,7 @@ describe('Operation', () => {
   it('recognises a bound value as written and as an encoded URL sends it', async () => {
     const { driver, posted } = fakeWiremock();
 
-    await linesOf(driver).whenParams({ orderId: 'alice@demo-shop.test' }).succeeds({ lines: [] });
+    await linesOf(driver).whenParams({ orderId: 'alice@demo-shop.test' }).succeedsWith(200, { lines: [] });
 
     const pattern = (posted[0]!.body as { request: { urlPathPattern: string } }).request.urlPathPattern;
     expect(new RegExp(`^${pattern}$`).test('/orders/alice@demo-shop.test/lines/1')).toBe(true);
@@ -524,18 +581,18 @@ describe('Operation', () => {
   it('keeps a bound value that needs no encoding as a single form', async () => {
     const { driver, posted } = fakeWiremock();
 
-    await linesOf(driver).whenParams({ orderId: 'order-a' }).succeeds({ lines: [] });
+    await linesOf(driver).whenParams({ orderId: 'order-a' }).succeedsWith(200, { lines: [] });
 
     expect(posted[0]!.body).toMatchObject({ request: { urlPathPattern: '/orders/order-a/lines/[^/]+' } });
   });
 
   describe('the stub set for a resource', () => {
-    // Without a bound value, two succeeds() of one scenario carry the same pattern and priority: nothing can return
+    // Without a bound value, two succeedsWith(200) of one scenario carry the same pattern and priority: nothing can return
     // Alice for one order and Bob for the other.
     it('fixes the named parameter and leaves the others free', async () => {
       const { driver, posted } = fakeWiremock();
 
-      await linesOf(driver).whenParams({ orderId: 'order-a' }).succeeds({ lines: ['mug'] });
+      await linesOf(driver).whenParams({ orderId: 'order-a' }).succeedsWith(200, { lines: ['mug'] });
 
       expect(posted[0]!.body).toMatchObject({
         request: { urlPathPattern: '/orders/order-a/lines/[^/]+' },
@@ -546,8 +603,8 @@ describe('Operation', () => {
       const { driver, posted, updated } = fakeWiremock();
       const operation = linesOf(driver);
 
-      await operation.whenParams({ orderId: 'order-a' }).succeeds({ lines: ['mug'] });
-      await operation.whenParams({ orderId: 'order-b' }).succeeds({ lines: ['tee'] });
+      await operation.whenParams({ orderId: 'order-a' }).succeedsWith(200, { lines: ['mug'] });
+      await operation.whenParams({ orderId: 'order-b' }).succeedsWith(200, { lines: ['tee'] });
 
       expect(updated).toHaveLength(0);
       expect(posted.map((p) => (p.body as { name: string }).name)).toEqual([
@@ -559,34 +616,31 @@ describe('Operation', () => {
     // A background grows from one Given to the next ("the order has a parcel", then "it has these items"). Stacking two
     // mappings of the same priority on the same pattern would let insertion order decide.
     it('updates its own rather than stacking a second one', async () => {
-      const { driver, posted, updated } = fakeWiremock();
+      const { driver, posted, deleted } = fakeWiremock();
       const operation = linesOf(driver);
 
-      await operation.whenParams({ orderId: 'order-a' }).succeeds({ lines: [] });
-      await operation.whenParams({ orderId: 'order-a' }).succeeds({ lines: ['mug'] });
+      await operation.whenParams({ orderId: 'order-a' }).succeedsWith(200, { lines: [] });
+      await operation.whenParams({ orderId: 'order-a' }).succeedsWith(200, { lines: ['mug'] });
 
-      expect(posted).toHaveLength(1);
-      expect(updated).toHaveLength(1);
-      expect(updated[0]!.path).toBe('/__admin/mappings/id-1');
-      expect(updated[0]!.body).toMatchObject({ response: { jsonBody: { lines: ['mug'] } } });
+      expect(deleted).toEqual(['/__admin/mappings/id-1']);
+      expect(posted[1]!.body).toMatchObject({ id: 'id-1', response: { jsonBody: { lines: ['mug'] } } });
     });
 
     it('recognizes the same resource whatever the order of the parameters', async () => {
-      const { driver, posted, updated } = fakeWiremock();
+      const { driver, deleted } = fakeWiremock();
       const operation = reservationsOf(driver);
 
-      await operation.whenParams({ orderId: 'o1', sku: 'mug' }).succeeds({});
-      await operation.whenParams({ sku: 'mug', orderId: 'o1' }).succeeds({});
+      await operation.whenParams({ orderId: 'o1', sku: 'mug' }).succeedsWith(200, {});
+      await operation.whenParams({ sku: 'mug', orderId: 'o1' }).succeedsWith(200, {});
 
-      expect(posted).toHaveLength(1);
-      expect(updated).toHaveLength(1);
+      expect(deleted).toEqual(['/__admin/mappings/id-1']);
     });
 
     // The operation declares its path and query parameters; the caller need not know which is which.
     it('translates a parameter declared outside the path into a query parameter', async () => {
       const { driver, posted } = fakeWiremock();
 
-      await searchOf(driver).whenParams({ status: 'ACTIVE' }).succeeds({});
+      await searchOf(driver).whenParams({ status: 'ACTIVE' }).succeedsWith(200, {});
 
       expect(posted[0]!.body).toMatchObject({
         request: { urlPathPattern: '/orders', queryParameters: { status: { equalTo: 'ACTIVE' } } },
@@ -597,7 +651,7 @@ describe('Operation', () => {
     it('carries the header constraint of the operation over to the stub', async () => {
       const { driver, posted } = fakeWiremock();
 
-      await adminOrderOf(driver).whenParams({ orderId: 'order-a' }).succeeds({});
+      await adminOrderOf(driver).whenParams({ orderId: 'order-a' }).succeedsWith(200, {});
 
       expect(posted[0]!.body).toMatchObject({
         request: { headers: { Authorization: { equalTo: 'Bearer admin' } } },
@@ -607,7 +661,7 @@ describe('Operation', () => {
     it('does not interpret regex characters of a bound value', async () => {
       const { driver, posted } = fakeWiremock();
 
-      await linesOf(driver).whenParams({ orderId: 'a.b' }).succeeds({});
+      await linesOf(driver).whenParams({ orderId: 'a.b' }).succeedsWith(200, {});
 
       expect(posted[0]!.body).toMatchObject({
         request: { urlPathPattern: '/orders/a\\.b/lines/[^/]+' },
@@ -693,7 +747,7 @@ describe('identity by body', () => {
     match: {
       method: 'POST',
       path: '/orders/:orderId/lines/:sku/reservations',
-      body: { contains: [{ expectedBack: null }] },
+      body: { matches: [{ expectedBack: null }] },
     },
   });
 
@@ -755,11 +809,11 @@ describe('identity by body', () => {
   });
 });
 
-describe('identity by a list of values', () => {
-  // One business concept, a "report" mail, carried by several technical values: one operation, an array value.
+describe('identity by one of several values', () => {
+  // One business concept, a "report" mail, carried by several technical values: one operation, a ValueIs.oneOf.
   const report = Operation.command({
     description: 'Send a report mail',
-    match: { method: 'POST', path: '/mailer/v1/messages', body: { contains: [{ noticeId: [4101, 4102] }] } },
+    match: { method: 'POST', path: '/mailer/v1/messages', body: { matches: [{ noticeId: oneOf(4101, 4102) }] } },
   });
 
   const bind = (driver: WiremockDriver) =>
@@ -777,10 +831,18 @@ describe('identity by a list of values', () => {
     expect((await bind(driver).mark()).at).toBe(2);
   });
 
-  it('translates the list into a stub disjunction', async () => {
+  it('notes the expected oneOf by its values under an ordinary name, and masks it under a sensitive one', async () => {
+    const mailOf = (filter: Record<string, unknown>) =>
+      createOperations({ name: 'mailer' }, fakeWiremock([mail(9999)]).driver, { report: Operation.command({ description: 'Send a report mail', match: { method: 'POST', path: '/mailer/v1/messages', body: { matches: [filter] } } }) }).report;
+
+    expect(await mailOf({ noticeId: oneOf(4101, 4102) }).nearMissesNote()).toContain('expected: [{"noticeId":"ValueIs.oneOf(4101, 4102)"}]');
+    expect(await mailOf({ password: oneOf('s3cret', 'hunter2') }).nearMissesNote()).not.toContain('s3cret');
+  });
+
+  it('translates the oneOf into a stub disjunction', async () => {
     const { driver, posted } = fakeWiremock();
 
-    await bind(driver).succeeds();
+    await bind(driver).succeedsWith(200);
 
     expect(posted[0]!.body).toMatchObject({
       request: { bodyPatterns: [{ matchesJsonPath: '$..[?((@["noticeId"] == 4101 || @["noticeId"] == 4102))]' }] },
@@ -843,7 +905,7 @@ describe('parameter names, known to the compiler', () => {
 
     const received = operation.callOf(request);
 
-    expect(received.path).toEqual({ orderId: 'o1', sku: 'mug blue' });
+    expect(received.params).toEqual({ orderId: 'o1', sku: 'mug blue' });
     expect(received.query).toEqual({ warehouse: 'W1' });
     expect(received.body).toEqual({ days: 3 });
     expect(received.request).toBe(request);
@@ -862,11 +924,11 @@ describe('parameter names, known to the compiler', () => {
     const received = operation.callOf(call('/orders/o1/lines/mug/reservations'));
 
     const typeCheckOnly = () => {
-      const routed: string = received.path.orderId;
+      const routed: string = received.params.orderId;
       // @ts-expect-error — "warehouse" is a query parameter, not a route one.
-      void received.path.warehouse;
+      void received.params.warehouse;
       // @ts-expect-error — "orderID" is not declared; "orderId" is.
-      void received.path.orderID;
+      void received.params.orderID;
       return routed;
     };
     void typeCheckOnly;
@@ -901,7 +963,7 @@ describe('Query', () => {
   it('makes the external API answer for a resource', async () => {
     const { driver, posted } = fakeWiremock();
 
-    await readOrder(driver).whenParams({ orderId: 'order-a' }).succeeds({ name: 'Order A' });
+    await readOrder(driver).whenParams({ orderId: 'order-a' }).succeedsWith(200, { name: 'Order A' });
 
     expect(posted).toHaveLength(1);
     expect(posted[0]!.body).toMatchObject({
@@ -921,15 +983,15 @@ describe('Query', () => {
 
   // Accumulating from one Given to the next needs no module state: the previous body is handed to the caller, who
   // builds the next one on top.
-  it('succeeds(prev => …) accumulates from the previous body', async () => {
-    const { driver, updated } = fakeWiremock();
+  it('succeedsWith(200, prev => …) accumulates from the previous body', async () => {
+    const { driver, posted } = fakeWiremock();
     const operation = readOrder(driver);
 
-    await operation.whenParams({ orderId: 'order-a' }).succeeds({ name: 'Order A' });
-    await operation.whenParams({ orderId: 'order-a' }).succeeds((prev: unknown) => ({ ...(prev as object), country: 'FR' }));
+    await operation.whenParams({ orderId: 'order-a' }).succeedsWith(200, { name: 'Order A' });
+    await operation.whenParams({ orderId: 'order-a' }).succeedsWith(200, (prev: unknown) => ({ ...(prev as object), country: 'FR' }));
 
-    expect(updated).toHaveLength(1);
-    expect(updated[0]!.body).toMatchObject({
+    expect(posted).toHaveLength(2);
+    expect(posted[1]!.body).toMatchObject({
       response: { jsonBody: { name: 'Order A', country: 'FR' } },
     });
   });
@@ -940,12 +1002,12 @@ describe('Query', () => {
     const operation = readOrder(driver);
     const seen = (prev: unknown) => ({ seen: prev ?? 'vide' });
 
-    await operation.whenParams({ orderId: 'order-a' }).succeeds(seen);
+    await operation.whenParams({ orderId: 'order-a' }).succeedsWith(200, seen);
     expect(posted[0]!.body).toMatchObject({ response: { jsonBody: { seen: 'vide' } } });
 
     await driver.resetPlaced();
 
-    await operation.whenParams({ orderId: 'order-a' }).succeeds(seen);
+    await operation.whenParams({ orderId: 'order-a' }).succeedsWith(200, seen);
     expect(posted).toHaveLength(2);
     expect(posted[1]!.body).toMatchObject({ response: { jsonBody: { seen: 'vide' } } });
   });
@@ -981,7 +1043,7 @@ describe('createOperations without a driver — http resolved on use', () => {
     const { readOrder } = createOperations({ name: 'inventory' }, { readOrder: readOrderDecl });
 
     // Synchronous fail-fast: internal callers `await`, which catches it.
-    expect(() => readOrder.succeeds({ orderId: 'order-7' })).toThrow(/driver.*http/i);
+    expect(() => readOrder.succeedsWith(200, { orderId: 'order-7' })).toThrow(/driver.*http/i);
   });
 
   it('resolves the injected driver on use, like the threaded form', async () => {
@@ -990,7 +1052,7 @@ describe('createOperations without a driver — http resolved on use', () => {
     const { readOrder } = createOperations({ name: 'inventory' }, { readOrder: readOrderDecl });
 
     useDrivers({ http: driver });
-    await readOrder.succeeds({ orderId: 'order-7' });
+    await readOrder.succeedsWith(200, { orderId: 'order-7' });
 
     expect(posted).toHaveLength(1);
   });
@@ -1001,7 +1063,7 @@ describe('createOperations without a driver — http resolved on use', () => {
 
     const { driver, posted } = fakeWiremock();
     useDrivers({ http: driver });
-    await inventory.reserveStock.succeeds({ orderId: 'order-a' });
+    await inventory.reserveStock.succeedsWith(200, { orderId: 'order-a' });
 
     expect(posted).toHaveLength(1);
   });
@@ -1009,7 +1071,7 @@ describe('createOperations without a driver — http resolved on use', () => {
 
 // The recommended path surfaces the SYSTEM (automatic composite of the effects), not the bag of
 // operations.
-describe('Systems.ExternalAPI.create — the inline factory', () => {
+describe('Systems.ExternalApi.create — the inline factory', () => {
   afterEach(() => forgetDrivers());
 
   const reserveStock = Operation.command({
@@ -1026,7 +1088,7 @@ describe('Systems.ExternalAPI.create — the inline factory', () => {
 
     const { driver, posted } = fakeWiremock();
     useDrivers({ http: driver });
-    await inventory.reserveStock.succeeds({ orderId: 'order-a' });
+    await inventory.reserveStock.succeedsWith(200, { orderId: 'order-a' });
 
     expect(posted).toHaveLength(1);
   });
@@ -1058,7 +1120,7 @@ describe('Systems.Mailbox.create — the inline factory', () => {
 
   const sendOrderConfirmed = Operation.command({
     description: 'Send an order-confirmed mail',
-    match: { method: 'POST', path: '/mail/v1/send', body: { contains: [{ template: 'order-confirmed' }] } },
+    match: { method: 'POST', path: '/mail/v1/send', body: { matches: [{ template: 'order-confirmed' }] } },
   });
 
   it('exposes the operations on the instance, without a subclass', async () => {
@@ -1066,7 +1128,7 @@ describe('Systems.Mailbox.create — the inline factory', () => {
 
     const { driver, posted } = fakeWiremock();
     useDrivers({ http: driver });
-    await outbox.sendOrderConfirmed.succeeds();
+    await outbox.sendOrderConfirmed.succeedsWith(200);
 
     expect(posted).toHaveLength(1);
   });
@@ -1144,7 +1206,7 @@ describe('a base response and its touches', () => {
   it('serves the base on a success given no body', async () => {
     const { driver, posted } = fakeWiremock();
 
-    await identity(driver).myProfile.succeeds();
+    await identity(driver).myProfile.succeedsWith(200);
 
     expect(servedBody(posted[0])).toEqual(CUSTOMER_PROFILE);
   });
@@ -1153,8 +1215,8 @@ describe('a base response and its touches', () => {
     const { driver, updated } = fakeWiremock();
     const { myProfile } = identity(driver);
 
-    await myProfile.merges({ roles: ['support'] });
-    await myProfile.merges({ address: { country: 'ES' } });
+    await myProfile.merges(200, { roles: ['support'] });
+    await myProfile.merges(200, { address: { country: 'ES' } });
 
     expect(servedBody(updated[0])).toEqual({ email: 'alice@demo-shop.test', roles: ['support'], address: { id: 'a1', country: 'ES' } });
   });
@@ -1163,7 +1225,7 @@ describe('a base response and its touches', () => {
     const { driver, posted } = fakeWiremock();
     const { myProfile } = identity(driver);
 
-    await myProfile.succeeds((prev) => {
+    await myProfile.succeedsWith(200, (prev) => {
       expectTypeOf(prev).toEqualTypeOf<Profile>();
       return { ...prev, roles: [...prev.roles, 'support'] };
     });
@@ -1175,8 +1237,8 @@ describe('a base response and its touches', () => {
     const { driver, posted } = fakeWiremock();
     const { customerById } = identity(driver);
 
-    await customerById.whenParams({ customerId: 'u1' }).merges({ email: 'chloe@demo-shop.test' });
-    await customerById.whenParams({ customerId: 'u2' }).merges({ email: 'bob@demo-shop.test' });
+    await customerById.whenParams({ customerId: 'u1' }).merges(200, { email: 'chloe@demo-shop.test' });
+    await customerById.whenParams({ customerId: 'u2' }).merges(200, { email: 'bob@demo-shop.test' });
 
     expect(posted.map(servedBody)).toEqual([
       { ...CUSTOMER_PROFILE, email: 'chloe@demo-shop.test' },
@@ -1185,19 +1247,19 @@ describe('a base response and its touches', () => {
   });
 
   it('merges after whenBody, on the response placed for that request body', async () => {
-    const { driver, updated } = fakeWiremock();
+    const { driver, posted } = fakeWiremock();
     const byBody = identity(driver).myProfile.whenBody.equals({ token: 't1' });
 
-    await byBody.merges({ roles: ['support'] });
-    await byBody.merges({ address: { country: 'ES' } });
+    await byBody.merges(200, { roles: ['support'] });
+    await byBody.merges(200, { address: { country: 'ES' } });
 
-    expect(servedBody(updated[0])).toEqual({ ...CUSTOMER_PROFILE, roles: ['support'], address: { id: 'a1', country: 'ES' } });
+    expect(servedBody(posted[1])).toEqual({ ...CUSTOMER_PROFILE, roles: ['support'], address: { id: 'a1', country: 'ES' } });
   });
 
   it('never lets a touch change the base the next scenario starts from', async () => {
     const { driver } = fakeWiremock();
 
-    await identity(driver).myProfile.succeeds((prev) => {
+    await identity(driver).myProfile.succeedsWith(200, (prev) => {
       (prev.address as { country: string }).country = 'ES';
       return prev;
     });
@@ -1209,7 +1271,7 @@ describe('a base response and its touches', () => {
     const { driver } = fakeWiremock();
 
     // @ts-expect-error — a typo would merge a field no consumer reads.
-    void identity(driver).myProfile.merges({ rolse: ['support'] });
+    void identity(driver).myProfile.merges(200, { rolse: ['support'] });
   });
 
   it('keeps an operation without base as it was: an empty success, prev unknown and undefined the first time', async () => {
@@ -1217,8 +1279,8 @@ describe('a base response and its touches', () => {
     const { legacy } = identity(driver);
     let first: unknown = 'unset';
 
-    await legacy.succeeds();
-    await legacy.succeeds((prev) => {
+    await legacy.succeedsWith(200);
+    await legacy.succeedsWith(200, (prev) => {
       expectTypeOf(prev).toEqualTypeOf<unknown>();
       first = prev;
       return { ok: true };
@@ -1273,15 +1335,16 @@ describe('a whole external API down', () => {
 
   // An error replaces the response placed before for the same resource.
   it('replaces a success placed before on an operation, as an error on the operation does', async () => {
-    const { driver, posted, updated } = fakeWiremock();
+    const { driver, posted, deleted } = fakeWiremock();
     useDrivers({ http: driver });
     const inventory = declaredInventory();
 
-    await inventory.countStock.succeeds({ results: [] });
+    await inventory.countStock.succeedsWith(200, { results: [] });
     await inventory.unavailable();
 
-    expect(posted).toHaveLength(3);
-    expect((updated[0]?.body as { response: { status: number } }).response.status).toBe(503);
+    expect(deleted).toEqual(['/__admin/mappings/id-1']);
+    const again = posted.slice(1).map(({ body }) => body as { id?: string; response: { status: number } });
+    expect(again.find(({ id }) => id === 'id-1')?.response.status).toBe(503);
   });
 
   it('does not note its operations as stubs the act must call', async () => {
@@ -1359,7 +1422,7 @@ describe('an operation put down on its own', () => {
     const inventory = declaredInventory();
 
     await inventory.reserveStock.whenBody.equals({ sku: 'mug' }).unavailable();
-    await inventory.readStock.whenBody.equals({ sku: 'mug' }).succeeds();
+    await inventory.readStock.whenBody.equals({ sku: 'mug' }).succeedsWith(200);
 
     expect(noted()).toEqual([['inventory:reserveStock', 'inventory', 'command', false]]);
     expect(stubbedQueries()).toEqual([inventory.readStock]);
@@ -1387,8 +1450,8 @@ describe('an operation put down on its own', () => {
     expect(outage?.serves?.(recordedRequest({ url: '/stock/mug', method: 'PUT', bodyText: '{"sku":"lamp"}' }))).toBe(false);
   });
 
-  // The mock placed for a body matches the body alone, not the headers the operation declares: so does the outage.
-  it('serves a request of its body whatever its headers, as the mock placed for the body does', async () => {
+  // The mock placed for a body requires the declared headers too: so does the outage.
+  it('serves a request of its body only under the declared headers, as the mock placed for the body does', async () => {
     const guarded = ExternalApiSystem.create({
       name: 'inventory',
       operations: { reserveStock: Operation.command({ description: 'Reserve stock', match: { method: 'PUT', path: '/stock/:sku', headers: { 'x-shop': 'demo' } } }) },
@@ -1396,7 +1459,9 @@ describe('an operation put down on its own', () => {
 
     await guarded.reserveStock.whenBody.equals({ sku: 'mug' }).unavailable();
 
-    expect(outageStubs()[0]?.serves?.(recordedRequest({ url: '/stock/mug', method: 'PUT', bodyText: '{"sku":"mug"}' }))).toBe(true);
+    const call = { url: '/stock/mug', method: 'PUT', bodyText: '{"sku":"mug"}' };
+    expect(outageStubs()[0]?.serves?.(recordedRequest({ ...call, headers: { 'x-shop': 'demo' } }))).toBe(true);
+    expect(outageStubs()[0]?.serves?.(recordedRequest(call))).toBe(false);
   });
 
   // `stubName` sorts the params: the same params in another order place the same mock, so the same outage.
@@ -1457,8 +1522,8 @@ describe('a whole mail box down', () => {
     MailboxSystem.with({
       name: 'mail:outbox',
       operations: {
-        welcome: Operation.command({ description: 'Send the welcome mail', match: { method: 'POST', path: '/mails', body: { contains: [{ template: 1 }] } } }),
-        receipt: Operation.command({ description: 'Send the receipt', match: { method: 'POST', path: '/mails', body: { contains: [{ template: 2 }] } } }),
+        welcome: Operation.command({ description: 'Send the welcome mail', match: { method: 'POST', path: '/mails', body: { matches: [{ template: 1 }] } } }),
+        receipt: Operation.command({ description: 'Send the receipt', match: { method: 'POST', path: '/mails', body: { matches: [{ template: 2 }] } } }),
       },
     }).create();
 
@@ -1471,5 +1536,94 @@ describe('a whole mail box down', () => {
 
     expect(posted.map(({ body }) => (body as { response: { status: number } }).response.status)).toEqual([503, 503]);
     expect(outageStubs().map((outage) => outage.operation.name)).toEqual(['mail:outbox:welcome', 'mail:outbox:receipt']);
+  });
+});
+
+describe('a read recognised by the body its match names', () => {
+  const readOrders = Operation.query({
+    description: 'Read the orders',
+    match: { method: 'POST', path: '/graphql', body: { matches: [{ operationName: 'Orders' }] } },
+  });
+  const cancelOrder = Operation.command({
+    description: 'Cancel an order',
+    match: { method: 'POST', path: '/graphql', body: { matches: [{ operationName: 'CancelOrder' }] } },
+  });
+  const asking = (operationName: string) => recordedRequest({ url: '/graphql', method: 'POST', bodyText: JSON.stringify({ operationName }) });
+
+  async function deltaAfter(calls: ReturnType<typeof asking>[]) {
+    const received: ReturnType<typeof asking>[] = [];
+    useDrivers({ http: fakeWiremock(received).driver });
+    const shop = ExternalApiSystem.create({ name: 'shop', operations: { readOrders, cancelOrder } });
+    const [mark, readMark] = await Promise.all([shop.mark(), shop.readOrders.mark()]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    received.push(...calls);
+    return { shop, delta: await shop.since(mark), read: await shop.readOrders.since(readMark) };
+  }
+
+  it('counts its own calls only', async () => {
+    const { read } = await deltaAfter([asking('Invoices')]);
+
+    expect(countOf(read)).toBe(0);
+  });
+
+  it('notes the calls that reached the route with another body', async () => {
+    const { shop } = await deltaAfter([asking('Invoices')]);
+
+    expect(await shop.readOrders.nearMissesNote()).toMatch(/1 call\(s\) reached the route without matching the expected body[\s\S]*Invoices/);
+  });
+
+  it('is not an undeclared call of the system', async () => {
+    const { delta } = await deltaAfter([asking('Orders')]);
+
+    expect(delta.byLeaf['shop:undeclared']).toEqual([]);
+  });
+
+  it('keeps an unknown call undeclared beside a read of the route that names no body', async () => {
+    const anyQuery = Operation.query({ description: 'Ask the graph', match: { method: 'POST', path: '/graphql' } });
+    const received: ReturnType<typeof asking>[] = [];
+    useDrivers({ http: fakeWiremock(received).driver });
+    const shop = ExternalApiSystem.create({ name: 'shop', operations: { anyQuery, cancelOrder } });
+    const mark = await shop.mark();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    received.push(asking('CancelOrdr'));
+
+    expect((await shop.since(mark)).byLeaf['shop:undeclared']).toHaveLength(1);
+  });
+});
+
+describe('a call recognised by its body, whatever type it announces, as the mock serves it', () => {
+  const match = { method: 'POST' as const, path: '/graphql', body: { matches: [{ operationName: 'Orders' }] } };
+  const readOrders = Operation.query({ description: 'Read the orders', match });
+  const sendOrders = Operation.command({ description: 'Send the orders', match });
+  const sent = (bodyText: string) => recordedRequest({ url: '/graphql', method: 'POST', bodyText, headers: { 'Content-Type': 'text/plain;charset=UTF-8' } });
+
+  async function countsAfter(bodyText: string) {
+    const received: ReturnType<typeof sent>[] = [];
+    useDrivers({ http: fakeWiremock(received).driver });
+    const shop = ExternalApiSystem.create({ name: 'shop', operations: { readOrders, sendOrders } });
+    const [readMark, sendMark] = await Promise.all([shop.readOrders.mark(), shop.sendOrders.mark()]);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    received.push(sent(bodyText));
+    return [countOf(await shop.readOrders.since(readMark)), countOf(await shop.sendOrders.since(sendMark))];
+  }
+
+  it('reads JSON announced as plain text', async () => {
+    expect(await countsAfter('{"operationName":"Orders"}')).toEqual([1, 1]);
+  });
+
+  it('recognises nothing in a text that is not JSON, without failing', async () => {
+    expect(await countsAfter('PING')).toEqual([0, 0]);
+  });
+
+  it('recognises any body by a filter that names no value', async () => {
+    const anyBody = Operation.command({ description: 'Send anything', match: { method: 'POST', path: '/graphql', body: { matches: [] } } });
+    const received: ReturnType<typeof sent>[] = [];
+    useDrivers({ http: fakeWiremock(received).driver });
+    const shop = ExternalApiSystem.create({ name: 'shop', operations: { anyBody } });
+    const mark = await shop.anyBody.mark();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    received.push(sent('PING'));
+
+    expect(countOf(await shop.anyBody.since(mark))).toBe(1);
   });
 });

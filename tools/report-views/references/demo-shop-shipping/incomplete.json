@@ -270,6 +270,50 @@
    }
   }
  },
+ "earlyEmptiness": {
+  "all": 3,
+  "exampleKind": "earlyEmptiness",
+  "explanation": {
+   "key": "incomplete.explain.earlyEmptiness"
+  },
+  "families": [
+   {
+    "count": 3,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     },
+     {
+      "count": 2,
+      "kind": "uncalledMock",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "earlyEmptiness"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 13
+   }
+  }
+ },
  "missedOutage": {
   "all": 3,
   "exampleKind": "missedOutage",

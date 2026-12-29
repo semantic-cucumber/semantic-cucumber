@@ -7,25 +7,22 @@ export type PhaseDurations = Readonly<Partial<Record<RunPhase, number>>>;
 
 /** The last runs of each stack, phase by phase: a Postgres stack does not start as fast as a MySQL one. */
 export interface RunTimings {
-  readonly version: 1;
+  readonly format: 1;
   readonly stacks: Readonly<Record<string, Readonly<Partial<Record<RunPhase, readonly number[]>>>>>;
 }
 
 /** A median of five: one abnormal run does not move the estimate. */
 const KEPT_RUNS = 5;
 
-/** Beside the run's other outputs, ignored with them: it describes the project on this machine. */
-export const RUN_TIMINGS_FILE = '.run-timings.json';
-
 /** The name a run without a stack is kept under. */
 export const NO_STACK = '';
 
-const EMPTY: RunTimings = { version: 1, stacks: {} };
+const EMPTY: RunTimings = { format: 1, stacks: {} };
 
 export function readRunTimings(file: string): RunTimings {
   try {
     const parsed = JSON.parse(fs.readFileSync(file, 'utf8')) as Partial<RunTimings>;
-    return parsed.version === 1 && typeof parsed.stacks === 'object' && parsed.stacks !== null ? (parsed as RunTimings) : EMPTY;
+    return parsed.format === 1 && typeof parsed.stacks === 'object' && parsed.stacks !== null ? (parsed as RunTimings) : EMPTY;
   } catch {
     return EMPTY;
   }
@@ -41,7 +38,7 @@ export function withRunRecorded(timings: RunTimings, stack: string, durations: P
   for (const [phase, duration] of Object.entries(durations) as [RunPhase, number][]) {
     kept[phase] = [...(kept[phase] ?? []), Math.round(duration)].slice(-KEPT_RUNS);
   }
-  return { version: 1, stacks: { ...timings.stacks, [stack]: kept } };
+  return { format: 1, stacks: { ...timings.stacks, [stack]: kept } };
 }
 
 /** What each phase of `stack` is expected to take; a phase without history has no estimate. */

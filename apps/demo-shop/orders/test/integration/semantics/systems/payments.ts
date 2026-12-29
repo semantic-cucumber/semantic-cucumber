@@ -6,7 +6,7 @@ const refundThePaymentOfAnOrder = Operation.command({
 });
 
 /** The payment provider as orders sees it: it pays back what a customer paid. */
-export const payments = Systems.ExternalAPI.create({
+export const payments = Systems.ExternalApi.create({
   backend: 'payments',
   name: 'refunds',
   operations: {

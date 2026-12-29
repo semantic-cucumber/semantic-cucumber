@@ -2,6 +2,7 @@ export {
   DEFAULT_LOCALE,
   LOCALE_ENVIRONMENT_VARIABLE,
   SUPPORTED_LOCALES,
+  UnsupportedLocaleError,
   resolveLocale,
   type Locale,
   type LocaleSources,

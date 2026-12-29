@@ -13,7 +13,7 @@ const FAILURE_CLASSES: Readonly<Record<CardShown['badges'][number]['kind'], stri
   neverObserved: 'badge--warning system-card__badge--never-observed',
 };
 
-/** A system as a card: its nature, how many scenarios touch, prepare and verify it, its marks; opened on a click or a key. */
+/** A system as a card: its nature, how many scenarios touch, prepare, verify and put it down, its marks; opened on a click or a key. */
 export function SystemCard({ card, path, onOpen }: { readonly card: CardShown; readonly path: string; readonly onOpen: (name: string) => void }) {
   const { translate } = usePageContext();
   const pressed = (event: KeyboardEvent) => {

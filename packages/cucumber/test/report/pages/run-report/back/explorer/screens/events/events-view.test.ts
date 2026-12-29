@@ -95,7 +95,7 @@ async function eventsView(declared: readonly unknown[] = events) {
   return { window, document, clean, cardNamed };
 }
 
-describe('the Events view of the Explorer', () => {
+describe('the Messages view of the Explorer', () => {
   it('groups the cards by the producer that declares them, those an action declares last', async () => {
     const { document, clean } = await eventsView();
 
@@ -119,14 +119,14 @@ describe('the Events view of the Explorer', () => {
     ]);
   });
 
-  it('says on a card that no use case is declared for its event', async () => {
+  it('says on a card that no use case is declared for its message', async () => {
     const { cardNamed, clean } = await eventsView([{ ...events[0], useCases: [] }]);
 
     expect(clean(cardNamed('WarehouseAttachedEvent')?.querySelector('.badges')?.textContent)).toBe('no use case declared');
     expect(clean(cardNamed('WarehouseAttachedEvent')?.querySelector('.event-checklist')?.textContent)).toBe('');
   });
 
-  it('dims an event no scenario receives, and says so', async () => {
+  it('dims a message no scenario receives, and says so', async () => {
     const { cardNamed, clean } = await eventsView();
 
     const card = cardNamed('ProductChangedEvent');
@@ -142,10 +142,10 @@ describe('the Events view of the Explorer', () => {
     input.dispatchEvent(new window.Event('input'));
 
     expect([...document.querySelectorAll('#eventsList .event-card h4')].map((title) => title.textContent)).toEqual(['WarehouseDetachedEvent']);
-    expect(document.getElementById('eventCount')?.textContent).toBe('1 event');
+    expect(document.getElementById('eventCount')?.textContent).toBe('1 message');
   });
 
-  it('hides the tab when the project declares no event', async () => {
+  it('hides the tab when the project declares no message', async () => {
     const { document } = await eventsView([]);
 
     expect((document.querySelector('#exploreSwitch [data-view="events"]') as unknown as { hidden: boolean }).hidden).toBe(true);
@@ -188,12 +188,12 @@ describe('the Events view of the Explorer', () => {
     expect(document.querySelector('#exploreScenario #usecaseBox')).not.toBeNull();
   });
 
-  it('heads the sheet with the producer, the event and its topic, then its figures', async () => {
+  it('heads the sheet with the producer, the message and its topic, then its figures', async () => {
     const { document, cardNamed, clean } = await eventsView();
 
     (cardNamed('WarehouseAttachedEvent') as unknown as { click: () => void }).click();
 
-    expect(clean(document.getElementById('eventDlgEyebrow')?.textContent)).toBe('Event · inventory');
+    expect(clean(document.getElementById('eventDlgEyebrow')?.textContent)).toBe('Message · inventory');
     expect(clean(document.getElementById('eventDlgTitle')?.textContent)).toBe('WarehouseAttachedEvent');
     expect(clean(document.getElementById('eventDlgMeta')?.textContent)).toMatch(/^topic /);
     expect([...document.querySelectorAll('#eventDlgBody .sheet-figures > div')].map((figure) => clean(figure.textContent))).toEqual([

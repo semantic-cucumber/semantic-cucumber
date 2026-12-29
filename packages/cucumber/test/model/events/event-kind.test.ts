@@ -23,7 +23,7 @@ function scenario(over: Partial<ScenarioModel>): ScenarioModel {
   };
 }
 
-const theEvent = { text: 'the payment of the order is received', role: 'action', semantic: true, operation: 'EventReceived' };
+const theEvent = { text: 'the payment of the order is received', role: 'action', semantic: true, operation: 'MessageReceived' };
 const then = (...systems: object[]) => ({ text: 'then', role: 'outcome', semantic: true, systems });
 const aChange = { key: 'db:orders.orders.updated', family: 'database', reading: 'change' };
 const aStateRead = { key: 'db:orders', family: 'database', mentioned: true, reading: 'state' };

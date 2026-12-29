@@ -1,16 +1,17 @@
+import { EXIT_CODE, type ExitCode } from '../exit-code';
 import type { MessageKey, Translate } from '../../../i18n';
 import { projectLocale, userLocale } from '../../../configuration/project/run-config';
 import { servedPort, type UserSettingsFile } from '../../../configuration/user/user-settings';
 import { machineReferenceDatesOf, machineReportsOf } from '../../../report/pages/run-report/document/reference-report';
-import { machineStore } from '../../../workspace/history/run-history';
+import { machineStore, machineStoreIsNewer } from '../../../workspace/history/run-history';
 import { ProjectRegistry } from '../../../workspace/registry/project-registry';
 import { registryAllowed } from '../../../workspace/registry/registration';
 import type { ProjectsAccess } from '../../../workspace/registry/user-registry';
 import { LIBRARY_BUILD, LIBRARY_VERSION } from '../../../support/library-version';
 import { delegatedRunner } from '../../server/runs/delegated-run';
 import { runForegroundServer } from '../../server/foreground-server';
-import { findServerFrom } from '../../server/hub-client';
-import { startDetachedServer, stopServer } from '../../server/server-control';
+import { ServerClient, userAccessFile } from '../../server/access/server-client';
+import { startDetachedServer } from '../../server/server-control';
 import type { Browser } from '../../server/serve';
 import { readCheckedCommandLine } from '../command-line/command-line';
 import type { Console } from '../console';
@@ -93,13 +94,16 @@ function servedPortOrRefused(given: string | undefined, console: Console, settin
   return undefined;
 }
 
-function runServer(rest: readonly string[], console: Console, { browser, projects, settings, translate }: MachineAccess & { readonly browser: Browser }): number | Promise<number> {
+function runServer(rest: readonly string[], console: Console, { browser, projects, settings, translate }: MachineAccess & { readonly browser: Browser }): ExitCode | Promise<ExitCode> {
   const port = servedPortOrRefused(readCheckedCommandLine(rest, SERVER_SPECIFICATION).value('--port'), console, settings, translate);
-  if (port === undefined) return 1;
+  if (port === undefined) return EXIT_CODE.refused;
+  const client = new ServerClient();
+  const store = registryAllowed(projects.env) ? machineStore(projects) : undefined;
   const foreground = () =>
-    new Promise<void>((stopped) => {
+    new Promise<void>((stopped, unreachable) => {
       runForegroundServer({
         port,
+        accessFile: userAccessFile,
         hub: {
           version: LIBRARY_VERSION,
           registered: hubDependencies(port, browser, settings, projects, translate, console, () => undefined).registered,
@@ -108,37 +112,44 @@ function runServer(rest: readonly string[], console: Console, { browser, project
           translate,
           locale: () => userLocale(process.env),
           runnerOf: (launch) => delegatedRunner(launch),
-          ...(registryAllowed(projects.env) ? { store: machineStore(projects) } : {}),
+          // Asked at each reading: a later version may take the store over while the server runs.
+          get store() {
+            return registryAllowed(projects.env) && !machineStoreIsNewer(projects) ? store : undefined;
+          },
           hubSite: hubSiteWriter(translate),
           build: LIBRARY_BUILD,
         },
         writeSetting: settingsWriter(settings, translate),
         onReady: (url) => console.out(translate('server.listening', { url, pid: String(process.pid) })),
+        onUnreachable: unreachable,
         exit: (reason) => {
           console.out(translate(reason === 'idle' ? 'server.idleStop' : 'server.stopped'));
           stopped();
         },
       });
     });
-  return runServerCommand(rest, console, { port, translate, find: findServerFrom, stop: stopServer, foreground });
+  return runServerCommand(rest, console, { port, translate, find: (from) => client.findFrom(from), stop: (at) => client.stop(at), unproven: (at) => client.unprovenAt(at), foreground });
 }
 
-function runHolesCommand(rest: readonly string[], console: Console, { projects, settings, translate }: MachineAccess): number | Promise<number> {
+function runHolesCommand(rest: readonly string[], console: Console, { projects, settings, translate }: MachineAccess): ExitCode | Promise<ExitCode> {
   const port = servedPortOrRefused(readCheckedCommandLine(rest, HOLES_SPECIFICATION).value('--port'), console, settings, translate);
-  if (port === undefined) return 1;
+  if (port === undefined) return EXIT_CODE.refused;
+  if (new ProjectRegistry(projects.file).isNewer()) {
+    console.err(translate('projects.registryNotRead'));
+    return EXIT_CODE.refused;
+  }
+  const client = new ServerClient();
   return runHoles(rest, console, {
     port,
     translate,
     locale: projectLocale(process.cwd(), process.env),
-    find: findServerFrom,
-    start: (at) => startDetachedServer(at, serverLogFile(projects)),
-    fetchHoles: fetchApplicationHoles,
+    find: (from) => client.findFrom(from),
+    start: (at) => startDetachedServer(at, serverLogFile(projects), client),
+    fetchHoles: (at, application) => readApplicationHoles(client, at, application),
   });
 }
 
-async function fetchApplicationHoles(port: number, application: string): Promise<ApplicationHoles | undefined> {
-  const response = await fetch(`http://127.0.0.1:${port}/applications/${encodeURIComponent(application)}/holes`);
-  if (!response.ok) return undefined;
-  const answer: unknown = await response.json();
+async function readApplicationHoles(client: ServerClient, port: number, application: string): Promise<ApplicationHoles | undefined> {
+  const answer = await client.read(port, `/applications/${encodeURIComponent(application)}/holes`);
   return typeof answer === 'object' && answer !== null && 'holes' in answer ? (answer as ApplicationHoles) : undefined;
 }

@@ -1,7 +1,7 @@
 import { usePageContext } from '../../../shell/start/page-context';
 import { ProjectMark } from '../../../ui/components/ProjectMark';
 import { shownAt } from '../../../ui/text/shown';
-import type { RailEntry as Entry } from './rail-view';
+import type { RailClone, RailEntry as Entry } from './rail-view';
 
 function FrontIcon() {
   return (
@@ -9,6 +9,37 @@ function FrontIcon() {
       <rect x="2" y="3" width="12" height="8" rx="1" />
       <path d="M6 13.5h4M8 11v2.5" />
     </svg>
+  );
+}
+
+function CloneLine({ clone, path }: { readonly clone: RailClone; readonly path: string }) {
+  const { translate } = usePageContext();
+  const body = (
+    <>
+      <span class="rail-where" {...shownAt(`${path}.folder`)}>
+        {clone.folder}
+      </span>
+      {clone.run === null ? null : (
+        <span class={`rail-run${clone.running ? ' running' : ''}`} {...shownAt(`${path}.run`)}>
+          {translate(clone.run)}
+        </span>
+      )}
+    </>
+  );
+  const kind = `rail-clone${clone.state === '' ? '' : ` ${clone.state}`}`;
+  const current = clone.state === 'current' ? 'page' : undefined;
+  return (
+    <li>
+      {clone.href === null ? (
+        <div class={kind} aria-current={current} title={clone.said} data-shown-title={`${path}.said`}>
+          {body}
+        </div>
+      ) : (
+        <a class={kind} aria-current={current} href={clone.href} title={clone.said} data-shown-title={`${path}.said`}>
+          {body}
+        </a>
+      )}
+    </li>
   );
 }
 
@@ -36,14 +67,17 @@ export function RailEntry({ entry, path }: { readonly entry: Entry; readonly pat
             {entry.folder}
           </span>
         )}
-        <span class={`rail-run${entry.running ? ' running' : ''}`} {...shownAt(`${path}.run`)}>
-          {translate(entry.run)}
-        </span>
+        {entry.run === null ? null : (
+          <span class={`rail-run${entry.running ? ' running' : ''}`} {...shownAt(`${path}.run`)}>
+            {translate(entry.run)}
+          </span>
+        )}
       </span>
     </>
   );
   const kind = `rail-project${entry.state === '' ? '' : ` ${entry.state}`}`;
-  const current = entry.state === 'current' ? 'page' : undefined;
+  // With clones, the page shown is that of one of them, marked below.
+  const current = entry.state === 'current' && entry.clones.length === 0 ? 'page' : undefined;
   return (
     <li>
       {entry.href === null ? (
@@ -54,6 +88,13 @@ export function RailEntry({ entry, path }: { readonly entry: Entry; readonly pat
         <a class={kind} aria-current={current} href={entry.href} title={entry.said} data-shown-title={`${path}.said`}>
           {body}
         </a>
+      )}
+      {entry.clones.length === 0 ? null : (
+        <ul class="rail-clones">
+          {entry.clones.map((clone, index) => (
+            <CloneLine clone={clone} path={`${path}.clones.${index}`} />
+          ))}
+        </ul>
       )}
     </li>
   );

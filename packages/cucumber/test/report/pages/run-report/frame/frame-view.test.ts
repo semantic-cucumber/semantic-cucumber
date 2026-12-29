@@ -57,6 +57,12 @@ describe('the banners of the frame (frame)', () => {
     expect(frameScreenOf(undefined, undefined, interrupted).banners.map((banner) => banner.note)).toEqual([{ key: 'report.interruptedRun.noteOfAFront' }]);
   });
 
+  it('says what the run could not observe before the changed sources, in the words the end of the run used', () => {
+    const text = { key: 'effects.busLate' as const, params: { count: 1, boundMs: 500, scenarios: 'Cancel an order' } };
+
+    expect(frameScreenOf(undefined, { analysisAddress: '/projects/orders/analyse' }, undefined, [{ reason: 'busLate', text }]).banners.map(({ id, title, note, link }) => ({ id, title, note, link }))[0]).toEqual({ id: 'unobserved-busLate', title: { key: 'report.unobserved.title' }, note: text, link: null });
+  });
+
   it('gives no link to a complete run when there is none', () => {
     expect(frameScreenOf(partial, undefined).banners.map((banner) => banner.link)).toEqual([null]);
   });

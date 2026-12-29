@@ -1,9 +1,10 @@
+import { RefusedInput, parsedJson } from '../../../support/failures/refused-input';
 import * as fs from 'node:fs';
-import { ReportsLayout } from '../../../configuration/project/reports-layout';
+import { ReportsLayout, SERVED_ROUTES_FILE } from '../../../configuration/project/reports-layout';
 import * as path from 'node:path';
 import type { MessageKey, Translate } from '../../../i18n';
 import { parse as parseYaml } from 'yaml';
-import { loadRunConfig } from '../../../configuration/project/run-config';
+import { usableRunConfig } from '../../../configuration/project/run-config';
 import { projectRootOf } from '../../../support/project-root';
 import type { HttpRoute } from '../../../analysis/declarations/actions';
 import { withOpenApiTags } from './domain-tags';
@@ -26,7 +27,7 @@ const USUAL_ROUTE_SOURCES = [
 export function declaredRoutesSourceOf(cwd: string, option?: string): string | undefined {
   if (servedRoutesUrlOf(cwd, option) !== undefined) return servedRoutesFileOf(cwd);
   if (option !== undefined) return path.resolve(option);
-  const declared = loadRunConfig(cwd).httpRoutes;
+  const declared = usableRunConfig(cwd).httpRoutes;
   return declared === undefined ? undefined : path.resolve(cwd, declared);
 }
 
@@ -50,12 +51,11 @@ export function routesSourceOf(cwd: string, root: string, option?: string): stri
  * lacks it. None when the project declares no routes.
  */
 export function declaredRoutesOf(projectPath: string): readonly HttpRoute[] | undefined {
-  const root = path.resolve(projectPath, loadRunConfig(projectPath).root ?? '.');
+  const root = path.resolve(projectPath, usableRunConfig(projectPath).root ?? '.');
   return httpRoutesFrom(routesSourceOf(projectPath, root))?.routes;
 }
 
 /** Where the routes served at a URL are kept: the report and the server read them once the application is stopped. */
-const SERVED_ROUTES_FILE = 'served-routes.json';
 
 interface ServedRoutes {
   readonly url: string;
@@ -81,7 +81,7 @@ export async function fetchServedRoutes(cwd: string, option?: string, timeoutMil
     const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMilliseconds) });
     if (!response.ok) return failed(`HTTP ${response.status}`);
     const document = await response.text();
-    const parsed = openApiDocumentIn(document);
+    const parsed = openApiDocumentIn(document, url);
     if (parsed === undefined) return failed('not an OpenAPI document');
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, JSON.stringify({ url, document } satisfies ServedRoutes));
@@ -98,12 +98,12 @@ export function servedRoutesNotice(outcome: ServedRoutesOutcome, translate: Tran
 }
 
 function servedRoutesUrlOf(cwd: string, option: string | undefined): string | undefined {
-  const declared = option ?? loadRunConfig(cwd).httpRoutes;
+  const declared = option ?? usableRunConfig(cwd).httpRoutes;
   return declared !== undefined && /^https?:\/\//.test(declared) ? declared : undefined;
 }
 
 function servedRoutesFileOf(cwd: string): string {
-  return path.join(ReportsLayout.ofSuite(cwd, loadRunConfig(cwd).reports).folder, SERVED_ROUTES_FILE);
+  return path.join(ReportsLayout.ofSuite(cwd, usableRunConfig(cwd).reports).folder, SERVED_ROUTES_FILE);
 }
 
 function reasonOf(error: unknown): string {
@@ -174,11 +174,11 @@ function routesIn(source: string): ReturnType<typeof readTsoaRoutes> | undefined
 function readingOf(source: string): SourceReading | undefined {
   if (!fs.existsSync(source)) return undefined;
   if (isServedRoutesFile(source)) {
-    const served = JSON.parse(fs.readFileSync(source, 'utf8')) as ServedRoutes;
-    return { format: 'OpenAPI', routes: readOpenApiRoutes(openApiDocumentIn(served.document)), origin: served.url };
+    const served = parsedJson(fs.readFileSync(source, 'utf8'), source) as ServedRoutes;
+    return { format: 'OpenAPI', routes: readOpenApiRoutes(openApiDocumentIn(served.document, served.url)), origin: served.url };
   }
   const content = fs.readFileSync(source, 'utf8');
-  const document = openApiDocumentIn(content);
+  const document = openApiDocumentIn(content, source);
   return document === undefined ? { format: 'tsoa', routes: readTsoaRoutes(content) } : { format: 'OpenAPI', routes: readOpenApiRoutes(document) };
 }
 
@@ -187,7 +187,12 @@ function isServedRoutesFile(source: string): boolean {
 }
 
 /** Recognised by its content: an application serves its document under any name, `api-docs` as often as `openapi.yaml`. */
-function openApiDocumentIn(content: string): unknown {
-  if (content.trimStart().startsWith('{')) return JSON.parse(content);
-  return /^(?:openapi|swagger)\s*:/m.test(content) ? parseYaml(content) : undefined;
+function openApiDocumentIn(content: string, source: string): unknown {
+  if (content.trimStart().startsWith('{')) return parsedJson(content, source);
+  if (!/^(?:openapi|swagger)\s*:/m.test(content)) return undefined;
+  try {
+    return parseYaml(content);
+  } catch (error) {
+    throw new RefusedInput(`${source} is not valid YAML. ${reasonOf(error)}`);
+  }
 }

@@ -1,3 +1,4 @@
+import { keptUnder, keptValuesIn } from '../../../../../tools/report-mutations/kept-values';
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -5,9 +6,12 @@ import { incompleteRows } from '../../../../../packages/cucumber/src/report/page
 import type { ReportModel } from '../../../../../packages/cucumber/src/model/judgements/project/model';
 import { reportScreensOf } from '../../../../../tools/report-views/screens';
 import { reportMutations, type Shown } from '../../../../../tools/report-mutations/report-suite';
-import { declaredElements, elementCatalog, frontSynthesis, rightsTested } from '../../../../../packages/cucumber/src/model/judgements/project/front-facet';
+import { declaredElements, elementCatalog, frontSynthesis } from '../../../../../packages/cucumber/src/model/judgements/project/front-facet';
 import { drawnElements } from '../../../../../tools/report-mutations/page-markup';
 import { gaugesOfPage } from '../../../../../tools/report-mutations/served-project';
+import { frontWaysForwardShown, guidanceItemsShown } from '../../../../../tools/report-mutations/ways-forward';
+import { departuresFromTheReference, type ProjectTolerance } from '../../../../../tools/report-mutations/reference-screens';
+import { failuresScreenOf } from '../../../../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/failures/failures-view';
 
 const storefront = reportMutations('apps/demo-shop/storefront');
 
@@ -26,10 +30,34 @@ const outageForAnotherOrder = storefront
 beforeAll(() => storefront.play(), 20 * 60_000);
 afterAll(() => storefront.cleanUp());
 
+describe('the screens of the suite as written', () => {
+  // Rows of the order history stack as copies, and the copy that names and shows the stack is the one the run saw
+  // first: its order number and its capture change from one run to the next. Its name keeps the shape of a copy's,
+  // and its capture is one of a scenario the run played.
+  const stackedByChance: ProjectTolerance = (screen, scenariosPlayed) => {
+    const copied = (value: unknown, inStack: boolean): unknown => {
+      if (typeof value === 'string') return value.replace(/\bo-\d+\b/g, 'o-<order number>');
+      if (Array.isArray(value)) return value.map((item) => copied(item, inStack));
+      if (typeof value !== 'object' || value === null) return value;
+      return Object.fromEntries(
+        Object.entries(value).map(([key, inner]) => {
+          if (inStack && key === 'shot') return [key, scenariosPlayed.has((inner as { scenario?: string }).scenario ?? '') ? 'a capture of a scenario played' : inner];
+          return [key, copied(inner, key === 'stacked')];
+        }),
+      );
+    };
+    return copied(screen, false);
+  };
+
+  it('are those of the reference, read as a replay', () => {
+    expect(departuresFromTheReference('demo-shop-storefront', storefront.asPlayed, stackedByChance)).toEqual([]);
+  });
+});
+
 // The findings of 088: these fail until it fixes them.
 describe('what the report once got wrong', () => {
   it('knows the parcel news the live channel pushes, though declared with their types', () => {
-    // `Events.message<ParcelShipped>({ topic: 'live', event: 'orderShipped' })` in semantics/events/notifications.ts, each
+    // `Messages.create<ParcelShipped>({ topic: 'live', name: 'orderShipped' })` in semantics/messages/notifications.ts, each
     // the message of the use case of the page's reaction, which the scenario's @use-case tag names.
     expect(storefront.report).toHaveEventCase('Show the customer the parcel left', 'nominal', 'covered');
     expect(storefront.report).toHaveEventCase('Show the customer the parcel was delivered', 'nominal', 'covered');
@@ -80,6 +108,42 @@ describe('what the page sends on its socket', () => {
   });
 });
 
+// anonymous-access.feature:11-15 asks a signed-out visitor for /cart, /orders/12, /account and /admin; the order history
+// /orders, reserved to a signed-in customer (semantics/pages/orders.page.ts:4-7), is asked by no scenario signed out.
+// The way « the Catalog tab » looks for a tab no screen has: it fails where it is replayed (steps/catalog.steps.ts:32).
+const catalogTabRenamed = storefront.edited('steps/catalog.steps.ts', [["throughTab('Catalog', 'actor')", "throughTab('Catalogue', 'actor')"]]);
+
+// The way through the Catalog tab looks for a tab named Catalogue, which the storefront does not draw: the scenario that
+// plays that way fails on the step of the way, and only it. The suite holds 115 scenarios: 111 written plus the four
+// rows of the outline of anonymous access.
+describe('the failures of a run whose way of doing broke', () => {
+  it('lists the scenario played that way, with the step that failed and its message, out of every scenario of the suite', () => {
+    const failures = failuresScreenOf(catalogTabRenamed.report)!;
+    const rows = failures.groups.flatMap((group) => group.rows);
+
+    expect(failures.title.params).toMatchObject({ count: 1, total: 115 });
+    expect(rows).toHaveLength(1);
+    expect(rows[0]!.name).toContain('the Catalog tab');
+    expect(rows[0]!.step).toBe('a visitor opens the catalog');
+    expect(rows[0]!.message).toContain('Catalogue');
+  });
+});
+
+describe('the call to action of the front home', () => {
+  it('asks to repair the way of doing that fails, and names it on its sheet', () => {
+    expect(frontWaysForwardShown(catalogTabRenamed.report)).toEqual([
+      { kind: 'anonymous-access', count: 1 },
+      { kind: 'failing-ways', count: 1 },
+    ]);
+    expect(guidanceItemsShown(catalogTabRenamed.report, 'failing-ways')).toEqual([{ label: expect.stringContaining('“the Catalog tab”'), detail: expect.any(String) }]);
+  });
+
+  it('asks to prove the signed-out case of the one reserved page no scenario asks signed out', () => {
+    expect(frontWaysForwardShown(storefront.report)).toEqual([{ kind: 'anonymous-access', count: 1 }]);
+    expect(guidanceItemsShown(storefront.report, 'anonymous-access')).toEqual([{ label: 'The order history', detail: 'a signed-out user is refused (401)' }]);
+  });
+});
+
 describe('storefront-home', () => {
   // The home of the storefront, and of its application, as the report server draws them.
 
@@ -87,20 +151,23 @@ describe('storefront-home', () => {
   describe('the home of a front', () => {
     // The cases of its use cases of the screen count as a back's: the home shows them, the reactions
     // to events among them, beside the actions touched and the rights tested.
+    // Expected values derived by hand from the storefront's pages, steps, use cases and features (never from the
+    // library), for a run where every scenario passes, played with the coverage plan (each .via way once):
+    // - actions, interactive elements on screen owned by their nearest scope, the copies of a repeated row counted
+    //   once, touched by a gesture:
+    //   layout 9/13, / 2/6, /login 3/3, /products 5/6, /products/:sku 9/16, /cart 7/11, /orders 1/2,
+    //   /orders/:orderId 3/5, /account 8/11, /admin 8/9, /unauthorized 1/1, /forbidden 0/1, /not-found 0/1;
+    // - cases, covered by a passing scenario: nominal 22/22 (the two event use cases among them), unauthenticated
+    //   0/16 (the 401s are reached by a bare navigation, which plays no use case), forbidden 1/4, credentials
+    //   refused 1/1, outage 4/15;
+    // - rights, one row per routed page but the 401, 403 and 404 ones: the four public ones 4/4, /cart,
+    //   /orders/:orderId and /account 6/6, /admin 3/3, /orders 1/2 (no scenario asks it signed out).
     it('shows the actions touched, the cases of its use cases and the rights tested its execution report counts', async () => {
-      const served = await storefront.served();
-      const model = await served.executionModel();
-      const pages = model.actionCoverage?.pages ?? [];
-      const actions = `${pages.reduce((sum, page) => sum + page.touched, 0)}/${pages.reduce((sum, page) => sum + page.total, 0)}`;
-      const statuses = model.execution?.byScenario ?? {};
-      const rights = rightsTested(frontSynthesis(model.pages, model.scenariosWithOneAct, (scenario) => statuses[scenario.key]?.status, model.scenarios));
-      const { coveredCases, totalCases } = model.synthesis.score;
+      const gauges = gaugesOfPage(await (await storefront.served()).homePage());
 
-      const gauges = gaugesOfPage(await served.homePage());
-
-      expect(gauges['Observed actions touched']?.fraction).toBe(actions);
-      expect(gauges['Case coverage']?.fraction).toBe(`${coveredCases}/${totalCases}`);
-      expect(gauges['Rights tested']?.fraction).toBe(`${rights.done}/${rights.total}`);
+      expect(gauges['Observed actions touched']?.fraction).toBe('56/85');
+      expect(gauges['Case coverage']?.fraction).toBe('28/58');
+      expect(gauges['Rights tested']?.fraction).toBe('14/15');
       expect(gauges['Reactions to events']).toBeUndefined();
     });
 
@@ -268,13 +335,12 @@ describe('the secrets a run handles', () => {
 
   it('keeps the field of each secret, its value masked, and the scenario reading the real values passes', () => {
     const runs = signInRuns();
-    const written = JSON.stringify(runs);
 
     expect(runs.length).toBeGreaterThan(0);
     expect(runs.every((run) => run.status === 'passed')).toBe(true);
-    expect(written).toContain(String.raw`\"password\":\"<redacted>\"`);
-    expect(written).toContain(String.raw`\"token\":\"<redacted>\"`);
-    expect(written).toContain(String.raw`\"name\":\"session\",\"value\":\"<redacted>\"`);
+    expect(keptUnder(runs, 'password')).toContain('<redacted>');
+    expect(keptUnder(runs, 'token')).toContain('<redacted>');
+    expect(keptValuesIn(runs)).toContainEqual(expect.objectContaining({ name: 'session', value: '<redacted>' }));
   });
 
   it('replays the password field with dots that do not tell the length of what was typed', () => {
@@ -322,7 +388,7 @@ describe('the Box of a scenario that reads and commands the same partner', () =>
 // Expected from the features and the steps alone (an independent reader): who plays the When, or which event it receives.
 describe('who starts a scenario of the page', () => {
   it('is the event the page receives, with its payload, the customer who opened the page playing nothing', () => {
-    // orders/tracking.feature:47: `When the parcel of "o-1001" ships with tracking "TRK-42"`, a When.EventReceived.
+    // orders/tracking.feature:47: `When the parcel of "o-1001" ships with tracking "TRK-42"`, a When.MessageReceived.
     expect(storefront.scenario('The parcel ships while the customer watches the order')).toBeStartedBy({ event: 'orderShipped', payload: { orderId: 'o-1001', trackingNumber: 'TRK-42' } });
     // orders/tracking.feature:61: `And the parcel of "o-1001" is delivered`.
     expect(storefront.scenario('News of the parcel reaches the customer on another tab')).toBeStartedBy({ event: 'orderDelivered', payload: { orderId: 'o-1001' } });
@@ -399,7 +465,7 @@ describe('the showcase, as its own report reads it', () => {
 });
 
 describe('a command mocked without an answer', () => {
-  // steps/account.steps.ts:21 mocks the closing by `succeeds(undefined)`: no body comes back, the page reads nothing
+  // steps/account.steps.ts:21 mocks the closing by `succeedsWith(204)`: no body comes back, the page reads nothing
   // of customers there, and :45 checks the call. The use case writes to customers, and reads nothing from it.
   it('is written, not read and written, on the sheet of its use case', () => {
     const sheets = (reportScreensOf(storefront.report, new Date(0))['use-cases'] as { readonly sheets: Record<string, { readonly dependencies?: { readonly entries: readonly { readonly system: string; readonly role: { readonly key: string } | null }[] } | null }> }).sheets;
@@ -532,7 +598,7 @@ describe('a right the same actor is also refused', () => {
 
 // Read in cart/gift.feature (two lines in the cart) and in the application (common/src/checkout.ts,
 // cart/checkout-dialog.component.ts): placing the order sends one order per line, empties the cart, says "Order placed"
-// and opens the orders, which reads them. The Thens of the scenario are met by the first order: the rest comes after.
+// and opens the orders, which reads them. The Thens of the scenario read both orders: the rest comes after.
 describe('what the act does after its last Then is met', () => {
   const withoutWrapping = 'An order without gift wrapping says nothing of it';
   const callsOf = (label: string) => {
@@ -540,8 +606,8 @@ describe('what the act does after its last Then is met', () => {
     return (storefront.report.execution?.byScenario[key] as { outboundCalls?: readonly { operation: string; count: number }[] } | undefined)?.outboundCalls ?? [];
   };
 
-  it('is seen: the second order and the reading of the orders', () => {
-    expect(callsOf(withoutWrapping)).toEqual(expect.arrayContaining([expect.objectContaining({ operation: 'orders:placeOrder', count: 2 }), expect.objectContaining({ operation: 'orders:myOrders', count: 1 })]));
+  it('is seen: the reading of the orders', () => {
+    expect(callsOf(withoutWrapping)).toEqual(expect.arrayContaining([expect.objectContaining({ operation: 'orders:myOrders', count: 1 })]));
   });
 
   it('leaves unverified the toast and the emptied cart, which no Then of the scenario checks', () => {

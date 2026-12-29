@@ -3,14 +3,16 @@ import type { RunFilter } from '../../configuration/project/run-stacks';
 import type { SuitePlayed } from '../../configuration/project/run-filter';
 import { runKey, type ScenarioRun, type ScenarioStatus } from '../../model/facts/run/execution';
 import type { ActRecord, AnsweredAct, ScopedAct } from '../../model/facts/run/observed-run';
-import { stepOutcomes, type Attempt } from '../../model/facts/run/step-outcomes';
+import { failedHooksOf, stepOutcomes, type Attempt } from '../../model/facts/run/step-outcomes';
 import type { executionLog as theExecutionLog } from '../../runtime/observation/execution-log';
 import { effectsJudgementLog } from '../../runtime/observation/closing/effects-judgement-log';
+import { earlyEmptinessLog } from '../../runtime/observation/closing/early-emptiness-log';
 import { unmockedQueriesLog } from '../../runtime/observation/closing/unmocked-queries-log';
+import { unobservedLog } from '../../runtime/observation/closing/unobserved-log';
 import { landmarksLog } from '../../runtime/replay/landmarks-log';
 import { pageScopesLog } from '../../runtime/replay/page-scopes-log';
 import { identityOf, type ScenarioIdentity } from '../../vocabulary/scenario-identity';
-import { snapshotRefusals } from '../../runtime/front/refusal-log';
+import { snapshotCutSteps, snapshotRefusals } from '../../runtime/front/refusal-log';
 
 type ExecutionLog = typeof theExecutionLog;
 type Exchange = ReturnType<ExecutionLog['snapshotRequests']>[number]['exchange'];
@@ -18,12 +20,14 @@ type Exchange = ReturnType<ExecutionLog['snapshotRequests']>[number]['exchange']
 /** What Cucumber holds of a scenario's attempt, as much as its run is written from. */
 export type CollectedAttempt = Parameters<typeof identityOf>[0] &
   Attempt & {
+    readonly testCase: { readonly id: string };
     readonly pickle: { readonly tags: readonly { readonly name: string }[] };
     readonly worstTestStepResult: { readonly status: messages.TestStepResultStatus };
   };
 
 /** What the whole process shares: when it ended, the variables `run` started it with. */
 export interface RunContext {
+  readonly startOf?: (testCaseId: string) => number | undefined;
   readonly endedAt: number;
   readonly stack?: string;
   readonly filter?: RunFilter;
@@ -67,6 +71,7 @@ const SCENARIO_FIELDS: readonly ScenarioField[] = [
   { field: 'outboundCalls', records: (log) => log.snapshotOutboundCalls(), value: 'calls', keepEmpty: true },
   { field: 'staticCalls', records: (log) => log.snapshotStaticCalls(), value: 'calls', keepEmpty: true },
   { field: 'unmockedQueries', records: () => unmockedQueriesLog.snapshot(), value: 'queries', keepEmpty: false },
+  { field: 'earlyEmptiness', records: () => earlyEmptinessLog.snapshot(), value: 'steps', keepEmpty: false },
   { field: 'observed', records: (log) => log.snapshotStepObservations(), value: 'observed', keepEmpty: true },
   { field: 'stubsOfTheActBefore', records: (log) => log.snapshotActBefore(), value: 'stubs', keepEmpty: true },
   { field: 'sutCalls', records: (log) => log.snapshotSutCalls(), value: 'calls', keepEmpty: false },
@@ -78,7 +83,9 @@ const SCENARIO_FIELDS: readonly ScenarioField[] = [
   { field: 'replay', records: (log) => log.snapshotReplay(), value: 'keyframes', keepEmpty: false },
   { field: 'landmarks', records: () => landmarksLog.snapshot(), value: 'landmarks', keepEmpty: false },
   { field: 'pageScopes', records: () => pageScopesLog.snapshot(), value: 'pageScopes', keepEmpty: false },
+  { field: 'unobserved', records: () => unobservedLog.snapshot(), value: 'unobserved', keepEmpty: false },
   { field: 'refusal', records: () => snapshotRefusals(), value: 'refusal', keepEmpty: true },
+  { field: 'cutWaySteps', records: () => snapshotCutSteps(), value: 'cutWaySteps', keepEmpty: false },
 ];
 
 export function indexedRecordsOf(log: ExecutionLog): IndexedRecords {
@@ -99,10 +106,13 @@ export function scenarioRunOf(attempt: CollectedAttempt, records: IndexedRecords
   const traceId = records.traces.get(key);
   const effectsWhileNotMigrated = records.notMigrated.get(key);
   const status = attempt.worstTestStepResult.status;
+  const failedHooks = failedHooksOf(attempt, statusOf);
+  const startedAt = context.startOf?.(attempt.testCase.id);
   return {
     ...identity,
     status: statusOf(status),
     durationMs: durationOf(attempt.stepResults),
+    ...(startedAt === undefined ? {} : { startedAt }),
     endedAt: context.endedAt,
     ...(traceId !== undefined ? { traceId } : {}),
     ...records.byScenario.get(key),
@@ -118,6 +128,7 @@ export function scenarioRunOf(attempt: CollectedAttempt, records: IndexedRecords
     ...(context.markMigrated !== undefined ? { migration: context.markMigrated(attempt.pickle.tags.map((tag) => tag.name)) } : {}),
     // A scenario that passed passed each of its steps: only the others say which step broke.
     ...(status !== 'PASSED' ? { steps: stepOutcomes(attempt, statusOf) } : {}),
+    ...(failedHooks.length > 0 ? { failedHooks } : {}),
   } as ScenarioRun;
 }
 

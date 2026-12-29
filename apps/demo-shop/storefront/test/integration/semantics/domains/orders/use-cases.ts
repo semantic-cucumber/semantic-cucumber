@@ -1,6 +1,6 @@
 import { UI, UseCases } from '@semantic-cucumber/cucumber';
 
-import { orderDelivered, orderShipped } from '../../events/notifications';
+import { orderDelivered, orderShipped } from '../../messages/notifications';
 import { CartPage } from '../../pages/cart.page';
 import { OrderPage } from '../../pages/order.page';
 import { OrdersPage } from '../../pages/orders.page';

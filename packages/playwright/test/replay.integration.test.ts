@@ -1,7 +1,7 @@
 import * as http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { DomKeyframe, ReplayAssets } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { PlaywrightBrowserClient } from '../src/playwright-browser-client';
 
 // Served on one port, reached as `localhost` by the page and as `127.0.0.1` for the remote sheet:
@@ -47,11 +47,11 @@ let port: number;
 let elsewhere: http.Server;
 let elsewherePort: number;
 const elsewhereHits: string[] = [];
-let keyframes: DomKeyframe[];
-let outcome: DomKeyframe | undefined;
-let checked: DomKeyframe | undefined;
-let assets: ReplayAssets;
-let openedOn: DomKeyframe | undefined;
+let keyframes: Adapters.DomKeyframe[];
+let outcome: Adapters.DomKeyframe | undefined;
+let checked: Adapters.DomKeyframe | undefined;
+let assets: Adapters.ReplayAssets;
+let openedOn: Adapters.DomKeyframe | undefined;
 let landedOn: string;
 const asked: (string | undefined)[] = [];
 

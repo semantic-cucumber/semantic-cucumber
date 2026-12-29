@@ -1,3 +1,4 @@
+import type { Adapters } from '../adapters';
 import type { DomProjection, SerializedLocator } from './browser-client';
 
 /**
@@ -6,25 +7,27 @@ import type { DomProjection, SerializedLocator } from './browser-client';
  * is synthesized later from the semantic action — hence only its verb and target travel here.
  */
 
-/** A primitive gesture the replay can animate. */
-export type ReplayVerb = 'click' | 'fill' | 'select' | 'check' | 'uncheck' | 'hover' | 'focus' | 'clear' | 'press' | 'dragTo' | 'navigate' | 'receive';
+export type ReplayVerb = Adapters.ReplayVerb;
 
-export interface ReplayBox {
+export interface ReplayBoxShape {
   readonly x: number;
   readonly y: number;
   readonly width: number;
   readonly height: number;
 }
 
-/** Where the gesture landed, within the keyframe taken just before it (same instant, same DOM). */
-export interface ReplayTarget {
+export type ReplayBox = Adapters.ReplayBox;
+
+export interface ReplayTargetShape {
   /** The element's id in the serialized snapshot — lets the replay find it in the rebuilt DOM. */
   readonly nodeId?: number;
   /** Viewport coordinates, a fallback when the node id is missing. */
   readonly box?: ReplayBox;
 }
 
-export interface ReplayGesture {
+export type ReplayTarget = Adapters.ReplayTarget;
+
+export interface ReplayGestureShape {
   readonly verb: ReplayVerb;
   /** The typed text, chosen option, pressed key, absolute URL navigated to or event received — what the replay types, selects or shows. */
   readonly value?: string;
@@ -39,7 +42,9 @@ export interface ReplayGesture {
   readonly channel?: string;
 }
 
-export interface DomKeyframe {
+export type ReplayGesture = Adapters.ReplayGesture;
+
+export interface DomKeyframeShape {
   /** `gesture`: taken before a gesture; `outcome`: taken after an assertion succeeded or failed. */
   readonly moment: 'gesture' | 'outcome';
   readonly gesture?: ReplayGesture;
@@ -56,8 +61,9 @@ export interface DomKeyframe {
   readonly screen?: ReplayScreenFacts;
 }
 
-/** What a screen tells beside the actions it lists: said by the page, where a snapshot cannot be asked. */
-export interface ReplayScreenFacts {
+export type DomKeyframe = Adapters.DomKeyframe;
+
+export interface ReplayScreenFactsShape {
   /** The roots of the declared scopes the document holds; none when the page could not tell. */
   readonly scopeRoots?: readonly string[];
   /** The inventory kept only its first elements. */
@@ -66,11 +72,9 @@ export interface ReplayScreenFacts {
   readonly inShadow?: number;
 }
 
-/**
- * An element the user can act on, as the page showed it. Listed in the page, where the browser knows
- * what is visible and what an element is called — a snapshot knows neither.
- */
-export interface ReplayInteractive extends ReplayTarget {
+export type ReplayScreenFacts = Adapters.ReplayScreenFacts;
+
+export interface ReplayInteractiveShape extends ReplayTarget {
   /** The ARIA role, explicit or implied by the tag (`button`, `link`, `textbox`…). */
   readonly role: string;
   /** The accessible name, whitespace collapsed; empty when the element has none. */
@@ -112,28 +116,22 @@ export interface ReplayInteractive extends ReplayTarget {
   readonly acted?: true;
 }
 
-/**
- * An element an assertion read. `matched`: the assertion retained this very row; otherwise the
- * element only belongs to the zone the step read — shown as such, never as the verified one.
- */
-export interface ReplayHighlight extends ReplayTarget {
+export type ReplayInteractive = Adapters.ReplayInteractive;
+
+export interface ReplayHighlightShape extends ReplayTarget {
   readonly matched: boolean;
 }
 
-/**
- * What an assertion read on screen: the DOM projection it consulted and, when the assertion says
- * so, the projected items that matched. Without items, every element the projection selects counts.
- */
-export interface OutcomeHighlight {
+export type ReplayHighlight = Adapters.ReplayHighlight;
+
+export interface OutcomeHighlightShape {
   readonly projection: DomProjection;
   readonly items?: readonly unknown[];
 }
 
-/**
- * The resources the snapshots point to (fonts, images, stylesheets), collected during the run so
- * the report replays offline: a report opened after the app is stopped must never show a broken page.
- */
-export interface ReplayAssets {
+export type OutcomeHighlight = Adapters.OutcomeHighlight;
+
+export interface ReplayAssetsShape {
   /** Asset URL → content hash. Several URLs may share one content. */
   readonly byUrl: Readonly<Record<string, string>>;
   /** Content hash → the content itself, stored once. */
@@ -142,14 +140,17 @@ export interface ReplayAssets {
   readonly missing: readonly string[];
 }
 
-export interface ReplayOverlay {
+export type ReplayAssets = Adapters.ReplayAssets;
+
+export interface ReplayOverlayShape {
   readonly role: string;
   readonly name: string;
   readonly trigger?: { readonly role: string; readonly name: string; readonly testId?: string };
 }
 
-/** What a browser client offers when replay capture is enabled. */
-export interface ReplayCapture {
+export type ReplayOverlay = Adapters.ReplayOverlay;
+
+export interface ReplayCaptureShape {
   /** Receives the keyframe the client takes before each gesture. */
   onKeyframe(listener: (keyframe: DomKeyframe) => void): void;
   /** Receives each target a scenario waited for without acting on it: no keyframe, the next gesture shows the screen. */
@@ -161,7 +162,7 @@ export interface ReplayCapture {
   /** The CSS of the scope roots the pages declare: each inventoried element says how far up each one holding it stands. */
   noteScopes?(selectors: readonly string[]): void;
   /** Takes the keyframe before an event is pushed to the page: a scenario's input that is no gesture of the user's. */
-  beforeEventReceived(eventName: string, channel?: string): Promise<void>;
+  beforeMessageReceived(eventName: string, channel?: string): Promise<void>;
   /** Takes a keyframe now — after an assertion — marking what it read. Undefined when the page cannot be captured. */
   captureOutcome(highlights?: readonly OutcomeHighlight[]): Promise<DomKeyframe | undefined>;
   /** The assets collected so far, once every pending download has settled. */
@@ -172,3 +173,5 @@ export interface ReplayCapture {
    */
   startingPage(): DomKeyframe | undefined;
 }
+
+export type ReplayCapture = Adapters.ReplayCapture;

@@ -8,7 +8,7 @@ import { scenariosWithPlainSteps } from '../analysis/declarations/legacy-bodies'
 import { phraseSlots, StepMatcher } from '../analysis/phrases/matcher';
 import type { SystemFamily } from '../analysis/declarations/families';
 import type { OperationKind, OperationBinding, OperationDeclarationInfo } from '../analysis/phrases/operations';
-import type { StepDeclaration } from '../analysis/declarations/step-declarations';
+import type { ResolvedDeclaration } from './scenario-building/resolved-declaration';
 import { extractFacts, type SemanticOperation } from '../vocabulary/steps/convention';
 import type { DependencyRole } from './dependencies/dependency-role';
 import type { OutageState } from './dependencies/dependency-outage';
@@ -30,6 +30,10 @@ export interface ScenarioModel {
   readonly line: number;
   /** What joins the scenario to its run (`scenarioKey`). */
   readonly key: string;
+  /** The `Rule` it is written under. */
+  readonly rule?: string;
+  /** The line of the `Examples` row it plays. */
+  readonly exampleLine?: number;
   readonly actors: readonly string[];
   readonly actions: readonly string[];
   /** Each action under the actor of the step that performs it. Optional like `events`: always set by
@@ -64,7 +68,7 @@ export interface ScenarioModel {
    */
   readonly absences?: readonly OutboundEffect[];
   /**
-   * A dependency mocked in `succeeds` or with a business answer (a 4xx) is known but its failure untested; in
+   * A dependency mocked in `succeedsWith` or with a business answer (a 4xx) is known but its failure untested; in
    * `unavailable`/`fails`/a 5xx it is tested.
    */
   readonly dependencies: readonly Dependency[];
@@ -166,6 +170,8 @@ export interface GherkinStep {
   /** A `Then.UI.BusinessRefusal`: the scenario declares its use case played to a refusal on business grounds. */
   readonly businessRefusal?: true;
   readonly systems?: readonly GherkinSystem[];
+  /** The pattern of the definition it plays, semantic or not, as written in the steps; none when no definition matches. */
+  readonly pattern?: string;
   /** The step's ways of doing, when it declares several: its pattern, the default way first. */
   readonly ways?: StepWays;
   /** Played by its `.forLegacyScenarios` body, the scenario keeping a non-semantic step. */
@@ -250,7 +256,7 @@ export interface StateEffect {
  * hinder nothing, which lets a corpus enrich its definitions a few at a time.
  */
 export function buildModels(
-  declarations: readonly StepDeclaration[],
+  declarations: readonly ResolvedDeclaration[],
   occurrences: readonly StepOccurrence[],
   parameterTypes: readonly ParameterTypeDeclaration[] = [],
   actorTypes: readonly string[] = [],
@@ -279,7 +285,7 @@ export function buildModels(
   };
   const models = new Map<string, ModelInProgress>();
   for (const occurrence of occurrences) {
-    const model = models.get(occurrence.key) ?? startedModel(occurrence.feature, occurrence.scenario, occurrence.scenarioLine, occurrence.key);
+    const model = models.get(occurrence.key) ?? startedModel(occurrence);
     models.set(occurrence.key, model);
     const step = matchedStep(occurrence, corpus);
     const stepSystems = pushedGherkinStep(model, occurrence, step);
@@ -291,8 +297,8 @@ export function buildModels(
 
 /** What the corpus declares, read once for all its steps. */
 interface CorpusReading {
-  readonly declarations: readonly StepDeclaration[];
-  readonly semantic: readonly StepDeclaration[];
+  readonly declarations: readonly ResolvedDeclaration[];
+  readonly semantic: readonly ResolvedDeclaration[];
   readonly matcher: StepMatcher;
   readonly legacyScenarios: ReadonlySet<string>;
   readonly resolver: SystemResolver;
@@ -300,11 +306,12 @@ interface CorpusReading {
 }
 
 interface MatchedStep {
-  readonly declaration: StepDeclaration | undefined;
+  readonly declaration: ResolvedDeclaration | undefined;
+  readonly pattern: string | undefined;
   /** Set when the step plays its semantic definition: not a regex, not a former body. */
   readonly semantic: SemanticDeclaration | undefined;
-  readonly legacy: StepDeclaration['legacy'];
-  readonly dependencies: StepDeclaration['deps'];
+  readonly legacy: ResolvedDeclaration['legacy'];
+  readonly dependencies: ResolvedDeclaration['deps'];
 }
 
 function matchedStep(occurrence: StepOccurrence, { declarations, semantic, matcher, legacyScenarios, resolver }: CorpusReading): MatchedStep {
@@ -315,18 +322,19 @@ function matchedStep(occurrence: StepOccurrence, { declarations, semantic, match
   const legacy = legacyScenarios.has(occurrence.key) ? declaration?.legacy : undefined;
   const played = declaration !== undefined && legacy === undefined && isExpression(declaration) ? declaration : undefined;
   const dependencies = legacy?.deps ?? (withDeps && countedMocksOf(withDeps, resolver));
-  return { declaration, semantic: played, legacy, dependencies };
+  const written = declaration ?? declarations.find((candidate) => matcher.matches(occurrence.text, candidate.pattern));
+  return { declaration, pattern: written?.source, semantic: played, legacy, dependencies };
 }
 
-type SemanticDeclaration = StepDeclaration & { readonly pattern: Exclude<StepPattern, RegExp> };
+type SemanticDeclaration = ResolvedDeclaration & { readonly pattern: Exclude<StepPattern, RegExp> };
 
 // A semantic definition is a Cucumber Expression; operations refuse regexes.
-function isExpression(declaration: StepDeclaration): declaration is SemanticDeclaration {
+function isExpression(declaration: ResolvedDeclaration): declaration is SemanticDeclaration {
   return !(declaration.pattern instanceof RegExp);
 }
 
 /** The step as the scenario reads it, counted; the systems it touches are filled in place afterwards. */
-function pushedGherkinStep(model: ModelInProgress, occurrence: StepOccurrence, { declaration, semantic, legacy }: MatchedStep): GherkinSystem[] {
+function pushedGherkinStep(model: ModelInProgress, occurrence: StepOccurrence, { declaration, pattern, semantic, legacy }: MatchedStep): GherkinSystem[] {
   model.steps += 1;
   const stepSystems: GherkinSystem[] = [];
   const ways: StepWays | undefined =
@@ -342,6 +350,7 @@ function pushedGherkinStep(model: ModelInProgress, occurrence: StepOccurrence, {
     ...(declaration?.expectsRefusal === true ? { expectsRefusal: true } : {}),
     ...(declaration?.businessRefusal === true ? { businessRefusal: true } : {}),
     systems: stepSystems,
+    ...(pattern === undefined ? {} : { pattern }),
     ...(ways ? { ways } : {}),
     ...(legacy ? { legacy: true } : {}),
   });

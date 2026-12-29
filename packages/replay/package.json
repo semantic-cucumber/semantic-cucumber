@@ -1,6 +1,6 @@
 {
   "name": "@semantic-cucumber/replay",
-  "version": "0.1.2",
+  "version": "1.0.0",
   "description": "Captures a front-end scenario as DOM keyframes and their assets, for its replay in the semantic-cucumber report, whatever drives the browser.",
   "keywords": [
     "cucumber",
@@ -34,6 +34,16 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./internal": {
+      "import": {
+        "types": "./dist/internal.d.ts",
+        "default": "./dist/internal.js"
+      },
+      "require": {
+        "types": "./dist/internal.d.cts",
+        "default": "./dist/internal.cjs"
+      }
+    },
     "./snapshot-restore": {
       "import": {
         "types": "./dist/snapshot-restore.d.ts",
@@ -55,7 +65,7 @@
     "build": "tsup"
   },
   "peerDependencies": {
-    "@semantic-cucumber/system": "0.1.2"
+    "@semantic-cucumber/system": "1.0.0"
   },
   "peerDependenciesMeta": {
     "@semantic-cucumber/system": {

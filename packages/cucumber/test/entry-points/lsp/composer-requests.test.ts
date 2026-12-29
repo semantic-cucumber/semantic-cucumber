@@ -7,7 +7,7 @@ import { fixtureProject, SOURCES } from './fixture-project';
 import { openSession, type LspSession } from './lsp-session';
 
 const PLAIN = { path: 'steps/plain.steps.ts', text: "import { Given } from '@cucumber/cucumber';\nGiven(/^the legacy orders are loaded$/, async () => {});\n" };
-const ACTOR_IS = { path: 'steps/actor.steps.ts', text: "import { Given } from '@semantic-cucumber/cucumber';\nGiven.Actor('{actorName} is a {actorType}', ({ actorName, actorType }) => createActor(actorName, actorType));\n" };
+const ACTOR_IS = { path: 'steps/actor.steps.ts', text: "import { Given } from '@semantic-cucumber/cucumber';\nGiven.Actor('{actorName} is a {actorType}', ({ actorName, actorType }) => Actors.create(actorName, actorType));\n" };
 const WRITTEN = 'Feature: Orders\n\n  Scenario: Old\n    When a merchandiser lists the orders\n';
 const { root } = fixtureProject([...SOURCES, ACTOR_IS, PLAIN], [{ path: 'features/order/new.feature', text: WRITTEN }]);
 const uri = uriOf(path.join(root, 'features/order/new.feature'));

@@ -1,5 +1,8 @@
+import { withoutCredentials } from '../../support/text/without-credentials';
 import fs from 'node:fs';
 import path from 'node:path';
+import { writingInStore } from '../history/store-format';
+import { replaceFile } from '../../support/files/replaced-file';
 
 /**
  * When this machine last published to, or fetched from, each repository, kept beside its store: the page
@@ -21,18 +24,19 @@ export class HubLog {
   }
 
   lastAt(url: string): Date | undefined {
-    const at = this.read()[url];
+    const at = this.read()[withoutCredentials(url)];
     return at === undefined ? undefined : new Date(at);
   }
 
   record(url: string, at: Date): void {
-    fs.mkdirSync(path.dirname(this.file), { recursive: true });
-    fs.writeFileSync(this.file, `${JSON.stringify({ ...this.read(), [url]: at.toISOString() }, null, 2)}\n`);
+    writingInStore(path.dirname(this.file), path.dirname(this.file), () => replaceFile(this.file, `${JSON.stringify({ ...this.read(), [withoutCredentials(url)]: at.toISOString() }, null, 2)}\n`));
   }
 
   private read(): Record<string, string> {
     try {
-      return JSON.parse(fs.readFileSync(this.file, 'utf8')) as Record<string, string>;
+      const kept = JSON.parse(fs.readFileSync(this.file, 'utf8')) as Record<string, string>;
+      // An earlier version kept them under the address as it was reached, credentials included.
+      return Object.fromEntries(Object.entries(kept).map(([url, learnt]) => [withoutCredentials(url), learnt]));
     } catch {
       return {};
     }

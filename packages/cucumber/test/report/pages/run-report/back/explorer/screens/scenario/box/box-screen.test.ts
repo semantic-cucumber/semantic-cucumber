@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATALOGS, createTranslator } from '../../../../../../../../../src/i18n';
-import { rrwebBundle } from '@semantic-cucumber/replay';
+import { rrwebBundle } from '@semantic-cucumber/replay/internal';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { BoxScreen } from '../../../../../../../../../src/report/pages/run-report/back/explorer/screens/scenario/box/BoxScreen';
 import { linkReports } from '../../../../../../../../../src/model/facts/project/cross-service';

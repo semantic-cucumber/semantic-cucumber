@@ -1,6 +1,6 @@
 {
   "name": "@semantic-cucumber/otel",
-  "version": "0.1.2",
+  "version": "1.0.0",
   "description": "Optional instrumentation of the service under test. It records the calls the service makes during each scenario, shown as a sequence diagram in the semantic-cucumber report.",
   "keywords": [
     "cucumber",
@@ -22,19 +22,7 @@
     "url": "https://github.com/semantic-cucumber/semantic-cucumber/issues"
   },
   "type": "module",
-  "main": "./dist/index.cjs",
-  "types": "./dist/index.d.ts",
   "exports": {
-    ".": {
-      "import": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
-      },
-      "require": {
-        "types": "./dist/index.d.cts",
-        "default": "./dist/index.cjs"
-      }
-    },
     "./register": {
       "import": {
         "types": "./dist/register.d.ts",
@@ -46,7 +34,6 @@
       }
     }
   },
-  "module": "./dist/index.js",
   "files": [
     "dist",
     "!dist/**/*.map"

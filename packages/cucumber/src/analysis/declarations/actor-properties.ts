@@ -3,6 +3,7 @@ import type { ProjectSources } from '../sources/project-sources';
 import { blankComments, lineAt } from '../sources/source-text';
 import type { UnreadValue } from '../sources/written-values';
 import { IDENT } from './actions';
+import { afterTypeArguments } from './system-sites';
 
 export interface ActorPropertyDeclaration {
   /** The constant's name, the link to the `Given.ActorHasProperty(…, X)` that uses it. */
@@ -26,12 +27,14 @@ export function readActorProperties(
   located: { readonly file: string; readonly relative: string; readonly sources?: ProjectSources } = { file: '', relative: '' },
 ): ActorPropertyReading {
   const content = blankComments(source);
-  const opening = new RegExp(String.raw`(?:const|let|var)\s+(${IDENT})\s*(?::[^=;]+)?=\s*new\s+ActorProperty\s*(?:<[^(]*>)?\(`, 'gu');
+  const opening = new RegExp(String.raw`(?:const|let|var)\s+(${IDENT})\s*(?::[^=;]+)?=\s*new\s+ActorProperty\b`, 'gu');
   const declarations: ActorPropertyDeclaration[] = [];
   const unread: UnreadValue[] = [];
   let match: RegExpExecArray | null;
   while ((match = opening.exec(content)) !== null) {
-    const [nameArgument] = argumentsUntilClose(content, match.index + match[0].length);
+    const call = afterTypeArguments(content, match.index + match[0].length);
+    if (content[call] !== '(') continue;
+    const [nameArgument] = argumentsUntilClose(content, call + 1);
     if (match[1] === undefined || nameArgument === undefined) continue;
     const reading = readConstantValues(nameArgument.text, located.file, source, located.sources);
     if (reading.kind === 'values' && reading.values.length === 1) {

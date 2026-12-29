@@ -26,6 +26,23 @@ describe('readSuiteVariables', () => {
 });
 
 describe('proposeConnections', () => {
+  const baseUrlOf = (...lines: string[]) => proposeConnections(readSuiteVariables(lines), []).baseUrl;
+
+  it('proposes the address a suite reads as the one of its service', () => {
+    expect(baseUrlOf('process.env.SERVICE_URL')).toBe('${SERVICE_URL}');
+    expect(baseUrlOf('process.env.TEST_SERVICE_URL')).toBe('${TEST_SERVICE_URL}');
+    expect(baseUrlOf('process.env.E2E_SERVER_URL')).toBe('${E2E_SERVER_URL}');
+    expect(baseUrlOf('process.env.INTEGRATION_APPLICATION_URL')).toBe('${INTEGRATION_APPLICATION_URL}');
+  });
+
+  it('prefers the address of the application to the one of the service, wherever each is read', () => {
+    expect(baseUrlOf('process.env.SERVICE_URL', 'process.env.APP_BASE_URL')).toBe('${APP_BASE_URL}');
+  });
+
+  it('takes no address of a service the application depends on for its own', () => {
+    expect(baseUrlOf('process.env.PAYMENT_SERVICE_URL')).toBeUndefined();
+  });
+
   it('proposes a real suite’s connections from the names of its variables alone', () => {
     expect(proposeConnections(readSuiteVariables(REAL_SUITE_SUPPORT), ['mysql2'])).toEqual({
       baseUrl: '${TEST_API_BASE_URL}',

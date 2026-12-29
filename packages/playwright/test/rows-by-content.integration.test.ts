@@ -1,7 +1,7 @@
 import * as http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import type { SerializedLocator } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { PlaywrightBrowserClient } from '../src/playwright-browser-client';
 
 // The people of an album, each row with the same button: only what a row shows tells them apart.
@@ -19,8 +19,8 @@ const PAGE = `<!doctype html><html><body>
   </script>
 </body></html>`;
 
-const rowOf = (name: string): SerializedLocator => ({ kind: 'css', value: 'li', has: [{ select: 'strong', text: name }] });
-const withdrawOf = (name: string): SerializedLocator => ({ kind: 'role', role: 'button', name: 'Retirer', within: rowOf(name) });
+const rowOf = (name: string): Adapters.SerializedLocator => ({ kind: 'css', value: 'li', has: [{ select: 'strong', text: name }] });
+const withdrawOf = (name: string): Adapters.SerializedLocator => ({ kind: 'role', role: 'button', name: 'Retirer', within: rowOf(name) });
 const withdrawn = { subject: 'withdrawn', select: '#withdrawn', selectKind: 'css' as const, data: '(element) => ({ name: element.textContent })', mode: 'state' as const, capture: false };
 
 let server: http.Server;

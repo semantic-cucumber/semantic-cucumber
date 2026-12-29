@@ -36,7 +36,7 @@ const scenarios = [
   scenario(1, 'Open an order', {
     inputs: [
       { ...database, ops: ['shippingDb'], failing: false },
-      { ...partner, ops: ['Read an order', 'Grant an access'], kinds: { 'Read an order': 'query', 'Grant an access': 'command' }, failing: true },
+      { ...partner, ops: ['Read an order', 'Grant an access'], kinds: { 'Read an order': 'query', 'Grant an access': 'command' }, failing: true, downOps: ['Read an order', 'Grant an access'] },
     ],
     stateChanges: [{ ...database, label: 'shipment.created', key: 'db:shipping.shipment.created' }],
   }),
@@ -89,11 +89,11 @@ describe('the Systems view of the Explorer', () => {
     expect([...document.querySelectorAll('#systemCards .catalog-domain h2')].map((title) => title.textContent)).toEqual(['Data', 'External APIs', 'Messages']);
   });
 
-  it('gives each card its figures: scenarios, prepared, verified', async () => {
+  it('gives each card its figures: scenarios, prepared, verified, down', async () => {
     const { cardNamed, clean } = await systemsView();
 
-    expect(clean(cardNamed('db:shipping')?.querySelector('.system-card__stats')?.textContent)).toBe('1scenario1prepared1verified');
-    expect(clean(cardNamed('customers:profiles')?.querySelector('.system-card__stats')?.textContent)).toBe('1scenario1prepared0verified');
+    expect(clean(cardNamed('db:shipping')?.querySelector('.system-card__stats')?.textContent)).toBe('1scenario1prepared1verified0down');
+    expect(clean(cardNamed('customers:profiles')?.querySelector('.system-card__stats')?.textContent)).toBe('1scenario0prepared0verified1down');
   });
 
   it('says a partner whose failure is simulated, and one whose failure never is; nothing for a database', async () => {
@@ -160,7 +160,7 @@ describe('the dialog of a system', () => {
 
     expect(dialog.hasAttribute('open')).toBe(true);
     expect(body).toContain('1 scenario touches it');
-    expect(body).toContain('Open an orderpreparedsimulated failure');
+    expect(body).toContain('Open an ordersimulated failure');
   });
 
   it('splits a partner into reads, writes and other operations', async () => {

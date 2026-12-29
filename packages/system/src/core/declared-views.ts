@@ -50,7 +50,6 @@ export function viewsBuiltLate(): readonly object[] {
   return builtLate;
 }
 
-/** @internal — the library's unit tests start from nothing, as with `forgetDrivers`. */
 export function forgetDeclaredViews(): void {
   declared.length = 0;
   builtLate.length = 0;

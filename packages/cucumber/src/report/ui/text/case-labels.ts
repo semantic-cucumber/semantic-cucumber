@@ -47,6 +47,7 @@ export function familySaidOf(family: string): ViewText {
 // The analysis writes an effect's default label in English: the reader sees it in their language.
 const DEFAULT_EFFECT_LABEL_KEYS: Readonly<Record<string, MessageKey>> = {
   Mail: 'family.mail',
+  'Message bus': 'family.event',
   Event: 'family.event',
   'Real-time push': 'family.push',
   Interface: 'family.ui',

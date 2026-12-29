@@ -3,11 +3,19 @@ import type { RefusalRole } from '../../vocabulary/page-access';
 /** The actor natures a generated actor may take, as `Actors.<Kind>`. */
 export const ACTOR_KINDS = ['Human', 'Anonymous', 'Service', 'Consumer', 'Cron', 'Webhook', 'System'] as const;
 export type ActorKind = (typeof ACTOR_KINDS)[number];
+
+/** The natures of a front are those of a person: its screens are used by nobody else. */
+const FRONT_ACTOR_KINDS: readonly ActorKind[] = ['Human', 'Anonymous'];
+
+export function actorKindsOf(infra: InfraKind): readonly ActorKind[] {
+  return infra === 'front' ? FRONT_ACTOR_KINDS : ACTOR_KINDS;
+}
+
 /** The natures a class of the project extends: `Actors.Anonymous` cannot be extended, it is declared as is. */
 export type ClassActorKind = Exclude<ActorKind, 'Anonymous'>;
 
 /** The families a system of operations may extend. */
-export const OPERATION_FAMILIES = ['ExternalAPI', 'Mailbox'] as const;
+export const OPERATION_FAMILIES = ['ExternalApi', 'Mailbox'] as const;
 export type OperationFamily = (typeof OPERATION_FAMILIES)[number];
 
 /** What a suite tests, which decides its infra: `back({ baseUrl })` or `front({ baseUrl })`. */
@@ -53,6 +61,8 @@ export interface ActorRequest {
   /** The name the sentences give the actor: `customer`, `merchandiser`. */
   readonly name: string;
   readonly actorKind: ActorKind;
+  /** What the suite tests, which decides the entry its actors come from. */
+  readonly infra: InfraKind;
 }
 
 export interface SystemRequest {

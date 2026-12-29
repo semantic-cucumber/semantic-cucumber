@@ -1,7 +1,7 @@
 import * as http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { DomApparition } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { PlaywrightBrowserClient } from '../src/playwright-browser-client';
 
 // One notification kept in the page, shown by dropping a class, as some component libraries do; and a toaster that
@@ -29,7 +29,7 @@ const PAGE = `<!doctype html><html><head><style>.is-hidden { display: none }</st
 </body></html>`;
 
 let server: http.Server;
-const apparitions: DomApparition[] = [];
+const apparitions: Adapters.DomApparition[] = [];
 
 beforeAll(async () => {
   server = http.createServer((_request, response) => response.writeHead(200, { 'content-type': 'text/html' }).end(PAGE));

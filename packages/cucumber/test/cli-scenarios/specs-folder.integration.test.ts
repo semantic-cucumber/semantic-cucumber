@@ -64,7 +64,7 @@ describe('init in front of a suite whose scenarios live in specs/', () => {
 
   beforeAll(async () => {
     project = runs.project();
-    initialised = await semanticCucumber(project, ['init']);
+    initialised = await semanticCucumber(project, ['init', '--name', 'Shop']);
   }, SCENARIO_TIMEOUT_MS);
   afterAll(() => runs.removeAll());
 
@@ -98,7 +98,7 @@ describe('run, where the scenarios are', () => {
 
         const outcome = await semanticCucumber(project, ['run', option, 'specs']);
 
-        expect(outcome.exitCode).toBe(1);
+        expect(outcome.exitCode).toBe(2);
         expect(everythingPrinted(outcome)).toContain(`${option} is not an option of run.`);
       },
       SCENARIO_TIMEOUT_MS,

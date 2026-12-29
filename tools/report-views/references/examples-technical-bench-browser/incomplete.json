@@ -1,17 +1,17 @@
 {
  "all": {
-  "all": 3,
+  "all": 5,
   "explanation": {
    "key": "incomplete.explain.all"
   },
   "families": [
    {
-    "count": 2,
+    "count": 4,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 2,
+      "count": 4,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -39,9 +39,9 @@
   "familyKinds": [],
   "groups": [
    {
-    "densityPercent": 33.3,
+    "densityPercent": 26.7,
     "domain": "arrival",
-    "problems": 2,
+    "problems": 4,
     "rows": [
      {
       "collapsedProblems": [
@@ -49,7 +49,7 @@
         "detail": "storage:tab.stamp",
         "dimmed": false,
         "kind": "unassertedEffect",
-        "line": 9,
+        "line": 10,
         "payloads": [
          {
           "change": {
@@ -74,15 +74,15 @@
        }
       ],
       "feature": "features/arrival/late-page.feature",
-      "key": "arrival/late-page.feature:6|The note of a page still loading is not an effect of the gesture",
-      "line": 6,
+      "key": "arrival/late-page.feature:7|The note of a page still loading is not an effect of the gesture",
+      "line": 7,
       "name": "The note of a page still loading is not an effect of the gesture",
       "problems": [
        {
         "detail": "storage:tab.stamp",
         "dimmed": false,
         "kind": "unassertedEffect",
-        "line": 9,
+        "line": 10,
         "payloads": [
          {
           "change": {
@@ -113,7 +113,7 @@
         "detail": "storage:tab.stamp",
         "dimmed": false,
         "kind": "unassertedEffect",
-        "line": 13,
+        "line": 14,
         "payloads": [
          {
           "change": {
@@ -131,15 +131,115 @@
        }
       ],
       "feature": "features/arrival/late-page.feature",
-      "key": "arrival/late-page.feature:11|The note of a page still loading is told apart from what the gesture left unverified",
-      "line": 11,
+      "key": "arrival/late-page.feature:12|The note of a page still loading is told apart from what the gesture left unverified",
+      "line": 12,
       "name": "The note of a page still loading is told apart from what the gesture left unver…",
       "problems": [
        {
         "detail": "storage:tab.stamp",
         "dimmed": false,
         "kind": "unassertedEffect",
-        "line": 13,
+        "line": 14,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:tab.stamp"
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 24,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:tab.stamp"
+       }
+      ],
+      "feature": "features/arrival/late-page.feature",
+      "key": "arrival/late-page.feature:22|What a gesture must not show is read once the page drew its answer",
+      "line": 22,
+      "name": "What a gesture must not show is read once the page drew its answer",
+      "problems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 24,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:tab.stamp"
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 29,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:tab.stamp"
+       }
+      ],
+      "feature": "features/arrival/late-page.feature",
+      "key": "arrival/late-page.feature:27|A warning the gesture must not raise is read once the page drew its answer",
+      "line": 27,
+      "name": "A warning the gesture must not raise is read once the page drew its answer",
+      "problems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 29,
         "payloads": [
          {
           "change": {
@@ -158,7 +258,7 @@
       ]
      }
     ],
-    "scenarios": 2
+    "scenarios": 4
    },
    {
     "densityPercent": 25,
@@ -201,25 +301,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 3,
-    "total": 23
+    "count": 5,
+    "total": 73
    }
   }
  },
  "classicGiven": {
-  "all": 3,
+  "all": 5,
   "exampleKind": "classicGiven",
   "explanation": {
    "key": "incomplete.explain.classicGiven"
   },
   "families": [
    {
-    "count": 2,
+    "count": 4,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 2,
+      "count": 4,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -255,25 +355,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 3,
-    "total": 23
+    "count": 5,
+    "total": 73
    }
   }
  },
  "classicThen": {
-  "all": 3,
+  "all": 5,
   "exampleKind": "classicThen",
   "explanation": {
    "key": "incomplete.explain.classicThen"
   },
   "families": [
    {
-    "count": 2,
+    "count": 4,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 2,
+      "count": 4,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -309,25 +409,79 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 3,
-    "total": 23
+    "count": 5,
+    "total": 73
+   }
+  }
+ },
+ "earlyEmptiness": {
+  "all": 5,
+  "exampleKind": "earlyEmptiness",
+  "explanation": {
+   "key": "incomplete.explain.earlyEmptiness"
+  },
+  "families": [
+   {
+    "count": 4,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 4,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   },
+   {
+    "count": 1,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "earlyEmptiness"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 5,
+    "total": 73
    }
   }
  },
  "missedOutage": {
-  "all": 3,
+  "all": 5,
   "exampleKind": "missedOutage",
   "explanation": {
    "key": "incomplete.explain.missedOutage"
   },
   "families": [
    {
-    "count": 2,
+    "count": 4,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 2,
+      "count": 4,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -363,25 +517,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 3,
-    "total": 23
+    "count": 5,
+    "total": 73
    }
   }
  },
  "noUseCase": {
-  "all": 3,
+  "all": 5,
   "exampleKind": "noUseCase",
   "explanation": {
    "key": "incomplete.explain.noUseCase"
   },
   "families": [
    {
-    "count": 2,
+    "count": 4,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 2,
+      "count": 4,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -417,25 +571,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 3,
-    "total": 23
+    "count": 5,
+    "total": 73
    }
   }
  },
  "severalActs": {
-  "all": 3,
+  "all": 5,
   "exampleKind": "severalActs",
   "explanation": {
    "key": "incomplete.explain.severalActs"
   },
   "families": [
    {
-    "count": 2,
+    "count": 4,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 2,
+      "count": 4,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -506,25 +660,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 3,
-    "total": 23
+    "count": 5,
+    "total": 73
    }
   }
  },
  "unassertedEffect": {
-  "all": 3,
+  "all": 5,
   "exampleKind": "unassertedEffect",
   "explanation": {
    "key": "incomplete.explain.unassertedEffect"
   },
   "families": [
    {
-    "count": 2,
+    "count": 4,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 2,
+      "count": 4,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -555,9 +709,9 @@
   ],
   "groups": [
    {
-    "densityPercent": 33.3,
+    "densityPercent": 26.7,
     "domain": "arrival",
-    "problems": 2,
+    "problems": 4,
     "rows": [
      {
       "collapsedProblems": [
@@ -565,7 +719,7 @@
         "detail": "storage:tab.stamp",
         "dimmed": false,
         "kind": "unassertedEffect",
-        "line": 9,
+        "line": 10,
         "payloads": [
          {
           "change": {
@@ -590,15 +744,15 @@
        }
       ],
       "feature": "features/arrival/late-page.feature",
-      "key": "arrival/late-page.feature:6|The note of a page still loading is not an effect of the gesture",
-      "line": 6,
+      "key": "arrival/late-page.feature:7|The note of a page still loading is not an effect of the gesture",
+      "line": 7,
       "name": "The note of a page still loading is not an effect of the gesture",
       "problems": [
        {
         "detail": "storage:tab.stamp",
         "dimmed": false,
         "kind": "unassertedEffect",
-        "line": 9,
+        "line": 10,
         "payloads": [
          {
           "change": {
@@ -629,7 +783,7 @@
         "detail": "storage:tab.stamp",
         "dimmed": false,
         "kind": "unassertedEffect",
-        "line": 13,
+        "line": 14,
         "payloads": [
          {
           "change": {
@@ -647,15 +801,115 @@
        }
       ],
       "feature": "features/arrival/late-page.feature",
-      "key": "arrival/late-page.feature:11|The note of a page still loading is told apart from what the gesture left unverified",
-      "line": 11,
+      "key": "arrival/late-page.feature:12|The note of a page still loading is told apart from what the gesture left unverified",
+      "line": 12,
       "name": "The note of a page still loading is told apart from what the gesture left unver…",
       "problems": [
        {
         "detail": "storage:tab.stamp",
         "dimmed": false,
         "kind": "unassertedEffect",
-        "line": 13,
+        "line": 14,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:tab.stamp"
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 24,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:tab.stamp"
+       }
+      ],
+      "feature": "features/arrival/late-page.feature",
+      "key": "arrival/late-page.feature:22|What a gesture must not show is read once the page drew its answer",
+      "line": 22,
+      "name": "What a gesture must not show is read once the page drew its answer",
+      "problems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 24,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:tab.stamp"
+       }
+      ]
+     },
+     {
+      "collapsedProblems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 29,
+        "payloads": [
+         {
+          "change": {
+           "kind": "keptNow"
+          },
+          "samples": [
+           "stamped"
+          ],
+          "system": "storage:tab.stamp",
+          "systemKey": "storage:tab.stamp"
+         }
+        ],
+        "peekable": true,
+        "text": "storage:tab.stamp"
+       }
+      ],
+      "feature": "features/arrival/late-page.feature",
+      "key": "arrival/late-page.feature:27|A warning the gesture must not raise is read once the page drew its answer",
+      "line": 27,
+      "name": "A warning the gesture must not raise is read once the page drew its answer",
+      "problems": [
+       {
+        "detail": "storage:tab.stamp",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 29,
         "payloads": [
          {
           "change": {
@@ -674,7 +928,7 @@
       ]
      }
     ],
-    "scenarios": 2
+    "scenarios": 4
    }
   ],
   "scope": {
@@ -683,25 +937,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 3,
-    "total": 23
+    "count": 5,
+    "total": 73
    }
   }
  },
  "uncalledMock": {
-  "all": 3,
+  "all": 5,
   "exampleKind": "uncalledMock",
   "explanation": {
    "key": "incomplete.explain.uncalledMock"
   },
   "families": [
    {
-    "count": 2,
+    "count": 4,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 2,
+      "count": 4,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -737,25 +991,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 3,
-    "total": 23
+    "count": 5,
+    "total": 73
    }
   }
  },
  "undefinedStep": {
-  "all": 3,
+  "all": 5,
   "exampleKind": "undefinedStep",
   "explanation": {
    "key": "incomplete.explain.undefinedStep"
   },
   "families": [
    {
-    "count": 2,
+    "count": 4,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 2,
+      "count": 4,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -791,25 +1045,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 3,
-    "total": 23
+    "count": 5,
+    "total": 73
    }
   }
  },
  "unmockedQuery": {
-  "all": 3,
+  "all": 5,
   "exampleKind": "unmockedQuery",
   "explanation": {
    "key": "incomplete.explain.unmockedQuery"
   },
   "families": [
    {
-    "count": 2,
+    "count": 4,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 2,
+      "count": 4,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -845,8 +1099,8 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 3,
-    "total": 23
+    "count": 5,
+    "total": 73
    }
   }
  }

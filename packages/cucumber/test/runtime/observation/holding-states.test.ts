@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { statesHolding } from '../../../src/runtime/observation/holding-states';
 import type { AnyObservable } from '../../../src/runtime/observation/observation';
+import { builtByLibrary } from '../../built-by-library';
 
-const facet = (name: string): AnyObservable => ({ name, form: 'state', mark: async () => [], since: async () => [] });
+const facet = (name: string): AnyObservable => builtByLibrary({ name, form: 'state', mark: async () => [], since: async () => [] });
 
 const table = (name: string, facets: AnyObservable[]): AnyObservable =>
-  ({ name, form: 'state', mark: async () => [], since: async () => ({ byLeaf: {} }), leaves: facets }) as AnyObservable;
+  (builtByLibrary({ name, form: 'state', mark: async () => [], since: async () => ({ byLeaf: {} }), leaves: facets })) as AnyObservable;
 
 describe('the declared states holding a named facet', () => {
   const created = facet('db:orderHistory.orderHistory.created');

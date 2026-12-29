@@ -23,7 +23,7 @@ void mailbox.recordedMails();
 
 // The whole system is observable, as the composite of its commands.
 Then.Fact('no mail is sent').not.sent(mailbox, immediately());
-Then.Fact('the API receives no command').not.requested(Systems.ExternalAPI.create({ name: 'api', operations: { report: sendReceiptMail } }), immediately());
+Then.Fact('the API receives no command').not.requested(Systems.ExternalApi.create({ name: 'api', operations: { report: sendReceiptMail } }), immediately());
 
 // A mailbox without behaviour of its own is created in one line, its mails observed as sent.
 const outbox = Systems.Mailbox.create({ name: 'mail:outbox', operations: { report: sendReceiptMail } });
@@ -31,7 +31,7 @@ Then.Fact('a receipt is sent').sent(outbox.report, within('5s'));
 Then.Fact('the outbox sends nothing').not.sent(outbox, immediately());
 
 // @ts-expect-error — a system without operations is not a declaration.
-Systems.ExternalAPI.create({ name: 'api' });
+Systems.ExternalApi.create({ name: 'api' });
 
 // @ts-expect-error — nor is a mailbox without operations.
 Systems.Mailbox.create({ name: 'mail:outbox' });
@@ -46,7 +46,7 @@ void Nameless;
 
 // The delta of the whole system reads each command by its declared name, typed.
 const findReport = Operation.query({ description: 'Find a report', match: { method: 'GET', path: '/reports' } });
-const reporting = Systems.ExternalAPI.create({ name: 'reporting', operations: { report: sendReceiptMail, findReport } });
+const reporting = Systems.ExternalApi.create({ name: 'reporting', operations: { report: sendReceiptMail, findReport } });
 Then.Fact('a report is sent through the API').requested(reporting, (delta) => {
   // A part reads what its command reads alone: the calls, each with the request it was read from.
   const sent: readonly { readonly body: unknown; readonly request: { readonly url: string } }[] = delta.report;
@@ -76,7 +76,7 @@ Then.Fact('the session is logged').changedIn(sessions.tables.keyless, (delta) =>
 });
 
 // 105: an operation of a mailbox is a message, the same operation in an external API a call.
-const reportingApi = Systems.ExternalAPI.create({ name: 'reporting', operations: { report: sendReceiptMail } });
+const reportingApi = Systems.ExternalApi.create({ name: 'reporting', operations: { report: sendReceiptMail } });
 Then.Fact('a report is mailed to {to:string}').sent(mailbox.report, within('5s'), (mails, { to }) => mails.should.contain({ body: { to } }));
 Then.Fact('no report is mailed').not.sent(mailbox, immediately());
 Then.Fact('the reporting API received a report').requested(reportingApi.report, within('5s'));

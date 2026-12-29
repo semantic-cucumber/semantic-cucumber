@@ -13,7 +13,7 @@ afterEach(async () => {
 
 const hub: HubPanel = { owner: { kind: 'application', name: 'demo-shop' }, name: 'demo-shop', view: { url: 'git@gitlab.com:team/ti-results.git', conflicting: false, missing: [] } };
 const guide: CiGuide = {
-  forge: 'gitlab',
+  forge: 'gitlab', pages: true,
   results: { host: 'gitlab.com', path: 'team/ti-results' },
   repositories: [{ root: '/work/shop', name: 'team/shop', project: { host: 'gitlab.com', path: 'team/shop' }, projects: ['orders'], reports: ['orders/reports/'], state: { exists: true, publishes: false, outdated: false, reportsMissing: [], jobs: [] } }],
 };

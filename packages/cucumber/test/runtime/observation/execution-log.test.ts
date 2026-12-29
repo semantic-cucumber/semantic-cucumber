@@ -511,27 +511,3 @@ describe('whether the run records the calls to the application', () => {
     expect(executionLog.snapshotSutCallsUnrecorded()).toBe(false);
   });
 });
-
-describe('the scenarios a bus was still late for', () => {
-  const cancel = { feature: 'features/ordering/cancel.feature', scenario: 'A customer cancels', line: 4 };
-  const refund = { feature: 'features/ordering/cancel.feature', scenario: 'A refund is paid', line: 9 };
-
-  it('names each scenario a bus was late for, in the order they were played', () => {
-    executionLog.reset();
-    executionLog.recordLateOnTheBus(cancel);
-    executionLog.recordLateOnTheBus(refund);
-
-    expect(executionLog.snapshotLateOnTheBus().map((late) => late.scenario)).toEqual(['A customer cancels', 'A refund is paid']);
-  });
-
-  it('forgets a bus late in an attempt played again, and only for that scenario', () => {
-    executionLog.reset();
-    executionLog.beginAttempt(refund, 'trace-1');
-    executionLog.recordLateOnTheBus(refund);
-    executionLog.beginAttempt(cancel, 'trace-2');
-    executionLog.recordLateOnTheBus(cancel);
-    executionLog.beginAttempt(cancel, 'trace-3');
-
-    expect(executionLog.snapshotLateOnTheBus().map((late) => late.scenario)).toEqual(['A refund is paid']);
-  });
-});

@@ -7,9 +7,12 @@ import { isAssertMarker, refuseNothingObserved, type AssertMarker } from '../../
 import { explainingNeighbours } from '../../fact-checks/neighbour-facets';
 import { PhraseStep, type StepBody, type StepInput } from '../phrase-step';
 import { type Callback, repeating, takeCheckCallback, takeSystemReading } from './callbacks';
+import { noticingEarlyEmptiness } from '../../observation/reading/early-emptiness';
+import { VERBS_ON_STORED_DATA } from './fact-verbs';
 import { readingThenVerifying, REMEDY, takingKeptThenNamed, takingObservedThenNamed, takingTheOneElementThenNamed } from './observed-callback';
 import { isKeptByTheBrowser } from '../../fact-checks/kept-by-the-browser';
 import { elementOf } from '../../front/elements/dom';
+import { isOnScreen } from '../../fact-checks/screen-occurrences';
 import { isDeclaredAsOne, refuseSeveralOnScreen } from '../../front/elements/one-on-screen';
 import { type EffectDependencies } from './operation-dependencies';
 import { callbackExpected, readingExpected, readingLeftUncalled, refuseObservingNothing, requireCheckedSystem, requireSystem } from './refusals';
@@ -67,6 +70,7 @@ export function observingEffect(
   passed: unknown[],
   effects: EffectDependencies | undefined,
   reading: 'change' | 'state' = 'change',
+  anchored = false,
 ): Body {
   const system = requireSystem(step, verb, passed);
   refuseObservingNothing(step, verb, system);
@@ -75,7 +79,8 @@ export function observingEffect(
   const marker = takeAssertMarker(passed);
   const budget = takeBudget(passed);
   const hold = takeHold(passed);
-  const repetition = repetitionOf(budget, hold);
+  const mayReadTooEarly = readsTheScreen(verb, system) && hold === undefined && !anchored;
+  const repetition = mayReadTooEarly ? noticingEarlyEmptiness(repetitionOf(budget, hold)) : repetitionOf(budget, hold);
   const lasts = durationOf(budget, hold);
   const provided = typeof passed[passed.length - 1] === 'function' ? takeCheckCallback(passed, step, verb) : undefined;
 
@@ -109,6 +114,11 @@ export function observingEffect(
   return { code: isCallTarget(system) ? notingNearMisses(measured, system) : measured, lasts };
 }
 
+function readsTheScreen(verb: string, system: object): boolean {
+  if (verb !== 'shown' && verb !== 'appears') return false;
+  return isOnScreen(system) || (system as { screen?: unknown }).screen !== undefined;
+}
+
 interface ReadSystem {
   readonly name: string;
   readonly description?: unknown;
@@ -119,8 +129,13 @@ function handingTheReading(step: PhraseStep, provided: Callback, verb: string, s
   if (isKeptByTheBrowser(system)) return takingKeptThenNamed(provided, system.name);
   const element = elementOf(system);
   // A `.holdsIn` has no form without a callback to fall back on.
-  if (verb !== 'shown' || !isDeclaredAsOne(element)) return takingObservedThenNamed(provided, namedInAFailure(system), verb === 'holdsIn' ? REMEDY.ofAState : REMEDY.ofAVerb);
+  if (verb !== 'shown' || !isDeclaredAsOne(element)) return takingObservedThenNamed(provided, namedInAFailure(system), remedyOf(verb));
   return takingTheOneElementThenNamed(provided, namedInAFailure(system), element, () => visibilityMismatch(step.phrase.source, true, false));
+}
+
+// Removing the callback is a way out only for a verb that stands without one.
+function remedyOf(verb: string): string {
+  return verb === 'holdsIn' || VERBS_ON_STORED_DATA.has(verb) ? REMEDY.ofACheckWithoutBareForm : REMEDY.ofAVerb;
 }
 
 // An element of a page is known by the name its page declares, else by its description, which is its key in the page

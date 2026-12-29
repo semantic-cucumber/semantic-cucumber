@@ -10,7 +10,7 @@ beforeEach(() => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), 'sc-infra-shape-'));
   const files = {
     'features/shop/browse.feature': 'Feature: Shop\n\n  Scenario: Browse\n    Given the shop is open\n',
-    'semantics/init.ts': "import { initSemantics } from '@semantic-cucumber/cucumber';\nimport { front } from '@semantic-cucumber/playwright';\n\nconst infra = front({ baseUrl: 'http://localhost:4200' });\n\ninitSemantics({ infra });\n",
+    'semantics/init.ts': "import { initSemantics } from '@semantic-cucumber/cucumber';\nimport { front } from '@semantic-cucumber/system';\n\nconst infra = front({ baseUrl: 'http://localhost:4200' });\n\ninitSemantics({ infra });\n",
   };
   for (const [relative, content] of Object.entries(files)) {
     fs.mkdirSync(path.dirname(path.join(root, relative)), { recursive: true });

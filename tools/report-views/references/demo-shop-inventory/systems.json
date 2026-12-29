@@ -43,6 +43,16 @@
         },
         "value": 14,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "db:stock",
@@ -96,6 +106,16 @@
         },
         "value": 9,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "bus:inventory",
@@ -177,6 +197,16 @@
      },
      "value": 9,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -324,7 +354,7 @@
          }
         }
        ],
-       "name": "Event"
+       "name": "Message bus"
       }
      ],
      "title": {
@@ -374,6 +404,16 @@
      },
      "value": 14,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],

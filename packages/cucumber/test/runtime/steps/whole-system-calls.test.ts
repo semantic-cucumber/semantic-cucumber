@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { immediately, Operation, Systems, together, useDrivers, type RecordedRequest } from '@semantic-cucumber/system';
+import { immediately, Operation, Systems, together, type RecordedRequest } from '@semantic-cucumber/system';
+import { useDrivers } from '@semantic-cucumber/system/internal';
 import { forgetDrivers, recordedRequest } from '@semantic-cucumber/system/internal';
 import { EffectRegistry } from '../../../src/runtime/fact-checks/effects';
 import { ScenarioObservation } from '../../../src/runtime/observation/observation';
@@ -26,12 +27,12 @@ function mailOf(kind: string, orderId: string): RecordedRequest {
   return recordedRequest({ url: MAILER, method: 'POST', bodyText: JSON.stringify({ kind, fields: { orderId } }), contentType: 'application/json' } as never);
 }
 
-const mailCommand = (kind: string) => Operation.command({ description: `Send a ${kind} mail`, match: { method: 'POST', path: MAILER, body: { contains: [{ kind }] } } });
+const mailCommand = (kind: string) => Operation.command({ description: `Send a ${kind} mail`, match: { method: 'POST', path: MAILER, body: { matches: [{ kind }] } } });
 
 function systems() {
   useDrivers({ http: { loadBaseline: async () => undefined, stub: async () => undefined, placed: () => undefined, recorded: async () => [...received], everything: async () => [...received] } as never });
   const mailbox = Systems.Mailbox.create({ name: 'outbox', backend: 'mail', operations: { orderConfirmed: mailCommand('order-confirmed'), welcome: mailCommand('welcome') } });
-  const inventory = Systems.ExternalAPI.create({
+  const inventory = Systems.ExternalApi.create({
     name: 'inventory',
     operations: { reserve: Operation.command({ description: 'Reserve the stock', match: { method: 'POST', path: '/orders/:orderId/reservation' }, query: ['mode'] }) },
   });
@@ -105,7 +106,7 @@ describe('a whole system of calls, read by its parts', () => {
 
     await expect(
       played([inventory, inventory.reserve], [reservation], (Fact) =>
-        Fact('the fact').requested(inventory, (delta: Parts) => delta['reserve']!.should.contain({ path: { orderId: 'o-9' }, query: { mode: 'fast' } })),
+        Fact('the fact').requested(inventory, (delta: Parts) => delta['reserve']!.should.contain({ params: { orderId: 'o-9' }, query: { mode: 'fast' } })),
       ),
     ).resolves.toBeUndefined();
   });
@@ -135,7 +136,7 @@ describe('a whole system of calls, read by its parts', () => {
     received.length = 0;
     await expect(
       played([partners, inventory, inventory.reserve], [reservation], (Fact) =>
-        Fact('the fact').requested(partners, (delta: Nested) => delta.byLeaf['inventory']!['reserve']!.should.contain({ path: { orderId: 'o-9' } })),
+        Fact('the fact').requested(partners, (delta: Nested) => delta.byLeaf['inventory']!['reserve']!.should.contain({ params: { orderId: 'o-9' } })),
       ),
     ).resolves.toBeUndefined();
   });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BrowserDriver } from '@semantic-cucumber/system';
+import type { BrowserDriver } from '@semantic-cucumber/system/internal';
 import { awaitSingleTarget } from '../../../src/runtime/actors/screen-readings';
 import { UI } from '../../../src/runtime/front/pages';
 

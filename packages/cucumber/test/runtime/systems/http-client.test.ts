@@ -35,6 +35,14 @@ describe('fillPath', () => {
   it('throws on a missing parameter rather than leaving a :param', () => {
     expect(() => fillPath('/v1/order/:id', {})).toThrow(/Missing parameter/);
   });
+
+  it('refuses a name the route does not write rather than dropping its value', () => {
+    expect(() => fillPath('/v1/order/:id', { id: '1', force: 'true' })).toThrow(/names no :force.*params: \{ id: …/);
+  });
+
+  it('refuses params on a route that names none', () => {
+    expect(() => fillPath('/v1/orders', { id: '1' })).toThrow(/names no :id.*query/);
+  });
 });
 
 describe('httpClientFor', () => {
@@ -58,6 +66,22 @@ describe('httpClientFor', () => {
     });
   });
 
+
+  it('refuses params beside a path, which is used as written', async () => {
+    useHttp({ send: async () => answered() });
+    const http = httpClientFor({ method: 'GET', path: '/v1/order/:id' }, presenting({}));
+
+    await expect(http.call({ path: '/v1/order/9', params: { id: '9' } } as never)).rejects.toThrow(/both a path and params/);
+  });
+
+  it('takes empty params beside a path, which name nothing', async () => {
+    const seen: HttpRequest[] = [];
+    useHttp({ send: async (request) => (seen.push(request), answered()) });
+
+    await httpClientFor({ method: 'GET', path: '/v1/orders' }, presenting({})).call({ path: '/v1/orders/9', params: {} });
+
+    expect(seen[0]?.path).toBe('/v1/orders/9');
+  });
 
   it('throws clearly when no transport is connected', async () => {
     const http = httpClientFor({ method: 'GET', path: '/x' }, presenting({}));
@@ -313,6 +337,12 @@ describe('httpClientFor — what the default transport returns', () => {
     answering(() => new Response('<html>Bad gateway</html>', { status: 502, headers: { 'Content-Type': 'application/json' } }));
 
     await expect(call()).rejects.toThrow(/POST \/orders.*application\/json.*not JSON.*<html>Bad gateway/s);
+  });
+
+  it('never quotes a broken body that opens like JSON, which may hold a secret', async () => {
+    answering(() => new Response('{"password":hunter2}', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+
+    await expect(call()).rejects.toThrow(expect.objectContaining({ message: expect.not.stringContaining('hunter2') }));
   });
 });
 

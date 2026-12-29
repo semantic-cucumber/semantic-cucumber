@@ -9,7 +9,7 @@ describe('the init.ts of an otel cell', () => {
   it('calls the service over HTTP instead of hosting it in the suite', () => {
     const source = withServiceOverHttp(templateInit);
 
-    expect(source).toContain("back({ baseUrl: 'http://localhost:4710' }).withDatabase({ url: databaseUrl })");
+    expect(source).toContain("back({ baseUrl: 'http://localhost:4710', extraEngines: [sqlite] }).withDatabase({ url: databaseUrl })");
     expect(source).not.toContain('new Library(');
   });
 

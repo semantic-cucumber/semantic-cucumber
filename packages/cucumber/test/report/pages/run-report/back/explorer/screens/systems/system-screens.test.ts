@@ -32,23 +32,25 @@ const context: SystemSheetContext = {
 };
 
 describe('the data of the systems view', () => {
-  it('keys the scenarios of the model, reads what a run seeded for each, and the third parties', () => {
+  it('keys the scenarios of the model, reads what a run seeded for each, the third parties and the declared systems', () => {
     const scenario = (more: object) => ({ inputs: [], failures: [], effects: [], absences: [], ...more }) as unknown as SystemModelScenario;
     const source = systemSourceOf(
       [scenario({ key: 'orders.feature|Place', feature: 'features/orders.feature', scenario: 'Place' }), scenario({ feature: 'features/stock.feature', scenario: 'Reserve' })],
       { byScenario: { 'orders.feature|Place': { seededStates: [{ system: 'db', systemKey: 'db.orders' }] } } },
       [{ name: 'carrier', family: 'partner', observed: false }],
+      [{ name: 'db', family: 'database' }],
     );
-    expect({ keys: source.scenarios.map((each) => each.key), seeded: source.scenarios.map((each) => source.seededOf(each)), thirdParties: source.thirdParties }).toEqual({
+    expect({ keys: source.scenarios.map((each) => each.key), seeded: source.scenarios.map((each) => source.seededOf(each)), thirdParties: source.thirdParties, declaredSystems: source.declaredSystems }).toEqual({
   keys: ['orders.feature|Place', 'stock.feature|Reserve'],
   seeded: [[{ system: 'db', systemKey: 'db.orders' }], []],
   thirdParties: [{ name: 'carrier', family: 'partner', observed: false }],
+  declaredSystems: [{ name: 'db', family: 'database' }],
 });
   });
 
   it('reads no seeded state without a run, and no third party when the model has none', () => {
     const scenario = { key: 'k', feature: 'f', scenario: 's', inputs: [], failures: [], effects: [], absences: [] } as unknown as SystemModelScenario;
-    const source = systemSourceOf([scenario], null, undefined);
+    const source = systemSourceOf([scenario], null, undefined, []);
     expect({ seeded: source.seededOf(source.scenarios[0]!), thirdParties: source.thirdParties }).toEqual({ seeded: [], thirdParties: [] });
   });
 });
@@ -77,6 +79,7 @@ describe('the list of systems', () => {
             { value: 3, label: { key: 'systems.stat.scenarios', params: { count: 3 } }, zero: false },
             { value: 1, label: { key: 'systems.stat.prepared', params: { count: 1 } }, zero: false },
             { value: 2, label: { key: 'systems.stat.verified', params: { count: 2 } }, zero: false },
+            { value: 0, label: { key: 'systems.stat.down', params: { count: 0 } }, zero: true },
           ],
           badges: [{ kind: 'never', text: { key: 'systems.failure.never' } }],
         },
@@ -86,6 +89,7 @@ describe('the list of systems', () => {
             { value: 1, label: { key: 'systems.stat.scenarios', params: { count: 1 } }, zero: false },
             { value: 0, label: { key: 'systems.stat.prepared', params: { count: 0 } }, zero: true },
             { value: 0, label: { key: 'systems.stat.verified', params: { count: 0 } }, zero: true },
+            { value: 0, label: { key: 'systems.stat.down', params: { count: 0 } }, zero: true },
           ],
           badges: [],
         },
@@ -101,6 +105,7 @@ describe('the list of systems', () => {
             { value: 2, label: { key: 'systems.stat.scenarios', params: { count: 2 } }, zero: false },
             { value: 2, label: { key: 'systems.stat.prepared', params: { count: 2 } }, zero: false },
             { value: 0, label: { key: 'systems.stat.verified', params: { count: 0 } }, zero: true },
+            { value: 1, label: { key: 'systems.stat.down', params: { count: 1 } }, zero: false },
           ],
           badges: [{ kind: 'met', text: { key: 'systems.failure.simulated' } }],
         },
@@ -110,6 +115,7 @@ describe('the list of systems', () => {
             { value: 0, label: { key: 'systems.stat.scenarios', params: { count: 0 } }, zero: true },
             { value: 0, label: { key: 'systems.stat.prepared', params: { count: 0 } }, zero: true },
             { value: 0, label: { key: 'systems.stat.verified', params: { count: 0 } }, zero: true },
+            { value: 0, label: { key: 'systems.stat.down', params: { count: 0 } }, zero: true },
           ],
           badges: [
             { kind: 'never', text: { key: 'systems.failure.never' } },
@@ -128,6 +134,7 @@ describe('the list of systems', () => {
             { value: 1, label: { key: 'systems.stat.scenarios', params: { count: 1 } }, zero: false },
             { value: 0, label: { key: 'systems.stat.prepared', params: { count: 0 } }, zero: true },
             { value: 1, label: { key: 'systems.stat.verified', params: { count: 1 } }, zero: false },
+            { value: 0, label: { key: 'systems.stat.down', params: { count: 0 } }, zero: true },
           ],
           badges: [],
         },
@@ -137,6 +144,7 @@ describe('the list of systems', () => {
             { value: 1, label: { key: 'systems.stat.scenarios', params: { count: 1 } }, zero: false },
             { value: 0, label: { key: 'systems.stat.prepared', params: { count: 0 } }, zero: true },
             { value: 0, label: { key: 'systems.stat.verified', params: { count: 0 } }, zero: true },
+            { value: 0, label: { key: 'systems.stat.down', params: { count: 0 } }, zero: true },
           ],
           badges: [],
         },
@@ -172,6 +180,7 @@ describe('the sheet of a system', () => {
     { value: 3, label: { key: 'systems.stat.scenarios', params: { count: 3 } }, zero: false },
     { value: 1, label: { key: 'systems.stat.prepared', params: { count: 1 } }, zero: false },
     { value: 2, label: { key: 'systems.stat.verified', params: { count: 2 } }, zero: false },
+    { value: 0, label: { key: 'systems.stat.down', params: { count: 0 } }, zero: true },
   ],
   sections: [
     {

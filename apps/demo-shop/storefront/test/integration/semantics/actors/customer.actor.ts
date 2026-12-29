@@ -1,4 +1,4 @@
-import { Actors } from '@semantic-cucumber/cucumber';
+import { Actors } from '@semantic-cucumber/cucumber/front';
 import type { Credentials } from '@semantic-cucumber/cucumber';
 
 import { signToken, type Claims } from '../../../../../shared/src/tokens.ts';
@@ -28,7 +28,7 @@ export class Customer extends Actors.Human {
     this.expired = true;
   }
 
-  override credentials(): Credentials {
+  protected override credentials(): Credentials {
     const claims: Claims = { kind: this.roles.includes('merchandiser') ? 'merchandiser' : 'customer', sub: this.email };
     const expiry = this.expired ? { exp: Math.floor(Date.now() / 1000) - 60 } : {};
     return { cookies: { session: signToken({ ...claims, ...expiry }, ANY_SECRET) } };

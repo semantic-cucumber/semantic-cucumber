@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Drivers, useDrivers } from '@semantic-cucumber/system';
+import { Drivers, useDrivers } from '@semantic-cucumber/system/internal';
 import { forgetDrivers } from '@semantic-cucumber/system/internal';
-import type { BrowserClient, DomProjection, SerializedLocator } from '@semantic-cucumber/system';
-import { UI, Kind, forgetDeclaredPages, locatorOf, type Selector } from '../../../src/runtime/front/pages';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import { UI, Kind, forgetDeclaredPages, locatorOf } from '../../../src/runtime/front/pages';
+import type { SelectorOf } from '../../../src/runtime/front/elements/dom';
 import { declaredContainers, forgetDeclaredSelectors } from '../../../src/runtime/front/elements/declared-containers';
 import { gesturesToChoose } from '../../../src/runtime/front/element-gestures';
-import { missingRadio, radioChosenBy, type RadioChoices } from '../../../src/runtime/front/elements/radio-group';
+import { choiceAmong } from '../../../src/runtime/front/elements/choice/choice-option';
+import { missingRadio, type RadioChoices } from '../../../src/runtime/front/elements/radio-group';
 
 const group = () => document.querySelector('#group') as Element;
 
@@ -45,9 +47,9 @@ describe('a radio group', () => {
     expect(declaredContainers()).toContain('[data-testid="rating"]');
   });
 
-  it('reads its name, its radios by value and name, and none chosen as null', () => {
+  it('reads its label, its radios by value and name, and none chosen as null', () => {
     expect(readFrom(STARS)).toEqual({
-      name: 'Your rating',
+      label: 'Your rating',
       chosen: null,
       options: [
         { value: '1', label: '1 star' },
@@ -70,7 +72,7 @@ describe('a radio group', () => {
       <span role="radio" aria-checked="false" value="s">Small</span><span role="radio" aria-checked="true">Medium</span></div>`;
 
     expect(readFrom(html)).toEqual({
-      name: 'Size',
+      label: 'Size',
       chosen: { value: 'Medium', label: 'Medium' },
       options: [
         { value: 's', label: 'Small' },
@@ -89,15 +91,15 @@ describe('a radio group', () => {
   it('reads the names of the group and of its radios with their white space collapsed', () => {
     const html = '<fieldset id="group"><legend>\n  Your\n   rating </legend><label><input type="radio" name="r" value="4">  4\n    stars </label></fieldset>';
 
-    expect(readFrom(html)).toMatchObject({ name: 'Your rating', options: [{ value: '4', label: '4 stars' }] });
+    expect(readFrom(html)).toMatchObject({ label: 'Your rating', options: [{ value: '4', label: '4 stars' }] });
   });
 
-  it('takes its name from aria-labelledby, then aria-label, then its legend', () => {
+  it('takes its label from aria-labelledby, then aria-label, then its legend', () => {
     const labelled = '<span id="title">Delivery</span><div id="group" role="radiogroup" aria-labelledby="title" aria-label="Shipping"></div>';
 
-    expect(readFrom(labelled).name).toBe('Delivery');
-    expect(readFrom('<div id="group" role="radiogroup" aria-label="Shipping"></div>').name).toBe('Shipping');
-    expect(readFrom('<fieldset id="group"><legend> Delivery </legend></fieldset>').name).toBe('Delivery');
+    expect(readFrom(labelled).label).toBe('Delivery');
+    expect(readFrom('<div id="group" role="radiogroup" aria-label="Shipping"></div>').label).toBe('Shipping');
+    expect(readFrom('<fieldset id="group"><legend> Delivery </legend></fieldset>').label).toBe('Delivery');
   });
 
   it('leaves an icon hidden from assistive technologies out of the name of a radio', () => {
@@ -109,7 +111,7 @@ describe('a radio group', () => {
   it('takes the name of the group and of its radios from their title when nothing else names them', () => {
     const html = '<div id="group" role="radiogroup" title="Delivery"><input type="radio" value="pickup" title="Pickup"></div>';
 
-    expect(readFrom(html)).toMatchObject({ name: 'Delivery', options: [{ value: 'pickup', label: 'Pickup' }] });
+    expect(readFrom(html)).toMatchObject({ label: 'Delivery', options: [{ value: 'pickup', label: 'Pickup' }] });
   });
 
   it('names a radio by its label element when it has neither aria-labelledby nor aria-label', () => {
@@ -149,9 +151,9 @@ describe('the radio a choice designates', () => {
   const RATING = { kind: 'role', role: 'radiogroup', name: 'Your rating' } as const;
 
   it('is the radio of that value first, then the radio of that name', () => {
-    expect(radioChosenBy(STAR_CHOICES.options, '4')?.value).toBe('4');
-    expect(radioChosenBy(STAR_CHOICES.options, '1 star')?.value).toBe('1');
-    expect(radioChosenBy(STAR_CHOICES.options, '5')).toBeUndefined();
+    expect(choiceAmong(STAR_CHOICES.options, '4')?.value).toBe('4');
+    expect(choiceAmong(STAR_CHOICES.options, '1 star')?.value).toBe('1');
+    expect(choiceAmong(STAR_CHOICES.options, '5')).toBeUndefined();
   });
 
   it('is missing when the group shows no radio, or none of that value or name, and the failure lists the radios', () => {
@@ -268,33 +270,33 @@ describe('a radio group of a page the actor chooses in', () => {
   function pageShowing(html: string) {
     document.body.innerHTML = html;
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 10, 10));
-    const checks: SerializedLocator[] = [];
+    const checks: Adapters.SerializedLocator[] = [];
     const client = {
       async open() {},
       async navigate() {},
       async currentUrl() {
         return '/';
       },
-      async readStorage() {
+      async readLocalStorage() {
         return {};
       },
-      async snapshot(projection: DomProjection) {
+      async snapshot(projection: Adapters.DomProjection) {
         const read = new Function(`return (${projection.data})`)() as (element: Element) => unknown;
         return { subject: projection.subject, items: [read(group())] };
       },
       async isVisible() {
         return true;
       },
-      async check(locator: SerializedLocator) {
+      async check(locator: Adapters.SerializedLocator) {
         checks.push(locator);
       },
       async close() {},
-    } as unknown as BrowserClient;
+    } as unknown as Adapters.BrowserClient;
     useDrivers({ browser: Drivers.browser(client) });
     return { checks: () => checks };
   }
   const RATING = { kind: 'role', role: 'radiogroup', name: 'Your rating' } as const;
-  const product = (rating: Selector = UI.components.radioGroup('Your rating')) => UI.page({ route: '/products/:sku', scope: UI.by.css('main'), access: 'public', description: 'A product', elements: { rating } });
+  const product = (rating: SelectorOf<Kind.RADIOGROUP> = UI.components.radioGroup('Your rating')) => UI.page({ route: '/products/:sku', scope: UI.by.css('main'), access: 'public', description: 'A product', elements: { rating } });
   const HIDDEN_STARS = `<fieldset id="group" role="radiogroup"><legend>Your rating</legend>
     <label><input type="radio" name="rating" value="1"> 1 star <span aria-hidden="true">★</span></label>
     <label><input type="radio" name="rating" value="4"> 4 stars <span aria-hidden="true">★★★★</span></label>
@@ -302,9 +304,9 @@ describe('a radio group of a page the actor chooses in', () => {
 
   it('checks the radio of the value asked by its value, whatever name its label shows', async () => {
     const page = pageShowing(HIDDEN_STARS);
-    const { Actor } = await import('../../../src/runtime/actors/actor');
+    const { screenActor } = await import('../actors/screen-actor');
 
-    await new Actor('customer', 'customer').choose(product().rating, '4');
+    await screenActor().choose(product().rating, '4');
 
     const [checked] = page.checks();
     expect(checked).toEqual({ kind: 'css', value: 'input[type="radio"][value="4"], [role="radio"][value="4"]', within: RATING });
@@ -313,29 +315,29 @@ describe('a radio group of a page the actor chooses in', () => {
 
   it('checks the radio of the name asked when no radio has that value', async () => {
     const page = pageShowing(STARS);
-    const { Actor } = await import('../../../src/runtime/actors/actor');
+    const { screenActor } = await import('../actors/screen-actor');
 
-    await new Actor('customer', 'customer').choose(product().rating, '1 star');
+    await screenActor().choose(product().rating, '1 star');
 
     expect(page.checks()).toEqual([{ kind: 'role', role: 'radio', name: '1 star', within: RATING }]);
   });
 
   it('chooses in a group whose reading the page replaced, reading its radios as the library does', async () => {
     const page = pageShowing(STARS);
-    const { Actor } = await import('../../../src/runtime/actors/actor');
+    const { screenActor } = await import('../actors/screen-actor');
     const replaced = UI.components.radioGroup('Your rating', { fields: { title: 'legend' } });
 
-    await new Actor('customer', 'customer').choose(product(replaced).rating, '2');
+    await screenActor().choose(product(replaced).rating, '2');
 
     expect(page.checks()).toEqual([{ kind: 'css', value: 'input[type="radio"][value="2"], [role="radio"][value="2"]', within: RATING }]);
   });
 
   it('fails at once on a disabled radio, without checking it', async () => {
     const page = pageShowing(STARS.replace('value="2"', 'value="2" disabled'));
-    const { Actor } = await import('../../../src/runtime/actors/actor');
+    const { screenActor } = await import('../actors/screen-actor');
     const started = Date.now();
 
-    await expect(new Actor('customer', 'customer').choose(product().rating, '2')).rejects.toThrow('choose "2": the radio "2" (2 stars) is disabled, so it cannot be chosen.');
+    await expect(screenActor().choose(product().rating, '2')).rejects.toThrow('choose "2": the radio "2" (2 stars) is disabled, so it cannot be chosen.');
     expect(Date.now() - started).toBeLessThan(1000);
     expect(page.checks()).toEqual([]);
   });
@@ -344,9 +346,9 @@ describe('a radio group of a page the actor chooses in', () => {
     vi.useFakeTimers({ toFake: ['Date', 'setTimeout'] });
     try {
       const page = pageShowing(STARS);
-      const { Actor } = await import('../../../src/runtime/actors/actor');
+      const { screenActor } = await import('../actors/screen-actor');
 
-      const choosing = new Actor('customer', 'customer').choose(product().rating, '5');
+      const choosing = screenActor().choose(product().rating, '5');
       const failure = expect(choosing).rejects.toThrow('choose "5": no radio of that value or name in the radio group — it offers "1" (1 star), "2" (2 stars), "3" (3 stars).');
       await vi.runAllTimersAsync();
       await failure;

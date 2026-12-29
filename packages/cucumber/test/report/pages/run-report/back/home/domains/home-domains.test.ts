@@ -3,8 +3,7 @@ import { homeDomainsOf, type HomeDomainsFacts } from '../../../../../../../src/r
 import type { CaseEntry, EventCaseEntry } from '../../../../../../../src/model/judgements/project/model';
 import type { DomainCoverage } from '../../../../../../../src/model/judgements/project/synthesis';
 import { inEnglish } from '../in-english';
-import { reportModelOf } from '../../../../../../../src/model/facts/run/frozen-model';
-import type { ReportModel } from '../../../../../../../src/model/judgements/project/model';
+import { modelOfFacts } from '../../../../../../../src/model/facts/run/frozen-model';
 import { frozenFactsNamed } from '../../../../../invariants/bench-models';
 
 const depth = (domain: string, coveredCases: number, totalCases: number): DomainCoverage =>
@@ -284,7 +283,7 @@ describe('the matrix of a domain (home.domain.matrix)', () => {
     expect(cellOf({})).toEqual({ state: 'uncovered' });
   });
 
-  it('shows a case of an event written but not proven apart from a case of an event never written', () => {
+  it('shows a case of a message written but not proven apart from a case of a message never written', () => {
     const actions = [
       { name: 'Ship an order', constant: 'shipOrder', domain: 'order', cases: [], eventCases: [eventCase('nominal', true), { ...eventCase('ignored', false), written: true, proof: 'failed' } as EventCaseEntry, eventCase('inputDown', false)] },
     ];
@@ -348,7 +347,7 @@ describe('the matrix of a domain (home.domain.matrix)', () => {
     });
   });
 
-  it('sets the use cases an event triggers in a table of their own, after the requests', () => {
+  it('sets the use cases a message triggers in a table of their own, after the requests', () => {
     const actions = [
       {
         name: 'Read an order',
@@ -374,7 +373,7 @@ describe('the matrix of a domain (home.domain.matrix)', () => {
           rows: [{ name: 'Read an order', cells: [{ state: 'covered' }] }],
         },
         {
-          head: 'Use case triggered by an event',
+          head: 'Use case triggered by a message',
           columns: ['nominal', 'dependency down'],
           rows: [
             {
@@ -452,7 +451,7 @@ describe('the matrix of a domain (home.domain.matrix)', () => {
   });
 
   it('names, for the bench of the tutorial, no folder that does not exist', () => {
-    const model = reportModelOf(frozenFactsNamed('demo-shop-get-started.model.json')) as ReportModel;
+    const model = modelOfFacts(frozenFactsNamed('demo-shop-get-started.model.json'));
     const said = JSON.stringify(inEnglish(homeDomainsOf(model)));
 
     expect(said).toContain('declared outside semantics/domains/');

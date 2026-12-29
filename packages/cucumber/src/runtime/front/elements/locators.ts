@@ -1,6 +1,7 @@
-import type { SerializedLocator } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import type { AriaRole } from './aria-roles';
 
-type Locator = SerializedLocator;
+type Locator = Adapters.SerializedLocator;
 
 /** A locator the browser itself resolves, by CSS or a test id: what a container, such as the scope of a page, is found by. */
 export interface PlainLocator<Kind extends 'css' | 'testId' = 'css' | 'testId'> {
@@ -17,7 +18,7 @@ export const By = {
    * ARIA role and accessible name — the name computed from the text, `aria-label`, `aria-labelledby`
    * or `title`. Matched exactly unless `{ exact: false }` asks for a substring.
    */
-  role(role: string, name?: string | { name?: string; exact?: boolean }): Locator {
+  role(role: AriaRole, name?: string | { name?: string; exact?: boolean }): Locator {
     const options = typeof name === 'string' ? { name } : (name ?? {});
     return {
       kind: 'role',

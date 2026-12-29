@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -7,7 +6,7 @@ import { gitWithoutPrompt } from '../../../src/workspace/sharing/git-runner';
 import { fetchFromHub } from '../../../src/workspace/sharing/hub-fetch';
 import { publishToHub } from '../../../src/workspace/sharing/publication/hub-publication';
 import { HubRefused } from '../../../src/workspace/sharing/hub-refused';
-import { bareRepository, pushLink, scratch, storeWith } from './hub-fixtures';
+import { bareRepository, pushFile, pushLink, scratch, storeWith } from './hub-fixtures';
 
 let root: string;
 
@@ -74,12 +73,7 @@ describe("fetching a repository's results into the machine's store", () => {
 describe('fetching a repository written by a later version of the library', () => {
   it('is refused, the store left as it was', () => {
     const repository = sharedRepository();
-    const clone = path.join(root, 'later');
-    execFileSync('git', ['clone', '--quiet', repository, clone], { stdio: 'pipe' });
-    fs.writeFileSync(path.join(clone, 'format.json'), JSON.stringify({ format: 2 }));
-    execFileSync('git', ['add', '--all'], { cwd: clone });
-    execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '--quiet', '-m', 'later version'], { cwd: clone });
-    execFileSync('git', ['push', '--quiet', 'origin', 'HEAD'], { cwd: clone });
+    pushFile(repository, root, 'format.json', JSON.stringify({ format: 99 }));
     const store = new ProjectStore(path.join(root, 'fresh-machine'));
 
     const fetch = () => fetchFromHub({ url: repository, descriptor: acme, projects: ['api', 'catalog'] }, store, gitWithoutPrompt);
@@ -94,7 +88,7 @@ describe('fetching a repository that holds a symbolic link', () => {
     const repository = sharedRepository();
     const secret = path.join(root, 'secret.txt');
     fs.writeFileSync(secret, 'a secret of this machine');
-    pushLink(repository, root, 'projects/api/latest/main/run.json', secret);
+    pushLink(repository, root, 'projects/api/latest/main/model.json', secret);
     const store = new ProjectStore(path.join(root, 'fresh-machine'));
 
     const fetch = () => fetchFromHub({ url: repository, descriptor: acme, projects: ['api', 'catalog'] }, store, gitWithoutPrompt);

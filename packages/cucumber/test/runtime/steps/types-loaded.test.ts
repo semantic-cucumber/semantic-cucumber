@@ -69,3 +69,27 @@ describe('an actor placeholder in the editor', () => {
     expect(errors.join('\n')).toContain('no type named (a typo, or one declared since: run semantic-cucumber check)');
   });
 });
+
+describe('the other names the generated types declare', () => {
+  const declaring = (declaration: string): string => `declare module 'SLOTS' {\n  ${declaration}\n  interface SemanticTypesLoaded { loaded: true }\n}\nexport {};\n`;
+  const weighing = (use: string): string => `When.ActorPerforms('the cart weighs {weight}', ({ weight }) => ${use});`;
+
+  it('give a placeholder of a type of the suite the value its transformer returns', () => {
+    const steps = [`import { When } from 'LIB';`, weighing('weight.grams.toFixed(1)'), weighing('weight.ounces')].join('\n');
+
+    expect(errorsOf(steps, declaring('interface SemanticTypes { weight: { grams: number } }'))).toEqual(["Property 'ounces' does not exist on type '{ grams: number; }'."]);
+  }, 30_000);
+
+  it('let a phrase name a type whose value is unknown, which the step has to check', () => {
+    const steps = [`import { When } from 'LIB';`, weighing('typeof weight'), weighing('weight.grams')].join('\n');
+
+    expect(errorsOf(steps, declaring('interface SemanticTypeNames { weight: true }'))).toEqual(["'weight' is of type 'unknown'."]);
+  }, 30_000);
+
+  it('refuse an event shaped by a message factory no channel declares', () => {
+    const shapedBy = (factory: string): string => `Messages.create({ topic: 'orders', name: 'OrderPlaced', factory: '${factory}' });`;
+    const steps = [`import { Messages } from 'LIB';`, shapedBy('envelope'), shapedBy('avro')].join('\n');
+
+    expect(errorsOf(steps, declaring('interface SemanticMessageFactories { envelope: true }'))).toEqual([expect.stringContaining('\'"avro"\' is not assignable to type \'"envelope"\'')]);
+  }, 30_000);
+});

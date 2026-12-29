@@ -1,5 +1,5 @@
 /** Bodies and whether `{ a: 1, b: 2 }` must match them: the table the real WireMock is checked against too. */
-export const CONTAINS_CASES: readonly { readonly body: unknown; readonly carries: boolean; readonly why: string }[] = [
+export const MATCHES_CASES: readonly { readonly body: unknown; readonly carries: boolean; readonly why: string }[] = [
   { body: { a: 1, b: 2 }, carries: true, why: 'both values at the root' },
   { body: [{ a: 1, b: 2 }], carries: true, why: 'both values on an element of a root array' },
   { body: { data: { a: 1, b: 2 } }, carries: true, why: 'both values on a nested object' },

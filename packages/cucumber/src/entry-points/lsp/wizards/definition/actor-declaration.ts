@@ -5,8 +5,8 @@ import { actorKey, declarationFile } from '../../../../authoring/planning/plan';
 import { registerInInit } from '../../../../authoring/source/registration';
 import { actorSource } from '../../../../authoring/templates/templates';
 import { plannedSemanticTypes } from '../../../cli/generate/detection/semantic-types';
-import { ACTOR_KINDS, type ActorKind } from '../../../../authoring/planning/request';
-import { LIBRARY } from './definition-context';
+import { actorKindsOf, type ActorKind } from '../../../../authoring/planning/request';
+import { actorsModuleOf } from '../../../../support/module-specifier';
 import type { EditorProject } from '../../workspace/editor-project';
 import { uriOf } from '../../workspace/locations';
 import { Pending, type AskedStep } from '../wizard-walk';
@@ -32,13 +32,14 @@ export function actorTypeDeclared(ask: (step: AskedStep) => string, project: Edi
   if (initFile === undefined) {
     throw new Pending({ kind: 'blocked', id: 'nature', label: translate('editor.wizard.definition.nature.label'), question: translate('editor.wizard.definition.nature.noRoster'), hint: translate('editor.wizard.definition.nature.noRosterHint') });
   }
+  const infra = project.infra?.shape ?? 'back';
   const nature = ask({
     kind: 'choice',
     id: 'nature',
     label: translate('editor.wizard.definition.nature.label'),
     question: translate('editor.wizard.definition.nature.question', { type: typeName }),
-    hint: translate('editor.wizard.definition.nature.hint'),
-    sections: [{ options: ACTOR_KINDS.map((candidate) => ({ id: candidate, label: candidate, description: translate(`editor.wizard.definition.nature.${candidate}`), tags: [] })) }],
+    hint: translate(project.infra?.shape === undefined ? 'editor.wizard.definition.nature.hintUnreadInfra' : 'editor.wizard.definition.nature.hint'),
+    sections: [{ options: actorKindsOf(infra).map((candidate) => ({ id: candidate, label: candidate, description: translate(`editor.wizard.definition.nature.${candidate}`), tags: [] })) }],
     pinned: [],
     filters: [],
     recall: (told) => translate('editor.wizard.definition.nature.recall', { type: typeName, nature: told }),
@@ -47,16 +48,16 @@ export function actorTypeDeclared(ask: (step: AskedStep) => string, project: Edi
   const initSource = project.textOf(initFile);
   const entry = `${actorKey(typeName)}: ${nature === 'Anonymous' ? ANONYMOUS : pascalCase(typeName)}`;
   if (nature === 'Anonymous') {
-    const registered = registerInInit(initSource, initFile, { property: 'actors', entry, importName: 'Actors', file: initFile, specifier: LIBRARY }) ?? initSource;
+    const registered = registerInInit(initSource, initFile, { property: 'actors', entry, importName: 'Actors', file: initFile, specifier: actorsModuleOf(infra) }) ?? initSource;
     return {
       typeName,
       files: [{ uri: uriOf(initFile), before: initSource, after: registered, why: translate('editor.wizard.files.actorInPlace', { type: typeName }) }, ...typesFollowing(initFile, registered, typeName, translate)],
       preview: { title: translate('editor.wizard.preview.actor'), file: display(initFile), code: entry },
     };
   }
-  const classFile = declarationFile({ kind: 'actor', name: typeName, actorKind: nature }, path.dirname(initFile));
+  const classFile = declarationFile({ kind: 'actor', name: typeName, actorKind: nature, infra }, path.dirname(initFile));
   const className = pascalCase(typeName);
-  const source = actorSource(typeName, nature);
+  const source = actorSource(typeName, nature, infra);
   const registered = registerInInit(initSource, initFile, { property: 'actors', entry, importName: className, file: classFile }) ?? initSource;
   return {
     typeName,

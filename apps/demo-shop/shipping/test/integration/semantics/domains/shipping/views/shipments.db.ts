@@ -37,4 +37,4 @@ class ShipmentsDb extends Systems.SqlDatabase.with({
   }
 }
 
-export const shipmentsDb = new ShipmentsDb();
+export const shipmentsDb = ShipmentsDb.create();

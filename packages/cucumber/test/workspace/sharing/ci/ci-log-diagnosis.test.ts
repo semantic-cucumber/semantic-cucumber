@@ -20,6 +20,11 @@ describe("what a failed job's log shows went wrong", () => {
     expect(steps('remote: GitLab: You are not allowed to push code to protected branches on this project.')).toEqual(['allowlist']);
   });
 
+  it("sends back to the allowlist when the library says the results repository's branch is protected, in any language", () => {
+    expect(steps(french('history.publish.refused', { reason: french('hub.refusal.protectedBranch') }))).toEqual(['allowlist']);
+    expect(steps(english('history.publish.refused', { reason: english('hub.refusal.protectedBranch') }))).toEqual(['allowlist']);
+  });
+
   it('asks for a first publication from the machine when the results repository has received none', () => {
     expect(diagnoseCiLog(french('history.collect.notAHub', { url: 'https://gitlab.com/team/ti-results.git' }))).toEqual([{ failure: 'notAHub', then: 'retry' }]);
   });

@@ -11,7 +11,7 @@ import { AUTH_SECRET } from '../auth-secret';
  * which rights the token carries (403), granted through `Given.ActorHasRoles`.
  */
 export class InternalService extends Actors.Service {
-  credentials(): Credentials {
+  protected credentials(): Credentials {
     const token = signToken({ kind: 'service', sub: 'internal-service', rights: this.roles }, AUTH_SECRET);
     return { headers: { Authorization: `Bearer ${token}` } };
   }

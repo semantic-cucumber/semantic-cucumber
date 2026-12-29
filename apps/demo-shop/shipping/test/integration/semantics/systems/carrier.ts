@@ -11,7 +11,7 @@ const cancelALabel = Operation.command({
 });
 
 /** The carrier, a partner outside the shop: it labels the parcels it is handed. */
-export const carrier = Systems.ExternalAPI.create({
+export const carrier = Systems.ExternalApi.create({
   backend: 'carrier',
   name: 'labels',
   operations: {

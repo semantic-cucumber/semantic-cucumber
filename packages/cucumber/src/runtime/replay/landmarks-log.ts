@@ -1,5 +1,6 @@
 import type { Landmark } from '../../model/facts/run/execution';
 import type { ScenarioIdentity } from '../../vocabulary/scenario-identity';
+import { forgetRecordsOf } from '../observation/attempts/forget-records';
 
 export interface ScenarioLandmarks extends ScenarioIdentity {
   readonly landmarks: readonly Landmark[];
@@ -20,6 +21,9 @@ export const landmarksLog = {
   },
   snapshot(): readonly ScenarioLandmarks[] {
     return records();
+  },
+  forget(scenario: ScenarioIdentity): void {
+    forgetRecordsOf(records(), scenario);
   },
   reset(): void {
     records().length = 0;

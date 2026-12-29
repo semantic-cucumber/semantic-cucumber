@@ -8,6 +8,7 @@ import { ReplayCursor } from './replay-cursor';
 import { revealInFrame } from './reveal-in-frame';
 import { shownAt } from '../../../../../../../ui/text/html-text';
 import { NEW_TAB_PAGE } from './replay-new-tab';
+import { optionAsked } from '../../../../../../../../vocabulary/option-asked';
 import { escapeHtml } from '../../../../../../../../support/html-escape';
 
 type Animator = ReturnType<typeof createReplayAnimator>;
@@ -276,9 +277,9 @@ export class ReplayStage {
         } else await wait(beat.duration);
       } else if (beat.kind === 'choose') {
         const option =
-          node && node.options ? Array.from(node.options).find((candidate) => candidate.value === beat.value || candidate.text.trim() === beat.value) : null;
+          node && node.options ? optionAsked(Array.from(node.options), beat.value, (candidate) => ({ value: candidate.value, label: candidate.text.trim() })) : null;
         this.closeOptions();
-        if (option) node!.value = option.value;
+        if (option && !(node as HTMLSelectElement).multiple) node!.value = option.value; // several are one joined text, which `value` cannot hold
         await wait(beat.duration);
       } else await wait(beat.duration);
     }
@@ -461,11 +462,8 @@ export class ReplayStage {
   }
 
   private optionFor(value: string): HTMLElement | null {
-    return (
-      Array.from(this.parts.options.querySelectorAll<HTMLElement>('.rp-option')).find(
-        (option) => option.dataset['value'] === value || option.dataset['label'] === value,
-      ) || null
-    );
+    const listed = Array.from(this.parts.options.querySelectorAll<HTMLElement>('.rp-option'));
+    return optionAsked(listed, value, (option) => option.dataset) ?? null;
   }
 
   // The bar shows where each frame's page is; a navigation being typed keeps its text until the next frame.

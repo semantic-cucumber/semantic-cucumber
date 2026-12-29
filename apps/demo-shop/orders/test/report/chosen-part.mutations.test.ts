@@ -7,6 +7,7 @@ import type { ReportModel } from '../../../../../packages/cucumber/src/model/jud
 import { apisInputOf, operationMocksOf } from '../../../../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/apis/api-view';
 import { homeViewOf } from '../../../../../packages/cucumber/src/report/pages/run-report/back/home/home-view';
 import { upgradedModelOf } from '../../../../../packages/cucumber/src/report/pages/run-report/document/upgraded-model';
+import { homeGaugeShown } from '../../../../../tools/report-mutations/home-gauges';
 import { reportMutations } from '../../../../../tools/report-mutations/report-suite';
 
 // Read in the code: place-order.feature plays one use case, « Place an order », which two endpoints serve
@@ -26,7 +27,7 @@ afterAll(async () => {
   await suite.cleanUp();
 });
 
-const gaugeOf = (kind: string) => homeViewOf(upgradedModelOf(model)).header.gauges.find((gauge) => gauge.kind === kind) as { fraction?: { params?: { covered: number; total: number } } } | undefined;
+const gaugeOf = (kind: 'cases' | 'routes') => homeGaugeShown(model, kind)?.fraction as { params?: { covered: number; total: number } } | undefined;
 
 describe('the report of a run narrowed to one feature', () => {
   it('holds what the run says it played: a part of the suite chosen by hand', () => {
@@ -39,11 +40,11 @@ describe('the report of a run narrowed to one feature', () => {
   });
 
   it('shows on its home the cases of that use case: three for each of its two endpoints', () => {
-    expect(gaugeOf('cases')?.fraction?.params?.total).toBe(6);
+    expect(gaugeOf('cases')?.params?.total).toBe(6);
   });
 
   it('shows on its home the routes that use case declares', () => {
-    expect(gaugeOf('routes')?.fraction?.params?.total).toBe(2);
+    expect(gaugeOf('routes')?.params?.total).toBe(2);
   });
 
   it('says above its pages what its coverage is computed on', () => {

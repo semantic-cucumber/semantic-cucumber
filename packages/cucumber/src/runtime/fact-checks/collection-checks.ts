@@ -1,4 +1,6 @@
-import { isInstantExpectation, isMaskedField, REDACTED, withoutSecrets } from '@semantic-cucumber/system/internal';
+import { isMaskedField, REDACTED, withoutSecrets } from '@semantic-cucumber/system/internal';
+import { isValueConstraint } from '../../vocabulary/expected-values/value-is';
+import { isInstantExpectation } from '../../vocabulary/time/instant';
 import { closestElement, differingKeys, formatField, formatValue, matchingKeyCount } from '../front/closest-element';
 import { closestTo, dateWithoutZoneOf, expectedListOf, expectedValue, hashesHint, type ExpectedElement } from '../front/expected-element';
 import { isPartialRecord, matchesDeep } from './deep-subset';
@@ -148,7 +150,7 @@ function formatElements(elements: readonly unknown[]): string {
 function diagnoseContains(elements: readonly unknown[], expected: unknown): string {
   // A scalar or an expression has no key: per-key differences would print nothing.
   if (!isPartialRecord(expected)) {
-    const wanted = `${expected instanceof RegExp || isInstantExpectation(expected) ? 'matches' : 'equals'} ${formatValue(expected)}`;
+    const wanted = `${expected instanceof RegExp || isInstantExpectation(expected) || isValueConstraint(expected) ? 'matches' : 'equals'} ${formatValue(expected)}`;
     if (elements.length === 0) return `No observed element ${wanted} (empty collection).`;
     return `No observed element ${wanted}; observed: ${formatElements(elements)}.`;
   }

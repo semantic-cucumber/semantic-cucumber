@@ -1,3 +1,4 @@
+import { persistedModelOf } from '../../../../src/model/facts/run/persisted-model';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -26,13 +27,13 @@ describe('whether the model a run froze is a front', () => {
   it('tells a front from the facts a run freezes: pages, and no route it serves', () => {
     const storefront = frozenFactsOf('@demo-shop/storefront', check({ root: path.join(APPS, 'storefront') }));
 
-    expect(frontOfModel(modelFileOf(storefront))).toBe(true);
+    expect(frontOfModel(modelFileOf(persistedModelOf(storefront)))).toBe(true);
   });
 
   it('tells a back from the facts a run freezes', () => {
     const orders = frozenFactsOf('@demo-shop/orders', check({ root: path.join(APPS, 'orders') }));
 
-    expect(frontOfModel(modelFileOf(orders))).toBe(false);
+    expect(frontOfModel(modelFileOf(persistedModelOf(orders)))).toBe(false);
   });
 
   it('still reads a model an earlier version wrote judged', () => {

@@ -5,7 +5,7 @@ const productsInCategory = Operation.query({
   match: { method: 'GET', path: '/categories/:category/products' },
 });
 
-export const catalog = Systems.ExternalAPI.create({
+export const catalog = Systems.ExternalApi.create({
   name: 'catalog',
   operations: { productsInCategory },
 });

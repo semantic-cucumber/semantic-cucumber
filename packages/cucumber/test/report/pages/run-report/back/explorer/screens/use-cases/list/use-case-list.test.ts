@@ -55,7 +55,7 @@ async function useCases() {
 }
 
 describe('the list of use cases', () => {
-  it('counts the scenarios of a use case an event triggers, which no actor performs', async () => {
+  it('counts the scenarios of a use case a message triggers, which no actor performs', async () => {
     const { cards, close } = await useCases();
     const shown = cards();
     await close();
@@ -63,7 +63,7 @@ describe('the list of use cases', () => {
     expect(shown).toEqual({ 'Confirm an order': '1', 'Mail the order confirmation': '2' });
   });
 
-  it('offers to keep the use cases an event triggers, beside the actors, each with its count', async () => {
+  it('offers to keep the use cases a message triggers, beside the actors, each with its count', async () => {
     const { document, cards, close } = await useCases();
     const options = Array.from(document.querySelectorAll('#fActorMenu .fac-opt'), (option) => option.textContent?.replace(/\s+/gu, ' ').trim());
     const byEvent = document.querySelector('#fActorMenu input[data-event]') as HTMLInputElement | null;
@@ -72,8 +72,8 @@ describe('the list of use cases', () => {
     const label = document.querySelector('#fActorLabel')?.textContent;
     await close();
 
-    expect(options).toEqual(['Customer1', 'Triggered by an event1']);
+    expect(options).toEqual(['Customer1', 'Triggered by a message1']);
     expect(kept).toEqual({ 'Mail the order confirmation': '2' });
-    expect(label).toBe('Triggered by an event');
+    expect(label).toBe('Triggered by a message');
   });
 });

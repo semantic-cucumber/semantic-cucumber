@@ -1,0 +1,4 @@
+{
+  "request": { "method": "POST", "urlPath": "/mail/refunds" },
+  "response": { "status": 201 }
+}

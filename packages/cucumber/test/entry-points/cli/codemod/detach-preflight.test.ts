@@ -113,4 +113,10 @@ describe('unportableConstructs', () => {
     expect(cucumberSurfaceOf(root)?.has('setWorldConstructor')).toBe(true);
     expect(cucumberSurfaceOf(fs.mkdtempSync(path.join(os.tmpdir(), 'no-cucumber-')))).toBeUndefined();
   });
+
+  it('names the entry of the front, whose actors have no plain Cucumber form', () => {
+    expect(unportableInSource("import { Actors } from '@semantic-cucumber/cucumber/front';", new Set())).toEqual([
+      { line: 1, construct: '@semantic-cucumber/cucumber/front', kind: 'libraryPackage' },
+    ]);
+  });
 });

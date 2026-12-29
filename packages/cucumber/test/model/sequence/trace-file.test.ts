@@ -1,3 +1,4 @@
+import { withoutMachineFolders } from '../../../src/support/text/machine-folders';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -7,6 +8,8 @@ import { REDACTED } from '@semantic-cucumber/system/internal';
 import { emptyTraceBeforeRun, emptyTraceKeepingLastStart, maskTraceInPlace } from '../../../src/model/sequence/trace-file';
 
 const SPAN = '{"formatVersion":1,"span":{"traceId":"t1"}}\n';
+
+const withoutFolders = withoutMachineFolders({ project: '/home/alice/shop', home: '/home/alice' });
 
 describe('a trace file', () => {
   let folder: string;
@@ -91,7 +94,7 @@ describe('a trace file once the run has read it', () => {
     const statement = 'INSERT INTO customers (id, email, password_hash) VALUES (?, ?, ?)';
     fs.writeFileSync(trace, spanLine({ 'db.query.text': statement, 'db.query.parameters': '["c-1","carol@demo-shop.test","scrypt$salt$hash"]' }));
 
-    maskTraceInPlace(trace);
+    maskTraceInPlace(trace, withoutFolders);
 
     expect(fs.readFileSync(trace, 'utf8')).toBe(spanLine({ 'db.query.text': statement, 'db.query.parameters': REDACTED }));
   });
@@ -99,16 +102,33 @@ describe('a trace file once the run has read it', () => {
   it('loses the secrets of any attribute, as the run publishes them', () => {
     fs.writeFileSync(trace, spanLine({ 'url.full': 'http://inventory:3000/stock?token=opaque-1', 'messaging.message.body': '{"email":"a","password":"correct horse"}' }));
 
-    maskTraceInPlace(trace);
+    maskTraceInPlace(trace, withoutFolders);
 
     expect(fs.readFileSync(trace, 'utf8')).toBe(spanLine({ 'url.full': `http://inventory:3000/stock?token=${REDACTED}`, 'messaging.message.body': `{"email":"a","password":"${REDACTED}"}` }));
+  });
+
+  it('loses the folders of the machine, whatever attribute names them', () => {
+    fs.writeFileSync(trace, spanLine({ 'exception.stacktrace': 'at pay (/home/alice/shop/src/pay.ts:3:4)' }));
+
+    maskTraceInPlace(trace, withoutFolders);
+
+    expect(fs.readFileSync(trace, 'utf8')).toBe(spanLine({ 'exception.stacktrace': 'at pay (src/pay.ts:3:4)' }));
+  });
+
+  it('keeps the path of a call, which joins its span to what the scenario sent', () => {
+    const written = spanLine({ 'url.path': '/home/alice/shop/42', 'http.route': '/home/alice/shop/:id' });
+    fs.writeFileSync(trace, written);
+
+    maskTraceInPlace(trace, withoutFolders);
+
+    expect(fs.readFileSync(trace, 'utf8')).toBe(written);
   });
 
   it('keeps as written the lines that hold no secret, the start of the service among them', () => {
     const written = `${sequenceStartedLine(2)}${spanLine({ 'db.query.text': 'SELECT id FROM orders WHERE id = ?', 'db.query.parameters': '["o-1"]' })}`;
     fs.writeFileSync(trace, written);
 
-    maskTraceInPlace(trace);
+    maskTraceInPlace(trace, withoutFolders);
 
     expect(fs.readFileSync(trace, 'utf8')).toBe(written);
   });
@@ -116,7 +136,7 @@ describe('a trace file once the run has read it', () => {
   it('loses the secrets of a line cut short by the end of the service, which is no JSON', () => {
     fs.writeFileSync(trace, '{"formatVersion":1,"span":{"attributes":{"messaging.message.body":"{\\"email\\":\\"a\\"","url.full":"http://inventory:3000/stock?token=opaque-1');
 
-    maskTraceInPlace(trace);
+    maskTraceInPlace(trace, withoutFolders);
 
     expect(fs.readFileSync(trace, 'utf8')).toBe(`{"formatVersion":1,"span":{"attributes":{"messaging.message.body":"{\\"email\\":\\"a\\"","url.full":"http://inventory:3000/stock?token=${REDACTED}\n`);
   });
@@ -126,7 +146,7 @@ describe('a trace file once the run has read it', () => {
     fs.writeFileSync(trace, written);
     fs.chmodSync(trace, 0o444);
 
-    const masking = maskTraceInPlace(trace);
+    const masking = maskTraceInPlace(trace, withoutFolders);
 
     expect([masking.unmaskedBecause, fs.readFileSync(trace, 'utf8')]).toEqual([expect.stringContaining('EACCES'), written]);
   });
@@ -136,7 +156,7 @@ describe('a trace file once the run has read it', () => {
     fs.writeFileSync(trace, spanLine({ 'url.full': 'http://inventory:3000/stock?token=opaque-1' }));
     const before = fs.statSync(trace).ino;
 
-    maskTraceInPlace(trace);
+    maskTraceInPlace(trace, withoutFolders);
 
     expect(fs.statSync(trace).ino).toBe(before);
   });

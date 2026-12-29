@@ -17,7 +17,7 @@ describe('a run model, as an editor reads it', () => {
 
     const { destination } = writeFrozenModel(directory, 'shop', analysis, runs);
 
-    expect(parseRunModel(fs.readFileSync(destination, 'utf8'))?.execution?.byScenario).toEqual({
+    expect(parseRunModel(fs.readFileSync(destination, 'utf8'), destination)?.execution?.byScenario).toEqual({
       'features/a.feature:3|One': { status: 'failed', durationMs: 4, uncalledStubs: ['catalog:getProduct'] },
     });
   });
@@ -42,7 +42,7 @@ describe('a run model, as an editor reads it', () => {
   });
 
   it('is none for a JSON file of another shape, whatever its name', () => {
-    expect(parseRunModel(JSON.stringify({ runs: [] }))).toBeUndefined();
+    expect(parseRunModel(JSON.stringify({ runs: [] }), 'other.json')).toBeUndefined();
   });
 });
 
@@ -115,12 +115,12 @@ describe('the checklist of a use case, as an editor reads it', () => {
   const scenarioOf = (line: number) => ({ key: `features/a.feature:${line}|S${line}`, scenario: `S${line}`, feature: 'features/a.feature', line });
 
   /** A model that knows the scenarios at `known` and played those at `played`, marked by the number of cases it covers. */
-  function written(directory: string, name: string, at: string, known: readonly number[], played: readonly number[], covered: number, said: 'whole' | 'part' = played.length < known.length ? 'part' : 'whole'): void {
+  function written(directory: string, name: string, at: string, known: readonly number[], played: readonly number[], covered: number, said: 'whole' | 'part' = played.length < known.length ? 'part' : 'whole', endedAt = at): void {
     const model = {
       ...emptyModel(),
       scenarios: known.map(scenarioOf),
       actions: [{ name: 'Cancel an order', constant: 'cancelOrder', cases: [{ kind: 'nominal', expected: true, covered: true, applies: true, scenarios: covered }] }],
-      execution: { suitePlayed: said, byScenario: Object.fromEntries(played.map((line) => [scenarioOf(line).key, { status: 'passed' }])) },
+      execution: { suitePlayed: said, summary: { endedAt: Date.parse(endedAt) }, byScenario: Object.fromEntries(played.map((line) => [scenarioOf(line).key, { status: 'passed' }])) },
     };
     const file = path.join(directory, `${name}.model.json`);
     fs.writeFileSync(file, JSON.stringify(model));
@@ -136,6 +136,16 @@ describe('the checklist of a use case, as an editor reads it', () => {
     written(directory, 'suite', '2026-11-01T10:00:00Z', [3, 9], [3, 9], 2);
 
     expect(coveredIn(directory)).toBe(2);
+  });
+
+  // A git clone, or a restored cache, dates the files of a reports folder in an order of its own.
+  it('comes from the run of the whole suite that ended last, whatever the dates of the files', () => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'run-models-checklist-'));
+    written(directory, 'older', '2026-12-01T10:00:00Z', [3, 9], [3, 9], 3, 'whole', '2026-10-01T10:00:00Z');
+    written(directory, 'newer', '2026-11-01T10:00:00Z', [3, 9], [3, 9], 2, 'whole', '2026-10-02T10:00:00Z');
+
+    expect(coveredIn(directory)).toBe(2);
+    expect(read(directory)?.ranAt).toBe(Date.parse('2026-10-02T10:00:00Z'));
   });
 
   it('comes from the last run of the whole suite, not from a later run of one scenario: that one counts its own cases alone', () => {
@@ -167,14 +177,14 @@ describe('the checklist of a use case, as an editor reads it', () => {
     written(directory, 'suite', '2026-11-01T10:00:00Z', [3, 9], [3, 9], 2);
     written(directory, 'one-scenario', '2026-11-02T10:00:00Z', [3, 9], [9], 1);
 
-    expect(read(directory)?.modified).toBe(Date.parse('2026-11-01T10:00:00Z'));
+    expect(read(directory)?.ranAt).toBe(Date.parse('2026-11-01T10:00:00Z'));
   });
 });
 
 describe('the reports folder the editor reads the models in', () => {
-  it('is the one the project configures', () => {
+  it('is the one the project configures, whatever else its file holds that cannot be used', () => {
     const project = fs.mkdtempSync(path.join(os.tmpdir(), 'run-models-reports-'));
-    fs.writeFileSync(path.join(project, 'semantic-cucumber.json'), JSON.stringify({ reports: 'out' }));
+    fs.writeFileSync(path.join(project, 'semantic-cucumber.json'), JSON.stringify({ reports: 'out', root: 5 }));
 
     expect(reportsOf(project)).toBe(path.join(project, 'out'));
 

@@ -1,6 +1,6 @@
 {
   "name": "@semantic-cucumber/cucumber",
-  "version": "0.1.2",
+  "version": "1.0.0",
   "description": "Cucumber tests that know what they test. It measures what each scenario changes in your systems and reports what no step checks.",
   "keywords": [
     "cucumber",
@@ -34,6 +34,16 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./front": {
+      "import": {
+        "types": "./dist/front.d.ts",
+        "default": "./dist/front.js"
+      },
+      "require": {
+        "types": "./dist/front.d.cts",
+        "default": "./dist/front.cjs"
+      }
+    },
     "./execution-report": {
       "import": {
         "types": "./dist/report/execution-report.d.ts",
@@ -63,6 +73,14 @@
         "types": "./dist/lsp/protocol.d.cts",
         "default": "./dist/lsp/protocol.cjs"
       }
+    },
+    "./schema.json": "./dist/schema.json"
+  },
+  "typesVersions": {
+    "*": {
+      "front": [
+        "./dist/front.d.ts"
+      ]
     }
   },
   "files": [
@@ -75,8 +93,8 @@
     "semantic-cucumber": "./bin/semantic-cucumber.js"
   },
   "peerDependencies": {
-    "@cucumber/cucumber": ">=10",
-    "@semantic-cucumber/system": "0.1.2",
+    "@cucumber/cucumber": ">=10 <14",
+    "@semantic-cucumber/system": "1.0.0",
     "typescript": ">=5.4"
   },
   "devDependencies": {
@@ -94,7 +112,7 @@
   },
   "module": "./dist/index.js",
   "scripts": {
-    "build": "tsup"
+    "build": "tsup && tsx ../../tools/built-types/mark-type-only-exports.ts src/index.ts src/entry-points/front.ts"
   },
   "dependencies": {
     "@cucumber/cucumber-expressions": "^20.2.0",

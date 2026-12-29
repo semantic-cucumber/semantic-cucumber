@@ -229,6 +229,48 @@ describe("the shared repository's panel, taken over by the page that shows it", 
     expect([byId('hubChoose').hidden, byId('hubCreate').hidden]).toEqual([false, true]);
   });
 
+  it('publishes the results alone unless the reader asks for the pages, once told what they show', async () => {
+    answers = answering.happy!;
+    takenOver(panels['offer, application']!);
+    await settle();
+    await click(document.querySelector('[data-hub-open]'));
+    byId('hubUrl').value = 'git@x:shop.git';
+    await click(byId('hubSave'));
+    const choice = (name: string) => document.querySelector(`#hubPages input[value=${name}]`) as HTMLInputElement;
+
+    expect([choice('without').checked, choice('with').checked]).toEqual([true, false]);
+    expect(byId('hubPages').textContent).toContain(CATALOGS.en['hub.pages.warning']);
+    await click(document.querySelector('#hubSaved [data-hub-publish]'));
+    expect(sent.at(-1)).toEqual({ address: '/__semantic-cucumber/hub/publish', body: { owner, pages: false } });
+  });
+
+  it('sends the pages when the reader asks for them, and keeps the choice the repository already made', async () => {
+    answers = { ...answering.happy!, '/__semantic-cucumber/hub': { ok: true, body: { written: [], publishesPages: true } } };
+    takenOver(panels['offer, application']!);
+    await settle();
+    await click(document.querySelector('[data-hub-open]'));
+    byId('hubUrl').value = 'git@x:shop.git';
+    await click(byId('hubSave'));
+
+    expect((document.querySelector('#hubPages input[value=with]') as HTMLInputElement).checked).toBe(true);
+    await click(document.querySelector('#hubSaved [data-hub-publish]'));
+    expect(sent.at(-1)).toEqual({ address: '/__semantic-cucumber/hub/publish', body: { owner, pages: true } });
+  });
+
+  it('sends no choice from elsewhere in the page, even after a step that showed one was left', async () => {
+    answers = answering.happy!;
+    takenOver(panels.missing!);
+    await settle();
+    await click(document.querySelector('[data-hub-open]'));
+    byId('hubUrl').value = 'git@x:shop.git';
+    await click(byId('hubSave'));
+    // Left with Escape, which reloads nothing.
+    (byId('hub') as unknown as { close: () => void }).close();
+    await click(document.querySelector('#hubPending [data-hub-publish]'));
+
+    expect(sent.at(-1)).toEqual({ address: '/__semantic-cucumber/hub/publish', body: { owner } });
+  });
+
   it('invites to wire the CI only once a publication went through', async () => {
     answers = answering.failing!;
     takenOver(panels.missing!);

@@ -1,6 +1,7 @@
-import { type DomProjection } from '@semantic-cucumber/system';
-import { browserDriver, optionalBrowserDriver, replayCapture } from '@semantic-cucumber/system/internal';
 import type { JournalObservable, PresentReading } from '@semantic-cucumber/system';
+import type { ManyChoices } from './elements/choice/dropdown';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import { browserDriver, optionalBrowserDriver, replayCapture } from '@semantic-cucumber/system/internal';
 import { declaredAccessOf, PageRole, withWrittenRoute, type PageAccessDefinition } from '../../vocabulary/page-access';
 import { declaredScopeOf, LAYOUT_ROUTE, WHOLE_SCREEN } from '../../vocabulary/page-scope';
 import { By } from './elements/locators';
@@ -18,6 +19,7 @@ export {
   KIND_ICON,
   elementGiven,
   elementOf,
+  isLocator,
   locatorOf,
   type Actionable,
   type ActionOption,
@@ -25,6 +27,9 @@ export {
   type ActionTarget,
   type ElementGestures,
   type ElementHandle,
+  type ChoiceHandle,
+  type DialogHandle,
+  type DisclosureHandle,
   type ElementOptions,
   type ElementTarget,
   type Locator,
@@ -35,21 +40,25 @@ export {
 
 export { PageRole } from '../../vocabulary/page-access';
 export type { PlainLocator } from './elements/locators';
+export type { AriaRole } from './elements/aria-roles';
 export type { WholeScreen } from '../../vocabulary/page-scope';
 export type { AnyPage, PageScope, ScopeRoot } from './page/page-attributes';
 
-function defaultModeOf(kind: Kind): DomProjection['mode'] {
+function defaultModeOf(kind: Kind): Adapters.DomProjection['mode'] {
   return kind === Kind.TOASTER ? 'journal' : 'state';
 }
 
-function modeOf(selector: Pick<Selector, 'kind' | 'read'>): DomProjection['mode'] {
+function modeOf(selector: Pick<Selector, 'kind' | 'read'>): Adapters.DomProjection['mode'] {
   return selector.read ?? defaultModeOf(selector.kind);
 }
 
 /** What an element shows at this instant, read again at each look: a state, never a change. */
 export type ShownObservable<T = unknown> = JournalObservable<T> & PresentReading & { readonly semanticFamily: 'state' };
 
-/** What a page journal caught during the act, even gone since: read by `.shown`, never `.holdsIn`. */
+/** What the browser holds, no element of a page: `.holdsIn` reads it, a screen verb refuses it. */
+export type BrowserReading<T = unknown> = ShownObservable<T> & { readonly heldByTheBrowser: true };
+
+/** What a page journal caught during the act, even gone since: read by `.appears`, never `.holdsIn`. */
 export type CaughtObservable<T = unknown> = JournalObservable<T> & { readonly semanticFamily: 'shown' };
 
 /** A toaster on a page: its journal, and `visible` — what it shows at this instant. */
@@ -68,20 +77,32 @@ export const Browser = {
    *   (rows, { route }) => rows.should.contain({ route }));
    * ```
    */
-  get route(): ShownObservable<{ readonly route: string }> {
-    return browserDriver().route() as unknown as ShownObservable<{ readonly route: string }>;
+  get route(): BrowserReading<{ readonly route: string }> {
+    return browserDriver().route() as unknown as BrowserReading<{ readonly route: string }>;
   },
 
   /**
    * `localStorage`, one `{ key, value }` row per entry:
    *
    * ```ts
-   * Then.Fact('the theme preference is persisted as {theme:string}').holdsIn(Browser.storage,
+   * Then.Fact('the theme preference is persisted as {theme:string}').holdsIn(Browser.localStorage,
    *   (rows, { theme }) => rows.should.contain({ key: 'pref.theme', value: theme }));
    * ```
    */
-  get storage(): ShownObservable<{ readonly key: string; readonly value: string }> {
-    return browserDriver().storage() as unknown as ShownObservable<{ readonly key: string; readonly value: string }>;
+  get localStorage(): BrowserReading<{ readonly key: string; readonly value: string }> {
+    return browserDriver().localStorage() as unknown as BrowserReading<{ readonly key: string; readonly value: string }>;
+  },
+
+  /**
+   * `sessionStorage`, what the tab keeps until it closes, one `{ key, value }` row per entry:
+   *
+   * ```ts
+   * Then.Fact('the checkout resumes at {step:string}').holdsIn(Browser.sessionStorage,
+   *   (rows, { step }) => rows.should.contain({ key: 'checkout.step', value: step }));
+   * ```
+   */
+  get sessionStorage(): BrowserReading<{ readonly key: string; readonly value: string }> {
+    return browserDriver().sessionStorage() as unknown as BrowserReading<{ readonly key: string; readonly value: string }>;
   },
 
   /**
@@ -92,14 +113,14 @@ export const Browser = {
    *   (rows) => rows.should.contain({ name: 'auth' }));
    * ```
    */
-  get cookies(): ShownObservable<{ readonly name: string; readonly value: string }> {
-    return browserDriver().cookies() as unknown as ShownObservable<{ readonly name: string; readonly value: string }>;
+  get cookies(): BrowserReading<{ readonly name: string; readonly value: string }> {
+    return browserDriver().cookies() as unknown as BrowserReading<{ readonly name: string; readonly value: string }>;
   },
 };
 
 function serializeSelect(
   select: Selector['select'],
-): { select: string; selectKind: DomProjection['selectKind']; locator?: Locator } {
+): { select: string; selectKind: Adapters.DomProjection['selectKind']; locator?: Locator } {
   if (typeof select === 'string') return { select, selectKind: 'css' };
   // A plain CSS locator is CSS: the journal observer, installed in the page, only speaks CSS.
   if (select.kind === 'css' && select.within === undefined) return { select: select.value, selectKind: 'css' };
@@ -110,7 +131,7 @@ function serializeCapture(capture: Selector['capture']): boolean | string {
   return capture ?? false;
 }
 
-function projectionOf(subject: string, selector: Selector): DomProjection {
+function projectionOf(subject: string, selector: Selector): Adapters.DomProjection {
   return {
     subject,
     ...serializeSelect(selector.select),
@@ -130,7 +151,8 @@ type HandleOf<E> = E extends { readonly read: 'journal' }
     ? ToasterObservable<DataOf<E>>
     : ShownObservable<DataOf<E>> &
         ElementHandle<E extends { readonly kind: infer K extends Kind } ? K : Kind> &
-        (E extends { readonly rows: RowsDeclaration<infer F, infer A> } ? ListRows<F, A> : unknown);
+        (E extends { readonly rows: RowsDeclaration<infer F, infer A> } ? ListRows<F, A> : unknown) &
+        (E extends ManyChoices ? ManyChoices : unknown);
 
 export type DeclaredOnPage = Selector | Locator;
 
@@ -140,10 +162,10 @@ export type Page<E extends Record<string, DeclaredOnPage>> = AnyPage & {
 
 // Attached to the page rather than a global registry: a page is known because it is listed in
 // `initSemantics({ pages })`, never as a side effect of its import.
-const journalsByPage = new WeakMap<AnyPage, readonly DomProjection[]>();
+const journalsByPage = new WeakMap<AnyPage, readonly Adapters.DomProjection[]>();
 
 /** A journal also read as what it shows now: the same projection, taken as a snapshot, named `visible`. */
-function withVisible<O>(journal: O, projection: DomProjection): O {
+function withVisible<O>(journal: O, projection: Adapters.DomProjection): O {
   if (typeof journal === 'object' && journal !== null) {
     Object.defineProperty(journal, 'visible', {
       configurable: true,
@@ -154,7 +176,7 @@ function withVisible<O>(journal: O, projection: DomProjection): O {
 }
 
 /** The projection that reads an element now, outside any page subject — what a gesture checks before acting. */
-export function probeOf(element: Selector): DomProjection {
+export function probeOf(element: Selector): Adapters.DomProjection {
   return projectionOf(`probe:${element.kind}`, { ...element, read: 'state', capture: false });
 }
 
@@ -163,7 +185,7 @@ function prefixOf(route: string): string {
 }
 
 // Unlike a journal, a state needs nothing installed at opening: the driver runs its projection at each look.
-function stateHandle(selector: Selector, projection: DomProjection, key: string): object {
+function stateHandle(selector: Selector, projection: Adapters.DomProjection, key: string): object {
   const build = (): object => {
     const state = withRows(withElement(browserDriver().state(projection), selector), selector.select as Locator, selector.rows, projection, selector.description ?? key);
     return selector.kind === Kind.TOASTER ? withVisible(state, projection) : state;
@@ -175,7 +197,7 @@ function buildPage(attributes: PageAttributes, elements: Record<string, Declared
   const { route, description } = attributes;
   const page: Record<string | symbol, unknown> = {};
   Object.defineProperty(page, PAGE_ATTRIBUTES, { value: attributes });
-  const journals: DomProjection[] = [];
+  const journals: Adapters.DomProjection[] = [];
 
   for (const [key, selector] of Object.entries(elements)) {
     if (!isSelector(selector)) {
@@ -208,6 +230,14 @@ function buildPage(attributes: PageAttributes, elements: Record<string, Declared
  * no route (`route: '*'`).
  */
 export const UI = {
+  /**
+   * A screen reached by a route, with the elements a scenario acts on or reads.
+   *
+   * ```ts
+   * const CartPage = UI.page({ route: '/cart', scope: UI.by.testId('cart'), description: 'Cart', access: 'public',
+   *   elements: { order: UI.components.button('Order') } });
+   * ```
+   */
   page<E extends Record<string, DeclaredOnPage>, R extends string = string>(
     definition: {
       route: R;
@@ -223,6 +253,7 @@ export const UI = {
     const attributes: PageAttributes = { route, description: definition.description, scope, role: definition.role ?? PageRole.CONTENT, ...(access === undefined ? {} : { access }) };
     return buildPage(attributes, definition.elements) as unknown as Page<E> & RoutedPage<R>;
   },
+  /** What surrounds the pages, such as the menu or the toasts. It has no route, unlike `page`. */
   layout<E extends Record<string, DeclaredOnPage>>(definition: {
     description: string;
     scope: PageScope;
@@ -236,13 +267,13 @@ export const UI = {
   /** The scope of a page that takes the whole screen, a sign-in shown without the layout: said on purpose, never `body`. */
   wholeScreen: WHOLE_SCREEN,
   /** What an element is: one factory per interface pattern. */
-  components: Dom,
+  components: Dom as typeof Dom,
   /** How an element is found. */
-  by: By,
+  by: By as typeof By,
 };
 
 // Replaced at each `initSemantics({ pages })` call, so that it stays idempotent like `defineSystems`.
-let pendingJournals: readonly DomProjection[] = [];
+let pendingJournals: readonly Adapters.DomProjection[] = [];
 
 /** Whether `initSemantics({ pages })` was called: before it, nothing is known to be missing. */
 let pagesListed = false;
@@ -269,8 +300,7 @@ export function usePages(pages: readonly AnyPage[]): void {
 }
 
 /**
- * Installs the listed pages' observers and opens the browser, so that listing pages is enough: no Browser system to
- * declare besides (`watch` is idempotent if one is). Without any page, a `front()` browser still opens — a freshly
+ * Installs the listed pages' observers and opens the browser, so that listing pages is enough. Without any page, a `front()` browser still opens — a freshly
  * plugged suite already navigates. Pages without a Browser driver throw rather than stay silent.
  */
 export async function registerDeclaredPages(): Promise<void> {

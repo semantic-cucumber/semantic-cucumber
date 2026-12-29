@@ -15,16 +15,16 @@ import { routeOverlaps, type DeclaredRoute } from '../../../../../vocabulary/rou
 import { carriedNameCheck, isMessageCarrier, messageCarrierDeclared, type MessageCarrierKind } from './message-carrier-declaration';
 import { browserStorageDeclared, storageKeyCheck } from './browser-storage-declaration';
 
-export type NewSystemKind = 'ExternalAPI' | 'Mailbox' | 'SqlDatabase' | 'DocumentDatabase' | 'BrowserStorage' | MessageCarrierKind;
+export type NewSystemKind = 'ExternalApi' | 'Mailbox' | 'SqlDatabase' | 'DocumentDatabase' | 'BrowserStorage' | MessageCarrierKind;
 
 export const NEW_SYSTEM = 'newSystem';
 
 const IDENTIFIER = /^[A-Za-z_$][\w$]*$/;
 const ROUTE = /^(GET|POST|PUT|PATCH|DELETE)\s+(\/\S*)$/i;
 const STORE_OF: Readonly<Record<'SqlDatabase' | 'DocumentDatabase', 'sql' | 'mongo'>> = { SqlDatabase: 'sql', DocumentDatabase: 'mongo' };
-const QUESTIONS_OF: Readonly<Record<NewSystemKind, number>> = { ExternalAPI: 4, SqlDatabase: 3, DocumentDatabase: 3, BrowserStorage: 3, MessageBus: 2, PushChannel: 2, Mailbox: 3 };
+const QUESTIONS_OF: Readonly<Record<NewSystemKind, number>> = { ExternalApi: 4, SqlDatabase: 3, DocumentDatabase: 3, BrowserStorage: 3, MessageBus: 2, PushChannel: 2, Mailbox: 3 };
 const DATABASE_VIEWS: ReadonlySet<NewSystemKind> = new Set(['SqlDatabase', 'DocumentDatabase']);
-const NAME_EXAMPLE_OF: Readonly<Record<NewSystemKind, string>> = { ExternalAPI: 'orders', SqlDatabase: 'order', DocumentDatabase: 'order', BrowserStorage: 'shopStorage', MessageBus: 'orderEvents', PushChannel: 'live', Mailbox: 'outbox' };
+const NAME_EXAMPLE_OF: Readonly<Record<NewSystemKind, string>> = { ExternalApi: 'orders', SqlDatabase: 'order', DocumentDatabase: 'order', BrowserStorage: 'shopStorage', MessageBus: 'orderEvents', PushChannel: 'live', Mailbox: 'outbox' };
 
 /** A system declared on the way: the facet's expression, the variable it imports, and what the declaration writes. */
 export interface SystemDeclared {
@@ -86,12 +86,12 @@ export function systemDeclared(index: number, kinds: readonly NewSystemKind[], p
   const name = ask(text(1, 'systemName', NAME_EXAMPLE_OF[kind], named)).trim();
   if (isMessageCarrier(kind)) return messageCarrierDeclared(kind, name, declaring);
   if (kind === 'BrowserStorage') return browserStorageDeclared(name, declaring);
-  if (kind === 'ExternalAPI' || kind === 'Mailbox') return calledSystemDeclared(kind, name, declaring);
+  if (kind === 'ExternalApi' || kind === 'Mailbox') return calledSystemDeclared(kind, name, declaring);
   return databaseViewDeclared(kind, name, declaring);
 }
 
 /** An external API with the call it answers, or a mailbox with the mail sent — a command the application makes to its provider. */
-function calledSystemDeclared(kind: 'ExternalAPI' | 'Mailbox', name: string, { index, semanticsDir, display, ask, group, text, translate }: Declaring): SystemDeclared {
+function calledSystemDeclared(kind: 'ExternalApi' | 'Mailbox', name: string, { index, semanticsDir, display, ask, group, text, translate }: Declaring): SystemDeclared {
   const sendsMail = kind === 'Mailbox';
   const variable = camelCase(kebabCase(name));
   const file = declarationFile({ kind: 'system', name, family: kind, withBehaviour: false }, semanticsDir);

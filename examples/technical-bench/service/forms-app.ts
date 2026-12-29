@@ -1,8 +1,9 @@
 import type { BenchRequest, BenchResponse } from './routes.ts';
-import { BOXES_PAGE, FIELDS_PAGE, RADIOS_PAGE, REMOVALS_PAGE, SIGN_IN_PAGE, STATES_PAGE, WISHLIST_PAGE, ORDERS_PAGE } from './forms-page.ts';
+import { BOXES_PAGE, FIELDS_PAGE, LISTS_PAGE, RADIOS_PAGE, REMOVALS_PAGE, SIGN_IN_PAGE, STATES_PAGE, WISHLIST_PAGE, ORDERS_PAGE } from './forms-page.ts';
 
 const SCREENS: Readonly<Record<string, string>> = {
   '/forms/radios': RADIOS_PAGE,
+  '/forms/lists': LISTS_PAGE,
   '/forms/states': STATES_PAGE,
   '/forms/sign-in': SIGN_IN_PAGE,
   '/forms/boxes': BOXES_PAGE,

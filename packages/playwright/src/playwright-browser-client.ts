@@ -1,25 +1,14 @@
 import { type Browser, type BrowserContext, type Locator, type Page, type WebSocketRoute, chromium } from '@playwright/test';
 import { BrowserReplay, type PageScripting } from '@semantic-cucumber/replay';
-import type {
-  BrowserClient,
-  BrowserConditions,
-  BrowserNetwork,
-  DomApparition,
-  DomProjection,
-  InterceptedRequest,
-  InterceptedResponse,
-  IndexedDbShape,
-  ReplayCapture,
-  ReplayVerb,
-  SerializedLocator,
-  SessionState,
-  WebSocketRouteHandle,
-} from '@semantic-cucumber/system';
+import type { PlaywrightBrowserClientConfig } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+
 import { MainFrameNavigations } from './main-frame-navigations';
 import { applicationOrigins, PageCalls } from './page-calls';
 import { readIndexedDbRecords, seedIndexedDbRecords } from './indexed-db';
 import { forgetOriginStorage, readWebStorage, removeWebStorageKeys, seedWebStorage } from './web-storage';
 import { BrowserUnderConditions } from './browser-under-conditions';
+import { localeAtLaunch } from './browser-locale';
 import { observeJournalsInPage } from './journal-observer';
 import { withTimeout } from './with-timeout';
 import { playwrightCookieOf, sessionCookieOf } from './session-cookies';
@@ -37,15 +26,21 @@ const BLANK_PAGE = '<!doctype html><title>semantic-cucumber</title>';
 // Playwright's own default for actions, set explicitly so that the steps' timeout follows it.
 const GESTURE_TIMEOUT = 30_000;
 
-export interface PlaywrightBrowserClientConfig {
-  readonly baseUrl?: string;
-  readonly headless?: boolean;
-  /** Captures DOM keyframes for the report's replay. Off by default: it costs a DOM snapshot per gesture. */
-  readonly replay?: boolean;
-  /** The browser's language (`fr-FR`), as Playwright names it; the machine's otherwise. */
-  readonly locale?: string;
-  /** The browser's time zone (`Europe/Paris`), as Playwright names it; the machine's otherwise. */
-  readonly timezoneId?: string;
+// Playwright takes the first option whose value or label matches: the port asks for the value first, then the label.
+// Told as a value or a label, never as an index: a list filled again before the gesture would shift it.
+async function optionCriteria(select: Locator, asked: readonly string[]): Promise<({ value: string } | { label: string })[] | undefined> {
+  const criteria = await select.evaluate((element, wanted) => {
+    const list = element instanceof HTMLLabelElement ? element.control : element;
+    if (!(list instanceof HTMLSelectElement)) return [];
+    const options = Array.from(list.options);
+    return wanted.map((text) => {
+      if (options.some((option) => option.value === text)) return { value: text };
+      const labelled = options.find((option) => option.label.replace(/\s+/g, ' ').trim() === text);
+      return labelled === undefined ? null : { label: labelled.label };
+    });
+  }, asked);
+  const known = criteria.filter((criterion) => criterion !== null);
+  return known.length === asked.length ? known : undefined;
 }
 
 /**
@@ -53,13 +48,13 @@ export interface PlaywrightBrowserClientConfig {
  * preconditions) stays in the corpus, set by subclassing. Framework-agnostic. `page`/`context` are
  * `protected` so a subclass can add its own gestures (pushing an event, waiting for a subscription).
  */
-export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
+export class PlaywrightBrowserClient implements Adapters.BrowserClient, Adapters.BrowserNetwork {
   readonly gestureTimeout = GESTURE_TIMEOUT;
   readonly filtersByContent = true;
   protected browser?: Browser;
   protected context?: BrowserContext;
   protected page!: Page;
-  private journals: readonly DomProjection[] = [];
+  private journals: readonly Adapters.DomProjection[] = [];
   // Requested before the browser opens, armed on the page in `open`.
   private readonly pendingWebSocketRoutes: { readonly urlGlob: string; readonly onOpen: (ws: WebSocketRoute) => void }[] = [];
   protected readonly baseUrl: string;
@@ -85,18 +80,14 @@ export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
     if (config.replay === true) this.browserReplay = new BrowserReplay(this.pageScripting());
   }
 
-  get replay(): ReplayCapture | undefined {
+  get replay(): Adapters.BrowserClient['replay'] {
     return this.browserReplay;
   }
 
-  async open(journals: readonly DomProjection[], onApparition: (a: DomApparition) => void): Promise<void> {
+  async open(journals: readonly Adapters.DomProjection[], onApparition: (a: Adapters.DomApparition) => void): Promise<void> {
     this.journals = journals;
-    this.browser = await chromium.launch({ headless: this.headless });
-    this.context = await this.browser.newContext({
-      baseURL: this.baseUrl,
-      ...(this.locale === undefined ? {} : { locale: this.locale }),
-      ...(this.timezoneId === undefined ? {} : { timezoneId: this.timezoneId }),
-    });
+    this.browser = await chromium.launch({ headless: this.headless, ...localeAtLaunch(this.locale, this.timezoneId) });
+    this.context = await this.browser.newContext({ baseURL: this.baseUrl });
 
     // tsx/esbuild wraps every function given to page.evaluate in a `__name` helper (keepNames) the page lacks. A string
     // literal, so that esbuild leaves the shim itself alone.
@@ -110,7 +101,8 @@ export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
     this.navigations.follow(this.page);
     this.calls = new PageCalls({ applicationOrigins: () => applicationOrigins(this.baseUrl, this.mockBaseUrls) });
     this.calls.follow(this.page);
-    this.conditions = new BrowserUnderConditions(this.context, this.page, this.baseUrl);
+    this.conditions = new BrowserUnderConditions(this.context, this.page, this.baseUrl, this.locale);
+    await this.conditions.locale.apply({});
     await this.page.route(BLANK_PAGE_PATH_GLOB, (route) => route.fulfill({ contentType: 'text/html', body: BLANK_PAGE }));
     this.collectReplayAssets(this.page);
 
@@ -143,6 +135,10 @@ export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
   protected async prepareContext(_context: BrowserContext): Promise<void> {}
   protected async afterInitialLoad(_page: Page): Promise<void> {}
 
+  useLocale(locale: Adapters.Locale): Promise<void> {
+    return this.onSettledPage(() => this.conditions!.locale.apply(locale));
+  }
+
   async navigate(url: string): Promise<void> {
     // Resolved as the browser context resolves it: against the base of the application, not the page shown.
     await this.browserReplay?.beforeGesture({ verb: 'navigate', value: new URL(url, this.baseUrl).href });
@@ -153,7 +149,7 @@ export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
     await this.calls.settled(SETTLE_QUIET_MS, SETTLE_TIMEOUT_MS);
   }
 
-  applyConditions(conditions: BrowserConditions): Promise<void> {
+  applyConditions(conditions: Adapters.BrowserConditions): Promise<void> {
     return this.conditions!.apply(conditions);
   }
 
@@ -161,7 +157,7 @@ export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
     return this.page.url();
   }
 
-  readStorage(): Promise<Record<string, string>> {
+  readLocalStorage(): Promise<Record<string, string>> {
     return readWebStorage(this.page, 'localStorage');
   }
 
@@ -175,7 +171,7 @@ export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
     await this.context!.addCookies([{ name, value, url: this.baseUrl }]);
   }
 
-  seedStorage(entries: Record<string, string>): Promise<void> {
+  seedLocalStorage(entries: Record<string, string>): Promise<void> {
     return seedWebStorage(this.page, 'localStorage', entries);
   }
 
@@ -191,42 +187,42 @@ export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
     return readIndexedDbRecords(this.page, database, store);
   }
 
-  seedIndexedDb(database: IndexedDbShape, store: string, records: readonly unknown[]): Promise<void> {
+  seedIndexedDb(database: Adapters.IndexedDbShape, store: string, records: readonly unknown[]): Promise<void> {
     return seedIndexedDbRecords(this.page, database, store, records);
   }
 
   // An actor's session. `context.cookies()` sees the httpOnly ones that `document.cookie` hides.
-  async readSession(): Promise<SessionState> {
+  async readSession(): Promise<Adapters.SessionState> {
     return this.onSettledPage(async () => {
       const cookies = await this.context!.cookies();
       return {
         cookies: Object.fromEntries(cookies.map((cookie) => [cookie.name, sessionCookieOf(cookie)])),
-        storage: await this.readStorage(),
+        localStorage: await this.readLocalStorage(),
         sessionStorage: await this.readSessionStorage(),
       };
     });
   }
 
-  async applySession(session: SessionState): Promise<void> {
+  async applySession(session: Adapters.SessionState): Promise<void> {
     await this.onSettledPage(() => this.writeSession(session));
   }
 
-  private async writeSession(session: SessionState): Promise<void> {
+  private async writeSession(session: Adapters.SessionState): Promise<void> {
     const cookies = Object.entries(session.cookies).map(([name, cookie]) => playwrightCookieOf(name, cookie, this.baseUrl));
     if (cookies.length > 0) await this.context!.addCookies(cookies);
-    if (Object.keys(session.storage).length > 0) await this.seedStorage({ ...session.storage });
+    if (Object.keys(session.localStorage).length > 0) await this.seedLocalStorage({ ...session.localStorage });
     const tabEntries = session.sessionStorage ?? {};
     if (Object.keys(tabEntries).length > 0) await this.seedSessionStorage({ ...tabEntries });
   }
 
-  async removeSession(session: SessionState): Promise<void> {
+  async removeSession(session: Adapters.SessionState): Promise<void> {
     await this.onSettledPage(() => this.eraseSession(session));
   }
 
   // Only these keys: a global `clearCookies()` would take away a preference set alongside.
-  private async eraseSession(session: SessionState): Promise<void> {
+  private async eraseSession(session: Adapters.SessionState): Promise<void> {
     for (const name of Object.keys(session.cookies)) await this.context!.clearCookies({ name });
-    await removeWebStorageKeys(this.page, { localStorage: Object.keys(session.storage), sessionStorage: Object.keys(session.sessionStorage ?? {}) });
+    await removeWebStorageKeys(this.page, { localStorage: Object.keys(session.localStorage), sessionStorage: Object.keys(session.sessionStorage ?? {}) });
   }
 
   // The same page serves every scenario: sessionStorage and IndexedDB would otherwise carry the last login.
@@ -263,14 +259,14 @@ export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
     await this.page.goto(BLANK_PAGE_PATH, { waitUntil: 'domcontentloaded' });
   }
 
-  async route(handle: (request: InterceptedRequest) => InterceptedResponse | null): Promise<void> {
+  async route(handle: (request: Adapters.InterceptedRequest) => Adapters.InterceptedResponse | null): Promise<void> {
     await routeApplicationCalls(this.page, handle);
   }
 
   // Never `connectToServer`: the socket is fully mocked. `send` waits for the app to open it, so a push sent before the
   // app subscribed is not lost. The current socket, not the first: a `goto` reloads the document and reopens one, and
   // pushing on the closed one would be silent.
-  routeWebSocket(urlGlob: string): WebSocketRouteHandle {
+  routeWebSocket(urlGlob: string): Adapters.WebSocketRouteHandle {
     let current: WebSocketRoute | undefined;
     let waiters: ((ws: WebSocketRoute) => void)[] = [];
     const listeners: ((frame: string) => void)[] = [];
@@ -307,32 +303,35 @@ export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
     };
   }
 
-  async snapshot(projection: DomProjection): Promise<DomApparition> {
+  async snapshot(projection: Adapters.DomProjection): Promise<Adapters.DomApparition> {
     const items = await this.readItems(projection);
     // A screenshot of a missing element would auto-wait for Playwright's timeout.
     const capture = items.length > 0 ? await this.captureFor(projection) : undefined;
     return { subject: projection.subject, items, capture, description: projection.description };
   }
 
-  async isVisible(projection: DomProjection): Promise<boolean> {
+  async isVisible(projection: Adapters.DomProjection): Promise<boolean> {
     const located = this.projectionLocator(projection);
     if (!located) return false;
     return this.duringSettledPage(async () => (await located.filter({ visible: true }).count()) > 0);
   }
 
-  async click(locator: SerializedLocator, options: { readonly actsOn?: SerializedLocator } = {}): Promise<void> {
+  async click(locator: Adapters.SerializedLocator, options: { readonly actsOn?: Adapters.SerializedLocator } = {}): Promise<void> {
     const target = await this.beforeGesture('click', locator, options.actsOn === undefined ? {} : { actsOn: { located: this.locatorOf(options.actsOn).first(), designated: options.actsOn } });
     await target.click();
   }
 
-  async fill(locator: SerializedLocator, value: string): Promise<void> {
+  async fill(locator: Adapters.SerializedLocator, value: string): Promise<void> {
     const target = await this.beforeGesture('fill', locator, { value });
     await fillConcealingPasswords(target, value);
   }
 
-  async select(locator: SerializedLocator, option: string): Promise<void> {
-    const target = await this.beforeGesture('select', locator, { value: option });
-    await target.selectOption(option);
+  async select(locator: Adapters.SerializedLocator, option: string | readonly string[]): Promise<void> {
+    const target = await this.beforeGesture('select', locator, { value: [option].flat().join(', ') });
+    const asked = [option].flat();
+    const criteria = await optionCriteria(target, asked);
+    // What is no option yet is left as asked: the gesture waits for it, or says it is not one.
+    await target.selectOption(criteria ?? asked);
   }
 
   // Acts on the focused element, given by focus or by a previous fill or click.
@@ -341,23 +340,23 @@ export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
     await this.page.keyboard.press(key);
   }
 
-  async check(locator: SerializedLocator): Promise<void> {
+  async check(locator: Adapters.SerializedLocator): Promise<void> {
     const target = await this.beforeGesture('check', locator);
     await target.check();
   }
 
-  async uncheck(locator: SerializedLocator): Promise<void> {
+  async uncheck(locator: Adapters.SerializedLocator): Promise<void> {
     const target = await this.beforeGesture('uncheck', locator);
     await target.uncheck();
   }
 
-  async hover(locator: SerializedLocator): Promise<void> {
+  async hover(locator: Adapters.SerializedLocator): Promise<void> {
     const target = await this.beforeGesture('hover', locator);
     await target.hover();
   }
 
   // Focus asks no box: a control drawn over, its own input kept hidden, takes it all the same.
-  async focus(locator: SerializedLocator): Promise<void> {
+  async focus(locator: Adapters.SerializedLocator): Promise<void> {
     const target = await this.beforeGesture('focus', locator, { hiddenAllowed: true });
     await target.focus();
     // Playwright focuses an element that cannot receive focus without a word: the next key press would go elsewhere.
@@ -368,17 +367,17 @@ export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
   }
 
   // Not a gesture of the replay: nothing changes on the page, the next gesture shows the screen it waited for.
-  async waitFor(locator: SerializedLocator): Promise<void> {
+  async waitFor(locator: Adapters.SerializedLocator): Promise<void> {
     await this.onScreen(locator).waitFor({ state: 'visible' });
     this.browserReplay?.landmark(locator, this.page.url());
   }
 
-  async clear(locator: SerializedLocator): Promise<void> {
+  async clear(locator: Adapters.SerializedLocator): Promise<void> {
     const target = await this.beforeGesture('clear', locator);
     await target.clear();
   }
 
-  async dragTo(source: SerializedLocator, destination: SerializedLocator): Promise<void> {
+  async dragTo(source: Adapters.SerializedLocator, destination: Adapters.SerializedLocator): Promise<void> {
     const dropZone = this.onScreen(destination);
     const target = await this.beforeGesture('dragTo', source, { destination: { located: dropZone, designated: destination } });
     await target.dragTo(dropZone);
@@ -394,12 +393,12 @@ export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
 
   /** Resolves the gesture's target and, when capturing, takes the keyframe just before the gesture. */
   private async beforeGesture(
-    verb: ReplayVerb,
-    locator: SerializedLocator,
+    verb: Adapters.ReplayVerb,
+    locator: Adapters.SerializedLocator,
     options: {
       readonly value?: string;
-      readonly destination?: { readonly located: Locator; readonly designated: SerializedLocator };
-      readonly actsOn?: { readonly located: Locator; readonly designated: SerializedLocator };
+      readonly destination?: { readonly located: Locator; readonly designated: Adapters.SerializedLocator };
+      readonly actsOn?: { readonly located: Locator; readonly designated: Adapters.SerializedLocator };
       readonly hiddenAllowed?: boolean;
     } = {},
   ): Promise<Locator> {
@@ -442,31 +441,31 @@ export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
     });
   }
 
-  async countVisible(locator: SerializedLocator): Promise<number> {
+  async countVisible(locator: Adapters.SerializedLocator): Promise<number> {
     return this.onScreen(locator).count();
   }
 
-  private onScreen(locator: SerializedLocator): Locator {
+  private onScreen(locator: Adapters.SerializedLocator): Locator {
     return onScreen(this.page, locator);
   }
 
-  private locatorOf(locator: SerializedLocator): Locator {
+  private locatorOf(locator: Adapters.SerializedLocator): Locator {
     return resolvedLocator(this.page, locator);
   }
 
-  private projectionLocator(projection: DomProjection): Locator | null {
+  private projectionLocator(projection: Adapters.DomProjection): Locator | null {
     if (projection.selectKind === 'css') return this.page.locator(projection.select);
     if (projection.selectKind === 'locator' && projection.locator) return this.locatorOf(projection.locator);
     return null;
   }
 
   // A state reads what is displayed, unless it tells by itself what is shown. A journal counts its elements in the page.
-  private elementsRead<Found extends Locator | null>(projection: DomProjection, found: Found): Found {
+  private elementsRead<Found extends Locator | null>(projection: Adapters.DomProjection, found: Found): Found {
     const leftToThePage = found === null || projection.shownWhen !== undefined || projection.mode === 'journal';
     return leftToThePage ? found : (found.filter({ visible: true }) as Found);
   }
 
-  private async readItems(projection: DomProjection): Promise<readonly unknown[]> {
+  private async readItems(projection: Adapters.DomProjection): Promise<readonly unknown[]> {
     const located = this.projectionLocator(projection);
     if (!located) {
       throw new Error(`Unreadable projection: ${projection.subject} (selectKind ${projection.selectKind}).`);
@@ -487,7 +486,7 @@ export class PlaywrightBrowserClient implements BrowserClient, BrowserNetwork {
 
   // Shown in the report, never asserted. A CSS string captures another element than the one read (the
   // container of each item).
-  private async captureFor(projection: DomProjection, index?: number): Promise<string | undefined> {
+  private async captureFor(projection: Adapters.DomProjection, index?: number): Promise<string | undefined> {
     if (!projection.capture) return undefined;
     if (typeof projection.capture === 'string') return this.screenshot(this.page.locator(projection.capture).first());
     const located = this.projectionLocator(projection);

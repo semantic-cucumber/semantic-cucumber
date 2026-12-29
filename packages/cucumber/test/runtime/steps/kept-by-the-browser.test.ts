@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { Drivers, Systems, immediately, key, useDrivers, within, type BrowserClient } from '@semantic-cucumber/system';
+import { Systems, immediately, storageKey, within } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import { Drivers, useDrivers } from '@semantic-cucumber/system/internal';
 import { KeptNow, forgetDrivers } from '@semantic-cucumber/system/internal';
 import { EffectRegistry } from '../../../src/runtime/fact-checks/effects';
 import { ScenarioObservation } from '../../../src/runtime/observation/observation';
@@ -33,11 +35,11 @@ const LAMP: CartLine = { sku: 'desk-lamp', quantity: 1 };
 /** A browser keeping what the test says under the keys of the shop, and the storage a project declares over it. */
 function shop(initial: Record<string, unknown> = {}) {
   const local: Record<string, string> = Object.fromEntries(Object.entries(initial).map(([name, value]) => [name, JSON.stringify(value)]));
-  useDrivers({ browser: Drivers.browser({ readStorage: async () => ({ ...local }) } as unknown as BrowserClient) });
+  useDrivers({ browser: Drivers.browser({ readLocalStorage: async () => ({ ...local }) } as unknown as Adapters.BrowserClient) });
   const storage = Systems.BrowserStorage.create({
     name: 'storage:shop',
-    area: 'local',
-    keys: { cart: key<CartLine[]>('cart'), recentlyViewed: key<string[]>('recentlyViewed') },
+    area: 'localStorage',
+    keys: { cart: storageKey<CartLine[]>('cart'), recentlyViewed: storageKey<string[]>('recentlyViewed') },
   });
   return {
     ...storage.keys,
@@ -136,10 +138,10 @@ describe('a key the browser keeps, checked as a change of the When', () => {
     await expect(run.play('the cart is forgotten')).rejects.toThrow('should.beAbsent failed on storage:shop.cart. The browser keeps [] under it.');
   });
 
-  it('passes without a callback once the key changed, whatever it keeps', async () => {
+  it('passes once the key changed, its removal verified as an absence', async () => {
     const kept = shop({ cart: [LAMP] });
     const run = scenario();
-    run.Fact('the cart is forgotten').changedIn(kept.cart);
+    run.Fact('the cart is forgotten').changedIn(kept.cart, (lines: KeptLines) => lines.should.beAbsent());
     await run.beginWhen('the cart is forgotten');
     kept.appRemoves('cart');
 
@@ -164,7 +166,7 @@ describe('a key the page writes as it opens', () => {
   it('is no change of a use case that then makes its gesture', async () => {
     const kept = shop();
     const run = scenario();
-    run.Fact('the lamp is remembered as seen').changedIn(kept.recentlyViewed);
+    run.Fact('the lamp is remembered as seen').changedIn(kept.recentlyViewed, (seen: KeptLines) => seen.should.contain('desk-lamp'));
     await run.beginWhen('the lamp is remembered as seen');
     kept.appWrites('recentlyViewed', ['desk-lamp']);
     await run.observation.openedPage.pageOpenedByTheAct();
@@ -176,7 +178,7 @@ describe('a key the page writes as it opens', () => {
   it('leaves what the gesture writes after the opening a change', async () => {
     const kept = shop();
     const run = scenario();
-    run.Fact('the browser keeps the lamp in the cart').changedIn(kept.cart);
+    run.Fact('the browser keeps the lamp in the cart').changedIn(kept.cart, (lines: KeptLines) => lines.should.contain(LAMP));
     await run.beginWhen('the browser keeps the lamp in the cart');
     await run.observation.openedPage.pageOpenedByTheAct();
     await run.observation.openedPage.gestureOnTheOpenedPage();
@@ -188,7 +190,7 @@ describe('a key the page writes as it opens', () => {
   it('is the change of a use case played by its opening alone', async () => {
     const kept = shop();
     const run = scenario();
-    run.Fact('the lamp is remembered as seen').changedIn(kept.recentlyViewed);
+    run.Fact('the lamp is remembered as seen').changedIn(kept.recentlyViewed, (seen: KeptLines) => seen.should.contain('desk-lamp'));
     await run.beginWhen('the lamp is remembered as seen');
     kept.appWrites('recentlyViewed', ['desk-lamp']);
     await run.observation.openedPage.pageOpenedByTheAct();
@@ -199,7 +201,7 @@ describe('a key the page writes as it opens', () => {
   it('keeps the mark of the first page opened when the use case opens another', async () => {
     const kept = shop();
     const run = scenario();
-    run.Fact('the browser keeps the lamp in the cart').changedIn(kept.cart);
+    run.Fact('the browser keeps the lamp in the cart').changedIn(kept.cart, (lines: KeptLines) => lines.should.contain(LAMP));
     await run.beginWhen('the browser keeps the lamp in the cart');
     await run.observation.openedPage.pageOpenedByTheAct();
     await run.observation.openedPage.gestureOnTheOpenedPage();
@@ -228,7 +230,7 @@ describe('what else writes during the When', () => {
   it('still counts what the application wrote before the library did', async () => {
     const kept = shop();
     const run = scenario();
-    run.Fact('the browser keeps the lamp in the cart').changedIn(kept.cart);
+    run.Fact('the browser keeps the lamp in the cart').changedIn(kept.cart, (lines: KeptLines) => lines.should.contain(LAMP));
     await run.beginWhen('the browser keeps the lamp in the cart');
     kept.appWrites('cart', [LAMP]);
     await run.observation.excludeLibraryWrite(async () => {
@@ -242,7 +244,7 @@ describe('what else writes during the When', () => {
   it('keeps as a change what a gesture wrote before the use case opened its page', async () => {
     const kept = shop();
     const run = scenario();
-    run.Fact('the browser keeps the lamp in the cart').changedIn(kept.cart);
+    run.Fact('the browser keeps the lamp in the cart').changedIn(kept.cart, (lines: KeptLines) => lines.should.contain(LAMP));
     await run.beginWhen('the browser keeps the lamp in the cart');
     await run.observation.openedPage.gestureOnTheOpenedPage();
     kept.appWrites('cart', [LAMP]);
@@ -341,7 +343,7 @@ describe('a key the When wrote, for the findings of the scenario', () => {
   it('is checked by a .changedIn: no effect left unchecked', async () => {
     const kept = shop();
     const run = scenario();
-    run.Fact('the browser keeps the lamp in the cart').changedIn(kept.cart);
+    run.Fact('the browser keeps the lamp in the cart').changedIn(kept.cart, (lines: KeptLines) => lines.should.contain(LAMP));
     watching(run, kept.cart);
     await run.beginWhen('the browser keeps the lamp in the cart');
     kept.appWrites('cart', [LAMP]);

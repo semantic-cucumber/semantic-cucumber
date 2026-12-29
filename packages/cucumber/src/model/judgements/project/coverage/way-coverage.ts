@@ -9,6 +9,8 @@ export interface WayRun {
   /** The run's key: the scenario's own for the default way, its variant's for another. */
   readonly key: string;
   readonly status?: ScenarioStatus;
+  /** A refusal ended its When before the way was played through. */
+  readonly cutShort?: true;
 }
 
 /** A way of doing a step, and the runs that exercised it. */
@@ -88,18 +90,20 @@ export function wayCoverage(scenarios: readonly ScenarioWithSteps[], execution: 
     ways: ways.map((way, index) => ({
       way,
       isDefault: index === 0,
-      runs: using.flatMap((scenario) => runsOf(scenario, way, index === 0, execution)),
+      runs: using.flatMap((scenario) => runsOf(scenario, step, way, index === 0, execution)),
     })),
   }));
 }
 
-function runsOf(scenario: ScenarioWithSteps, way: string, isDefault: boolean, execution: Execution | null): WayRun[] {
+function runsOf(scenario: ScenarioWithSteps, step: string, way: string, isDefault: boolean, execution: Execution | null): WayRun[] {
   const key = scenario.key;
+  const cutShortOf = (run: { readonly cutWaySteps?: readonly string[] } | undefined): { readonly cutShort?: true } =>
+    run?.cutWaySteps?.includes(step) === true ? { cutShort: true } : {};
   if (isDefault) {
-    const status = execution?.byScenario[key]?.status;
-    return [{ scenario: scenario.scenario, scenarioKey: key, key, ...(status === undefined ? {} : { status }) }];
+    const played = execution?.byScenario[key];
+    return [{ scenario: scenario.scenario, scenarioKey: key, key, ...(played === undefined ? {} : { status: played.status }), ...cutShortOf(played) }];
   }
   return playedWaysOf(key, execution?.variants).flatMap(({ key: runKey, variant }) =>
-    variant?.way === way ? [{ scenario: scenario.scenario, scenarioKey: key, key: runKey, status: variant.status }] : [],
+    variant?.way === way ? [{ scenario: scenario.scenario, scenarioKey: key, key: runKey, status: variant.status, ...cutShortOf(variant) }] : [],
   );
 }

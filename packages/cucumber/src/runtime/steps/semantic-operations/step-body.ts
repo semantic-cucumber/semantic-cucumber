@@ -1,6 +1,6 @@
 import { Actor } from '../../actors/actor';
 import { authenticationOf } from '../../actors/authentication';
-import { type SemanticOperation } from '../../../vocabulary/steps/convention';
+import { writtenNameOf, type SemanticOperation } from '../../../vocabulary/steps/convention';
 import { currentObservation } from '../../observation/current-observation';
 import { incomingEventForReaction } from '../../systems/event-transport';
 import type { ScenarioUseCaseTag, UseCaseTagDependencies } from '../../use-cases/use-case-tag-gate';
@@ -13,7 +13,7 @@ import { describedUseCase, lastPlayedByAnyOf, performedBy } from '../../actors/p
 import { actorsPresentIn } from '../../actors/actor-parameter';
 import { isLibraryOutcome, refuseResultWithoutOf, refuseStatusCallback, ResultCheck } from '../result-check';
 import { type FactOperation } from './phrase-chains';
-import { stoppingAtRefusal } from '../../front/access-denied';
+import { expectedRefusals, stoppingAtRefusal } from '../../front/access-denied';
 import { checksChained, demandingAnActor, refuseComputedLabel, refuseComputedList, requireLabel } from './refusals';
 import { browserIsBody } from './browser-conditions';
 import { applyingRoles, establishing, grantingScope, placingResources, requireActorProperty, requireOneScope, takeScopeLabel, targetingResources } from './scopes-and-resources';
@@ -46,7 +46,8 @@ export interface BodyRequest {
 }
 
 const BODY_BUILDERS: Record<SemanticOperation, (request: BodyRequest) => Body> = {
-  ActorPerforms: actorPerformsBody,
+  ActorPerforms: actorActsBody,
+  ActorInteractsWithUI: actorActsBody,
   ActorHasInvalidCredentials: invalidCredentialsBody,
   ResourceInScope: resourceInScopeBody,
   ActorSignedIn: (request) => authenticationBody(request, 'ActorSignedIn'),
@@ -57,7 +58,7 @@ const BODY_BUILDERS: Record<SemanticOperation, (request: BodyRequest) => Body> =
   BrowserIs: browserIsBody,
   State: stateBody,
   Fact: factBody,
-  EventReceived: eventReceivedBody,
+  MessageReceived: eventReceivedBody,
   ActorIs: ({ passed, operation }) => ({ code: demandingAnActor(takingNamed(takeCallback(passed, operation))) }),
   HttpStatus: httpStatusBody,
   Result: resultBody,
@@ -67,12 +68,17 @@ export function stepBody(request: BodyRequest): Body {
   return BODY_BUILDERS[request.operation](request);
 }
 
-function actorPerformsBody({ passed, operation, step, ways }: BodyRequest): Body {
+function actorActsBody({ passed, operation, step, ways }: BodyRequest): Body {
   const code = takeCallback(passed, operation);
   // The default way's name, a literal in 2nd position, is for us: Cucumber would take it for step options.
   const defaultLabel = passed.length >= 2 && typeof passed[1] === 'string' ? (passed.splice(1, 1)[0] as string) : undefined;
-  const chosen = choosingWay(takingNamed(code) as Callback, step.phrase.source, ways, 1, defaultLabel);
-  return { code: targetingResources(step, stoppingAtRefusal(chosen.code as StepBody) as StepBody), ways: chosen.ways };
+  const chosen = choosingWay(takingNamed(code) as Callback, { pattern: step.phrase.source, operation: writtenNameOf(operation) }, ways, 1, defaultLabel);
+  const stopping = stoppingAtRefusal(chosen.code as StepBody, (input) => {
+    chosen.leftUnplayed();
+    expectedRefusals.noteCutStep(step.phrase.source);
+    input.attachmentRead?.();
+  }, () => expectedRefusals.notePlayedStep(step.phrase.source));
+  return { code: targetingResources(step, stopping as StepBody), ways: chosen.ways };
 }
 
 function invalidCredentialsBody({ passed, operation, step }: BodyRequest): Body {
@@ -142,6 +148,9 @@ function eventReceivedBody({ passed, operation, useCaseTag }: BodyRequest): Body
 
 function httpStatusBody({ passed, step }: BodyRequest): Body {
   if (typeof passed[passed.length - 1] === 'function') throw refuseStatusCallback(step);
+  step.checkAtCompile(() => {
+    if (statusSlotOf(step) === '') throw statusUnnamed(step);
+  });
   return { code: assertingHttpStatus(step) };
 }
 
@@ -197,7 +206,7 @@ function systemsByApplyIn(step: PhraseStep): Error {
 }
 
 /**
- * Wraps a `When.EventReceived` callback: the incoming event first, then the named object, and a refusal if it
+ * Wraps a `When.MessageReceived` callback: the incoming event first, then the named object, and a refusal if it
  * sent nothing.
  */
 function reacting(code: Callback, useCaseTag: ScenarioUseCaseTag | undefined): StepBody {
@@ -217,9 +226,11 @@ function reacting(code: Callback, useCaseTag: ScenarioUseCaseTag | undefined): S
 
 function incomingEventUnused(): Error {
   return new Error(
-    'The When.EventReceived callback must deliver the event it is given: ' +
-      '(incoming, { …placeholders }) => incoming.deliver(event, payload). Without it, no fact ' +
-      'is recorded and the report cannot name the event.',
+    // night-review:start message-rename
+    'The When.MessageReceived callback must deliver a message: ' +
+      '(incoming, { …placeholders }) => incoming.deliver(message, payload). Without it, no fact ' +
+      'is recorded and the report cannot name the message.',
+    // night-review:end
   );
 }
 
@@ -234,6 +245,13 @@ function assertingHttpStatus(step: PhraseStep): StepBody {
     }
     return undefined;
   };
+}
+
+function statusUnnamed(step: PhraseStep): Error {
+  return new Error(
+    `Step.HttpStatus('${step.phrase.source}') names no status to compare. Write the status as a placeholder of the ` +
+      "phrase, as in '{actor} receives {status:int}'.",
+  );
 }
 
 /** The placeholder named `status` or `outcome`, otherwise the one that is not the actor. */

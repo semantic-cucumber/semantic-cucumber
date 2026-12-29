@@ -2,8 +2,9 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { reactionEffects } from '../../../../../packages/cucumber/src/model/judgements/application/cross-service-links';
 import type { ReportModel } from '../../../../../packages/cucumber/src/model/judgements/project/model';
-import { homeTracks, uncoveredCases } from '../../../../../packages/cucumber/src/report/pages/run-report/back/home/guidance/home-tracks';
 import { reportMutations, type MutationHandle } from '../../../../../tools/report-mutations/report-suite';
+import { backWaysForwardShown, guidanceItemsShown } from '../../../../../tools/report-mutations/ways-forward';
+import { departuresFromTheReference } from '../../../../../tools/report-mutations/reference-screens';
 
 const notifications = reportMutations('apps/demo-shop/notifications', { stack: 'kafka' });
 const facts = notifications.sweep.without.Then.Fact().mutants;
@@ -22,6 +23,9 @@ const withoutItsDriver = notifications.edited('semantics/init.ts', [
     ';',
   ],
 ]);
+
+// The channel opened with a token the service did not sign: it refuses the connection of every scenario.
+const refusedByTheService = notifications.edited('semantics/init.ts', [["signToken({ kind: 'customer', sub: LIVE_CUSTOMER }, AUTH_SECRET)],", "signToken({ kind: 'customer', sub: LIVE_CUSTOMER }, 'another secret')],"]]);
 
 // The same live news followed as Server-Sent Events, the token as bearer, in place of the WebSocket.
 const overServerSentEvents = notifications.edited('semantics/init.ts', [
@@ -56,6 +60,12 @@ const untagged = notifications.edited('features/notification/notify-customer.fea
 
 beforeAll(() => notifications.play(), 20 * 60_000);
 afterAll(() => notifications.cleanUp());
+
+describe('the screens of the suite as written', () => {
+  it('are those of the reference, read as a replay', () => {
+    expect(departuresFromTheReference('demo-shop-notifications', notifications.asPlayed)).toEqual([]);
+  });
+});
 
 // Read on a run of the service instrumented; values from the neutral agent, its doubts left out.
 const welcomed = notifications.scenario('A new customer is welcomed').traced();
@@ -112,7 +122,7 @@ describe('the suite as written', () => {
 
     for (const printed of [runConsole, check]) {
       expect(printed).toContain('the 4 scenarios judged, out of 17');
-      expect(printed).toContain('Scenarios triggered by an event are not judged on their effects.');
+      expect(printed).toContain('Scenarios triggered by a message are not judged on their effects.');
     }
   });
 
@@ -189,6 +199,24 @@ describe('a view declares itself once', () => {
   });
 });
 
+describe('a push channel the service refuses', () => {
+  const played = () => refusedByTheService.report.execution!.byScenario;
+  const runOf = (name: string) => Object.entries(played()).find(([key]) => key.endsWith(`|${name}`))![1];
+
+  it('is told of every scenario by the run, those that check nothing on it passing', () => {
+    expect(Object.values(played()).every((run) => run.unobserved?.some((fact) => fact.reason === 'channelRefused' && fact.system === 'push:live') === true)).toBe(true);
+    expect(runOf('A new customer is welcomed').status).toBe('passed');
+    expect(runOf('A delivered parcel is told live to its customer').status).toBe('failed');
+  });
+
+  it('is said above the pages of the report, once for the 17 scenarios', () => {
+    const page = notifications.pageOf(`edited-${refusedByTheService.id}`);
+
+    expect(page.match(/"id":"unobserved-channelRefused"/g)).toHaveLength(1);
+    expect(page).toContain('"key":"effects.channelUnobserved","params":{"count":17,');
+  });
+});
+
 describe('a push view sends to the server', () => {
   // Grace's view sends the mute and waits for the answer: the parcel's news no longer reaches her, its mail still leaves.
   it('mutes a parcel on the live channel through a method of the view', () => {
@@ -258,6 +286,30 @@ describe('the reactions of notifications to OrderConfirmed', () => {
 describe('the ways forward of the home of notifications', () => {
   it('offer first the expected cases left untested, the reactions to an event put down among them', () => {
     expect(notifications.report.synthesis.questions).toContainEqual(expect.objectContaining({ kind: 'dependency', system: 'mail:outbox' }));
-    expect(homeTracks({ cases: uncoveredCases(notifications.report.synthesis.score), routes: notifications.report.http?.untested.length ?? 0 })[0]?.kind).toBe('cases');
+    expect(backWaysForwardShown(notifications.report)[0]?.kind).toBe('cases');
+  });
+
+  // The six cases: the mail provider down, owed by each mailing reaction and put down by none. Among them, the order
+  // confirmation covers its ignored announcement and the product back its nobody waiting: the four others cover their
+  // nominal case alone (use-cases.ts, the @use-case tags of the features).
+  it('ask to write the case each mailing reaction owes, then to test beyond the nominal case', () => {
+    expect(backWaysForwardShown(notifications.report)).toEqual([
+      { kind: 'cases', count: 6 },
+      { kind: 'shallow', count: 4 },
+    ]);
+    expect(guidanceItemsShown(notifications.report, 'cases').map((item) => item.label)).toEqual([
+      'Confirm the deletion of an account',
+      'Mail the customer that the order is confirmed',
+      'Mail the customer that the parcel left',
+      'Tell the customer the order awaits stock',
+      'Tell those waiting that a product is back in stock',
+      'Welcome a new customer',
+    ]);
+    expect(guidanceItemsShown(notifications.report, 'shallow').map((item) => item.label)).toEqual([
+      'Confirm the deletion of an account',
+      'Mail the customer that the parcel left',
+      'Tell the customer the order awaits stock',
+      'Welcome a new customer',
+    ]);
   });
 });

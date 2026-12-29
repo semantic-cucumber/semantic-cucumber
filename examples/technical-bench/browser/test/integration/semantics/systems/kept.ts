@@ -1,4 +1,4 @@
-import { key, store, Systems } from '@semantic-cucumber/system';
+import { storageKey, indexedStore, Systems } from '@semantic-cucumber/system';
 
 export interface Note {
   readonly id: string;
@@ -7,23 +7,23 @@ export interface Note {
 
 export const tabStorage = Systems.BrowserStorage.create({
   name: 'storage:tab',
-  area: 'session',
+  area: 'sessionStorage',
   keys: {
-    draft: key<string>('bench.draft', { format: 'text' }),
-    seen: key<string>('bench.seen', { format: 'text' }),
-    stamp: key<string>('bench.stamp', { format: 'text' }),
+    draft: storageKey<string>('bench.draft', { format: 'text' }),
+    seen: storageKey<string>('bench.seen', { format: 'text' }),
+    stamp: storageKey<string>('bench.stamp', { format: 'text' }),
   },
 });
 
 export const benchCookies = Systems.BrowserStorage.create({
   name: 'storage:cookies',
   area: 'cookies',
-  keys: { theme: key<string>('bench.theme', { format: 'text' }) },
+  keys: { theme: storageKey<string>('bench.theme', { format: 'text' }) },
 });
 
 export const benchDatabase = Systems.BrowserDatabase.create({
   name: 'storage:bench-db',
-  database: 'bench',
+  databaseName: 'bench',
   version: 1,
-  stores: { notes: store<Note>('notes', { keyPath: 'id' }) },
+  stores: { notes: indexedStore<Note>('notes', { keyPath: 'id' }) },
 });

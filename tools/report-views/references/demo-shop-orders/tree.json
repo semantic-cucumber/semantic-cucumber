@@ -271,7 +271,7 @@
        },
        {
         "current": false,
-        "key": "ordering/place-order.feature:25|A gift wrapped order is recorded as such",
+        "key": "ordering/place-order.feature:26|A gift wrapped order is recorded as such",
         "name": "A gift wrapped order is recorded as such",
         "status": {
          "label": {
@@ -282,7 +282,7 @@
        },
        {
         "current": false,
-        "key": "ordering/place-order.feature:35|The stock is short, the order awaits it",
+        "key": "ordering/place-order.feature:37|The stock is short, the order awaits it",
         "name": "The stock is short, the order awaits it",
         "status": {
          "label": {
@@ -293,7 +293,7 @@
        },
        {
         "current": false,
-        "key": "ordering/place-order.feature:46|Inventory is unavailable, the order stays placed",
+        "key": "ordering/place-order.feature:49|Inventory is unavailable, the order stays placed",
         "name": "Inventory is unavailable, the order stays placed",
         "status": {
          "label": {
@@ -304,7 +304,7 @@
        },
        {
         "current": false,
-        "key": "ordering/place-order.feature:57|A product the catalogue no longer sells cannot be ordered",
+        "key": "ordering/place-order.feature:60|A product the catalogue no longer sells cannot be ordered",
         "name": "A product the catalogue no longer sells cannot be ordered",
         "status": {
          "label": {
@@ -315,7 +315,7 @@
        },
        {
         "current": false,
-        "key": "ordering/place-order.feature:64|Nothing is recorded while the catalogue is unavailable",
+        "key": "ordering/place-order.feature:67|Nothing is recorded while the catalogue is unavailable",
         "name": "Nothing is recorded while the catalogue is unavailable",
         "status": {
          "label": {
@@ -326,7 +326,7 @@
        },
        {
         "current": false,
-        "key": "ordering/place-order.feature:71|An invalid order is refused",
+        "key": "ordering/place-order.feature:74|An invalid order is refused",
         "name": "An invalid order is refused",
         "status": {
          "label": {
@@ -337,7 +337,7 @@
        },
        {
         "current": false,
-        "key": "ordering/place-order.feature:77|A customer who is not signed in cannot order",
+        "key": "ordering/place-order.feature:80|A customer who is not signed in cannot order",
         "name": "A customer who is not signed in cannot order",
         "status": {
          "label": {
@@ -348,7 +348,7 @@
        },
        {
         "current": false,
-        "key": "ordering/place-order.feature:84|Support cannot place an order",
+        "key": "ordering/place-order.feature:87|Support cannot place an order",
         "name": "Support cannot place an order",
         "status": {
          "label": {
@@ -359,7 +359,7 @@
        },
        {
         "current": false,
-        "key": "ordering/place-order.feature:91|A visitor cannot place an order",
+        "key": "ordering/place-order.feature:94|A visitor cannot place an order",
         "name": "A visitor cannot place an order",
         "status": {
          "label": {
@@ -370,7 +370,7 @@
        },
        {
         "current": false,
-        "key": "ordering/place-order.feature:97|An order sent again under the same idempotency key is not placed twice",
+        "key": "ordering/place-order.feature:100|An order sent again under the same idempotency key is not placed twice",
         "name": "An order sent again under the same idempotency key is not placed twice",
         "status": {
          "label": {

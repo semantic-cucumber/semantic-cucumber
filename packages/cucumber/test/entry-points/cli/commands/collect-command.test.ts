@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { runCollect, type CollectDependencies } from '../../../../src/entry-points/cli/commands/collect-command';
 import { gitWithoutPrompt, type Git } from '../../../../src/workspace/sharing/git-runner';
 import { publishToHub } from '../../../../src/workspace/sharing/publication/hub-publication';
-import { bareRepository, cloned, scratch, storeWith } from '../../../workspace/sharing/hub-fixtures';
+import { bareRepository, cloned, refusingPushes, scratch, storeWith } from '../../../workspace/sharing/hub-fixtures';
 
 const translate = createTranslator(CATALOGS.en, 'en');
 let root: string;
@@ -51,9 +51,26 @@ describe('semantic-cucumber history collect --into, in the last job of the proje
     const { code, out } = collected(['--into', 'team/ti-results'], { cwd: job, git: routedTo(repository) });
 
     expect(code).toBe(0);
-    expect(out.at(-1)).toContain('Published: 1 project');
-    expect(out.at(-1)).not.toContain('job@');
+    expect(out.at(-2)).toContain('Published: 1 project');
+    expect(out.at(-2)).not.toContain('job@');
+    // Nobody chose the pages: the job publishes none, and says who can.
+    expect(out.at(-1)).toBe(translate('history.collect.pagesUndecided'));
     expect(fs.existsSync(path.join(cloned(repository, root), 'projects', 'inventory', 'project.json'))).toBe(true);
+  });
+
+  it('fails when it left out results of an address the project does not know, the others published', () => {
+    const { repository, job } = placed();
+    const known = storeWith(root, 'orders', ['o2'], 'shop');
+    known.describe({ id: 'orders', name: 'orders', application: 'shop', repository: 'git@example.com:shop/orders.git' });
+    const unknown = storeWith(root, 'orders', ['b1'], 'shop');
+    unknown.describe({ id: 'orders', name: 'orders', application: 'shop', repository: 'git@example.com:shop/billing.git' });
+    [known, unknown].forEach((from, index) => fs.cpSync(from.root, path.join(job, `suite-${index}`), { recursive: true }));
+
+    const { code, out, err } = collected(['--into', 'team/ti-results'], { cwd: job, git: routedTo(repository) });
+
+    expect(code).toBe(2);
+    expect(err).toEqual([expect.stringMatching(/shop\/billing\.git.*history publish --same-project/)]);
+    expect(out.join()).toContain('Published: 2 projects');
   });
 
   it('fails when the artifacts hold no result, for the team to see the reports are not kept', () => {
@@ -63,15 +80,26 @@ describe('semantic-cucumber history collect --into, in the last job of the proje
 
     const { code, err } = collected(['--into', 'team/ti-results'], { cwd: empty, git: routedTo(repository) });
 
-    expect(code).toBe(1);
+    expect(code).toBe(2);
     expect(err[0]).toBe('No result of shop to collect.');
   });
 
   it('says the results repository refused the clone, its address without the token', () => {
     const { code, err } = collected(['--into', 'team/ti-results'], { git: () => ({ ok: false, stdout: '', stderr: 'remote: HTTP Basic: Access denied' }) });
 
-    expect(code).toBe(1);
+    expect(code).toBe(3);
     expect(err[0]).toBe('The results repository refused the clone of https://gitlab.com/team/ti-results.git: remote: HTTP Basic: Access denied');
+  });
+
+  it("says the results repository refused the push for good, git's words below for the job's log", () => {
+    const { repository, job } = placed();
+    refusingPushes(repository, 'GitLab: You are not allowed to push code to protected branches on this project.');
+
+    const { code, err } = collected(['--into', 'team/ti-results', job], { git: routedTo(repository) });
+
+    expect(code).toBe(3);
+    expect(err[0]).toMatch(/^Nothing published\. The repository's branch is protected/);
+    expect(err).toContain('  remote: GitLab: You are not allowed to push code to protected branches on this project.');
   });
 
   it('refuses a repository that never received a publication', () => {
@@ -80,7 +108,7 @@ describe('semantic-cucumber history collect --into, in the last job of the proje
 
     const { code, err } = collected(['--into', 'team/ti-results'], { cwd: job, git: routedTo(empty) });
 
-    expect(code).toBe(1);
+    expect(code).toBe(2);
     expect(err[0]).toContain('no hub.json');
   });
 
@@ -107,7 +135,7 @@ describe('semantic-cucumber history collect --into, in a GitHub workflow', () =>
   it('names the secret to set when the workflow has none', () => {
     const { code, err } = collected(['--into', 'team/ti-results'], { env: github });
 
-    expect(code).toBe(1);
+    expect(code).toBe(2);
     expect(err[0]).toContain('SEMANTIC_CUCUMBER_HUB_TOKEN');
     expect(err[0]).not.toContain('CI_SERVER_URL');
   });

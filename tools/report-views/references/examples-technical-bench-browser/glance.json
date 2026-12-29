@@ -4,7 +4,7 @@
    "covered": 0,
    "key": "rights",
    "percent": 0,
-   "total": 15
+   "total": 35
   },
   {
    "covered": 5,
@@ -14,25 +14,25 @@
   },
   {
    "key": "quality",
-   "percent": 61.4
+   "percent": 55
   },
   {
-   "covered": 22,
+   "covered": 72,
    "key": "semantic",
-   "percent": 95.7,
-   "total": 23
+   "percent": 98.6,
+   "total": 73
   }
  ],
  "run": {
   "at": {},
-  "executions": 23,
+  "executions": 73,
   "failing": [],
   "failingByStatus": [],
   "failingTheRun": 0,
-  "passed": 23,
-  "total": 23,
+  "passed": 73,
+  "total": 73,
   "variants": 0
  },
- "scenarios": 23,
- "scenariosWithOneAct": 22
+ "scenarios": 73,
+ "scenariosWithOneAct": 72
 }

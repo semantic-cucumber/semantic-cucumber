@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import type { IndexedDbShape } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 
 /** The records of a store; none, and nothing created, when the database or the store does not exist. */
 export function readIndexedDbRecords(page: Page, database: string, store: string): Promise<readonly unknown[]> {
@@ -32,7 +32,7 @@ export function readIndexedDbRecords(page: Page, database: string, store: string
  * Puts the records in the store. A database the app has not created yet is created at its declared version with every
  * declared store, so that the app opening that version finds it as its own upgrade would have left it.
  */
-export async function seedIndexedDbRecords(page: Page, database: IndexedDbShape, store: string, records: readonly unknown[]): Promise<void> {
+export async function seedIndexedDbRecords(page: Page, database: Adapters.IndexedDbShape, store: string, records: readonly unknown[]): Promise<void> {
   const problem = await page.evaluate(
     async ({ database, store, records }) => {
       const opened = await new Promise<IDBDatabase | string>((resolve) => {

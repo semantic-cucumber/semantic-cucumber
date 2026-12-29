@@ -1,7 +1,10 @@
-import { Operation, Query, routeOf, type ApiRoute, type RecordedRequest, type RegisteredView } from '@semantic-cucumber/system';
-import { backendOf, isOperationSystem, mountAddressOf } from '@semantic-cucumber/system/internal';
+import type { ChannelRefusal } from './scenario-channels';
+import { type Command, type ApiRoute, type RecordedRequest } from '@semantic-cucumber/system';
+import { routeOf, type RegisteredView, backendOf, isOperationSystem, mountAddressOf, Query, bodyMatcherOf } from '@semantic-cucumber/system/internal';
 import type { AnyObservable } from '../observation/observation';
+import { dataValuesOf, isHeldBy } from './holding-view';
 import type { DeclaredRoute } from '../../vocabulary/route-overlaps';
+import { END_VIEW_SCENARIO, VIEW_REFUSAL, WATCH_VIEW } from '@semantic-cucumber/system/internal';
 
 /**
  * The name comes from the map key, so a view without one still declares. `reset` is written by the project, never
@@ -28,17 +31,18 @@ interface ApiOperation {
 function apiOperationsOf(system: DeclaredSystem): ApiOperation[] {
   return dataValuesOf(system).flatMap((value) => {
     const route = routeOf(value);
+    if (route === undefined) return [];
     const { name, systemKey } = value as { name?: string; systemKey?: string };
-    if (route === undefined || name === undefined || systemKey === undefined) return [];
-    const operation = value as Query | Operation;
+    if (name === undefined || systemKey === undefined) return [];
+    const carries = bodyMatcherOf(value as Query | Command);
     return [
       {
         systemKey,
         part: name.startsWith(`${systemKey}:`) ? name.slice(systemKey.length + 1) : name,
         route,
         reads: value instanceof Query,
-        distinguishedByBody: operation.distinguishedByBody,
-        ...(operation.distinguishedByBody ? { carries: (request: RecordedRequest) => operation.carriesItsBody(request) } : {}),
+        distinguishedByBody: carries !== undefined,
+        ...(carries === undefined ? {} : { carries }),
       },
     ];
   });
@@ -46,7 +50,7 @@ function apiOperationsOf(system: DeclaredSystem): ApiOperation[] {
 
 interface Watchable {
   readonly family: string;
-  watch(): Promise<void>;
+  [WATCH_VIEW](): Promise<void>;
 }
 
 /**
@@ -87,7 +91,7 @@ export class SystemRegistry {
    * view may build something in one.
    */
   holds(observable: unknown): boolean {
-    return [...this.declared.values()].some((system) => reaches(system, observable, HOLDING_DEPTH));
+    return [...this.declared.values()].some((system) => isHeldBy(system, observable));
   }
 
   /**
@@ -148,19 +152,24 @@ export class SystemRegistry {
     return [...found];
   }
 
+  /** Watched by default: a fingerprint costs a fraction of a millisecond, and a promise kept only by those who know an option is no promise. */
+  watchedStates(): AnyObservable[] {
+    return this.statesOf([...this.declared.values()].filter((system) => !this.unwatched.has(system)));
+  }
+
+  /** The watched ones come first: a table two views declare is owned by the first found. */
+  declaredStates(): AnyObservable[] {
+    return [...new Set([...this.watchedStates(), ...this.statesOf([...this.unwatched])])];
+  }
+
   /**
-   * The states the declared systems carry: their tables, key slices and collections.
-   *
-   * Watched by default for unasserted writes: a fingerprint costs a fraction of a
-   * millisecond on a test base, and a promise kept only by those who know an option is no promise.
-   * A view keeps its states one level down (`view.tables.orders`), hence the second level. Getters
-   * are never called: a state resolves its driver on first use, never at declaration.
+   * A view keeps its states one level down (`view.tables.orders`), hence the second level. Getters are never called:
+   * a state resolves its driver on first use, never at declaration.
    */
-  states(): AnyObservable[] {
+  private statesOf(systems: readonly DeclaredSystem[]): AnyObservable[] {
     const found = new Set<AnyObservable>();
 
-    for (const system of this.declared.values()) {
-      if (this.unwatched.has(system)) continue;
+    for (const system of systems) {
       for (const value of dataValuesOf(system)) {
         if (isState(value)) found.add(value);
         else for (const part of dataValuesOf(value)) if (isState(part)) found.add(part);
@@ -171,7 +180,7 @@ export class SystemRegistry {
   }
 
   /** What the browser keeps, one value under each name: no rows to diff, only a fingerprint for the writes no phrase checked. */
-  presentStates(): AnyObservable[] {
+  watchedPresentStates(): AnyObservable[] {
     const found = new Set<AnyObservable>();
 
     for (const system of this.declared.values()) {
@@ -257,26 +266,24 @@ export class SystemRegistry {
    */
   async watchAll(ofFamily: (family: string) => boolean = () => true): Promise<void> {
     for (const system of this.declared.values()) {
-      if (isWatchable(system) && ofFamily(system.family)) await system.watch();
+      if (isWatchable(system) && ofFamily(system.family)) await system[WATCH_VIEW]();
     }
   }
 
   /** Once the scenario's measures are read: a connection that lasts a scenario closes, and the next opens its own. */
   async endScenarioAll(ofFamily: (family: string) => boolean): Promise<void> {
     for (const system of this.declared.values()) {
-      if (isWatchable(system) && ofFamily(system.family) && hasScenarioEnd(system)) await system.endScenario();
+      if (isWatchable(system) && ofFamily(system.family) && hasScenarioEnd(system)) await system[END_VIEW_SCENARIO]();
     }
   }
 
-  /** Why the scenario's connection of a family was refused: the scenario goes on, and the end of the run says it. */
-  refusalOf(ofFamily: (family: string) => boolean): string | undefined {
-    for (const system of this.declared.values()) {
-      if (isWatchable(system) && ofFamily(system.family) && hasRefusal(system)) {
-        const refusal = system.refusal();
-        if (refusal !== undefined) return refusal;
-      }
-    }
-    return undefined;
+  /** Why the scenario's connections of a family were refused: the scenario goes on, and the end of the run says it. */
+  refusalsOf(ofFamily: (family: string) => boolean): ChannelRefusal[] {
+    return [...this.declared.values()].flatMap((system) => {
+      if (!isWatchable(system) || !ofFamily(system.family) || !hasRefusal(system)) return [];
+      const cause = system[VIEW_REFUSAL]();
+      return cause === undefined ? [] : [{ system: system.name, cause }];
+    });
   }
 
   /** @internal */
@@ -296,19 +303,19 @@ function resetFailed(name: string, cause: unknown): Error {
   return new Error(`The view "${name}" could not be reset before the scenario, even after the other views were: ${reason}`, { cause });
 }
 
-function hasScenarioEnd(value: object): value is { endScenario(): Promise<void> } {
-  return typeof (value as { endScenario?: unknown }).endScenario === 'function';
+function hasScenarioEnd(value: object): value is { [END_VIEW_SCENARIO](): Promise<void> } {
+  return typeof (value as { [END_VIEW_SCENARIO]?: unknown })[END_VIEW_SCENARIO] === 'function';
 }
 
-function hasRefusal(value: object): value is { refusal(): string | undefined } {
-  return typeof (value as { refusal?: unknown }).refusal === 'function';
+function hasRefusal(value: object): value is { readonly name: string; [VIEW_REFUSAL](): string | undefined } {
+  return typeof (value as { [VIEW_REFUSAL]?: unknown })[VIEW_REFUSAL] === 'function';
 }
 
 function isWatchable(value: unknown): value is Watchable {
   if (typeof value !== 'object' || value === null) return false;
 
   const candidate = value as Partial<Watchable>;
-  return typeof candidate.family === 'string' && typeof candidate.watch === 'function';
+  return typeof candidate.family === 'string' && typeof candidate[WATCH_VIEW] === 'function';
 }
 
 // One level is enough (a table holds its facets, a view its tables); deeper would walk the project's data.
@@ -323,14 +330,6 @@ function observablesIn(value: unknown): string[] {
   });
 
   return [...own, ...parts];
-}
-
-/** The values an object holds in its own data properties — accessors left uncalled. */
-function dataValuesOf(value: unknown): unknown[] {
-  if (typeof value !== 'object' || value === null) return [];
-  return Object.values(Object.getOwnPropertyDescriptors(value))
-    .filter((descriptor) => descriptor.get === undefined)
-    .map((descriptor) => descriptor.value as unknown);
 }
 
 /** A declared state (a table, a key slice, a collection) — its whole, which carries its facets as leaves. */
@@ -363,18 +362,4 @@ function isJournal(value: unknown): value is AnyObservable {
     typeof candidate.mark === 'function' &&
     typeof candidate.since === 'function'
   );
-}
-
-// A view's table facet (`view.tables.orders.created`) is the deepest a phrase names.
-const HOLDING_DEPTH = 4;
-
-function reaches(value: unknown, wanted: unknown, depth: number): boolean {
-  if (value === wanted) return true;
-  if (depth === 0 || typeof value !== 'object' || value === null) return false;
-  const held = Array.isArray(value)
-    ? value
-    : Object.values(Object.getOwnPropertyDescriptors(value))
-        .filter((descriptor) => descriptor.get === undefined)
-        .map((descriptor) => descriptor.value as unknown);
-  return held.some((child) => reaches(child, wanted, depth - 1));
 }

@@ -3,17 +3,20 @@ import { ScenarioObservation } from '../../../src/runtime/observation/observatio
 import { WatchCost } from '../../../src/runtime/observation/watch-cost';
 import { changeOf } from '../../../src/runtime/observation/effect-change';
 import { departuresOf } from '../../../src/runtime/fact-checks/screen-occurrences';
-import { Operation, Systems, SqlDriver, mysqlDialect, table, type ExternalApiDriver, type RecordedRequest, type SqlClient, together, derived, type Observable, type StoredTable, useDrivers } from '@semantic-cucumber/system';
+import { Operation, Systems, table, together, derived, type ExternalApiDriver, type RecordedRequest, type Observable, type StoredTable } from '@semantic-cucumber/system';
+import { Adapters } from '@semantic-cucumber/system/adapters';
+import { Drivers, useDrivers } from '@semantic-cucumber/system/internal';
 import { channelNotObserved, forgetDrivers, nextReadTurn, forgetStubbedQueries, noteStubbedCommand, noteStubbedQuery, noteOutageStub, recordedRequest } from '@semantic-cucumber/system/internal';
+import { BUILT, builtByLibrary } from '../../built-by-library';
 
 function journal(name: string) {
   const entries: string[] = [];
-  const system: Observable<number, string[]> = {
+  const system: Observable<number, string[]> = builtByLibrary({
     name,
     form: 'journal',
     mark: async () => entries.length,
     since: async (mark: number) => entries.slice(mark),
-  };
+  });
   return { system, add: (value: string) => entries.push(value) };
 }
 
@@ -27,7 +30,7 @@ describe('ScenarioObservation', () => {
   // A key the browser does not keep yet is marked as such: its mark is undefined, and still a mark.
   it('measures a state whose mark is undefined, as a key the browser did not keep before the act', async () => {
     let kept: string | undefined;
-    const key = { name: 'storage:shop.cart', form: 'state' as const, mark: async () => kept, since: async () => kept };
+    const key = builtByLibrary({ name: 'storage:shop.cart', form: 'state' as const, mark: async () => kept, since: async () => kept });
     const observation = new ScenarioObservation();
     observation.watch([key]);
 
@@ -163,7 +166,7 @@ describe('ScenarioObservation', () => {
     // A channel nobody listened to moved nothing anyone can tell: the run goes on, and only a phrase reading it fails.
     function refusedChannel() {
       const refused = channelNotObserved(new Error('The push channel http://live refused the connection (401 Unauthorized).'));
-      return { name: 'ws:orderShipped', form: 'journal' as const, mark: async () => ({ at: 0 }), since: async () => { throw refused; } };
+      return builtByLibrary({ name: 'ws:orderShipped', form: 'journal' as const, mark: async () => ({ at: 0 }), since: async () => { throw refused; } });
     }
 
     it('leaves out a channel the scenario could not observe', async () => {
@@ -535,14 +538,14 @@ describe('untested state writes', () => {
   function sentinel(name: string, storedTable?: StoredTable) {
     let fp = 'v0';
     const rows = [{ id: 1 }];
-    const system: Observable<unknown, unknown> & { fingerprint(): Promise<string> } = {
+    const system: Observable<unknown, unknown> & { fingerprint(): Promise<string> } = builtByLibrary({
       name,
       form: 'state',
       ...(storedTable === undefined ? {} : { storedTable }),
       mark: async () => rows,
       since: async () => ({ created: [], updated: [], removed: [] }),
       fingerprint: async () => fp,
-    };
+    });
     return { system, rows, wrote: () => (fp = 'v1') };
   }
 
@@ -611,13 +614,13 @@ describe('untested state writes', () => {
     let fp = '3:aaa';
     let read = false;
     const rows = [{ id: 9 }];
-    const system: Observable<unknown, unknown> & { fingerprint(): Promise<string> } = {
+    const system: Observable<unknown, unknown> & { fingerprint(): Promise<string> } = builtByLibrary({
       name,
       form: 'state',
       mark: async () => ((read = true), rows),
       since: async () => ({ created: [], updated: [], removed: [] }),
       fingerprint: async () => fp,
-    };
+    });
     return { system, setFingerprint: (v: string) => (fp = v), wasRead: () => read };
   }
 
@@ -702,13 +705,13 @@ describe('untested state writes', () => {
   describe('a table whose engine has no fingerprint', () => {
     function unfingerprinted(name: string, storedTable?: StoredTable) {
       const rows: { id: number }[] = [{ id: 1 }];
-      const system: Observable<unknown, unknown> = {
+      const system: Observable<unknown, unknown> = builtByLibrary({
         name,
         form: 'state',
         ...(storedTable === undefined ? {} : { storedTable }),
         mark: async () => rows.map((row) => ({ ...row })),
         since: async () => ({ created: [], updated: [], removed: [] }),
-      };
+      });
       return { system, insert: (id: number) => rows.push({ id }) };
     }
 
@@ -826,7 +829,7 @@ describe('the state seeded by the Givens', () => {
   function seedState(name: string, diff: unknown) {
     const rows = [{ id: 1 }];
     let sinceArg: unknown;
-    const system: Observable<unknown, unknown> & { fingerprint(): Promise<string> } = {
+    const system: Observable<unknown, unknown> & { fingerprint(): Promise<string> } = { ...BUILT,
       name,
       form: 'state',
       mark: async () => rows,
@@ -865,12 +868,12 @@ describe('the state seeded by the Givens', () => {
   // bug: the Mongo cache of a back service showed no input payload.
   it('seeds a state without fingerprint (a Mongo collection) as an input', async () => {
     const rows = [{ id: 1 }];
-    const unfingerprintedState: Observable<unknown, unknown> = {
+    const unfingerprintedState: Observable<unknown, unknown> = builtByLibrary({
       name: 'db:products',
       form: 'state',
       mark: async () => rows,
       since: async () => ({ created: [{ sku: 'sku-1' }], updated: [], removed: [] }),
-    };
+    });
     const observation = new ScenarioObservation();
     observation.watchForHoles([unfingerprintedState]);
 
@@ -1060,12 +1063,12 @@ describe('the queries consumed during the When', () => {
     // The project's `After` purged the WireMock journal before our re-read.
     it('does not name uncalled a stub it could not read again, its call being unknown', async () => {
       let serverReset = false;
-      const stub: Observable<number, string[]> = {
+      const stub: Observable<number, string[]> = builtByLibrary({
         name: 'query:addressBook.readOrder',
         form: 'journal',
         mark: async () => 0,
         since: async () => (serverReset ? Promise.reject(new Error('journal reset')) : []),
-      };
+      });
       noteStubbedQuery(stub);
       const observation = new ScenarioObservation();
       await observation.baselineConsumed();
@@ -1104,7 +1107,7 @@ describe('the queries consumed during the When', () => {
 
   it('does not name a stub whose journal the Given emptied after setting it up', async () => {
     const entries = ['called by a previous scenario'];
-    const me: Observable<number, string[]> = {
+    const me: Observable<number, string[]> = builtByLibrary({
       name: 'query:sessions.me',
       form: 'journal',
       mark: async () => entries.length,
@@ -1112,7 +1115,7 @@ describe('the queries consumed during the When', () => {
         if (entries.length < mark) throw new Error('the journal was emptied');
         return entries.slice(mark);
       },
-    };
+    });
     await noteStubbedQuery(me);
     entries.length = 0;
     const observation = new ScenarioObservation();
@@ -1177,7 +1180,7 @@ describe('a system whose operations are its parts', () => {
     });
     useDrivers({ http: { everything: async () => [...sent] } as unknown as ExternalApiDriver });
     const sending = (template: string) =>
-      Operation.command({ description: template, match: { method: 'POST', path: '/mail', body: { contains: [{ template }] } } });
+      Operation.command({ description: template, match: { method: 'POST', path: '/mail', body: { matches: [{ template }] } } });
 
     class Outbox extends Systems.Mailbox.with({
       name: 'mail:outbox',
@@ -1484,7 +1487,7 @@ describe('a whole system down', () => {
   // The project's `After` purged the WireMock journal before the re-read.
   it('says unknown whether the act met a system down it could not read again', async () => {
     let journalReset = false;
-    const reserveStock: Observable<number, string[]> = {
+    const reserveStock: Observable<number, string[]> = builtByLibrary({
       name: 'inventory:reservations:reserveStock',
       form: 'journal',
       mark: async () => 0,
@@ -1492,7 +1495,7 @@ describe('a whole system down', () => {
         if (journalReset) throw new Error('journal reset');
         return [];
       },
-    };
+    });
     noteOutageStub({ operation: reserveStock, system: 'inventory:reservations', kind: 'command', whole: true });
     const observation = new ScenarioObservation();
     await observation.baselineConsumed();
@@ -1696,7 +1699,7 @@ describe('the entries a phrase read of what it measured', () => {
 
   it('denounces a state whose change is no list when the phrase read nothing of it', async () => {
     let stock = 3;
-    const inventory: Observable<number, { readonly from: number; readonly to: number }> = {
+    const inventory: Observable<number, { readonly from: number; readonly to: number }> = { ...BUILT,
       name: 'cache:stock',
       form: 'state',
       mark: async () => stock,
@@ -1716,7 +1719,7 @@ describe('the entries a phrase read of what it measured', () => {
   // history.feature: hiding an order takes its line off the list, and a phrase that reads that line alone leaves the others.
   it('keeps the occurrences gone from the screen as removals, for the black box and among what stays unread', async () => {
     let shown: readonly unknown[] = [{ id: 'o-1003' }, { id: 'o-1002' }, { id: 'o-1001' }];
-    const orders = { name: 'OrdersPage.orders', form: 'state', readsPresent: true, mark: async () => shown, since: async () => shown };
+    const orders = builtByLibrary({ name: 'OrdersPage.orders', form: 'state', readsPresent: true, mark: async () => shown, since: async () => shown });
     const gone = departuresOf(orders as never) as unknown as Observable<unknown, unknown>;
     const observation = new ScenarioObservation();
     observation.watch([gone]);
@@ -1794,9 +1797,9 @@ describe('the entries a phrase read of what it measured', () => {
 
     function shipments() {
       const rows: Shipment[] = [];
-      const client: SqlClient = { query: async () => rows.map((row) => ({ ...row })), close: async () => undefined };
-      useDrivers({ sql: { default: new SqlDriver(client, mysqlDialect) } });
-      const database = new (Systems.SqlDatabase.with({ name: 'db:shipping', tables: { shipments: table<Shipment>('shipments', { key: 'id' }) } }))();
+      const client: Adapters.SqlClient = { query: async () => rows.map((row) => ({ ...row })), close: async () => undefined };
+      useDrivers({ sql: { default: Drivers.sqlOver(client, Adapters.dialects.mysql) } });
+      const database = Systems.SqlDatabase.create({ name: 'db:shipping', tables: { shipments: table<Shipment>('shipments', { key: 'id' }) } });
       return { rows, state: database.tables.shipments, created: database.tables.shipments.created };
     }
 

@@ -1,3 +1,4 @@
+import { postJson } from '../../../shell/served/server-request';
 import { useLayoutEffect, useState } from 'preact/hooks';
 import { usePageContext } from '../../../shell/start/page-context';
 import { shownAt } from '../../../ui/text/shown';
@@ -17,11 +18,7 @@ export function GroupingHint({ hint }: { readonly hint: RailHint }) {
   }, []);
   const group = () => commands[ARRANGE_COMMAND]?.(hint.opening.application, hint.opening.ticked, translate(hint.opening.reason));
   const refuse = () => {
-    fetch(`${ARRANGE_ADDRESS}/refused`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ members: hint.opening.members }),
-    })
+    postJson(`${ARRANGE_ADDRESS}/refused`, { members: hint.opening.members })
       .then((answer) => {
         if (answer.ok) setOffered(false);
       })

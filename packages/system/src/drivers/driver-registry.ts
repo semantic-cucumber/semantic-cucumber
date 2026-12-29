@@ -1,11 +1,11 @@
 import type { SqlDriver } from '../sql/sql.driver';
 import type { DocumentDriver } from '../document/document.driver';
-import type { MessageBusDriver, SettleClock } from '../bus/message-bus.driver';
+import type { MessageBusDriver, SettleClock, Settling } from '../bus/message-bus.driver';
 import type { PushDriver } from '../push/push.driver';
 import type { BrowserDriver } from '../browser/browser.driver';
 import type { ReplayCapture } from '../browser/replay';
 import type { ExternalApiDriver } from '../http/external-api.driver';
-import type { RedisDriver } from '../cache/redis.driver';
+import type { CacheDriver } from '../cache/cache.driver';
 
 /** The instance a view reads when it names none: the one declared without a name. */
 export const DEFAULT_INSTANCE = 'default';
@@ -21,7 +21,7 @@ export type Instances<D> = Readonly<Record<string, D>>;
 export interface InjectedDrivers {
   readonly sql?: Instances<SqlDriver>;
   readonly document?: Instances<DocumentDriver>;
-  readonly cache?: Instances<RedisDriver>;
+  readonly cache?: Instances<CacheDriver>;
   readonly bus?: Instances<MessageBusDriver>;
   readonly push?: PushDriver;
   readonly browser?: BrowserDriver;
@@ -56,13 +56,16 @@ export async function resetDrivers(): Promise<void> {
   for (const driver of Object.values(injected.bus ?? {})) driver.forgetPublished();
 }
 
-/**
- * Waits for every bus to have delivered what is on its way, `boundMs` at most each. True
- * when none was still late at its bound.
- */
-export async function settleBuses(boundMs: number, clock?: SettleClock): Promise<boolean> {
-  const settlings = await Promise.all(Object.values(injected.bus ?? {}).map((driver) => driver.settle(boundMs, clock)));
-  return settlings.every((settling) => settling === 'settled');
+export interface UnsettledBuses {
+  readonly late: readonly string[];
+  readonly unverified: readonly string[];
+}
+
+/** Waits for every bus to have delivered what is on its way, `boundMs` at most each; names those late at their bound, and those that could not tell. */
+export async function settleBuses(boundMs: number, clock?: SettleClock): Promise<UnsettledBuses> {
+  const settlings = await Promise.all(Object.entries(injected.bus ?? {}).map(async ([name, driver]) => ({ name, settling: await driver.settle(boundMs, clock) })));
+  const namesOf = (sought: Settling) => settlings.filter(({ settling }) => settling === sought).map(({ name }) => name);
+  return { late: namesOf('late'), unverified: namesOf('unverified') };
 }
 
 /** Every SQL database the infra declares, by instance name: none is an error here, a suite may have no base. */
@@ -81,7 +84,7 @@ export function documentDriver(instance: string = DEFAULT_INSTANCE, view?: strin
 }
 
 /** The cache a view reads keys from — `Systems.Cache`. */
-export function cacheDriver(instance: string = DEFAULT_INSTANCE, view?: string): RedisDriver {
+export function cacheDriver(instance: string = DEFAULT_INSTANCE, view?: string): CacheDriver {
   const driver = injected.cache?.[instance];
   if (driver !== undefined) return driver;
   throw new Error(
@@ -174,9 +177,9 @@ export function pushDriver(): PushDriver {
   return required(injected.push, 'push', 'a push channel (observe what the service or the page pushes)', "back().withPush(transport, { url }) or front().withPush('websocket', { url, messageFactories })");
 }
 
-/** What `Systems.Browser` (the pages) needs. */
+/** What the pages need. */
 export function browserDriver(): BrowserDriver {
-  return required(injected.browser, 'browser', 'a Browser system (observe the DOM)', 'front({ client }) or front({ baseUrl })');
+  return required(injected.browser, 'browser', 'a browser (the pages observe the DOM)', 'front({ client }) or front({ baseUrl })');
 }
 
 /** Its absence is no error: a back-end corpus authenticates per request, without a browser. */
@@ -197,13 +200,13 @@ export function optionalHttpDriver(): ExternalApiDriver | undefined {
   return injected.http;
 }
 
-/** WireMock or a browser driver: what an `ExternalAPI` needs. */
+/** WireMock or a browser driver: what an `ExternalApi` needs. */
 export function httpDriver(): ExternalApiDriver {
   return required(
     injected.http,
     'http',
-    'an ExternalAPI operation (simulate a dependency)',
-    'back().withApi({ baseUrl }) or front().withApi(\'interception\' | { baseUrl })',
+    'an ExternalApi operation (simulate a dependency)',
+    'back().withExternalApis({ mockUrl }) or front().withExternalApis(\'interception\' | { mockUrl })',
   );
 }
 

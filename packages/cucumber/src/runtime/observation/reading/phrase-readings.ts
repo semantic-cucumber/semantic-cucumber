@@ -1,4 +1,4 @@
-import { descendantsOf, entryIdentityOf, sourceOf } from '@semantic-cucumber/system/internal';
+import { descendantsOf, entryIdentityOf, keepingMovedParts, sourceOf } from '@semantic-cucumber/system/internal';
 import type { EntriesRead } from '../../fact-checks/entries-read';
 import type { AnyObservable } from '../observation';
 
@@ -44,7 +44,7 @@ export class PhraseReadings {
     const known = this.entries.get(system);
     if (known === undefined || known === WHOLE) return delivered;
     if (!Array.isArray(delivered)) return known.size === 0 ? [] : delivered;
-    return entriesKept(delivered, (entry, index) => known.has(identityOf(system, entry, index)));
+    return keepingMovedParts(delivered, entriesKept(delivered, (entry, index) => known.has(identityOf(system, entry, index))));
   }
 
   unreadOf(system: AnyObservable, delta: unknown): unknown {
@@ -53,7 +53,7 @@ export class PhraseReadings {
     if (known === undefined || known === WHOLE) return undefined;
     if (!Array.isArray(delta)) return known.size === 0 ? delta : undefined;
     const unread = entriesKept(delta, (entry, index) => !known.has(identityOf(system, entry, index)));
-    return unread.length === 0 ? undefined : unread;
+    return unread.length === 0 ? undefined : keepingMovedParts(delta, unread);
   }
 
   wasConsulted(name: string): boolean {

@@ -44,7 +44,9 @@ function ordersLikeProject(): string {
 }
 
 /** A suite shaped like a front's: a cucumber.mjs, its own world driving Playwright, a WireMock. */
-function storefrontLikeProject(dependencies: Readonly<Record<string, string>> = { '@semantic-cucumber/playwright': '*' }): string {
+const FRONT_PACKAGES = { '@semantic-cucumber/system': '*', '@semantic-cucumber/playwright': '*' };
+
+function storefrontLikeProject(dependencies: Readonly<Record<string, string>> = FRONT_PACKAGES): string {
   return projectWith({
     'package.json': `${JSON.stringify(
       {
@@ -73,7 +75,7 @@ describe('semantic-cucumber init --existing, outside a terminal', () => {
     const root = ordersLikeProject();
     const { console, out } = capture();
 
-    expect(await runInit([], console, { translate, cwd: root })).toBe(0);
+    expect(await runInit(['--name', 'Orders'], console, { translate, cwd: root })).toBe(0);
 
     expect(out[0]).toBe('A Cucumber suite is already here: init hooks into it — its steps, commands and variables are kept.');
     expect(fs.existsSync(path.join(root, 'test/integration/semantics/init.ts'))).toBe(true);
@@ -83,7 +85,7 @@ describe('semantic-cucumber init --existing, outside a terminal', () => {
     const root = projectWith({ 'package.json': '{"name":"empty"}\n' });
     const { console, err } = capture();
 
-    expect(await runInit([], console, { translate, cwd: root })).toBe(1);
+    expect(await runInit(['--name', 'Orders'], console, { translate, cwd: root })).toBe(2);
 
     expect(err.join('\n')).toContain('init --existing hooks into it from a script');
   });
@@ -98,7 +100,7 @@ describe('semantic-cucumber init --existing, outside a terminal', () => {
     });
     const { console, out } = capture();
 
-    expect(await runInit(['--existing'], console, { translate, cwd: root })).toBe(0);
+    expect(await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: root })).toBe(0);
 
     expect(out.join('\n')).toContain('KAFKA_TOPIC_PREFIX');
     const init = read(root, 'test/integration/semantics/init.ts');
@@ -108,11 +110,22 @@ describe('semantic-cucumber init --existing, outside a terminal', () => {
     expect(init).toContain('// No effect until a view declares a topic.');
   });
 
+  // The file holds the project's own stacks, environment, secrets and reports.
+  it('keeps what the semantic-cucumber.json of the project holds, byte for byte, but for the project it adds', async () => {
+    const root = ordersLikeProject();
+    const own = '{\n    "reports": "out",\n    "stacks": { "pg": {} }\n}\n';
+    fs.writeFileSync(path.join(root, 'semantic-cucumber.json'), own);
+
+    expect(await runInit(['--existing', '--name', 'Orders'], capture().console, { translate, cwd: root })).toBe(0);
+
+    expect(read(root, 'semantic-cucumber.json').replace(/,\n {4}"project": .*\n/, '\n')).toBe(own);
+  });
+
   it('says "Would write:" under --dry-run, nothing being written', async () => {
     const root = ordersLikeProject();
     const { console, out } = capture();
 
-    expect(await runInit(['--existing', '--dry-run'], console, { translate, cwd: root })).toBe(0);
+    expect(await runInit(['--existing', '--name', 'Orders', '--dry-run'], console, { translate, cwd: root })).toBe(0);
 
     expect(out.join('\n')).toContain('Would write:');
     expect(out.join('\n')).not.toContain('Written:');
@@ -123,7 +136,7 @@ describe('semantic-cucumber init --existing, outside a terminal', () => {
     const root = ordersLikeProject();
     const { console, out } = capture();
 
-    await runInit(['--existing', '--dry-run'], console, { translate, cwd: root });
+    await runInit(['--existing', '--name', 'Orders', '--dry-run'], console, { translate, cwd: root });
 
     const printed = out.join('\n');
     expect(printed).toContain("    import { initSemantics");
@@ -138,10 +151,10 @@ describe('semantic-cucumber init --existing, outside a terminal', () => {
     });
     const { console, out } = capture();
 
-    expect(await runInit(['--existing', '--tests', 'features', '--base-url', 'http://localhost:5060'], console, { translate, cwd: root })).toBe(0);
+    expect(await runInit(['--existing', '--name', 'Orders', '--tests', 'features', '--base-url', 'http://localhost:5060'], console, { translate, cwd: root })).toBe(0);
 
     expect(out.join('\n')).toContain("--tests features is the scenarios' folder: the suite is ., the folder that holds features/.");
-    expect(JSON.parse(read(root, 'semantic-cucumber.json'))).toEqual({ root: '.' });
+    expect(JSON.parse(read(root, 'semantic-cucumber.json'))).toEqual({ project: expect.anything(), root: '.' });
     expect(fs.existsSync(path.join(root, 'semantics', 'init.ts'))).toBe(true);
   });
 
@@ -149,7 +162,7 @@ describe('semantic-cucumber init --existing, outside a terminal', () => {
     const root = ordersLikeProject();
     const { console, out } = capture();
 
-    expect(await runInit(['--existing'], console, { translate, cwd: root })).toBe(0);
+    expect(await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: root })).toBe(0);
 
     const init = read(root, 'test/integration/semantics/init.ts');
     expect(init).toContain("const infra = back({ baseUrl: env.TEST_API_BASE_URL ?? 'http://localhost:8080' })");
@@ -157,7 +170,7 @@ describe('semantic-cucumber init --existing, outside a terminal', () => {
     expect(init).toContain(
       ".withDatabase({\n        url: `mysql://${env.TEST_DB_USER ?? 'root'}@${env.TEST_DB_HOST ?? 'localhost'}:${env.TEST_DB_PORT ?? '3306'}/${env.TEST_DB_NAME ?? 'shop'}`,\n    })",
     );
-    expect(JSON.parse(read(root, 'semantic-cucumber.json'))).toEqual({ root: 'test/integration' });
+    expect(JSON.parse(read(root, 'semantic-cucumber.json'))).toEqual({ project: expect.anything(), root: 'test/integration' });
 
     const scripts = JSON.parse(read(root, 'package.json')).scripts as Record<string, string>;
     // An npm script runs under cmd on Windows, where an apostrophe quotes nothing; the shell script keeps its own.
@@ -177,7 +190,7 @@ describe('semantic-cucumber init --existing, outside a terminal', () => {
     const root = ordersLikeProject();
     const { console, out } = capture();
 
-    await runInit(['--existing'], console, { translate, cwd: root });
+    await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: root });
 
     const printed = out.join('\n');
     expect(printed).toContain(
@@ -197,7 +210,7 @@ describe('semantic-cucumber init --existing, outside a terminal', () => {
     const root = ordersLikeProject();
     const { console, out } = capture();
 
-    await runInit(['--existing'], console, { translate, cwd: root });
+    await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: root });
 
     const printed = out.join('\n');
     expect(printed).toContain("The library's hooks change the suite's timing");
@@ -208,7 +221,7 @@ describe('semantic-cucumber init --existing, outside a terminal', () => {
   it('lets an option replace a proposal, and none remove one', async () => {
     const root = ordersLikeProject();
 
-    await runInit(['--existing', '--base-url', 'http://app:8080', '--database-url', 'none'], capture().console, { translate, cwd: root });
+    await runInit(['--existing', '--name', 'Orders', '--base-url', 'http://app:8080', '--database-url', 'none'], capture().console, { translate, cwd: root });
 
     const init = read(root, 'test/integration/semantics/init.ts');
     expect(init).toContain("back({ baseUrl: 'http://app:8080' })");
@@ -223,9 +236,35 @@ describe('semantic-cucumber init --existing, outside a terminal', () => {
     });
     const { console, err } = capture();
 
-    expect(await runInit(['--existing'], console, { translate, cwd: root })).toBe(1);
-    expect(err.join('\n')).toContain("Missing --base-url: no variable ending in BASE_URL is read by the suite. Give the address, for example --base-url '${TEST_API_BASE_URL}'");
+    expect(await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: root })).toBe(2);
+    expect(err.join('\n')).toContain("Missing --base-url: init recognizes no variable of the suite as the address of the application. Give the address, for example --base-url '${APP_BASE_URL}'");
     expect(fs.existsSync(path.join(root, 'test/integration/semantics'))).toBe(false);
+  });
+
+  it('names no address the suite does not read, such as the one a dependency suggests', async () => {
+    const root = projectWith({
+      'package.json': '{ "devDependencies": { "mysql2": "^3", "kafkajs": "^2" } }',
+      'test/integration/features/a.feature': 'Feature: a\n',
+      'test/integration/steps/a.steps.ts': "import { Given } from '@cucumber/cucumber';\n",
+    });
+    const { console, err } = capture();
+
+    await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: root });
+
+    expect(err.join('\n')).toContain('init recognizes no variable of the suite as the address of the application.');
+  });
+
+  it('names the addresses the suite reads when none of them is taken for the one of the application', async () => {
+    const root = projectWith({
+      'package.json': '{}',
+      'test/integration/features/a.feature': 'Feature: a\n',
+      'test/integration/steps/a.steps.ts': "import { Given } from '@cucumber/cucumber';\nconst api = process.env.CATALOG_URL;\nconst broker = process.env.MQ_HOST;\nconst service = process.env.SERVICE_ADDRESS;\nconst sender = process.env.EMAIL_ADDRESS;\n",
+    });
+    const { console, err } = capture();
+
+    await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: root });
+
+    expect(err.join('\n')).toContain('Missing --base-url: init recognizes the address of the application in none of the variables the suite reads. Among them, these hold an address: CATALOG_URL, MQ_HOST, SERVICE_ADDRESS.');
   });
 
   it('shows what it would do under --dry-run, without writing or attaching anything', async () => {
@@ -233,7 +272,7 @@ describe('semantic-cucumber init --existing, outside a terminal', () => {
     const packageBefore = read(root, 'package.json');
     const { console, out } = capture();
 
-    expect(await runInit(['--existing', '--dry-run'], console, { translate, cwd: root })).toBe(0);
+    expect(await runInit(['--existing', '--name', 'Orders', '--dry-run'], console, { translate, cwd: root })).toBe(0);
 
     expect(out.join('\n')).toContain('test/integration/semantics/init.ts');
     expect(out.join('\n')).toContain('Nothing written (--dry-run); 1 file would be attached to the library:\n    test/integration/steps/order-history.steps.ts');
@@ -247,17 +286,17 @@ describe('semantic-cucumber init --existing, outside a terminal', () => {
     fs.writeFileSync(path.join(root, 'package.json'), `${JSON.stringify(JSON.parse(read(root, 'package.json')), null, 2)}\n`);
     fs.writeFileSync(path.join(root, 'test/integration/steps/order-history.steps.ts'), "import { Given } from '@cucumber/cucumber';\nGiven('a step', () => {\n    return;\n});\n");
 
-    await runInit(['--existing'], capture().console, { translate, cwd: root });
+    await runInit(['--existing', '--name', 'Orders'], capture().console, { translate, cwd: root });
 
     expect(read(root, 'test/integration/semantics/init.ts')).toContain('\n    .withDatabase(');
   });
 
   it('refuses a suite already hooked up', async () => {
     const root = ordersLikeProject();
-    await runInit(['--existing'], capture().console, { translate, cwd: root });
+    await runInit(['--existing', '--name', 'Orders'], capture().console, { translate, cwd: root });
     const { console, err } = capture();
 
-    expect(await runInit(['--existing'], console, { translate, cwd: root })).toBe(1);
+    expect(await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: root })).toBe(2);
     expect(err.join('\n')).toContain('init.ts');
   });
 
@@ -268,11 +307,11 @@ describe('semantic-cucumber init --existing, facing a front suite', () => {
     const root = storefrontLikeProject();
     const { console, out } = capture();
 
-    expect(await runInit(['--existing'], console, { translate, cwd: root })).toBe(0);
+    expect(await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: root })).toBe(0);
 
     const init = read(root, 'tests/integration/semantics/init.ts');
-    expect(init).toContain("import { front } from '@semantic-cucumber/playwright';");
-    expect(init).toContain("const infra = front({ baseUrl: env.APP_BASE_URL ?? 'http://localhost:4201' })\n    .withApi({ baseUrl: env.MOCK_BASE_URL ?? 'http://localhost:8081' });");
+    expect(init).toContain("import { front } from '@semantic-cucumber/system';");
+    expect(init).toContain("const infra = front({ baseUrl: env.APP_BASE_URL ?? 'http://localhost:4201' })\n    .withExternalApis({ mockUrl: env.MOCK_BASE_URL ?? 'http://localhost:8081' });");
     // A browser reaches no database, even when a support file reads one.
     expect(init).not.toContain('withDatabase');
 
@@ -288,7 +327,7 @@ describe('semantic-cucumber init --existing, facing a front suite', () => {
   it('says that a cucumber-js typed by hand writes no report, when only the commands carry the formatter', async () => {
     const { console, out } = capture();
 
-    expect(await runInit(['--existing'], console, { translate, cwd: storefrontLikeProject() })).toBe(0);
+    expect(await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: storefrontLikeProject() })).toBe(0);
 
     expect(out.join('\n')).toContain('A cucumber-js typed by hand writes none unless it adds the same --format');
   });
@@ -297,7 +336,7 @@ describe('semantic-cucumber init --existing, facing a front suite', () => {
   it('says that the script of the migrated scenarios, going through cucumber-js, plays no way of doing declared by .via', async () => {
     const { console, out } = capture();
 
-    expect(await runInit(['--existing'], console, { translate, cwd: storefrontLikeProject() })).toBe(0);
+    expect(await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: storefrontLikeProject() })).toBe(0);
 
     expect(out.join('\n')).toContain('npm run test:integration:semantic goes through cucumber-js, which plays each step in its default way only.');
   });
@@ -309,7 +348,7 @@ describe('semantic-cucumber init --existing, facing a front suite', () => {
     fs.writeFileSync(path.join(root, 'package.json'), JSON.stringify(manifest, null, 2));
     const { console, out } = capture();
 
-    expect(await runInit(['--existing'], console, { translate, cwd: root })).toBe(0);
+    expect(await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: root })).toBe(0);
 
     expect(out.join('\n')).not.toContain('goes through cucumber-js');
   });
@@ -319,7 +358,7 @@ describe('semantic-cucumber init --existing, facing a front suite', () => {
     fs.writeFileSync(path.join(root, 'cucumber.mjs'), read(root, 'cucumber.mjs').replace('export default {', "export default { format: ['@semantic-cucumber/cucumber/execution-report:reports/.semantic-report.stream'],"));
     const { console, out } = capture();
 
-    expect(await runInit(['--existing'], console, { translate, cwd: root })).toBe(0);
+    expect(await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: root })).toBe(0);
 
     expect(out.join('\n')).not.toContain('typed by hand');
   });
@@ -332,7 +371,7 @@ describe('semantic-cucumber init --existing, facing a front suite', () => {
       .replace('export default {', "export const report = { format: ['@semantic-cucumber/cucumber/execution-report:out/semantic.stream'] };\nexport default {");
     fs.writeFileSync(path.join(root, 'cucumber.mjs'), configuration);
 
-    expect(await runInit(['--existing'], capture().console, { translate, cwd: root })).toBe(0);
+    expect(await runInit(['--existing', '--name', 'Orders'], capture().console, { translate, cwd: root })).toBe(0);
 
     const scripts = JSON.parse(read(root, 'package.json')).scripts as Record<string, string>;
     expect(scripts['test:integration:bdd']).toContain('--format @semantic-cucumber/cucumber/execution-report:out/semantic.stream');
@@ -344,7 +383,7 @@ describe('semantic-cucumber init --existing, facing a front suite', () => {
     fs.writeFileSync(path.join(root, 'cucumber.mjs'), "const support = ['tests/integration/steps/**/*.ts'];\nexport default { require: support };\n");
     const { console, out } = capture();
 
-    expect(await runInit(['--existing'], console, { translate, cwd: root })).toBe(0);
+    expect(await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: root })).toBe(0);
 
     const scripts = JSON.parse(read(root, 'package.json')).scripts as Record<string, string>;
     expect(scripts['test:integration:bdd']).toContain('cucumber-js --require "tests/integration/semantics/**/!(*.test).ts"');
@@ -352,10 +391,10 @@ describe('semantic-cucumber init --existing, facing a front suite', () => {
   });
 
   it('refuses a front suite without @semantic-cucumber/playwright, without writing anything', async () => {
-    const root = storefrontLikeProject({});
+    const root = storefrontLikeProject({ '@semantic-cucumber/system': '*' });
     const { console, err } = capture();
 
-    expect(await runInit(['--existing'], console, { translate, cwd: root })).toBe(1);
+    expect(await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: root })).toBe(2);
     expect(err.join('\n')).toContain('npm install --save-dev @semantic-cucumber/playwright');
     expect(fs.existsSync(path.join(root, 'tests/integration/semantics'))).toBe(false);
   });
@@ -366,7 +405,7 @@ describe('what init --existing prints', () => {
     const root = ordersLikeProject();
     const { console, out } = capture();
 
-    expect(await runInit(['--existing', '--base-url', '${TEST_API_BASE_URL}'], console, { translate, cwd: root })).toBe(0);
+    expect(await runInit(['--existing', '--name', 'Orders', '--base-url', '${TEST_API_BASE_URL}'], console, { translate, cwd: root })).toBe(0);
 
     const printed = out.join('\n');
     expect(printed).toContain('    test:integration:ci\n      + --require "test/integration/semantics/**/!(*.test).ts"');
@@ -385,8 +424,8 @@ describe('what init --existing prints', () => {
     const dryRun = capture();
     const run = capture();
 
-    await runInit(['--existing', '--dry-run'], dryRun.console, { translate, cwd: root });
-    await runInit(['--existing'], run.console, { translate, cwd: root });
+    await runInit(['--existing', '--name', 'Orders', '--dry-run'], dryRun.console, { translate, cwd: root });
+    await runInit(['--existing', '--name', 'Orders'], run.console, { translate, cwd: root });
 
     for (const printed of [dryRun.out.join('\n'), run.out.join('\n')]) {
       for (const name of ['order-history.steps', 'hooks', 'world', 'parameters']) expect(printed).toContain(`    test/integration/steps/${name}.ts`);
@@ -399,7 +438,7 @@ describe('what init --existing prints', () => {
     const root = ordersLikeProject();
     const { console, out } = capture();
 
-    await runInit(['--existing', '--dry-run'], console, { translate, cwd: root });
+    await runInit(['--existing', '--name', 'Orders', '--dry-run'], console, { translate, cwd: root });
 
     expect(out.join('\n')).toMatch(/\n {2}test\/integration\/semantics\/semantic-types\.generated\.ts\n +.*run, check and generate/);
   });
@@ -412,7 +451,7 @@ describe('what init --existing prints', () => {
       'test/integration/utils/context.ts': 'export const BASE = process.env.TEST_API_BASE_URL;\nexport const BROKER = process.env.TEST_KAFKA_BROKER;\n',
     });
 
-    await runInit(['--existing'], capture().console, { translate: createTranslator(CATALOGS.fr, 'fr'), cwd: root });
+    await runInit(['--existing', '--name', 'Orders'], capture().console, { translate: createTranslator(CATALOGS.fr, 'fr'), cwd: root });
 
     const init = read(root, 'test/integration/semantics/init.ts');
     expect(init).toContain('// Les variables que la suite lit déjà, avec ses propres valeurs par défaut.');
@@ -423,7 +462,7 @@ describe('what init --existing prints', () => {
     const root = storefrontLikeProject();
     const { console, out } = capture();
 
-    await runInit(['--existing'], console, { translate: createTranslator(CATALOGS.fr, 'fr'), cwd: root });
+    await runInit(['--existing', '--name', 'Orders'], console, { translate: createTranslator(CATALOGS.fr, 'fr'), cwd: root });
 
     expect(out.join('\n')).toContain("+ 'tests/integration/semantics/**/!(*.test).ts', en tête de ses fichiers de support");
   });
@@ -466,7 +505,7 @@ describe('semantic-cucumber init, in a terminal, facing an existing suite', () =
     const prompter = scriptedPrompter(['keep', 'none', 'none', 'none', 'none', true]);
 
     expect(await runInit([], capture().console, { translate, cwd: root, prompter: async () => prompter })).toBe(0);
-    expect(prompter.asked.slice(0, 5)).toEqual(['Address of the application under test', 'Database', 'Event bus', 'Mock server of the external HTTP APIs', 'Cache']);
+    expect(prompter.asked.slice(0, 5)).toEqual(['Address of the application under test', 'Database', 'Message bus', 'Mock server of the external HTTP APIs', 'Cache']);
     expect(read(root, 'test/integration/semantics/init.ts')).not.toContain('withDatabase');
   });
 });
@@ -481,7 +520,7 @@ describe('semantic-cucumber init --existing, facing a Windows suite', () => {
     });
     const { console, out } = capture();
 
-    expect(await runInit(['--existing', '--base-url', 'http://localhost:8080'], console, { translate, cwd: root })).toBe(0);
+    expect(await runInit(['--existing', '--name', 'Orders', '--base-url', 'http://localhost:8080'], console, { translate, cwd: root })).toBe(0);
 
     expect(out.join('\n')).toContain('1 command runs Cucumber:');
     expect(read(root, 'cucumber.mjs')).toContain('semantics/**/!(*.test).ts');
@@ -498,8 +537,18 @@ describe('semantic-cucumber init --existing, facing a Windows suite', () => {
     });
     const { console, out } = capture();
 
-    expect(await runInit(['--existing', '--base-url', 'http://localhost:8080'], console, { translate, cwd: root })).toBe(0);
+    expect(await runInit(['--existing', '--name', 'Orders', '--base-url', 'http://localhost:8080'], console, { translate, cwd: root })).toBe(0);
 
     expect(out.join('\n')).toContain("No npm script runs cucumber-js or @cucumber/cucumber/bin/cucumber.js: init could not make your command load semantics/. Add 'test/integration/semantics/**/!(*.test).ts'");
+  });
+
+  // init.ts imports front() from system, which builds the browser client from the Playwright package.
+  it('refuses a front suite without @semantic-cucumber/system, without writing anything', async () => {
+    const root = storefrontLikeProject({ '@semantic-cucumber/playwright': '*' });
+    const { console, err } = capture();
+
+    expect(await runInit(['--existing', '--name', 'Orders'], console, { translate, cwd: root })).toBe(2);
+    expect(err.join('\n')).toContain('npm install --save-dev @semantic-cucumber/system');
+    expect(fs.existsSync(path.join(root, 'tests/integration/semantics'))).toBe(false);
   });
 });

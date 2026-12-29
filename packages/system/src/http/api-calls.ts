@@ -1,7 +1,6 @@
 import type { RecordedRequest } from './external-api.driver';
 import { JournalObservable, rewoundJournal, type JournalMark } from '../core/journal';
 import { everyMockedCall, mockedCallsByServer } from '../drivers/mounted-drivers';
-import { isCallOn, type ApiRoute } from './operations/recorded-calls';
 
 /** Every call the mock server received, whatever stub served it: marked and read like any journal. */
 export class ApiCalls extends JournalObservable<RecordedRequest> {
@@ -24,8 +23,4 @@ export class ApiCalls extends JournalObservable<RecordedRequest> {
       return calls.slice(from);
     });
   }
-}
-
-export function callsOffRoutes(calls: readonly RecordedRequest[], routes: readonly ApiRoute[]): RecordedRequest[] {
-  return calls.filter((call) => !routes.some((route) => isCallOn(route, call)));
 }

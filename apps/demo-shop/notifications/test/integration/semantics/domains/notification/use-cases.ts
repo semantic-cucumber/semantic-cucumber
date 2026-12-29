@@ -1,8 +1,8 @@
 import { UseCases } from '@semantic-cucumber/cucumber';
 
-import { customerDeleted, customerRegistered } from '../../events/customers';
-import { orderConfirmed, stockReplenished, stockShortage } from '../../events/inventory';
-import { orderDelivered, orderShipped } from '../../events/shipping';
+import { customerDeleted, customerRegistered } from '../../messages/customers';
+import { orderConfirmed, stockReplenished, stockShortage } from '../../messages/inventory';
+import { orderDelivered, orderShipped } from '../../messages/shipping';
 
 // A visitor asks without signing in: the e-mail says where to write.
 export const askStockAlert = UseCases.create({

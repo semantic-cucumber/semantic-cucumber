@@ -91,23 +91,6 @@ export function stepLoadingOf(facts: { readonly tsNodeResolvable: boolean; reado
   return facts.tsNodeResolvable && !facts.stepsInModulePackage ? 'require' : 'import';
 }
 
-/** Whether the nearest `package.json` up from a folder declares `"type": "module"`, which makes Node read its files as ES modules. */
-export function inModulePackage(directory: string): boolean {
-  for (let folder = path.resolve(directory); ; folder = path.dirname(folder)) {
-    const manifest = path.join(folder, 'package.json');
-    if (fs.existsSync(manifest)) return manifestType(manifest) === 'module';
-    if (path.dirname(folder) === folder) return false;
-  }
-}
-
-function manifestType(manifest: string): unknown {
-  try {
-    return (JSON.parse(fs.readFileSync(manifest, 'utf8')) as { readonly type?: unknown }).type;
-  } catch {
-    return undefined;
-  }
-}
-
 /** What the run must do before loading step definitions written in TypeScript. */
 export type TypeScriptPreparation = 'nothing' | 'register-tsx' | 'missing-loader';
 

@@ -1,5 +1,6 @@
 import type { UnmockedQuery } from '../../../model/facts/run/observed-run';
 import type { ScenarioIdentity } from '../../../vocabulary/scenario-identity';
+import { forgetRecordsOf } from '../attempts/forget-records';
 
 export interface ScenarioUnmockedQueries extends ScenarioIdentity {
   readonly queries: readonly UnmockedQuery[];
@@ -19,6 +20,9 @@ export const unmockedQueriesLog = {
   },
   snapshot(): readonly ScenarioUnmockedQueries[] {
     return records();
+  },
+  forget(scenario: ScenarioIdentity): void {
+    forgetRecordsOf(records(), scenario);
   },
   reset(): void {
     records().length = 0;

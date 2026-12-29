@@ -1,8 +1,9 @@
-import { BROWSER_CONDITIONS, type BrowserClient, type ContentFilter, type BrowserConditions, type DomProjection, type DomApparition, type IndexedDbShape, type SerializedLocator, type SessionState, type StorageArea } from './browser-client';
+import { BROWSER_CONDITIONS, type BrowserClient, type ContentFilter, type BrowserConditions, type Locale, type DomProjection, type DomApparition, type IndexedDbShape, type SerializedLocator, type SessionState, type StorageArea } from './browser-client';
 import type { ReplayCapture } from './replay';
 import { JournalObservable } from '../core/journal';
 import type { Observable, ObservableForm } from '../core/system';
 import { SharedOpening } from '../drivers/shared-opening';
+import { BUILT_BY_SEMANTIC_CUCUMBER } from '../core/built-by-library';
 
 /**
  * The DOM is to a front end what the database is to a back end. A journal (a toast) appears then goes: it is caught on
@@ -20,7 +21,12 @@ export class BrowserDriver {
     }),
   );
 
-  constructor(private readonly client: BrowserClient) {}
+  /** @internal */
+  static of(client: BrowserClient): BrowserDriver {
+    return new BrowserDriver(client);
+  }
+
+  private constructor(private readonly client: BrowserClient) {}
 
   /** How long a gesture of the client waits for its element, when the client says so. */
   get gestureTimeout(): number | undefined {
@@ -65,7 +71,7 @@ export class BrowserDriver {
 
   /** Every SPA has a URL, so the library provides it: a redirection becomes a shown effect. */
   route(): SnapshotObservable {
-    return new SnapshotObservable(
+    return SnapshotObservable.of(
       'dom:route',
       async () => ({ subject: 'route', items: [{ route: pathAndQueryOf(await this.currentUrl()) }] }),
       undefined,
@@ -75,28 +81,37 @@ export class BrowserDriver {
   }
 
   /** `localStorage`, one `{ key, value }` row per entry. */
-  storage(): SnapshotObservable {
-    return new SnapshotObservable('dom:storage', async () => ({
+  localStorage(): SnapshotObservable {
+    return this.storageRows('localStorage', 'dom:storage');
+  }
+
+  /** `sessionStorage`, one `{ key, value }` row per entry. */
+  sessionStorage(): SnapshotObservable {
+    return this.storageRows('sessionStorage', 'dom:sessionStorage');
+  }
+
+  private storageRows(area: Exclude<StorageArea, 'cookies'>, name: string): SnapshotObservable {
+    return SnapshotObservable.of(name, async () => ({
       subject: 'storage',
-      items: Object.entries(await this.storageArea('local')).map(([key, value]) => ({ key, value })),
+      items: Object.entries(await this.storageArea(area)).map(([key, value]) => ({ key, value })),
     }));
   }
 
   /** What one area of the browser keeps, as a flat map: the keys of a `Systems.BrowserStorage` read it. */
   storageArea(area: StorageArea): Promise<Record<string, string>> {
     const { read } = STORAGE_AREA_METHODS[area];
-    return this.storageFacet(read, `read ${AREA_NAMES[area]}`).call(this.client);
+    return this.storageFacet(read, `read ${area}`).call(this.client);
   }
 
   /** Written before the scenario loads the app, which then starts from what a returning visitor brings. */
   async seedStorageArea(area: StorageArea, entries: Record<string, string>): Promise<void> {
     const { seed } = STORAGE_AREA_METHODS[area];
     if (seed === 'seedCookie') {
-      const seedCookie = this.storageFacet('seedCookie', `write ${AREA_NAMES[area]}`);
+      const seedCookie = this.storageFacet('seedCookie', `write ${area}`);
       for (const [name, value] of Object.entries(entries)) await seedCookie.call(this.client, name, value);
       return;
     }
-    await this.storageFacet(seed, `write ${AREA_NAMES[area]}`).call(this.client, entries);
+    await this.storageFacet(seed, `write ${area}`).call(this.client, entries);
   }
 
   indexedDbRecords(database: string, store: string): Promise<readonly unknown[]> {
@@ -122,12 +137,18 @@ export class BrowserDriver {
     await applyConditions.call(this.client, conditions);
   }
 
+  async useLocale(locale: Locale): Promise<void> {
+    if (this.client.useLocale !== undefined) return this.client.useLocale(locale);
+    if (locale.language === undefined && locale.timezone === undefined) return;
+    throw new Error('The browser client does not implement useLocale(), which an actor given a language or a time zone needs.');
+  }
+
   private storageFacet<K extends StorageFacet>(facet: K, purpose: string): NonNullable<BrowserClient[K]> {
     const method = this.client[facet];
     if (method === undefined) {
       throw new Error(
         `The browser client does not implement ${facet}(): the library cannot ${purpose} without it, for ` +
-          'Browser.storage, Browser.cookies, a Systems.BrowserStorage or a Systems.BrowserDatabase. A corpus that ' +
+          'Browser.localStorage, Browser.sessionStorage, Browser.cookies, a Systems.BrowserStorage or a Systems.BrowserDatabase. A corpus that ' +
           'does not use them does not need to implement it; the Playwright reference client has it.',
       );
     }
@@ -136,7 +157,7 @@ export class BrowserDriver {
 
   /** One `{ name, value }` row per cookie. */
   cookies(): SnapshotObservable {
-    return new SnapshotObservable('dom:cookies', async () => ({
+    return SnapshotObservable.of('dom:cookies', async () => ({
       subject: 'cookies',
       items: Object.entries(await this.storageArea('cookies')).map(([name, value]) => ({ name, value })),
     }));
@@ -163,7 +184,7 @@ export class BrowserDriver {
     return this.client.fill(locator, value);
   }
 
-  async select(locator: SerializedLocator, option: string): Promise<void> {
+  async select(locator: SerializedLocator, option: string | readonly string[]): Promise<void> {
     this.refuseUnappliedFilters(locator);
     return this.client.select(locator, option);
   }
@@ -236,7 +257,7 @@ export class BrowserDriver {
 
   /** Unlike a journal, nothing is set ahead nor accumulated: the projection is read again in the page at each measure. */
   state(projection: DomProjection): SnapshotObservable {
-    return new SnapshotObservable(
+    return SnapshotObservable.of(
       `dom:${projection.subject}`,
       async () => {
         this.refuseUnappliedFilters(projection.locator);
@@ -311,15 +332,13 @@ export class BrowserDriver {
   }
 }
 
-type StorageFacet = 'readStorage' | 'seedStorage' | 'readSessionStorage' | 'seedSessionStorage' | 'readCookies' | 'seedCookie' | 'readIndexedDb' | 'seedIndexedDb';
+type StorageFacet = 'readLocalStorage' | 'seedLocalStorage' | 'readSessionStorage' | 'seedSessionStorage' | 'readCookies' | 'seedCookie' | 'readIndexedDb' | 'seedIndexedDb';
 
-const STORAGE_AREA_METHODS: Readonly<Record<StorageArea, { readonly read: 'readStorage' | 'readSessionStorage' | 'readCookies'; readonly seed: 'seedStorage' | 'seedSessionStorage' | 'seedCookie' }>> = {
-  local: { read: 'readStorage', seed: 'seedStorage' },
-  session: { read: 'readSessionStorage', seed: 'seedSessionStorage' },
+const STORAGE_AREA_METHODS: Readonly<Record<StorageArea, { readonly read: 'readLocalStorage' | 'readSessionStorage' | 'readCookies'; readonly seed: 'seedLocalStorage' | 'seedSessionStorage' | 'seedCookie' }>> = {
+  localStorage: { read: 'readLocalStorage', seed: 'seedLocalStorage' },
+  sessionStorage: { read: 'readSessionStorage', seed: 'seedSessionStorage' },
   cookies: { read: 'readCookies', seed: 'seedCookie' },
 };
-
-const AREA_NAMES: Readonly<Record<StorageArea, string>> = { local: 'localStorage', session: 'sessionStorage', cookies: 'cookies' };
 
 /**
  * The expected redirection is written without the origin, so the comparison does not depend on the test server's host
@@ -393,6 +412,8 @@ export interface PresentReading {
  * measure, so a `within` replays the reading until the rendering satisfies it.
  */
 export class SnapshotObservable implements Observable<null, readonly unknown[]>, PresentReading {
+  readonly [BUILT_BY_SEMANTIC_CUCUMBER] = true as const;
+
   readonly form: ObservableForm = 'state';
   readonly readsPresent = true;
   readonly semanticFamily = 'state' as const;
@@ -406,7 +427,12 @@ export class SnapshotObservable implements Observable<null, readonly unknown[]>,
   /** What it shows on screen, when it reads the DOM (duck-typed, see `ScreenPresence`). */
   readonly screen?: ScreenPresence;
 
-  constructor(
+  /** @internal */
+  static of(name: string, readNow: () => Promise<DomApparition>, tellShown?: TellShown, screen?: ScreenPresence): SnapshotObservable {
+    return new SnapshotObservable(name, readNow, tellShown, screen);
+  }
+
+  private constructor(
     readonly name: string,
     private readonly readNow: () => Promise<DomApparition>,
     private readonly tellShown?: TellShown,

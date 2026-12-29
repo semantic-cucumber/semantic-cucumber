@@ -7,7 +7,7 @@ import { Customer } from './actors/customer.actor';
 // is ever imported by the corpus.
 const infra = back({ baseUrl: process.env['API_BASE_URL'] ?? 'http://localhost:8080' })
   .withDatabase({ url: process.env['DATABASE_URL'] ?? 'mysql://test:test@localhost:3306/accesses' })
-  .withApi({ baseUrl: process.env['MOCK_BASE_URL'] ?? 'http://localhost:8081' });
+  .withExternalApis({ mockUrl: process.env['MOCK_BASE_URL'] ?? 'http://localhost:8081' });
 
 // One call, because it fixes an order nothing else checked: each actor key becomes a
 // placeholder type (`{customer}`, and `{actor}` for any of them). The views reset
@@ -15,5 +15,4 @@ const infra = back({ baseUrl: process.env['API_BASE_URL'] ?? 'http://localhost:8
 initSemantics({
   actors: { customer: Customer },
   infra,
-  diagnostics: true,
 });

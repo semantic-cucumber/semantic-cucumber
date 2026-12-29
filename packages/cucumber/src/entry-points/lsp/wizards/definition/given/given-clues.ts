@@ -37,9 +37,9 @@ const NAMED_OTHER_SYSTEM = 3;
 export function suggestionsOf<Id extends string>(rules: readonly ClueRule<Id>[], systems: readonly SystemSite[], actorTypes: readonly string[], stepText: string): Suggestion<Id>[] {
   const read = withoutValues(stepText);
   const named = (accepts: (system: SystemSite) => boolean) => systems.filter(accepts).map((system) => namedIn(read, system, actorTypes)).find((name) => name !== undefined);
-  const api = named((system) => system.kind === 'ExternalAPI');
+  const api = named((system) => system.kind === 'ExternalApi');
   const database = named((system) => DATABASE_KINDS.has(system.kind));
-  const other = named((system) => system.kind !== 'ExternalAPI' && !DATABASE_KINDS.has(system.kind) && !NEVER_SET_UP.has(system.kind));
+  const other = named((system) => system.kind !== 'ExternalApi' && !DATABASE_KINDS.has(system.kind) && !NEVER_SET_UP.has(system.kind));
   const scored = rules
     .map((rule) => {
       const words = rule.clues?.exec(read)?.[0];

@@ -5,6 +5,9 @@ import { checkOf, nameOf } from './refusals';
 /** A kind of change in a table, each read through its facet. */
 export type ChangeGenre = 'created' | 'updated' | 'removed';
 
+// Only a change of stored data can be asserted without saying what changed: an absence is written `not.…`, and reads everything.
+export const VERBS_ON_STORED_DATA: ReadonlySet<string> = new Set(['changedIn', 'createdIn', 'updatedIn', 'removedFrom']);
+
 /** The verb each family is read by: what a refusal names instead, under `.not` for an absence. */
 const VERBS_OF_FAMILY: Readonly<Record<SemanticFamily, { readonly presence: string; readonly what: string }>> = {
   stored: { presence: 'changedIn', what: 'what the application stored' },
@@ -33,7 +36,7 @@ export function requireFamily(step: PhraseStep, verb: string, target: unknown, f
     }
     throw new Error(
       `${checkOf(step, verb)}(${name}, …): "${name}" carries no semantic family, so nothing says what happened to it. ` +
-        "Declare it with a family of Systems, derive it from one, or give an observable written by hand its own: readonly semanticFamily = 'message' as const.",
+        'Declare it with a family of Systems, or derive it from one.',
     );
   }
   throw new Error(
@@ -62,6 +65,16 @@ export function requireOnScreen(step: PhraseStep, verb: string, target: unknown)
 
 export function isPageElement(target: unknown): boolean {
   return (target as { screen?: { projection?: unknown } } | null)?.screen?.projection !== undefined;
+}
+
+/** An element of a page is read by the screen verbs, never by the verb of a system. */
+export function refusePageElement(step: PhraseStep, element: unknown): void {
+  if (!isPageElement(element)) return;
+  const name = nameOf(element);
+  throw new Error(
+    `${checkOf(step, 'holdsIn')}(${name}, …): "${name}" is an element of a page, which the screen verbs read. ` +
+      `Write .shown(${name}, …), or .appears(${name}, …) and .disappears(${name}, …) for what changed on it.`,
+  );
 }
 
 /** The facet of this kind of change: the verb takes the place, a facet is already what changed. */

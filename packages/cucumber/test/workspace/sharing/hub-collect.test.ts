@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { ProjectStore } from '../../../src/workspace/history/project-store';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { canSymlink } from '../../fixtures/symlinks';
 import { gitWithoutPrompt } from '../../../src/workspace/sharing/git-runner';
@@ -53,7 +54,13 @@ describe('the stores CI jobs left', () => {
   it("belong to a repository when they are its application's services, or the project it is for", () => {
     expect(belongsTo(shop, { id: 'orders', name: 'orders', application: 'shop' })).toBe(true);
     expect(belongsTo(shop, { id: 'orders', name: 'orders' })).toBe(false);
-    expect(belongsTo({ kind: 'project', name: 'orders' }, { id: 'orders', name: 'orders' })).toBe(true);
+  });
+
+  it('belong to the repository of a project by its id, whatever the project is called since', () => {
+    const orders = { kind: 'project', name: 'Orders', id: 'k3v9x2mq4tza' } as const;
+
+    expect(belongsTo(orders, { id: 'k3v9x2mq4tza', name: 'Commandes' })).toBe(true);
+    expect(belongsTo(orders, { id: 'z8w1', name: 'Orders' })).toBe(false);
   });
 });
 
@@ -70,13 +77,54 @@ describe('collecting into the results repository', () => {
     expect(commits(clone, 'inventory')).toEqual(['i1']);
   });
 
+  it('gives the repository of a project the name the project has now', () => {
+    const repository = bareRepository(root, 'orders-results.git');
+    publishToHub({ url: repository, descriptor: { kind: 'project', name: 'Orders', id: 'orders' }, projects: ['orders'], store: storeWith(root, 'orders', ['o1']) }, gitWithoutPrompt);
+    const checkout = cloned(repository, root);
+    const folder = artifacts({ name: 'orders', commits: ['o2'] });
+    new ProjectStore(path.join(folder, '0', 'orders', 'reports', 'store')).describe({ id: 'orders', name: 'Commandes' });
+
+    expect(collectIntoHub({ folders: [folder], repository: checkout, url: repository }, gitWithoutPrompt)).toMatchObject({ outcome: 'published', name: 'Commandes' });
+
+    expect(JSON.parse(fs.readFileSync(path.join(cloned(repository, root), 'hub.json'), 'utf8'))).toMatchObject({ kind: 'project', name: 'Commandes', id: 'orders' });
+  });
+
+  // Published without it, the pipeline's results would lack a suite and nobody would see it.
+  it('publishes nothing at all when a later version wrote the store of one job', () => {
+    const { repository, checkout } = resultsRepository();
+    const folder = artifacts({ name: 'orders', commits: ['o2'], application: 'shop' }, { name: 'inventory', commits: ['i1'], application: 'shop' });
+    fs.writeFileSync(path.join(folder, '1', 'inventory', 'reports', 'store', 'format.json'), JSON.stringify({ format: 99 }));
+
+    expect(() => collectIntoHub({ folders: [folder], repository: checkout, url: repository }, gitWithoutPrompt)).toThrow(expect.objectContaining({ refusal: 'newer-job-store' }));
+
+    expect(commits(cloned(repository, root), 'orders')).toEqual(['o1']);
+  });
+
+  it('finds, to refuse it, a store a later version laid out in a way this one does not recognize', () => {
+    const { repository, checkout } = resultsRepository();
+    const folder = artifacts({ name: 'orders', commits: ['o2'], application: 'shop' });
+    const later = path.join(folder, '1', 'store');
+    fs.mkdirSync(later, { recursive: true });
+    fs.writeFileSync(path.join(later, 'format.json'), JSON.stringify({ format: 99 }));
+
+    expect(() => collectIntoHub({ folders: [folder], repository: checkout, url: repository }, gitWithoutPrompt)).toThrow(expect.objectContaining({ refusal: 'newer-job-store' }));
+  });
+
+  it('writes nothing in a repository a later version wrote', () => {
+    const { repository, checkout } = resultsRepository();
+    const folder = artifacts({ name: 'orders', commits: ['o2'], application: 'shop' });
+    fs.writeFileSync(path.join(checkout, 'format.json'), JSON.stringify({ format: 99 }));
+
+    expect(() => collectIntoHub({ folders: [folder], repository: checkout, url: repository }, gitWithoutPrompt)).toThrow(expect.objectContaining({ refusal: 'newer-format' }));
+  });
+
   it("turns away a project of another application, and publishes nothing when only such remain", () => {
     const { repository, checkout } = resultsRepository();
     const folder = artifacts({ name: 'billing', commits: ['b1'], application: 'other' });
 
     const collected = collectIntoHub({ folders: [folder], repository: checkout, url: repository }, gitWithoutPrompt);
 
-    expect(collected).toEqual({ outcome: 'nothing', name: 'shop', foreign: ['billing'] });
+    expect(collected).toEqual({ outcome: 'nothing', name: 'shop', foreign: ['billing'], leftOut: [] });
     expect(fs.existsSync(path.join(cloned(repository, root), 'projects', 'billing'))).toBe(false);
   });
 
@@ -100,7 +148,7 @@ describe('collecting into the results repository', () => {
   it.skipIf(!canSymlink)('refuses results a job left with a symbolic link, writing nothing', () => {
     const { repository, checkout } = resultsRepository();
     const folder = artifacts({ name: 'orders', commits: ['o2'], application: 'shop' });
-    const run = path.join(folder, '0', 'orders', 'reports', 'store', 'projects', 'orders', 'latest', 'main', 'run.json');
+    const run = path.join(folder, '0', 'orders', 'reports', 'store', 'projects', 'orders', 'latest', 'main', 'model.json');
     const secret = path.join(root, 'secret.txt');
     fs.writeFileSync(secret, 'a secret of the runner');
     fs.rmSync(run);

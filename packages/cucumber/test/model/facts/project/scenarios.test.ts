@@ -36,6 +36,12 @@ describe('buildScenarios', () => {
     });
   });
 
+  it('leaves to the model file the pattern each step plays, which no page reads', () => {
+    const [entry] = buildScenarios([model({ feature: 'shipping/a.feature', scenario: 'Ships', line: 3, gherkin: [{ text: 'the parcel p1 leaves', role: 'action', semantic: true, pattern: 'the parcel {word} leaves' }] })], domainOf);
+
+    expect(entry!.gherkin).toEqual([{ text: 'the parcel p1 leaves', role: 'action', semantic: true }]);
+  });
+
   it('keeps, by actor, the roles a scenario set on purpose, and leaves out an actor under their default roles', () => {
     const [entry] = buildScenarios(
       [
@@ -87,7 +93,7 @@ describe('buildScenarios', () => {
 
   // Feeds the « show the nominal » default and the selector badge of the cross-service zoom.
   it('classifies an event scenario by its case, and leaves the others without a case', () => {
-    const received = { text: 'E is received', role: 'action' as const, semantic: true, operation: 'EventReceived' as const };
+    const received = { text: 'E is received', role: 'action' as const, semantic: true, operation: 'MessageReceived' as const };
     const emitted = { text: 'X is emitted', role: 'outcome' as const, semantic: true, systems: [{ key: 'kafka:out', family: 'event', reading: 'change' as const }] };
     const [nominal, unclassed, plain] = buildScenarios(
       [
@@ -152,7 +158,7 @@ describe('buildScenarios', () => {
 
     expect(entry?.inputs).toEqual([
       { system: 'customers', family: 'partner', ops: ['readOrder'], failing: false },
-      { system: 'mail:outbox', family: 'partner', ops: ['mailbox'], failing: true, downOps: ['mailbox'] },
+      { system: 'mail:outbox', family: 'partner', ops: ['mailbox'], failing: true, downOps: ['mailbox'], preparedOps: [] },
     ]);
   });
 
@@ -216,7 +222,39 @@ describe('buildScenarios', () => {
       domainOf,
     );
 
-    expect(entry?.inputs).toMatchObject([{ system: 'orders', ops: ['Read an order'], downOps: ['Read an order'] }]);
+    expect(entry?.inputs).toMatchObject([{ system: 'orders', ops: ['Read an order'], downOps: ['Read an order'], preparedOps: ['Read an order'] }]);
+  });
+
+  const preparedAmong = (...dependencies: Parameters<typeof model>[0]['dependencies'] & object) =>
+    buildScenarios([model({ feature: 'f.feature', scenario: 'S', line: 3, dependencies })], domainOf)[0]?.inputs[0]?.preparedOps;
+  const labelDown = { name: 'carrier.createLabel', system: 'carrier', key: 'carrier:createLabel', failing: true, kind: 'command', role: 'read-written' } as const;
+
+  it('does not take the system a failure step names for something prepared', () => {
+    expect(preparedAmong({ name: 'carrier', system: 'carrier', failing: false }, labelDown)).toEqual([]);
+  });
+
+  it('keeps an operation no declaration qualifies, mocked beside one put down', () => {
+    expect(preparedAmong({ name: 'carrier.findParcel', system: 'carrier', failing: false }, labelDown)).toEqual(['carrier.findParcel']);
+  });
+
+  it('does not take a call no mock answered for something prepared', () => {
+    const unmocked = { name: 'carrier.findParcel', system: 'carrier', key: 'carrier:findParcel', failing: false, kind: 'query', role: 'read', unmocked: true } as const;
+
+    expect(preparedAmong(unmocked, labelDown)).toEqual([]);
+  });
+
+  it('does not take a command only written to for something prepared', () => {
+    const written = { name: 'carrier.cancelLabel', system: 'carrier', key: 'carrier:cancelLabel', failing: false, kind: 'command', role: 'written' } as const;
+
+    expect(preparedAmong(written, labelDown)).toEqual([]);
+  });
+
+  it('keeps what filled a table of a database then put down whole', () => {
+    expect(preparedAmong({ name: 'shippingDb', system: 'db:shipping', failing: true, tables: ['shipment'] })).toEqual(['shippingDb']);
+  });
+
+  it('tells nothing apart where nothing is put down', () => {
+    expect(preparedAmong({ name: 'carrier', system: 'carrier', failing: false })).toBeUndefined();
   });
 
   it('keeps in input what a system written to answers, and leaves out what is only written to it', () => {

@@ -2,10 +2,10 @@ import { CATALOGS, createTranslator, type MessageKey, type Translate } from '../
 import { runEndSections } from '../../packages/cucumber/src/entry-points/cli/run/run-end-sections';
 import { runVerdict } from '../../packages/cucumber/src/entry-points/cli/run/run-verdict';
 import { stackMoveSection, stackMoveVerdict } from '../../packages/cucumber/src/entry-points/cli/run/stacks/stack-move';
-import { modelFileName, reportModelOf, type FrozenFacts } from '../../packages/cucumber/src/model/facts/run/frozen-model';
+import { modelOfFacts, type FrozenFacts } from '../../packages/cucumber/src/model/facts/run/frozen-model';
+import { modelFileName } from '../../packages/cucumber/src/configuration/project/reports-layout';
 import { runsOf } from '../../packages/cucumber/src/model/facts/run/run-file';
 import { migrationProgress } from '../../packages/cucumber/src/model/judgements/project/migration/migration';
-import type { ReportModel } from '../../packages/cucumber/src/model/judgements/project/model';
 
 /** Where the run wrote its page depends on the machine: a fixed one keeps the capture the same from one to the next. */
 export const REPORT_URL = 'file:///project/reports/semantic-report.html';
@@ -21,12 +21,15 @@ function runEndLines(facts: FrozenFacts, application: string | undefined, transl
   const progress = migrationProgress(runs);
   const sections = runEndSections(
     {
-      model: reportModelOf(facts) as ReportModel,
+      model: modelOfFacts(facts),
       runs,
-      analysis: facts.analysis,
+      // A run reads them in its analysis: a model written since the 1.0 formats holds neither, an older one still does.
+      analysis: { parameterTypeCoincidences: [], unreadValues: [] },
       pointer: { kind: 'check' },
       modelPath: `reports/${modelFileName(facts.project)}`,
       modelShown: 'written',
+      pagePath: 'reports/semantic-report.html',
+      tracePath: 'reports/semantic-exec.json',
       ...(application === undefined ? {} : { application }),
     },
     translate,

@@ -1,11 +1,18 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { registryFile } from '../../src/configuration/user/registry-location';
-import { CONTROL_ROUTE } from '../../src/entry-points/server/project-hub';
+import { registryFile, serverAccessFile } from '../../src/configuration/user/registry-location';
+import { CONTROL_ROUTE } from '../../src/entry-points/server/access/control-route';
 import { RAISED_AND_TORN_DOWN, SCENARIO_TIMEOUT_MS, ScratchRuns, freePort, run, semanticCucumber } from './run-environment-project';
 import type { ScratchProject } from './scratch-project';
+import { accessRoute } from '../../src/entry-points/server/access/access-routes';
+import { CONTROL_PROTOCOL } from '../../src/entry-points/server/access/server-proof';
+import { ServerAccess } from '../../src/entry-points/server/access/server-access';
+import { writeServerAccess } from '../../src/entry-points/server/access/server-access-file';
+import { ProjectStore } from '../../src/workspace/history/project-store';
+import { PACKAGE_ROOT } from '../package-paths';
 import { BUILT_VERSION, settingsFileOf } from './semantic-cucumber';
 
 const TWO_STACKS = { mysql: { vars: { DB: 'mysql' } }, postgres: { vars: { DB: 'postgres' } } };
@@ -15,6 +22,18 @@ const OUTSIDE_FEATURE = `Feature: Kept outside the features
   Scenario: A scenario beside the features run plays
     Then nothing is played here
 `;
+
+/** The built library the scenarios play bears the version of its package. */
+function packedVersion(): string {
+  return (JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8')) as { version: string }).version;
+}
+
+interface PlayedRun {
+  readonly libraryVersion: string;
+  readonly startedAt: string;
+  readonly environment: Readonly<Record<string, string>>;
+  readonly runs: readonly { readonly startedAt: string }[];
+}
 
 const runs = new ScratchRuns();
 const servers: http.Server[] = [];
@@ -34,9 +53,16 @@ function page(project: ScratchProject): string {
   return project.read('reports/semantic-report.html');
 }
 
-async function serverRecordingConfidences(port: number): Promise<string[]> {
+async function serverRecordingConfidences(port: number, project: ScratchProject): Promise<string[]> {
   const confided: string[] = [];
+  const access = new ServerAccess();
+  const claim = { protocol: CONTROL_PROTOCOL, port, version: BUILT_VERSION };
   const server = http.createServer((request, response) => {
+    const proof = accessRoute(request.url ?? '/', request.method ?? 'GET', access, claim);
+    if (request.method === 'GET' && proof !== undefined) {
+      response.end(proof('').body);
+      return;
+    }
     if (request.method === 'GET' && request.url === CONTROL_ROUTE) {
       response.setHeader('content-type', 'application/json');
       response.end(JSON.stringify({ product: 'semantic-cucumber', version: BUILT_VERSION, pid: 1, projects: [] }));
@@ -52,6 +78,7 @@ async function serverRecordingConfidences(port: number): Promise<string[]> {
   });
   await new Promise<void>((resolve) => server.listen(port, '127.0.0.1', resolve));
   servers.push(server);
+  writeServerAccess(serverAccessFile({ platform: process.platform, env: {}, home: project.home }, port), { protocol: CONTROL_PROTOCOL, port, pid: process.pid, token: access.token });
   return confided;
 }
 
@@ -78,9 +105,9 @@ function recordingOpener(project: ScratchProject): { readonly path: string; read
 
 function registeredRunOf(project: ScratchProject): { readonly report?: string; readonly model?: string } {
   const registry = JSON.parse(fs.readFileSync(registryFile({ platform: process.platform, env: {}, home: project.home }), 'utf8')) as {
-    readonly projects: readonly { readonly path: string; readonly report?: string; readonly model?: string }[];
+    readonly projects: readonly { readonly clones: readonly { readonly path: string; readonly report?: string; readonly model?: string }[] }[];
   };
-  const registered = registry.projects.find((entry) => entry.path === project.root);
+  const registered = registry.projects.flatMap(({ clones }) => clones).find((clone) => clone.path === project.root);
   return { ...(registered?.report !== undefined ? { report: registered.report } : {}), ...(registered?.model !== undefined ? { model: registered.model } : {}) };
 }
 
@@ -120,7 +147,7 @@ describe('the stacks of a matrix, each in a run of its own', () => {
     async () => {
       const project = runs.project({ env: RAISED_AND_TORN_DOWN, stacks: TWO_STACKS });
       const port = await freePort();
-      const confided = await serverRecordingConfidences(port);
+      const confided = await serverRecordingConfidences(port, project);
       fs.mkdirSync(path.dirname(settingsFileOf(project)), { recursive: true });
       fs.writeFileSync(settingsFileOf(project), JSON.stringify({ port }));
 
@@ -134,11 +161,31 @@ describe('the stacks of a matrix, each in a run of its own', () => {
 
 describe.each(BOTH_ENDS)('the end of $end', ({ stack }) => {
   it(
+    'tells in its run file and in its model what played it, when it started and when each scenario did',
+    async () => {
+      const project = runs.project({ env: RAISED_AND_TORN_DOWN, stacks: TWO_STACKS });
+      const before = Date.now();
+
+      await run(project, ['--stack', stack]);
+
+      const runFile = JSON.parse(project.read('reports/semantic-exec.json')) as PlayedRun;
+      const modelFile = fs.readdirSync(path.join(project.root, 'reports')).find((file) => file.endsWith('.model.json'))!;
+      const model = JSON.parse(project.read(`reports/${modelFile}`)) as { run: PlayedRun };
+      expect(runFile).toMatchObject({ libraryVersion: packedVersion(), environment: { node: process.versions.node, cucumber: expect.stringMatching(/^\d+\.\d+/), os: process.platform } });
+      const starts = [before, Date.parse(runFile.startedAt), ...runFile.runs.map((played) => Date.parse(played.startedAt)), Date.now()];
+      expect(starts).toEqual([...starts].sort((one, other) => one - other));
+      const { libraryVersion, startedAt, environment } = runFile;
+      expect(model.run).toMatchObject({ libraryVersion, startedAt, environment, runs: runFile.runs.map((played) => ({ startedAt: played.startedAt })) });
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
+  it(
     'confides the written report to a server already listening, under --no-serve',
     async () => {
       const project = runs.project({ env: RAISED_AND_TORN_DOWN, stacks: TWO_STACKS });
       const port = await freePort();
-      const confided = await serverRecordingConfidences(port);
+      const confided = await serverRecordingConfidences(port, project);
 
       const outcome = await semanticCucumber(project, ['run', '--no-serve', '--reports', 'reports', '--port', String(port), '--stack', stack]);
 
@@ -183,7 +230,7 @@ describe.each(BOTH_ENDS)('the end of $end', ({ stack }) => {
       await run(project, ['--stack', stack]);
 
       expect(page(project)).not.toContain('A scenario beside the features run plays');
-      expect(page(project)).toContain('Place an order');
+      expect(page(project)).toContain('A customer places an order for an item in stock');
     },
     SCENARIO_TIMEOUT_MS,
   );
@@ -203,13 +250,51 @@ describe.each(BOTH_ENDS)('the end of $end', ({ stack }) => {
     SCENARIO_TIMEOUT_MS,
   );
 
+  it.each([['one stack', stack], ['every stack', 'all']])(
+    'says at its end, played on %s, that its point could not be written in the history',
+    async (_stacks, played) => {
+      const project = runs.project({ env: RAISED_AND_TORN_DOWN, stacks: TWO_STACKS });
+      const store = path.join(path.dirname(registryFile({ platform: process.platform, env: {}, home: project.home })), 'store');
+      fs.mkdirSync(store, { recursive: true });
+      fs.writeFileSync(path.join(store, 'projects'), 'a file where the folder of the projects goes');
+
+      const outcome = await run(project, ['--stack', played], { SEMANTIC_CUCUMBER_NO_REGISTRY: '' });
+
+      expect(outcome.exitCode).toBe(0);
+      expect(outcome.stderr.split("Run not added to the project's history: the results kept on this machine could not be written.")).toHaveLength(2);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
+  it(
+    'does not start without a terminal when its id is that of a project at another address, but plays one scenario of it',
+    async () => {
+      const project = runs.project({ env: RAISED_AND_TORN_DOWN, stacks: TWO_STACKS, project: { id: 'k3v9x2mq4tza', name: 'Billing' } });
+      const git = (...args: string[]) => execFileSync('git', ['-C', project.root, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args]);
+      git('init', '--quiet');
+      git('remote', 'add', 'origin', 'git@example.com:shop/billing.git');
+      git('commit', '--quiet', '--allow-empty', '-m', 'first');
+      const store = new ProjectStore(path.join(path.dirname(registryFile({ platform: process.platform, env: {}, home: project.home })), 'store'));
+      store.describe({ id: 'k3v9x2mq4tza', name: 'Orders', roots: ['r1'], repository: 'git@example.com:shop/orders.git' });
+
+      const outcome = await run(project, ['--stack', stack], { SEMANTIC_CUCUMBER_NO_REGISTRY: '' });
+
+      expect(outcome.exitCode).toBe(2);
+      expect(outcome.stderr.split('The run did not start.')).toHaveLength(2);
+      expect(fs.existsSync(path.join(project.root, 'reports', 'semantic-report.html'))).toBe(false);
+      expect((await run(project, ['--stack', stack, '--tags', '@none'], { SEMANTIC_CUCUMBER_NO_REGISTRY: '' })).stderr).not.toContain('The run did not start.');
+      expect(store.history.tracks('k3v9x2mq4tza')).toEqual([]);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
   it(
     'plays and writes its report, kept out of a store a later version of the library wrote, and says so',
     async () => {
       const project = runs.project({ env: RAISED_AND_TORN_DOWN, stacks: TWO_STACKS });
       const store = path.join(path.dirname(registryFile({ platform: process.platform, env: {}, home: project.home })), 'store');
       fs.mkdirSync(store, { recursive: true });
-      fs.writeFileSync(path.join(store, 'format.json'), JSON.stringify({ format: 2 }));
+      fs.writeFileSync(path.join(store, 'format.json'), JSON.stringify({ format: 99 }));
 
       const outcome = await run(project, ['--stack', stack], { SEMANTIC_CUCUMBER_NO_REGISTRY: '' });
 

@@ -5,4 +5,4 @@ const stockLevels = Operation.query({
   match: { method: 'GET', path: '/stock' },
 });
 
-export const inventory = Systems.ExternalAPI.create({ name: 'inventory', operations: { stockLevels } });
+export const inventory = Systems.ExternalApi.create({ name: 'inventory', operations: { stockLevels } });

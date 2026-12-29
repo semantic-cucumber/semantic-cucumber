@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { Drivers } from '../../src/drivers/drivers';
 import { forgetDrivers, useDrivers } from '../../src/drivers/driver-registry';
 import { declaredViews, forgetDeclaredViews } from '../../src/core/declared-views';
-import { Systems, store } from '../../src/index';
+import { Systems, indexedStore } from '../../src/index';
 import { KeptNow } from '../../src/core/delta';
 import type { BrowserClient, IndexedDbShape } from '../../src/browser/browser-client';
 
@@ -53,11 +53,11 @@ function browserWithDatabases(held: Record<string, readonly unknown[]> = {}, opt
 const benchDatabase = (version?: number) =>
   Systems.BrowserDatabase.create({
     name: 'storage:bench-db',
-    database: 'bench',
+    databaseName: 'bench',
     ...(version === undefined ? {} : { version }),
     stores: {
-      notes: store<Note>('notes', { keyPath: 'id' }),
-      drafts: store<string>('drafts', { autoIncrement: true }),
+      notes: indexedStore<Note>('notes', { keyPath: 'id' }),
+      drafts: indexedStore<string>('drafts', { autoIncrement: true }),
     },
   });
 
@@ -76,7 +76,7 @@ describe('an IndexedDB database declared as a system', () => {
   });
 
   it('leaves the watch of unchecked writes when it says so, like a database view', () => {
-    const cache = Systems.BrowserDatabase.create({ name: 'storage:cache-db', database: 'cache', stores: {}, watchUnassertedWrites: false });
+    const cache = Systems.BrowserDatabase.create({ name: 'storage:cache-db', databaseName: 'cache', stores: {}, watchUnassertedWrites: false });
 
     expect(declaredViews().find(({ view }) => view === cache)?.watchUnassertedWrites).toBe(false);
   });

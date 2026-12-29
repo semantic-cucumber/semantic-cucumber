@@ -88,6 +88,7 @@ describe('the cards of the systems in components', () => {
       'system-card__stat system-card__stat--zero',
       'system-card__stat system-card__stat--zero',
       'system-card__stat system-card__stat--zero',
+      'system-card__stat system-card__stat--zero',
     ]);
   });
 

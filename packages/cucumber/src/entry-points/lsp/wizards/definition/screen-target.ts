@@ -13,7 +13,7 @@ import { readsAsJournal } from '../../../../analysis/declarations/pages';
 // Ids no key of a page can be, a locator may be named page or newElement.
 const WHOLE_PAGE = ':page';
 const BROWSER = 'Browser';
-const BROWSER_STATES = ['route', 'storage', 'cookies'] as const;
+const BROWSER_STATES = ['route', 'localStorage', 'sessionStorage', 'cookies'] as const;
 const TOASTER = 'TOASTER';
 const ELSEWHERE = 'elsewhere';
 

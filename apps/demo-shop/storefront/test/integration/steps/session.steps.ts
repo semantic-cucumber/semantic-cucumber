@@ -8,7 +8,7 @@ import { customers } from '../semantics/systems/customers';
 import { throughAccountMenu } from './through-tabs';
 
 Given.Fact('customers accepts the password of {email:string}').applyIn(customers.signIn, (signIn, { email }) =>
-  signIn.succeeds({ token: sessionTokenFor(email) }),
+  signIn.succeedsWith(200, { token: sessionTokenFor(email) }),
 );
 Given.Fact('customers refuses the password').applyIn(customers.signIn, (signIn) => signIn.failsWith(401, { error: 'Wrong e-mail or password.' }));
 
@@ -18,7 +18,7 @@ When.ActorPerforms('a {visitor} signs in as {email:string} with the password {pa
 ).via('the Enter key', ({ visitor, email, password }) => visitor.performs(signIn.by('byEnterKey'), { email, password }));
 
 // The account has no tab: the menu under the signed-in address leads to it.
-When.ActorPerforms('(the ){actor} opens their account', 'the address', ({ actor }) => actor.navigate('/account'))
+When.ActorInteractsWithUI('(the ){actor} opens their account', 'the address', ({ actor }) => actor.navigate('/account'))
   .via('the account menu', throughAccountMenu('My account', 'actor'));
 When.ActorPerforms('the {customer} signs out', ({ customer }) => customer.performs(signOut));
 
@@ -36,9 +36,9 @@ Then.Fact('the account shows {email:string} signed in').shown(AccountPage.signed
 Then.UI.AccessDenied('the sign-in is refused').notifiedBy(LoginPage.error);
 Then.Fact('a sign-in error reads {text:string}').shown(LoginPage.error, within('5s'), (rows, { text }) => rows.should.contain({ text }));
 
-When.ActorPerforms('the {customer} opens their account menu', ({ customer }) => customer.click(UI.by.testId('signed-in-as')));
-When.ActorPerforms('the {customer} chooses {entry:string} in their account menu', ({ customer, entry }) => customer.choose(Layout.accountMenu, entry));
-When.ActorPerforms('the {customer} clicks elsewhere on the page', ({ customer }) => customer.click(UI.by.css('.promo')));
+When.ActorInteractsWithUI('the {customer} opens their account menu', ({ customer }) => customer.click(UI.by.testId('signed-in-as')));
+When.ActorInteractsWithUI('the {customer} chooses {entry:string} in their account menu', ({ customer, entry }) => customer.choose(Layout.accountMenu, entry));
+When.ActorInteractsWithUI('the {customer} clicks elsewhere on the page', ({ customer }) => customer.click(UI.by.css('.promo')));
 
 Then.Fact('the account menu offers:').shown(Layout.accountMenuEntries, within('5s'), (rows, { table }) =>
   rows.should.containExactly(table.hashes().map((row) => ({ text: row['entry'] ?? '' }))),

@@ -179,7 +179,7 @@ describe('enrich, never capture', () => {
   });
 
   it('refuses an enriched suite, names the construction and writes nothing', () => {
-    expect(refusal.code).toBe(1);
+    expect(refusal.code).toBe(2);
     expect(refusal.errors.join('\n')).toContain('features/steps.ts:13  Then.Result — a semantic operation');
     expect(refusal.steps).toBe(ENRICHED_STEPS);
     expect(refusal.manifest).toBe(manifestAfterAttach);

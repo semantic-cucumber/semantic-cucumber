@@ -52,7 +52,7 @@ describe('semantic-cucumber generate', () => {
     await runGenerate(['actor', 'auditor', '--kind', 'Human'], console, { translate, cwd: root });
 
     expect(out.join('\n')).toContain(
-      '➜ Next step: if this actor must be signed in, write its credentials() or its authenticate() in semantics/actors/auditor.actor.ts.',
+      '➜ Next step: if this actor must be signed in, write its credentials() or its authenticate(), as protected, in semantics/actors/auditor.actor.ts.',
     );
   });
 
@@ -93,7 +93,7 @@ describe('semantic-cucumber generate', () => {
     const root = projectWith({ 'semantics/init.ts': INIT_SOURCE });
     const { console, err } = capture();
 
-    expect(await runGenerate(['page', 'tasks'], console, { translate, cwd: root })).toBe(1);
+    expect(await runGenerate(['page', 'tasks'], console, { translate, cwd: root })).toBe(2);
     expect(err.join('\n')).toContain('Missing --route');
   });
 
@@ -121,7 +121,7 @@ describe('semantic-cucumber generate', () => {
     const root = projectWith({ 'semantics/init.ts': INIT_SOURCE });
     const { console, err } = capture();
 
-    expect(await runGenerate(['page', 'tasks', '--route', '/tasks', '--access', 'public'], console, { translate, cwd: root })).toBe(1);
+    expect(await runGenerate(['page', 'tasks', '--route', '/tasks', '--access', 'public'], console, { translate, cwd: root })).toBe(2);
     expect(err.join('\n')).toContain('Give --scope or --whole-screen.');
   });
 
@@ -129,7 +129,7 @@ describe('semantic-cucumber generate', () => {
   it('names a kind it does not know, and the kinds it does', async () => {
     const { console, err } = capture();
 
-    expect(await runGenerate(['widget'], console, { translate, cwd: projectWith({}) })).toBe(1);
+    expect(await runGenerate(['widget'], console, { translate, cwd: projectWith({}) })).toBe(2);
     expect(err.join('\n')).toBe('✖ Unknown kind "widget": use-case, actor, system, table, page.');
   });
 
@@ -145,7 +145,7 @@ describe('semantic-cucumber generate', () => {
     const root = projectWith({ 'semantics/init.ts': INIT_SOURCE, 'semantics/systems/customers.ts': '// mine\n' });
     const { console, err } = capture();
 
-    expect(await runGenerate(['system', 'customers'], console, { translate, cwd: root })).toBe(1);
+    expect(await runGenerate(['system', 'customers'], console, { translate, cwd: root })).toBe(2);
     expect(fs.readFileSync(path.join(root, 'semantics/systems/customers.ts'), 'utf8')).toBe('// mine\n');
     expect(err.join('\n')).toContain('already exists');
   });
@@ -192,7 +192,7 @@ describe('semantic-cucumber generate', () => {
     await runGenerate(['page', 'tasks', '--route', '/tasks', '--scope', 'main', '--access', 'public'], capture().console, { translate, cwd: root, prompter: async () => prompter });
 
     const init = fs.readFileSync(path.join(root, 'semantics/init.ts'), 'utf8');
-    expect(init).toContain("import { front } from '@semantic-cucumber/playwright';");
+    expect(init).toContain("import { front } from '@semantic-cucumber/system';");
     expect(init).toContain("'http://localhost:4300'");
     expect(init).toContain('pages: [TasksPage]');
   });
@@ -201,7 +201,7 @@ describe('semantic-cucumber generate', () => {
     const root = projectWith({ 'package.json': '{}' });
     const { console, err } = capture();
 
-    expect(await runGenerate(['system', 'customers'], console, { translate, cwd: root })).toBe(1);
+    expect(await runGenerate(['system', 'customers'], console, { translate, cwd: root })).toBe(2);
     expect(err.join('\n')).toContain('Missing --infra');
     expect(fs.existsSync(path.join(root, 'semantics'))).toBe(false);
   });
@@ -212,7 +212,7 @@ describe('semantic-cucumber generate', () => {
     const prompter = { ...scriptedPrompter([]), input: async () => { throw interrupted; } };
     const { console, err } = capture();
 
-    expect(await runGenerate(['page'], console, { translate, cwd: root, prompter: async () => prompter })).toBe(1);
+    expect(await runGenerate(['page'], console, { translate, cwd: root, prompter: async () => prompter })).toBe(130);
     expect(err).toEqual(['Interrupted: nothing more is written; what was written above stays.']);
   });
 });

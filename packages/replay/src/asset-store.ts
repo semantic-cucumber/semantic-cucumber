@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { ReplayAssets } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 
 /** The assets needed to replay offline, each content stored once whatever its URLs. */
 export class AssetStore {
@@ -24,7 +24,7 @@ export class AssetStore {
   }
 
   /** The stored assets; `unreachable` URLs that were never stored are reported missing. */
-  snapshot(unreachable: Iterable<string> = []): ReplayAssets {
+  snapshot(unreachable: Iterable<string> = []): Adapters.ReplayAssets {
     const missing = [...new Set(unreachable)].filter((url) => !this.hashByUrl.has(url)).sort();
     return {
       byUrl: Object.fromEntries(this.hashByUrl),

@@ -50,6 +50,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "catalog:tokens",
@@ -97,6 +107,16 @@
         },
         "value": 0,
         "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "carrier:tokens",
@@ -138,6 +158,16 @@
        {
         "label": {
          "key": "systems.stat.verified",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
          "params": {
           "count": 0
          }
@@ -197,6 +227,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "bus:readings",
@@ -237,6 +277,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "push:live",
@@ -324,6 +374,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [
@@ -390,7 +450,7 @@
          }
         }
        ],
-       "name": "Event"
+       "name": "Message bus"
       }
      ],
      "title": {
@@ -434,6 +494,16 @@
     {
      "label": {
       "key": "systems.stat.verified",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
       "params": {
        "count": 0
       }
@@ -572,6 +642,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [
@@ -758,6 +838,16 @@
      },
      "value": 0,
      "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [
@@ -890,6 +980,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],

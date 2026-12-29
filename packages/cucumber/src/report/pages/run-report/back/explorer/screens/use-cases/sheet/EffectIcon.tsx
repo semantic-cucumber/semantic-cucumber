@@ -29,6 +29,22 @@ export function EffectIcon({ family }: { readonly family: string }) {
           <path d="M6.7 12.4a1.4 1.4 0 0 0 2.6 0" />
         </svg>
       );
+    case 'database':
+      return (
+        <svg class="fxi db" viewBox="0 0 16 16">
+          <ellipse cx="8" cy="4" rx="5" ry="2" />
+          <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4" />
+          <path d="M3 8c0 1.1 2.2 2 5 2s5-.9 5-2" />
+        </svg>
+      );
+    case 'cache':
+    case 'storage':
+      return (
+        <svg class="fxi store" viewBox="0 0 16 16">
+          <rect x="2.5" y="2.5" width="11" height="4.2" rx="1" />
+          <rect x="2.5" y="9.3" width="11" height="4.2" rx="1" />
+        </svg>
+      );
     default:
       return null;
   }

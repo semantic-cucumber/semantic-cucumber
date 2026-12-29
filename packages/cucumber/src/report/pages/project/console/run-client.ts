@@ -1,29 +1,22 @@
+import { STREAM_CLOSED, type RunStream } from './run-stream';
+import { RunStreamReader } from './run-stream-reader';
+import { serverRequest } from '../../../shell/served/server-request';
 import type { RunDone } from './run-console-view';
 import type { ConsoleEvent, StreamMessage } from './run-console-state';
 
-/** What the page reads of a run's stream: an `EventSource`, or a fake one in a test. */
-export interface RunStream {
-  readonly readyState: number;
-  onmessage: ((event: { readonly data: string }) => void) | null;
-  onerror: (() => void) | null;
-  addEventListener(name: string, listener: (event: { readonly data: string }) => void): void;
-  close(): void;
-}
+const ALREADY_RUNNING = 409;
 
-const CLOSED = 2;
+export type NotStarted = 'unreachable' | 'refused';
 
-/** Asks the server for a run, then follows it; a request that never reached the server says so instead. */
+/** Asks the server for a run, then follows it, or the one already going on; when none goes on, says why. */
 export async function requestRun(
   address: string,
-  { post = (at) => fetch(at, { method: 'POST' }), follow, unreachable }: { readonly post?: (address: string) => Promise<unknown>; readonly follow: () => void; readonly unreachable: () => void },
+  { post = (at) => serverRequest(at, { method: 'POST' }), follow, notStarted }: { readonly post?: (address: string) => Promise<Response>; readonly follow: () => void; readonly notStarted: (because: NotStarted) => void },
 ): Promise<void> {
-  try {
-    await post(address);
-  } catch {
-    unreachable();
-    return;
-  }
-  follow();
+  const answer = await post(address).catch(() => undefined);
+  if (answer === undefined) notStarted('unreachable');
+  else if (answer.ok || answer.status === ALREADY_RUNNING) follow();
+  else notStarted('refused');
 }
 
 /** The run's stream: what it already wrote, replayed by the server, then what it writes, until it says it is done. */
@@ -31,7 +24,7 @@ export function followRun(
   address: string,
   dispatch: (event: ConsoleEvent) => void,
   running: () => boolean,
-  open: (address: string) => RunStream = (at) => new EventSource(at) as unknown as RunStream,
+  open: (address: string) => RunStream = (at) => new RunStreamReader(at),
 ): void {
   const stream = open(address);
   const finish = (event: { readonly data: string }) => {
@@ -44,9 +37,10 @@ export function followRun(
   };
   stream.addEventListener('stopping', (event) => dispatch({ kind: 'stopping', forced: Boolean(parsedOr<{ forced?: boolean }>(event.data, {}).forced) }));
   stream.addEventListener('done', finish);
+  stream.onrefusal = () => dispatch({ kind: 'leave' });
   // A stream dropped without its last word (server down, network) still ends the run rather than spinning forever.
   stream.onerror = () => {
-    if (running() && stream.readyState === CLOSED) finish({ data: '{}' });
+    if (running() && stream.readyState === STREAM_CLOSED) finish({ data: '{}' });
   };
 }
 

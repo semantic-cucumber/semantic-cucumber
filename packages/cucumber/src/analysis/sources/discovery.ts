@@ -1,10 +1,11 @@
 import path from 'node:path';
 import {
   CUCUMBER_MODULE,
-  SEMANTIC_CUCUMBER_MODULE,
+  ACTORS_MODULES,
   SEMANTIC_SYSTEM_MODULE,
   referencesModule,
 } from '../../support/module-specifier';
+import { blankComments } from './source-text';
 import { findFeatureFiles, findStepFiles } from './feature-corpus';
 import { diskSources, type ProjectSources } from './project-sources';
 
@@ -12,7 +13,7 @@ export interface Discovery {
   readonly featureFiles: readonly string[];
   readonly stepFiles: readonly string[];
   /**
-   * Apart from the steps: a sentence imports the Cucumber facade, an operation imports `@semantic-cucumber/system`.
+   * Where the vocabulary of the steps is declared, apart from them: an operation imports `@semantic-cucumber/system`.
    * Resolving `inventory.reserveStock` needs the files where systems are declared, outside the steps.
    */
   readonly systemFiles: readonly string[];
@@ -38,8 +39,18 @@ export function discover(root: string, sources: ProjectSources = diskSources): D
 function isStepFile(content: string): boolean {
   return (
     referencesModule(content, CUCUMBER_MODULE) ||
-    referencesModule(content, SEMANTIC_CUCUMBER_MODULE)
+    importsTheLibrary(content)
   );
+}
+
+function importsTheLibrary(content: string): boolean {
+  return ACTORS_MODULES.some((module) => referencesModule(content, module));
+}
+
+const STEP_DEFINITION = /\b(?:Given|When|Then|defineStep)\s*[.(<]/;
+
+function declaresWithoutSteps(content: string): boolean {
+  return importsTheLibrary(content) && !STEP_DEFINITION.test(blankComments(content));
 }
 
 function importsSystem(content: string): boolean {
@@ -55,8 +66,9 @@ export function fromDirectory(root: string, features?: string, steps?: string, s
   return {
     featureFiles: findFeatureFiles(featureRoot, sources),
     stepFiles: findStepFiles(stepRoot, sources).filter((file) => isStepFile(sources.read(file))),
-    // From the root, not the steps folder: an operation often lives in `systems/`, outside the definitions tree.
-    systemFiles: sourceFiles.filter((file) => importsSystem(sources.read(file))),
+    // From the root, not the steps folder: operations, use cases and actors live in `semantics/`, outside the
+    // definitions tree. A file of definitions left out by `steps` stays out, with the use cases it declares.
+    systemFiles: sourceFiles.filter((file) => importsSystem(sources.read(file)) || declaresWithoutSteps(sources.read(file))),
     sourceFiles,
   };
 }

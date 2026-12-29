@@ -1,4 +1,5 @@
 import { parsePhrase } from '../../vocabulary/steps/phrase';
+import type { PhraseOf } from '../steps/named-slots';
 import type { Within } from '@semantic-cucumber/system';
 import { type AnyPage, Browser } from './pages';
 import { assertObservedCarries } from '../fact-checks/row-match';
@@ -19,9 +20,9 @@ export interface ThenUi {
   /** The use case is played to its end, and the screen tells it was refused on business grounds. */
   readonly BusinessRefusal: ThenBusinessRefusal;
   /** The expected route is captured by the phrase. Redirects are async: a `within('5s')` budget retries the read. */
-  RouteIs(pattern: string, budget?: Within): Legacy;
+  RouteIs<Phrase extends string | object>(pattern: PhraseOf<Phrase>, budget?: Within): Legacy;
   /** The expected route comes from a typed page, not hard-coded in the `.feature`. */
-  RouteIs(pattern: string, page: AnyPage, budget?: Within): Legacy;
+  RouteIs<Phrase extends string | object>(pattern: PhraseOf<Phrase>, page: AnyPage, budget?: Within): Legacy;
 }
 
 /** The enriched `Then` the facade stands on: a fact read on the route by `.holdsIn`. */

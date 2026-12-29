@@ -1,7 +1,10 @@
+import { isActorsAct } from '../../../vocabulary/steps/convention';
 import type { MessageKey, Translate } from '../../../i18n';
 import type { ResolvedStep } from '../workspace/editor-project';
 import { lineRange } from '../workspace/locations';
 import { DIAGNOSTIC_SOURCES, type DefinitionDiagnosticCode, type Range, type StepDiagnosticCode } from '../protocol';
+import type { MisplacedActorsImport } from '../../../analysis/checks/misplaced-actors-imports';
+import type { MisplacedAct } from '../../../analysis/checks/misplaced-acts';
 import type { RefusalByRoute } from '../../../analysis/checks/refusal-by-route';
 import type { MiswrittenPageRoute } from '../../../model/check';
 import { actsOf, gesturesBesideAUseCase } from '../../../model/acts';
@@ -28,7 +31,7 @@ function severalActsDiagnostics(steps: readonly ResolvedStep[], translate: Trans
     const acts = actsOf(played, corpus);
     // On a front, the gestures beside a use case are what to rewrite, before it or after it.
     const besideAUseCase = gesturesBesideAUseCase(played, corpus) !== undefined;
-    const warned = besideAUseCase ? acts.filter((act) => act.operation === 'ActorPerforms' && act.performs === undefined) : acts.slice(1);
+    const warned = besideAUseCase ? acts.filter((act) => isActorsAct(act.operation) && act.performs === undefined) : acts.slice(1);
     // No Given plays a use case of the screen: a front never gets the back's remedy.
     const message = translate(besideAUseCase ? 'editor.diagnostic.gesturesBesideAUseCase' : corpus.front ? 'editor.diagnostic.severalActsOnAFront' : 'editor.diagnostic.severalActs');
     return warned.map(
@@ -87,6 +90,34 @@ export function refusalByRouteDiagnostics(refusals: readonly RefusalByRoute[], s
       source: DIAGNOSTIC_SOURCES.steps,
       code: 'refusalByRoute',
       message: translate('editor.diagnostic.refusalByRoute', { page: refusal.expression }),
+    }));
+}
+
+/** The acts `check` finds written in a step or an exec that is not theirs, an error as `check` says. */
+export function misplacedActDiagnostics(misplaced: readonly MisplacedAct[], shown: (file: string) => boolean, text: string, translate: Translate<MessageKey>): DefinitionDiagnostic[] {
+  const lines = text.split('\n');
+  return misplaced
+    .filter((act) => shown(act.file))
+    .map((act) => ({
+      range: lineRange(act.line - 1, 0, lines[act.line - 1]?.length ?? 0),
+      severity: 1,
+      source: DIAGNOSTIC_SOURCES.steps,
+      code: 'misplacedAct',
+      message: translate(`editor.diagnostic.misplacedAct.${act.cause}`, { call: act.expression }),
+    }));
+}
+
+/** The imports of `Actors` that `check` refuses, an error at their line. */
+export function misplacedActorsImportDiagnostics(imports: readonly MisplacedActorsImport[], shown: (file: string) => boolean, text: string, translate: Translate<MessageKey>): DefinitionDiagnostic[] {
+  const lines = text.split('\n');
+  return imports
+    .filter(({ file }) => shown(file))
+    .map(({ line, names, shape, expected }) => ({
+      range: lineRange(line - 1, 0, lines[line - 1]?.length ?? 0),
+      severity: 1,
+      source: DIAGNOSTIC_SOURCES.steps,
+      code: 'misplacedActorsImport',
+      message: translate(`editor.diagnostic.misplacedActorsImport.${shape}`, { names: names.join(', '), module: expected }),
     }));
 }
 

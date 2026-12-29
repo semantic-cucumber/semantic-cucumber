@@ -21,6 +21,7 @@ import {
   noUncalledStubShown,
   otherReactionShown,
   playedThrough,
+  scenariosNotPassed,
   questionAsked,
   rightShown,
   showsSystem,
@@ -100,6 +101,24 @@ describe('what an expectation reads of a scenario in the report', () => {
   it('refuses to judge a scenario that did not pass', () => {
     expect(playedThrough(mutant, 'mutant')).toBeUndefined();
     expect(playedThrough(control, 'control')).toMatch(/did not pass \(failed\)/);
+  });
+
+  it('says which step broke the scenario it refuses to judge, and why', () => {
+    const run = { status: 'failed', steps: [{ text: 'Then the cart is empty', status: 'failed', message: 'Expected 0 lines' }] };
+    const broken = { ...model, execution: { byScenario: { [model.scenarios[0]!.key]: run } } } as unknown as ReportModel;
+
+    expect(playedThrough({ model: broken, scenario: mutant.scenario }, 'mutant')).toBe(
+      'The mutant "A customer deletes the account [mutant m1]" did not pass (failed): nothing can be judged on it. It broke on: Then the cart is empty — Expected 0 lines',
+    );
+  });
+
+  it('says which hook failed when the scenario broke before or after its steps', () => {
+    const run = { status: 'failed', steps: [{ text: 'Given a cart', status: 'skipped' }], failedHooks: [{ kind: 'before', message: 'Database unreachable' }] };
+    const broken = { ...model, execution: { byScenario: { [model.scenarios[0]!.key]: run } } } as unknown as ReportModel;
+
+    expect(playedThrough({ model: broken, scenario: mutant.scenario }, 'mutant')).toBe(
+      'The mutant "A customer deletes the account [mutant m1]" did not pass (failed): nothing can be judged on it. It broke on: before hook — Database unreachable',
+    );
   });
 
   it('reads what the act read from a system, an answer saying a fragment', () => {
@@ -390,5 +409,28 @@ describe('a system named as the report shows it', () => {
 
   it('is the operation of an API shown with its arrow', () => {
     expect(showsSystem('inventory:reservations:reserveStock', 'inventory:reservations → reserveStock')).toBe(true);
+  });
+});
+
+describe('the scenarios of a run that did not pass', () => {
+  const runWith = (byScenario: Record<string, unknown>) => ({ execution: { byScenario } }) as unknown as ReportModel;
+
+  it('names each one, a variant by its way, with its status and the step that broke', () => {
+    const run = runWith({
+      'cart.feature:4|A customer adds a product': { status: 'passed' },
+      'cart.feature:9|A customer empties the cart': { status: 'failed', steps: [{ text: 'Given a cart', status: 'passed' }, { text: 'Then the cart is empty', status: 'failed', message: 'Expected 0 lines' }] },
+      'cart.feature:4|A customer adds a product · via the catalog': { status: 'undefined', steps: [{ text: 'When the customer picks it', status: 'undefined' }] },
+    });
+
+    expect(scenariosNotPassed(run)).toEqual([
+      { key: 'cart.feature:9|A customer empties the cart', status: 'failed', brokenStep: 'Then the cart is empty — Expected 0 lines' },
+      { key: 'cart.feature:4|A customer adds a product · via the catalog', status: 'undefined', brokenStep: 'When the customer picks it' },
+    ]);
+  });
+
+  it('names no step when none broke, as when a hook failed before the first one', () => {
+    const run = runWith({ 'cart.feature:9|A customer empties the cart': { status: 'failed', steps: [{ text: 'Given a cart', status: 'skipped' }] } });
+
+    expect(scenariosNotPassed(run)).toEqual([{ key: 'cart.feature:9|A customer empties the cart', status: 'failed' }]);
   });
 });

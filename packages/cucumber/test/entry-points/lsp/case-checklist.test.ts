@@ -69,7 +69,7 @@ const DECLARED_AT = 2;
 
 function lensesOverIn(action: RunAction, scenarios: readonly RunScenario[], language: Translator, source = USE_CASES) {
   const project = { root: ROOT, action: () => ({ description: action.name }), textOf: () => source } as unknown as EditorProject;
-  const runs = { checklistOf: () => ({ action, scenarios, modified: RUN_AT }) } as unknown as RunModels;
+  const runs = { checklistOf: () => ({ action, scenarios, ranAt: RUN_AT }) } as unknown as RunModels;
   return caseChecklistLens(project, { name: action.constant!, file: `${ROOT}/semantics/use-cases.ts`, line: DECLARED_AT }, runs, language);
 }
 

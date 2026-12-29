@@ -2,7 +2,7 @@ import type { ActorKind } from '../../../../analysis/declarations/actor-kinds';
 import type { SystemFamily } from '../../../../analysis/declarations/families';
 import { UNREAD_ACCESS, type HttpAccess } from '../../../../vocabulary/outcome-kind';
 import type { Branch, buildBranches } from '../../../branches';
-import type { OutboundEffect, ScenarioModel } from '../../../scenario-model';
+import type { OutboundEffect, ScenarioModel, StateEffect } from '../../../scenario-model';
 import { scenarioProofs } from '../cases/case-proof';
 import type { UseCaseChecklists } from '../cases/use-case-checklists';
 import type { ActionEntry, PermissionContext, ReportEffect, Right } from '../model';
@@ -26,13 +26,14 @@ export interface ActionJudgement {
   /** The branches of a use case its scenarios played through one trigger, or through none. */
   readonly branchesThrough: (action: string, trigger: string | undefined) => readonly Branch[];
   readonly outbound: ReturnType<typeof buildOutbound>;
+  readonly stateChanges: ReadonlyMap<string, readonly StateEffect[]>;
   readonly families: readonly SystemFamily[];
   readonly runs: ReportRuns;
   readonly actorKinds: Readonly<Record<string, ActorKind>>;
 }
 
 /** One entry per named use case: its rights and contexts, its checklists, its effects and its dependencies. */
-export function buildActionEntries({ models, index, checklists, branches, branchesThrough, outbound, families, runs, actorKinds }: ActionJudgement): ActionEntry[] {
+export function buildActionEntries({ models, index, checklists, branches, branchesThrough, outbound, stateChanges, families, runs, actorKinds }: ActionJudgement): ActionEntry[] {
   const branchesOf = new Map(branches.map((b) => [b.action, b.branches]));
   const proofOf = scenarioProofs(runs.reference);
   const casesOf = checklists.casesProvenBy(proofOf);
@@ -66,6 +67,7 @@ export function buildActionEntries({ models, index, checklists, branches, branch
       rights,
       contexts,
       effects: effectsOf.get(name) ?? [],
+      stateChanges: stateChanges.get(name) ?? [],
       cases,
       ...(eventCases === undefined ? {} : { eventCases }),
       ...(uiCases === undefined ? {} : { uiCases }),

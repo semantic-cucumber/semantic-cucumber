@@ -10,13 +10,17 @@ import { reportMutations } from '../../../../../tools/report-mutations/report-su
 // for the stock (src/place-order.ts), and answers 201 (src/routes.ts).
 const CANCELLING = 'The customer cancels their order, its stock goes back to inventory';
 const RESERVING = "Given.Fact('inventory can reserve the stock')";
+const ACTOR_IMPORT = "import { customerEmail } from '../semantics/actors/customer.actor';";
+const SIGNING_IMPORTS = `import { signToken } from '../../../../shared/src/tokens.ts';
+${ACTOR_IMPORT}
+import { AUTH_SECRET } from '../semantics/auth-secret';`;
 const PLACING_THROUGH_THE_SHOP = `Given.Fact('{customer} placed an order of {sku:string} through the shop')
-  .applyIn(catalog.readProduct, (readProduct, { sku }) => readProduct.whenParams({ sku }).succeeds({ sku, price: 1250, status: 'ON_SALE' }))
+  .applyIn(catalog.readProduct, (readProduct, { sku }) => readProduct.whenParams({ sku }).succeedsWith(200, { sku, price: 1250, status: 'ON_SALE' }))
   .applyIn(inventory.reserveStock, async (reserveStock, { customer, sku }) => {
-    await reserveStock.succeeds({ outcome: 'RESERVED' });
+    await reserveStock.succeedsWith(200, { outcome: 'RESERVED' });
     const placed = await fetch(\`\${process.env['ORDERS_URL'] ?? 'http://localhost:3001'}/orders\`, {
       method: 'POST',
-      headers: { ...customer.credentials().headers, 'Content-Type': 'application/json' },
+      headers: { Authorization: \`Bearer \${signToken({ kind: 'customer', sub: customer.email }, AUTH_SECRET)}\`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ sku, quantity: 1 }),
     });
     assert.equal(placed.status, 201);
@@ -26,7 +30,7 @@ ${RESERVING}`;
 
 const orders = reportMutations('apps/demo-shop/orders');
 const placedInTheGiven = orders.editedTogether([
-  { file: 'steps/ordering.steps.ts', replacements: [[RESERVING, PLACING_THROUGH_THE_SHOP]] },
+  { file: 'steps/ordering.steps.ts', replacements: [[ACTOR_IMPORT, SIGNING_IMPORTS], [RESERVING, PLACING_THROUGH_THE_SHOP]] },
   {
     file: 'features/ordering/cancel-order.feature',
     replacements: [['    Given inventory can release the stock\n', '    Given Alice placed an order of "mug-red" through the shop\n    And inventory can release the stock\n']],

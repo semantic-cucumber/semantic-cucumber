@@ -42,11 +42,23 @@ describe('in a terminal', () => {
     expect(project.read('semantics/actors/customer.actor.ts')).toContain('export class Customer extends Actors.Service');
   }, SCENARIO_TIMEOUT_MS);
 
+  it('says nothing more is written and exits with 130 when a menu is left by Ctrl-C', async () => {
+    project = ScratchProject.create('terminal-interrupted', emptyProject());
+    terminal = await CliTerminal.start(project, 'generate', 'actor', 'customer', '--infra', 'back', '--base-url', 'http://localhost:3000');
+
+    await terminal.interrupt('What kind of actor?');
+
+    expect(await terminal.exitCode()).toBe(130);
+    expect(await terminal.screen()).toContain('Interrupted: nothing more is written');
+    expect(project.has('semantics/actors')).toBe(false);
+  }, SCENARIO_TIMEOUT_MS);
+
   it('init starts a new suite from its answers, and writes nothing before they are confirmed', async () => {
     project = ScratchProject.create('terminal-init', emptyProject());
     terminal = await CliTerminal.start(project, 'init');
 
     await terminal.answer('Folder where the suite goes', 'test/integration');
+    await terminal.answer('Project name', '');
     await terminal.choose('What does the suite test?', 'back');
     await terminal.answer('The address the application under test answers on', 'http://localhost:3100');
     await terminal.answer('An actor of the scenarios', 'customer');
@@ -78,6 +90,7 @@ describe('in a terminal', () => {
     terminal = await CliTerminal.start(project, 'init');
 
     await terminal.answer('Folder where the suite goes', 'test/integration');
+    await terminal.answer('Project name', '');
     await terminal.choose('What does the suite test?', 'back');
     await terminal.answer('The address the application under test answers on', '');
     await terminal.answer('An actor of the scenarios', '');
@@ -114,6 +127,7 @@ describe('in a terminal', () => {
     terminal = await CliTerminal.start(project, 'init');
 
     await terminal.answer('Folder where the suite goes', 'test/integration');
+    await terminal.answer('Project name', '');
     await terminal.choose('What does the suite test?', 'back');
     await terminal.answer('The address the application under test answers on', '');
     await terminal.answer('An actor of the scenarios', 'order manager');
@@ -126,7 +140,7 @@ describe('in a terminal', () => {
     await terminal.exitCode();
     const init = project.read('test/integration/semantics/init.ts');
     expect(init).toContain('withBus(');
-    expect(init).toContain('withApi(');
+    expect(init).toContain('withExternalApis(');
     expect(init).toContain("withDatabase('documents'");
 
     const checked = await typecheck(project);

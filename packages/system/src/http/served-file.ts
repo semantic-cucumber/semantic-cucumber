@@ -42,7 +42,7 @@ export function servedFileFrom(name: string, options: ServedFileOptions = {}, ro
   const contentType = options.contentType ?? contentTypeOfFileName(name);
   if (contentType === undefined) {
     throw new Error(
-      `The mock cannot tell the type of ${name} from its extension. Give it: succeedsWithFile('${name}', { contentType: '…' }).`,
+      `The mock cannot tell the type of ${name} from its extension. Give it: succeedsWithFile(200, '${name}', { contentType: '…' }).`,
     );
   }
   const path = resolve(root, name);

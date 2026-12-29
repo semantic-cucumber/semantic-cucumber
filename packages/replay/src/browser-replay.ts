@@ -1,4 +1,5 @@
-import type { DomKeyframe, OutcomeHighlight, ReplayAssets, ReplayCapture, SerializedLocator } from '@semantic-cucumber/system';
+
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { ASSET_DEADLINE_MS, AssetRefetcher, type FetchAsset } from './asset-refetcher';
 import { AssetStore } from './asset-store';
 import { assetUrlsOf, blobUrlsOf, stylesheetUrlsOf } from './asset-urls';
@@ -23,9 +24,9 @@ export interface BrowserReplayOptions {
  * `beforeGesture` before each primitive gesture and, if it intercepts the network, `acceptResponse`
  * for each asset response; everything else happens here.
  */
-export class BrowserReplay<Element> implements ReplayCapture {
-  private readonly listeners: ((keyframe: DomKeyframe) => void)[] = [];
-  private readonly landmarkListeners: ((locator: SerializedLocator, url: string) => void)[] = [];
+export class BrowserReplay<Element> implements Adapters.ReplayCapture {
+  private readonly listeners: ((keyframe: Adapters.DomKeyframe) => void)[] = [];
+  private readonly landmarkListeners: ((locator: Adapters.SerializedLocator, url: string) => void)[] = [];
   private readonly assetStore = new AssetStore();
   private readonly refetcher: AssetRefetcher;
   private readonly capturer: KeyframeCapturer<Element>;
@@ -33,7 +34,7 @@ export class BrowserReplay<Element> implements ReplayCapture {
   private readonly servedStylesheets = new Set<string>();
   private readonly unreadableBlobs = new Set<string>();
   private readonly assetDeadlineMs: number;
-  private openedOn: DomKeyframe | undefined;
+  private openedOn: Adapters.DomKeyframe | undefined;
 
   constructor(
     private readonly scripting: PageScripting<Element>,
@@ -44,16 +45,16 @@ export class BrowserReplay<Element> implements ReplayCapture {
     this.capturer = new KeyframeCapturer(scripting, options.rrwebBundle ?? rrwebBundle);
   }
 
-  onKeyframe(listener: (keyframe: DomKeyframe) => void): void {
+  onKeyframe(listener: (keyframe: Adapters.DomKeyframe) => void): void {
     this.listeners.push(listener);
   }
 
-  onLandmark(listener: (locator: SerializedLocator, url: string) => void): void {
+  onLandmark(listener: (locator: Adapters.SerializedLocator, url: string) => void): void {
     this.landmarkListeners.push(listener);
   }
 
   /** A target the scenario waited for, shown on the page at `url`: the sign the page was ready. */
-  landmark(locator: SerializedLocator, url: string): void {
+  landmark(locator: Adapters.SerializedLocator, url: string): void {
     for (const listener of this.landmarkListeners) listener(locator, url);
   }
 
@@ -65,7 +66,7 @@ export class BrowserReplay<Element> implements ReplayCapture {
     for (const listener of this.listeners) listener(stored);
   }
 
-  async beforeEventReceived(eventName: string, channel?: string): Promise<void> {
+  async beforeMessageReceived(eventName: string, channel?: string): Promise<void> {
     await this.beforeGesture({ verb: 'receive', value: eventName, ...(channel !== undefined ? { channel } : {}) });
   }
 
@@ -89,11 +90,11 @@ export class BrowserReplay<Element> implements ReplayCapture {
     this.capturer.noteScopes(selectors);
   }
 
-  startingPage(): DomKeyframe | undefined {
+  startingPage(): Adapters.DomKeyframe | undefined {
     return this.openedOn;
   }
 
-  async captureOutcome(highlights?: readonly OutcomeHighlight[]): Promise<DomKeyframe | undefined> {
+  async captureOutcome(highlights?: readonly Adapters.OutcomeHighlight[]): Promise<Adapters.DomKeyframe | undefined> {
     const keyframe = await this.capturer.outcome(highlights);
     if (keyframe === undefined) return undefined;
     await this.keepPageBlobs(keyframe);
@@ -126,14 +127,14 @@ export class BrowserReplay<Element> implements ReplayCapture {
     this.refetcher.reached(url);
   }
 
-  async assets(): Promise<ReplayAssets> {
+  async assets(): Promise<Adapters.ReplayAssets> {
     while (this.pendingResponses.size > 0) await Promise.allSettled([...this.pendingResponses]);
     await this.refetcher.settled();
     return this.assetStore.snapshot([...this.refetcher.failures(), ...this.unreadableBlobs]);
   }
 
   // Read right after the capture, while the page that made them still holds them.
-  private async keepPageBlobs(keyframe: DomKeyframe): Promise<void> {
+  private async keepPageBlobs(keyframe: Adapters.DomKeyframe): Promise<void> {
     const unread = blobUrlsOf(keyframe.snapshot, keyframe.url).filter((url) => !this.assetStore.has(url) && !this.unreadableBlobs.has(url));
     if (unread.length === 0) return;
     for (const [url, blob] of await readPageBlobs(this.scripting, unread)) {
@@ -147,7 +148,7 @@ export class BrowserReplay<Element> implements ReplayCapture {
    * that leaves carries references, not the same sheets again. Collection comes first — the fonts
    * and images a sheet points to are only visible in its text.
    */
-  private withStylesheetsStored(keyframe: DomKeyframe): DomKeyframe {
+  private withStylesheetsStored(keyframe: Adapters.DomKeyframe): Adapters.DomKeyframe {
     this.reached(keyframe.url);
     this.refetcher.collect(assetUrlsOf(keyframe.snapshot, keyframe.url));
     const linked = linkServedStylesheets(keyframe.snapshot, keyframe.url, (url) => this.servedStylesheets.has(url));

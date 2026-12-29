@@ -7,7 +7,7 @@ const CHARGE: DeclaredOperation = { name: 'chargeOrder', method: 'POST', path: '
 
 describe('an operation added to an external API the project declares', () => {
   it('reads as generate system would have written both operations at once', () => {
-    const declared = systemSource('payments', 'ExternalAPI', false, '  ', CHARGE);
+    const declared = systemSource('payments', 'ExternalApi', false, '  ', CHARGE);
 
     expect(withOperationAdded(declared, 'payments', REFUND)).toBe(
       [
@@ -23,7 +23,7 @@ describe('an operation added to an external API the project declares', () => {
         "  match: { method: 'POST', path: '/orders/:orderId/refunds' },",
         '});',
         '',
-        'export const payments = Systems.ExternalAPI.create({',
+        'export const payments = Systems.ExternalApi.create({',
         "  name: 'payments',",
         '  operations: { chargeOrder, refundOrder },',
         '});',
@@ -33,7 +33,7 @@ describe('an operation added to an external API the project declares', () => {
   });
 
   it('imports Operation into an API that declared none, its operations still empty', () => {
-    const added = withOperationAdded(systemSource('payments', 'ExternalAPI', false, '  '), 'payments', REFUND);
+    const added = withOperationAdded(systemSource('payments', 'ExternalApi', false, '  '), 'payments', REFUND);
 
     expect(added).toContain("import { Operation, Systems } from '@semantic-cucumber/system';");
     expect(added).toContain('  operations: { refundOrder },');
@@ -43,7 +43,7 @@ describe('an operation added to an external API the project declares', () => {
     const source = [
       "import { Operation, Systems } from '@semantic-cucumber/system';",
       '',
-      'class Payments extends Systems.ExternalAPI.with({',
+      'class Payments extends Systems.ExternalApi.with({',
       "  name: 'payments',",
       '  operations: {',
       '    chargeOrder,',
@@ -60,14 +60,14 @@ describe('an operation added to an external API the project declares', () => {
   });
 
   it('writes a description holding a quote as code that compiles', () => {
-    expect(withOperationAdded(systemSource('payments', 'ExternalAPI', false, '  '), 'payments', { ...REFUND, description: "Refund the customer's order" })).toContain("description: 'Refund the customer\\'s order',");
+    expect(withOperationAdded(systemSource('payments', 'ExternalApi', false, '  '), 'payments', { ...REFUND, description: "Refund the customer's order" })).toContain("description: 'Refund the customer\\'s order',");
   });
 
   it('lists it after the operations declared in place, leaving their own objects whole', () => {
     const source = [
       "import { Operation, Systems } from '@semantic-cucumber/system';",
       '',
-      'export const catalog = Systems.ExternalAPI.create({',
+      'export const catalog = Systems.ExternalApi.create({',
       "  name: 'catalog',",
       '  operations: {',
       '    readProduct: Operation.query({',
@@ -84,14 +84,14 @@ describe('an operation added to an external API the project declares', () => {
   });
 
   it('lists it alone in operations left empty over several lines', () => {
-    const added = withOperationAdded(systemSource('payments', 'ExternalAPI', false, '  ').replace('operations: {}', 'operations: {\n  }'), 'payments', REFUND);
+    const added = withOperationAdded(systemSource('payments', 'ExternalApi', false, '  ').replace('operations: {}', 'operations: {\n  }'), 'payments', REFUND);
 
     expect(added).toContain('  operations: { refundOrder },');
   });
 
   it('joins Operation to the import of the library however the file writes it, never a second import', () => {
-    const doubleQuoted = systemSource('payments', 'ExternalAPI', false, '  ').replace("from '@semantic-cucumber/system';", 'from "@semantic-cucumber/system";');
-    const withoutSemicolon = systemSource('payments', 'ExternalAPI', false, '  ').replace("from '@semantic-cucumber/system';", "from '@semantic-cucumber/system'");
+    const doubleQuoted = systemSource('payments', 'ExternalApi', false, '  ').replace("from '@semantic-cucumber/system';", 'from "@semantic-cucumber/system";');
+    const withoutSemicolon = systemSource('payments', 'ExternalApi', false, '  ').replace("from '@semantic-cucumber/system';", "from '@semantic-cucumber/system'");
 
     expect(withOperationAdded(doubleQuoted, 'payments', REFUND)).toContain('import { Operation, Systems } from "@semantic-cucumber/system";');
     expect(withOperationAdded(doubleQuoted, 'payments', REFUND)?.match(/from "@semantic-cucumber\/system"/g)).toHaveLength(1);
@@ -102,9 +102,9 @@ describe('an operation added to an external API the project declares', () => {
     const source = [
       "import { Systems } from '@semantic-cucumber/system';",
       '',
-      'export const payments = Systems.ExternalAPI.create(paymentsConfig);',
+      'export const payments = Systems.ExternalApi.create(paymentsConfig);',
       '',
-      "export const ledger = Systems.ExternalAPI.create({ name: 'ledger', operations: {} });",
+      "export const ledger = Systems.ExternalApi.create({ name: 'ledger', operations: {} });",
       '',
     ].join('\n');
 

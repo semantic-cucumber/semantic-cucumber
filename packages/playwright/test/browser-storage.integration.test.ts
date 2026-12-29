@@ -2,7 +2,7 @@ import * as http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import type { Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { SessionState } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { PlaywrightBrowserClient } from '../src/playwright-browser-client';
 
 // A login that keeps its token where MSAL and oidc-client-ts do, sets a cookie on a path of its own, and opens a
@@ -17,11 +17,11 @@ const APP = `<!doctype html><html><body>
 
 let server: http.Server;
 let client: PlaywrightBrowserClient;
-let afterLogin: SessionState;
-let afterReset: SessionState;
+let afterLogin: Adapters.SessionState;
+let afterReset: Adapters.SessionState;
 let databasesAfterReset: readonly unknown[];
-let restored: SessionState;
-let afterRemoval: SessionState;
+let restored: Adapters.SessionState;
+let afterRemoval: Adapters.SessionState;
 
 function pageOf(browser: PlaywrightBrowserClient): Page {
   return (browser as unknown as { page: Page }).page;
@@ -59,12 +59,12 @@ afterAll(() => new Promise<void>((resolve) => server.close(() => resolve())));
 describe('the browser of a scenario', () => {
   it('reads a session from sessionStorage too, and its cookies with their attributes', () => {
     expect(afterLogin.sessionStorage).toEqual({ 'oidc.user': 'alice-token' });
-    expect(afterLogin.storage).toEqual({ theme: 'dark' });
+    expect(afterLogin.localStorage).toEqual({ theme: 'dark' });
     expect(afterLogin.cookies.sso).toMatchObject({ value: 'alice-sso', path: '/account', httpOnly: true, sameSite: 'Strict' });
   });
 
   it('starts the next scenario with no cookie, no storage and no database left', () => {
-    expect(afterReset).toEqual({ cookies: {}, storage: {}, sessionStorage: {} });
+    expect(afterReset).toEqual({ cookies: {}, localStorage: {}, sessionStorage: {} });
     expect(databasesAfterReset).toEqual([]);
   });
 
@@ -74,6 +74,6 @@ describe('the browser of a scenario', () => {
   });
 
   it('takes a session away, and only it', () => {
-    expect(afterRemoval).toEqual({ cookies: {}, storage: { cart: 'two mugs' }, sessionStorage: {} });
+    expect(afterRemoval).toEqual({ cookies: {}, localStorage: { cart: 'two mugs' }, sessionStorage: {} });
   });
 });

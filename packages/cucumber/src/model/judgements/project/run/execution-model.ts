@@ -1,4 +1,4 @@
-import type { ReplayAssets } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import type { ApiSystem } from '../../../../analysis/phrases/operations';
 import type { ScenarioEntry } from '../../../facts/project/scenarios';
 import { buildExecution, type Execution, type ScenarioRun } from '../../../facts/run/execution';
@@ -13,7 +13,7 @@ export interface ExecutionReading {
   readonly scenarios: readonly ScenarioEntry[];
   readonly apis: readonly ApiSystem[];
   readonly project: string | null;
-  readonly replayAssets: ReplayAssets | undefined;
+  readonly replayAssets: Adapters.ReplayAssets | undefined;
   /** The expected cases a stack's runs proved, counted as the score counts them. */
   readonly coverageOn: (runs: readonly ScenarioRun[]) => { covered: number; total: number };
 }
@@ -44,7 +44,7 @@ function withResponses(execution: Execution, scenarios: readonly ScenarioEntry[]
   const expectedByKey = new Map(scenarios.map((scenario) => [scenario.key, scenario.outcomes]));
   const byScenario = Object.fromEntries(
     Object.entries(execution.byScenario).map(([key, run]) => {
-      const response = scenarioResponseOf(expectedByKey.get(key) ?? [], run.answeredActs, run.requests);
+      const response = scenarioResponseOf(expectedByKey.get(key) ?? [], run);
       return [key, response === undefined ? run : { ...run, response: answeredInSequence(response, run.sequenceView?.messages) }];
     }),
   );

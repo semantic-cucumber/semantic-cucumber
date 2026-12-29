@@ -21,7 +21,7 @@ const PAGES: FixtureFile[] = [
     path: 'semantics/init.ts',
     text: `
       import { initSemantics } from '@semantic-cucumber/cucumber';
-      import { front } from '@semantic-cucumber/playwright';
+      import { front } from '@semantic-cucumber/system';
       import { CartPage } from './pages/cart.page';
       initSemantics({ pages: [CartPage], infra: front({ baseUrl }) });
     `,
@@ -34,16 +34,16 @@ const KEEPING: FixtureFile[] = [
   {
     path: 'semantics/storage.ts',
     text: `
-      import { key, store, Systems } from '@semantic-cucumber/system';
-      export const shopStorage = Systems.BrowserStorage.create({ name: 'storage:shop', area: 'local', keys: { cart: key('cart') } });
-      export const notesDb = Systems.BrowserDatabase.create({ name: 'db:notes', database: 'notes', stores: { notes: store('notes', { keyPath: 'id' }) } });
+      import { storageKey, indexedStore, Systems } from '@semantic-cucumber/system';
+      export const shopStorage = Systems.BrowserStorage.create({ name: 'storage:shop', area: 'localStorage', keys: { cart: storageKey('cart') } });
+      export const notesDb = Systems.BrowserDatabase.create({ name: 'db:notes', databaseName: 'notes', stores: { notes: indexedStore('notes', { keyPath: 'id' }) } });
     `,
   },
   {
     path: 'semantics/systems/orders.ts',
     text: `
       import { Systems } from '@semantic-cucumber/system';
-      export const orders = Systems.ExternalAPI.create({ name: 'orders', operations: {} });
+      export const orders = Systems.ExternalApi.create({ name: 'orders', operations: {} });
     `,
   },
 ];
@@ -175,7 +175,7 @@ describe('a Then of a front that checks what the use case wrote in what the fron
   it('asks it of a store of a browser database, of a key reached by its name, and of a storage declared on the way', () => {
     const store = thenOn(keeping, 'a note is kept').walk([['operation', 'dataState'], ['occurrence', 'present'], ['system', 'notesDb'], ['part', 'stores.notes']]).current;
     const byName = thenOn(keeping, 'the cart is kept').walk([['operation', 'technical'], ['check', 'holdsIn'], ['occurrence', 'present'], ['page', 'shopStorage'], ['part', 'keys.cart']]).current;
-    const declared = thenOn(projectOf(PAGES), 'the cart is kept').walk([['operation', 'dataState'], ['occurrence', 'present'], ['system', 'newSystem'], ['systemName1', 'shopStorage'], ['area1', 'local'], ['storageKey1', 'cart']]).current;
+    const declared = thenOn(projectOf(PAGES), 'the cart is kept').walk([['operation', 'dataState'], ['occurrence', 'present'], ['system', 'newSystem'], ['systemName1', 'shopStorage'], ['area1', 'localStorage'], ['storageKey1', 'cart']]).current;
 
     expect([store, byName, declared].map((step) => step?.id)).toEqual(['written', 'written', 'written']);
   });
@@ -200,25 +200,25 @@ describe('a Then of a front that declares nothing it keeps yet', () => {
 
   it('asks where the browser keeps it, then under which key', () => {
     const area = thenOn(bare, 'the cart is kept').walk([...NEW, ['systemName1', 'shopStorage']]).current;
-    const storageKey = thenOn(bare, 'the cart is kept').walk([...NEW, ['systemName1', 'shopStorage'], ['area1', 'local']]).current;
+    const storageKey = thenOn(bare, 'the cart is kept').walk([...NEW, ['systemName1', 'shopStorage'], ['area1', 'localStorage']]).current;
 
     expect(area).toMatchObject({ id: 'area1' });
-    expect(ids(area)).toEqual(['local', 'session', 'cookies']);
+    expect(ids(area)).toEqual(['localStorage', 'sessionStorage', 'cookies']);
     expect(storageKey).toMatchObject({ id: 'storageKey1', kind: 'text' });
   });
 
   it('declares the storage with its key, and checks the key', () => {
-    const answers: WizardAnswers = [...NEW, ['systemName1', 'shopStorage'], ['area1', 'local'], ['storageKey1', 'saved-for-later'], ['written', 'asItStands'], ['more1', 'done'], ['file', 'steps/cart.steps.ts']];
+    const answers: WizardAnswers = [...NEW, ['systemName1', 'shopStorage'], ['area1', 'localStorage'], ['storageKey1', 'saved-for-later'], ['written', 'asItStands'], ['more1', 'done'], ['file', 'steps/cart.steps.ts']];
     const walk = thenOn(bare, 'the cart is kept').walk(answers);
 
     expect(written(walk.result?.edit, path.join(bare.root, 'semantics/systems/shop-storage.ts'))).toBe(
       [
-        "import { key, Systems } from '@semantic-cucumber/system';",
+        "import { storageKey, Systems } from '@semantic-cucumber/system';",
         '',
         'export const shopStorage = Systems.BrowserStorage.create({',
         "  name: 'storage:shop-storage',",
-        "  area: 'local',",
-        "  keys: { savedForLater: key('saved-for-later') },",
+        "  area: 'localStorage',",
+        "  keys: { savedForLater: storageKey('saved-for-later') },",
         '});',
         '',
       ].join('\n'),
@@ -229,6 +229,6 @@ describe('a Then of a front that declares nothing it keeps yet', () => {
   it('keeps a cookie as text, the value a cookie holds being seldom JSON', () => {
     const answers: WizardAnswers = [...NEW, ['systemName1', 'shopCookies'], ['area1', 'cookies'], ['storageKey1', 'delivery-offer'], ['written', 'asItStands'], ['more1', 'done'], ['file', 'steps/cart.steps.ts']];
 
-    expect(written(thenOn(bare, 'the cart is kept').walk(answers).result?.edit, path.join(bare.root, 'semantics/systems/shop-cookies.ts'))).toContain("keys: { deliveryOffer: key('delivery-offer', { format: 'text' }) },");
+    expect(written(thenOn(bare, 'the cart is kept').walk(answers).result?.edit, path.join(bare.root, 'semantics/systems/shop-cookies.ts'))).toContain("keys: { deliveryOffer: storageKey('delivery-offer', { format: 'text' }) },");
   });
 });

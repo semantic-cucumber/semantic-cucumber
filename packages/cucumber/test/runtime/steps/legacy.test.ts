@@ -6,6 +6,7 @@ import { wayDependencies } from '../../../src/runtime/steps/ways';
 import { EffectRegistry } from '../../../src/runtime/fact-checks/effects';
 import { ScenarioObservation } from '../../../src/runtime/observation/observation';
 import { dataTable, stepHarness } from './play-step';
+import { builtByLibrary } from '../../built-by-library';
 
 class Customer extends Actor {}
 
@@ -68,10 +69,10 @@ describe('.forLegacyScenarios(): the former body of a shared phrase', () => {
   it('passes a DataTable to the former body of a fact without refusing it, though no check reads it', async () => {
     const { ops, enter, play } = suite();
     const seen: unknown[] = [];
-    const orders = { name: 'db:orders', semanticFamily: 'stored' as const, created: { name: 'db:orders.created', mark: () => 0, since: () => [] } };
+    const events = builtByLibrary({ name: 'bus:orders', semanticFamily: 'message' as const, mark: () => 0, since: () => [] });
     const table = dataTable([{ id: 'o-1' }]);
     ops.Fact('the following order is recorded:')
-      .createdIn(orders)
+      .sent(events)
       .forLegacyScenarios((attached: unknown) => seen.push(attached));
 
     enter('the following order is recorded:', 'the customer is not enabled for the shop in the accounts back office');
@@ -143,7 +144,7 @@ describe('.forLegacyScenarios(): the former body of a shared phrase', () => {
 
 // In an inherited scenario the former body checks the system, the observation must not accuse it.
 describe('a former body, for the observation', () => {
-  const journal = { name: 'socket', form: 'journal' as const, mark: () => 0, since: () => [] as unknown[] };
+  const journal = builtByLibrary({ name: 'socket', form: 'journal' as const, mark: () => 0, since: () => [] as unknown[] });
   const PHRASE = 'a live notification is delivered';
   const sameText = (text: string, pattern: unknown): boolean => text === pattern;
 

@@ -60,7 +60,7 @@ describe('completing what the command line left out', () => {
     expect(await completeRequest({ kind: 'system', name: 'customers' }, layout, translate)).toEqual({
       kind: 'system',
       name: 'customers',
-      family: 'ExternalAPI',
+      family: 'ExternalApi',
       withBehaviour: false,
     });
   });

@@ -1,15 +1,15 @@
-import type { MessageKey, Translate } from '../../i18n';
 import { loadRunConfig, projectTranslator } from '../../configuration/project/run-config';
 import { stackNarrowsTheSuite } from '../../configuration/project/run-stacks';
 import { isPartialRun } from '../../configuration/project/run-filter';
 import { systemBrowser, type Browser } from '../server/serve';
 import { commandOf } from '../../support/arguments';
 import { commandLineOf } from './dispatch/command-options';
+import { outcomeOf } from './command-outcome';
+import type { ExitCode } from './exit-code';
 import { Cli } from './dispatch/cli';
 import { CLI_COMMANDS } from './dispatch/cli-commands';
 import { projectSourcesOf, routeOptionsOf } from './command-line/project-options';
 import { RunOptions } from './run/run-options';
-import { shownPath } from '../../configuration/project/shown-path';
 import { serveOverStdio } from '../lsp/serve-stdio';
 import { launchedBy, projectInPlace, useOf } from '../../workspace/registry/project-in-place';
 import { registersProject } from '../../workspace/registry/registration';
@@ -24,7 +24,8 @@ export type { ProjectsAccess } from '../../workspace/registry/user-registry';
 export { servesInThisProcess } from '../server/serve-project';
 export { resolveIntegrationBase } from '../../configuration/project/integration-base';
 export { terminalConsole } from './painted-console';
-export { modelFileName } from '../../model/facts/run/frozen-model';
+export { modelFileName } from '../../configuration/project/reports-layout';
+export { EXIT_CODE } from './exit-code';
 export { exitsOnceDone } from './process-exit';
 export type { Console } from './console';
 
@@ -38,27 +39,21 @@ export function main(
   browser: Browser = systemBrowser,
   projects: ProjectsAccess = userProjects(),
   settings: UserSettingsFile = userSettingsFile(),
-): number | Promise<number> {
+): ExitCode | Promise<ExitCode> {
   // Before anything else: a line written on the standard output would break the protocol's stream.
   if (argv[0] === 'lsp') return serveOverStdio();
   const startedAt = new Date();
-  const outcome = withUnreadableFilesSaid(() => dispatch(argv, console, browser, projects, settings), console, projectTranslator(process.cwd(), process.env));
+  const outcome = outcomeOf(() => dispatch(argv, console, browser, projects, settings), console);
   if (!registersProject(argv, projects.env)) return outcome;
   const record = (): void => recordProjectUse(argv, startedAt, projects, console);
   if (typeof outcome === 'number') {
     record();
     return outcome;
   }
-  return outcome.then(
-    (code) => {
-      record();
-      return code;
-    },
-    (error: unknown) => {
-      record();
-      throw error;
-    },
-  );
+  return outcome.then((code) => {
+    record();
+    return code;
+  });
 }
 
 /** Registers the project a command played in. A convenience: whatever goes wrong here never fails the command. */
@@ -86,36 +81,13 @@ function recordProjectUse(argv: readonly string[], startedAt: Date, projects: Pr
   }
 }
 
-/** The file-system refusals a command may meet: said as a path, not as a Node stack. */
-const UNREADABLE = new Set(['EACCES', 'EPERM']);
-
-function unreadablePathOf(error: unknown): string | undefined {
-  const failure = error as { code?: unknown; path?: unknown } | undefined;
-  return typeof failure?.code === 'string' && UNREADABLE.has(failure.code) && typeof failure.path === 'string' ? failure.path : undefined;
-}
-
-function withUnreadableFilesSaid(command: () => number | Promise<number>, console: Console, translate: Translate<MessageKey>): number | Promise<number> {
-  const said = (error: unknown): number => {
-    const unreadable = unreadablePathOf(error);
-    if (unreadable === undefined) throw error;
-    console.err(translate('cli.cannotRead', { path: shownPath(unreadable) }));
-    return 1;
-  };
-  try {
-    const outcome = command();
-    return typeof outcome === 'number' ? outcome : outcome.catch(said);
-  } catch (error) {
-    return said(error);
-  }
-}
-
 function dispatch(
   argv: readonly string[],
   console: Console,
   browser: Browser,
   projects: ProjectsAccess,
   settings: UserSettingsFile,
-): number | Promise<number> {
+): ExitCode | Promise<ExitCode> {
   const translate = projectTranslator(process.cwd(), process.env);
   const projectHere = () => projectInPlace({ cwd: process.cwd(), root: process.cwd(), rootGiven: false }) !== undefined;
   return new Cli(CLI_COMMANDS).play(argv, { console, translate, browser, settings, projects, projectHere });

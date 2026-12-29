@@ -11,7 +11,7 @@ const reserveDown: Dependency = { ...reserve, failing: true } as Dependency;
 const ordersTable: Dependency = { name: 'orders.find', system: 'orders-db', failing: false, family: 'database', key: 'orders-db:find' } as Dependency;
 const unresolved: Dependency = { name: 'inventory.unknown', system: 'inventory', failing: false, family: 'partner' } as Dependency;
 
-const theEvent = { text: 'the payment of the order is received', role: 'action', semantic: true, operation: 'EventReceived' };
+const theEvent = { text: 'the payment of the order is received', role: 'action', semantic: true, operation: 'MessageReceived' };
 const aGesture = { text: 'the customer opens the order', role: 'action', semantic: true };
 const checking = (...keys: string[]) => ({ text: 'the stock is reserved', role: 'outcome', semantic: true, systems: keys.map((key) => ({ key })) });
 const checkingAbsence = (key: string) => ({ text: 'nothing is reserved', role: 'outcome', semantic: true, systems: [{ key, absent: true }] });

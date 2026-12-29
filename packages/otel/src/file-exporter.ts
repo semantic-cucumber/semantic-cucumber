@@ -2,7 +2,7 @@ import { appendFileSync } from 'node:fs';
 import type { ExportResult } from '@opentelemetry/core';
 import { ExportResultCode } from '@opentelemetry/core';
 import type { ReadableSpan, SpanExporter } from '@opentelemetry/sdk-trace-base';
-import { SEQUENCE_FORMAT_VERSION, type SequenceTraceLine } from '@semantic-cucumber/sequence-format';
+import { SEQUENCE_FORMAT, type SequenceTraceLine } from '@semantic-cucumber/sequence-format';
 import { readSpan, toSequenceSpanRecord } from './mapping';
 
 /**
@@ -34,7 +34,7 @@ export class FileExporter implements SpanExporter {
 
   private lineFor(span: ReadableSpan): string {
     const line: SequenceTraceLine = {
-      formatVersion: SEQUENCE_FORMAT_VERSION,
+      format: SEQUENCE_FORMAT,
       span: toSequenceSpanRecord(readSpan(span)),
     };
     return `${JSON.stringify(line)}\n`;

@@ -1,4 +1,4 @@
-import type { ActionCases, ProjectSnapshot, Ratio } from './project-snapshot';
+import type { UseCaseCases, ProjectSnapshot, Ratio } from './project-snapshot';
 import { percentOf, pointsBetween } from '../../../model/judgements/project/coverage/percent';
 
 /** How much a domain moved, by the measure its change speaks of. */
@@ -8,14 +8,14 @@ export interface DomainMove {
 }
 
 /** The cases an action gained, or lost. */
-export interface ActionCasesMove {
+export interface UseCaseCasesMove {
   readonly action: string;
   readonly cases: readonly string[];
 }
 
 /** What moved between two snapshots, each with what explains it; nothing that did not move. */
 export type Change =
-  | { readonly kind: 'cases'; readonly from: Ratio; readonly to: Ratio; readonly gained: readonly ActionCasesMove[]; readonly lost: readonly ActionCasesMove[] }
+  | { readonly kind: 'cases'; readonly from: Ratio; readonly to: Ratio; readonly gained: readonly UseCaseCasesMove[]; readonly lost: readonly UseCaseCasesMove[] }
   | { readonly kind: 'bare'; readonly action: string; readonly domain: string; readonly covered: number; readonly expected: number }
   | { readonly kind: 'scenarios'; readonly from: number; readonly to: number; readonly domains: readonly DomainMove[] }
   | { readonly kind: 'quality'; readonly from: number; readonly to: number; readonly domains: readonly DomainMove[] }
@@ -52,28 +52,28 @@ function casesChange(before: ProjectSnapshot, after: ProjectSnapshot): Change | 
   const from = before.measures.cases;
   const to = after.measures.cases;
   if (from === undefined || to === undefined || (from.covered === to.covered && from.total === to.total)) return undefined;
-  const formerly = new Map(before.actions.map((action) => [action.name, action]));
-  const now = new Map(after.actions.map((action) => [action.name, action]));
+  const formerly = new Map(before.useCases.map((action) => [action.name, action]));
+  const now = new Map(after.useCases.map((action) => [action.name, action]));
   // A new action's cases are told by `bare` when some are missing; covered from the start, they are gained here.
-  const gained = after.actions.flatMap((action) => moved(action.name, action.covered, formerly.get(action.name)?.covered ?? []));
-  const lost = before.actions.flatMap((action) => (now.has(action.name) ? moved(action.name, action.covered, now.get(action.name)!.covered) : []));
+  const gained = after.useCases.flatMap((action) => moved(action.name, action.covered, formerly.get(action.name)?.covered ?? []));
+  const lost = before.useCases.flatMap((action) => (now.has(action.name) ? moved(action.name, action.covered, now.get(action.name)!.covered) : []));
   return { kind: 'cases', from, to, gained: biggestFirst(gained), lost: biggestFirst(lost) };
 }
 
-function moved(action: string, these: readonly string[], those: readonly string[]): ActionCasesMove[] {
+function moved(action: string, these: readonly string[], those: readonly string[]): UseCaseCasesMove[] {
   const cases = these.filter((kind) => !those.includes(kind));
   return cases.length === 0 ? [] : [{ action, cases }];
 }
 
-function biggestFirst(moves: ActionCasesMove[]): ActionCasesMove[] {
+function biggestFirst(moves: UseCaseCasesMove[]): UseCaseCasesMove[] {
   return moves.sort((left, right) => right.cases.length - left.cases.length || left.action.localeCompare(right.action));
 }
 
 /** The actions that appeared without all their cases: what brings a case coverage down while the project grows. */
 function bareActions(before: ProjectSnapshot, after: ProjectSnapshot): Change[] {
-  const known = new Set(before.actions.map((action) => action.name));
-  return after.actions
-    .filter((action: ActionCases) => !known.has(action.name) && action.covered.length < action.expected.length)
+  const known = new Set(before.useCases.map((action) => action.name));
+  return after.useCases
+    .filter((action: UseCaseCases) => !known.has(action.name) && action.covered.length < action.expected.length)
     .sort((left, right) => left.covered.length / left.expected.length - right.covered.length / right.expected.length)
     .map((action) => ({ kind: 'bare' as const, action: action.name, domain: action.domain, covered: action.covered.length, expected: action.expected.length }));
 }
@@ -109,7 +109,7 @@ function listMoves(before: readonly string[] | undefined, after: readonly string
 }
 
 function runChanges(before: ProjectSnapshot, after: ProjectSnapshot): Change[] {
-  const sameSource = before.source.kind === after.source.kind && before.source.name === after.source.name;
+  const sameSource = before.measuredBy.kind === after.measuredBy.kind && before.measuredBy.id === after.measuredBy.id;
   if (!sameSource || before.run === undefined || after.run === undefined || before.run.total === 0 || after.run.total === 0) return [];
   const changes: Change[] = [];
   const green = (run: NonNullable<ProjectSnapshot['run']>): number => percentOf(run.passed, run.total);

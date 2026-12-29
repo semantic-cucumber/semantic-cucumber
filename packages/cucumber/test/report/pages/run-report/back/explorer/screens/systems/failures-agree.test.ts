@@ -41,7 +41,7 @@ const models = [
 describe('the failures the Systems view counts', () => {
   it('are, for each system, the scenarios whose dependency on it the model plays failing', () => {
     const scenarios = buildScenarios(models, () => 'orders').map((scenario) => ({ ...scenario, failures: systemsShownDown(scenario) }));
-    const entries = buildSystemEntries({ scenarios, thirdParties: [], seededOf: () => [] });
+    const entries = buildSystemEntries({ scenarios, thirdParties: [], declaredSystems: [], seededOf: () => [] });
     const failingOf = (system: string): string[] =>
       models.filter((scenario) => scenario.dependencies.some((dependency) => dependency.system === system && dependency.failing)).map((scenario) => scenario.key);
 

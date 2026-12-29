@@ -154,7 +154,7 @@ describe('When.ActorPerforms(…).via', () => {
   });
 
   it('refuses .via outside When', () => {
-    const { ways } = choosingWay(() => undefined, 'the {actor} opens the board', undefined, 0, 'the URL');
+    const { ways } = choosingWay(() => undefined, { pattern: 'the {actor} opens the board', operation: 'ActorPerforms' }, undefined, 0, 'the URL');
     expect(() => ways.via('the tab', () => undefined)).toThrow(/only available on When.ActorPerforms/);
   });
 });
@@ -199,5 +199,44 @@ describe('When.ActorPerforms(phrase) alone', () => {
     const phraseAlone = When.ActorPerforms as unknown as (pattern: string) => unknown;
 
     expect(() => phraseAlone('the {customer} opens the board')).toThrow(/ActorPerforms\('the \{customer\} opens the board', …\) expects a callback/);
+  });
+});
+
+describe('When.ActorInteractsWithUI(…).via', () => {
+  it('plays the way the current variant names', async () => {
+    const { dependencies, run } = hooks();
+    const { When, play } = registered(dependencies);
+    const played: string[] = [];
+
+    When.ActorInteractsWithUI('the {customer} opens the board', 'the URL', () => played.push('url')).via('the tab', () => played.push('tab'));
+
+    await run('Open the board · via the tab', () => play('the customer opens the board'));
+    expect(played).toEqual(['tab']);
+  });
+
+  it('quotes the primitive the step is written with when its default way has no name', () => {
+    const { When } = registered();
+
+    expect(() => When.ActorInteractsWithUI('the {customer} opens the board', () => undefined).via('the tab', () => undefined)).toThrow(
+      "Write When.ActorInteractsWithUI('the {customer} opens the board', '‹default way›', callback).via('the tab', …).",
+    );
+  });
+
+  it('quotes the primitive when a way asks for the arguments one by one', () => {
+    const { When } = registered();
+
+    expect(() => When.ActorInteractsWithUI('the {customer} opens the board', 'the URL', () => undefined).via('the tab', ((first: unknown, second: unknown) => [first, second]) as never)).toThrow(
+      /ActorInteractsWithUI way "the tab"/,
+    );
+  });
+});
+
+describe('a step with ways a refusal left unplayed', () => {
+  it('does not fail its variant, which proves nothing but broke nothing', async () => {
+    const { dependencies, run } = hooks();
+    const chosen = choosingWay(() => undefined, { pattern: 'opens the board', operation: 'When.ActorPerforms' }, dependencies, 0, 'the URL');
+    chosen.ways.via('the tab', () => undefined);
+
+    await expect(run('Open · via the tab', async () => chosen.leftUnplayed())).resolves.toBeUndefined();
   });
 });

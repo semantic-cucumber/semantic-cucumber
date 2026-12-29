@@ -1,7 +1,7 @@
 import * as http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import type { SerializedLocator } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { PlaywrightBrowserClient } from '../src/playwright-browser-client';
 
 // A cart with two lines, each with its own Remove, a Checkout kept twice for two screen sizes, and a password field
@@ -21,6 +21,7 @@ const PAGE = `<!doctype html><html><body>
   <p class="notice" hidden>Saved yesterday</p><p class="notice">Saved</p>
   <table class="orders" hidden><tr><td>A-1</td></tr></table>
   <p id="done" style="min-height:1em"></p>
+  <label for="size">Size</label> <select id="size" multiple><option value="1">2</option><option value="2">Two</option><option value="3">Three</option></select>
   <script>
     for (const button of document.querySelectorAll('button')) {
       button.onclick = () => (document.getElementById('done').textContent = button.className || button.textContent);
@@ -28,8 +29,8 @@ const PAGE = `<!doctype html><html><body>
   </script>
 </body></html>`;
 
-const remove: SerializedLocator = { kind: 'role', role: 'button', name: 'Remove' };
-const checkout: SerializedLocator = { kind: 'css', value: 'button.checkout' };
+const remove: Adapters.SerializedLocator = { kind: 'role', role: 'button', name: 'Remove' };
+const checkout: Adapters.SerializedLocator = { kind: 'css', value: 'button.checkout' };
 const text = { selectKind: 'css' as const, data: '(element) => ({ text: element.textContent })', mode: 'state' as const, capture: false };
 const notices = { ...text, subject: 'notices', select: '.notice' };
 const drawn = { ...text, subject: 'drawn', select: '#drawn', data: '(element) => ({ label: element.getAttribute("aria-label") })' };
@@ -135,5 +136,43 @@ describe('the reference client, reading what a projection finds', () => {
   it('sees shown a scope one of whose elements is displayed, whichever comes first in the page', async () => {
     expect(await client.isVisible(notices)).toBe(true);
     expect(await client.isVisible({ ...text, subject: 'orders', select: '.orders', items: 'tr' })).toBe(false);
+  });
+});
+
+describe('an option of a list asked by one text', () => {
+  const size: Adapters.SerializedLocator = { kind: 'css', value: '#size' };
+  const chosen = { subject: 'chosen', select: '#size', selectKind: 'css' as const, data: '(element) => ({ values: Array.from(element.selectedOptions).map((option) => option.value) })', mode: 'state' as const, capture: false };
+
+  it('is the one of that value, before one of that label', async () => {
+    await client.navigate('/');
+
+    await client.select(size, '2');
+
+    expect((await client.snapshot(chosen)).items).toEqual([{ values: ['2'] }]);
+  });
+
+  it('is found by its label where no value is that text, in a list of several too', async () => {
+    await client.navigate('/');
+
+    await client.select(size, ['Three', '2']);
+
+    expect((await client.snapshot(chosen)).items).toEqual([{ values: ['2', '3'] }]);
+  });
+
+  it('is still the one asked when the list is filled again before it can be chosen', async () => {
+    await client.navigate('/');
+    const page = (client as unknown as { page: import('playwright').Page }).page;
+    await page.evaluate(() => {
+      const list = document.getElementById('size') as HTMLSelectElement;
+      list.disabled = true;
+      setTimeout(() => {
+        list.prepend(new Option('Zero', '0'));
+        list.disabled = false;
+      }, 300);
+    });
+
+    await client.select(size, ['3']);
+
+    expect((await client.snapshot(chosen)).items).toEqual([{ values: ['3'] }]);
   });
 });

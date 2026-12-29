@@ -1,3 +1,4 @@
+import { CATALOGS } from '../../../../../src/i18n';
 import { describe, expect, it } from 'vitest';
 import type { HubView } from '../../../../../src/workspace/sharing/hub-state';
 import type { HubPanel } from '../../../../../src/report/pages/shared/hub/hub-offer';
@@ -38,7 +39,7 @@ describe("the shared repository's panel, as the server draws it", () => {
         name: 'GitLab',
         steps: [
           { text: 'Create an empty, private project: New project → Create blank project, visibility Private (a README is fine).', note: 'In the team\'s group, so that all its members can reach it. A telling name, such as shop-semantic.' },
-          { text: 'Restrict its page: Settings → General → Visibility → Pages: Only project members.', note: 'The reports hold scenario names, routes and real payloads.' },
+          { text: 'If you publish the pages of the report, restrict them: Settings → General → Visibility → Pages: Only project members.', note: 'The reports hold scenario names, routes and real payloads.' },
           { text: 'Copy its SSH URL: Code → Clone with SSH, such as git@gitlab.com:team/shop-semantic.git.', note: 'Your machine must be able to push to it with your SSH key, as to your other repositories.' },
         ],
       },
@@ -47,7 +48,7 @@ describe("the shared repository's panel, as the server draws it", () => {
         name: 'GitHub',
         steps: [
           { text: 'Create an empty, private repository: New repository, Private (a README is fine).', note: 'In the team\'s organisation. A telling name, such as shop-semantic.' },
-          { text: 'Make its page private: Settings → Pages, source GitHub Actions, visibility Private.', note: 'A private page needs GitHub Enterprise Cloud; without it, publish no page of a public repository.' },
+          { text: 'If you publish the pages of the report, make them private: Settings → Pages, source GitHub Actions, visibility Private.', note: 'Without GitHub Enterprise Cloud, the page of a private repository is public on the internet too.' },
           { text: 'Copy its SSH URL: Code → SSH, such as git@github.com:team/shop-semantic.git.', note: 'Your machine must be able to push to it with your SSH key.' },
         ],
       },
@@ -65,6 +66,13 @@ describe("the shared repository's panel, as the server draws it", () => {
     ],
     title: 'Repository associated',
     warning: 'Publish sends the reports of the services out of your machine: scenario names, routes, observed payloads. Check that the repository is private.',
+    pages: {
+      question: CATALOGS.en['hub.pages.question'],
+      without: CATALOGS.en['hub.pages.without'],
+      withoutSay: CATALOGS.en['hub.pages.withoutSay'],
+      with: CATALOGS.en['hub.pages.with'],
+      withSay: CATALOGS.en['hub.pages.warning'],
+    },
     later: 'Later',
     publish: 'Publish now',
   },
@@ -190,6 +198,8 @@ const words: HubScriptWords = {
   files: ['1 file written', '2 files written'],
   removed: ['1 file cleared', '2 files cleared'],
   pushed: ['1 project published to {url}', '2 projects published to {url}'],
+  pushedAlone: ['1 project published alone to {url}', '2 projects published alone to {url}'],
+  pages: { warning: 'Anyone may read the pages.', unserved: 'No job serves them.', undecided: 'Nobody chose the pages.', declined: 'The refusal is kept.', left: 'Old pages stay.' },
   unchanged: 'Nothing new to publish to {url}',
   added: ['1 run added from {url}', '2 runs added from {url}'],
   nothingNew: 'Nothing new in {url}',
@@ -250,6 +260,24 @@ describe("what the panel's script says", () => {
     files: [{ project: 'orders', file: 'semantic.config.ts' }],
   },
 ]);
+  });
+
+  it("shows under a refused address git's own words, when the server sent them", () => {
+    expect(urlCheckOf({ ok: false, answer: { said: 'No repository at this URL.', detail: 'remote: Repository not found.' } }, words)).toEqual({
+      failed: true,
+      said: 'No repository at this URL.',
+      detail: 'remote: Repository not found.',
+    });
+  });
+
+  it("shows under a failed exchange git's own words, when the server sent them", () => {
+    expect(exchangeShownOf('publish', { ok: false, answer: { said: 'The branch is protected.', detail: 'remote: GitLab: You are not allowed to push code' } }, 'git@x:shop.git', words)).toEqual({
+      title: 'Publishing failed',
+      state: 'ko',
+      said: 'The branch is protected.',
+      detail: 'remote: GitLab: You are not allowed to push code',
+      files: null,
+    });
   });
 
   it('tells each exchange while it runs, then how it ended, its title saying a failure as its sentence does', () => {

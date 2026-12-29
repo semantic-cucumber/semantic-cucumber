@@ -2,6 +2,7 @@
 export interface MeasuredChange {
   readonly system: string;
   readonly systemName?: string;
+  readonly partsRead?: readonly string[];
 }
 
 /** The real name of what changed: the label shown may shorten it (`inventory:reservations → reserveStock`). */
@@ -10,7 +11,8 @@ export function changedPartOf(measured: MeasuredChange): string {
 }
 
 export function madeByOperation(measured: MeasuredChange, system: string, operation: string): boolean {
-  return changedPartOf(measured) === `${system}:${operation}`;
+  const part = `${system}:${operation}`;
+  return changedPartOf(measured) === part || (measured.partsRead?.includes(part) ?? false);
 }
 
 /** A change no step checked, made to the part a key names or to one of its leaves: `db:orders.order.created` for `db:orders.order`. */

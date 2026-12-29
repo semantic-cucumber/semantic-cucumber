@@ -1,3 +1,4 @@
+import { sayUnknownConfigurationKeysOnce } from './configuration/project/schema/configuration-notice';
 import {
   After as cucumberAfter,
   AfterAll as cucumberAfterAll,
@@ -10,7 +11,6 @@ import {
   When as cucumberWhen,
   supportCodeLibraryBuilder,
 } from '@cucumber/cucumber';
-import { catalogue, currentStep, usage } from './runtime/diagnostics/diagnostics-state';
 import {
   Actor,
   HumanActor,
@@ -21,17 +21,20 @@ import {
   WebhookActor,
   ServiceActor,
 } from './runtime/actors/actor';
+import { FrontAnonymousActor, FrontHumanActor, refuseBackActorsOnAFront } from './runtime/actors/front-actors';
 import { ActorTypeRegistry, type ActorConstructor, type ActorType } from './runtime/actors/actor-registry';
 import { useHttp } from './runtime/systems/http-client';
+import { offerHeldSystemsReader } from './runtime/systems/held-readers';
+import { heldSystemsOfSuite } from './runtime/systems/held-systems';
 import { beginScenarioTrace, endScenarioTrace } from './model/scenario-trace';
 import { useSessionCapture } from './runtime/actors/authentication';
 import { browserSessions } from './runtime/front/browser-session';
 import { settleThePlayedPage } from './runtime/front/front-acts';
 import { forgetTheScreen } from './runtime/front/screen-access';
 import { pageLoading } from './runtime/front/browser-spans';
-import { beforeEventPublished, useEvents } from './runtime/systems/event-transport';
+import { beforeMessagePublished, useMessageTransport } from './runtime/systems/event-transport';
 import { resolveTransports } from './runtime/systems/transports';
-import type { Infra } from './runtime/systems/infra';
+import type { DeclaredInfra, Infra } from './runtime/systems/infra';
 import { usePages, type AnyPage } from './runtime/front/pages';
 import { openTheDrivers } from './runtime/systems/drivers-opening';
 import { CurrentActors } from './runtime/actors/current-actors';
@@ -42,8 +45,6 @@ import { ScenarioClock } from './vocabulary/time/scenario-clock';
 import { scenarioTimeline } from './vocabulary/time/scenario-timeline';
 import { instantNamedBy } from './vocabulary/table-cells/timestamp-cell';
 import { builtInSlotTypes } from './vocabulary/slots/built-in-slot-types';
-import { installDiagnostics } from './runtime/diagnostics/enable';
-import { shouldUseColour } from './runtime/diagnostics/report';
 import { withKeywordOperations, type WithKeywordOperations } from './runtime/steps/semantic-operations';
 import { wayDependencies } from './runtime/steps/ways';
 import { legacyDependencies } from './runtime/steps/legacy';
@@ -59,10 +60,11 @@ import { StepReads, outcomePlan } from './runtime/replay/step-reads';
 import { assertionEvidence } from './runtime/fact-checks/assertion-evidence';
 import { endOfRunNoticesTakenOver, executionReportAttached } from './report/generation/end-of-run-notices';
 import { outsideRunNotice } from './report/generation/outside-run-notice';
-import { outsideRunGapsOf } from './model/judgements/project/run/outside-run-gaps';
-import { BUS_SETTLE_BOUND_MS, formatLateBuses } from './runtime/observation/bus-settling';
-import { openScenarioChannels, unobservedChannelsNotice } from './runtime/systems/unobserved-channels';
-import { formatViewsBuiltLate } from './runtime/steps/views-built-late';
+import { outsideRunGapsOf } from './model/judgements/project/run/gaps/outside-run-gaps';
+import { BUS_SETTLE_BOUND_MS } from './runtime/observation/bus-settling';
+import { unobservedLog } from './runtime/observation/closing/unobserved-log';
+import { openScenarioChannels } from './runtime/systems/scenario-channels';
+import { unobservedNoticesOf, unobservedOfRun } from './model/judgements/project/run/unobserved/unobserved-notices';
 import { unmeasuredSystemsOf } from './runtime/observation/unmeasured';
 import { observedRunsNotice } from './report/generation/observation-gaps';
 import { identityOf } from './vocabulary/scenario-identity';
@@ -84,8 +86,8 @@ import { BusTaps, MessageTouches } from './runtime/observation/touches/message-t
 import { readRunVariables } from './configuration/project/run-variables';
 import { loadRunConfig, mountPointsOf, projectTranslator } from './configuration/project/run-config';
 import { useDeclaredSecretNames } from './configuration/project/secret-names';
-import { ApiCalls } from '@semantic-cucumber/system';
 import {
+  ApiCalls,
   declaredMountPoints,
   useMountPoints,
   closeDeclaredViews,
@@ -109,6 +111,7 @@ import {
   optionalHttpDriver,
   busDrivers,
   SYSTEM_VERSION,
+  FrontInfra,
 } from '@semantic-cucumber/system/internal';
 import { REQUIRED_SYSTEM, systemVersionProblem } from './runtime/systems/system-version';
 import { StepMatcher } from './analysis/phrases/matcher';
@@ -117,7 +120,6 @@ import { describeSharedPhraseCollisions, sharedPhraseCollisions } from './analys
 import { describeArticleHints } from './analysis/checks/article-hint';
 import { describeParameterTypeCoincidences, parameterTypeCoincidences, registryOwner } from './analysis/checks/parameter-type-coincidences';
 import { attributedToCaller } from './support/caller-attribution';
-import { createStepDefinitions } from './runtime/steps/step-definitions';
 import { SystemRegistry } from './runtime/systems/systems';
 import { librarySlotTypes } from './runtime/actors/actor-slot-types';
 
@@ -128,56 +130,67 @@ import { librarySlotTypes } from './runtime/actors/actor-slot-types';
  */
 export * from '@cucumber/cucumber';
 export type { Duration } from './vocabulary/time/duration';
-export type { Instant, InstantBound } from '@semantic-cucumber/system';
+export type { Instant, InstantBound } from './vocabulary/time/instant';
 export { now } from './vocabulary/time/now';
+export { ValueIs } from './vocabulary/expected-values/value-is';
 
 // The step combinators, offered here so that a steps file imports only this package. `system` stays
 // external to this bundle: they are its own functions, one instance, whatever the importer.
 export { within, throughout, immediately } from '@semantic-cucumber/system';
+export { once, type OnceShown } from './runtime/front/once';
 export type { Within, Throughout, RecordedRequest, ReceivedCall, CompositeDelta, NamedPartsDelta } from '@semantic-cucumber/system';
 
 // `Actor` stays internal: exported as a type (a constraint), never as a value, so it cannot be extended. A project
 // extends a concrete kind: `HumanActor`, `SystemActor` or one of the triggers.
 export type { Actor };
+export type { UIActor } from './runtime/actors/actor-acts';
 export type { HumanActor, SystemActor, CronActor, ConsumerActor, WebhookActor, ServiceActor };
 
 // Typing `Actors.` lets autocompletion reveal the declarable kinds without knowing the class names.
+/** The natures an actor of the project can have, and `create` for `Given.Actor`. */
 export const Actors = {
+  /** A person using the application. Extend it for each of your user types. */
   Human: HumanActor,
+  /** A signed-out user, with no credentials. It cannot be extended. */
   Anonymous: AnonymousActor,
+  /** A machine calling the API, when `Cron`, `Consumer`, `Webhook` and `Service` do not fit. */
   System: SystemActor,
+  /** A machine triggered by a clock, such as a scheduled task. */
   Cron: CronActor,
+  /** A machine triggered by a message of a broker or a stream. */
   Consumer: ConsumerActor,
+  /** A third party calling back over HTTP. */
   Webhook: WebhookActor,
+  /** Another service calling directly, within a request. */
   Service: ServiceActor,
+  /**
+   * What a `Given.Actor` callback returns:
+   *
+   * ```ts
+   * Given.Actor('{actorName} is an {actorType}',
+   *   ({ actorName, actorType }) => Actors.create(actorName, actorType));
+   * ```
+   *
+   * The operation checks an actor was returned: otherwise a forgotten return would pass and the next step fail far
+   * from its cause.
+   */
+  create: createActor,
 } as const;
+/** @internal Given to a project by the entry of the front. */
+export const frontActors = { Human: FrontHumanActor, Anonymous: FrontAnonymousActor, create: createActor } as const;
 export type { Credentials } from './runtime/actors/actor';
-export type { SessionCookie } from '@semantic-cucumber/system';
-export type { TransportsConfig } from './runtime/systems/transports';
+export type { MessageFactory, SessionCookie } from '@semantic-cucumber/system';
 export type { Infra } from './runtime/systems/infra';
 export {
   type HttpClient,
-  type HttpConfig,
-  type HttpRequest,
   type HttpResponse,
   type HttpResponseHeaders,
   type HttpMethod,
   type HttpRoute,
-  type Send,
 } from './runtime/systems/http-client';
-export type { NarrativeRole } from './vocabulary/steps/narrative-role';
-export type { StepPattern } from './vocabulary/steps/step-pattern';
-export { type StepEntry } from './runtime/steps/step-catalogue';
-export { type StepUsage } from './runtime/steps/usage-log';
-export { type CurrentStep } from './runtime/steps/current-step';
 export type { Ways } from './runtime/steps/ways';
 export type { Legacy, LegacyCode } from './runtime/steps/legacy';
 export type { SemanticActors, SemanticTypes, SemanticTypeNames, SemanticTypesLoaded, SemanticMessageFactories, Named, Attachment } from './runtime/steps/named-slots';
-export { type RoleMismatch } from './runtime/diagnostics/role-mismatch';
-export {
-  type SemanticGroup,
-  type SemanticOperation,
-} from './vocabulary/steps/convention';
 export {
   type UseCase,
   type InputOf,
@@ -189,16 +202,16 @@ export {
 } from './runtime/use-cases/use-case';
 export type { HttpAccess } from './vocabulary/outcome-kind';
 export { ActorProperty, type ActorPropertyDefinition } from './runtime/actors/actor-property';
-/** An event, declared once by its producer: `Events.message({ topic, event, factory, key })`. */
+/** An event, declared once by its producer: `Messages.create({ topic, name, factory, key })`. */
 export {
-  Events,
-  type MessageEvent,
-  type MessageEventDefinition,
+  Messages,
+  type Message,
+  type MessageDefinition,
 } from './runtime/use-cases/event';
 /**
- * DOM observation: a page is a route-scoped lens on `Systems.Browser`; an element projects `Dom → object(s)`
+ * DOM observation: a page is a route-scoped lens on the browser; an element projects `Dom → object(s)`
  * asserted by row-match, like a published message. `UI.components.` says what an element is, `UI.by.` how to find it, and
- * the page owns them. `Browser` keeps only `route`, a navigation fact rather than a DOM query.
+ * the page owns them. `Browser` reads what no element holds: the route, the local and session storages, and the cookies.
  */
 export {
   UI,
@@ -206,11 +219,15 @@ export {
   Kind,
   PageRole,
   type Page,
-  type AnyPage, type PageScope, type ScopeRoot, type PlainLocator, type WholeScreen,
+  type AnyPage, type PageScope, type ScopeRoot, type PlainLocator, type AriaRole, type WholeScreen,
   type Selector,
   type Locator,
   type Actionable,
   type ActionTarget,
+  type BrowserReading,
+  type ChoiceHandle,
+  type DialogHandle,
+  type DisclosureHandle,
   type ElementTarget,
   type CaughtObservable,
   type ShownObservable,
@@ -222,52 +239,36 @@ export {
  */
 export { type ThenUi } from './runtime/front/ui';
 /**
- * Sending an event, at runtime: the incoming event is given first to a `When.EventReceived` callback, the
+ * Sending an event, at runtime: the incoming event is given first to a `When.MessageReceived` callback, the
  * infra plugs in `publish` and the message factories of the channel.
  */
 export {
-  useEvents,
-  type EventConfig,
-  type IncomingEvent,
+  type MessageDelivery,
   type MessageAddress,
-  type MessageFactory,
   type MessageHeaders,
-  type OutgoingMessage,
-  type Publish,
 } from './runtime/systems/event-transport';
 /**
  * A DataTable passed to `should.contain` or `should.containExactly` is read towards the observed type; `<null>`/`<any>`
  * express NULL and a field that does not matter.
  */
 export {
-  cellMatches,
-  NULL_CELL,
-  ANY_CELL,
-  type ObservedRow,
   type ExpectedRow,
   type ExpectedTable,
-  type Change,
 } from './runtime/fact-checks/row-match';
 /** What a `Then` observed, as its callback reads it: the type a helper declares to take it and keep `should` on what it gives back. */
 export { type Observed } from './runtime/observed-values/observed-types';
-/**
- * Systems live in `@semantic-cucumber/system`, which a steps file never imports (a `grep` checks it). Only what holds
- * state stays here: the current scenario's observation and the hooks.
- */
-export { type Movement } from './runtime/observation/observation';
-
 export {
   type ActorConstructor,
   type ActorType,
 } from './runtime/actors/actor-registry';
+
+offerHeldSystemsReader(() => heldSystemsOfSuite());
 
 /**
  * Filled by `Then.Fact` proofs at registration, read by the `Before` hook to deduce from a pickle what the scenario
  * will observe.
  */
 const effects = new EffectRegistry();
-
-export { type DeclaredSystem } from './runtime/systems/systems';
 
 /**
  * Adopted when the run starts. Read before each scenario to call their `reset`, and to tell what is declared
@@ -299,21 +300,19 @@ export interface SemanticOptions {
    * registers the drivers and carries the transports, so the corpus handles neither and declares one family per line.
    *
    * ```ts
-   * const infra = back({ baseUrl }).withDatabase({ … }).withApi({ baseUrl: mockUrl });
+   * const infra = back({ baseUrl }).withDatabase({ url: databaseUrl }).withExternalApis({ mockUrl });
    * initSemantics({ actors, infra });
    * ```
    *
    * Or a function that builds it once its addresses exist, awaited before the library's first hook: the suite whose
    * containers start in the test process (Testcontainers) and that cannot await at the top of a CommonJS module.
    */
-  readonly infra?: Infra | (() => Promise<Infra>);
+  readonly infra?: DeclaredInfra | (() => Promise<DeclaredInfra>);
   /**
-   * Apart from systems: a page is a route-scoped lens on `Systems.Browser`. The library sets their journal
+   * Apart from systems: a page is a route-scoped lens on the browser. The library sets their journal
    * elements' observers (toasters) before the first scenario.
    */
   readonly pages?: readonly AnyPage[];
-  /** Narrative role mismatches, reported at the end of the run. */
-  readonly diagnostics?: boolean;
 }
 
 /**
@@ -331,14 +330,15 @@ export function initSemantics(options: SemanticOptions): void {
   // A system of another version than the one this release was built against breaks anywhere, far from the cause.
   const systemProblem = systemVersionProblem(REQUIRED_SYSTEM, SYSTEM_VERSION);
   if (systemProblem !== undefined) throw new Error(systemProblem);
+  sayUnreadConfiguration();
   applyMountPoints();
   useDeclaredSecretNames(process.cwd());
   const { infra } = options;
   const builtLater = typeof infra === 'function' ? infra : undefined;
   const sutCalls = new SutCallRecorder();
-  if (builtLater !== undefined) buildInfraBeforeAll(builtLater, sutCalls);
+  if (builtLater !== undefined) buildInfraBeforeAll(builtLater, sutCalls, options.actors);
   // First: the corpus's systems ask for their driver at the first scenario, so it is injected now, unconnected.
-  else wireInfra(typeof infra === 'function' ? undefined : infra, sutCalls);
+  else wireInfra(typeof infra === 'function' ? undefined : infra, sutCalls, options.actors);
   defineActors(options.actors);
   usePages(options.pages ?? []);
   // The first step hook declared: the connection's calls must fall neither into the routes a When calls nor
@@ -358,10 +358,14 @@ export function initSemantics(options: SemanticOptions): void {
   if (builtLater !== undefined || sutCalls.aimed) captureSutCalls(sutCalls);
   captureSentMessages();
 
-  if (options.diagnostics === true) enableDiagnostics();
-
   observeEffects();
   recordReplays();
+}
+
+// Under the project's own command, nothing else says it; each worker of a parallel run loads the suite once more.
+function sayUnreadConfiguration(): void {
+  if (process.env['CUCUMBER_WORKER_ID'] !== undefined) return;
+  sayUnknownConfigurationKeysOnce(process.cwd(), () => projectTranslator(process.cwd(), process.env), (text) => process.stderr.write(`${text}\n`));
 }
 
 // Read from semantic-cucumber.json, which `run` read too: the same mount points place the mocks and set the application's variables.
@@ -372,25 +376,28 @@ function applyMountPoints(): void {
   useMountPoints(mountPoints);
 }
 
-function wireInfra(infra: Infra | undefined, sutCalls: SutCallRecorder): void {
+function wireInfra(declared: DeclaredInfra | undefined, sutCalls: SutCallRecorder, actors: SemanticOptions['actors'] = {}): void {
+  if (declared instanceof FrontInfra) refuseBackActorsOnAFront(actors);
+  // What back() and front() build carries its wiring at run time, out of their published types.
+  const infra = declared as Infra | undefined;
   infra?.activate();
   const { http, events } = resolveTransports(infra);
   if (http !== undefined) useHttp(http);
   if (http?.baseUrl !== undefined) sutCalls.aimAt(http.baseUrl);
   executionLog.recordSutCallsUnrecorded(http?.baseUrl === undefined);
-  if (events !== undefined) useEvents(events);
+  if (events !== undefined) useMessageTransport(events);
 }
 
 // Declared before the library's other hooks, so its drivers exist when they start them.
-function buildInfraBeforeAll(build: () => Promise<Infra>, sutCalls: SutCallRecorder): void {
+function buildInfraBeforeAll(build: () => Promise<DeclaredInfra>, sutCalls: SutCallRecorder, actors: SemanticOptions['actors']): void {
   (cucumberBeforeAll as unknown as (options: { timeout: number }, handler: () => Promise<void>) => void)({ timeout: INFRA_BUILD_TIMEOUT_MS }, async () => {
-    let infra: Infra;
+    let infra: DeclaredInfra;
     try {
       infra = await build();
     } catch (error) {
       throw new Error(`The infra given to initSemantics could not be built: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
     }
-    wireInfra(infra, sutCalls);
+    wireInfra(infra, sutCalls, actors);
   });
 }
 
@@ -427,7 +434,7 @@ function recordReplays(): void {
     afterStep: cucumberAfterStep as never,
     after: cucumberAfter as never,
     afterAll: (options, handler) => cucumberAfterAll(options, handler),
-    beforeEventPublished,
+    beforeMessagePublished,
     capture: replayCapture,
     recordReplay: (scenario, keyframes) => executionLog.recordReplay(scenario, keyframes),
     recordAssets: (assets) => executionLog.recordReplayAssets(assets),
@@ -436,14 +443,11 @@ function recordReplays(): void {
   });
 }
 
-const definitions = createStepDefinitions({
-  catalogue,
-  usage,
-  currentStep,
-  given: attributedToCaller(cucumberGiven) as never,
-  when: attributedToCaller(cucumberWhen) as never,
-  then: attributedToCaller(cucumberThen) as never,
-});
+const definitions = {
+  Given: attributedToCaller(cucumberGiven) as never,
+  When: attributedToCaller(cucumberWhen) as never,
+  Then: attributedToCaller(cucumberThen) as never,
+};
 
 // Cucumber's types are reused as is, so users get the overloads they know; the only forced typing is confined here.
 // `withKeywordOperations` attaches the semantic operations (`Given.Actor`, `When.ActorPerforms`…), which register
@@ -475,15 +479,18 @@ const legacy = legacyDependencies(cucumberBefore as never, (text) => phraseCompi
 const useCaseTag = useCaseTagDependencies(cucumberBefore as never);
 const operationDeps = { effects: effectDependencies, phrases, legacy, useCaseTag };
 
+/** Declares a step that sets the scene, with `Given.Actor`, `Given.Fact` and the other operations. */
 export const Given = withKeywordOperations('Given', definitions.Given, operationDeps) as unknown as WithKeywordOperations<
   typeof cucumberGiven,
   'Given'
 >;
 const declaredWays = wayDependencies(cucumberBefore as never, cucumberAfter as never);
+/** Declares the step that acts, with `When.ActorPerforms`, `When.MessageReceived` or `When.ActorInteractsWithUI`. */
 export const When = withKeywordOperations('When', definitions.When, {
   ...operationDeps,
   ways: declaredWays,
 }) as unknown as WithKeywordOperations<typeof cucumberWhen, 'When'>;
+/** Declares a step that checks, with `Then.Fact`, `Then.Result` or `Then.HttpStatus`. */
 export const Then = withKeywordOperations('Then', definitions.Then, operationDeps) as unknown as WithKeywordOperations<
   typeof cucumberThen,
   'Then'
@@ -495,34 +502,6 @@ export const Then = withKeywordOperations('Then', definitions.Then, operationDep
 // Attached once `Then.Fact` exists: a pass-through to `Then.Fact(…).holdsIn(Browser.route)`.
 attachUiThens(Then as never, cucumberBefore as never, lazyRuntimeMatcher(), cucumberAfter as never);
 
-/**
- * Called once from support code:
- *
- * ```ts
- * import { enableDiagnostics } from '@semantic-cucumber/cucumber';
- * enableDiagnostics();
- * ```
- *
- * Without it no hook is installed: the import replacement's promise comes before convenience.
- */
-export function enableDiagnostics(): void {
-  installDiagnostics({
-    usage,
-    currentStep,
-    beforeStep: cucumberBeforeStep as never,
-    afterAll: cucumberAfterAll as never,
-    write: (text) => process.stdout.write(text),
-    colour: shouldUseColour(process.env, process.stdout.isTTY === true),
-    translate: projectTranslator(process.cwd(), process.env),
-  });
-}
-
-/**
- * @internal — through `initSemantics`.
- *
- * The phrases are matched with what Cucumber registered — parameter and actor types — read at the
- * first scenario, once every support file is loaded: a type defined after `initSemantics` counts.
- */
 /** What the hooks of a run share: when it started and what watching cost. */
 interface RunTracking {
   startedAt: number;
@@ -562,7 +541,11 @@ function observeEffects(): void {
     ...watchedSystems(runConfig, tracking, apiCalls),
     nextReadTurn,
     settleBuses: async (scenario) => {
-      if (!(await settleBuses(BUS_SETTLE_BOUND_MS))) executionLog.recordLateOnTheBus(scenario);
+      const { late, unverified } = await settleBuses(BUS_SETTLE_BOUND_MS);
+      unobservedLog.record(scenario, [
+        ...late.map((system) => ({ reason: 'busLate' as const, system, waitedMs: BUS_SETTLE_BOUND_MS })),
+        ...unverified.map((system) => ({ reason: 'busUnverified' as const, system })),
+      ]);
     },
     settlePage: settleThePlayedPage,
     matches: (text, pattern) => runtimeMatcher().matches(text, pattern),
@@ -594,7 +577,7 @@ function lazyRuntimeMatcher(): () => StepMatcher {
 
 function stepObservationOf(busTaps: BusTaps, runConfig: ReturnType<typeof loadRunConfig>, apiCalls: ApiCalls): StepObservation {
   return new StepObservation([
-    new TableTouches(() => sqlDatabases(sqlDrivers()), () => systems.states(), runConfig.watchUndeclared?.ignore ?? [], ROW_LIMITS),
+    new TableTouches(() => sqlDatabases(sqlDrivers()), systems, runConfig.watchUndeclared?.ignore ?? [], ROW_LIMITS),
     new MockTouches({ mappings: async () => (await optionalHttpDriver()?.mappings?.()) ?? [] }, () => systems.apiOperations(), ROW_LIMITS.maxText),
     new CallTouches(apiCalls, () => systems.apiOperations(), ROW_LIMITS.maxText),
     new MessageTouches(() => busTaps.buses(), () => systems.topicJournals().map((journal) => journal.name), ROW_LIMITS.maxText),
@@ -652,7 +635,7 @@ function observationRecords(): Pick<ObservationDependencies, RecordKey> {
   };
 }
 
-type WatchedSystems = 'declaredJournals' | 'declares' | 'declaredStates' | 'declaredPresentStates' | 'undeclaredTables' | 'undeclaredCalls' | 'staticMappings';
+type WatchedSystems = 'declaredJournals' | 'declares' | 'watchedStates' | 'watchedPresentStates' | 'undeclaredTables' | 'undeclaredCalls' | 'staticMappings';
 
 function watchedSystems(runConfig: ReturnType<typeof loadRunConfig>, tracking: RunTracking, apiCalls: ApiCalls): Pick<ObservationDependencies, WatchedSystems> {
   return {
@@ -660,9 +643,9 @@ function watchedSystems(runConfig: ReturnType<typeof loadRunConfig>, tracking: R
     declaredJournals: () => systems.journals(),
     // A page is declared by `pages`; an external API's mock server is reset by the infra.
     declares: (journal) => isPageJournal(journal) || isApiOperation(journal) || systems.holds(journal),
-    declaredStates: () => systems.states(),
-    declaredPresentStates: () => systems.presentStates(),
-    undeclaredTables: new UndeclaredTables(runConfig.watchUndeclared ?? {}, sqlDrivers, () => systems.states(), tracking.undeclaredTablesCost),
+    watchedStates: () => systems.watchedStates(),
+    watchedPresentStates: () => systems.watchedPresentStates(),
+    undeclaredTables: new UndeclaredTables(runConfig.watchUndeclared ?? {}, sqlDrivers, systems, tracking.undeclaredTablesCost),
     undeclaredCalls: pageLoading.watched(new UndeclaredCalls(apiCalls, () => systems.declaredRoutes())),
     staticMappings: new StaticMappings(mockMappingIds, () => systems.declaredRoutes()),
   };
@@ -694,7 +677,9 @@ function collectUnplayedSteps(): UnplayedSteps {
     ['AMBIGUOUS', ambiguousSteps],
   ]);
   (cucumberAfter as unknown as (handler: (parameter: UnplayedScenarioParameter) => void) => void)((parameter) => {
-    executionLog.recordOutcome(identityOf(parameter), (parameter.result?.status ?? 'UNKNOWN').toLowerCase());
+    const scenario = identityOf(parameter);
+    executionLog.recordOutcome(scenario, (parameter.result?.status ?? 'UNKNOWN').toLowerCase());
+    unobservedLog.record(scenario, viewsBuiltLate().map((view) => ({ reason: 'viewBuiltLate' as const, system: String((view as { name?: unknown }).name) })));
     const collected = unplayedSteps.get(parameter.result?.status ?? '');
     if (collected === undefined) return;
     for (const step of parameter.pickle?.steps ?? []) if (step.text !== undefined) collected.add(step.text);
@@ -731,9 +716,7 @@ function endOfRunNotices(tracking: RunTracking, stepObservation: StepObservation
     formatWatchCost(tracking.watchCost.summary(), spentMs, translate),
     formatWatchCost(tracking.undeclaredTablesCost.summary(), spentMs, translate, UNDECLARED_TABLES_NOTICE),
     stepObservation === undefined ? '' : observationNotice(stepObservation.spentMs(), stepObservation.unwatched(), translate),
-    formatLateBuses(executionLog.snapshotLateOnTheBus().map((late) => late.scenario), translate),
-    unobservedChannelsNotice(translate),
-    formatViewsBuiltLate(viewsBuiltLate(), translate),
+    ...unobservedNoticesOf(unobservedOfRun(unobservedLog.snapshot())).map(({ text }) => `\n${translate(text.key, text.params)}`),
     describeArticleHints([...unplayed.undefinedSteps], semanticPhrases(supportCodeLibraryBuilder), runtimeMatcher(), translate).join('\n'),
     describeSharedPhraseCollisions(
       sharedPhraseCollisions(
@@ -786,13 +769,6 @@ const BOOTSTRAP_TIMEOUT_MS = 120_000;
 // A first run pulls the images its containers start from: minutes, not seconds.
 const INFRA_BUILD_TIMEOUT_MS = 600_000;
 
-/**
- * ```ts
- * const Customer = actorTypes.define('customer', {
- *   authorization: () => `Bearer ${generateCustomerToken()}`,
- * });
- * ```
- */
 const actorTypes = new ActorTypeRegistry();
 
 /** Fed by the parameter types. */
@@ -824,17 +800,6 @@ function refuseReservedActorName(name: string): void {
   }
 }
 
-/**
- * What a `Given.Actor` callback returns:
- *
- * ```ts
- * Given.Actor('{actorName} is an {actorType}',
- *   ({ actorName, actorType }) => createActor(actorName, actorType));
- * ```
- *
- * The operation checks an actor was returned: otherwise a forgotten return would pass and the next step fail far
- * from its cause.
- */
-export function createActor<T extends Actor>(name: string, type: ActorType<T>): T {
+function createActor<T extends Actor>(name: string, type: ActorType<T>): T {
   return currentActors.require().create(name, type);
 }

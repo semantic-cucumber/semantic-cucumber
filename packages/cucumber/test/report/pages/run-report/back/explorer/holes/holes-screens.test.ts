@@ -82,7 +82,7 @@ describe('the holes of the use cases', () => {
   it('says that no hole was detected, and what a hole is, when it lists none', () => {
     const { list } = holesOf(withoutHole);
 
-    expect(text(list)).toBe('No hole detected. A hole is an effect no scenario of its use case checks.');
+    expect(text(list)).toBe('No hole detected. A hole is an effect observed during a use case that none of its scenarios checks in full.');
   });
 
   it('names each use case with the count of its unchecked effects, and opens the payload of an effect', () => {

@@ -1,4 +1,4 @@
-import type { SerializedLocator } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { callArguments } from './source-text';
 import { COMPONENT_SPELLING, factoryNameOf, LOCATOR_SPELLING, writtenAsComponent, writtenAsLocator } from '../../vocabulary/page-spelling';
 
@@ -47,7 +47,7 @@ const SIMPLE_KINDS = ['testId', 'label', 'text', 'css'] as const;
  * by `read`. A value computed at run time (a variable that is no constant, a template's holes) cannot be read without
  * running: undefined, never a guess.
  */
-export function readLocator(text: string, read: ReadString = literalOnly): SerializedLocator | undefined {
+export function readLocator(text: string, read: ReadString = literalOnly): Adapters.SerializedLocator | undefined {
   const trimmed = text.trim();
   const factory = WRITTEN_LOCATOR.exec(trimmed);
   if (factory === null) return undefined;
@@ -70,7 +70,7 @@ export function readLocator(text: string, read: ReadString = literalOnly): Seria
   return value === undefined ? undefined : { kind: SIMPLE_KINDS.find((simple) => simple === kind)!, value };
 }
 
-function roleLocator(roleArgument: string, nameArgument: string | undefined, read: ReadString): SerializedLocator | undefined {
+function roleLocator(roleArgument: string, nameArgument: string | undefined, read: ReadString): Adapters.SerializedLocator | undefined {
   const role = read(roleArgument);
   if (role === undefined) return undefined;
   if (nameArgument === undefined) return { kind: 'role', role };
@@ -84,7 +84,7 @@ function roleLocator(roleArgument: string, nameArgument: string | undefined, rea
   return { kind: 'role', role, name, ...(fields.exact === 'false' ? { exact: false } : {}) };
 }
 
-function labelLocator(valueArgument: string, optionsArgument: string | undefined, read: ReadString): SerializedLocator | undefined {
+function labelLocator(valueArgument: string, optionsArgument: string | undefined, read: ReadString): Adapters.SerializedLocator | undefined {
   const value = read(valueArgument);
   const fields = optionsArgument === undefined ? {} : optionsOf(optionsArgument, ['exact']);
   if (value === undefined || fields === undefined || !isBooleanWritten(fields.exact)) return undefined;

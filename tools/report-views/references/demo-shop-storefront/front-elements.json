@@ -537,15 +537,14 @@
     ],
     "shot": {
      "box": {
-      "height": 252.09375,
+      "height": 119.25,
       "width": 752,
       "x": 454,
       "y": 42.78125
      },
      "frame": 5,
      "nodeIds": [
-      201,
-      215
+      201
      ],
      "scenario": "catalog/reviews.feature:31|A customer rates a product and comments on it"
     },
@@ -3271,21 +3270,21 @@
     "description": "×2 copies",
     "family": "touch",
     "id": "action:/orders:0",
-    "name": "o-1002",
+    "name": "o-1001",
     "route": "/orders",
     "scenarios": [],
     "shot": {
      "box": {
       "height": 24,
-      "width": 940.171875,
+      "width": 918.34375,
       "x": 92.59375,
       "y": 262.546875
      },
-     "frame": 1,
+     "frame": 3,
      "nodeIds": [
       73
      ],
-     "scenario": "orders/history.feature:13|The history lists the customer's orders"
+     "scenario": "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu"
     },
     "slot": "/orders|link||tqx1ik",
     "type": "link"
@@ -3295,7 +3294,7 @@
     "description": "×2 copies",
     "family": "touch",
     "id": "action:/orders:1",
-    "name": "Hide o-1002 from my history",
+    "name": "Hide o-1001 from my history",
     "route": "/orders",
     "scenarios": [
      "orders/history.feature:20|Hiding an order removes it from the history"
@@ -3307,11 +3306,11 @@
       "x": 1127.109375,
       "y": 256.96875
      },
-     "frame": 1,
+     "frame": 3,
      "nodeIds": [
       77
      ],
-     "scenario": "orders/history.feature:13|The history lists the customer's orders"
+     "scenario": "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu"
     },
     "slot": "/orders|button||zkht6v",
     "type": "button"
@@ -3453,7 +3452,7 @@
       "x": 74,
       "y": 142.0625
      },
-     "frame": 3,
+     "frame": 2,
      "nodeIds": [
       60
      ],
@@ -3476,7 +3475,7 @@
       "x": 74,
       "y": 332.4375
      },
-     "frame": 3,
+     "frame": 2,
      "nodeIds": [
       64
      ],
@@ -3499,7 +3498,7 @@
       "x": 689.796875,
       "y": 144.0625
      },
-     "frame": 3,
+     "frame": 2,
      "nodeIds": [
       73
      ],
@@ -3571,7 +3570,7 @@
       "x": 74,
       "y": 237.25
      },
-     "frame": 3,
+     "frame": 2,
      "nodeIds": [
       62
      ],
@@ -3872,34 +3871,6 @@
    },
    {
     "element": {
-     "key": "closeDeliveryOffer",
-     "route": "*",
-     "used": 2
-    },
-    "family": "touch",
-    "locator": "UI.components.button('Close the delivery offer')",
-    "region": true,
-    "scenarios": [
-     "home/delivery-offer.feature:10|A visitor closes the delivery offer, and the browser remembers it",
-     "account/account-menu.feature:54|A click elsewhere closes the account menu"
-    ],
-    "shot": {
-     "box": {
-      "height": 20.78125,
-      "width": 20.796875,
-      "x": 1247.203125,
-      "y": 6.640625
-     },
-     "frame": 1,
-     "nodeIds": [
-      37
-     ],
-     "scenario": "home/delivery-offer.feature:10|A visitor closes the delivery offer, and the browser remembers it"
-    },
-    "type": "button"
-   },
-   {
-    "element": {
      "key": "create",
      "route": "/admin",
      "used": 2
@@ -4005,6 +3976,33 @@
       102
      ],
      "scenario": "catalog/stock.feature:48|Cancelling the alert offers to set it again"
+    },
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "closeDeliveryOffer",
+     "route": "*",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Close the delivery offer')",
+    "region": true,
+    "scenarios": [
+     "home/delivery-offer.feature:10|A visitor closes the delivery offer, and the browser remembers it"
+    ],
+    "shot": {
+     "box": {
+      "height": 20.78125,
+      "width": 20.796875,
+      "x": 1247.203125,
+      "y": 6.640625
+     },
+     "frame": 1,
+     "nodeIds": [
+      37
+     ],
+     "scenario": "home/delivery-offer.feature:10|A visitor closes the delivery offer, and the browser remembers it"
     },
     "type": "button"
    },
@@ -4878,25 +4876,6 @@
        },
        {
         "index": 9,
-        "key": "closeDeliveryOffer",
-        "layout": true,
-        "name": "closeDeliveryOffer",
-        "noImage": {
-         "key": "front.element.noRunImage"
-        },
-        "place": {
-         "key": "front.allPages"
-        },
-        "use": {
-         "key": "front.catalog.usedBy",
-         "params": {
-          "count": 2
-         }
-        },
-        "used": true
-       },
-       {
-        "index": 10,
         "key": "create",
         "layout": false,
         "name": "create",
@@ -4913,7 +4892,7 @@
         "used": true
        },
        {
-        "index": 11,
+        "index": 10,
         "key": "signIn",
         "layout": false,
         "name": "signIn",
@@ -4930,7 +4909,7 @@
         "used": true
        },
        {
-        "index": 12,
+        "index": 11,
         "key": "addAddress",
         "layout": false,
         "name": "addAddress",
@@ -4947,7 +4926,7 @@
         "used": true
        },
        {
-        "index": 13,
+        "index": 12,
         "key": "cancelAlert",
         "layout": false,
         "name": "cancelAlert",
@@ -4955,6 +4934,25 @@
          "key": "front.element.noRunImage"
         },
         "place": "A product",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 13,
+        "key": "closeDeliveryOffer",
+        "layout": true,
+        "name": "closeDeliveryOffer",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
         "use": {
          "key": "front.catalog.usedBy",
          "params": {
@@ -5978,21 +5976,21 @@
     "description": "×2 copies",
     "family": "touch",
     "id": "action:/orders:0",
-    "name": "o-1002",
+    "name": "o-1001",
     "route": "/orders",
     "scenarios": [],
     "shot": {
      "box": {
       "height": 24,
-      "width": 940.171875,
+      "width": 918.34375,
       "x": 92.59375,
       "y": 262.546875
      },
-     "frame": 1,
+     "frame": 3,
      "nodeIds": [
       73
      ],
-     "scenario": "orders/history.feature:13|The history lists the customer's orders"
+     "scenario": "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu"
     },
     "slot": "/orders|link||tqx1ik",
     "type": "link"
@@ -6002,7 +6000,7 @@
     "description": "×2 copies",
     "family": "touch",
     "id": "action:/orders:1",
-    "name": "Hide o-1002 from my history",
+    "name": "Hide o-1001 from my history",
     "route": "/orders",
     "scenarios": [
      "orders/history.feature:20|Hiding an order removes it from the history"
@@ -6014,11 +6012,11 @@
       "x": 1127.109375,
       "y": 256.96875
      },
-     "frame": 1,
+     "frame": 3,
      "nodeIds": [
       77
      ],
-     "scenario": "orders/history.feature:13|The history lists the customer's orders"
+     "scenario": "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu"
     },
     "slot": "/orders|button||zkht6v",
     "type": "button"
@@ -6160,7 +6158,7 @@
       "x": 74,
       "y": 142.0625
      },
-     "frame": 3,
+     "frame": 2,
      "nodeIds": [
       60
      ],
@@ -6183,7 +6181,7 @@
       "x": 74,
       "y": 332.4375
      },
-     "frame": 3,
+     "frame": 2,
      "nodeIds": [
       64
      ],
@@ -6206,7 +6204,7 @@
       "x": 689.796875,
       "y": 144.0625
      },
-     "frame": 3,
+     "frame": 2,
      "nodeIds": [
       73
      ],
@@ -6278,7 +6276,7 @@
       "x": 74,
       "y": 237.25
      },
-     "frame": 3,
+     "frame": 2,
      "nodeIds": [
       62
      ],
@@ -6764,7 +6762,7 @@
        {
         "index": 20,
         "layout": false,
-        "name": "o-1002",
+        "name": "o-1001",
         "noImage": {
          "key": "front.element.noRunImage"
         },
@@ -6789,7 +6787,7 @@
        {
         "index": 21,
         "layout": false,
-        "name": "Hide o-1002 from my history",
+        "name": "Hide o-1001 from my history",
         "noImage": {
          "key": "front.element.noRunImage"
         },
@@ -7605,21 +7603,21 @@
     "description": "×2 copies",
     "family": "touch",
     "id": "action:/orders:0",
-    "name": "o-1002",
+    "name": "o-1001",
     "route": "/orders",
     "scenarios": [],
     "shot": {
      "box": {
       "height": 24,
-      "width": 940.171875,
+      "width": 918.34375,
       "x": 92.59375,
       "y": 262.546875
      },
-     "frame": 1,
+     "frame": 3,
      "nodeIds": [
       73
      ],
-     "scenario": "orders/history.feature:13|The history lists the customer's orders"
+     "scenario": "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu"
     },
     "slot": "/orders|link||tqx1ik",
     "type": "link"
@@ -7629,7 +7627,7 @@
     "description": "×2 copies",
     "family": "touch",
     "id": "action:/orders:1",
-    "name": "Hide o-1002 from my history",
+    "name": "Hide o-1001 from my history",
     "route": "/orders",
     "scenarios": [
      "orders/history.feature:20|Hiding an order removes it from the history"
@@ -7641,11 +7639,11 @@
       "x": 1127.109375,
       "y": 256.96875
      },
-     "frame": 1,
+     "frame": 3,
      "nodeIds": [
       77
      ],
-     "scenario": "orders/history.feature:13|The history lists the customer's orders"
+     "scenario": "account/account-menu.feature:29|Choosing an entry opens its page and closes the menu"
     },
     "slot": "/orders|button||zkht6v",
     "type": "button"
@@ -7787,7 +7785,7 @@
       "x": 74,
       "y": 142.0625
      },
-     "frame": 3,
+     "frame": 2,
      "nodeIds": [
       60
      ],
@@ -7810,7 +7808,7 @@
       "x": 74,
       "y": 332.4375
      },
-     "frame": 3,
+     "frame": 2,
      "nodeIds": [
       64
      ],
@@ -7833,7 +7831,7 @@
       "x": 689.796875,
       "y": 144.0625
      },
-     "frame": 3,
+     "frame": 2,
      "nodeIds": [
       73
      ],
@@ -7905,7 +7903,7 @@
       "x": 74,
       "y": 237.25
      },
-     "frame": 3,
+     "frame": 2,
      "nodeIds": [
       62
      ],

@@ -4,7 +4,7 @@ import { durationMs } from './within';
  * The mirror of `within`: the assertion must pass at every round over the whole window, and stops at the first fault.
  *
  * ```ts
- * Then.Fact('the session {id:string} remains open').holdsIn(db, throughout('3s'), (db, { id }) => db.sessionOf(id), (session) => session.should.match({ open: true }));
+ * Then.Fact('no shipment is created').not.createdIn(shipmentsDb.tables.shipments, throughout('3s'));
  * ```
  *
  * A bounded guarantee, never a proof: three seconds of stability say nothing of the fourth. Opt-in, because it always
@@ -18,7 +18,15 @@ export interface Throughout {
 /** Frequent enough to catch a flip, spaced enough not to hammer a database. */
 const DEFAULT_POLL = 250;
 
-/** `throughout('3s')`, `throughout('3s', '500ms')`, `throughout(3_000, 500)`. */
+/**
+ * Requires a check to pass during the whole delay, typically an absence. It stops at the first failure, so a check
+ * that passes has waited the whole delay. Written `throughout('3s')`, `throughout('3s', '500ms')` to choose how often
+ * it reads, or `throughout(3_000, 500)`.
+ *
+ * ```ts
+ * .not.createdIn(orders.tables.orders, throughout('3s'))
+ * ```
+ */
 export function throughout(
   budget: number | `${number}s` | `${number}ms`,
   pollEvery: number | `${number}s` | `${number}ms` = DEFAULT_POLL,

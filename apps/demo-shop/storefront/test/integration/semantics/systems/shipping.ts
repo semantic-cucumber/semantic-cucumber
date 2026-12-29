@@ -5,4 +5,4 @@ const shipmentOfOrder = Operation.query({
   match: { method: 'GET', path: '/orders/:orderId/shipment' },
 });
 
-export const shipping = Systems.ExternalAPI.create({ name: 'shipping', operations: { shipmentOfOrder } });
+export const shipping = Systems.ExternalApi.create({ name: 'shipping', operations: { shipmentOfOrder } });

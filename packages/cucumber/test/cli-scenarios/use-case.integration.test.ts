@@ -22,7 +22,7 @@ function shop(): ProjectFiles {
     'semantics/actors/customer.actor.ts': CUSTOMER_ACTOR,
     'semantics/actors/merchandiser.actor.ts': MERCHANDISER_ACTOR,
     'semantics/domains/ordering/use-cases.ts': ORDERING_USE_CASES,
-    'semantics/events/inventory.ts': INVENTORY_EVENTS,
+    'semantics/messages/inventory.ts': INVENTORY_EVENTS,
   };
 }
 
@@ -36,7 +36,7 @@ const stampTypeAtRoot = (eventName: string, payload: unknown) => ({ ...(payload 
 
 const infra = back({ baseUrl: 'http://localhost:3000' }).withBus({
   url: 'kafka://localhost:9092',
-  messageFactories: { json: (eventName, payload) => ({ type: eventName, payload }), inventory: stampTypeAtRoot },
+  messageFactories: { json: (messageName, payload) => ({ type: messageName, payload }), inventory: stampTypeAtRoot },
 });
 
 initSemantics({
@@ -49,8 +49,8 @@ async function askedFactoryOfNewEvent(terminal: CliTerminal): Promise<void> {
   await terminal.answer('What does the use case do', 'Reorder the missing stock');
   await terminal.answer('Its name', '');
   await terminal.choose('Which domain', 'catalog');
-  await terminal.choose('What triggers it', 'an event received');
-  await terminal.choose('Which event', 'a new event');
+  await terminal.choose('What triggers it', 'a message received');
+  await terminal.choose('Which message', 'a new message…');
   await terminal.choose('Which service publishes it', 'inventory');
   await terminal.choose('Its topic', 'inventory');
   await terminal.answer('Its name on the wire', 'StockLow');
@@ -134,8 +134,8 @@ describe('generate use-case, in a terminal', () => {
     await terminal.answer('Its name', '');
     await terminal.choose('Which domain', 'a new domain');
     await terminal.answer('The new domain', 'purchasing');
-    await terminal.choose('What triggers it', 'an event received');
-    await terminal.choose('Which event', 'stockShortage');
+    await terminal.choose('What triggers it', 'a message received');
+    await terminal.choose('Which message', 'stockShortage');
 
     expect(await terminal.exitCode()).toBe(0);
     const useCases = project.read('semantics/domains/purchasing/use-cases.ts');
@@ -152,18 +152,18 @@ describe('generate use-case, in a terminal', () => {
     await terminal.answer('What does the use case do', 'Reorder the missing stock');
     await terminal.answer('Its name', '');
     await terminal.choose('Which domain', 'catalog');
-    await terminal.choose('What triggers it', 'an event received');
+    await terminal.choose('What triggers it', 'a message received');
     await terminal.waitFor('── inventory');
-    await terminal.choose('Which event', 'a new event');
+    await terminal.choose('Which message', 'a new message…');
     await terminal.choose('Which service publishes it', 'inventory');
     await terminal.choose('Its topic', 'inventory');
     await terminal.answer('Its name on the wire', 'StockLow');
     await terminal.answer('Its constant', '');
 
     expect(await terminal.exitCode()).toBe(0);
-    expect(project.read('semantics/events/inventory.ts')).toContain("export const stockLow = Events.message<StockLow>({ topic: 'inventory', event: 'StockLow' });");
+    expect(project.read('semantics/messages/inventory.ts')).toContain("export const stockLow = Messages.create<StockLow>({ topic: 'inventory', name: 'StockLow' });");
     expect(project.read('semantics/domains/catalog/use-cases.ts')).toContain('message: stockLow,');
-    await terminal.waitFor('its type StockLow, empty in semantics/events/inventory.ts');
+    await terminal.waitFor('its type StockLow, empty in semantics/messages/inventory.ts');
   }, SCENARIO_TIMEOUT_MS);
 
   it('opens the factories on the one named after the service, each shown with its declaration and the function it names', async () => {
@@ -178,14 +178,14 @@ describe('generate use-case, in a terminal', () => {
 
     await terminal.pressKey('Up');
     expect(await terminal.lineOf('❯')).toContain('json');
-    expect(await terminal.screen()).toContain('json: (eventName, payload) => ({ type: eventName, payload })');
+    expect(await terminal.screen()).toContain('json: (messageName, payload) => ({ type: messageName, payload })');
     expect(await terminal.screen()).not.toContain('inventory: stampTypeAtRoot');
 
     await terminal.pressKey('Down');
     await terminal.accept('Which factory builds its message');
 
     expect(await terminal.exitCode()).toBe(0);
-    expect(project.read('semantics/events/inventory.ts')).toContain("export const stockLow = Events.message<StockLow>({ topic: 'inventory', event: 'StockLow', factory: 'inventory' });");
+    expect(project.read('semantics/messages/inventory.ts')).toContain("export const stockLow = Messages.create<StockLow>({ topic: 'inventory', name: 'StockLow', factory: 'inventory' });");
     expect(await terminal.screen()).not.toContain('no message factory is declared');
   }, SCENARIO_TIMEOUT_MS);
 
@@ -196,8 +196,8 @@ describe('generate use-case, in a terminal', () => {
     await terminal.answer('What does the use case do', 'Reorder the missing stock');
     await terminal.answer('Its name', '');
     await terminal.choose('Which domain', 'catalog');
-    await terminal.choose('What triggers it', 'an event received');
-    await terminal.choose('Which event', 'stockShortage');
+    await terminal.choose('What triggers it', 'a message received');
+    await terminal.choose('Which message', 'stockShortage');
 
     expect(await terminal.exitCode()).toBe(0);
     expect(await terminal.colourOf('➜ Next step')).toBe(CYAN);
@@ -261,7 +261,7 @@ describe('generate use-case, outside a terminal', () => {
     project = ScratchProject.create('use-case-alias', shop());
 
     const outcome = await semanticCucumber(
-      project, 'generate', 'usecase', '--description', 'Reorder the missing stock', '--domain', 'catalog', '--event', 'stockShortage',
+      project, 'generate', 'usecase', '--description', 'Reorder the missing stock', '--domain', 'catalog', '--message', 'stockShortage',
     );
 
     expect(outcome.exitCode).toBe(0);
@@ -274,7 +274,7 @@ describe('generate use-case, outside a terminal', () => {
 
     const outcome = await semanticCucumber(project, 'generate', 'use-case', '--domain', 'ordering', '--route', 'POST /orders', '--access', 'authenticated');
 
-    expect(outcome.exitCode).not.toBe(0);
+    expect(outcome.exitCode).toBe(2);
     expect(everythingPrinted(outcome)).toContain('--description');
     expect(project.contents()).toEqual(before);
   }, SCENARIO_TIMEOUT_MS);
@@ -287,7 +287,7 @@ describe('generate use-case, outside a terminal', () => {
       project, 'generate', 'use-case', '--description', 'List the orders', '--domain', 'ordering', '--route', 'GET /orders', '--access', 'authenticated',
     );
 
-    expect(outcome.exitCode).not.toBe(0);
+    expect(outcome.exitCode).toBe(2);
     expect(everythingPrinted(outcome)).toContain('listOrders');
     expect(everythingPrinted(outcome)).toContain(ORDERING_FILE);
     expect(project.contents()).toEqual(before);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { ReplayAssets } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { buildExecution, type ReplayKeyframe } from '../../../../src/model/facts/run/execution';
-import { restoreKeyframe } from '@semantic-cucumber/replay';
+import { restoreKeyframe } from '@semantic-cucumber/replay/internal';
 import { ReplayProjector } from '../../../../src/model/facts/run/replay-view';
 
 /** A frame's snapshot as the page rebuilds it, from the projector's node table. */
@@ -9,7 +9,7 @@ const drawn = (projector: ReplayProjector, frame: ReplayKeyframe): string => JSO
 
 const b64 = (text: string) => Buffer.from(text).toString('base64');
 
-const ASSETS: ReplayAssets = {
+const ASSETS: Adapters.ReplayAssets = {
   byUrl: {
     'http://localhost:4300/assets/logo.svg': 'logo',
     'http://127.0.0.1:4300/assets/remote.css': 'sheet',

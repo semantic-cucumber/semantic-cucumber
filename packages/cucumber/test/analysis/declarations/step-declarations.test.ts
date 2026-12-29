@@ -184,16 +184,16 @@ Then.UI.AccessDenied('the visitor is sent to sign in').notifiedBy(LoginPage);
     expect(found[0]?.checks).toEqual([{ verb: 'holdsIn', observes: 'Browser.route' }]);
   });
 
-  it('reads the event a When.EventReceived publishes', () => {
+  it('reads the event a When.MessageReceived publishes', () => {
     const found = readSteps(`
-When.EventReceived('a carrier is assigned', (incoming, data) =>
+When.MessageReceived('a carrier is assigned', (incoming, data) =>
   incoming.deliver(carrierAssigned, data));
 `);
-    expect(found[0]?.operation).toBe('EventReceived');
+    expect(found[0]?.operation).toBe('MessageReceived');
     expect(found[0]?.receives).toBe('carrierAssigned');
   });
 
-  it('reads a published event only for EventReceived', () => {
+  it('reads a published event only for MessageReceived', () => {
     const found = readSteps(`When('the user acts', () => incoming.deliver(somethingElse, x));`);
     expect(found[0]?.receives).toBeUndefined();
   });
@@ -241,10 +241,10 @@ When.EventReceived('a carrier is assigned', (incoming, data) =>
   });
 
   // The mocked dependencies tell, per action, what is tested in failure and what is not.
-  it('reads mocked dependencies, succeeds as no failure and the failure modes as failing', () => {
+  it('reads mocked dependencies, succeedsWith as no failure and the failure modes as failing', () => {
     const found = readSteps(`
 Given.Fact('the parcel is found', carrier.findParcel, () =>
-  carrier.findParcel.succeeds({ results: [] }));
+  carrier.findParcel.succeedsWith(200, { results: [] }));
 Given(/^orders is down$/, () =>
   ordersApi.readOrder.unavailable());
 `);
@@ -265,24 +265,24 @@ Given(/^orders is down$/, () =>
   });
 
   it('marks no answer on a stub that returns nothing to read', () => {
-    const found = readSteps(`Given('inventory can release the stock', () => inventory.releaseStock.succeeds());`);
+    const found = readSteps(`Given('inventory can release the stock', () => inventory.releaseStock.succeedsWith(200));`);
     expect(found[0]?.deps).toEqual([{ op: 'inventory.releaseStock', failing: false }]);
   });
 
   // A typed stub may ask for an argument where the route answers no body: `undefined` written there is still no answer.
   it.each(['undefined', 'null', 'void 0', ' undefined '])('marks no answer on a stub told to succeed with %s', (nothing) => {
-    const found = readSteps(`Given('customers accepts to close the account', () => customers.closeAccount.succeeds(${nothing}));`);
+    const found = readSteps(`Given('customers accepts to close the account', () => customers.closeAccount.succeedsWith(200, ${nothing}));`);
     expect(found[0]?.deps).toEqual([{ op: 'customers.closeAccount', failing: false }]);
   });
 
   it('marks an answer on a stub that succeeds with a body, one named after nothing included', () => {
-    const found = readSteps(`Given('customers answers', () => customers.readProfile.succeeds(undefinedProfile));`);
+    const found = readSteps(`Given('customers answers', () => customers.readProfile.succeedsWith(200, undefinedProfile));`);
     expect(found[0]?.deps).toEqual([{ op: 'customers.readProfile', failing: false, answered: true }]);
   });
 
   it('keeps the stubs of a former body apart from those of the semantic one', () => {
     const [declaration] = readSteps(`
-Given.Fact('the parcel is found', carrier.findParcel, () => carrier.findParcel.succeeds({}))
+Given.Fact('the parcel is found', carrier.findParcel, () => carrier.findParcel.succeedsWith(200, {}))
   .forLegacyScenarios(async () => { ordersApi.readOrder.unavailable(); });
 `);
     expect(declaration?.deps).toEqual([{ op: 'carrier.findParcel', failing: false, answered: true }]);
@@ -303,7 +303,7 @@ Given.Fact('the parcel is found', carrier.findParcel, () => carrier.findParcel.s
   it('reads a dependency mocked through whenBody (fluent form)', () => {
     const found = readSteps(
       `Given.Fact('x', shippingApi.searchShipments, (id) =>
-         shippingApi.searchShipments.whenBody.equals({ orderId: id }).succeeds({ shipments: [] }));`,
+         shippingApi.searchShipments.whenBody.equals({ orderId: id }).succeedsWith(200, { shipments: [] }));`,
     );
     expect(found[0]?.deps).toEqual([{ op: 'shippingApi.searchShipments', failing: false, answered: true }]);
   });
@@ -311,7 +311,7 @@ Given.Fact('the parcel is found', carrier.findParcel, () => carrier.findParcel.s
   // 065: a fact's callback receives its system first; a stub set through it is the system's.
   it('reads a stub set through the system parameter under the system it stands for', () => {
     const found = readSteps(
-      `Given.Fact('order {orderId:string}', orders.readOrder, (readOrder, { orderId }) => readOrder.succeeds({ orderId }));
+      `Given.Fact('order {orderId:string}', orders.readOrder, (readOrder, { orderId }) => readOrder.succeedsWith(200, { orderId }));
        Given.Fact('down', orders.readOrder, within('2s'), async function (this: World, order) { order.unavailable(); });
        Given.ResourceInScope('orders of another account', 'another account').applyIn(orderDb, (db, { table }) => db.insert(table));
        Given.Fact('a closed session')
@@ -325,12 +325,22 @@ Given.Fact('the parcel is found', carrier.findParcel, () => carrier.findParcel.s
     expect(found[3]?.deps).toEqual([{ op: 'ordersApi.readOrder', failing: true }]);
   });
 
+  it.each(['204', 'status', 'Number(code)', 'code as number', 'statusOf(a, b)', '204,\n'])('marks no answer on a status alone, written %s', (status) => {
+    const found = readSteps(`Given('inventory can release the stock', () => inventory.releaseStock.succeedsWith(${status}));`);
+    expect(found[0]?.deps).toEqual([{ op: 'inventory.releaseStock', failing: false }]);
+  });
+
+  it.each(['{ id }', "'a, b)'", '[1, 2]', '(prev) => prev'])('marks an answer on a body written %s', (body) => {
+    const found = readSteps(`Given('inventory can release the stock', () => inventory.releaseStock.succeedsWith(Number(code), ${body}));`);
+    expect(found[0]?.deps).toEqual([{ op: 'inventory.releaseStock', failing: false, answered: true }]);
+  });
+
   // The params a stub answers for choose its requests, as whenBody does: the dependency and its mode stay those of the verb.
   it.each([
-    ['ordersApi.readOrder.whenParams({ orderId }).succeeds({ id: orderId })', { failing: false, answered: true }],
-    ['ordersApi.readOrder.whenParams({ orderId }).succeeds()', { failing: false }],
-    ['ordersApi.readOrder.whenParams({ orderId }).merges({ total: 3 })', { failing: false, answered: true }],
-    ["ordersApi.readOrder.whenParams({ orderId }).succeedsWithFile('fixtures/order.json')", { failing: false, answered: true }],
+    ['ordersApi.readOrder.whenParams({ orderId }).succeedsWith(200, { id: orderId })', { failing: false, answered: true }],
+    ['ordersApi.readOrder.whenParams({ orderId }).succeedsWith(200)', { failing: false }],
+    ['ordersApi.readOrder.whenParams({ orderId }).merges(200, { total: 3 })', { failing: false, answered: true }],
+    ["ordersApi.readOrder.whenParams({ orderId }).succeedsWithFile(200, 'fixtures/order.json')", { failing: false, answered: true }],
     ['ordersApi.readOrder.whenParams({ orderId }).unknownResource()', { failing: false, answered: true }],
     ['ordersApi.readOrder.whenParams({ orderId }).failsWith(404, { error: "no order" })', { failing: false, answered: true }],
     ['ordersApi.readOrder.whenParams({ orderId }).failsWith(503)', { failing: true }],
@@ -352,11 +362,11 @@ Given.Fact('the parcel is found', carrier.findParcel, () => carrier.findParcel.s
     expect(found[0]?.deps).toEqual([{ op: 'orders.readOrder', failing: true }]);
   });
 
-  // A touch merged onto the placed answer is a stub that answers, read like `succeeds`.
+  // A touch merged onto the placed answer is a stub that answers, read like `succeedsWith`.
   it('reads a dependency answered by merges, directly or after whenBody', () => {
     const found = readSteps(
-      `Given.Fact('a premium customer').applyIn(identity.me, (me) => me.merges({ roles: ['premium'] }));
-       Given.Fact('x', () => identity.me.whenBody.equals({ token: 't' }).merges({ country: 'ES' }));`,
+      `Given.Fact('a premium customer').applyIn(identity.me, (me) => me.merges(200, { roles: ['premium'] }));
+       Given.Fact('x', () => identity.me.whenBody.equals({ token: 't' }).merges(200, { country: 'ES' }));`,
     );
 
     expect(found[0]?.deps).toEqual([{ op: 'identity.me', failing: false, answered: true }]);
@@ -366,8 +376,8 @@ Given.Fact('the parcel is found', carrier.findParcel, () => carrier.findParcel.s
   // A file is an answer the application reads, as a body is.
   it('reads a dependency answered by a file, directly or after whenBody', () => {
     const found = readSteps(
-      `Given.Fact('the thumbnails can be shown').applyIn(photos.thumbnail, (thumbnail) => thumbnail.succeedsWithFile('fixtures/beach.jpg'));
-       Given.Fact('x', () => photos.thumbnail.whenBody.equals({ size: 's' }).succeedsWithFile('fixtures/beach.jpg'));`,
+      `Given.Fact('the thumbnails can be shown').applyIn(photos.thumbnail, (thumbnail) => thumbnail.succeedsWithFile(200, 'fixtures/beach.jpg'));
+       Given.Fact('x', () => photos.thumbnail.whenBody.equals({ size: 's' }).succeedsWithFile(200, 'fixtures/beach.jpg'));`,
     );
 
     expect(found[0]?.deps).toEqual([{ op: 'photos.thumbnail', failing: false, answered: true }]);
@@ -446,14 +456,14 @@ Then(\`gabarit\`, () => {});
 describe('readStubHelpers', () => {
   it('reads the operation a method mocks in its body', () => {
     const helpers = readStubHelpers([
-      `class Orders { async hasLines(oid, lines) { await ordersApi.readOrderLines.succeeds({ id: oid }, lines); } }`,
+      `class Orders { async hasLines(oid, lines) { await ordersApi.readOrderLines.whenParams({ id: oid }).succeedsWith(200, lines); } }`,
     ]);
     expect(helpers.get('hasLines')?.[0]?.ops).toEqual(new Map([['ordersApi.readOrderLines', { failing: false, answered: true }]]));
   });
 
   it('follows a helper that delegates to another helper', () => {
     const helpers = readStubHelpers([
-      `const stubOrder = (oid) => { ordersApi.readOrder.succeeds({ id: oid }); };
+      `const stubOrder = (oid) => { ordersApi.readOrder.succeedsWith(200, { id: oid }); };
        function seed(oid) { stubOrder(oid); }`,
     ]);
     expect(helpers.get('seed')?.[0]?.ops).toEqual(new Map([['ordersApi.readOrder', { failing: false, answered: true }]]));
@@ -475,7 +485,7 @@ describe('readStubHelpers', () => {
 describe('readDeclarations — dependencies through a helper', () => {
   it('extends a helper call to the operations it mocks', () => {
     const helpers = readStubHelpers([
-      `class Orders { async hasLines(oid, lines) { await ordersApi.readOrderLines.succeeds({ id: oid }, lines); } }`,
+      `class Orders { async hasLines(oid, lines) { await ordersApi.readOrderLines.whenParams({ id: oid }).succeedsWith(200, lines); } }`,
     ]);
     const file = path.join(root, 'via-helper.ts');
     fs.writeFileSync(file, `Given('the order has lines', (t) => orders.hasLines('s1', t));`);
@@ -488,12 +498,12 @@ describe('readDeclarations — dependencies through a helper', () => {
 // parameter, which no system bears.
 describe('readDeclarations — dependencies through a helper that receives what it mocks', () => {
   const HELPERS = `
-    function serveProduct(api, sku) { api.readProduct.succeeds({ sku }); }
+    function serveProduct(api, sku) { api.readProduct.succeedsWith(200, { sku }); }
     function serveTyped(api: typeof catalog, sku: string = 'mug') { api.readProduct.unavailable(); }
-    function servePriced(sku, api) { api.readPrice.succeeds({ sku, price: 12 }); }
-    function serveListed(listProducts) { listProducts.succeeds([]); }
-    function serveBoth(api) { serveProduct(api, 'mug'); ordersApi.readOrder.succeeds({ id: 'o-1' }); }
-    function serveDestructured({ readProduct }, sku) { readProduct.succeeds({ sku }); }
+    function servePriced(sku, api) { api.readPrice.succeedsWith(200, { sku, price: 12 }); }
+    function serveListed(listProducts) { listProducts.succeedsWith(200, []); }
+    function serveBoth(api) { serveProduct(api, 'mug'); ordersApi.readOrder.succeedsWith(200, { id: 'o-1' }); }
+    function serveDestructured({ readProduct }, sku) { readProduct.succeedsWith(200, { sku }); }
   `;
   const depsOf = (step: string) => {
     const file = path.join(root, 'through-parameters.ts');
@@ -540,7 +550,7 @@ describe('readDeclarations — dependencies through a helper that receives what 
 
   // Two classes may each have a method of that name: the call does not say which, so each is read with its own parameters.
   it('reads each helper of a shared name with its own parameters, and says nothing one of them cannot follow', () => {
-    const helpers = readStubHelpers([`class Prices { serve(catalog) { catalog.readPrice.succeeds({}); } }`, `class Products { serve(sku) { catalog.readProduct.succeeds({ sku }); } }`]);
+    const helpers = readStubHelpers([`class Prices { serve(catalog) { catalog.readPrice.succeedsWith(200, {}); } }`, `class Products { serve(sku) { catalog.readProduct.succeedsWith(200, { sku }); } }`]);
     const file = path.join(root, 'homonyms.ts');
     fs.writeFileSync(file, `Given('the mug is on sale', () => products.serve('mug'));`);
 
@@ -565,7 +575,7 @@ describe('readDeclarations — dependencies through a helper that receives what 
   });
 
   it('reads helpers that call each other through their parameters, and ends', () => {
-    const helpers = readStubHelpers([`function ping(api) { api.readProduct.succeeds({}); pong(api); } function pong(api) { api.readPrice.succeeds({}); ping(api); }`]);
+    const helpers = readStubHelpers([`function ping(api) { api.readProduct.succeedsWith(200, {}); pong(api); } function pong(api) { api.readPrice.succeedsWith(200, {}); ping(api); }`]);
     const file = path.join(root, 'cycle.ts');
     fs.writeFileSync(file, `Given('the mug is priced', () => ping(catalog));`);
 
@@ -576,7 +586,7 @@ describe('readDeclarations — dependencies through a helper that receives what 
   it('reads many helpers calling one another at a cost that does not double with each of them', () => {
     const chain = Array.from({ length: 20 }, (_, at) => `function level${at}(api) { level${at + 1}(api); level${at + 1}(api); }`).join('\n');
     const started = Date.now();
-    readStubHelpers([`${chain}\nfunction level20(api) { api.readProduct.succeeds({}); }`]);
+    readStubHelpers([`${chain}\nfunction level20(api) { api.readProduct.succeedsWith(200, {}); }`]);
 
     expect(Date.now() - started).toBeLessThan(1000);
   });
@@ -608,7 +618,7 @@ Then.Result('the service received the field {name:string}').of(uploadFile, (resu
 );
 
 function handsTheToken(getToken: typeof catalog.getToken, token: string): void {
-  getToken.succeeds({ access_token: token });
+  getToken.succeedsWith(200, { access_token: token });
 }
 
 Given.Fact('the catalog hands the token {token:string}').applyIn(catalog.getToken, (getToken, { token }) => handsTheToken(getToken, token));
@@ -625,7 +635,7 @@ Given.Fact('the catalog hands the token {token:string}').applyIn(catalog.getToke
 Then.Result('the order is listed').of(listOrders, (result) => result.body.should.haveAtLeast(1));
 
 function serveProduct(api, sku) {
-  api.readProduct.succeeds({ sku });
+  api.readProduct.succeedsWith(200, { sku });
 }
 
 Given.Fact('the product {sku} is served').applyIn(catalog, (shop, { sku }) => serveProduct(shop, sku));
@@ -639,7 +649,7 @@ Given.Fact('the product {sku} is served').applyIn(catalog, (shop, { sku }) => se
   it('gives the step before a helper defined after it none of the real operations that helper mocks', () => {
     expect(
       declarationsOf(`
-function serveProduct(api, sku) { api.readProduct.succeeds({ sku }); }
+function serveProduct(api, sku) { api.readProduct.succeedsWith(200, { sku }); }
 
 Then.Result('the order is listed').of(listOrders, (result) => result.body.should.haveAtLeast(1));
 
@@ -660,7 +670,7 @@ describe('readDeclarations — dependencies set by an actor fact', () => {
   // The step names the fact's constant without calling it: its `establish` stubs before the act.
   it('gives the step that sets a fact the stubs its establish sets', () => {
     const facts = `const hasDefaultAddress = new ActorProperty('a default address', {
-  establish: (actor) => customersApi.readProfile.succeeds({ defaultAddress: 'A1' }),
+  establish: (actor) => customersApi.readProfile.succeedsWith(200, { defaultAddress: 'A1' }),
 });`;
     const helpers = readStubHelpers([facts]);
     const file = path.join(root, 'fact.ts');
@@ -670,13 +680,24 @@ describe('readDeclarations — dependencies set by an actor fact', () => {
     expect(declaration?.deps).toEqual([{ op: 'customersApi.readProfile', failing: false, answered: true }]);
   });
 
+  it('reads the stubs of a fact whose generics name the values of its phrase', () => {
+    const facts = `const speaks = new ActorProperty<Customer, { language: string; zone: string; format: () => string }>('a language', {
+  establish: (actor, { language }) => customersApi.readProfile.succeedsWith(200, { language }),
+});`;
+    const file = path.join(root, 'fact-generic.ts');
+    fs.writeFileSync(file, `${facts}\nGiven.ActorHasProperty('the {actor} speaks {language:string}', speaks);`);
+
+    const declaration = readDeclarations(file, root, readStubHelpers([facts])).find((found) => found.operation === 'ActorProperty');
+    expect(declaration?.deps).toEqual([{ op: 'customersApi.readProfile', failing: false, answered: true }]);
+  });
+
   it('gives the step that sets a fact in place the stubs its establish sets', () => {
     const file = path.join(root, 'fact-inline.ts');
     fs.writeFileSync(
       file,
       `Given.ActorHasProperty('the {actor} has a default address', {
   name: 'a default address',
-  establish: (actor) => customersApi.readProfile.succeeds({ defaultAddress: 'A1' }),
+  establish: (actor) => customersApi.readProfile.succeedsWith(200, { defaultAddress: 'A1' }),
 });`,
     );
 
@@ -684,7 +705,7 @@ describe('readDeclarations — dependencies set by an actor fact', () => {
   });
 
   it('follows a helper called in the establish of a fact', () => {
-    const facts = `function stubProfile(defaultAddress) { customersApi.readProfile.succeeds({ defaultAddress }); }
+    const facts = `function stubProfile(defaultAddress) { customersApi.readProfile.succeedsWith(200, { defaultAddress }); }
 const hasDefaultAddress = new ActorProperty('a default address', { establish: (actor) => stubProfile('A1') });`;
     const helpers = readStubHelpers([facts]);
     const file = path.join(root, 'fact-helper.ts');
@@ -801,7 +822,7 @@ describe('scope', () => {
     const [state, placed] = readSteps(
       `Given.Fact('a closed session {sessionId:string}')
          .applyIn(shippingDb, (db, { sessionId }) => db.seed(sessionId))
-         .applyIn(ordersApi.readOrder, (readOrder) => readOrder.succeeds({}))
+         .applyIn(ordersApi.readOrder, (readOrder) => readOrder.succeedsWith(200, {}))
          .forLegacyScenarios(() => mailbox.reset());
        Given.ResourceInScope('the orders of another account', 'another account')
          .applyIn(orderDb, cb);`,
@@ -828,7 +849,7 @@ describe('fact', () => {
   it('reads the name of a fact declared in place, never a name nested in its establish', () => {
     const [declaration] = readSteps(
       `Given.ActorHasProperty('the {actor} has an unconfirmed email', {
-    establish: () => customersApi.readProfile.succeeds(customerWith({ name: 'Bob', roles: ['restricted'] })),
+    establish: () => customersApi.readProfile.succeedsWith(200, customerWith({ name: 'Bob', roles: ['restricted'] })),
     name: 'unconfirmed email',
 });`,
     );
@@ -986,7 +1007,7 @@ Then.Fact('the order is refunded, quietly')
   .not.appears(PaymentPage.confirm, immediately())
   .disappears(PaymentPage.confirm, within('5s'))
   .not.disappears(Layout.banner, throughout('3s'))
-  .not.shown(PaymentPage.error);
+  .not.shown(PaymentPage.error, once.shown(PaymentPage.title));
 `);
 
     expect(declaration?.checks).toEqual([
@@ -1188,5 +1209,37 @@ When.ActorPerforms('{customer} orders {sku}', 'the current route', ({ customer, 
     expect(declaration?.performsTrigger).toEqual({ kind: 'named', name: 'current' });
     expect(declaration?.wayTriggers).toEqual({ 'the legacy route': { kind: 'named', name: 'legacy' } });
     expect(declaration?.wayLines).toEqual({ 'the legacy route': 3 });
+  });
+});
+
+describe('readDeclarations — a When of gestures', () => {
+  it('reads its operation and the ways chained to it', () => {
+    const [declaration] = readSteps(`
+When.ActorInteractsWithUI('the {actor} opens the board', 'the direct URL', ({ actor }) => actor.navigate('/tasks'))
+  .via('the Tasks tab', ({ actor }) => actor.choose(Layout.tabs, 'Tasks'));
+`);
+
+    expect([declaration?.operation, declaration?.defaultWay, declaration?.ways]).toEqual(['ActorInteractsWithUI', 'the direct URL', ['the Tasks tab']]);
+  });
+
+  it('reads who acts before the gesture, among several actors of the phrase', () => {
+    const [declaration] = readSteps(`
+When.ActorInteractsWithUI('the {customer} shows the board to the {agent}', async ({ customer, agent }) => {
+  await agent.click(Board.share);
+});
+`);
+
+    expect(declaration?.performer).toBe('agent');
+  });
+
+  it('reads who makes the gesture, past a call on something the callback was not given', () => {
+    const [declaration] = readSteps(`
+When.ActorInteractsWithUI('the {customer} shows the board to the {agent}', async ({ customer, agent: supervisor }) => {
+  const rows = await db.select(board);
+  await supervisor.click(Board.share);
+});
+`);
+
+    expect(declaration?.performer).toBe('agent');
   });
 });

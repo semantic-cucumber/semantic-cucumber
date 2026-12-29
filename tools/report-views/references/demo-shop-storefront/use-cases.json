@@ -915,7 +915,17 @@
      }
     }
    },
-   "effects": [],
+   "effects": [
+    {
+     "family": "storage",
+     "generic": false,
+     "label": "cart",
+     "nature": {
+      "key": "family.storage"
+     },
+     "system": "storage:shop"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {
@@ -2292,7 +2302,17 @@
     ],
     "summary": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "family": "storage",
+     "generic": false,
+     "label": "cart",
+     "nature": {
+      "key": "family.storage"
+     },
+     "system": "storage:shop"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {
@@ -2675,6 +2695,15 @@
       "key": "family.partner"
      },
      "system": "orders"
+    },
+    {
+     "family": "storage",
+     "generic": false,
+     "label": "cart",
+     "nature": {
+      "key": "family.storage"
+     },
+     "system": "storage:shop"
     }
    ],
    "eyebrow": {
@@ -2873,6 +2902,15 @@
       "key": "family.partner"
      },
      "system": "catalog"
+    },
+    {
+     "family": "storage",
+     "generic": false,
+     "label": "reviewDrafts",
+     "nature": {
+      "key": "family.storage"
+     },
+     "system": "storage:shop-db"
     }
    ],
    "eyebrow": {
@@ -3004,7 +3042,17 @@
     ],
     "summary": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "family": "storage",
+     "generic": false,
+     "label": "cart",
+     "nature": {
+      "key": "family.storage"
+     },
+     "system": "storage:shop"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {
@@ -3592,7 +3640,17 @@
     ],
     "summary": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "family": "storage",
+     "generic": false,
+     "label": "savedForLater",
+     "nature": {
+      "key": "family.storage"
+     },
+     "system": "storage:shop"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {

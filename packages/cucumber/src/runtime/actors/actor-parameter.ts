@@ -7,7 +7,7 @@ const REGISTRY = Symbol.for('semantic-cucumber.actors');
 type WorldWithActors = { [REGISTRY]?: ActorRegistry };
 
 /**
- * The scenario's actors, made current for `createActor`.
+ * The scenario's actors, made current for `Actors.create`.
  *
  * Cucumber creates a new World per scenario: the registry held there is isolated without any
  * reset hook. That property — verified, not assumed — is what keeps the actor layer reversible.

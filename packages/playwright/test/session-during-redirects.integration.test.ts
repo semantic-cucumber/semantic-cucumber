@@ -46,7 +46,7 @@ describe('a session read while the application is still redirecting', () => {
       try {
         await client.navigate('/');
         await client.click({ kind: 'role', role: 'button', name: 'Sign in' });
-        outcomes.push((await client.readSession()).storage.member ?? 'no token');
+        outcomes.push((await client.readSession()).localStorage.member ?? 'no token');
         await client.reset();
       } catch (error) {
         outcomes.push((error as Error).message.split('\n')[0]!);

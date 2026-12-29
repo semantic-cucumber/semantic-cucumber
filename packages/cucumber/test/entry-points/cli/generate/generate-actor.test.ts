@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CATALOGS, createTranslator } from '../../../../src/i18n';
 import { runGenerate } from '../../../../src/entry-points/cli/generate/command';
-import { INIT_SOURCE, projectWith, scriptedPrompter } from './fixtures';
+import { FRONT_INIT_SOURCE, INIT_SOURCE, projectWith, scriptedPrompter } from './fixtures';
 
 const translate = createTranslator(CATALOGS.en, 'en');
 
@@ -61,7 +61,7 @@ describe('semantic-cucumber generate actor', () => {
     const root = projectWith({ 'semantics/init.ts': INIT_SOURCE });
     const { console, err } = capture();
 
-    expect(await runGenerate(['actor', 'visitor', '--kind', 'Guest'], console, { translate, cwd: root })).toBe(1);
+    expect(await runGenerate(['actor', 'visitor', '--kind', 'Guest'], console, { translate, cwd: root })).toBe(2);
 
     expect(err.join('\n')).toContain('Anonymous');
     expect(initOf(root)).toBe(INIT_SOURCE);
@@ -76,8 +76,8 @@ describe('semantic-cucumber generate actor', () => {
     const root = projectWith({ 'semantics/init.ts': declared });
     const { console, err } = capture();
 
-    expect(await runGenerate(['actor', 'customer', '--kind', 'Human'], console, { translate, cwd: root })).toBe(1);
-    expect(await runGenerate(['actor', 'customer', '--kind', 'Anonymous'], console, { translate, cwd: root })).toBe(1);
+    expect(await runGenerate(['actor', 'customer', '--kind', 'Human'], console, { translate, cwd: root })).toBe(2);
+    expect(await runGenerate(['actor', 'customer', '--kind', 'Anonymous'], console, { translate, cwd: root })).toBe(2);
 
     expect(err.join('\n')).toContain('customer is already declared in semantics/init.ts');
     expect(initOf(root)).toBe(declared);
@@ -130,7 +130,7 @@ describe('semantic-cucumber generate use-case, which declares no actor', () => {
     const { console, out } = capture();
 
     expect(
-      await runGenerate(['use-case', '--description', 'Ship an order', '--new-event', 'shop:orders:OrderPlaced'], console, { translate, cwd: root }),
+      await runGenerate(['use-case', '--description', 'Ship an order', '--new-message', 'shop:orders:OrderPlaced'], console, { translate, cwd: root }),
     ).toBe(0);
 
     expect(out.join('\n')).not.toContain('generate actor');
@@ -152,5 +152,82 @@ describe('semantic-cucumber generate use-case, which declares no actor', () => {
     expect(await runGenerate(PLACE_ORDER, capture().console, { translate, cwd: root, prompter: async () => prompter })).toBe(0);
 
     expect(prompter.asked.filter((question) => /actor/i.test(question))).toEqual([]);
+  });
+});
+
+describe('semantic-cucumber generate actor, on a front', () => {
+  it('writes an actor of the front, its class importing the actors of the front', async () => {
+    const root = projectWith({ 'semantics/init.ts': FRONT_INIT_SOURCE });
+
+    expect(await runGenerate(['actor', 'customer', '--kind', 'Human'], capture().console, { translate, cwd: root })).toBe(0);
+    expect(await runGenerate(['actor', 'visitor', '--kind', 'Anonymous'], capture().console, { translate, cwd: root })).toBe(0);
+
+    expect(fs.readFileSync(path.join(root, 'semantics/actors/customer.actor.ts'), 'utf8')).toContain("import { Actors } from '@semantic-cucumber/cucumber/front';");
+    expect(initOf(root)).toContain("import { initSemantics } from '@semantic-cucumber/cucumber';\nimport { Actors } from '@semantic-cucumber/cucumber/front';");
+  });
+
+  it('refuses the nature of a machine, naming those a front has', async () => {
+    const root = projectWith({ 'semantics/init.ts': FRONT_INIT_SOURCE });
+    const { console, err } = capture();
+
+    expect(await runGenerate(['actor', 'billing', '--kind', 'Service'], console, { translate, cwd: root })).toBe(2);
+
+    expect(err.join('\n')).toContain('Human, Anonymous');
+    expect(err.join('\n')).not.toContain('Cron');
+  });
+
+  it('refuses it as well in a suite the same command starts', async () => {
+    const root = projectWith({ 'package.json': '{}', 'semantics/.gitkeep': '' });
+    const { console, err } = capture();
+
+    expect(await runGenerate(['actor', 'billing', '--kind', 'Service', '--infra', 'front', '--base-url', 'http://localhost:4200'], console, { translate, cwd: root })).toBe(2);
+
+    expect(err.join('\n')).toContain('Human, Anonymous');
+  });
+
+  it('starts a front with an actor of the front', async () => {
+    const root = projectWith({ 'package.json': '{}', 'semantics/.gitkeep': '' });
+
+    expect(await runGenerate(['actor', 'customer', '--kind', 'Human', '--infra', 'front', '--base-url', 'http://localhost:4200'], capture().console, { translate, cwd: root })).toBe(0);
+
+    expect(fs.readFileSync(path.join(root, 'semantics/actors/customer.actor.ts'), 'utf8')).toContain("from '@semantic-cucumber/cucumber/front';");
+  });
+
+  it('asks only for the natures a front has', async () => {
+    const root = projectWith({ 'semantics/init.ts': FRONT_INIT_SOURCE });
+    const offered: string[][] = [];
+    const prompter = scriptedPrompter(['Human']);
+    const select: typeof prompter.select = async (message, choices) => {
+      offered.push(choices.map((choice) => choice.name));
+      return prompter.select(message, choices);
+    };
+
+    await runGenerate(['actor', 'customer'], capture().console, { translate, cwd: root, prompter: async () => ({ ...prompter, select }) });
+
+    expect(offered).toEqual([['Human', 'Anonymous']]);
+  });
+
+  const UNREAD_INIT = FRONT_INIT_SOURCE.replace(/infra: .*/, 'infra: infraOfTheTeam(),');
+
+  it('asks what the suite is when its infra does not tell, rather than writing the actor of a back', async () => {
+    const root = projectWith({ 'semantics/init.ts': UNREAD_INIT });
+    const prompter = scriptedPrompter(['front', 'Human']);
+
+    expect(await runGenerate(['actor', 'customer'], capture().console, { translate, cwd: root, prompter: async () => prompter })).toBe(0);
+
+    expect(prompter.asked).toEqual([translate('generate.ask.infraUnread'), translate('generate.ask.actorKind')]);
+    expect(fs.readFileSync(path.join(root, 'semantics/actors/customer.actor.ts'), 'utf8')).toContain("from '@semantic-cucumber/cucumber/front';");
+  });
+
+  it('takes it from --infra out of a terminal, and names the option when it is missing', async () => {
+    const root = projectWith({ 'semantics/init.ts': UNREAD_INIT });
+    const { console, err } = capture();
+
+    expect(await runGenerate(['actor', 'customer', '--kind', 'Human'], console, { translate, cwd: root })).toBe(2);
+    expect(err.join('\n')).toContain('--infra');
+    expect(fs.existsSync(path.join(root, 'semantics/actors'))).toBe(false);
+
+    expect(await runGenerate(['actor', 'visitor', '--kind', 'Anonymous', '--infra', 'front'], console, { translate, cwd: root })).toBe(0);
+    expect(initOf(root)).toContain("import { Actors } from '@semantic-cucumber/cucumber/front';");
   });
 });

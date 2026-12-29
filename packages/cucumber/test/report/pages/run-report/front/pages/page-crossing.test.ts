@@ -57,10 +57,14 @@ describe('what a page shows of the use cases crossing it', () => {
     ]);
   });
 
-  it('lists the actions seen only disabled, which no count holds', () => {
+  it('lists the actions seen only disabled, which no count holds, saying why the report cannot track them', () => {
     const crossing = pageCrossingOf({ ...uncounted, useCases: [], actions: [] }, labelOf, { seenOnlyDisabled: [{ role: 'button', name: 'Download the archive' }] });
 
-    expect(crossing?.seenOnlyDisabled).toEqual({ label: { key: 'front.pageCrossing.seenOnlyDisabled', params: { count: 1 } }, actions: ['button Download the archive'] });
+    expect(crossing?.seenOnlyDisabled).toEqual({
+      label: { key: 'front.pageCrossing.seenOnlyDisabled', params: { count: 1 } },
+      hint: { key: 'front.pageCrossing.seenOnlyDisabledHint' },
+      actions: ['button Download the archive'],
+    });
   });
 
   it('lists what the screen showed outside every scope, saying which a declaration designates, with how to have them counted', () => {

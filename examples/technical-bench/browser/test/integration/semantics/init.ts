@@ -1,5 +1,5 @@
 import { initSemantics } from '@semantic-cucumber/cucumber';
-import { front } from '@semantic-cucumber/playwright';
+import { front } from '@semantic-cucumber/system';
 
 import { Member } from './actors/member.actor';
 import { Newcomer } from './actors/newcomer.actor';
@@ -24,7 +24,7 @@ const infra = front({
   baseUrl: process.env['BENCH_URL'] ?? 'http://localhost:3910',
   headless: process.env['HEADLESS'] !== 'false',
   replay: process.env['REPLAY'] === 'true',
-}).withApi('interception');
+}).withExternalApis('interception');
 
 initSemantics({
   actors: { member: Member, newcomer: Newcomer },

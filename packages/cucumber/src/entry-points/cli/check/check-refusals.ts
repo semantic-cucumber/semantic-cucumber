@@ -5,9 +5,11 @@ export function refusedByCheck(result: CheckResult): boolean {
   return (
     result.placeholders.unknown.length > 0 ||
     result.placeholders.malformed.length > 0 ||
+    result.sharedPhraseCollisions.length > 0 ||
     result.unreadValues.some((value) => value.cause === 'call') ||
     result.accessProblems.length > 0 ||
     result.shapeProblems.length > 0 ||
+    result.misplacedActs.length + result.misplacedActorsImports.length > 0 ||
     result.duplicateEvents.length + result.unknownFactories.length + result.unreadEventAddresses.length > 0 ||
     // The run refuses such a page at its declaration.
     result.miswrittenPageRoutes.length > 0 ||

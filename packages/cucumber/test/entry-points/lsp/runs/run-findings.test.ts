@@ -13,7 +13,7 @@ const { root, project } = fixtureProject(
       text: `
         import { Operation, Systems } from '@semantic-cucumber/system';
         const refundThePayment = Operation.command({ description: 'Refund the payment', match: { method: 'POST', path: '/refunds' } });
-        export const payments = Systems.ExternalAPI.create({ backend: 'payments', name: 'refunds', operations: { refundPayment: refundThePayment } });
+        export const payments = Systems.ExternalApi.create({ backend: 'payments', name: 'refunds', operations: { refundPayment: refundThePayment } });
       `,
     },
     {
@@ -33,7 +33,7 @@ afterAll(() => fs.rmSync(root, { recursive: true, force: true }));
 const translate = createTranslator(CATALOGS.en, 'en');
 const steps = project.stepsOf(path.join(root, 'features/payments.feature'));
 const onScenario = { start: { line: 2, character: 2 }, end: { line: 2, character: 35 } };
-const foundWith = (missed: string): FoundRun => ({ scenario: { key: 'k', feature: 'features/payments.feature', line: 3 }, execution: { outages: [{ system: 'payments:refunds', met: [], missed: [missed] }] }, model: {} as never, modified: 0 }) as FoundRun;
+const foundWith = (missed: string): FoundRun => ({ scenario: { key: 'k', feature: 'features/payments.feature', line: 3 }, execution: { outages: [{ system: 'payments:refunds', met: [], missed: [missed] }] }, model: {} as never, ranAt: 0 }) as FoundRun;
 
 describe('a failure the last run put down and never met, as a problem', () => {
   it('is on the step that puts the whole system down', () => {
@@ -51,7 +51,7 @@ describe('a failure the last run put down and never met, as a problem', () => {
 
 describe('a query the last run saw called without a stub, as a problem', () => {
   const unmocked = { operation: 'payments:refunds:readRefund' };
-  const found = (execution: FoundRun['execution']): FoundRun => ({ scenario: { key: 'k', feature: 'features/payments.feature', line: 3 }, execution, model: {} as never, modified: 0 }) as FoundRun;
+  const found = (execution: FoundRun['execution']): FoundRun => ({ scenario: { key: 'k', feature: 'features/payments.feature', line: 3 }, execution, model: {} as never, ranAt: 0 }) as FoundRun;
 
   it('is on the scenario, no step posing it, and names the two ways out', () => {
     const [finding] = scenarioFindings(project, found({ unmockedQueries: [unmocked] }), steps, onScenario, translate);
@@ -62,5 +62,16 @@ describe('a query the last run saw called without a stub, as a problem', () => {
 
   it('is none for a scenario an event triggers', () => {
     expect(scenarioFindings(project, found({ unmockedQueries: [unmocked], receivedEvents: [{ id: 'refund.asked' }] }), steps, onScenario, translate)).toEqual([]);
+  });
+});
+
+describe('an emptiness the last run read from the first read, as a problem', () => {
+  it('is on the step that checks it', () => {
+    const found = { scenario: { key: 'k', feature: 'features/payments.feature', line: 3 }, execution: { earlyEmptiness: [{ line: 5, text: 'a refund fails' }] }, model: {} as never, ranAt: 0 } as FoundRun;
+
+    const [finding] = scenarioFindings(project, found, steps, onScenario, translate);
+
+    expect(finding).toMatchObject({ kind: 'earlyEmptiness', severity: 2, range: { start: { line: 4, character: 8 } } });
+    expect(finding?.message).toBe('Empty from the first read in the last run, perhaps before the page was drawn. Read after an anchor with once.shown(element).');
   });
 });

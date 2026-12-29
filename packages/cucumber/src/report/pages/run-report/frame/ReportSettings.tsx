@@ -1,3 +1,4 @@
+import { postJson } from '../../../shell/served/server-request';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { usePageContext } from '../../../shell/start/page-context';
 import type { SettingsView } from './settings-view';
@@ -19,7 +20,7 @@ function flagOf(code: string, flags: SettingsView['flags']): string {
 }
 
 function writeSetting(key: string, value: string): Promise<string | undefined> {
-  return fetch('/settings', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key, value }) }).then(
+  return postJson('/settings', { key, value }).then(
     (response) => (response.ok ? undefined : response.text().then((text) => text || String(response.status))),
     (error: unknown) => String(error),
   );

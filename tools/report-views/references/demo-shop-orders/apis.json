@@ -30,7 +30,7 @@
          "method": "POST",
          "response": null,
          "status": {
-          "code": 200,
+          "code": 204,
           "tone": "ok"
          },
          "url": "/releases"
@@ -39,7 +39,7 @@
        "kind": "samples"
       }
      },
-     "sample": "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}",
+     "sample": "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":204,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}",
      "title": "inventory can release the stock"
     },
     {

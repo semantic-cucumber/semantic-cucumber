@@ -285,6 +285,15 @@
       "key": "family.partner"
      },
      "system": "inventory"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "orders.created",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:shop"
     }
    ],
    "eyebrow": {

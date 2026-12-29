@@ -12,6 +12,7 @@ import { arrowPayloadsFor, crossLinksFor } from '../../model/judgements/applicat
 import { httpArrowsOf } from '../../model/judgements/application/http-links';
 import { holesOf, type MapHole } from '../../model/judgements/application/map-holes';
 import { branchesApart, type BranchedService, type ServicesOnBranch } from '../../model/judgements/application/service-branches';
+import type { UnreadModel } from '../../model/judgements/project/project-glance';
 import type { ReportModel } from '../../model/judgements/project/model';
 import { renderFromModel, withFailuresNamed } from '../../report/pages/run-report/document/render-report';
 import { scenariosWithOneActOf } from '../../model/judgements/project/migration/scenarios-of-one-act';
@@ -21,6 +22,8 @@ import { scenarioStatusOf } from '../../model/judgements/project/run/scenario-st
 export interface FrozenService {
   readonly project: ProjectChoice;
   readonly model?: ReportModel;
+  /** Set when its last run is kept and cannot be read. */
+  readonly unread?: UnreadModel;
   /** The API the project declares, read anew: what the model lacks when its run could not read it. */
   readonly declaredRoutes?: readonly HttpRoute[];
   /** Set when its model is that of a run of part of the suite, no complete run being kept. */
@@ -44,6 +47,7 @@ export class ApplicationBoxSite {
   private readonly callScenarios: readonly (readonly CallScenario[])[];
   private readonly application: string | undefined;
   private readonly branches: readonly BranchedService[];
+  private readonly unread: readonly string[];
 
   /** `outside`: the other projects of the registry, the partners among them drawn beside the services. */
   constructor(
@@ -53,6 +57,7 @@ export class ApplicationBoxSite {
   ) {
     this.ran = services.flatMap(({ project, model }) => (model === undefined ? [] : [{ project, model }]));
     this.branches = services.map(({ project, branch }) => ({ name: project.name, ...(branch !== undefined ? { branch } : {}) }));
+    this.unread = services.flatMap(({ project, unread }) => (unread === undefined ? [] : [project.name]));
     this.application = services.find(({ project }) => project.application !== undefined)?.project.application;
     // Each model takes the name the server lists, which the links join on; an older model may lack its own.
     this.models = this.ran.map(({ project, model }) => ({ ...model, project: project.name }));
@@ -98,14 +103,10 @@ export class ApplicationBoxSite {
     };
   }
 
-  /** What no test of the application plays yet. */
-  holes(): MapHole[] {
-    return holesOf(this.exchanges);
-  }
-
-  /** The services by the branch each is read on, when they are not all read on one. */
-  branchesApart(): ServicesOnBranch[] | undefined {
-    return branchesApart(this.branches);
+  /** The holes of the map, and what keeps from trusting them: services read on several branches, or not read at all. */
+  whatNoTestPlays(): { readonly holes: readonly MapHole[]; readonly branches?: readonly ServicesOnBranch[]; readonly unread?: readonly string[] } {
+    const branches = branchesApart(this.branches);
+    return { holes: holesOf(this.exchanges), ...(branches === undefined ? {} : { branches }), ...(this.unread.length === 0 ? {} : { unread: this.unread }) };
   }
 
   /** Every page below the application's address, as `render` takes them: what an export writes. */

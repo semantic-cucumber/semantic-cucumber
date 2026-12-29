@@ -1,4 +1,222 @@
 {
+ "bus/a-second-bus.feature:7|An audit asked for on the second bus reaches the service": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Audit a sensor, asked for on the broker of the audits",
+     "status": null,
+     "sub": null
+    },
+    "handlers": {
+     "items": null,
+     "question": {
+      "key": "box.handlers.question"
+     },
+     "text": {
+      "key": "box.handlers.ifSo"
+     }
+    },
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "event",
+      "kind": "tile",
+      "label": {
+       "key": "family.event"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sensor\":\"cellar\"}"
+        ],
+        "system": "bus:audited",
+        "systemKey": "bus:audited"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "bus:audit-log",
+      "title": "audit-log",
+      "type": {
+       "key": "systemType.event"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "event": "AuditRequested",
+     "label": {
+      "key": "box.eventReceived"
+     },
+     "payloads": [
+      {
+       "samples": [
+        "{\"record\":{\"sensor\":\"cellar\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "AuditRequested"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Audit a sensor, asked for on the broker of the audits"
+     }
+    },
+    "eventTriggered": true,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "family": "event",
+      "heading": {
+       "sub": "",
+       "title": "audit-log"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Message bus"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"sensor\":\"cellar\"}"
+        ],
+        "system": "bus:audited",
+        "systemKey": "bus:audited"
+       }
+      ],
+      "state": "plain",
+      "system": "bus:audit-log"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "event": "AuditRequested",
+     "payloads": [
+      {
+       "samples": [
+        "{\"record\":{\"sensor\":\"cellar\"}}"
+       ],
+       "summary": {
+        "key": "box.messageReceived"
+       },
+       "system": "AuditRequested"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "an audit of the sensor \"cellar\" is asked for"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the sensor \"cellar\" is told audited"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "bus:audit-log",
+       "payloads": [],
+       "sub": null,
+       "title": "audit-log"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
  "bus/across-topics.feature:9|A reading is found on the bus without naming its topic": {
   "box": {
    "scene": {
@@ -30,7 +248,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/readings\",\"responseStatus\":\"202\",\"bodyText\":\"{\\\"sensor\\\":\\\"cellar\\\",\\\"celsius\\\":18.5}\"}"
+       ],
+       "system": "POST /readings"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -56,7 +285,7 @@
          "{\"sensor\":\"cellar\"}"
         ],
         "system": "bus:sensors.carried",
-        "systemKey": "bus:sensors.carried"
+        "systemKey": "bus:readings"
        }
       ],
       "state": "plain",
@@ -86,6 +315,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/readings\",\"responseStatus\":\"202\",\"bodyText\":\"{\\\"sensor\\\":\\\"cellar\\\",\\\"celsius\\\":18.5}\"}"
+      ],
+      "system": "POST /readings"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -113,7 +353,7 @@
       },
       "kind": "tile",
       "label": {
-       "systemLabel": "Event"
+       "systemLabel": "Message bus"
       },
       "payloads": [
        {
@@ -125,7 +365,7 @@
          "{\"sensor\":\"cellar\"}"
         ],
         "system": "bus:sensors.carried",
-        "systemKey": "bus:sensors.carried"
+        "systemKey": "bus:readings"
        }
       ],
       "state": "plain",
@@ -375,7 +615,7 @@
       },
       "kind": "tile",
       "label": {
-       "systemLabel": "Event"
+       "systemLabel": "Message bus"
       },
       "payloads": [
        {
@@ -517,7 +757,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/readings\",\"responseStatus\":\"202\",\"bodyText\":\"{\\\"sensor\\\":\\\"kitchen\\\",\\\"celsius\\\":21.5}\"}"
+       ],
+       "system": "POST /readings"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -573,6 +824,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/readings\",\"responseStatus\":\"202\",\"bodyText\":\"{\\\"sensor\\\":\\\"kitchen\\\",\\\"celsius\\\":21.5}\"}"
+      ],
+      "system": "POST /readings"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -600,7 +862,7 @@
       },
       "kind": "tile",
       "label": {
-       "systemLabel": "Event"
+       "systemLabel": "Message bus"
       },
       "payloads": [
        {
@@ -977,6 +1239,471 @@
    }
   }
  },
+ "http/after-write-mounted.feature:6|The catalog hands another token once one is revoked, under its mount point": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Renew the token of the catalog",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /tokens/catalog/renewed"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/tokens/catalog/renewed\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"before\\\": \\\"catalog-first\\\",\\n  \\\"after\\\": \\\"catalog-renewed\\\"\\n}\"}"
+       ],
+       "system": "POST /tokens/catalog/renewed"
+      }
+     ]
+    },
+    "inputs": [
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": "Get a token",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/oauth/token\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:getToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"access_token\\\":\\\"<redacted>\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"responseBody\":{\"access_token\":\"<redacted>\"},\"calledUrl\":\"/catalog/oauth/token\"}",
+         "{\"url\":\"/oauth/token\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:getToken-scenario:after:catalog:tokens:revokeToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"access_token\\\":\\\"<redacted>\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"responseBody\":{\"access_token\":\"<redacted>\"},\"calledUrl\":\"/catalog/oauth/token\"}"
+        ],
+        "system": "catalog:tokens:getToken",
+        "systemKey": "catalog:tokens"
+       }
+      ],
+      "state": "plain",
+      "sub": "tokens",
+      "system": "catalog:tokens",
+      "title": "Catalog",
+      "type": {
+       "key": "systemType.partner"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": {
+       "key": "box.observedNotAsserted"
+      },
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/oauth/revoke\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:revokeToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"calledUrl\":\"/catalog/oauth/revoke\"}"
+        ],
+        "system": "catalog:tokens → revokeToken",
+        "systemKey": "catalog:tokens",
+        "systemName": "catalog:tokens:revokeToken"
+       }
+      ],
+      "state": "unasserted",
+      "sub": null,
+      "system": "catalog:tokens → revokeToken",
+      "title": "catalog:tokens → revokeToken",
+      "type": {
+       "key": "systemType.partner"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Client"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/tokens/catalog/renewed\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"before\\\": \\\"catalog-first\\\",\\n  \\\"after\\\": \\\"catalog-renewed\\\"\\n}\"}"
+      ],
+      "system": "POST /tokens/catalog/renewed"
+     }
+    ],
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Renew the token of the catalog"
+     },
+     "sub": {
+      "route": "POST /tokens/catalog/renewed"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "partner",
+      "heading": {
+       "backend": "catalog",
+       "sub": "tokens"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "Get a token"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 2,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/oauth/token\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:getToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"access_token\\\":\\\"<redacted>\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"responseBody\":{\"access_token\":\"<redacted>\"},\"calledUrl\":\"/catalog/oauth/token\"}",
+         "{\"url\":\"/oauth/token\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:getToken-scenario:after:catalog:tokens:revokeToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"access_token\\\":\\\"<redacted>\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"responseBody\":{\"access_token\":\"<redacted>\"},\"calledUrl\":\"/catalog/oauth/token\"}"
+        ],
+        "system": "catalog:tokens:getToken",
+        "systemKey": "catalog:tokens"
+       }
+      ],
+      "state": "plain",
+      "system": "catalog:tokens"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "partner",
+      "heading": {
+       "sub": "",
+       "title": "catalog:tokens → revokeToken"
+      },
+      "kind": "tile",
+      "label": {
+       "key": "box.observedNotAsserted"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/oauth/revoke\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:revokeToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"calledUrl\":\"/catalog/oauth/revoke\"}"
+        ],
+        "system": "catalog:tokens → revokeToken",
+        "systemKey": "catalog:tokens",
+        "systemName": "catalog:tokens:revokeToken"
+       }
+      ],
+      "state": "unasserted",
+      "system": "catalog:tokens → revokeToken"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "client"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "client"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalog hands the token \"catalog-first\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalog:tokens:getToken",
+       "payloads": [
+        {
+         "change": {
+          "count": 2,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/oauth/token\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:getToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"access_token\\\":\\\"<redacted>\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"responseBody\":{\"access_token\":\"<redacted>\"},\"calledUrl\":\"/catalog/oauth/token\"}",
+          "{\"url\":\"/oauth/token\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:getToken-scenario:after:catalog:tokens:revokeToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"access_token\\\":\\\"<redacted>\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"responseBody\":{\"access_token\":\"<redacted>\"},\"calledUrl\":\"/catalog/oauth/token\"}"
+         ],
+         "system": "catalog:tokens:getToken",
+         "systemKey": "catalog:tokens"
+        }
+       ],
+       "sub": "tokens",
+       "title": "Catalog"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalog revokes tokens"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalog:tokens:revokeToken",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "kind": "command",
+         "samples": [
+          "{\"url\":\"/oauth/revoke\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:revokeToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"calledUrl\":\"/catalog/oauth/revoke\"}"
+         ],
+         "system": "catalog:tokens:revokeToken",
+         "systemKey": "catalog:tokens"
+        }
+       ],
+       "sub": "tokens",
+       "title": "Catalog"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalog hands the token \"catalog-renewed\" once one is revoked"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalog:tokens:getToken",
+       "payloads": [
+        {
+         "change": {
+          "count": 2,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/oauth/token\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:getToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"access_token\\\":\\\"<redacted>\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"responseBody\":{\"access_token\":\"<redacted>\"},\"calledUrl\":\"/catalog/oauth/token\"}",
+          "{\"url\":\"/oauth/token\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:getToken-scenario:after:catalog:tokens:revokeToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"access_token\\\":\\\"<redacted>\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"responseBody\":{\"access_token\":\"<redacted>\"},\"calledUrl\":\"/catalog/oauth/token\"}"
+         ],
+         "system": "catalog:tokens:getToken",
+         "systemKey": "catalog:tokens"
+        }
+       ],
+       "sub": "tokens",
+       "title": "Catalog"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada renews the catalog token"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is given the token \"catalog-first\" then \"catalog-renewed\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
  "http/call-no-stub-answers.feature:6|The carrier is asked for a token no step prepared": {
   "box": {
    "scene": {
@@ -1008,7 +1735,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/tokens/carrier/if-any\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"carrier\\\": null\\n}\"}"
+       ],
+       "system": "POST /tokens/carrier/if-any"
+      }
+     ]
     },
     "inputs": [
      {
@@ -1067,6 +1805,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/tokens/carrier/if-any\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"carrier\\\": null\\n}\"}"
+      ],
+      "system": "POST /tokens/carrier/if-any"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -1265,7 +2014,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/echo\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"query\\\": {\\n    \\\"api_key\\\": \\\"<redacted>\\\"\\n  },\\n  \\\"headers\\\": {\\n    \\\"host\\\": \\\"localhost:3910\\\",\\n    \\\"connection\\\": \\\"keep-alive\\\",\\n    \\\"traceparent\\\": \\\"<traceparent>\\\",\\n    \\\"x-client-name\\\": \\\"Ada\\\",\\n    \\\"x-correlation-id\\\": \\\"corr-42\\\",\\n    \\\"accept\\\": \\\"*/*\\\",\\n    \\\"accept-language\\\": \\\"*\\\",\\n    \\\"sec-fetch-mode\\\": \\\"cors\\\",\\n    \\\"user-agent\\\": \\\"node\\\",\\n    \\\"accept-encoding\\\": \\\"gzip, deflate\\\"\\n  }\\n}\"}"
+       ],
+       "system": "GET /echo"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -1293,6 +2053,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/echo\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"query\\\": {\\n    \\\"api_key\\\": \\\"<redacted>\\\"\\n  },\\n  \\\"headers\\\": {\\n    \\\"host\\\": \\\"localhost:3910\\\",\\n    \\\"connection\\\": \\\"keep-alive\\\",\\n    \\\"traceparent\\\": \\\"<traceparent>\\\",\\n    \\\"x-client-name\\\": \\\"Ada\\\",\\n    \\\"x-correlation-id\\\": \\\"corr-42\\\",\\n    \\\"accept\\\": \\\"*/*\\\",\\n    \\\"accept-language\\\": \\\"*\\\",\\n    \\\"sec-fetch-mode\\\": \\\"cors\\\",\\n    \\\"user-agent\\\": \\\"node\\\",\\n    \\\"accept-encoding\\\": \\\"gzip, deflate\\\"\\n  }\\n}\"}"
+      ],
+      "system": "GET /echo"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -1497,7 +2268,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/echo\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"query\\\": {\\n    \\\"api_key\\\": \\\"<redacted>\\\",\\n    \\\"page\\\": \\\"2\\\"\\n  },\\n  \\\"headers\\\": {\\n    \\\"host\\\": \\\"localhost:3910\\\",\\n    \\\"connection\\\": \\\"keep-alive\\\",\\n    \\\"traceparent\\\": \\\"<traceparent>\\\",\\n    \\\"x-client-name\\\": \\\"Ada\\\",\\n    \\\"accept\\\": \\\"*/*\\\",\\n    \\\"accept-language\\\": \\\"*\\\",\\n    \\\"sec-fetch-mode\\\": \\\"cors\\\",\\n    \\\"user-agent\\\": \\\"node\\\",\\n    \\\"accept-encoding\\\": \\\"gzip, deflate\\\"\\n  }\\n}\"}"
+       ],
+       "system": "GET /echo"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -1525,6 +2307,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/echo\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"query\\\": {\\n    \\\"api_key\\\": \\\"<redacted>\\\",\\n    \\\"page\\\": \\\"2\\\"\\n  },\\n  \\\"headers\\\": {\\n    \\\"host\\\": \\\"localhost:3910\\\",\\n    \\\"connection\\\": \\\"keep-alive\\\",\\n    \\\"traceparent\\\": \\\"<traceparent>\\\",\\n    \\\"x-client-name\\\": \\\"Ada\\\",\\n    \\\"accept\\\": \\\"*/*\\\",\\n    \\\"accept-language\\\": \\\"*\\\",\\n    \\\"sec-fetch-mode\\\": \\\"cors\\\",\\n    \\\"user-agent\\\": \\\"node\\\",\\n    \\\"accept-encoding\\\": \\\"gzip, deflate\\\"\\n  }\\n}\"}"
+      ],
+      "system": "GET /echo"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -1731,7 +2524,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/notices\",\"responseStatus\":\"202\",\"bodyText\":\"{\\\"text\\\":\\\"first\\\"}\"}"
+       ],
+       "system": "POST /notices"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -1819,6 +2623,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/notices\",\"responseStatus\":\"202\",\"bodyText\":\"{\\\"text\\\":\\\"first\\\"}\"}"
+      ],
+      "system": "POST /notices"
+     }
+    ],
     "core": {
      "drafts": 1,
      "kind": "useCase",
@@ -2084,7 +2899,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/notices\",\"responseStatus\":\"202\",\"bodyText\":\"{\\\"text\\\":\\\"second\\\"}\"}"
+       ],
+       "system": "POST /notices"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -2172,6 +2998,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/notices\",\"responseStatus\":\"202\",\"bodyText\":\"{\\\"text\\\":\\\"second\\\"}\"}"
+      ],
+      "system": "POST /notices"
+     }
+    ],
     "core": {
      "drafts": 1,
      "kind": "useCase",
@@ -2396,6 +3233,805 @@
    }
   }
  },
+ "http/replaced-notice.feature:10|The first notice is posted with nothing to withdraw": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Replace a notice of the catalog",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /notices/replaced"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "202",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/notices/replaced\",\"responseStatus\":\"202\",\"bodyText\":\"{\\\"text\\\":\\\"opening\\\"}\"}"
+       ],
+       "system": "POST /notices/replaced"
+      }
+     ]
+    },
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": "Post a notice",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/notices\",\"method\":\"POST\",\"bodyText\":\"{\\\"text\\\":\\\"opening\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog-notice\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"18\"},\"body\":{\"text\":\"opening\"},\"responseBody\":{},\"calledUrl\":\"/catalog/notices\"}"
+        ],
+        "system": "catalog:tokens:postNotice",
+        "systemKey": "catalog:tokens"
+       }
+      ],
+      "state": "plain",
+      "sub": "tokens",
+      "system": "catalog:tokens",
+      "title": "Catalog",
+      "type": {
+       "key": "systemType.partner"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": {
+     "calls": [
+      {
+       "label": "catalog:tokens · postNotice",
+       "line": "POST /notices",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/notices\",\"method\":\"POST\",\"bodyText\":\"{\\\"text\\\":\\\"opening\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog-notice\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"18\"},\"body\":{\"text\":\"opening\"},\"responseBody\":{},\"calledUrl\":\"/catalog/notices\",\"mountedAt\":\"/catalog\"}"
+         ],
+         "system": "catalog:tokens:postNotice"
+        }
+       ],
+       "times": {
+        "key": "box.undeclaredCalls.times",
+        "params": {
+         "count": 1
+        }
+       }
+      }
+     ],
+     "title": {
+      "key": "box.staticCalls.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "box.staticCalls.why"
+     }
+    },
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Client"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/notices/replaced\",\"responseStatus\":\"202\",\"bodyText\":\"{\\\"text\\\":\\\"opening\\\"}\"}"
+      ],
+      "system": "POST /notices/replaced"
+     }
+    ],
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Replace a notice of the catalog"
+     },
+     "sub": {
+      "route": "POST /notices/replaced"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [
+     {
+      "code": "202",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "partner",
+      "heading": {
+       "backend": "catalog",
+       "sub": "tokens"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Post a notice"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/notices\",\"method\":\"POST\",\"bodyText\":\"{\\\"text\\\":\\\"opening\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog-notice\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"18\"},\"body\":{\"text\":\"opening\"},\"responseBody\":{},\"calledUrl\":\"/catalog/notices\"}"
+        ],
+        "system": "catalog:tokens:postNotice",
+        "systemKey": "catalog:tokens"
+       }
+      ],
+      "state": "plain",
+      "system": "catalog:tokens"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "client"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "client"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada posts the notice \"opening\" as the first one"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada receives 202"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalog receives the notice \"opening\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalog:tokens:postNotice",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/notices\",\"method\":\"POST\",\"bodyText\":\"{\\\"text\\\":\\\"opening\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog-notice\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"18\"},\"body\":{\"text\":\"opening\"},\"responseBody\":{},\"calledUrl\":\"/catalog/notices\"}"
+         ],
+         "system": "catalog:tokens:postNotice",
+         "systemKey": "catalog:tokens"
+        }
+       ],
+       "sub": "tokens",
+       "title": "Catalog"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "http/replaced-notice.feature:15|A notice replaces the previous one": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Replace a notice of the catalog",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /notices/replaced"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "202",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/notices/replaced\",\"responseStatus\":\"202\",\"bodyText\":\"{\\\"text\\\":\\\"summer\\\",\\\"previous\\\":\\\"spring\\\"}\"}"
+       ],
+       "system": "POST /notices/replaced"
+      }
+     ]
+    },
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": "Post a notice",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/notices\",\"method\":\"POST\",\"bodyText\":\"{\\\"text\\\":\\\"summer\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog-notice\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"text\":\"summer\"},\"responseBody\":{},\"calledUrl\":\"/catalog/notices\"}"
+        ],
+        "system": "catalog:tokens:postNotice",
+        "systemKey": "catalog:tokens"
+       }
+      ],
+      "state": "plain",
+      "sub": "tokens",
+      "system": "catalog:tokens",
+      "title": "Catalog",
+      "type": {
+       "key": "systemType.partner"
+      }
+     },
+     {
+      "family": "partner",
+      "kind": "tile",
+      "label": "Withdraw a notice",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/notices/spring\",\"method\":\"DELETE\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:withdrawNotice-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"},\"calledUrl\":\"/catalog/notices/spring\"}"
+        ],
+        "system": "catalog:tokens:withdrawNotice",
+        "systemKey": "catalog:tokens"
+       }
+      ],
+      "state": "plain",
+      "sub": "tokens",
+      "system": "catalog:tokens",
+      "title": "Catalog",
+      "type": {
+       "key": "systemType.partner"
+      }
+     }
+    ],
+    "returns": [],
+    "staticCalls": {
+     "calls": [
+      {
+       "label": "catalog:tokens · postNotice",
+       "line": "POST /notices",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/notices\",\"method\":\"POST\",\"bodyText\":\"{\\\"text\\\":\\\"summer\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog-notice\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"text\":\"summer\"},\"responseBody\":{},\"calledUrl\":\"/catalog/notices\",\"mountedAt\":\"/catalog\"}"
+         ],
+         "system": "catalog:tokens:postNotice"
+        }
+       ],
+       "times": {
+        "key": "box.undeclaredCalls.times",
+        "params": {
+         "count": 1
+        }
+       }
+      }
+     ],
+     "title": {
+      "key": "box.staticCalls.title",
+      "params": {
+       "count": 1
+      }
+     },
+     "why": {
+      "key": "box.staticCalls.why"
+     }
+    },
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Client"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/notices/replaced\",\"responseStatus\":\"202\",\"bodyText\":\"{\\\"text\\\":\\\"summer\\\",\\\"previous\\\":\\\"spring\\\"}\"}"
+      ],
+      "system": "POST /notices/replaced"
+     }
+    ],
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Replace a notice of the catalog"
+     },
+     "sub": {
+      "route": "POST /notices/replaced"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [
+     {
+      "code": "202",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "family": "partner",
+      "heading": {
+       "backend": "catalog",
+       "sub": "tokens"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Post a notice"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/notices\",\"method\":\"POST\",\"bodyText\":\"{\\\"text\\\":\\\"summer\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog-notice\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"text\":\"summer\"},\"responseBody\":{},\"calledUrl\":\"/catalog/notices\"}"
+        ],
+        "system": "catalog:tokens:postNotice",
+        "systemKey": "catalog:tokens"
+       }
+      ],
+      "state": "plain",
+      "system": "catalog:tokens"
+     },
+     {
+      "family": "partner",
+      "heading": {
+       "backend": "catalog",
+       "sub": "tokens"
+      },
+      "kind": "tile",
+      "label": {
+       "systemLabel": "Withdraw a notice"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"url\":\"/notices/spring\",\"method\":\"DELETE\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:withdrawNotice-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"},\"calledUrl\":\"/catalog/notices/spring\"}"
+        ],
+        "system": "catalog:tokens:withdrawNotice",
+        "systemKey": "catalog:tokens"
+       }
+      ],
+      "state": "plain",
+      "system": "catalog:tokens"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "client"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "client"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalog accepts to withdraw a notice"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalog:tokens:withdrawNotice",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/notices/spring\",\"method\":\"DELETE\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:withdrawNotice-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"},\"calledUrl\":\"/catalog/notices/spring\"}"
+         ],
+         "system": "catalog:tokens:withdrawNotice",
+         "systemKey": "catalog:tokens"
+        }
+       ],
+       "sub": "tokens",
+       "title": "Catalog"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada posts the notice \"summer\" in place of \"spring\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada receives 202"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalog withdraws the notice \"spring\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalog:tokens:withdrawNotice",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/notices/spring\",\"method\":\"DELETE\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:withdrawNotice-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\"},\"calledUrl\":\"/catalog/notices/spring\"}"
+         ],
+         "system": "catalog:tokens:withdrawNotice",
+         "systemKey": "catalog:tokens"
+        }
+       ],
+       "sub": "tokens",
+       "title": "Catalog"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "the catalog receives the notice \"summer\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "catalog:tokens:postNotice",
+       "payloads": [
+        {
+         "change": {
+          "count": 1,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"url\":\"/notices\",\"method\":\"POST\",\"bodyText\":\"{\\\"text\\\":\\\"summer\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog-notice\"},\"responseStatus\":202,\"responseBodyText\":\"{}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"text\":\"summer\"},\"responseBody\":{},\"calledUrl\":\"/catalog/notices\"}"
+         ],
+         "system": "catalog:tokens:postNotice",
+         "systemKey": "catalog:tokens"
+        }
+       ],
+       "sub": "tokens",
+       "title": "Catalog"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
  "http/request-bodies.feature:11|A multipart upload arrives with its file and its fields": {
   "box": {
    "scene": {
@@ -2427,7 +4063,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/uploads\",\"responseStatus\":\"200\",\"bodyText\":\"{}\",\"responseBodyText\":\"{\\n  \\\"fields\\\": {\\n    \\\"label\\\": \\\"bench\\\"\\n  },\\n  \\\"files\\\": [\\n    {\\n      \\\"field\\\": \\\"file\\\",\\n      \\\"name\\\": \\\"notes.txt\\\",\\n      \\\"type\\\": \\\"text/plain\\\",\\n      \\\"text\\\": \\\"hello bench\\\"\\n    }\\n  ]\\n}\"}"
+       ],
+       "system": "POST /uploads"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -2455,6 +4102,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/uploads\",\"responseStatus\":\"200\",\"bodyText\":\"{}\",\"responseBodyText\":\"{\\n  \\\"fields\\\": {\\n    \\\"label\\\": \\\"bench\\\"\\n  },\\n  \\\"files\\\": [\\n    {\\n      \\\"field\\\": \\\"file\\\",\\n      \\\"name\\\": \\\"notes.txt\\\",\\n      \\\"type\\\": \\\"text/plain\\\",\\n      \\\"text\\\": \\\"hello bench\\\"\\n    }\\n  ]\\n}\"}"
+      ],
+      "system": "POST /uploads"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -2651,7 +4309,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/imports\",\"responseStatus\":\"200\",\"bodyText\":\"sku,quantity\\nKB-02,5\\n\",\"responseBodyText\":\"{\\n  \\\"contentType\\\": \\\"text/csv\\\",\\n  \\\"text\\\": \\\"sku,quantity\\\\nKB-02,5\\\\n\\\"\\n}\"}"
+       ],
+       "system": "POST /imports"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -2679,6 +4348,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/imports\",\"responseStatus\":\"200\",\"bodyText\":\"sku,quantity\\nKB-02,5\\n\",\"responseBodyText\":\"{\\n  \\\"contentType\\\": \\\"text/csv\\\",\\n  \\\"text\\\": \\\"sku,quantity\\\\nKB-02,5\\\\n\\\"\\n}\"}"
+      ],
+      "system": "POST /imports"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -2822,7 +4502,7 @@
    }
   }
  },
- "http/responses.feature:11|A CSV is read as text": {
+ "http/responses.feature:14|A CSV is read as text": {
   "box": {
    "scene": {
     "core": {
@@ -2853,7 +4533,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/exports/orders.csv\",\"responseStatus\":\"200\",\"responseBodyText\":\"sku,quantity\\nKB-01,2\\n\"}"
+       ],
+       "system": "GET /exports/orders.csv"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -2881,6 +4572,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/exports/orders.csv\",\"responseStatus\":\"200\",\"responseBodyText\":\"sku,quantity\\nKB-01,2\\n\"}"
+      ],
+      "system": "GET /exports/orders.csv"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -3024,7 +4726,7 @@
    }
   }
  },
- "http/responses.feature:16|A PDF is read as bytes, its binary line intact": {
+ "http/responses.feature:19|A PDF is read as bytes, its binary line intact": {
   "box": {
    "scene": {
     "core": {
@@ -3055,7 +4757,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/exports/invoice.pdf\",\"responseStatus\":\"200\",\"responseBodyText\":\"21 bytes, application/pdf\"}"
+       ],
+       "system": "GET /exports/invoice.pdf"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -3083,6 +4796,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/exports/invoice.pdf\",\"responseStatus\":\"200\",\"responseBodyText\":\"21 bytes, application/pdf\"}"
+      ],
+      "system": "GET /exports/invoice.pdf"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -3248,6 +4972,230 @@
    }
   }
  },
+ "http/responses.feature:25|A redirect is read as itself": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Ask for the latest export, answered by a redirect",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "GET /exports/latest.csv"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "302",
+       "tone": "neutral"
+      }
+     ],
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/exports/latest.csv\",\"responseStatus\":\"302\"}"
+       ],
+       "system": "GET /exports/latest.csv"
+      }
+     ]
+    },
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Client"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/exports/latest.csv\",\"responseStatus\":\"302\"}"
+      ],
+      "system": "GET /exports/latest.csv"
+     }
+    ],
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Ask for the latest export, answered by a redirect"
+     },
+     "sub": {
+      "route": "GET /exports/latest.csv"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [
+     {
+      "code": "302",
+      "tone": "neutral"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "client"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "client"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada asks for the latest export"
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada receives 302"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is sent to \"/exports/orders.csv\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
  "http/responses.feature:6|Every Set-Cookie of a response is kept": {
   "box": {
    "scene": {
@@ -3279,7 +5227,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/preferences\",\"responseStatus\":\"200\"}"
+       ],
+       "system": "GET /preferences"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -3307,6 +5266,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/preferences\",\"responseStatus\":\"200\"}"
+      ],
+      "system": "GET /preferences"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -3429,7 +5399,7 @@
      "parts": [
       {
        "actor": false,
-       "text": "Ada is given the cookies \"session=bench-session; Path=/; HttpOnly\" and \"theme=dark; Path=/\""
+       "text": "Ada is given the cookies:"
       }
      ],
      "role": "outcome",
@@ -3481,7 +5451,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/tokens/all\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"catalog\\\": \\\"catalog-2\\\",\\n  \\\"payments\\\": \\\"payments-2\\\",\\n  \\\"carrier\\\": \\\"carrier-2\\\"\\n}\"}"
+       ],
+       "system": "POST /tokens/all"
+      }
+     ]
     },
     "inputs": [
      {
@@ -3589,6 +5570,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/tokens/all\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"catalog\\\": \\\"catalog-2\\\",\\n  \\\"payments\\\": \\\"payments-2\\\",\\n  \\\"carrier\\\": \\\"carrier-2\\\"\\n}\"}"
+      ],
+      "system": "POST /tokens/all"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -3968,7 +5960,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/tokens/carrier\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"carrier\\\": \\\"carrier-3\\\"\\n}\"}"
+       ],
+       "system": "POST /tokens/carrier"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4022,6 +6025,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/tokens/carrier\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"carrier\\\": \\\"carrier-3\\\"\\n}\"}"
+      ],
+      "system": "POST /tokens/carrier"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4265,7 +6279,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/tokens/all\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"catalog\\\": \\\"catalog-1\\\",\\n  \\\"payments\\\": \\\"payments-1\\\",\\n  \\\"carrier\\\": \\\"carrier-1\\\"\\n}\"}"
+       ],
+       "system": "POST /tokens/all"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4373,6 +6398,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/tokens/all\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"catalog\\\": \\\"catalog-1\\\",\\n  \\\"payments\\\": \\\"payments-1\\\",\\n  \\\"carrier\\\": \\\"carrier-1\\\"\\n}\"}"
+      ],
+      "system": "POST /tokens/all"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4752,7 +6788,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/tokens\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"catalog\\\": \\\"catalog-token\\\",\\n  \\\"payments\\\": \\\"payments-token\\\"\\n}\"}"
+       ],
+       "system": "POST /tokens"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4833,6 +6880,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/tokens\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"catalog\\\": \\\"catalog-token\\\",\\n  \\\"payments\\\": \\\"payments-token\\\"\\n}\"}"
+      ],
+      "system": "POST /tokens"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5144,7 +7202,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/opening-hours\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"opens\\\": \\\"09:00\\\",\\n  \\\"closes\\\": \\\"18:00\\\"\\n}\"}"
+       ],
+       "system": "GET /opening-hours"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -5172,6 +7241,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/opening-hours\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"opens\\\": \\\"09:00\\\",\\n  \\\"closes\\\": \\\"18:00\\\"\\n}\"}"
+      ],
+      "system": "GET /opening-hours"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5324,7 +7404,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/echo\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"query\\\": {\\n    \\\"api_key\\\": \\\"<redacted>\\\",\\n    \\\"page\\\": \\\"2\\\"\\n  },\\n  \\\"headers\\\": {\\n    \\\"host\\\": \\\"localhost:3910\\\",\\n    \\\"connection\\\": \\\"keep-alive\\\",\\n    \\\"traceparent\\\": \\\"<traceparent>\\\",\\n    \\\"x-client-name\\\": \\\"Ada\\\",\\n    \\\"accept\\\": \\\"*/*\\\",\\n    \\\"accept-language\\\": \\\"*\\\",\\n    \\\"sec-fetch-mode\\\": \\\"cors\\\",\\n    \\\"user-agent\\\": \\\"node\\\",\\n    \\\"accept-encoding\\\": \\\"gzip, deflate\\\"\\n  }\\n}\"}"
+       ],
+       "system": "GET /echo"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -5352,6 +7443,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/echo\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"query\\\": {\\n    \\\"api_key\\\": \\\"<redacted>\\\",\\n    \\\"page\\\": \\\"2\\\"\\n  },\\n  \\\"headers\\\": {\\n    \\\"host\\\": \\\"localhost:3910\\\",\\n    \\\"connection\\\": \\\"keep-alive\\\",\\n    \\\"traceparent\\\": \\\"<traceparent>\\\",\\n    \\\"x-client-name\\\": \\\"Ada\\\",\\n    \\\"accept\\\": \\\"*/*\\\",\\n    \\\"accept-language\\\": \\\"*\\\",\\n    \\\"sec-fetch-mode\\\": \\\"cors\\\",\\n    \\\"user-agent\\\": \\\"node\\\",\\n    \\\"accept-encoding\\\": \\\"gzip, deflate\\\"\\n  }\\n}\"}"
+      ],
+      "system": "GET /echo"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5851,7 +7953,7 @@
    }
   }
  },
- "push/live-channel.feature:10|A pushed alert is read from the channel": {
+ "push/live-channel.feature:13|A pushed alert is read from the channel": {
   "box": {
    "scene": {
     "core": {
@@ -5882,7 +7984,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/alerts\",\"responseStatus\":\"202\",\"bodyText\":\"{\\\"text\\\":\\\"boiler offline\\\"}\"}"
+       ],
+       "system": "POST /alerts"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -5934,6 +8047,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/alerts\",\"responseStatus\":\"202\",\"bodyText\":\"{\\\"text\\\":\\\"boiler offline\\\"}\"}"
+      ],
+      "system": "POST /alerts"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -6124,7 +8248,7 @@
    }
   }
  },
- "push/live-channel.feature:17|A channel the service ends is never read as a silence": {
+ "push/live-channel.feature:20|A channel the service ends is never read as a silence": {
   "box": {
    "severalActs": {
     "acts": [
@@ -6206,6 +8330,336 @@
      },
      "error": null,
      "keyword": "And",
+     "mark": null,
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada raises the alert \"boiler offline\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": null,
+     "parts": [
+      {
+       "actor": false,
+       "text": "no alert is pushed"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "push:live",
+       "payloads": [],
+       "sub": "live",
+       "title": "push"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "push/live-channel.feature:27|A scenario that does not read a refused channel still passes": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Raise an alert, pushed on the live channel",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "202",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP"
+    },
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": {
+     "key": "box.noSideEffect"
+    },
+    "outputs": [],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Client"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Raise an alert, pushed on the live channel"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [
+     {
+      "code": "202",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "client"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": null,
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "client"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": null,
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada raises the alert \"boiler offline\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": null,
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada receives 202"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
+ "push/live-channel.feature:32|A check on a refused channel fails, never read as a silence": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Raise an alert, pushed on the live channel",
+     "status": null,
+     "sub": null
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": null,
+    "inputs": [],
+    "noInput": {
+     "key": "box.noInput"
+    },
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "unplayed",
+      "family": "push",
+      "kind": "absence",
+      "label": "no alert is pushed",
+      "state": {
+       "key": "box.absenceUnplayed"
+      },
+      "sub": null,
+      "system": "push:live",
+      "title": "push:live"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Client"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Raise an alert, pushed on the live channel"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [],
+    "outcomes": [],
+    "outputs": [
+     {
+      "check": "unplayed",
+      "family": "push",
+      "heading": {
+       "sub": "",
+       "title": "push:live"
+      },
+      "kind": "absence",
+      "label": "no alert is pushed",
+      "system": "push:live"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "client"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": null,
+     "parts": [
+      {
+       "actor": false,
+       "text": "Ada is a "
+      },
+      {
+       "actor": true,
+       "text": "client"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
      "mark": null,
      "parts": [
       {

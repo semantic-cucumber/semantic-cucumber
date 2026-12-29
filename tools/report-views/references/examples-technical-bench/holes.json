@@ -1,6 +1,54 @@
 {
- "blocks": [],
- "empty": {
-  "key": "holes.none"
- }
+ "blocks": [
+  {
+   "action": "Renew the token of the catalog",
+   "count": 1,
+   "countLabel": {
+    "key": "holes.count",
+    "params": {
+     "count": 1
+    }
+   },
+   "gaps": [
+    {
+     "change": {
+      "key": "effect.entries",
+      "params": {
+       "count": 1
+      }
+     },
+     "family": "partner",
+     "payload": {
+      "change": {
+       "count": 1,
+       "kind": "entries"
+      },
+      "example": {
+       "feature": "after-write-mounted.feature",
+       "label": "The catalog hands another token once one is revoked, under its mount point",
+       "scenario": "The catalog hands another token once one is revoked, under its mount point"
+      },
+      "producers": [
+       {
+        "feature": "after-write-mounted.feature",
+        "label": "The catalog hands another token once one is revoked, under its mount point",
+        "scenario": "The catalog hands another token once one is revoked, under its mount point"
+       }
+      ],
+      "samples": [
+       "{\"url\":\"/oauth/revoke\",\"method\":\"POST\",\"bodyText\":\"\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"catalog:tokens:revokeToken-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"0\"},\"calledUrl\":\"/catalog/oauth/revoke\"}"
+      ],
+      "system": "catalog:tokens → revokeToken",
+      "systemKey": "catalog:tokens",
+      "systemName": "catalog:tokens:revokeToken"
+     },
+     "system": "catalog:tokens → revokeToken"
+    }
+   ],
+   "go": {
+    "key": "holes.seeScenarios"
+   }
+  }
+ ],
+ "empty": null
 }

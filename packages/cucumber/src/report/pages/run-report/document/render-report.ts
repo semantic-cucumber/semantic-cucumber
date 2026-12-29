@@ -5,7 +5,7 @@ import type { RouteReading } from '../../../../model/judgements/project/route-re
 import type { PartialRunBanner } from '../frame/partial-run-banner';
 import type { SourcesChangedBanner } from '../frame/sources-changed-banner';
 import { projectNameFrom } from '../../../../model/facts/project/project';
-import type { ReplayAssets } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import type { ScenarioRun } from '../../../../model/facts/run/execution';
 import type { ProjectChoice } from '../../../../workspace/registry/applications/project-choices';
 import type { SequenceDiagnosis } from '../../../../model/sequence/sequence-diagnosis';
@@ -23,7 +23,7 @@ export function renderReportV2(
   root?: string,
   http?: RouteReading,
   execution?: readonly ScenarioRun[],
-  replayAssets?: ReplayAssets,
+  replayAssets?: Adapters.ReplayAssets,
   locale: Locale = DEFAULT_LOCALE,
   {
     projects = [],
@@ -35,6 +35,7 @@ export function renderReportV2(
     partialRun,
     rail,
     title,
+    names = root === undefined ? {} : { project: projectNameFrom(root) },
   }: Pick<
     RenderOptions,
     | 'projects'
@@ -46,10 +47,9 @@ export function renderReportV2(
     | 'partialRun'
     | 'rail'
     | 'title'
-  > = {},
+  > & { readonly names?: { readonly project?: string; readonly shownName?: string } } = {},
 ): string {
-  const project = root === undefined ? undefined : projectNameFrom(root);
-  const model = buildReportModel(result, { http, runs: execution, project, replayAssets });
+  const model = buildReportModel(result, { http, runs: execution, ...names, replayAssets });
   return renderFromModel(model, {
     locale,
     projects,

@@ -1,15 +1,19 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { RUN_STREAM_MARKERS } from '../../src/support/run-stream';
-import { everythingPrinted } from './processes';
+import { everythingPrinted, runProcess } from './processes';
+import { ENTRY_POINT, isolatedEnvironment } from './semantic-cucumber';
 import {
   ENVIRONMENT_EVENT_MARKER,
   FAILING_FEATURE,
   RAISED_AND_TORN_DOWN,
   SCENARIO_TIMEOUT_MS,
+  SOON_OVER_SCENARIO,
   ScratchRuns,
   TAGGED_FEATURE,
+  WAITING_SCENARIO,
   eventsOf,
   freePort,
+  interruptedRun,
   run,
   runInterleaved,
   semanticCucumber,
@@ -35,6 +39,19 @@ describe('a run, from the environment it raises to the verdict it says last', ()
       expect(outcome.stdout.indexOf('Environment down.')).toBeLessThan(outcome.stdout.lastIndexOf('semantic-report.html'));
       expect(project.has('reports/semantic-exec.json')).toBe(true);
       expect(project.has('reports/semantic-report.html')).toBe(true);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
+  it(
+    'writes the model of a project no package names under the name of its folder, where the server looks for it, not under that of a package above it',
+    async () => {
+      const project = runs.project({}, { 'package.json': '{}' });
+
+      await run(project);
+
+      // The scratch folder of the test lies in a package of the library, which names its own project above this one.
+      expect([...project.contents().keys()].filter((file) => file.endsWith('.model.json'))).toEqual(['reports/project.model.json']);
     },
     SCENARIO_TIMEOUT_MS,
   );
@@ -73,6 +90,141 @@ describe('a run, from the environment it raises to the verdict it says last', ()
 
       expect(outcome.exitCode).toBe(1);
       expect(eventsOf(project)).toEqual(['up', 'scenarios', 'down']);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+});
+
+describe('a run whose configuration is misspelt or mistyped', () => {
+  it(
+    'says once the key nothing reads, and plays',
+    async () => {
+      const project = runs.project({ env: RAISED_AND_TORN_DOWN, sequenceTrce: 'trace.ndjson' });
+
+      const outcome = await run(project);
+
+      expect(outcome.exitCode).toBe(0);
+      expect(outcome.stderr.match(/sequenceTrce is not read/g)).toHaveLength(1);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
+  it(
+    'starts no environment for a value it cannot use',
+    async () => {
+      const project = runs.project({ env: RAISED_AND_TORN_DOWN, ways: 'all' });
+
+      const outcome = await run(project);
+
+      expect(outcome.exitCode).toBe(2);
+      expect(outcome.stderr).toContain('ways is "all"');
+      expect(eventsOf(project)).toEqual([]);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
+  it(
+    "starts no environment for a report option of the project's own Cucumber configuration it cannot use",
+    async () => {
+      const project = runs.project({ env: RAISED_AND_TORN_DOWN }, { 'cucumber.mjs': "export default { formatOptions: { open: 'yes' } };\n" });
+
+      const outcome = await run(project);
+
+      expect(outcome.exitCode).toBe(2);
+      expect(outcome.stderr).toContain('open must be a boolean (true or false), and it is a string.');
+      expect(eventsOf(project)).toEqual([]);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+});
+
+describe('a run whose result is known', () => {
+  it.skipIf(process.platform === 'win32')(
+    'keeps its code when it is interrupted as its environment comes down',
+    async () => {
+      const project = runs.project({ env: { ...RAISED_AND_TORN_DOWN, down: 'node env/slow-down.mjs' } }, { 'features/ordering/refuse-order.feature': FAILING_FEATURE });
+
+      expect((await interruptedRun(project, 'SIGTERM', [], 'down')).exitCode).toBe(1);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
+  it(
+    'tears its environment down when the reader of its output left',
+    async () => {
+      const project = runs.project({ env: RAISED_AND_TORN_DOWN });
+      const port = await freePort();
+
+      const outcome = await runProcess(process.execPath, [ENTRY_POINT, 'run', '--no-serve', '--reports', 'reports', '--port', String(port)], {
+        cwd: project.root,
+        env: isolatedEnvironment(project),
+        timeoutMs: SCENARIO_TIMEOUT_MS,
+        started: (child) => child.stdout?.destroy(),
+      });
+
+      expect(outcome.exitCode).toBe(0);
+      expect(eventsOf(project)).toEqual(['up', 'scenarios', 'down']);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+});
+
+describe('a run whose trace cannot be emptied', () => {
+  it.each([
+    ['by the environment it raises', { env: RAISED_AND_TORN_DOWN }],
+    ['by the report, without an environment to raise', {}],
+  ])(
+    'refuses it %s as a file it cannot use, never as a fault of the suite',
+    async (_, environment) => {
+      const project = runs.project({ ...environment, sequenceTrace: 'taken' }, { 'taken/kept.txt': '' });
+
+      const outcome = await run(project);
+
+      expect(outcome.exitCode).toBe(2);
+      expect(outcome.stderr).toMatch(/taken is a folder/);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+});
+
+describe('a run the report page follows', () => {
+  it(
+    'streams each scenario for that page alone, never in a terminal',
+    async () => {
+      const followed = await run(runs.project({ env: RAISED_AND_TORN_DOWN }), [], { SEMANTIC_CUCUMBER_LIVE_SCENARIOS: '1' });
+      const inATerminal = await run(runs.project({ env: RAISED_AND_TORN_DOWN }));
+
+      expect(followed.stderr).toContain('@@SCN@@');
+      expect(inATerminal.stderr).not.toContain('@@SCN@@');
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+});
+
+describe('a run whose report cannot be written', () => {
+  it(
+    'exits with 2 and names the folder that stands in its place, once',
+    async () => {
+      const project = runs.project({ env: RAISED_AND_TORN_DOWN }, { 'reports/semantic-report.html/kept.txt': '' });
+
+      const outcome = await run(project);
+
+      expect(outcome.exitCode).toBe(2);
+      expect(outcome.stderr.match(/semantic-report\.html is a folder/g)).toHaveLength(1);
+      expect(outcome.stderr).not.toContain('    at ');
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
+  it(
+    'exits with 2 when the route inventory is not valid YAML',
+    async () => {
+      const project = runs.project({ env: RAISED_AND_TORN_DOWN, httpRoutes: 'openapi.yaml' }, { 'openapi.yaml': 'openapi: 3.0.0\npaths: [' });
+
+      const outcome = await run(project);
+
+      expect(outcome.exitCode).toBe(2);
+      expect(outcome.stderr).toContain('openapi.yaml');
     },
     SCENARIO_TIMEOUT_MS,
   );
@@ -241,7 +393,7 @@ describe('a run whose environment does not come up', () => {
 
       const outcome = await run(project);
 
-      expect(outcome.exitCode).toBe(1);
+      expect(outcome.exitCode).toBe(3);
       expect(eventsOf(project)).toEqual(['up-failed', 'down']);
       expect(everythingPrinted(outcome)).toContain('node env/failing-up.mjs');
       expect(project.has('reports/semantic-exec.json')).toBe(false);
@@ -274,7 +426,7 @@ describe('a run whose environment does not come up', () => {
 
       const outcome = await run(project);
 
-      expect(outcome.exitCode).toBe(1);
+      expect(outcome.exitCode).toBe(3);
       expect(eventsOf(project)).toEqual(['up', 'down']);
       expect(everythingPrinted(outcome)).toContain(health);
     },
@@ -295,7 +447,7 @@ describe('a run whose environment does not come up', () => {
 
       const outcome = await run(project);
 
-      expect(outcome.exitCode).toBe(1);
+      expect(outcome.exitCode).toBe(3);
       expect(eventsOf(project)).toEqual(['start-died']);
       expect(everythingPrinted(outcome)).toContain('node env/dying-start.mjs');
     },
@@ -314,9 +466,29 @@ describe('a run whose environment does not come up', () => {
 
       const outcome = await run(project);
 
-      expect(outcome.exitCode).toBe(1);
+      expect(outcome.exitCode).toBe(3);
       expect(eventsOf(project)).toEqual([]);
       expect(everythingPrinted(outcome)).toContain(`Something already answers at ${health}`);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
+  it(
+    'plays nothing against an application that already answered before up, even when the new one stays alive',
+    async () => {
+      const port = await freePort();
+      await runs.answeringServer(port);
+      const health = `http://127.0.0.1:${port}/health`;
+      const project = runs.project({
+        env: { ...RAISED_AND_TORN_DOWN, start: `node env/server.mjs ${await freePort()}`, health },
+      });
+
+      const outcome = await run(project);
+
+      expect(outcome.exitCode).toBe(3);
+      expect(eventsOf(project)).toEqual(['up', 'down']);
+      expect(everythingPrinted(outcome)).toContain(`Something already answers at ${health}`);
+      expect(project.has('reports/semantic-exec.json')).toBe(false);
     },
     SCENARIO_TIMEOUT_MS,
   );
@@ -351,11 +523,6 @@ describe('a run refused before anything is raised', () => {
       files: {},
     },
     {
-      refused: 'tags no scenario carries',
-      args: ['--tags', '@nowhere'],
-      files: {},
-    },
-    {
       refused: 'a profile without a Cucumber configuration',
       args: ['--profile', 'ci'],
       files: {},
@@ -368,7 +535,7 @@ describe('a run refused before anything is raised', () => {
       },
     },
   ])(
-    'refuses $refused, exits with 1 and raises nothing',
+    'refuses $refused, exits with 2 and raises nothing',
     async ({ args, files }) => {
       const project = runs.project(
         {
@@ -380,8 +547,39 @@ describe('a run refused before anything is raised', () => {
 
       const outcome = await run(project, args);
 
-      expect(outcome.exitCode).toBe(1);
+      expect(outcome.exitCode).toBe(2);
       expect(eventsOf(project)).toEqual([]);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+});
+
+describe('a run with nothing to play', () => {
+  it(
+    'raises nothing and exits with 4 when no scenario carries the tags',
+    async () => {
+      const project = runs.project({ env: RAISED_AND_TORN_DOWN });
+
+      const outcome = await run(project, ['--tags', '@nowhere']);
+
+      expect(outcome.exitCode).toBe(4);
+      expect(eventsOf(project)).toEqual([]);
+      expect(everythingPrinted(outcome)).toContain('No scenario to play');
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+});
+
+describe('a run interrupted while its scenarios play', () => {
+  it.skipIf(process.platform === 'win32').each<NodeJS.Signals>(['SIGINT', 'SIGTERM'])(
+    'tears its environment down and exits with 130 on %s',
+    async (signal) => {
+      const project = runs.project({ env: RAISED_AND_TORN_DOWN }, WAITING_SCENARIO);
+
+      const outcome = await interruptedRun(project, signal);
+
+      expect(outcome.exitCode).toBe(130);
+      expect(eventsOf(project)).toEqual(['up', 'scenarios', 'down']);
     },
     SCENARIO_TIMEOUT_MS,
   );
@@ -410,6 +608,41 @@ describe('an environment kept between runs', () => {
   );
 });
 
+describe('a run interrupted while its environment changes', () => {
+  it.skipIf(process.platform === 'win32').each([
+    { when: 'its scenarios end well as the environment comes down', env: { up: 'node env/up.mjs', down: 'node env/slow-down.mjs' }, once: 'scenarios' },
+    { when: 'its up has not answered', env: { up: 'exec node env/hanging-up.mjs', down: 'node env/down.mjs' }, once: 'up-waits' },
+    { when: 'its health is awaited', env: { up: 'node env/up.mjs', start: 'node env/server.mjs 0', health: 'http://127.0.0.1:9/health', down: 'node env/down.mjs' }, once: 'start' },
+  ])(
+    'exits with 130 when $when',
+    async ({ env, once }) => {
+      const project = runs.project({ env }, SOON_OVER_SCENARIO);
+
+      const outcome = await interruptedRun(project, 'SIGTERM', [], once);
+
+      expect(outcome.exitCode).toBe(130);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+});
+
+describe('env down on an environment that does not come down', () => {
+  it(
+    'names the command that failed and exits with 3',
+    async () => {
+      const project = runs.project({ env: { ...RAISED_AND_TORN_DOWN, down: 'node env/failing-up.mjs' } });
+      await run(project, ['--reuse-env']);
+
+      const outcome = await semanticCucumber(project, ['env', 'down']);
+
+      expect(outcome.exitCode).toBe(3);
+      expect(outcome.stderr).toContain('node env/failing-up.mjs');
+      expect(outcome.stderr).not.toContain('    at ');
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+});
+
 describe('a run started from the served report', () => {
   it(
     'tells the server how the environment is handled and why the run stopped, as events on its error stream',
@@ -422,9 +655,35 @@ describe('a run started from the served report', () => {
         SEMANTIC_CUCUMBER_LIVE_SCENARIOS: '1',
       });
 
-      expect(outcome.exitCode).toBe(1);
+      expect(outcome.exitCode).toBe(3);
       expect(outcome.stderr).toContain(ENVIRONMENT_EVENT_MARKER);
       expect(outcome.stderr).toContain(RUN_STREAM_MARKERS.failure);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+});
+
+// With --all-scenarios the stack is played without its filter to tell where the move to it stands, so a scenario not yet
+// marked that fails is left to move and the run passes, while a marked one that fails is a regression.
+describe('semantic-cucumber run --all-scenarios — the exit code of a move to a stack', () => {
+  const movingToNext = { env: RAISED_AND_TORN_DOWN, stacks: { next: { tags: '@migrated' } } };
+
+  it(
+    'exits with 0 when only a scenario not yet marked fails',
+    async () => {
+      const project = runs.project(movingToNext, { 'features/ordering/refuse-order.feature': FAILING_FEATURE });
+
+      expect((await run(project, ['--stack', 'next', '--all-scenarios'])).exitCode).toBe(0);
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+
+  it(
+    'exits with 1 when a marked scenario fails',
+    async () => {
+      const project = runs.project(movingToNext, { 'features/ordering/refuse-order.feature': `@migrated\n${FAILING_FEATURE}` });
+
+      expect((await run(project, ['--stack', 'next', '--all-scenarios'])).exitCode).toBe(1);
     },
     SCENARIO_TIMEOUT_MS,
   );

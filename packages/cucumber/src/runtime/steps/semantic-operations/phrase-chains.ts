@@ -1,14 +1,19 @@
+import type { ComparedAsCall } from '@semantic-cucumber/system/internal';
 import { Actor } from '../../actors/actor';
 import { type Keyword, type KeywordOperation, type RenamedOperation } from '../../../vocabulary/steps/convention';
-import { type BrowserConditions, type CompositeDelta, type Immediately, type RecordedRequest, type SemanticFamily, type Throughout, type Within } from '@semantic-cucumber/system';
-import { type IncomingEvent } from '../../systems/event-transport';
-import type { Named, PhraseOf } from '../named-slots';
+import type { BuiltBySemanticCucumber, CompositeDelta, Immediately, Throughout, Within } from '@semantic-cucumber/system';
+import type { OnceShown } from '../../front/once';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import { type MessageDelivery } from '../../systems/event-transport';
+import type { AssignsRoles, MakesGestures, PlaysUseCases, ReadsResults } from '../../actors/actor-acts';
+import type { Attachment, Named, NamedGiving, PhraseOf } from '../named-slots';
 import type { ElementHandle } from '../../front/elements/dom';
 import type { SingleKind } from '../../front/elements/kinds';
 import type { HandedOver, KeptValue, NoObjectRead, Observed, ObservedElement } from '../../observed-values/observed-types';
 import type { AnyUseCase, HttpTriggers, ResultOfTriggers, UiTriggers, UseCase, UseCaseOfTriggers } from '../../use-cases/use-case';
 import { type Legacy } from '../legacy';
 import { type Ways } from '../ways';
+import type { ObservedSystem, ReadByItsCheck, NotShownByAPage, NotSentAsMessages, Measured, ReadNow, HeldByTheBrowser, Kept, Of, Place } from '../checked-targets';
 
 /**
  * An operation is a contract: the concepts it announces exist as objects in the callback, received by the names and
@@ -23,9 +28,9 @@ type AllOperations = {
    * (`incoming.deliver`); the scenario's `@use-case` tag names the use case it tests.
    *
    * @example
-   * When.EventReceived('inventory confirms an order:', (incoming, { docString }) => incoming.deliver(orderConfirmed, docString));
+   * When.MessageReceived('inventory confirms an order:', (incoming, { docString }) => incoming.deliver(orderConfirmed, docString));
    */
-  EventReceived: WithBroughtFirst<IncomingEvent>;
+  MessageReceived: WithBroughtFirst<MessageDelivery>;
 
   /**
    * What a use case returned, read by `.of`: the last time the use case was played, or of a list, the one played last,
@@ -44,11 +49,20 @@ type AllOperations = {
    * @example
    * When.ActorPerforms('{customer} orders {quantity:int} unit(s) of {sku:word}', ({ customer, quantity, sku }) => customer.performs(placeOrder, { sku, quantity }));
    */
-  ActorPerforms: WithWays;
+  ActorPerforms: WithWays<PlaysUseCases>;
 
   /**
-   * The actor's roles in 2nd position, read as is by the analysis; without a callback the library applies them
-   * (`actor.hasRoles(roles)`).
+   * Gestures that engage the screen only: no use case is played.
+   * A use case is the rule, this is for what none covers.
+   *
+   * @example
+   * When.ActorInteractsWithUI('{customer} opens the help panel', ({ customer }) => customer.click(Layout.help));
+   */
+  ActorInteractsWithUI: WithWays<MakesGestures>;
+
+  /**
+   * The actor's roles in 2nd position, read as is by the analysis; without a callback the library assigns them
+   * to the actor, and a callback replaces it with its own `actor.assignRoles(…)`.
    *
    * @example
    * Given.ActorHasRoles('the {customer} acts as a merchandiser', ['merchandiser']);
@@ -138,12 +152,13 @@ type WrittenGivenOperations = {
    * Creates the scenario's actor: the callback returns the actor it creates, or the step fails.
    *
    * @example
-   * Given.Actor('{actorName} is a {actorType}', ({ actorName, actorType }) => createActor(actorName, actorType));
+   * Given.Actor('{actorName} is a {actorType}', ({ actorName, actorType }) => Actors.create(actorName, actorType));
    */
   Actor: AllOperations['ActorIs'];
 
   /**
-   * Sets a fact carried by the phrase's actor ("registration not finished"): the library calls its `establish`.
+   * Sets a fact carried by the phrase's actor ("registration not finished"): the library calls its `establish`
+   * with that actor, which it must accept, then the values of the phrase.
    *
    * @example
    * Given.ActorHasProperty('the {customer} email is unconfirmed', unprovisionedAccount);
@@ -190,12 +205,14 @@ interface WithBroughtFirst<Brought> {
   ): Legacy;
 }
 
-interface WithWays {
-  <Phrase extends string | object>(pattern: PhraseOf<Phrase>, ...rest: Optioned<[code: NamedCallback<Phrase>]>): Ways<NamedCallback<Phrase>>;
+type ActingCallback<Phrase, Act> = (named: NamedGiving<Phrase, Act>) => unknown;
+
+interface WithWays<Act> {
+  <Phrase extends string | object>(pattern: PhraseOf<Phrase>, ...rest: Optioned<[code: ActingCallback<Phrase, Act>]>): Ways<ActingCallback<Phrase, Act>>;
   <Phrase extends string | object>(
     pattern: PhraseOf<Phrase>,
-    ...rest: Optioned<[defaultWay: string, code: NamedCallback<Phrase>]>
-  ): Ways<NamedCallback<Phrase>>;
+    ...rest: Optioned<[defaultWay: string, code: ActingCallback<Phrase, Act>]>
+  ): Ways<ActingCallback<Phrase, Act>>;
 }
 
 interface WithStateLabel {
@@ -205,16 +222,16 @@ interface WithStateLabel {
 interface WithBrowserConditions {
   <Phrase extends string | object>(
     pattern: PhraseOf<Phrase>,
-    ...rest: Optioned<[conditions: BrowserConditions | NamedCallback<Phrase, BrowserConditions>]>
+    ...rest: Optioned<[conditions: Adapters.BrowserConditions | NamedCallback<Phrase, Adapters.BrowserConditions>]>
   ): Legacy;
 }
 
 interface WithActorOnly {
-  (pattern: string): Legacy;
+  <Phrase extends string | object>(pattern: PhraseOf<Phrase>): Legacy;
 }
 
 interface WithHttpStatus {
-  (pattern: string, ...rest: Optioned<[]>): Legacy;
+  <Phrase extends string | object>(pattern: PhraseOf<Phrase>, ...rest: Optioned<[]>): Legacy;
 }
 
 interface WithResultOf {
@@ -240,10 +257,10 @@ export interface ResultChain<Phrase> extends Legacy {
 }
 
 interface WithRolesLabel {
-  (pattern: string, roles: readonly string[]): Legacy;
+  <Phrase extends string | object>(pattern: PhraseOf<Phrase>, roles: readonly string[]): Legacy;
   <Phrase extends string | object>(
     pattern: PhraseOf<Phrase>,
-    ...rest: Optioned<[roles: readonly string[], code: NamedCallback<Phrase>]>
+    ...rest: Optioned<[roles: readonly string[], code: ActingCallback<Phrase, AssignsRoles>]>
   ): Legacy;
 }
 
@@ -264,26 +281,30 @@ interface WithPreparedScope {
 
 /** A setup fact's facets: what the fact is in each system, applied in the order written. */
 export interface FactChain<Phrase> extends Legacy {
-  applyIn<System extends { name: string }>(system: System, code: SystemCallback<System, Phrase>): FactChain<Phrase>;
+  applyIn<System extends BuiltBySemanticCucumber & { name: string }>(system: System, code: SystemCallback<System, Phrase>): FactChain<Phrase>;
 }
 
 interface WithFacets {
   <Phrase extends string | object>(pattern: PhraseOf<Phrase>, ...rest: Optioned<[]>): FactChain<Phrase>;
 }
 
-interface ActorPropertyLike {
+type ActorNamedIn<Phrase> = Extract<Named<Phrase>[Exclude<keyof Named<Phrase>, keyof Attachment>], Actor>;
+
+// A phrase built at run time names no actor the types can read: `never` would refuse the members of any property.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type EstablishedActor<Phrase> = [ActorNamedIn<Phrase>] extends [never] ? any : ActorNamedIn<Phrase>;
+
+// A method would be checked both ways, and let through a property written for another actor.
+interface ActorPropertyLike<Who, Values> {
   readonly name: string;
-  establish(actor: never): unknown;
+  readonly establish: (actor: Who, values: Values) => unknown;
 }
+
+// A phrase built at run time says nothing of its values: a property that names them is taken as it is.
+type EstablishedValues<Phrase> = string extends Phrase ? any : Named<Phrase>;
 
 interface WithProperty {
-  (pattern: string, property: ActorPropertyLike): Legacy;
-}
-
-interface ObservedSystem<Delta = unknown> {
-  mark(): Promise<unknown> | unknown;
-  since(mark: never): Promise<Delta> | Delta;
-  name: string;
+  <Phrase extends string | object>(pattern: PhraseOf<Phrase>, property: ActorPropertyLike<EstablishedActor<Phrase>, EstablishedValues<Phrase>>): Legacy;
 }
 
 /**
@@ -294,77 +315,60 @@ interface ObservedSystem<Delta = unknown> {
 type CheckReturn = string | number | boolean | bigint | symbol | null | undefined | void | { readonly call?: never; toString(): string };
 
 /** `(kept, { …placeholders })`: what the browser keeps under one name, which bears `should`, then exactly what the Gherkin says. */
-type KeptCallback<Value, Phrase> = (kept: KeptValue<Value>, named: Named<Phrase>) => CheckReturn;
-
-/** A system the library does not read itself: neither what a page shows nor what the browser keeps. */
-type ReadByItsCheck = { readonly name: string; readonly readsPresent?: never; readonly keptByTheBrowser?: never };
+type KeptCallback<Value, Phrase> = (kept: KeptValue<Value>, named: NamedInCheck<Phrase>) => CheckReturn;
 
 /** `(system, { …placeholders })`: what the step reads of the system, at once or once a promise is kept. */
-type SystemReading<System, Read, Phrase> = (system: System, named: Named<Phrase>) => Read;
+type SystemReading<System, Read, Phrase> = (system: System, named: NamedInCheck<Phrase>) => Read;
 
 /** `(read, { …placeholders })`: what the reading returned, handed as a result is. */
-type ReadCallback<Read, Phrase> = (read: HandedOver<Awaited<Read>>, named: Named<Phrase>) => CheckReturn;
+type ReadCallback<Read, Phrase> = (read: HandedOver<Awaited<Read>>, named: NamedInCheck<Phrase>) => CheckReturn;
 
 /** `(observed, { …placeholders })`: what the verb read, each part of which carries `should`, then exactly what the Gherkin says. */
-type ObservedCallback<Delta, Phrase> = (observed: Observed<Delta>, named: Named<Phrase>) => CheckReturn;
+type ObservedCallback<Delta, Phrase> = (observed: Observed<Delta>, named: NamedInCheck<Phrase>) => CheckReturn;
 
 /**
- * The delta a check's callback receives: a command or a mail gives its calls, `{ path, query, body, request }`, a
+ * The delta a check's callback receives: a command or a mail gives its calls, `{ params, query, body, request }`, a
  * whole system the calls of each of its commands, any other target its delta as measured.
  */
-type CheckedDelta<Target> = Target extends CallReader<infer Call> ? Call[] : Target extends ObservedSystem<infer Delta> ? PartsAsCalls<Target, Delta> : never;
-
-type CallReader<Call> = { callOf(request: RecordedRequest): Call };
+type CheckedDelta<Target> = Target extends ComparedAsCall<infer Call> ? Call[] : Target extends ObservedSystem<infer Delta> ? PartsAsCalls<Target, Delta> : never;
 
 type PartsAsCalls<Target, Delta> = Delta extends CompositeDelta
-  ? { readonly [Part in keyof Delta]: Part extends keyof Target ? (Target[Part] extends CallReader<infer Call> ? Call[] : Delta[Part]) : Delta[Part] }
+  ? { readonly [Part in keyof Delta]: Part extends keyof Target ? (Target[Part] extends ComparedAsCall<infer Call> ? Call[] : Delta[Part]) : Delta[Part] }
   : Delta;
 
-/** An observable measured from the mark of the act: never one that reads what is there now. */
-type Measured<Delta> = ObservedSystem<Delta> & { readonly readsPresent?: never; readonly semanticFamily?: 'stored' };
-
-/** An observable that reads what is there now, its mark freezing nothing: a page element, the route. */
-type ReadNow<Delta> = ObservedSystem<Delta> & { readonly readsPresent: true };
-
-/** What the browser keeps under one name, a key or a store: read as it stands, or compared with its mark as a whole. */
-type Kept<Value> = { readonly name: string; readonly keptByTheBrowser: true; read(): Promise<Value> };
-
-/** A target whose family the type knows: a check of another family does not compile. */
-type Of<Family extends SemanticFamily, Delta> = ObservedSystem<Delta> & { readonly semanticFamily: Family };
-
-/** A table, a collection or a key pattern: the place, whose facet of this kind of change the verb reads. */
-type Place<Genre extends string, Delta> = { readonly name: string; readonly semanticFamily: 'stored' } & {
-  readonly [Facet in Genre]: ObservedSystem<Delta>;
-};
-
 /** An absence says when to read it, and may keep only part of what changed. */
-type ObservedFilter<Delta, Phrase> = (observed: Observed<Delta>, named: Named<Phrase>) => unknown;
+type ObservedFilter<Delta, Phrase> = (observed: Observed<Delta>, named: NamedInCheck<Phrase>) => unknown;
 
 interface WithFactHead {
   <Phrase extends string | object>(pattern: PhraseOf<Phrase>, ...rest: Optioned<[]>): FactCheckChain<Phrase>;
 }
 
+/** What the phrase holds, for a check: its actors tell what the use cases they played returned. */
+type NamedInCheck<Phrase> = NamedGiving<Phrase, ReadsResults>;
+
 /** A fact's checks, one per system that proves it, played in the order written. */
 export interface FactCheckChain<Phrase> extends Legacy {
-  /** What changed during the `When`: the delta first, then the named object. Without a callback, the DataTable of the step. */
+  /** What changed during the `When`: the callback gets the delta first, then the named object. */
   changedIn<Delta>(observable: Measured<Delta>, code: ObservedCallback<Delta, Phrase>): FactCheckChain<Phrase>;
   changedIn<Delta>(observable: Measured<Delta>, budget: Within, code: ObservedCallback<Delta, Phrase>): FactCheckChain<Phrase>;
-  changedIn(observable: Measured<unknown>, budget?: Within): FactCheckChain<Phrase>;
   /** What the browser keeps under a key or in a store, where the `When` changed it: what it keeps now first, then the named object. */
   changedIn<Value>(kept: Kept<Value>, code: KeptCallback<Value, Phrase>): FactCheckChain<Phrase>;
   changedIn<Value>(kept: Kept<Value>, budget: Within, code: KeptCallback<Value, Phrase>): FactCheckChain<Phrase>;
-  changedIn(kept: Kept<unknown>, budget?: Within): FactCheckChain<Phrase>;
 
   /** What the browser holds now (`Browser.route`, its storage, its cookies): read again until it passes under `within`. */
-  holdsIn<Delta>(shown: ReadNow<Delta>, code: ObservedCallback<Delta, Phrase>): FactCheckChain<Phrase>;
-  holdsIn<Delta>(shown: ReadNow<Delta>, budget: Within | Throughout, code: ObservedCallback<Delta, Phrase>): FactCheckChain<Phrase>;
+  holdsIn<Delta>(held: HeldByTheBrowser<Delta>, code: ObservedCallback<Delta, Phrase>): FactCheckChain<Phrase>;
+  holdsIn<Delta>(held: HeldByTheBrowser<Delta>, budget: Within | Throughout, code: ObservedCallback<Delta, Phrase>): FactCheckChain<Phrase>;
   /** What the browser keeps now under a key or in a store, whoever wrote it: a state, never the proof of a write. */
   holdsIn<Value>(kept: Kept<Value>, code: KeptCallback<Value, Phrase>): FactCheckChain<Phrase>;
   holdsIn<Value>(kept: Kept<Value>, budget: Within | Throughout, code: KeptCallback<Value, Phrase>): FactCheckChain<Phrase>;
   /** What holds in a system: the first function reads it, and the second verifies what was read, each part of which carries `should`. */
-  holdsIn<System extends ReadByItsCheck, Read>(system: System, read: SystemReading<System, Read, Phrase>, code: ReadCallback<Read, Phrase>): FactCheckChain<Phrase>;
   holdsIn<System extends ReadByItsCheck, Read>(
-    system: System,
+    system: System & NotShownByAPage<System> & NotSentAsMessages<System>,
+    read: SystemReading<System, Read, Phrase>,
+    code: ReadCallback<Read, Phrase>,
+  ): FactCheckChain<Phrase>;
+  holdsIn<System extends ReadByItsCheck, Read>(
+    system: System & NotShownByAPage<System> & NotSentAsMessages<System>,
     budget: Within | Throughout,
     read: SystemReading<System, Read, Phrase>,
     code: ReadCallback<Read, Phrase>,
@@ -373,18 +377,16 @@ export interface FactCheckChain<Phrase> extends Legacy {
   /** Rows created in a table, a collection or a key pattern during the `When`. */
   createdIn<Delta>(table: Place<'created', Delta>, code: ObservedCallback<Delta, Phrase>): FactCheckChain<Phrase>;
   createdIn<Delta>(table: Place<'created', Delta>, budget: Within, code: ObservedCallback<Delta, Phrase>): FactCheckChain<Phrase>;
-  createdIn(table: Place<'created', unknown>, budget?: Within): FactCheckChain<Phrase>;
 
   /** Rows updated, `{ before, after }`: only a table with a key can tell an update from a removal and a creation. */
   updatedIn<Delta>(table: Place<'updated', Delta>, code: ObservedCallback<Delta, Phrase>): FactCheckChain<Phrase>;
   updatedIn<Delta>(table: Place<'updated', Delta>, budget: Within, code: ObservedCallback<Delta, Phrase>): FactCheckChain<Phrase>;
-  updatedIn(table: Place<'updated', unknown>, budget?: Within): FactCheckChain<Phrase>;
 
+  /** Rows removed from a table, a collection or a key pattern during the `When`. */
   removedFrom<Delta>(table: Place<'removed', Delta>, code: ObservedCallback<Delta, Phrase>): FactCheckChain<Phrase>;
   removedFrom<Delta>(table: Place<'removed', Delta>, budget: Within, code: ObservedCallback<Delta, Phrase>): FactCheckChain<Phrase>;
-  removedFrom(table: Place<'removed', unknown>, budget?: Within): FactCheckChain<Phrase>;
 
-  /** A call an external API received: the callback gets its calls, `{ path, query, body, request }`. Bare, at least one. */
+  /** A call an external API received: the callback gets its calls, `{ params, query, body, request }`. Bare, at least one. */
   requested<Target extends Of<'call', unknown>>(call: Target, code: ObservedCallback<CheckedDelta<Target>, Phrase>): FactCheckChain<Phrase>;
   requested<Target extends Of<'call', unknown>>(call: Target, budget: Within, code: ObservedCallback<CheckedDelta<Target>, Phrase>): FactCheckChain<Phrase>;
   requested(call: Of<'call', unknown>, budget?: Within): FactCheckChain<Phrase>;
@@ -396,11 +398,12 @@ export interface FactCheckChain<Phrase> extends Legacy {
 
   /**
    * What the page shows at the check, a state: bare, the element is visible; a callback reads what it shows; under
-   * `within` read again until true, under `throughout` held; a toaster by what it shows now.
+   * `within` read again until true, under `throughout` held, after `once.shown` read once the anchor has come; a
+   * toaster by what it shows now.
    */
   shown<Element extends OnScreen<unknown>>(element: Element, code: ShownCallback<Element, Phrase>): FactCheckChain<Phrase>;
-  shown<Element extends OnScreen<unknown>>(element: Element, budget: Within | Throughout, code: ShownCallback<Element, Phrase>): FactCheckChain<Phrase>;
-  shown(element: OnScreen<unknown>, budget?: Within | Throughout): FactCheckChain<Phrase>;
+  shown<Element extends OnScreen<unknown>>(element: Element, budget: Within | Throughout | OnceShown, code: ShownCallback<Element, Phrase>): FactCheckChain<Phrase>;
+  shown(element: OnScreen<unknown>, budget?: Within | Throughout | OnceShown): FactCheckChain<Phrase>;
 
   /**
    * Something new on screen during the `When`: an entry a journal noted, or an occurrence an element shows that it did
@@ -422,19 +425,19 @@ export interface FactCheckChain<Phrase> extends Legacy {
   readonly not: NegatedChecks<Phrase>;
 }
 
-type OnScreen<Delta> = Of<'shown', Delta> | ReadNow<Delta>;
+export type OnScreen<Delta> = Of<'shown', Delta> | (ReadNow<Delta> & { readonly heldByTheBrowser?: never });
 
 /**
  * What the callback of a `.shown` reads: the one element on screen of a button, a link, a field, a box or a group of
  * radios, with the checks of its kind, and every element any other target shows. An element whose reading is no
  * object, a text or a number, is read as a list too: such a value has no checks of its own.
  */
-type ShownCallback<Element, Phrase> =
+export type ShownCallback<Element, Phrase> =
   Element extends ElementHandle<infer Nature extends SingleKind>
     ? Element extends ObservedSystem<readonly (infer Read)[]>
       ? [Read] extends [NoObjectRead]
         ? ObservedCallback<readonly Read[], Phrase>
-        : (element: ObservedElement<Read, Nature>, named: Named<Phrase>) => CheckReturn
+        : (element: ObservedElement<Read, Nature>, named: NamedInCheck<Phrase>) => CheckReturn
       : never
     : Element extends ObservedSystem<infer Delta>
       ? ObservedCallback<Delta, Phrase>
@@ -447,12 +450,13 @@ export interface NegatedChecks<Phrase> {
   changedIn(kept: Kept<unknown>, budget: Immediately | Throughout): FactCheckChain<Phrase>;
   createdIn<Delta>(table: Place<'created', Delta>, budget: Immediately | Throughout, filter?: ObservedFilter<Delta, Phrase>): FactCheckChain<Phrase>;
   updatedIn<Delta>(table: Place<'updated', Delta>, budget: Immediately | Throughout, filter?: ObservedFilter<Delta, Phrase>): FactCheckChain<Phrase>;
+  /** Nothing was removed during the `When`. The callback, if any, keeps what counts. */
   removedFrom<Delta>(table: Place<'removed', Delta>, budget: Immediately | Throughout, filter?: ObservedFilter<Delta, Phrase>): FactCheckChain<Phrase>;
   requested<Target extends Of<'call', unknown>>(call: Target, budget: Immediately | Throughout, filter?: ObservedFilter<CheckedDelta<Target>, Phrase>): FactCheckChain<Phrase>;
   sent<Target extends Of<'message', unknown>>(message: Target, budget: Immediately | Throughout, filter?: ObservedFilter<CheckedDelta<Target>, Phrase>): FactCheckChain<Phrase>;
   appears<Delta>(element: OnScreen<Delta>, budget: Immediately | Throughout, filter?: ObservedFilter<Delta, Phrase>): FactCheckChain<Phrase>;
-  /** Not visible at the check: a state, read once, or again until true under `within`; nothing to check, no callback. */
-  shown(element: OnScreen<unknown>, budget?: Within | Throughout): FactCheckChain<Phrase>;
+  /** Not visible: once the anchor has come, throughout a duration, or at once; nothing to check, no callback. */
+  shown(element: OnScreen<unknown>, when: OnceShown | Immediately | Throughout): FactCheckChain<Phrase>;
   /** Still there: the one check under `.not` that first needs something, an occurrence shown when the `When` began. */
   disappears<Delta>(element: OnScreen<Delta>, budget: Immediately | Throughout, filter?: ObservedFilter<Delta, Phrase>): FactCheckChain<Phrase>;
 }

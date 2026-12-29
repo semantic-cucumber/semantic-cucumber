@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import type { MessageKey, Translate } from '../../i18n';
-import { hashedProjectId, type ProjectChoice } from './applications/project-choices';
+import { choiceAt, type ProjectChoice } from './applications/project-choices';
 import { escapeHtml } from '../../support/html-escape';
 
 const PROJECTS_ROUTE = '/projects/';
@@ -16,7 +16,7 @@ export function resolveProjectRoute(route: string, choices: readonly ProjectChoi
   if (!route.startsWith(PROJECTS_ROUTE)) return undefined;
   const [segment = '', ...rest] = route.slice(PROJECTS_ROUTE.length).split('/');
   const id = decodeURIComponent(segment);
-  const choice = choices.find((candidate) => candidate.id === id || hashedProjectId(candidate) === id);
+  const choice = choiceAt(id, choices);
   if (choice === undefined) return { kind: 'unknown', id };
   if (choice.current) return { kind: 'current', route: `/${rest.join('/')}` };
   return choice.report === undefined ? { kind: 'noReport', choice } : { kind: 'other', report: choice.report, choice };

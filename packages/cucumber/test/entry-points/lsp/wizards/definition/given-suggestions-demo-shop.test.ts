@@ -45,13 +45,13 @@ function rightIntents(declared: Declared, project: EditorProject): readonly stri
   const kind = project.systems.find((system) => system.variable === facets[0]?.split('.')[0])?.kind;
   if (kind === undefined) return [];
   if (DATABASE_KINDS.has(kind)) return ['data', 'entity'];
-  if (kind !== 'ExternalAPI') return ['otherState', 'entity'];
+  if (kind !== 'ExternalApi') return ['otherState', 'entity'];
   return apiIntents(callOf(path.resolve(project.root, declared.file), declared.line));
 }
 
 function apiIntents(body: string): readonly string[] {
   const statuses = [...body.matchAll(/\.failsWith\(\s*(?:\{[^}]*\}\s*,\s*)?(\d{3})/g)].map((match) => Number(match[1]));
-  const answers = [/\.unavailable\(/.test(body) && 'apiDown', /\.failsWith\(/.test(body) && 'apiError', /\.unknownResource\(/.test(body) && 'unknown', /\.(succeeds|succeedsWithFile|merges)\(/.test(body) && 'mock'].filter((answer): answer is string => answer !== false);
+  const answers = [/\.unavailable\(/.test(body) && 'apiDown', /\.failsWith\(/.test(body) && 'apiError', /\.unknownResource\(/.test(body) && 'unknown', /\.(succeedsWith|succeedsWithFile|merges)\(/.test(body) && 'mock'].filter((answer): answer is string => answer !== false);
   if (answers.length !== 1) return [];
   return [answers[0]!, 'entity', ...(statuses.some((status) => status >= 500) ? ['apiDown'] : []), ...(statuses.includes(404) ? ['unknown'] : [])];
 }

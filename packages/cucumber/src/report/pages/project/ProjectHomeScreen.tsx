@@ -1,3 +1,4 @@
+import { postJson, serverReading, serverRequest } from '../../shell/served/server-request';
 import type { MessageKey } from '../../../i18n/catalogs';
 import type { Translate } from '../../../i18n/translate';
 import { embedJsonInScript } from '../../../support/script-json';
@@ -51,7 +52,7 @@ export function ProjectHomeScreen({ view }: { readonly view: ProjectPageView }) 
   const startRun = () => {
     if (latest.current.running || home.runTile === null) return;
     dispatch({ kind: 'enter' });
-    void requestRun(page.run, { follow, unreachable: () => dispatch({ kind: 'unreachable' }) });
+    void requestRun(page.run, { follow, notStarted: (because) => dispatch({ kind: 'notStarted', because }) });
   };
   const copy = (button: CopyButton, text: string) =>
     copyText(text, () => {
@@ -122,7 +123,7 @@ export function ProjectHomeScreen({ view }: { readonly view: ProjectPageView }) 
           onAsk={() => {
             onBackfill({ kind: 'ask' });
             const followed = () => askBackfill(page.backfill!, onBackfill);
-            void fetch(page.backfill!, { method: 'POST' }).then(followed, followed);
+            void serverRequest(page.backfill!, { method: 'POST' }).then(followed, followed);
           }}
         />
       )}
@@ -131,7 +132,7 @@ export function ProjectHomeScreen({ view }: { readonly view: ProjectPageView }) 
         runView={home.runView}
         run={run}
         gestures={{
-          onStop: () => void fetch(page.stop, { method: 'POST' }),
+          onStop: () => void serverRequest(page.stop, { method: 'POST' }),
           onRelaunch: startRun,
           onBack: () => {
             location.href = page.home;
@@ -151,7 +152,7 @@ export function ProjectHomeScreen({ view }: { readonly view: ProjectPageView }) 
 
 /** A rebuilding started before this page was opened is followed, not offered again. */
 function followBackfillAtLoad(address: string, onBackfill: (event: BackfillEvent) => void): void {
-  fetch(address)
+  serverReading(address)
     .then((response) => response.json() as Promise<BackfillStatus>)
     .then(
       (status) => {
@@ -161,9 +162,12 @@ function followBackfillAtLoad(address: string, onBackfill: (event: BackfillEvent
     );
 }
 
+const BACKFILL_NOT_FOLLOWED: BackfillStatus = { state: 'idle' };
+
 function askBackfill(address: string, onBackfill: (event: BackfillEvent) => void): void {
-  fetch(address)
-    .then((response) => response.json() as Promise<BackfillStatus>)
+  serverReading(address)
+    // Without a right, no later question would be answered either.
+    .then((response) => (response.status === 401 ? BACKFILL_NOT_FOLLOWED : (response.json() as Promise<BackfillStatus>)))
     .then(
       (status) => onBackfill({ kind: 'status', status }),
       () => setTimeout(() => askBackfill(address, onBackfill), BACKFILL_RETRIED_AFTER_MS),
@@ -172,7 +176,7 @@ function askBackfill(address: string, onBackfill: (event: BackfillEvent) => void
 
 /** Once forgotten, the page has no project left to show and leads to the server's home. */
 function forgetProject(id: string, onFailure: () => void): void {
-  fetch(FORGET_ADDRESS, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id }) })
+  postJson(FORGET_ADDRESS, { id })
     .then((response) => {
       if (!response.ok) throw new Error(String(response.status));
       location.href = '/';

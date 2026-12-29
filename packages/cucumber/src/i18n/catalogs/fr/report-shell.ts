@@ -18,6 +18,10 @@ export const reportShell: Catalog<keyof typeof reference> = {
   'settings.file': 'Vos réglages : {file}',
   'settings.fileOnly': 'Ce rapport est un fichier : changez vos réglages avec semantic-cucumber config ({file}).',
   'presence.waiting': 'Serveur arrêté — en attente de son retour…',
+  // night-review:start j17
+  'served.noRight': 'Cette page est en lecture seule. Rouvrez-la avec semantic-cucumber report pour utiliser ses boutons.',
+  'presence.reopen': 'De nouveaux résultats sont peut-être arrivés. Rouvrez cette page avec semantic-cucumber report pour les voir.',
+  // night-review:end
   'address.notFound': 'Ce lien désigne {what}, absent de ce rapport : la vue la plus proche est affichée.',
   'tab.summary': 'Synthèse',
   'tab.useCases': 'Use cases',

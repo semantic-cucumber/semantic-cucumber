@@ -1,23 +1,24 @@
-import { type SessionCookie, type SessionState } from '@semantic-cucumber/system';
+import type { SessionCookie } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { optionalBrowserDriver } from '@semantic-cucumber/system/internal';
 import type { Actor, Credentials } from '../actors/actor';
 import { authenticationOf, type Presented, type SessionCapture } from '../actors/authentication';
 import { currentObservation } from '../observation/current-observation';
 
 export interface SessionPort {
-  readSession(): Promise<SessionState>;
-  applySession(session: SessionState): Promise<void>;
-  removeSession(session: SessionState): Promise<void>;
+  readSession(): Promise<Adapters.SessionState>;
+  applySession(session: Adapters.SessionState): Promise<void>;
+  removeSession(session: Adapters.SessionState): Promise<void>;
 }
 
-const EMPTY: SessionState = { cookies: {}, storage: {}, sessionStorage: {} };
+const EMPTY: Adapters.SessionState = { cookies: {}, localStorage: {}, sessionStorage: {} };
 
 /**
  * The browser keeps state from one gesture to the next, unlike a request: only the library knows what it set there,
  * so only it can remove that session when another actor acts, without touching what is not a session.
  */
 export class BrowserSessions {
-  private applied: SessionState = EMPTY;
+  private applied: Adapters.SessionState = EMPTY;
   // `authenticate()` gestures go through the same verbs: without this lock, each would ask again for the session of
   // the actor being signed in.
   private connecting: string | undefined;
@@ -43,7 +44,7 @@ export class BrowserSessions {
     return presented;
   }
 
-  private async replaceSession(port: SessionPort, target: SessionState): Promise<void> {
+  private async replaceSession(port: SessionPort, target: Adapters.SessionState): Promise<void> {
     if (!isEmptySession(this.applied)) await port.removeSession(this.applied);
     if (!isEmptySession(target)) await port.applySession(target);
     this.applied = target;
@@ -100,28 +101,28 @@ export const browserSessions = new BrowserSessions(optionalBrowserDriver, (write
 
 type Entries = Readonly<Record<string, string | SessionCookie>>;
 
-function sessionOf(credentials: Credentials): SessionState {
+function sessionOf(credentials: Credentials): Adapters.SessionState {
   return {
     cookies: { ...(credentials.cookies ?? {}) },
-    storage: { ...(credentials.storage ?? {}) },
+    localStorage: { ...(credentials.localStorage ?? {}) },
     sessionStorage: { ...(credentials.sessionStorage ?? {}) },
   };
 }
 
-function credentialsOf(session: SessionState): Credentials {
+function credentialsOf(session: Adapters.SessionState): Credentials {
   const sessionStorage = session.sessionStorage ?? {};
   return {
     ...(Object.keys(session.cookies).length > 0 ? { cookies: session.cookies } : {}),
-    ...(Object.keys(session.storage).length > 0 ? { storage: session.storage } : {}),
+    ...(Object.keys(session.localStorage).length > 0 ? { localStorage: session.localStorage } : {}),
     ...(Object.keys(sessionStorage).length > 0 ? { sessionStorage } : {}),
   };
 }
 
 /** An unchanged key is not part of the session. */
-export function difference(after: SessionState, before: SessionState): SessionState {
+export function difference(after: Adapters.SessionState, before: Adapters.SessionState): Adapters.SessionState {
   return {
     cookies: changed(after.cookies, before.cookies),
-    storage: changed(after.storage, before.storage),
+    localStorage: changed(after.localStorage, before.localStorage),
     sessionStorage: changed(after.sessionStorage ?? {}, before.sessionStorage ?? {}),
   };
 }
@@ -130,14 +131,14 @@ function changed<E extends Entries>(next: E, previous: E): E {
   return Object.fromEntries(Object.entries(next).filter(([key, value]) => !sameValue(previous[key], value))) as E;
 }
 
-export function isEmptySession(session: SessionState): boolean {
-  return [session.cookies, session.storage, session.sessionStorage ?? {}].every((entries) => Object.keys(entries).length === 0);
+export function isEmptySession(session: Adapters.SessionState): boolean {
+  return [session.cookies, session.localStorage, session.sessionStorage ?? {}].every((entries) => Object.keys(entries).length === 0);
 }
 
-function sameSession(left: SessionState, right: SessionState): boolean {
+function sameSession(left: Adapters.SessionState, right: Adapters.SessionState): boolean {
   return (
     sameEntries(left.cookies, right.cookies) &&
-    sameEntries(left.storage, right.storage) &&
+    sameEntries(left.localStorage, right.localStorage) &&
     sameEntries(left.sessionStorage ?? {}, right.sessionStorage ?? {})
   );
 }

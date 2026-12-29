@@ -65,7 +65,7 @@ describe('the registry of projects', () => {
   it('creates its folder and file on the first record, and lists the project', () => {
     new ProjectRegistry(file).record({ path: back, name: 'orders', at: at('2026-10-05T10:00:00Z') });
 
-    expect(new ProjectRegistry(file).list()).toEqual([{ path: back, name: 'orders', lastUsed: '2026-10-05T10:00:00.000Z' }]);
+    expect(new ProjectRegistry(file).list()).toMatchObject([{ path: back, name: 'orders', lastUsed: '2026-10-05T10:00:00.000Z' }]);
   });
 
   it('keeps every project recorded one after the other, the most recently used first', () => {
@@ -85,6 +85,22 @@ describe('the registry of projects', () => {
     expect(registry.list().map((project) => project.name)).toEqual(['back']);
   });
 
+  // An unplugged disk looks like a deleted folder: the next command elsewhere erased every project of the disk for good.
+  it('keeps a project whose folder is missing through what is recorded meanwhile, and lists it as it was once it is back', () => {
+    const registry = new ProjectRegistry(file);
+    const unplugged = path.join(home, 'disk', 'billing');
+    const launch = { path: unplugged, name: 'billing', root: unplugged, runFile: 'run.json', runArguments: [], node: 'node' };
+    registry.record({ path: unplugged, name: 'billing', at: at('2026-10-05T10:00:00Z'), run: { at: at('2026-10-05T10:01:00Z'), report: 'r.html' }, launch });
+
+    registry.record({ path: front, name: 'front', at: at('2026-10-05T11:00:00Z') });
+
+    expect(registry.list().map((project) => project.name)).toEqual(['front']);
+    expect(registry.missing().map((project) => project.name)).toEqual(['billing']);
+    fs.mkdirSync(unplugged, { recursive: true });
+    expect(registry.list()[1]).toMatchObject({ name: 'billing', lastRun: '2026-10-05T10:01:00.000Z', report: 'r.html', launch });
+    expect(registry.missing()).toEqual([]);
+  });
+
   it('reads an unreadable registry as empty, and the next record rewrites it whole', () => {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, '{ not json');
@@ -97,9 +113,9 @@ describe('the registry of projects', () => {
 
   it('waits for another process holding the registry, then gives up rather than write over it', () => {
     fs.mkdirSync(`${file}.lock`, { recursive: true });
-    const registry = new ProjectRegistry(file, { lockWaitMs: 50, staleLockMs: 60_000 });
+    const registry = new ProjectRegistry(file, { waitMs: 50, staleMs: 60_000 });
 
-    expect(() => registry.record({ path: back, name: 'back', at: at('2026-10-05T10:00:00Z') })).toThrow(/locked/);
+    expect(() => registry.record({ path: back, name: 'back', at: at('2026-10-05T10:00:00Z') })).toThrow(/lock/);
     expect(fs.existsSync(file)).toBe(false);
   });
 
@@ -107,7 +123,7 @@ describe('the registry of projects', () => {
     fs.mkdirSync(`${file}.lock`, { recursive: true });
     const old = new Date(Date.now() - 60_000);
     fs.utimesSync(`${file}.lock`, old, old);
-    const registry = new ProjectRegistry(file, { lockWaitMs: 50, staleLockMs: 10_000 });
+    const registry = new ProjectRegistry(file, { waitMs: 50, staleMs: 10_000 });
 
     registry.record({ path: back, name: 'back', at: at('2026-10-05T10:00:00Z') });
 
@@ -122,7 +138,9 @@ describe('a launch the registry cannot replay', () => {
     const project = { path: back, name: 'back', lastUsed: '2026-10-05T09:00:00.000Z' };
     fs.writeFileSync(file, JSON.stringify({ projects: [{ ...project, launch: { path: back, root: back } }] }));
 
-    expect(new ProjectRegistry(file).list()).toEqual([project]);
+    const [listed] = new ProjectRegistry(file).list();
+    expect(listed).toMatchObject(project);
+    expect(listed?.launch).toBeUndefined();
   });
 });
 
@@ -221,6 +239,19 @@ describe('a grouping the user refused', () => {
     expect(registry.refusedGroupings()).toEqual([[back, front]]);
   });
 
+  it('is kept beside an earlier one it only overlaps', () => {
+    const registry = new ProjectRegistry(file);
+    const catalog = path.join(home, 'catalog');
+
+    registry.refuseGrouping([back, front]);
+    registry.refuseGrouping([front, catalog]);
+
+    expect(registry.refusedGroupings()).toEqual([
+      [back, front],
+      [front, catalog],
+    ]);
+  });
+
   it('is none in a registry that never refused one', () => {
     expect(new ProjectRegistry(file).refusedGroupings()).toEqual([]);
   });
@@ -234,7 +265,7 @@ describe('a registry written by a later version of the library', () => {
   };
 
   it('is neither read nor written: its entries are no longer what this version takes them for', () => {
-    const later = written({ format: 2, projects: [{ path: back, name: 'back', lastUsed: '2026-10-05T10:00:00.000Z' }] });
+    const later = written({ format: 3, projects: [{ path: back, name: 'back', lastUsed: '2026-10-05T10:00:00.000Z' }] });
     const registry = new ProjectRegistry(file);
 
     registry.record({ path: front, name: 'front', at: at('2026-10-05T11:00:00Z') });
@@ -251,16 +282,5 @@ describe('a registry written by a later version of the library', () => {
 
     expect(new ProjectRegistry(file).isNewer()).toBe(false);
     expect(new ProjectRegistry(file).list().map((project) => project.name)).toEqual(['back']);
-  });
-});
-
-describe('what a later version of the library added to the registry', () => {
-  it('stays in the file and in the entry of a project this version records again', () => {
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify({ format: 1, machine: 'desk', projects: [{ path: back, name: 'back', lastUsed: '2026-10-05T10:00:00.000Z', identity: 'gitlab.com/shop/back' }] }));
-
-    new ProjectRegistry(file).record({ path: back, name: 'back', at: at('2026-10-06T10:00:00Z') });
-
-    expect(JSON.parse(fs.readFileSync(file, 'utf8'))).toEqual({ format: 1, machine: 'desk', projects: [{ path: back, name: 'back', lastUsed: '2026-10-06T10:00:00.000Z', identity: 'gitlab.com/shop/back' }] });
   });
 });

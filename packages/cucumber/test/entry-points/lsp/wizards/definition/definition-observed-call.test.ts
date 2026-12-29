@@ -87,7 +87,7 @@ describe('the definition of a step made of a call a run observed', () => {
         "  match: { method: 'POST', path: '/orders/:orderId/refunds' },",
         '});',
         '',
-        'export const payments = Systems.ExternalAPI.create({',
+        'export const payments = Systems.ExternalApi.create({',
         "  name: 'payments',",
         '  operations: { refundOrder },',
         '});',
@@ -117,7 +117,7 @@ describe('the definition of a step made of a call a run observed', () => {
     const done = wizard.walk([...NEW_PAYMENTS, ['file', 'steps/order.steps.ts']]);
 
     expect(writtenFile(done.result?.edit, root, 'semantics/systems/payments.ts')).toContain('const refundOrder = Operation.query({');
-    expect(done.preview?.code).toContain('payments.refundOrder,\n  (refundOrder, { value }) => refundOrder.succeeds({}),');
+    expect(done.preview?.code).toContain('payments.refundOrder,\n  (refundOrder, { value }) => refundOrder.succeedsWith(200, {}),');
   });
 
   it('reads as the actor a name its scenario presented', () => {

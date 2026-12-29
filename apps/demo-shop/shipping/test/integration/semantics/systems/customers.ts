@@ -13,7 +13,7 @@ const readTheDeliveryAddress = Operation.query({
 });
 
 /** The customers service as shipping sees it: where a customer is delivered. */
-export const customers = Systems.ExternalAPI.create({
+export const customers = Systems.ExternalApi.create({
   backend: 'customers',
   name: 'delivery addresses',
   operations: {

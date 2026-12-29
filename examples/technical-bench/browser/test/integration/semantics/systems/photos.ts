@@ -5,4 +5,4 @@ const photo = Operation.query({
   match: { method: 'GET', path: '/api/photos/:id' },
 });
 
-export const photosApi = Systems.ExternalAPI.create({ name: 'photos', operations: { photo } });
+export const photosApi = Systems.ExternalApi.create({ name: 'photos', operations: { photo } });

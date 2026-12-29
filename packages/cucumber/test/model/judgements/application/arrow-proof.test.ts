@@ -1,9 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { Drivers, Systems, message, type PushClient, type PushedMessage, useDrivers } from '@semantic-cucumber/system';
+import { Systems, pushMessage } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import { Drivers, useDrivers } from '@semantic-cucumber/system/internal';
 import { forgetDrivers } from '@semantic-cucumber/system/internal';
 import { projectMovement } from '../../../../src/runtime/observation/execution-log';
 import { arrowProofsFor } from '../../../../src/model/judgements/application/arrow-proof';
 import type { ReportModel } from '../../../../src/model/judgements/project/model';
+import { WATCH_VIEW } from '@semantic-cucumber/system/internal';
 
 type Received = { readonly title: string; readonly useCase: string; readonly messages?: readonly object[] };
 
@@ -247,11 +250,11 @@ describe('a push arrow whose emitter decodes its messages', () => {
   afterEach(() => forgetDrivers());
 
   async function emitterPushing(decode: (body: unknown) => unknown, body: object): Promise<ReportModel> {
-    let deliver: (pushed: PushedMessage) => void = () => {};
-    const client: PushClient = { async open(onMessage) { deliver = onMessage; }, async close() {} };
+    let deliver: (pushed: Adapters.PushedMessage) => void = () => {};
+    const client: Adapters.PushClient = { async open(onMessage) { deliver = onMessage; }, async close() {} };
     useDrivers({ push: Drivers.push(client) });
-    const live = Systems.PushChannel.create({ name: 'push:live', messages: { confirmed: message('OrderConfirmed', decode) } });
-    await live.watch();
+    const live = Systems.PushChannel.create({ name: 'push:live', messages: { confirmed: pushMessage('OrderConfirmed', decode) } });
+    await (live as unknown as { [WATCH_VIEW](): Promise<void> })[WATCH_VIEW]();
     const mark = await live.messages.confirmed.mark();
     deliver({ subject: 'OrderConfirmed', body });
     const delta = await live.messages.confirmed.since(mark);

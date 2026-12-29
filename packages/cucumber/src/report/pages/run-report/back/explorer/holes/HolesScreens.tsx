@@ -7,7 +7,6 @@ import { runKeyOf } from '../../../../../../vocabulary/scenario-identity';
 import { statusClass } from '../screens/scenario/box/InlineBox';
 import { familyClass } from '../screens/scenario/box/SceneParts';
 import { statusSaidOf, systemTypeSaidOf } from '../../../../../ui/text/case-labels';
-import type { Execution } from '../../../../../../model/facts/run/execution';
 import { useShowPayload } from '../screens/scenario/payload/show-payload';
 import { changeSaidOf } from '../screens/scenario/payload/payload-view';
 import { useCommand } from '../../../../../shell/navigation/page-link';
@@ -15,7 +14,7 @@ import { usePageContext } from '../../../../../shell/start/page-context';
 import { GherkinScript } from '../screens/scenario/script/GherkinScript';
 import { FamilyIcon } from '../../../../../ui/components/FamilyIcon';
 import { shownAt } from '../../../../../ui/text/shown';
-import { useCaseHolesOf } from '../../../../../../model/judgements/project/migration/use-case-holes';
+import { runsOfScenario, useCaseHolesOf, type HoleExecution } from '../../../../../../model/judgements/project/migration/use-case-holes';
 import { holeScenariosScreenOf, holesScreenOf, type HoleScenariosScreen } from './use-case-holes';
 import { scenariosWithOneActOf } from '../../../../../../model/judgements/project/migration/scenarios-of-one-act';
 import { scenarioStatusOf } from '../../../../../../model/judgements/project/run/scenario-status';
@@ -32,9 +31,9 @@ export interface HolesModel extends BoxModel {
   readonly scenariosWithOneAct?: readonly HoleScenario[];
 }
 
-const holesOf = (model: HolesModel) => useCaseHolesOf(scenariosWithOneActOf(model), (model.execution ?? null) as Pick<Execution, 'byScenario'> | null);
+const holesOf = (model: HolesModel) => useCaseHolesOf(scenariosWithOneActOf(model), (model.execution ?? null) as HoleExecution | null);
 
-/** The effects no scenario of their use case checks, by use case: each one opens its payload, each use case its scenarios. */
+/** The effects observed but not checked in the scenarios of their use case, by use case: each one opens its payload, each use case its scenarios. */
 export function HolesList({ view }: { readonly view: HolesModel }) {
   const { translate, commands } = usePageContext();
   useHolesWindow();
@@ -175,7 +174,7 @@ export function HoleScenariosDialog({ view }: { readonly view: HolesModel }) {
   const screen =
     action === null
       ? null
-      : holeScenariosScreenOf(action, holesOf(view), scenariosWithOneActOf(view), (scenario) => runOfScenario(scenario, view) as never, {
+      : holeScenariosScreenOf(action, holesOf(view), scenariosWithOneActOf(view), (scenario) => runsOfScenario(scenario, (view.execution ?? null) as HoleExecution | null), {
           typeSaid: systemTypeSaidOf,
           statusOf: (scenario) => scenarioStatusOf(runKeyOf(scenario), view.execution),
           statusSaid: statusSaidOf,

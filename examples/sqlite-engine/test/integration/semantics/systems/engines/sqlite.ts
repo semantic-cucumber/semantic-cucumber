@@ -1,6 +1,7 @@
 import type { DatabaseSync, StatementSync } from 'node:sqlite';
 
-import { Engines, type Row, type SqlClient, type SqlDialect, type SqlValue } from '@semantic-cucumber/system';
+import { type Row, type SqlValue } from '@semantic-cucumber/system';
+import { Adapters } from '@semantic-cucumber/system/adapters';
 
 /**
  * A SQLite engine for semantic-cucumber, written outside the library by following
@@ -8,7 +9,7 @@ import { Engines, type Row, type SqlClient, type SqlDialect, type SqlValue } fro
  *
  * `sqlite:///tmp/shop.db` opens that file; `sqlite://:memory:` a database of its own.
  */
-export const sqlite = Engines.sql({
+export const sqlite = Adapters.sqlEngine({
   name: 'sqlite',
   schemes: ['sqlite'],
   dialect: sqliteDialect(),
@@ -20,7 +21,7 @@ export const sqlite = Engines.sql({
  * table is read whole at each mark — slower, always right. Its catalog still names a table's
  * primary key, so an updated row reads as updated rather than as removed and added.
  */
-export function sqliteDialect(): SqlDialect {
+export function sqliteDialect(): Adapters.SqlDialect {
   return {
     engine: 'sqlite',
     quoteIdentifier: (identifier) => `"${identifier}"`,
@@ -52,7 +53,7 @@ export function sqlitePathOf(url: string): string {
 }
 
 /** The SQL port on `node:sqlite`. The database opens on the first query, never at construction. */
-export function sqliteClient(url: string): SqlClient {
+export function sqliteClient(url: string): Adapters.SqlClient {
   const path = sqlitePathOf(url);
   let database: Promise<DatabaseSync> | null = null;
 

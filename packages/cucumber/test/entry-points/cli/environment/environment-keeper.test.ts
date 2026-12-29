@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { EnvironmentSessionFile, type EnvironmentSession } from '../../../../src/entry-points/cli/environment/environment-session';
-import { watchIdleEnvironment } from '../../../../src/entry-points/cli/environment/environment-keeper';
+import { stopKeptEnvironment, watchIdleEnvironment } from '../../../../src/entry-points/cli/environment/environment-keeper';
 
 const WATCHER = 4242;
 const MINUTE = 60_000;
@@ -19,6 +19,14 @@ const session = (over: Partial<EnvironmentSession> = {}): EnvironmentSession => 
   watcherPid: WATCHER,
   variables: {},
   ...over,
+});
+
+describe('a kept environment whose folder is gone', () => {
+  it('is let go without its down, which could run nowhere', async () => {
+    const gone = session({ project: path.join(os.tmpdir(), 'a-worktree-removed-since'), down: 'exit 1' });
+
+    await expect(stopKeptEnvironment(gone)).resolves.toBe('folderGone');
+  });
 });
 
 describe('the watcher that stops a kept environment after a while without a run', () => {

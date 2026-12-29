@@ -6,11 +6,11 @@ import { shopDb } from '../semantics/systems/shop.db';
 
 // The catalogue answers prices in cents.
 Given.Fact('the catalog sells {sku:string} at {price:float}').applyIn(catalog.readProduct, (readProduct, { sku, price }) =>
-  readProduct.whenParams({ sku }).succeeds({ sku, price: Math.round(price * 100) }),
+  readProduct.whenParams({ sku }).succeedsWith(200, { sku, price: Math.round(price * 100) }),
 );
 
 Given.Fact('inventory can reserve the stock').applyIn(inventory.reserveStock, (reserveStock) =>
-  reserveStock.succeeds({ outcome: 'RESERVED' }),
+  reserveStock.succeedsWith(200, { outcome: 'RESERVED' }),
 );
 
 Then.Fact('an order of {quantity:int} {sku:string} is recorded as {status:string}')

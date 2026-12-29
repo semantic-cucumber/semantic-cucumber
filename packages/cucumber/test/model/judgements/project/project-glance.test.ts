@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import type { CheckResult } from '../../../../src/model/check';
 import type { ScenarioRun } from '../../../../src/model/facts/run/execution';
 import { writeFrozenModel } from '../../../../src/model/facts/run/frozen-model';
-import { glanceOf, readFrozenModel, readGlance, readProjectGlance, spokenDuration } from '../../../../src/model/judgements/project/project-glance';
+import { glanceOf, readFrozenModel, readGlance, readProjectGlance, spokenDuration, unreadModelOf } from '../../../../src/model/judgements/project/project-glance';
 import { spokenRunMoment } from '../../../../src/report/ui/text/run-moment';
 
 const model = {
@@ -15,14 +15,38 @@ const model = {
   execution: { summary: { passed: 203, failed: 0, total: 208, durationMs: 31_390 } },
 };
 
+describe('a model kept and not read', () => {
+  it.each([
+    ['another version wrote it', '{"format":4}', { newer: true }],
+    ['it is damaged', '{"format":2,', { newer: false }],
+  ])('tells why when %s, and gives no glance', (_why, content, unread) => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'glance-'));
+    const files = { model: path.join(folder, 'shop.model.json'), run: path.join(folder, 'semantic-exec.json') };
+    fs.writeFileSync(files.model, content);
+
+    expect(unreadModelOf(files)).toEqual(unread);
+    expect(readGlance(files)).toBeUndefined();
+  });
+});
+
 describe('the glance of a project', () => {
   it('dates its run by its model when the run file is gone, the model being frozen at the run end', () => {
     const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'glance-'));
     const frozenAt = new Date('2026-10-22T10:00:00Z');
-    fs.writeFileSync(path.join(folder, 'shop.model.json'), JSON.stringify(model));
+    fs.writeFileSync(path.join(folder, 'shop.model.json'), JSON.stringify({ ...model, execution: { summary: { ...model.execution.summary, endedAt: frozenAt.getTime() } } }));
     fs.utimesSync(path.join(folder, 'shop.model.json'), frozenAt, frozenAt);
 
     expect(readGlance({ model: path.join(folder, 'shop.model.json'), run: path.join(folder, 'semantic-exec.json') })?.run?.at).toEqual(frozenAt);
+  });
+
+  it('dates the run of its model, not the one whose file was written beside it since', () => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'glance-'));
+    const files = { model: path.join(folder, 'shop.model.json'), run: path.join(folder, 'semantic-exec.json') };
+    const endedAt = new Date('2026-10-22T10:00:00Z');
+    fs.writeFileSync(files.model, JSON.stringify({ ...model, execution: { summary: { ...model.execution.summary, endedAt: endedAt.getTime() } } }));
+    fs.writeFileSync(files.run, JSON.stringify({ format: 3, runs: [] }));
+
+    expect(readGlance(files)?.run?.at).toEqual(endedAt);
   });
 
   it('gives the last run and the three gauges of the Summary, in its order', () => {
@@ -130,7 +154,7 @@ describe('the glance of a project', () => {
       const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'glance-'));
       folders.push(folder);
       fs.writeFileSync(path.join(folder, 'semantic-exec.json'), '[]');
-      fs.writeFileSync(path.join(folder, 'demo-shop-orders.model.json'), JSON.stringify(model));
+      fs.writeFileSync(path.join(folder, 'demo-shop-orders.model.json'), JSON.stringify({ ...model, execution: { summary: { ...model.execution.summary, endedAt: Date.UTC(2026, 9, 22, 10) } } }));
 
       expect(readProjectGlance(path.join(folder, 'semantic-exec.json'), '@demo-shop/orders')?.run?.passed).toBe(203);
     });
@@ -140,8 +164,8 @@ describe('the glance of a project', () => {
       folders.push(folder);
       const analysis = { models: [], actions: [], events: [], featureFiles: 1, stepFiles: 1, editor: {} } as unknown as CheckResult;
       const runs = [
-        { feature: 'a.feature', scenario: 'One', line: 3, status: 'passed', durationMs: 4 },
-        { feature: 'a.feature', scenario: 'Two', line: 9, status: 'failed', durationMs: 6 },
+        { feature: 'a.feature', scenario: 'One', line: 3, status: 'passed', durationMs: 4, endedAt: Date.UTC(2026, 9, 22, 10) },
+        { feature: 'a.feature', scenario: 'Two', line: 9, status: 'failed', durationMs: 6, endedAt: Date.UTC(2026, 9, 22, 10, 1) },
       ] as ScenarioRun[];
       writeFrozenModel(folder, 'shop', analysis, runs);
 

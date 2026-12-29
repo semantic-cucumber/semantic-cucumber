@@ -7,7 +7,7 @@
      "description": "What the page says after a save",
      "key": "toasts",
      "route": "/notes",
-     "used": 3
+     "used": 4
     },
     "family": "read",
     "locator": ".toasts .toast",
@@ -15,6 +15,7 @@
     "scenarios": [
      "journal/reload.feature:6|A toast shown after a save that reloads the page is seen",
      "journal/reload.feature:11|A gesture waits for a button the page shows late",
+     "journal/reload.feature:16|A save refused is told by the toast that would tell a success",
      "session/sign-in-before-the-act.feature:7|What the use case's page showed before the save is gone after it"
     ],
     "type": "TOASTER"
@@ -35,6 +36,18 @@
    },
    {
     "element": {
+     "key": "booking",
+     "route": "/club/events",
+     "used": 0
+    },
+    "family": "read",
+    "locator": "",
+    "region": true,
+    "scenarios": [],
+    "type": "DIALOG"
+   },
+   {
+    "element": {
      "description": "The cancellation to confirm",
      "key": "cancelDialog",
      "route": "/dialogs",
@@ -45,6 +58,36 @@
     "region": true,
     "scenarios": [],
     "type": "DIALOG"
+   },
+   {
+    "css": ".reminder",
+    "element": {
+     "key": "reminder",
+     "route": "/club/events",
+     "used": 0
+    },
+    "family": "read",
+    "locator": ".reminder",
+    "region": true,
+    "scenarios": [],
+    "type": "DIALOG"
+   },
+   {
+    "css": "main tbody tr",
+    "element": {
+     "description": "The rows",
+     "key": "rows",
+     "route": "/forms/removals",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "main tbody tr",
+    "region": true,
+    "scenarios": [
+     "forms/removals.feature:5|Rows that each show a button of one name are shown",
+     "forms/removals.feature:10|Rows that each show a button of one name are counted"
+    ],
+    "type": "LIST"
    },
    {
     "css": "li.order",
@@ -63,12 +106,40 @@
     "type": "LIST"
    },
    {
+    "css": "article.order",
+    "element": {
+     "description": "The orders",
+     "key": "orders",
+     "route": "/forms/orders",
+     "used": 0
+    },
+    "family": "read",
+    "locator": "article.order",
+    "region": true,
+    "scenarios": [],
+    "type": "LIST"
+   },
+   {
+    "css": "main li",
+    "element": {
+     "description": "The products kept",
+     "key": "products",
+     "route": "/forms/wishlist",
+     "used": 0
+    },
+    "family": "read",
+    "locator": "main li",
+    "region": true,
+    "scenarios": [],
+    "type": "LIST"
+   },
+   {
     "css": "[data-testid=\"identity\"]",
     "element": {
      "description": "The name the service reads from the token",
      "key": "identity",
      "route": "/app",
-     "used": 3
+     "used": 5
     },
     "family": "read",
     "locator": "[data-testid=\"identity\"]",
@@ -76,7 +147,9 @@
     "scenarios": [
      "session/act-on-the-signed-in-page.feature:6|The first gesture after the sign-in is a click on the page it left",
      "session/actor-switch.feature:6|Two members signed in through the page take turns in one browser",
-     "session/actor-switch.feature:16|The next scenario starts signed out of the one before"
+     "session/actor-switch.feature:16|The next scenario starts signed out of the one before",
+     "session/refused-on-the-signed-in-page.feature:16|A member refused the admin tools is still named by the page",
+     "session/refused-on-the-signed-in-page.feature:22|A refusal reads who the page still names"
     ],
     "type": "ELEMENT"
    },
@@ -115,6 +188,40 @@
     "type": "ELEMENT"
    },
    {
+    "css": "[data-testid=\"stamp-error\"]",
+    "element": {
+     "description": "What the page says of a stamp refused",
+     "key": "stampError",
+     "route": "/late",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"stamp-error\"]",
+    "region": true,
+    "scenarios": [
+     "arrival/late-page.feature:22|What a gesture must not show is read once the page drew its answer",
+     "arrival/late-page.feature:27|A warning the gesture must not raise is read once the page drew its answer"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"thanks\"]",
+    "element": {
+     "description": "The thanks of the shop, on a screen no page declares",
+     "key": "thanks",
+     "route": "*",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"thanks\"]",
+    "region": true,
+    "scenarios": [
+     "frame/shared-actions.feature:6|A visitor leaves an e-mail and subscribes to the newsletter",
+     "scopes/scopes.feature:17|A member opens a locker after seeing each box, then the storage and the depot showing two boxes together"
+    ],
+    "type": "ELEMENT"
+   },
+   {
     "css": "[data-testid=\"width\"]",
     "element": {
      "description": "The width of the screen",
@@ -128,6 +235,23 @@
     "scenarios": [
      "conditions/conditions.feature:6|The page reads the conditions the scenario states",
      "conditions/conditions.feature:18|The next scenario finds the browser as it was"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"photo-width\"]",
+    "element": {
+     "description": "The width of the photo the browser decoded",
+     "key": "width",
+     "route": "/photos",
+     "used": 2
+    },
+    "family": "read",
+    "locator": "[data-testid=\"photo-width\"]",
+    "region": true,
+    "scenarios": [
+     "files/served-file.feature:6|The page shows the photo the mock served",
+     "files/served-file.feature:12|The page tells that the photo API was put down after it served the photo"
     ],
     "type": "ELEMENT"
    },
@@ -160,6 +284,102 @@
     "region": true,
     "scenarios": [
      "storage/kept.feature:6|The page finds what the browser kept for it"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"greeting\"]",
+    "element": {
+     "description": "Who the page welcomes",
+     "key": "greeting",
+     "route": "/forms/sign-in",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"greeting\"]",
+    "region": true,
+    "scenarios": [
+     "forms/sign-in.feature:5|A password typed is read masked and the member is welcomed"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"notes\"]",
+    "element": {
+     "description": "The heading of the notes",
+     "key": "heading",
+     "route": "/misplaced",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"notes\"]",
+    "region": true,
+    "scenarios": [
+     "capture/capture.feature:7|A member opens a page whose scope names no element of the screen"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"drafts\"]",
+    "element": {
+     "description": "The heading of the drafts",
+     "key": "heading",
+     "route": "/drafts",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"drafts\"]",
+    "region": true,
+    "scenarios": [
+     "capture/capture.feature:12|A member clicks a notice beside its button, the frame of a button and the label of a box"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"crowd\"]",
+    "element": {
+     "description": "The heading of the crowd",
+     "key": "heading",
+     "route": "/crowd",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"crowd\"]",
+    "region": true,
+    "scenarios": [
+     "capture/capture.feature:17|A member opens a list longer than the inventory keeps"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": ".club-tab h2",
+    "element": {
+     "description": "The heading of the tab",
+     "key": "heading",
+     "route": "/club/profile",
+     "used": 1
+    },
+    "family": "read",
+    "locator": ".club-tab h2",
+    "region": true,
+    "scenarios": [
+     "scopes/scopes.feature:7|A member goes through the tabs of the club"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"locale\"]",
+    "element": {
+     "description": "The language and time zone the page sees",
+     "key": "locale",
+     "route": "/app",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"locale\"]",
+    "region": true,
+    "scenarios": [
+     "session/actor-locales.feature:6|Two members of different languages take turns in one browser"
     ],
     "type": "ELEMENT"
    },
@@ -228,6 +448,38 @@
     "type": "ELEMENT"
    },
    {
+    "css": "[data-testid=\"rated\"]",
+    "element": {
+     "description": "What the rating says once given",
+     "key": "rated",
+     "route": "/widgets",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"rated\"]",
+    "region": true,
+    "scenarios": [
+     "capture/capture.feature:22|A member rates the shop through a web component"
+    ],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"seen\"]",
+    "element": {
+     "description": "What the page says once its slow call answered",
+     "key": "seen",
+     "route": "/late",
+     "used": 1
+    },
+    "family": "read",
+    "locator": "[data-testid=\"seen\"]",
+    "region": true,
+    "scenarios": [
+     "arrival/late-page.feature:17|The first Then after an act that ends on an opening reads the page once it settled"
+    ],
+    "type": "ELEMENT"
+   },
+   {
     "css": "[data-testid=\"stamped\"]",
     "element": {
      "description": "What the page says once stamped",
@@ -239,23 +491,7 @@
     "locator": "[data-testid=\"stamped\"]",
     "region": true,
     "scenarios": [
-     "arrival/late-page.feature:11|The note of a page still loading is told apart from what the gesture left unverified"
-    ],
-    "type": "ELEMENT"
-   },
-   {
-    "css": "[data-testid=\"thanks\"]",
-    "element": {
-     "description": "The thanks of the shop, on a screen no page declares",
-     "key": "thanks",
-     "route": "*",
-     "used": 1
-    },
-    "family": "read",
-    "locator": "[data-testid=\"thanks\"]",
-    "region": true,
-    "scenarios": [
-     "frame/shared-actions.feature:6|A visitor leaves an e-mail and subscribes to the newsletter"
+     "arrival/late-page.feature:12|The note of a page still loading is told apart from what the gesture left unverified"
     ],
     "type": "ELEMENT"
    },
@@ -292,6 +528,22 @@
     "type": "ELEMENT"
    },
    {
+    "css": ".letter h2",
+    "element": {
+     "description": "The title of the letter",
+     "key": "title",
+     "route": "/letters/:letterId",
+     "used": 1
+    },
+    "family": "read",
+    "locator": ".letter h2",
+    "region": true,
+    "scenarios": [
+     "scopes/scopes.feature:12|A member answers a letter shown beside the list of the letters"
+    ],
+    "type": "ELEMENT"
+   },
+   {
     "css": ".unsaved",
     "element": {
      "description": "The notice of notes not saved yet",
@@ -308,22 +560,6 @@
     "type": "ELEMENT"
    },
    {
-    "css": "[data-testid=\"photo-width\"]",
-    "element": {
-     "description": "The width of the photo the browser decoded",
-     "key": "width",
-     "route": "/photos",
-     "used": 1
-    },
-    "family": "read",
-    "locator": "[data-testid=\"photo-width\"]",
-    "region": true,
-    "scenarios": [
-     "files/served-file.feature:6|The page shows the photo the mock served"
-    ],
-    "type": "ELEMENT"
-   },
-   {
     "css": "[data-testid=\"photo\"]",
     "element": {
      "description": "The photo shown",
@@ -333,6 +569,20 @@
     },
     "family": "read",
     "locator": "[data-testid=\"photo\"]",
+    "region": true,
+    "scenarios": [],
+    "type": "ELEMENT"
+   },
+   {
+    "css": "[data-testid=\"receipt\"]",
+    "element": {
+     "description": "The receipt drawn with the stamp",
+     "key": "receipt",
+     "route": "/late",
+     "used": 0
+    },
+    "family": "read",
+    "locator": "[data-testid=\"receipt\"]",
     "region": true,
     "scenarios": [],
     "type": "ELEMENT"
@@ -355,7 +605,7 @@
         "use": {
          "key": "front.catalog.usedBy",
          "params": {
-          "count": 3
+          "count": 4
          }
         },
         "used": true
@@ -386,6 +636,20 @@
        },
        {
         "index": 2,
+        "key": "booking",
+        "layout": false,
+        "name": "booking",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The events of the club",
+        "use": {
+         "key": "front.element.neverRead"
+        },
+        "used": false
+       },
+       {
+        "index": 3,
         "key": "cancelDialog",
         "layout": false,
         "name": "The cancellation to confirm",
@@ -397,9 +661,23 @@
          "key": "front.element.neverRead"
         },
         "used": false
+       },
+       {
+        "index": 4,
+        "key": "reminder",
+        "layout": false,
+        "name": "reminder",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The events of the club",
+        "use": {
+         "key": "front.element.neverRead"
+        },
+        "used": false
        }
       ],
-      "count": 2,
+      "count": 4,
       "icon": "▭",
       "label": {
        "key": "front.elementType.DIALOG"
@@ -409,7 +687,24 @@
      {
       "cards": [
        {
-        "index": 3,
+        "index": 5,
+        "key": "rows",
+        "layout": false,
+        "name": "The rows",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Rows to remove",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 6,
         "key": "orders",
         "layout": false,
         "name": "The orders",
@@ -424,9 +719,37 @@
          }
         },
         "used": true
+       },
+       {
+        "index": 7,
+        "key": "orders",
+        "layout": false,
+        "name": "The orders",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Orders to cancel or follow",
+        "use": {
+         "key": "front.element.neverRead"
+        },
+        "used": false
+       },
+       {
+        "index": 8,
+        "key": "products",
+        "layout": false,
+        "name": "The products kept",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Products kept for later",
+        "use": {
+         "key": "front.element.neverRead"
+        },
+        "used": false
        }
       ],
-      "count": 1,
+      "count": 4,
       "icon": "☰",
       "label": {
        "key": "front.elementType.LIST"
@@ -436,7 +759,7 @@
      {
       "cards": [
        {
-        "index": 4,
+        "index": 9,
         "key": "identity",
         "layout": false,
         "name": "The name the service reads from the token",
@@ -447,13 +770,13 @@
         "use": {
          "key": "front.catalog.usedBy",
          "params": {
-          "count": 3
+          "count": 5
          }
         },
         "used": true
        },
        {
-        "index": 5,
+        "index": 10,
         "key": "geolocation",
         "layout": false,
         "name": "Whether the page may locate the user",
@@ -470,7 +793,7 @@
         "used": true
        },
        {
-        "index": 6,
+        "index": 11,
         "key": "network",
         "layout": false,
         "name": "Whether the page has a network",
@@ -487,7 +810,43 @@
         "used": true
        },
        {
-        "index": 7,
+        "index": 12,
+        "key": "stampError",
+        "layout": false,
+        "name": "What the page says of a stamp refused",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A page that writes after it loaded",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 13,
+        "key": "thanks",
+        "layout": true,
+        "name": "The thanks of the shop, on a screen no page declares",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 14,
         "key": "width",
         "layout": false,
         "name": "The width of the screen",
@@ -504,7 +863,24 @@
         "used": true
        },
        {
-        "index": 8,
+        "index": 15,
+        "key": "width",
+        "layout": false,
+        "name": "The width of the photo the browser decoded",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The photo of the day",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 16,
         "key": "archived",
         "layout": false,
         "name": "An archived note",
@@ -521,7 +897,7 @@
         "used": true
        },
        {
-        "index": 9,
+        "index": 17,
         "key": "draft",
         "layout": false,
         "name": "The draft found in the tab",
@@ -538,7 +914,109 @@
         "used": true
        },
        {
-        "index": 10,
+        "index": 18,
+        "key": "greeting",
+        "layout": false,
+        "name": "Who the page welcomes",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Signing in with a password",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 19,
+        "key": "heading",
+        "layout": false,
+        "name": "The heading of the notes",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The notes, whose scope names no element of the screen",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 20,
+        "key": "heading",
+        "layout": false,
+        "name": "The heading of the drafts",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The drafts",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 21,
+        "key": "heading",
+        "layout": false,
+        "name": "The heading of the crowd",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The crowd",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 22,
+        "key": "heading",
+        "layout": false,
+        "name": "The heading of the tab",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The profile in the club",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 23,
+        "key": "locale",
+        "layout": false,
+        "name": "The language and time zone the page sees",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Who is signed in",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 24,
         "key": "notes",
         "layout": false,
         "name": "The notes found in the database",
@@ -555,7 +1033,7 @@
         "used": true
        },
        {
-        "index": 11,
+        "index": 25,
         "key": "now",
         "layout": false,
         "name": "The instant the page reads as now",
@@ -572,7 +1050,7 @@
         "used": true
        },
        {
-        "index": 12,
+        "index": 26,
         "key": "outcome",
         "layout": false,
         "name": "What became of the order",
@@ -589,7 +1067,7 @@
         "used": true
        },
        {
-        "index": 13,
+        "index": 27,
         "key": "price",
         "layout": false,
         "name": "The price shown",
@@ -606,7 +1084,41 @@
         "used": true
        },
        {
-        "index": 14,
+        "index": 28,
+        "key": "rated",
+        "layout": false,
+        "name": "What the rating says once given",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The widgets",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 29,
+        "key": "seen",
+        "layout": false,
+        "name": "What the page says once its slow call answered",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A page that writes after it loaded",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 30,
         "key": "stamped",
         "layout": false,
         "name": "What the page says once stamped",
@@ -623,26 +1135,7 @@
         "used": true
        },
        {
-        "index": 15,
-        "key": "thanks",
-        "layout": true,
-        "name": "The thanks of the shop, on a screen no page declares",
-        "noImage": {
-         "key": "front.element.noRunImage"
-        },
-        "place": {
-         "key": "front.allPages"
-        },
-        "use": {
-         "key": "front.catalog.usedBy",
-         "params": {
-          "count": 1
-         }
-        },
-        "used": true
-       },
-       {
-        "index": 16,
+        "index": 31,
         "key": "theme",
         "layout": false,
         "name": "The theme found in a cookie",
@@ -659,7 +1152,7 @@
         "used": true
        },
        {
-        "index": 17,
+        "index": 32,
         "key": "title",
         "layout": false,
         "name": "The title of the board",
@@ -676,7 +1169,24 @@
         "used": true
        },
        {
-        "index": 18,
+        "index": 33,
+        "key": "title",
+        "layout": false,
+        "name": "The title of the letter",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A letter",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 34,
         "key": "unsaved",
         "layout": false,
         "name": "The notice of notes not saved yet",
@@ -693,24 +1203,7 @@
         "used": true
        },
        {
-        "index": 19,
-        "key": "width",
-        "layout": false,
-        "name": "The width of the photo the browser decoded",
-        "noImage": {
-         "key": "front.element.noRunImage"
-        },
-        "place": "The photo of the day",
-        "use": {
-         "key": "front.catalog.usedBy",
-         "params": {
-          "count": 1
-         }
-        },
-        "used": true
-       },
-       {
-        "index": 20,
+        "index": 35,
         "key": "photo",
         "layout": false,
         "name": "The photo shown",
@@ -722,9 +1215,23 @@
          "key": "front.element.neverRead"
         },
         "used": false
+       },
+       {
+        "index": 36,
+        "key": "receipt",
+        "layout": false,
+        "name": "The receipt drawn with the stamp",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A page that writes after it loaded",
+        "use": {
+         "key": "front.element.neverRead"
+        },
+        "used": false
        }
       ],
-      "count": 17,
+      "count": 28,
       "icon": "▢",
       "label": {
        "key": "front.elementType.ELEMENT"
@@ -739,7 +1246,7 @@
    },
    "families": [
     {
-     "count": 21,
+     "count": 37,
      "label": {
       "key": "front.catalog.family.read"
      },
@@ -747,7 +1254,7 @@
      "on": true
     },
     {
-     "count": 21,
+     "count": 78,
      "label": {
       "key": "front.catalog.family.touch"
      },
@@ -769,13 +1276,13 @@
      {
       "key": "front.catalog.declared",
       "params": {
-       "count": 42
+       "count": 115
       }
      },
      {
       "key": "front.elements.shared",
       "params": {
-       "count": 4
+       "count": 6
       }
      }
     ]
@@ -789,6 +1296,34 @@
  },
  "touch": {
   "found": [
+   {
+    "element": {
+     "key": "delivery",
+     "route": "/forms/lists",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "",
+    "region": true,
+    "scenarios": [
+     "forms/lists.feature:10|A list a locator names is chosen without a page declaring it"
+    ],
+    "type": "DROPDOWN"
+   },
+   {
+    "element": {
+     "key": "toppings",
+     "route": "/forms/lists",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "",
+    "region": true,
+    "scenarios": [
+     "forms/lists.feature:5|The selection of a list of several becomes exactly the options chosen"
+    ],
+    "type": "DROPDOWN"
+   },
    {
     "css": "header nav",
     "element": {
@@ -819,12 +1354,189 @@
    },
    {
     "element": {
+     "description": "The menu of the club, declared by the name of its button",
+     "key": "clubMenu",
+     "route": "*",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "",
+    "region": true,
+    "scenarios": [],
+    "type": "MENU"
+   },
+   {
+    "element": {
+     "key": "apply",
+     "route": "/forms/states",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Apply')",
+    "region": true,
+    "scenarios": [
+     "forms/states.feature:38|A button of a disabled fieldset outside its legend reads disabled"
+    ],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "archive",
+     "route": "/forms/states",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Archive')",
+    "region": true,
+    "scenarios": [
+     "forms/states.feature:28|An element of role button is not disabled by a disabled attribute"
+    ],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "duplicate",
+     "route": "/forms/states",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Duplicate')",
+    "region": true,
+    "scenarios": [
+     "forms/states.feature:53|A button in a group that says aria-disabled false inside a disabled toolbar stays enabled"
+    ],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "exportLink",
+     "route": "/forms/states",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button(UI.by.role('link', 'Export'))",
+    "region": true,
+    "scenarios": [
+     "forms/states.feature:23|A link marked aria-disabled reads disabled"
+    ],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "help",
+     "route": "/forms/states",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Help')",
+    "region": true,
+    "scenarios": [
+     "forms/states.feature:33|A button in the first legend of a disabled fieldset stays enabled"
+    ],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "publish",
+     "route": "/forms/states",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Publish')",
+    "region": true,
+    "scenarios": [
+     "forms/states.feature:13|A button marked aria-disabled reads disabled"
+    ],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "rename",
+     "route": "/forms/states",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Rename')",
+    "region": true,
+    "scenarios": [
+     "forms/states.feature:48|A button in a toolbar marked aria-disabled reads disabled"
+    ],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "reset",
+     "route": "/forms/states",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Reset')",
+    "region": true,
+    "scenarios": [
+     "forms/states.feature:18|A button whose disabled attribute reads false is disabled all the same"
+    ],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "send",
+     "route": "/forms/states",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Send')",
+    "region": true,
+    "scenarios": [
+     "forms/states.feature:8|A button disabled by its attribute reads disabled"
+    ],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "share",
+     "route": "/forms/states",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Share')",
+    "region": true,
+    "scenarios": [
+     "forms/states.feature:58|A button in a group marked aria-disabled in capitals reads disabled"
+    ],
+    "type": "button"
+   },
+   {
+    "element": {
      "key": "adminTools",
      "route": "/app",
      "used": 0
     },
     "family": "touch",
     "locator": "UI.components.button('Admin tools')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "answer",
+     "route": "/letters/:letterId",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Answer the letter')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "changePhoto",
+     "route": "/club/profile",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Change the photo')",
     "region": true,
     "scenarios": [],
     "type": "button"
@@ -843,12 +1555,61 @@
    },
    {
     "element": {
+     "description": "A button no screen shows",
+     "key": "clearTheRoom",
+     "route": "/crowd",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Clear the room', { description: 'A button no screen shows' })",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "exportEvents",
+     "route": "/club/events",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Export the events')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
      "key": "keep",
      "route": "/kept",
      "used": 0
     },
     "family": "touch",
     "locator": "UI.components.button('Keep my work')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "next",
+     "route": "/forms/fields",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Next')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "openLocker",
+     "route": "/lockers",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Open the locker')",
     "region": true,
     "scenarios": [],
     "type": "button"
@@ -879,12 +1640,61 @@
    },
    {
     "element": {
+     "description": "The receipt, offered only on a screen no page declares",
+     "key": "printReceipt",
+     "route": "*",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Print the receipt', { description: 'The receipt, offered only on a screen no page declares' })",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "rateFive",
+     "route": "/widgets",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Rate five')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
      "key": "refresh",
      "route": "/price",
      "used": 0
     },
     "family": "touch",
     "locator": "UI.components.button('Refresh')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "remove",
+     "route": "/forms/removals",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Remove')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "remove",
+     "route": "/forms/wishlist",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Remove')",
     "region": true,
     "scenarios": [],
     "type": "button"
@@ -903,12 +1713,48 @@
    },
    {
     "element": {
+     "key": "showPassword",
+     "route": "/forms/sign-in",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Show password')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "signIn",
+     "route": "/forms/sign-in",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Sign in')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
      "key": "signIn",
      "route": "/app",
      "used": 0
     },
     "family": "touch",
     "locator": "UI.components.button('Sign in')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "signOut",
+     "route": "/club/events",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Sign out')",
     "region": true,
     "scenarios": [],
     "type": "button"
@@ -927,12 +1773,49 @@
    },
    {
     "element": {
+     "description": "A button no screen of the scenarios shows",
+     "key": "subscribeAgain",
+     "route": "/newsletter",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Subscribe again', { description: 'A button no screen of the scenarios shows' })",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
      "key": "unsubscribe",
      "route": "/newsletter",
      "used": 0
     },
     "family": "touch",
     "locator": "UI.components.button('Unsubscribe')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "validate",
+     "route": "/forms/fields",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Validate')",
+    "region": true,
+    "scenarios": [],
+    "type": "button"
+   },
+   {
+    "element": {
+     "key": "whereFrom",
+     "route": "/app",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.button('Where am I from')",
     "region": true,
     "scenarios": [],
     "type": "button"
@@ -963,6 +1846,18 @@
    },
    {
     "element": {
+     "key": "toTheDepot",
+     "route": "/storage",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.link('To the depot')",
+    "region": true,
+    "scenarios": [],
+    "type": "link"
+   },
+   {
+    "element": {
      "key": "toTheNewsletter",
      "route": "/front-desk",
      "used": 0
@@ -972,6 +1867,65 @@
     "region": true,
     "scenarios": [],
     "type": "link"
+   },
+   {
+    "element": {
+     "key": "city",
+     "route": "/forms/fields",
+     "used": 2
+    },
+    "family": "touch",
+    "locator": "UI.components.textbox('City')",
+    "region": true,
+    "scenarios": [
+     "forms/fields.feature:3|A field named by aria-labelledby shows the error its aria-errormessage links",
+     "forms/fields.feature:8|A field refused without a message expected reads invalid"
+    ],
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "password",
+     "route": "/forms/sign-in",
+     "used": 2
+    },
+    "family": "touch",
+    "locator": "UI.components.textbox(UI.by.label('Password', { exact: true }))",
+    "region": true,
+    "scenarios": [
+     "forms/sign-in.feature:5|A password typed is read masked and the member is welcomed",
+     "forms/sign-in.feature:11|A password the page shows in clear is read in clear"
+    ],
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "pin",
+     "route": "/forms/fields",
+     "used": 2
+    },
+    "family": "touch",
+    "locator": "UI.components.textbox('Pin')",
+    "region": true,
+    "scenarios": [
+     "forms/fields.feature:18|A field the browser's validation refuses once typed in reads invalid",
+     "forms/fields.feature:23|A required field nobody typed in is not refused yet"
+    ],
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "code",
+     "route": "/forms/states",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.textbox(UI.by.label('Code', { exact: true }))",
+    "region": true,
+    "scenarios": [
+     "forms/states.feature:43|A field in a disabled fieldset nested in an enabled one reads disabled"
+    ],
+    "type": "field"
    },
    {
     "element": {
@@ -985,6 +1939,20 @@
     "region": true,
     "scenarios": [
      "fields/unlinked-error.feature:6|A postcode refused is read with the message the page declares"
+    ],
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "reference",
+     "route": "/forms/fields",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.textbox('Reference')",
+    "region": true,
+    "scenarios": [
+     "forms/fields.feature:13|The error of a field is every message its aria-describedby links"
     ],
     "type": "field"
    },
@@ -1013,6 +1981,213 @@
     "type": "field"
    },
    {
+    "element": {
+     "key": "user",
+     "route": "/forms/sign-in",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.textbox('User name')",
+    "region": true,
+    "scenarios": [],
+    "type": "field"
+   },
+   {
+    "element": {
+     "key": "digest",
+     "route": "/forms/boxes",
+     "used": 2
+    },
+    "family": "touch",
+    "locator": "UI.components.checkbox('Digest', { toggleWith: UI.by.css('#digest-track') })",
+    "region": true,
+    "scenarios": [
+     "forms/boxes.feature:29|A switch already on stays on, its track not clicked",
+     "forms/boxes.feature:34|A switch whose box is hidden is turned off through the track its page declares"
+    ],
+    "type": "checkbox"
+   },
+   {
+    "element": {
+     "key": "alerts",
+     "route": "/forms/boxes",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.checkbox('Alerts', { toggleWith: UI.by.css('#alerts-track') })",
+    "region": true,
+    "scenarios": [
+     "forms/boxes.feature:24|A switch whose box is hidden is turned on through the track its page declares"
+    ],
+    "type": "checkbox"
+   },
+   {
+    "element": {
+     "key": "darkMode",
+     "route": "/forms/boxes",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.checkbox('Dark mode')",
+    "region": true,
+    "scenarios": [
+     "forms/boxes.feature:13|Switches named by aria-labelledby are turned on and off"
+    ],
+    "type": "checkbox"
+   },
+   {
+    "element": {
+     "key": "newsletter",
+     "route": "/forms/boxes",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.checkbox('Newsletter')",
+    "region": true,
+    "scenarios": [
+     "forms/boxes.feature:3|A native checkbox is ticked"
+    ],
+    "type": "checkbox"
+   },
+   {
+    "element": {
+     "key": "rememberMe",
+     "route": "/forms/boxes",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.checkbox('Remember me')",
+    "region": true,
+    "scenarios": [
+     "forms/boxes.feature:8|A native checkbox ticked by the page is unticked"
+    ],
+    "type": "checkbox"
+   },
+   {
+    "element": {
+     "key": "sound",
+     "route": "/forms/boxes",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.checkbox('Sound')",
+    "region": true,
+    "scenarios": [
+     "forms/boxes.feature:13|Switches named by aria-labelledby are turned on and off"
+    ],
+    "type": "checkbox"
+   },
+   {
+    "element": {
+     "key": "terms",
+     "route": "/forms/boxes",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.checkbox('Accept the terms')",
+    "region": true,
+    "scenarios": [
+     "forms/boxes.feature:19|A checkbox hidden behind its styled label is ticked"
+    ],
+    "type": "checkbox"
+   },
+   {
+    "element": {
+     "key": "colour",
+     "route": "/forms/radios",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.radioGroup(UI.by.role('group', 'Colour'))",
+    "region": true,
+    "scenarios": [
+     "forms/radios.feature:22|A native radio without a value is chosen and read by its name"
+    ],
+    "type": "radio"
+   },
+   {
+    "element": {
+     "key": "plan",
+     "route": "/forms/radios",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.radioGroup('Plan')",
+    "region": true,
+    "scenarios": [
+     "forms/radios.feature:28|The enabled radio of a group holding a disabled one is chosen"
+    ],
+    "type": "radio"
+   },
+   {
+    "element": {
+     "key": "rating",
+     "route": "/forms/radios",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.radioGroup('Rating', { chooseWith: (value) => UI.by.css(`#rating .star[data-value=\"${value}\"]`) })",
+    "region": true,
+    "scenarios": [
+     "forms/radios.feature:17|A radio the page hides is chosen through the star its page declares"
+    ],
+    "type": "radio"
+   },
+   {
+    "element": {
+     "key": "region",
+     "route": "/forms/radios",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.radioGroup('Region')",
+    "region": true,
+    "scenarios": [
+     "forms/radios.feature:34|A group its fieldset disables reads disabled"
+    ],
+    "type": "radio"
+   },
+   {
+    "element": {
+     "key": "size",
+     "route": "/forms/radios",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.radioGroup('Size')",
+    "region": true,
+    "scenarios": [
+     "forms/radios.feature:7|A radio of an ARIA widget is chosen by its name"
+    ],
+    "type": "radio"
+   },
+   {
+    "element": {
+     "key": "speed",
+     "route": "/forms/radios",
+     "used": 1
+    },
+    "family": "touch",
+    "locator": "UI.components.radioGroup('Speed')",
+    "region": true,
+    "scenarios": [
+     "forms/radios.feature:12|A radio clipped out of reach is chosen through its label"
+    ],
+    "type": "radio"
+   },
+   {
+    "element": {
+     "key": "mood",
+     "route": "/forms/radios",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.components.radioGroup('Mood')",
+    "region": true,
+    "scenarios": [],
+    "type": "radio"
+   },
+   {
     "css": ".toolbar .icon-bold",
     "element": {
      "key": "bold",
@@ -1021,6 +2196,19 @@
     },
     "family": "touch",
     "locator": "UI.by.css('.toolbar .icon-bold')",
+    "region": false,
+    "scenarios": [],
+    "type": "untyped"
+   },
+   {
+    "css": ".keep",
+    "element": {
+     "key": "keepLabel",
+     "route": "/drafts",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.by.css('.keep')",
     "region": false,
     "scenarios": [],
     "type": "untyped"
@@ -1039,6 +2227,58 @@
     "type": "untyped"
    },
    {
+    "css": ".notice",
+    "element": {
+     "key": "notice",
+     "route": "/drafts",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.by.css('.notice')",
+    "region": false,
+    "scenarios": [],
+    "type": "untyped"
+   },
+   {
+    "css": "[data-testid=\"cancel-order\"]",
+    "element": {
+     "key": "orders.cancel",
+     "route": "/forms/orders",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.by.testId('cancel-order')",
+    "region": false,
+    "scenarios": [],
+    "type": "untyped"
+   },
+   {
+    "css": "[data-testid=\"follow-order\"]",
+    "element": {
+     "key": "orders.follow",
+     "route": "/forms/orders",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.by.testId('follow-order')",
+    "region": false,
+    "scenarios": [],
+    "type": "untyped"
+   },
+   {
+    "css": ".arrows .previous",
+    "element": {
+     "key": "previous",
+     "route": "/board",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.by.css('.arrows .previous')",
+    "region": false,
+    "scenarios": [],
+    "type": "untyped"
+   },
+   {
     "css": "a.privacy",
     "element": {
      "key": "privacy",
@@ -1047,6 +2287,32 @@
     },
     "family": "touch",
     "locator": "UI.by.css('a.privacy')",
+    "region": false,
+    "scenarios": [],
+    "type": "untyped"
+   },
+   {
+    "css": ".remember",
+    "element": {
+     "key": "rememberRow",
+     "route": "/drafts",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.by.css('.remember')",
+    "region": false,
+    "scenarios": [],
+    "type": "untyped"
+   },
+   {
+    "css": ".save-frame",
+    "element": {
+     "key": "saveFrame",
+     "route": "/drafts",
+     "used": 0
+    },
+    "family": "touch",
+    "locator": "UI.by.css('.save-frame')",
     "region": false,
     "scenarios": [],
     "type": "untyped"
@@ -1059,6 +2325,50 @@
       "cards": [
        {
         "index": 0,
+        "key": "delivery",
+        "layout": false,
+        "name": "delivery",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Lists to choose from",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 1,
+        "key": "toppings",
+        "layout": false,
+        "name": "toppings",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Lists to choose from",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 2,
+      "icon": "▾",
+      "label": {
+       "key": "front.elementType.DROPDOWN"
+      },
+      "type": "DROPDOWN"
+     },
+     {
+      "cards": [
+       {
+        "index": 2,
         "key": "menu",
         "layout": true,
         "name": "The menu of the shop",
@@ -1084,7 +2394,7 @@
      {
       "cards": [
        {
-        "index": 1,
+        "index": 3,
         "key": "account",
         "layout": true,
         "name": "The menu of the account",
@@ -1098,9 +2408,25 @@
          "key": "front.element.neverActed"
         },
         "used": false
+       },
+       {
+        "index": 4,
+        "key": "clubMenu",
+        "layout": true,
+        "name": "The menu of the club, declared by the name of its button",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
        }
       ],
-      "count": 1,
+      "count": 2,
       "icon": "≡",
       "label": {
        "key": "front.elementType.MENU"
@@ -1110,7 +2436,177 @@
      {
       "cards": [
        {
-        "index": 2,
+        "index": 5,
+        "key": "apply",
+        "layout": false,
+        "name": "apply",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Controls enabled and disabled",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 6,
+        "key": "archive",
+        "layout": false,
+        "name": "archive",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Controls enabled and disabled",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 7,
+        "key": "duplicate",
+        "layout": false,
+        "name": "duplicate",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Controls enabled and disabled",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 8,
+        "key": "exportLink",
+        "layout": false,
+        "name": "exportLink",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Controls enabled and disabled",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 9,
+        "key": "help",
+        "layout": false,
+        "name": "help",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Controls enabled and disabled",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 10,
+        "key": "publish",
+        "layout": false,
+        "name": "publish",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Controls enabled and disabled",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 11,
+        "key": "rename",
+        "layout": false,
+        "name": "rename",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Controls enabled and disabled",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 12,
+        "key": "reset",
+        "layout": false,
+        "name": "reset",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Controls enabled and disabled",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 13,
+        "key": "send",
+        "layout": false,
+        "name": "send",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Controls enabled and disabled",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 14,
+        "key": "share",
+        "layout": false,
+        "name": "share",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Controls enabled and disabled",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 15,
         "key": "adminTools",
         "layout": false,
         "name": "adminTools",
@@ -1124,7 +2620,35 @@
         "used": false
        },
        {
-        "index": 3,
+        "index": 16,
+        "key": "answer",
+        "layout": false,
+        "name": "answer",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "A letter",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 17,
+        "key": "changePhoto",
+        "layout": false,
+        "name": "changePhoto",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The profile in the club",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 18,
         "key": "check",
         "layout": false,
         "name": "check",
@@ -1138,7 +2662,35 @@
         "used": false
        },
        {
-        "index": 4,
+        "index": 19,
+        "key": "clearTheRoom",
+        "layout": false,
+        "name": "A button no screen shows",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The crowd",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 20,
+        "key": "exportEvents",
+        "layout": false,
+        "name": "exportEvents",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The events of the club",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 21,
         "key": "keep",
         "layout": false,
         "name": "keep",
@@ -1152,7 +2704,35 @@
         "used": false
        },
        {
-        "index": 5,
+        "index": 22,
+        "key": "next",
+        "layout": false,
+        "name": "next",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Fields refused",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 23,
+        "key": "openLocker",
+        "layout": false,
+        "name": "openLocker",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The lockers",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 24,
         "key": "openMenu",
         "layout": true,
         "name": "openMenu",
@@ -1168,7 +2748,7 @@
         "used": false
        },
        {
-        "index": 6,
+        "index": 25,
         "key": "orders.cancel",
         "layout": false,
         "name": "orders.cancel",
@@ -1182,7 +2762,37 @@
         "used": false
        },
        {
-        "index": 7,
+        "index": 26,
+        "key": "printReceipt",
+        "layout": true,
+        "name": "The receipt, offered only on a screen no page declares",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": {
+         "key": "front.allPages"
+        },
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 27,
+        "key": "rateFive",
+        "layout": false,
+        "name": "rateFive",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The widgets",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 28,
         "key": "refresh",
         "layout": false,
         "name": "refresh",
@@ -1196,7 +2806,35 @@
         "used": false
        },
        {
-        "index": 8,
+        "index": 29,
+        "key": "remove",
+        "layout": false,
+        "name": "remove",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Rows to remove",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 30,
+        "key": "remove",
+        "layout": false,
+        "name": "remove",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Products kept for later",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 31,
         "key": "save",
         "layout": false,
         "name": "save",
@@ -1210,7 +2848,35 @@
         "used": false
        },
        {
-        "index": 9,
+        "index": 32,
+        "key": "showPassword",
+        "layout": false,
+        "name": "showPassword",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Signing in with a password",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 33,
+        "key": "signIn",
+        "layout": false,
+        "name": "signIn",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Signing in with a password",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 34,
         "key": "signIn",
         "layout": false,
         "name": "signIn",
@@ -1224,7 +2890,21 @@
         "used": false
        },
        {
-        "index": 10,
+        "index": 35,
+        "key": "signOut",
+        "layout": false,
+        "name": "signOut",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The events of the club",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 36,
         "key": "stamp",
         "layout": false,
         "name": "stamp",
@@ -1238,7 +2918,21 @@
         "used": false
        },
        {
-        "index": 11,
+        "index": 37,
+        "key": "subscribeAgain",
+        "layout": false,
+        "name": "A button no screen of the scenarios shows",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The newsletter",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 38,
         "key": "unsubscribe",
         "layout": false,
         "name": "unsubscribe",
@@ -1252,7 +2946,35 @@
         "used": false
        },
        {
-        "index": 12,
+        "index": 39,
+        "key": "validate",
+        "layout": false,
+        "name": "validate",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Fields refused",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 40,
+        "key": "whereFrom",
+        "layout": false,
+        "name": "whereFrom",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Who is signed in",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 41,
         "key": "whoAmI",
         "layout": false,
         "name": "whoAmI",
@@ -1266,7 +2988,7 @@
         "used": false
        }
       ],
-      "count": 11,
+      "count": 37,
       "icon": "👆",
       "label": {
        "key": "front.elementType.button"
@@ -1276,7 +2998,7 @@
      {
       "cards": [
        {
-        "index": 13,
+        "index": 42,
         "key": "subscribe",
         "layout": false,
         "name": "subscribe",
@@ -1290,7 +3012,21 @@
         "used": false
        },
        {
-        "index": 14,
+        "index": 43,
+        "key": "toTheDepot",
+        "layout": false,
+        "name": "toTheDepot",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The storage",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 44,
         "key": "toTheNewsletter",
         "layout": false,
         "name": "toTheNewsletter",
@@ -1304,7 +3040,7 @@
         "used": false
        }
       ],
-      "count": 2,
+      "count": 3,
       "icon": "🔗",
       "label": {
        "key": "front.elementType.link"
@@ -1314,7 +3050,75 @@
      {
       "cards": [
        {
-        "index": 15,
+        "index": 45,
+        "key": "city",
+        "layout": false,
+        "name": "city",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Fields refused",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 46,
+        "key": "password",
+        "layout": false,
+        "name": "password",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Signing in with a password",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 47,
+        "key": "pin",
+        "layout": false,
+        "name": "pin",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Fields refused",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 48,
+        "key": "code",
+        "layout": false,
+        "name": "code",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Controls enabled and disabled",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 49,
         "key": "postcode",
         "layout": false,
         "name": "The postcode typed, and why it is refused",
@@ -1331,7 +3135,24 @@
         "used": true
        },
        {
-        "index": 16,
+        "index": 50,
+        "key": "reference",
+        "layout": false,
+        "name": "reference",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Fields refused",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 51,
         "key": "email",
         "layout": false,
         "name": "email",
@@ -1345,7 +3166,7 @@
         "used": false
        },
        {
-        "index": 17,
+        "index": 52,
         "key": "name",
         "layout": false,
         "name": "name",
@@ -1357,9 +3178,23 @@
          "key": "front.element.neverActed"
         },
         "used": false
+       },
+       {
+        "index": 53,
+        "key": "user",
+        "layout": false,
+        "name": "user",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Signing in with a password",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
        }
       ],
-      "count": 3,
+      "count": 9,
       "icon": "✎",
       "label": {
        "key": "front.elementType.field"
@@ -1369,7 +3204,262 @@
      {
       "cards": [
        {
-        "index": 18,
+        "index": 54,
+        "key": "digest",
+        "layout": false,
+        "name": "digest",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Boxes to tick",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 2
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 55,
+        "key": "alerts",
+        "layout": false,
+        "name": "alerts",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Boxes to tick",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 56,
+        "key": "darkMode",
+        "layout": false,
+        "name": "darkMode",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Boxes to tick",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 57,
+        "key": "newsletter",
+        "layout": false,
+        "name": "newsletter",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Boxes to tick",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 58,
+        "key": "rememberMe",
+        "layout": false,
+        "name": "rememberMe",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Boxes to tick",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 59,
+        "key": "sound",
+        "layout": false,
+        "name": "sound",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Boxes to tick",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 60,
+        "key": "terms",
+        "layout": false,
+        "name": "terms",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Boxes to tick",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       }
+      ],
+      "count": 7,
+      "icon": "☑",
+      "label": {
+       "key": "front.elementType.checkbox"
+      },
+      "type": "checkbox"
+     },
+     {
+      "cards": [
+       {
+        "index": 61,
+        "key": "colour",
+        "layout": false,
+        "name": "colour",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Radio groups of every make",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 62,
+        "key": "plan",
+        "layout": false,
+        "name": "plan",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Radio groups of every make",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 63,
+        "key": "rating",
+        "layout": false,
+        "name": "rating",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Radio groups of every make",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 64,
+        "key": "region",
+        "layout": false,
+        "name": "region",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Radio groups of every make",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 65,
+        "key": "size",
+        "layout": false,
+        "name": "size",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Radio groups of every make",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 66,
+        "key": "speed",
+        "layout": false,
+        "name": "speed",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Radio groups of every make",
+        "use": {
+         "key": "front.catalog.usedBy",
+         "params": {
+          "count": 1
+         }
+        },
+        "used": true
+       },
+       {
+        "index": 67,
+        "key": "mood",
+        "layout": false,
+        "name": "mood",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Radio groups of every make",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       }
+      ],
+      "count": 7,
+      "icon": "◉",
+      "label": {
+       "key": "front.elementType.radio"
+      },
+      "type": "radio"
+     },
+     {
+      "cards": [
+       {
+        "index": 68,
         "key": "bold",
         "layout": false,
         "name": "bold",
@@ -1383,7 +3473,21 @@
         "used": false
        },
        {
-        "index": 19,
+        "index": 69,
+        "key": "keepLabel",
+        "layout": false,
+        "name": "keepLabel",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The drafts",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 70,
         "key": "next",
         "layout": false,
         "name": "next",
@@ -1397,7 +3501,63 @@
         "used": false
        },
        {
-        "index": 20,
+        "index": 71,
+        "key": "notice",
+        "layout": false,
+        "name": "notice",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The drafts",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 72,
+        "key": "orders.cancel",
+        "layout": false,
+        "name": "orders.cancel",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Orders to cancel or follow",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 73,
+        "key": "orders.follow",
+        "layout": false,
+        "name": "orders.follow",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "Orders to cancel or follow",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 74,
+        "key": "previous",
+        "layout": false,
+        "name": "previous",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The board",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 75,
         "key": "privacy",
         "layout": false,
         "name": "privacy",
@@ -1409,9 +3569,37 @@
          "key": "front.element.neverActed"
         },
         "used": false
+       },
+       {
+        "index": 76,
+        "key": "rememberRow",
+        "layout": false,
+        "name": "rememberRow",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The drafts",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
+       },
+       {
+        "index": 77,
+        "key": "saveFrame",
+        "layout": false,
+        "name": "saveFrame",
+        "noImage": {
+         "key": "front.element.noRunImage"
+        },
+        "place": "The drafts",
+        "use": {
+         "key": "front.element.neverActed"
+        },
+        "used": false
        }
       ],
-      "count": 3,
+      "count": 10,
       "icon": "?",
       "label": {
        "key": "front.elementType.untyped"
@@ -1426,7 +3614,7 @@
    },
    "families": [
     {
-     "count": 21,
+     "count": 37,
      "label": {
       "key": "front.catalog.family.read"
      },
@@ -1434,7 +3622,7 @@
      "on": false
     },
     {
-     "count": 21,
+     "count": 78,
      "label": {
       "key": "front.catalog.family.touch"
      },
@@ -1456,13 +3644,13 @@
      {
       "key": "front.catalog.declared",
       "params": {
-       "count": 42
+       "count": 115
       }
      },
      {
       "key": "front.elements.shared",
       "params": {
-       "count": 4
+       "count": 6
       }
      }
     ]
@@ -1485,7 +3673,7 @@
    },
    "families": [
     {
-     "count": 21,
+     "count": 37,
      "label": {
       "key": "front.catalog.family.read"
      },
@@ -1493,7 +3681,7 @@
      "on": false
     },
     {
-     "count": 21,
+     "count": 78,
      "label": {
       "key": "front.catalog.family.touch"
      },
@@ -1515,13 +3703,13 @@
      {
       "key": "front.catalog.declared",
       "params": {
-       "count": 42
+       "count": 115
       }
      },
      {
       "key": "front.elements.shared",
       "params": {
-       "count": 4
+       "count": 6
       }
      }
     ]

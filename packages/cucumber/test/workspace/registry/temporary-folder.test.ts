@@ -26,19 +26,17 @@ describe('a temporary folder', () => {
   });
 
   it.skipIf(!canSymlink)('is one reached through a link, compared once resolved', () => {
-    const real = path.join(work, 'real');
-    fs.mkdirSync(real);
-    const linked = fs.mkdtempSync(path.join(os.homedir(), '.semantic-cucumber-link-'));
-    try {
-      fs.symlinkSync(real, path.join(linked, 'orders'));
-      expect(isTemporaryFolder(path.join(linked, 'orders'), [work])).toBe(true);
-    } finally {
-      fs.rmSync(linked, { recursive: true, force: true });
-    }
+    const [temporary, elsewhere] = [path.join(work, 'temporary'), path.join(work, 'elsewhere')];
+    fs.mkdirSync(path.join(temporary, 'orders'), { recursive: true });
+    fs.mkdirSync(elsewhere);
+    fs.symlinkSync(path.join(temporary, 'orders'), path.join(elsewhere, 'orders'));
+
+    expect(isTemporaryFolder(path.join(elsewhere, 'orders'), [temporary])).toBe(true);
   });
 
   it('is not a folder whose name only starts like a temporary one', () => {
-    expect(isTemporaryFolder('/tmpwork/orders', ['/tmp'])).toBe(false);
+    // Siblings under one real folder: on macOS '/tmp' resolves to '/private/tmp', which '/tmpwork' does not start with.
+    expect(isTemporaryFolder(path.join(work, 'tmpwork', 'orders'), [path.join(work, 'tmp')])).toBe(false);
     expect(isTemporaryFolder(path.join(os.homedir(), 'projects', 'orders'), ['/tmp'])).toBe(false);
   });
 });

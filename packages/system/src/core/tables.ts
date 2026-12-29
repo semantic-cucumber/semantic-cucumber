@@ -6,13 +6,14 @@ import { declaredState, type ChangeGenre } from './declared-state';
 import { DEFAULT_INSTANCE, documentDriver, sqlDriver } from '../drivers/driver-registry';
 import type { DocumentDriver } from '../document/document.driver';
 import type { RowKey } from '../sql/slice';
-import type { Row, SqlValue } from '../sql/clients/sql-client';
+import type { Row } from '../sql/clients/sql-client';
 import type { SqlDriver } from '../sql/sql.driver';
 import type { StateObservable } from './state';
 import type { Observable, ObservedAs, System } from './system';
-import type { Where } from '../sql/where';
-import { declarationSeal, declareView, type DeclarationSeal } from './view-declaration';
+import type { RowFilter, Where } from '../sql/where';
+import { creatableOnlyByDeclaration, declareView, type DeclarationSeal, type DeclaredView } from './view-declaration';
 import type { ViewSettings } from './declared-views';
+import type { BUILT_BY_SEMANTIC_CUCUMBER } from './built-by-library';
 
 export interface TableSource {
   table<R extends Row>(table: string, where?: Where, key?: RowKey<R>): StateObservable<R>;
@@ -24,14 +25,14 @@ export interface TableSource {
 /** Without `key`, a modified row changes identity: there is no `updated` facet, and the compiler says so. */
 export interface TableDeclaration<R extends Row = Row> {
   readonly table: string;
-  readonly where?: Where;
+  readonly where?: RowFilter<R>;
   readonly key?: RowKey<R>;
   readonly columns?: Columns<R>;
   /** Read before the engine's catalog by a seed from a DataTable: the only types an engine without one knows. */
   readonly types?: ColumnTypes<R>;
   /**
-   * @internal Never set at runtime: carries the row type to the facets, since `keyof R` alone does not let `R` be
-   * inferred and a facet would yield anonymous `Row`s.
+   * Never set at runtime: carries the row type to the facets, since `keyof R` alone does not let `R` be
+   * inferred and a facet would yield anonymous `Row`s. Left in the published declarations for the same reason.
    */
   readonly row?: R;
 }
@@ -52,32 +53,50 @@ export interface TableDeclaration<R extends Row = Row> {
  */
 export function table<R extends Row>(
   name: string,
-  options: { readonly key: RowKey<R>; readonly where?: Where; readonly columns?: Columns<R>; readonly types?: ColumnTypes<R> },
+  options: { readonly key: RowKey<R>; readonly where: NoInfer<RowFilter<R>>; readonly columns?: Columns<NoInfer<R>>; readonly types?: ColumnTypes<NoInfer<R>> },
+): TableDeclaration<R> & { readonly key: RowKey<R>; readonly where: RowFilter<R> };
+export function table<R extends Row>(
+  name: string,
+  options: { readonly key?: undefined; readonly where: NoInfer<RowFilter<R>>; readonly columns?: Columns<NoInfer<R>>; readonly types?: ColumnTypes<NoInfer<R>> },
+): TableDeclaration<R> & { readonly where: RowFilter<R> };
+export function table<R extends Row>(
+  name: string,
+  options: { readonly key: RowKey<R>; readonly where?: NoInfer<RowFilter<R>>; readonly columns?: Columns<NoInfer<R>>; readonly types?: ColumnTypes<NoInfer<R>> },
 ): TableDeclaration<R> & { readonly key: RowKey<R> };
 export function table<R extends Row>(
   name: string,
-  options?: { readonly where?: Where; readonly columns?: Columns<R>; readonly types?: ColumnTypes<R> },
+  options?: { readonly where?: NoInfer<RowFilter<R>>; readonly columns?: Columns<NoInfer<R>>; readonly types?: ColumnTypes<NoInfer<R>> },
 ): TableDeclaration<R>;
 export function table<R extends Row>(
   name: string,
-  options: { readonly key?: RowKey<R>; readonly where?: Where; readonly columns?: Columns<R>; readonly types?: ColumnTypes<R> } = {},
+  options: { readonly key?: RowKey<R>; readonly where?: NoInfer<RowFilter<R>>; readonly columns?: Columns<NoInfer<R>>; readonly types?: ColumnTypes<NoInfer<R>> } = {},
 ): TableDeclaration<R> {
+  refuseUndefinedFilter(name, options.where);
   return { table: name, where: options.where, key: options.key, columns: options.columns, types: options.types };
 }
 
 /** `table()` for documents, under its own name so the model reads in the declaration. */
 export function collection<D extends Row>(
   name: string,
-  options: { readonly key: RowKey<D>; readonly where?: Where; readonly columns?: Columns<D>; readonly types?: ColumnTypes<D> },
+  options: { readonly key: RowKey<D>; readonly where: NoInfer<RowFilter<D>>; readonly columns?: Columns<NoInfer<D>>; readonly types?: ColumnTypes<NoInfer<D>> },
+): TableDeclaration<D> & { readonly key: RowKey<D>; readonly where: RowFilter<D> };
+export function collection<D extends Row>(
+  name: string,
+  options: { readonly key?: undefined; readonly where: NoInfer<RowFilter<D>>; readonly columns?: Columns<NoInfer<D>>; readonly types?: ColumnTypes<NoInfer<D>> },
+): TableDeclaration<D> & { readonly where: RowFilter<D> };
+export function collection<D extends Row>(
+  name: string,
+  options: { readonly key: RowKey<D>; readonly where?: NoInfer<RowFilter<D>>; readonly columns?: Columns<NoInfer<D>>; readonly types?: ColumnTypes<NoInfer<D>> },
 ): TableDeclaration<D> & { readonly key: RowKey<D> };
 export function collection<D extends Row>(
   name: string,
-  options?: { readonly where?: Where; readonly columns?: Columns<D>; readonly types?: ColumnTypes<D> },
+  options?: { readonly where?: NoInfer<RowFilter<D>>; readonly columns?: Columns<NoInfer<D>>; readonly types?: ColumnTypes<NoInfer<D>> },
 ): TableDeclaration<D>;
 export function collection<D extends Row>(
   name: string,
-  options: { readonly key?: RowKey<D>; readonly where?: Where; readonly columns?: Columns<D>; readonly types?: ColumnTypes<D> } = {},
+  options: { readonly key?: RowKey<D>; readonly where?: NoInfer<RowFilter<D>>; readonly columns?: Columns<NoInfer<D>>; readonly types?: ColumnTypes<NoInfer<D>> } = {},
 ): TableDeclaration<D> {
+  refuseUndefinedFilter(name, options.where);
   return { table: name, where: options.where, key: options.key, columns: options.columns, types: options.types };
 }
 
@@ -119,7 +138,7 @@ function declareTables<T extends TableDeclarations>(view: string, instance: stri
     const names = new ColumnNames<Row>(declaration.columns);
     const sliceOf = (): StateObservable<Row> =>
       names.renamedSlice(
-        source().table<Row>(declaration.table, names.whereInColumns(declaration.where ?? {})),
+        source().table<Row>(declaration.table, names.whereInColumns(checkedFilter(declaration.table, declaration.where))),
         declaration.key as RowKey<Row> | undefined,
       );
 
@@ -130,11 +149,13 @@ function declareTables<T extends TableDeclarations>(view: string, instance: stri
     const sliced = Object.keys(declaration.where ?? {}).length > 0;
     const state = declaredState(`${view}.${key}`, sliceOf, genres, { database: view, instance, table: declaration.table, sliced });
     // Assigned, not spread: spreading would read the lazy `fingerprint` getter at import.
-    state.insert = (entries: Row | readonly Row[] | CellTable, options?: SeedOptions<Row>) =>
-      isCellTable(entries)
-        ? insertCells(source(), declaration, names, entries, options)
-        : insertEntries(source(), declaration.table, names, entries);
-    state.rows = (where: Where = {}) => readEntries(source(), declaration.table, names, { ...declaration.where, ...where });
+    state.insert = sliced
+      ? () => Promise.reject(insertThroughSlice(`${view}.${key}`, declaration.table))
+      : (entries: Row | readonly Row[] | CellTable, options?: SeedOptions<Row>) =>
+          isCellTable(entries)
+            ? insertCells(source(), declaration, names, entries, options)
+            : insertEntries(source(), declaration.table, names, entries);
+    state.rows = async (where: object = {}) => readEntries(source(), declaration.table, names, { ...declaration.where, ...where });
     tables[key] = state;
   }
 
@@ -142,8 +163,8 @@ function declareTables<T extends TableDeclarations>(view: string, instance: stri
 }
 
 /** The rows as they stand, read and filtered in the domain's properties — the mirror of `insert`. */
-async function readEntries(source: TableSource, table: string, names: ColumnNames<Row>, where: Where): Promise<Row[]> {
-  const rows = await source.table<Row>(table, names.whereInColumns(where)).mark();
+async function readEntries(source: TableSource, table: string, names: ColumnNames<Row>, where: object): Promise<Row[]> {
+  const rows = await source.table<Row>(table, names.whereInColumns(checkedFilter(table, where))).mark();
   return rows.map((row) => names.toProperties(row));
 }
 
@@ -239,6 +260,21 @@ function refuseUndefinedProperty(table: string, names: ColumnNames<Row>, entry: 
   );
 }
 
+function insertThroughSlice(slice: string, table: string): Error {
+  return new Error(`${slice}.insert: this table is a slice of ${table}, declared with where. Declare the whole table to insert into it.`);
+}
+
+// A driver would refuse it, or compare the column to null and read nothing without a word.
+function refuseUndefinedFilter(table: string, where: object = {}): void {
+  const property = Object.entries(where).find(([, value]) => value === undefined)?.[0];
+  if (property !== undefined) throw new Error(`${table}: the filter on "${property}" is undefined. Give it a value, or null for an empty column.`);
+}
+
+function checkedFilter(table: string, where: object = {}): Where {
+  refuseUndefinedFilter(table, where);
+  return where as Where;
+}
+
 export type TableGroup<T extends Record<string, AnyTableDeclaration>> = {
   readonly [K in keyof T]: TableObservable<T[K], RowOf<T[K]>>;
 };
@@ -248,8 +284,14 @@ export type TableGroup<T extends Record<string, AnyTableDeclaration>> = {
  * declared (`leaves`), so the observation takes one mark, asserting the whole covers its facets, and the report flags
  * only the facets nobody read.
  */
-export type TableObservable<D, R extends Row> = ObservedAs<'stored', readonly R[], NamedPartsDelta<Facets<D, R>>> & {
+export type TableObservable<D, R extends Row> = ObservedAs<'stored', readonly R[], NamedPartsDelta<Facets<D, R>>> & (D extends { readonly where: object } ? unknown : Seedable<R>) & {
   readonly leaves: readonly Observable<unknown, unknown>[];
+  /** The rows as they stand, in the domain's properties, filtered by property — or a dotted path in a JSON one. */
+  rows(where?: RowFilter<R>): Promise<R[]>;
+} & Facets<D, R>;
+
+/** A slice is not seedable: a row inserted through it could miss its filter, and be no row of the slice. */
+export interface Seedable<R extends Row> {
   /** Prepares a scenario: writes each entry, its properties stored in their declared columns. */
   insert(entries: Partial<R> | readonly Partial<R>[]): Promise<void>;
   /**
@@ -257,17 +299,12 @@ export type TableObservable<D, R extends Row> = ObservedAs<'stored', readonly R[
    * (`<null>`, a number, `true`, a JSON, `now`, `3 days ago`); `defaults` fills what the DataTable does not say.
    */
   insert(table: CellTable, options?: SeedOptions<R>): Promise<void>;
-  /** The rows as they stand, in the domain's properties, filtered by property — or a dotted path in a JSON one. */
-  rows(where?: RowsWhere<R>): Promise<R[]>;
-} & Facets<D, R>;
+}
 
 /** What a seed from a DataTable adds to its cells: the decor's values, never invented by the library. */
 export interface SeedOptions<R> {
   readonly defaults?: Partial<R> | ((entry: Partial<R>) => Partial<R>);
 }
-
-/** A filter written in the domain's properties; a dotted key follows a path inside a JSON property. */
-export type RowsWhere<R> = { readonly [P in keyof R & string]?: SqlValue } & Readonly<Record<`${string}.${string}`, SqlValue>>;
 
 /** What a SQL view declares, in one object: its name, its database, its tables, what the library does with it. */
 export interface SqlDatabaseDeclaration<T extends TableDeclarations> extends ViewSettings {
@@ -296,6 +333,8 @@ export abstract class SqlDatabaseSystem implements System {
   /** Internal state, not a third party: never an outgoing write. */
   readonly family = 'database';
 
+  declare readonly [BUILT_BY_SEMANTIC_CUCUMBER]: true;
+
   protected constructor(seal: DeclarationSeal, declaration: SqlDatabaseDeclaration<TableDeclarations>) {
     declareView(this, seal, 'SqlDatabase', declaration);
   }
@@ -305,21 +344,36 @@ export abstract class SqlDatabaseSystem implements System {
     return sqlDriver(this.database, this.name);
   }
 
+  /**
+   * The base class of a system with methods of your own, instantiated by `create()`.
+   *
+   * ```ts
+   * class Orders extends Systems.SqlDatabase.with({ name: 'orders', tables }) {}
+   * const orders = Orders.create();
+   * ```
+   */
   static with<T extends TableDeclarations>(declaration: SqlDatabaseDeclaration<T>): DeclaredView<SqlDatabaseSystem, { readonly tables: TableGroup<T> }> {
     class Declared extends SqlDatabaseSystem {
       override readonly name = declaration.name;
       override readonly database = declaration.database ?? DEFAULT_INSTANCE;
       readonly tables = declareTables(this.name, this.database, () => this.driver, declaration.tables);
 
-      constructor() {
-        super(declarationSeal(), declaration);
+      constructor(seal: DeclarationSeal) {
+        super(seal, declaration);
       }
     }
-    return Declared;
+    return creatableOnlyByDeclaration(Declared);
   }
 
+  /**
+   * Declares a system in one call, when it needs no method of your own. Otherwise extend `with(…)`.
+   *
+   * ```ts
+   * const orders = Systems.SqlDatabase.create({ name: 'orders', tables });
+   * ```
+   */
   static create<T extends TableDeclarations>(declaration: SqlDatabaseDeclaration<T>): SqlDatabaseSystem & { readonly tables: TableGroup<T> } {
-    return new (SqlDatabaseSystem.with(declaration))();
+    return SqlDatabaseSystem.with(declaration).create();
   }
 }
 
@@ -330,6 +384,8 @@ export abstract class DocumentDatabaseSystem implements System {
 
   readonly family = 'database';
 
+  declare readonly [BUILT_BY_SEMANTIC_CUCUMBER]: true;
+
   protected constructor(seal: DeclarationSeal, declaration: DocumentDatabaseDeclaration<TableDeclarations>) {
     declareView(this, seal, 'DocumentDatabase', declaration);
   }
@@ -338,6 +394,14 @@ export abstract class DocumentDatabaseSystem implements System {
     return documentDriver(this.database, this.name);
   }
 
+  /**
+   * The base class of a system with methods of your own, instantiated by `create()`.
+   *
+   * ```ts
+   * class Wishlists extends Systems.DocumentDatabase.with({ name: 'wishlists', collections }) {}
+   * const wishlists = Wishlists.create();
+   * ```
+   */
   static with<T extends TableDeclarations>(
     declaration: DocumentDatabaseDeclaration<T>,
   ): DeclaredView<DocumentDatabaseSystem, { readonly collections: TableGroup<T> }> {
@@ -346,19 +410,24 @@ export abstract class DocumentDatabaseSystem implements System {
       override readonly database = declaration.database ?? DEFAULT_INSTANCE;
       readonly collections = declareTables(this.name, this.database, () => this.driver, declaration.collections);
 
-      constructor() {
-        super(declarationSeal(), declaration);
+      constructor(seal: DeclarationSeal) {
+        super(seal, declaration);
       }
     }
-    return Declared;
+    return creatableOnlyByDeclaration(Declared);
   }
 
+  /**
+   * Declares a system in one call, when it needs no method of your own. Otherwise extend `with(…)`.
+   *
+   * ```ts
+   * const wishlists = Systems.DocumentDatabase.create({ name: 'wishlists', collections });
+   * ```
+   */
   static create<T extends TableDeclarations>(
     declaration: DocumentDatabaseDeclaration<T>,
   ): DocumentDatabaseSystem & { readonly collections: TableGroup<T> } {
-    return new (DocumentDatabaseSystem.with(declaration))();
+    return DocumentDatabaseSystem.with(declaration).create();
   }
 }
 
-/** The class `with` returns: the view's base, carrying what it declared. Extend it, or instantiate it. */
-export type DeclaredView<V, Declared> = new () => V & Declared;

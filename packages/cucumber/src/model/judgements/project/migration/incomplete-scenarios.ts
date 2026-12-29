@@ -1,20 +1,22 @@
+import { isActorsAct } from '../../../../vocabulary/steps/convention';
+import type { EarlyEmptiness } from '../../../facts/run/observed-run';
 import type { DraftRequest } from '../../../facts/run/draft-requests';
 import type { UseCaseTagRefusal } from '../../../events/event-use-case';
 import { missedOutagesOf, type OutageReading } from '../../../dependencies/dependency-outage';
 import { reachedItsChecks, unverifiedEffectsOf } from './unverified-effects';
-import { unmockedQueriesOwedBy, type UnmockedGapReading } from '../run/unmocked-gap';
+import { unmockedQueriesOwedBy, type UnmockedGapReading } from '../run/gaps/unmocked-gap';
 import { writesReadAsStateOf, type ChangeVerb } from './writes-read-as-state';
 import type { EffectChange } from '../../../facts/run/execution';
 import { actsOf, gesturesBesideAUseCase, playsSeveralActs } from '../../../acts';
 import type { StepWays } from '../../../scenario-model';
 import { defaultWaysOf, playedWaysOf, waysOfAPartialGap } from '../coverage/way-coverage';
 
-export const INCOMPLETENESS_KINDS = ['noUseCase', 'classicGiven', 'classicThen', 'undefinedStep', 'severalActs', 'unassertedEffect', 'uncalledMock', 'missedOutage', 'unmockedQuery'] as const;
+export const INCOMPLETENESS_KINDS = ['noUseCase', 'classicGiven', 'classicThen', 'undefinedStep', 'severalActs', 'unassertedEffect', 'uncalledMock', 'missedOutage', 'unmockedQuery', 'earlyEmptiness'] as const;
 export type IncompletenessKind = (typeof INCOMPLETENESS_KINDS)[number];
 
 /** The kinds by their consequence: what keeps the report from reading a scenario whole, what a run finds its test misses. */
 export const INCOMPLETENESS_FAMILIES = {
-  testGaps: ['unassertedEffect', 'uncalledMock', 'missedOutage', 'unmockedQuery'],
+  testGaps: ['unassertedEffect', 'uncalledMock', 'missedOutage', 'unmockedQuery', 'earlyEmptiness'],
   outOfCoverage: ['undefinedStep', 'classicGiven', 'classicThen', 'noUseCase', 'severalActs'],
 } as const satisfies Record<string, readonly IncompletenessKind[]>;
 export type IncompletenessFamily = keyof typeof INCOMPLETENESS_FAMILIES;
@@ -53,6 +55,7 @@ export interface StepPlace {
 export interface JudgedRun extends OutageReading, UnmockedGapReading {
   readonly status?: string;
   readonly silentEffects?: readonly { readonly system: string; readonly systemKey?: string; readonly change?: EffectChange }[];
+  readonly earlyEmptiness?: readonly EarlyEmptiness[];
 }
 
 export interface ScenarioProblem {
@@ -130,15 +133,20 @@ export function judgeScenarios(
 }
 
 function stepProblems(scenario: JudgedScenario, undefinedPlaces: ReadonlySet<string>, declared: ReadonlySet<string>, corpus: JudgedCorpus): ScenarioProblem[] {
-  // An actor performing a raw request is semantic, and still plays no use case. On a front, gestures stay allowed.
-  const playsNoUseCase = !corpus.front && !(scenario.actions ?? []).some((action) => declared.has(action));
+  // An actor performing a raw request is semantic, and still plays no use case.
+  const playsNoUseCase = !(scenario.actions ?? []).some((action) => declared.has(action));
   return (scenario.gherkin ?? []).flatMap((step) => {
     if (step.line === undefined) return [];
     if (undefinedPlaces.has(placeOf({ feature: scenario.feature, line: step.line }))) return [{ kind: 'undefinedStep', line: step.line, text: step.text }];
-    if (step.operation === 'ActorPerforms' && playsNoUseCase) return [{ kind: 'noUseCase', line: step.line, text: step.text }];
+    if (playsNoUseCase && asksAUseCase(step.operation, corpus)) return [{ kind: 'noUseCase', line: step.line, text: step.text }];
     const kind = step.semantic || step.role === undefined ? undefined : CLASSIC_STEP_KIND[step.role];
     return kind === undefined ? [] : [{ kind, line: step.line, text: step.text }];
   });
+}
+
+// On a front, a When of gestures says it plays none: what engages the screen only asks for no use case.
+function asksAUseCase(operation: string | undefined, corpus: JudgedCorpus): boolean {
+  return operation === 'ActorPerforms' || (!corpus.front && isActorsAct(operation));
 }
 
 // A tag naming a use case that does not fit is refused by check: the run stops, there is no step to complete.
@@ -189,6 +197,7 @@ function runProblems(scenario: JudgedScenario, run: JudgedRun | undefined): Scen
     ...missedOutagesOf(run).flatMap((missed) => posedProblems('missedOutage', scenario, missed)),
     // No Given poses a call no mock answered: it is said at the scenario.
     ...unmockedQueriesOwedBy(run).map((operation): ScenarioProblem => ({ kind: 'unmockedQuery', line: scenario.line, detail: operation })),
+    ...(run.earlyEmptiness ?? []).map((step): ScenarioProblem => ({ kind: 'earlyEmptiness', line: step.line, text: step.text, detail: step.text })),
   ];
 }
 

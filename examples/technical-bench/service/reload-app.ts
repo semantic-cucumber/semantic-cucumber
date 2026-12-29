@@ -13,6 +13,11 @@ const PAGE = `<!doctype html><html><head><meta charset="utf-8"><title>Reload ben
 <script>
   // A slow page shows its button late: a gesture must wait longer than Cucumber's 5 s (119 · L7).
   const delay = new URLSearchParams(location.search).get('slow') === '1' ? 7000 : 0;
+  if (new URLSearchParams(location.search).get('full') === '1') {
+    const full = document.createElement('input');
+    Object.assign(full, { type: 'hidden', name: 'full', value: '1' });
+    document.querySelector('form').append(full);
+  }
   setTimeout(() => {
     const save = document.createElement('button');
     save.type = 'submit';
@@ -24,7 +29,7 @@ const PAGE = `<!doctype html><html><head><meta charset="utf-8"><title>Reload ben
     setTimeout(() => {
       const toast = document.createElement('p');
       toast.className = 'toast';
-      toast.textContent = 'Saved';
+      toast.textContent = new URLSearchParams(location.search).get('full') === '1' ? 'The notebook is full' : 'Saved';
       document.querySelector('.toasts').append(toast);
     }, 300);
   }

@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
-import { InstantBound } from '@semantic-cucumber/system';
-import { isInstantExpectation, isPlainObject } from '@semantic-cucumber/system/internal';
+import { isPlainObject } from '@semantic-cucumber/system/internal';
+import { isValueConstraint } from '../../vocabulary/expected-values/value-is';
+import { isInstantExpectation } from '../../vocabulary/time/instant';
 import { instantExpectationMet } from '../../vocabulary/time/instant-match';
 import { scenarioTimeline } from '../../vocabulary/time/scenario-timeline';
 import { pairOneToOne } from './one-to-one-pairing';
@@ -9,15 +10,27 @@ import { pairOneToOne } from './one-to-one-pairing';
  * Expected objects match as subsets at every depth (like `toMatchObject`), not only at the top level, which would be an
  * arbitrary cutoff. An expected array lists every element, in any order, each element itself a subset: no
  * case was found that needs the order, and an object inside an array is as partial as anywhere else. Scalars match by
- * strict equality, a text matches an expression expected in its place, and a date an instant the scenario named.
+ * strict equality, a text matches an expression expected in its place, a date an instant the scenario named, and any
+ * value a constraint of `ValueIs`. Under a field, {} is no subset: it is an empty object.
  */
 export function matchesDeep(actual: unknown, expected: unknown): boolean {
   if (Array.isArray(expected)) return pairsEveryElement(actual, expected, matchesDeep);
+  if (isValueConstraint(expected)) return expected.isMetBy(actual, scenarioTimeline.reference());
   if (isInstantExpectation(expected)) return instantMet(actual, expected);
   if (expected instanceof RegExp && typeof actual === 'string') return matchedBy(actual, expected);
   if (!isPartialRecord(expected)) return sameValue(actual, expected);
   if (!isKeyed(actual)) return false;
-  return Object.entries(expected).every(([key, value]) => matchesDeep(actual[key], value));
+  return Object.entries(expected).every(([key, value]) => matchesUnderAField(actual[key], value));
+}
+
+export function isFieldless(expected: unknown): boolean {
+  return isPartialRecord(expected) && Object.keys(expected).length === 0;
+}
+
+// Read as a subset, {} under a field would accept any object, where its author means an empty one.
+export function matchesUnderAField(actual: unknown, expected: unknown): boolean {
+  if (Array.isArray(expected)) return pairsEveryElement(actual, expected, matchesUnderAField);
+  return isFieldless(expected) ? isPartialRecord(actual) && equalsDeep(actual, expected) : matchesDeep(actual, expected);
 }
 
 // A global or sticky expression reads on from where its last match ended, and one expected value is compared many
@@ -44,20 +57,12 @@ function instantMet(actual: unknown, expected: Parameters<typeof instantExpectat
   return instantExpectationMet(expected, actual, scenarioTimeline.reference());
 }
 
-/** The field of an expected value that holds a bound, a rule which a comparison of whole values cannot read. */
-export function fieldHoldingABound(expected: unknown, field = ''): string | undefined {
-  if (expected instanceof InstantBound) return field;
-  if (Array.isArray(expected)) return firstFound(expected.map((element: unknown, index) => fieldHoldingABound(element, `${field}[${index}]`)));
+/** The first field of an expected value that holds what `isRule` tells, a rule which a comparison of whole values cannot read. */
+export function fieldHolding(expected: unknown, isRule: (value: unknown) => boolean, field = ''): string | undefined {
+  if (isRule(expected)) return field;
+  if (Array.isArray(expected)) return firstFound(expected.map((element: unknown, index) => fieldHolding(element, isRule, `${field}[${index}]`)));
   if (!isPartialRecord(expected)) return undefined;
-  return firstFound(Object.entries(expected).map(([key, value]) => fieldHoldingABound(value, field === '' ? key : `${field}.${key}`)));
-}
-
-/** The field of an expected value that holds an expression, which a comparison of whole values cannot read. */
-export function fieldHoldingAnExpression(expected: unknown, field = ''): string | undefined {
-  if (expected instanceof RegExp) return field;
-  if (Array.isArray(expected)) return firstFound(expected.map((element: unknown, index) => fieldHoldingAnExpression(element, `${field}[${index}]`)));
-  if (!isPartialRecord(expected)) return undefined;
-  return firstFound(Object.entries(expected).map(([key, value]) => fieldHoldingAnExpression(value, field === '' ? key : `${field}.${key}`)));
+  return firstFound(Object.entries(expected).map(([key, value]) => fieldHolding(value, isRule, field === '' ? key : `${field}.${key}`)));
 }
 
 function firstFound(fields: readonly (string | undefined)[]): string | undefined {

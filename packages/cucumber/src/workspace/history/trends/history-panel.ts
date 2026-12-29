@@ -99,8 +99,8 @@ export function historyPanelOf(tracks: readonly SnapshotTrack[], current: string
 }
 
 function panelTrackOf(track: SnapshotTrack): PanelTrack {
-  const source = track.snapshots.at(-1)!.source;
-  const sameSource = (snapshot: ProjectSnapshot): boolean => snapshot.source.kind === source.kind && snapshot.source.name === source.name;
+  const source = track.snapshots.at(-1)!.measuredBy;
+  const sameSource = (snapshot: ProjectSnapshot): boolean => snapshot.measuredBy.kind === source.kind && snapshot.measuredBy.id === source.id;
   return {
     name: track.name,
     points: track.snapshots.map((snapshot) => pointOf(snapshot, sameSource(snapshot))),

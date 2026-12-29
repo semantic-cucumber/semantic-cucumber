@@ -2,7 +2,8 @@ import { EventEmitter } from 'node:events';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterEach, describe, expect, it } from 'vitest';
-import { backgroundLaunch, signalProcessTree, somethingAnswers, STOP_MESSAGE, teardownOnInterrupt } from '../../../../src/entry-points/cli/environment/run-environment';
+import { backgroundLaunch, waitUntilHealthy, signalProcessTree, probeHealthAddress, STOP_MESSAGE, teardownOnInterrupt } from '../../../../src/entry-points/cli/environment/run-environment';
+import type { ExitCode } from '../../../../src/entry-points/cli/exit-code';
 
 const recording = (kill: (pid: number, signal: NodeJS.Signals) => void = () => undefined, status: number | null = 0) => {
   const calls: unknown[] = [];
@@ -85,6 +86,16 @@ describe('a run the page stops', () => {
     expect(steps).toEqual(['teardown']);
   });
 
+  it('exits with what the code was when the interruption came, not with what the run makes of its teardown', async () => {
+    const host = runProcess();
+    let code: ExitCode = 130;
+    const exited = new Promise<number>((resolve) => teardownOnInterrupt(async () => void (code = 0), resolve, host, () => code));
+
+    host.emit('message', STOP_MESSAGE);
+
+    expect(await exited).toBe(130);
+  });
+
   it('ignores any other message', () => {
     const host = runProcess();
     const steps: string[] = [];
@@ -131,9 +142,9 @@ describe('an address answered before env.start', () => {
   }
 
   it('is taken when anything answers there, an error status included', async () => {
-    expect(await somethingAnswers(await serving(200))).toBe(true);
+    expect(await probeHealthAddress(await serving(200))).toBe('answering');
     await new Promise<void>((resolve) => server?.close(() => resolve()));
-    expect(await somethingAnswers(await serving(503))).toBe(true);
+    expect(await probeHealthAddress(await serving(503))).toBe('answering');
   });
 
   it('is free when nothing listens there', async () => {
@@ -141,6 +152,28 @@ describe('an address answered before env.start', () => {
     await new Promise<void>((resolve) => server?.close(() => resolve()));
     server = undefined;
 
-    expect(await somethingAnswers(url)).toBe(false);
+    expect(await probeHealthAddress(url)).toBe('free');
   });
+
+  it('is not free when something accepts there and does not answer in time', async () => {
+    const mute = http.createServer(() => undefined);
+    await new Promise<void>((resolve) => mute.listen(0, '127.0.0.1', resolve));
+
+    expect(await probeHealthAddress(`http://127.0.0.1:${(mute.address() as AddressInfo).port}/health`, 100)).toBe('silent');
+
+    mute.closeAllConnections();
+    mute.close();
+  });
+});
+
+describe('the health address awaited', () => {
+  it('is given up on in the time allowed when it accepts and never answers', async () => {
+    const server = http.createServer(() => undefined);
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const { port } = server.address() as AddressInfo;
+
+    await expect(waitUntilHealthy(`http://127.0.0.1:${port}/health`, 1)).rejects.toThrow('still unhealthy after 1s');
+    server.closeAllConnections();
+    server.close();
+  }, 5_000);
 });

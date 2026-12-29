@@ -40,10 +40,11 @@ describe("an application's gauges", () => {
     ]);
   });
 
-  it('count the services, their scenarios, and name those whose last run failed', () => {
-    const glance = applicationGlanceOf([{ name: 'api', glance: big }, { name: 'front', glance: small }, { name: 'new' }]);
+  it('count the services, their scenarios, and name those whose last run failed, by a single scenario too', () => {
+    const glance = applicationGlanceOf([{ name: 'api', glance: big }, { name: 'front', glance: small }, { name: 'worker', glance: { ...small, run: run(1) } }, { name: 'new' }]);
 
-    expect([glance.services, glance.scenarios, glance.failing]).toEqual([3, 213, ['front']]);
+    // 203 + 10 + 10 scenarios, and front fails 2 of its scenarios, worker 1.
+    expect([glance.services, glance.scenarios, glance.failing]).toEqual([4, 223, ['front', 'worker']]);
   });
 
   it('leave out a gauge no service measures', () => {

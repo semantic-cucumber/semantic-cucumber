@@ -1,3 +1,4 @@
+import { unreadRunKey } from '../../shared/glance/unread-run';
 import { failingSaid } from '../../../ui/text/failing-said';
 import { coverageTier } from '../../run-report/back/home/coverage-tier';
 import type { Locale } from '../../../../i18n/locale';
@@ -34,7 +35,7 @@ export interface ApplicationGaugeView {
 /** A service's row: its tone, its three measures, its curve, what its last run says, where it leads. */
 export interface ServiceRowView {
   readonly tone: 'quiet' | 'down' | 'stale' | 'plain';
-  readonly meters: readonly ({ readonly percent: number; readonly tier: 'low' | 'mid' | 'plain' } | null)[];
+  readonly meters: readonly ({ readonly percent: number; readonly tier: Tier } | null)[];
   readonly trend?: readonly number[];
   readonly said: TileSentence;
   /** Which folder is read, when several hold the service. */
@@ -191,7 +192,7 @@ export function serviceRowOf(service: ApplicationService, locale: Locale, moment
   const meters = METERED.map((key) => {
     const gauge = glance?.gauges.find((candidate) => candidate.key === key);
     if (gauge === undefined) return null;
-    return { percent: gauge.percent, tier: gauge.percent < 40 ? ('low' as const) : gauge.percent < 60 ? ('mid' as const) : ('plain' as const) };
+    return { percent: gauge.percent, tier: coverageTier(gauge.percent) };
   });
   return {
     tone,
@@ -221,7 +222,7 @@ const METERED: readonly ProjectGauge['key'][] = ['cases', 'routes', 'quality'];
 function saidOf(service: ApplicationService, locale: Locale, momentOf: (at: Date) => string): TileSentence {
   const { move } = service;
   const run = service.glance?.run;
-  if (run === undefined) return [{ text: catalogText('application.service.noRun') }];
+  if (run === undefined) return [{ text: catalogText(service.unread === undefined ? 'application.service.noRun' : unreadRunKey(service.unread)) }];
   if (move?.kind === 'failing') {
     return [
       { text: failingSaid(move.failingByStatus), bold: true },

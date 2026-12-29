@@ -1,0 +1,4 @@
+{
+  "request": { "method": "POST", "urlPath": "/mail/invoices" },
+  "response": { "status": 201 }
+}

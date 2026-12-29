@@ -76,7 +76,7 @@ describe('the scenarios of a hole', () => {
       'places and fails': { status: 'failed', silentEffects: [{ system: 'db:audit.created' }] },
     };
 
-    expect(holeScenariosOf('Place an order', holes, scenarios, (scenario) => runs[scenario.name]).map((each) => [each.scenario.name, each.produces])).toEqual([
+    expect(holeScenariosOf('Place an order', holes, scenarios, (scenario) => [runs[scenario.name]!]).map((each) => [each.scenario.name, each.produces])).toEqual([
       ['places', true],
       ['places and fails', false],
     ]);
@@ -99,7 +99,7 @@ describe('the scenarios of a hole', () => {
       'places twice': { status: 'passed', observedEffects: [{ system: 'db:audit' }] },
       cancels: { status: 'passed', silentEffects: [{ system: 'db:ledger.updated' }] },
     };
-    const runOf = (scenario: { name: string }) => runs[scenario.name];
+    const runOf = (scenario: { name: string }) => (runs[scenario.name] === undefined ? [] : [runs[scenario.name]!]);
     expect([
       holeScenariosOf('Place an order', holes, scenarios, runOf).map((each) => [each.scenario.name, each.produces]),
       holeScenariosOf('Cancel an order', holes, scenarios, runOf).map((each) => [each.scenario.name, each.produces]),
@@ -341,3 +341,21 @@ describe('the holes of a use case some of whose scenarios could not play their c
     expect(holesWith(cancelling)).toEqual([['Place an order', ['db:orders']]]);
   });
 });
+
+describe('the holes of a use case played in several ways', () => {
+  const FEATURE = 'test/features/ordering/place-order.feature';
+  const placing = { key: 'places', feature: FEATURE, scenario: 'places', actions: ['Place an order'], outcomes: ['201'], gherkin: [] };
+  const auditCreated = (status: string) => effect('db:audit.events / db:audit.events.created', { systemName: 'db:audit.events.created', systemKey: 'db:audit.events', samples: [{ status }] });
+
+  it('keeps the hole a way of doing that passed left, though another way failed before its checks', () => {
+    const checkingTheAudit = { text: 'the audit holds an event', role: 'outcome', semantic: true, systems: [{ key: 'db:audit.events', family: 'db', reading: 'change' }] };
+    const byScenario = {
+      places: { status: 'passed', durationMs: 1, observedEffects: [auditCreated('CONFIRMED')], silentEffects: [auditCreated('PLACED')] },
+      'places · via the legacy route': { status: 'failed', durationMs: 1 },
+    };
+    const execution = { byScenario, variants: { places: [{ way: 'via the legacy route', key: 'places · via the legacy route', status: 'failed' }] } } as unknown as Execution;
+
+    expect(useCaseHolesOf([{ ...placing, gherkin: [checkingTheAudit] }] as never, execution).map((holes) => holes.gaps.map(holeEffectKeyOf))).toEqual([['db:audit.events']]);
+  });
+});
+

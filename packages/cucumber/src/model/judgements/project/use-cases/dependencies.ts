@@ -8,7 +8,7 @@ import { operationFamily, type GherkinStep, type ScenarioModel } from '../../../
 import type { ActionDependency } from '../model';
 import type { RunsOf } from '../run/run-reading';
 
-/** A dependency only ever seen in `succeeds` stays known, its failure a hole. */
+/** A dependency only ever seen in `succeedsWith` stays known, its failure a hole. */
 export function dependenciesByAction(
   models: readonly ScenarioModel[],
   families: readonly SystemFamily[],

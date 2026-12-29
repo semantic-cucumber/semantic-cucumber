@@ -213,7 +213,7 @@ describe('what the last run found, as diagnostics', () => {
     const diagnostics = fromLastRun(await session.diagnostics(uriOf(prepareShipment), (all) => fromLastRun(all).length > 0));
 
     expect(diagnostics).toContainEqual(
-      expect.objectContaining({ severity: 3, message: 'The last run saw bus:shipping change, and no effect phrase checks it (for example .createdIn or .updatedIn).', range: expect.objectContaining({ start: expect.objectContaining({ line: 14 }) }) }),
+      expect.objectContaining({ severity: 3, message: 'The last run saw bus:shipping change, and the effect phrases (for example .createdIn or .updatedIn) do not check all of that change.', range: expect.objectContaining({ start: expect.objectContaining({ line: 14 }) }) }),
     );
   });
 
@@ -283,8 +283,8 @@ describe('searching the scenarios after a run', () => {
 
     expect(effects).toMatchObject({ label: 'Effect of the When', enabled: true });
     expect(effects?.values).toEqual([
-      { value: 'ExternalAPI', label: 'Calls an external API', count: 1, picked: false },
-      { value: 'MessageBus', label: 'Publishes an event', count: 1, picked: false },
+      { value: 'ExternalApi', label: 'Calls an external API', count: 1, picked: false },
+      { value: 'MessageBus', label: 'Publishes a message', count: 1, picked: false },
       { value: 'SqlDatabase', label: 'Writes in a database', count: 1, picked: false },
     ]);
   });

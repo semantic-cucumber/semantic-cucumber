@@ -222,7 +222,7 @@ describe('an action triggered over HTTP', () => {
   // Refused when it loads, for a suite whose loader does not type-check (tsx, ts-node transpile-only).
   it('is refused when nothing triggers it', () => {
     expect(() => UseCases.create({ description: 'Read an order' } as never)).toThrow(
-      'The use case "Read an order" says no way to trigger it: give it an http section (route, access, exec), a ui section (access, exec) or a message (an event declared with Events.message).',
+      'The use case "Read an order" says no way to trigger it: give it an http section (route, access, exec), a ui section (access, exec) or a message (declared with Messages.create).',
     );
   });
 

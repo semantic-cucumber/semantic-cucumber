@@ -37,6 +37,10 @@ describe('the label of a nature', () => {
 });
 
 describe('the label of an effect', () => {
+  it('says the default label of a message bus from the catalog, as an older model wrote it too', () => {
+    expect(['Message bus', 'Event'].map(effectLabelSaidOf)).toEqual([{ key: 'family.event' }, { key: 'family.event' }]);
+  });
+
   it('says a default label the analysis writes from the catalog, another as written', () => {
     expect(['Mail', 'Event', 'Real-time push', 'Interface', 'Database', 'Cache', 'Browser storage', 'Order confirmation'].map(effectLabelSaidOf)).toEqual([
       { key: 'family.mail' },

@@ -1,5 +1,8 @@
+import { withoutCredentials } from '../../support/text/without-credentials';
 import fs from 'node:fs';
 import path from 'node:path';
+import { writingInStore } from '../history/store-format';
+import { replaceFile } from '../../support/files/replaced-file';
 
 /** What this machine knows of a repository from its own exchanges with it. */
 export interface Remembered {
@@ -7,6 +10,8 @@ export interface Remembered {
   readonly head?: string;
   /** The build of the library that rendered the pages this machine last published: another one renders them anew. */
   readonly build?: string;
+  /** Whether it publishes the report's pages. */
+  readonly pages?: boolean;
 }
 
 /** What this machine remembers of each repository, kept beside its store. */
@@ -18,19 +23,20 @@ export class HubMemory {
   }
 
   of(url: string): Remembered {
-    const kept = this.read()[url];
+    const kept = this.read()[withoutCredentials(url)];
     // Written by the version before the build was kept: a commit alone.
     return typeof kept === 'string' ? { head: kept } : (kept ?? {});
   }
 
   remember(url: string, learnt: Remembered): void {
-    fs.mkdirSync(path.dirname(this.file), { recursive: true });
-    fs.writeFileSync(this.file, `${JSON.stringify({ ...this.read(), [url]: { ...this.of(url), ...learnt } }, null, 2)}\n`);
+    writingInStore(path.dirname(this.file), path.dirname(this.file), () => replaceFile(this.file, `${JSON.stringify({ ...this.read(), [withoutCredentials(url)]: { ...this.of(url), ...learnt } }, null, 2)}\n`));
   }
 
   private read(): Record<string, Remembered | string> {
     try {
-      return JSON.parse(fs.readFileSync(this.file, 'utf8')) as Record<string, Remembered | string>;
+      const kept = JSON.parse(fs.readFileSync(this.file, 'utf8')) as Record<string, Remembered | string>;
+      // An earlier version kept them under the address as it was reached, credentials included.
+      return Object.fromEntries(Object.entries(kept).map(([url, learnt]) => [withoutCredentials(url), learnt]));
     } catch {
       return {};
     }

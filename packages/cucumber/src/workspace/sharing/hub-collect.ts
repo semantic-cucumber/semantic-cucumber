@@ -3,6 +3,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { ProjectStore } from '../history/project-store';
 import { gatherStores, storesUnder } from './collected-stores';
+import { storeIsNewer } from '../history/store-format';
+import { HubRefused } from './hub-refused';
 import type { Git } from './git-runner';
 import { readHubDescriptor, type HubDescriptor } from './hub-descriptor';
 import { publishToHub, type Published } from './publication/hub-publication';
@@ -31,6 +33,12 @@ export function missingPushing(env: NodeJS.ProcessEnv): 'token' | 'ci' {
   return env.GITHUB_ACTIONS === 'true' ? 'token' : 'ci';
 }
 
+/** A repository of one project bears the name the project has now. */
+function namedAsNow(descriptor: HubDescriptor, store: ProjectStore): HubDescriptor {
+  if (descriptor.kind === 'application') return descriptor;
+  return { ...descriptor, name: store.projects().find((project) => project.id === descriptor.id)?.name ?? descriptor.name };
+}
+
 function hostedUrl(serverUrl: string, credentials: string, repository: string): string {
   const server = new URL(serverUrl);
   return `${server.protocol}//${credentials}@${server.host}/${repository.replace(/^\/+|\.git$/g, '')}.git`;
@@ -47,8 +55,8 @@ export interface Collection {
 
 export type Collected =
   | { readonly outcome: 'not-a-hub' }
-  | { readonly outcome: 'nothing'; readonly name: string; readonly foreign: readonly string[] }
-  | ({ readonly outcome: 'published'; readonly name: string; readonly stores: number; readonly foreign: readonly string[] } & Published);
+  | { readonly outcome: 'nothing'; readonly name: string; readonly foreign: readonly string[]; readonly leftOut: readonly string[] }
+  | ({ readonly outcome: 'published'; readonly name: string; readonly stores: number; readonly foreign: readonly string[]; readonly leftOut: readonly string[] } & Published);
 
 /**
  * Publishes what CI jobs left: their stores merged, the projects the repository is not for turned away,
@@ -56,14 +64,16 @@ export type Collected =
  * pushed meanwhile.
  */
 export function collectIntoHub(collection: Collection, git: Git, now: Date = new Date()): Collected {
-  const descriptor = readHubDescriptor(collection.repository);
-  if (descriptor === undefined || descriptor === 'unreadable') return { outcome: 'not-a-hub' };
+  if (storeIsNewer(collection.repository)) throw new HubRefused('newer-format', '');
+  const held = readHubDescriptor(collection.repository);
+  if (held === undefined || held === 'unreadable') return { outcome: 'not-a-hub' };
   const roots = collection.folders.flatMap(storesUnder);
   const gathered = fs.mkdtempSync(path.join(os.tmpdir(), 'semantic-collect-'));
   try {
     const store = new ProjectStore(gathered);
-    const { projects, foreign } = gatherStores(roots, descriptor, store);
-    if (projects.length === 0) return { outcome: 'nothing', name: descriptor.name, foreign };
+    const { projects, foreign, leftOut } = gatherStores(roots, held, store, new ProjectStore(collection.repository));
+    if (projects.length === 0) return { outcome: 'nothing', name: held.name, foreign, leftOut };
+    const descriptor = namedAsNow(held, store);
     const { site } = collection;
     const published = publishToHub(
       {
@@ -71,12 +81,13 @@ export function collectIntoHub(collection: Collection, git: Git, now: Date = new
         descriptor,
         projects,
         store,
+        unattended: true,
         ...(site !== undefined ? { site: (clone: string) => site(clone, descriptor) } : {}),
       },
       git,
       now,
     );
-    return { outcome: 'published', name: descriptor.name, stores: roots.length, foreign, ...published };
+    return { outcome: 'published', name: descriptor.name, stores: roots.length, foreign, ...published, leftOut: [...new Set([...leftOut, ...(published.leftOut ?? [])])] };
   } finally {
     fs.rmSync(gathered, { recursive: true, force: true });
   }

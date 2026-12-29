@@ -34,6 +34,16 @@
         "feature": "late-page.feature",
         "label": "The note of a page still loading is told apart from what the gesture left unver…",
         "scenario": "The note of a page still loading is told apart from what the gesture left unverified"
+       },
+       {
+        "feature": "late-page.feature",
+        "label": "What a gesture must not show is read once the page drew its answer",
+        "scenario": "What a gesture must not show is read once the page drew its answer"
+       },
+       {
+        "feature": "late-page.feature",
+        "label": "A warning the gesture must not raise is read once the page drew its answer",
+        "scenario": "A warning the gesture must not raise is read once the page drew its answer"
        }
       ],
       "samples": [

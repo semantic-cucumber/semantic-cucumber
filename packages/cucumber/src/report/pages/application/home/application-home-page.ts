@@ -19,7 +19,7 @@ import { HUB_STYLE, type HubPanel } from '../../shared/hub/hub-offer';
 import { hubPanelViewOf } from '../../shared/hub/hub-view';
 import { FRAME_STYLE, frameBar } from '../../shared/frame/frame-bar';
 import { mapSectionInPage, mapSectionViewOf } from '../map/map-section-view';
-import type { ProjectGlance } from '../../../../model/judgements/project/project-glance';
+import type { ProjectGlance, UnreadModel } from '../../../../model/judgements/project/project-glance';
 import { spokenDay, spokenRunMoment } from '../../../ui/text/run-moment';
 import { applicationHref } from '../../shared/page-addresses';
 import { HOME_PAGE_STYLE } from '../../shared/frame/home-page-style';
@@ -31,6 +31,8 @@ import applicationHomeStyle from './application-home.css';
 export interface ApplicationService {
   readonly project: ProjectChoice;
   readonly glance?: ProjectGlance;
+  /** Set when its last run is kept and cannot be read. */
+  readonly unread?: UnreadModel;
   /** What moved, as the server's home says it; none before a first run. */
   readonly move?: ProjectMove;
   /** Its migration over the last two weeks, from its history. */

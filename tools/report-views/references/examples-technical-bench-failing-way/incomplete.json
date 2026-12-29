@@ -283,6 +283,50 @@
    }
   }
  },
+ "earlyEmptiness": {
+  "all": 3,
+  "exampleKind": "earlyEmptiness",
+  "explanation": {
+   "key": "incomplete.explain.earlyEmptiness"
+  },
+  "families": [
+   {
+    "count": 3,
+    "family": "outOfCoverage",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "classicThen",
+      "needsRun": false
+     },
+     {
+      "count": 1,
+      "kind": "severalActs",
+      "needsRun": false
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.outOfCoverage"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "earlyEmptiness"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 3,
+    "total": 22
+   }
+  }
+ },
  "missedOutage": {
   "all": 3,
   "exampleKind": "missedOutage",

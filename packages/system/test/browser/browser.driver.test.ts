@@ -1,9 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { BrowserDriver, isPageJournal } from '../../src/browser/browser.driver';
-import { BrowserSystem } from '../../src/browser/browser';
-import { Drivers } from '../../src/drivers/drivers';
 import { useDrivers, forgetDrivers, browserDriver } from '../../src/drivers/driver-registry';
-import { Systems } from '../../src/index';
 import type { BrowserClient, DomProjection, DomApparition, SerializedLocator } from '../../src/browser/browser-client';
 
 function fakeClient(
@@ -19,7 +16,7 @@ function fakeClient(
   let url = '/';
   const clicks: SerializedLocator[] = [];
   const fills: { locator: SerializedLocator; value: string }[] = [];
-  const selects: { locator: SerializedLocator; option: string }[] = [];
+  const selects: { locator: SerializedLocator; option: string | readonly string[] }[] = [];
 
   const client: BrowserClient = {
     async open(journals, onApparition) {
@@ -33,7 +30,7 @@ function fakeClient(
     async currentUrl() {
       return url;
     },
-    async readStorage() {
+    async readLocalStorage() {
       return storage;
     },
     async readCookies() {
@@ -87,7 +84,7 @@ describe('BrowserDriver', () => {
   // An observer set after the act would miss the toast it showed, and two openings would double every apparition.
   it('opens the browser only once, even when called several times', async () => {
     const { client, opens } = fakeClient();
-    const driver = new BrowserDriver(client);
+    const driver = BrowserDriver.of(client);
 
     await driver.watch();
     await driver.watch();
@@ -99,7 +96,7 @@ describe('BrowserDriver', () => {
     const { client, opens } = fakeClient();
     const open = client.open.bind(client);
     let refusals = 1;
-    const driver = new BrowserDriver({
+    const driver = BrowserDriver.of({
       ...client,
       async open(journals, onApparition) {
         if (refusals-- > 0) throw new Error('no browser installed');
@@ -117,7 +114,7 @@ describe('BrowserDriver', () => {
   // read again on demand, nothing to install beforehand.
   it('installs the registered journal projections, and only those', async () => {
     const { client, installed } = fakeClient();
-    const driver = new BrowserDriver(client);
+    const driver = BrowserDriver.of(client);
     driver.register(journal('layout::toasts'));
     driver.register({ subject: 'order::products', select: '[data-sku]', selectKind: 'css', data: '(el) => el', mode: 'state', capture: false });
 
@@ -129,7 +126,7 @@ describe('BrowserDriver', () => {
   describe('a subject as a journal slice', () => {
     it('returns only the objects that appeared since the mark', async () => {
       const { client, appear } = fakeClient();
-      const driver = new BrowserDriver(client);
+      const driver = BrowserDriver.of(client);
       await driver.watch();
       appear('layout::toasts', [{ product: 'prod-1' }]);
 
@@ -142,7 +139,7 @@ describe('BrowserDriver', () => {
 
     it('flattens the objects of one apparition', async () => {
       const { client, appear } = fakeClient();
-      const driver = new BrowserDriver(client);
+      const driver = BrowserDriver.of(client);
       await driver.watch();
 
       const toasts = driver.journal('layout::toasts');
@@ -154,7 +151,7 @@ describe('BrowserDriver', () => {
 
     it('ignores what appears under another subject', async () => {
       const { client, appear } = fakeClient();
-      const driver = new BrowserDriver(client);
+      const driver = BrowserDriver.of(client);
       await driver.watch();
 
       const toasts = driver.journal('layout::toasts');
@@ -167,13 +164,13 @@ describe('BrowserDriver', () => {
     it('is named after the subject, prefixed by the surface', () => {
       const { client } = fakeClient();
 
-      expect(new BrowserDriver(client).journal('layout::toasts').name).toBe('dom:layout::toasts');
+      expect(BrowserDriver.of(client).journal('layout::toasts').name).toBe('dom:layout::toasts');
     });
 
     // The proof shown next to the projected object, never the assertion itself.
     it('exposes the capture of the last apparition of the subject', async () => {
       const { client, appear } = fakeClient();
-      const driver = new BrowserDriver(client);
+      const driver = BrowserDriver.of(client);
       await driver.watch();
 
       const toasts = driver.journal('layout::toasts') as unknown as { capture(): string | undefined };
@@ -185,7 +182,7 @@ describe('BrowserDriver', () => {
 
     it('returns an undefined capture when no apparition carries one', async () => {
       const { client, appear } = fakeClient();
-      const driver = new BrowserDriver(client);
+      const driver = BrowserDriver.of(client);
       await driver.watch();
 
       const toasts = driver.journal('layout::toasts') as unknown as { capture(): string | undefined };
@@ -197,7 +194,7 @@ describe('BrowserDriver', () => {
     // Emptying during an observation fails the delta rather than falsifying it.
     it('refuses to measure when the collector was emptied in between', async () => {
       const { client, appear } = fakeClient();
-      const driver = new BrowserDriver(client);
+      const driver = BrowserDriver.of(client);
       await driver.watch();
       appear('layout::toasts', [{}]);
 
@@ -211,7 +208,7 @@ describe('BrowserDriver', () => {
 
   it('collects every apparition, all subjects together', async () => {
     const { client, appear } = fakeClient();
-    const driver = new BrowserDriver(client);
+    const driver = BrowserDriver.of(client);
     await driver.watch();
 
     appear('layout::toasts', [{ a: 1 }]);
@@ -222,7 +219,7 @@ describe('BrowserDriver', () => {
 
   it('navigates and returns the current url through the client', async () => {
     const { client } = fakeClient();
-    const driver = new BrowserDriver(client);
+    const driver = BrowserDriver.of(client);
 
     await driver.navigate('/warehouse/w-1');
 
@@ -231,7 +228,7 @@ describe('BrowserDriver', () => {
 
   it('delegates the click to the client, with the semantic locator', async () => {
     const { client, clicks } = fakeClient();
-    const driver = new BrowserDriver(client);
+    const driver = BrowserDriver.of(client);
     const locator: SerializedLocator = { kind: 'role', role: 'button', name: 'Configure' };
 
     await driver.click(locator);
@@ -241,7 +238,7 @@ describe('BrowserDriver', () => {
 
   it('delegates the input to the client, with the locator and the value', async () => {
     const { client, fills } = fakeClient();
-    const driver = new BrowserDriver(client);
+    const driver = BrowserDriver.of(client);
     const locator: SerializedLocator = { kind: 'label', value: 'Nom' };
 
     await driver.fill(locator, 'Alice');
@@ -251,7 +248,7 @@ describe('BrowserDriver', () => {
 
   it('delegates the option choice to the client, the select verb', async () => {
     const { client, selects } = fakeClient();
-    const driver = new BrowserDriver(client);
+    const driver = BrowserDriver.of(client);
     const locator: SerializedLocator = { kind: 'testId', value: 'delivery-option' };
 
     await driver.select(locator, 'EXPRESS');
@@ -274,14 +271,14 @@ describe('BrowserDriver', () => {
       const { client } = fakeClient({
         'warehouse::products': { subject: 'warehouse::products', items: [{ id: 'prod-1' }, { id: 'prod-2' }] },
       });
-      const state = new BrowserDriver(client).state(projection);
+      const state = BrowserDriver.of(client).state(projection);
 
       expect(await state.since(await state.mark())).toEqual([{ id: 'prod-1' }, { id: 'prod-2' }]);
     });
 
     it('carries the "state" shape and is named after the prefixed subject', () => {
       const { client } = fakeClient();
-      const state = new BrowserDriver(client).state(projection);
+      const state = BrowserDriver.of(client).state(projection);
 
       expect(state.form).toBe('state');
       expect(state.name).toBe('dom:warehouse::products');
@@ -290,14 +287,14 @@ describe('BrowserDriver', () => {
     // An absent section gives an empty slice, which is what `none()` confirms.
     it('returns an empty slice when the projection finds nothing', async () => {
       const { client } = fakeClient();
-      const state = new BrowserDriver(client).state(projection);
+      const state = BrowserDriver.of(client).state(projection);
 
       expect(await state.since(await state.mark())).toEqual([]);
     });
 
     it('tells an element shown from what it just read of it, which holds only what is on screen', async () => {
       const { client } = fakeClient({ 'warehouse::products': { subject: 'warehouse::products', items: [{ id: 'prod-1' }] } }, { 'warehouse::products': false });
-      const state = new BrowserDriver(client).state(projection);
+      const state = BrowserDriver.of(client).state(projection);
 
       await state.since(await state.mark());
 
@@ -306,7 +303,7 @@ describe('BrowserDriver', () => {
 
     it('tells an element hidden when it reads nothing of it', async () => {
       const { client } = fakeClient({}, { 'warehouse::products': true });
-      const state = new BrowserDriver(client).state(projection);
+      const state = BrowserDriver.of(client).state(projection);
 
       await state.since(await state.mark());
 
@@ -315,7 +312,7 @@ describe('BrowserDriver', () => {
 
     it('reads the element to tell whether it is shown, when nothing was read of it yet', async () => {
       const { client } = fakeClient({ 'warehouse::products': { subject: 'warehouse::products', items: [{ id: 'prod-1' }] } });
-      const state = new BrowserDriver(client).state(projection);
+      const state = BrowserDriver.of(client).state(projection);
 
       expect(await state.visible!()).toBe(true);
     });
@@ -323,7 +320,7 @@ describe('BrowserDriver', () => {
     // Rows are read inside a scope, which is on screen before it has any: the client tells whether the scope is.
     it('asks the client whether the scope of a list of items is shown', async () => {
       const { client } = fakeClient({ 'warehouse::products': { subject: 'warehouse::products', items: [{ id: 'prod-1' }] } }, { 'warehouse::products': false });
-      const state = new BrowserDriver(client).state({ ...projection, items: 'tr' });
+      const state = BrowserDriver.of(client).state({ ...projection, items: 'tr' });
 
       await state.since(await state.mark());
 
@@ -332,7 +329,7 @@ describe('BrowserDriver', () => {
 
     it('keeps visible a list shown without rows: an empty table is still on screen', async () => {
       const { client } = fakeClient({}, { 'warehouse::products': true });
-      const state = new BrowserDriver(client).state({ ...projection, items: 'tr' });
+      const state = BrowserDriver.of(client).state({ ...projection, items: 'tr' });
 
       const items = await state.since(await state.mark());
 
@@ -343,7 +340,7 @@ describe('BrowserDriver', () => {
       const { client } = fakeClient({
         'warehouse::products': { subject: 'warehouse::products', items: [{}], capture: 'data:image/png;base64,ZZZ' },
       });
-      const state = new BrowserDriver(client).state(projection);
+      const state = BrowserDriver.of(client).state(projection);
 
       await state.since(await state.mark());
 
@@ -354,7 +351,7 @@ describe('BrowserDriver', () => {
   it('closes the client it was given', async () => {
     const { client, wasClosed } = fakeClient();
 
-    await new BrowserDriver(client).close();
+    await BrowserDriver.of(client).close();
 
     expect(wasClosed()).toBe(true);
   });
@@ -362,7 +359,7 @@ describe('BrowserDriver', () => {
   describe('the persisted state (storage)', () => {
     it('projects localStorage into one { key, value } row per entry', async () => {
       const { client } = fakeClient({}, {}, { 'pref.theme': 'dark', 'pref.density': 'compact' });
-      const observable = new BrowserDriver(client).storage();
+      const observable = BrowserDriver.of(client).localStorage();
 
       const rows = await observable.since(await observable.mark());
 
@@ -374,22 +371,47 @@ describe('BrowserDriver', () => {
 
     it('names its observable dom:storage', () => {
       const { client } = fakeClient();
-      expect(new BrowserDriver(client).storage().name).toBe('dom:storage');
+      expect(BrowserDriver.of(client).localStorage().name).toBe('dom:storage');
     });
 
     it('throws a clear sentence when the client does not read the storage', async () => {
       const { client } = fakeClient();
-      const withoutStorage: BrowserClient = { ...client, readStorage: undefined };
-      const observable = new BrowserDriver(withoutStorage).storage();
+      const withoutStorage: BrowserClient = { ...client, readLocalStorage: undefined };
+      const observable = BrowserDriver.of(withoutStorage).localStorage();
 
-      await expect(observable.since(await observable.mark())).rejects.toThrow(/readStorage/);
+      await expect(observable.since(await observable.mark())).rejects.toThrow(/readLocalStorage/);
+    });
+  });
+
+  describe('the state of the tab (session storage)', () => {
+    const tabClient = (entries: Record<string, string>): BrowserClient => ({
+      ...fakeClient({}, {}, { kept: 'across tabs' }).client,
+      readSessionStorage: async () => entries,
+    });
+
+    it('projects sessionStorage into one { key, value } row per entry', async () => {
+      const observable = BrowserDriver.of(tabClient({ 'checkout.step': 'address' })).sessionStorage();
+
+      const rows = await observable.since(await observable.mark());
+
+      expect(rows).toEqual([{ key: 'checkout.step', value: 'address' }]);
+    });
+
+    it('names its observable apart from localStorage', () => {
+      expect(BrowserDriver.of(tabClient({})).sessionStorage().name).toBe('dom:sessionStorage');
+    });
+
+    it('throws a clear sentence when the client does not read it', async () => {
+      const observable = BrowserDriver.of(fakeClient().client).sessionStorage();
+
+      await expect(observable.since(await observable.mark())).rejects.toThrow(/readSessionStorage\(\).*Browser\.sessionStorage/);
     });
   });
 
   describe('the cookies (session)', () => {
     it('projects the cookies into one { name, value } row per cookie', async () => {
       const { client } = fakeClient({}, {}, {}, { auth: 'alice' });
-      const observable = new BrowserDriver(client).cookies();
+      const observable = BrowserDriver.of(client).cookies();
 
       const rows = await observable.since(await observable.mark());
 
@@ -398,13 +420,13 @@ describe('BrowserDriver', () => {
 
     it('names its observable dom:cookies', () => {
       const { client } = fakeClient();
-      expect(new BrowserDriver(client).cookies().name).toBe('dom:cookies');
+      expect(BrowserDriver.of(client).cookies().name).toBe('dom:cookies');
     });
 
     it('throws a clear sentence when the client does not read the cookies', async () => {
       const { client } = fakeClient();
       const withoutCookies: BrowserClient = { ...client, readCookies: undefined };
-      const observable = new BrowserDriver(withoutCookies).cookies();
+      const observable = BrowserDriver.of(withoutCookies).cookies();
 
       await expect(observable.since(await observable.mark())).rejects.toThrow(/readCookies/);
     });
@@ -416,14 +438,14 @@ describe('BrowserDriver', () => {
       const { client } = fakeClient();
       const withReset: BrowserClient = { ...client, reset: async () => void (resets += 1) };
 
-      await new BrowserDriver(withReset).resetState();
+      await BrowserDriver.of(withReset).resetState();
 
       expect(resets).toBe(1);
     });
 
     it('resetState does nothing when the client does not implement reset', async () => {
       const { client } = fakeClient();
-      await expect(new BrowserDriver(client).resetState()).resolves.toBeUndefined();
+      await expect(BrowserDriver.of(client).resetState()).resolves.toBeUndefined();
     });
   });
 
@@ -431,12 +453,12 @@ describe('BrowserDriver', () => {
     // The observation tracks reads by instance identity: the watched instance (declared journal) and the asserted one
     // (Layout.toasts in a Then) must be the SAME, or an asserted toast counts as an effect never read.
     it('returns the same observable for a given subject', () => {
-      const driver = new BrowserDriver(fakeClient().client);
+      const driver = BrowserDriver.of(fakeClient().client);
       expect(driver.journal('layout::toasts')).toBe(driver.journal('layout::toasts'));
     });
 
     it('returns distinct observables for distinct subjects', () => {
-      const driver = new BrowserDriver(fakeClient().client);
+      const driver = BrowserDriver.of(fakeClient().client);
       expect(driver.journal('layout::toasts')).not.toBe(driver.journal('warehouse::section'));
     });
   });
@@ -446,44 +468,20 @@ describe('browserDriver (registry)', () => {
   afterEach(() => forgetDrivers());
 
   it('throws, naming the system, when no driver is plugged in', () => {
-    expect(() => browserDriver()).toThrowError(/a Browser system/);
+    expect(() => browserDriver()).toThrowError(/a browser \(the pages observe the DOM\)/);
   });
 
   it('returns the injected driver', () => {
     const { client } = fakeClient();
-    const driver = new BrowserDriver(client);
+    const driver = BrowserDriver.of(client);
     useDrivers({ browser: driver });
 
     expect(browserDriver()).toBe(driver);
   });
 });
 
-describe('Systems.Browser', () => {
+describe('the gestures of the browser driver', () => {
   afterEach(() => forgetDrivers());
-
-  it('is the BrowserSystem family class', () => {
-    expect(Systems.Browser).toBe(BrowserSystem);
-  });
-
-  it('carries the ui family', () => {
-    expect(Systems.Browser.create({ name: 'ui' }).family).toBe('ui');
-  });
-
-  it('is named by its declaration', () => {
-    class AppUi extends Systems.Browser.with({ name: 'ui:shop' }) {}
-
-    expect(new AppUi().name).toBe('ui:shop');
-  });
-
-  // The library calls `watch` before the first scenario; the system delegates to the injected driver.
-  it('opens the browser of the injected driver', async () => {
-    const { client, opens } = fakeClient();
-    useDrivers({ browser: Drivers.browser(client) });
-
-    await Systems.Browser.create({ name: 'ui' }).watch();
-
-    expect(opens()).toBe(1);
-  });
 
   // `press` goes to the client keyboard, on the focused element.
   it('delegates press() to the client', async () => {
@@ -491,7 +489,7 @@ describe('Systems.Browser', () => {
     const pressed: string[] = [];
     const withPress: BrowserClient = { ...client, press: async (key) => void pressed.push(key) };
 
-    await new BrowserDriver(withPress).press('Escape');
+    await BrowserDriver.of(withPress).press('Escape');
 
     expect(pressed).toEqual(['Escape']);
   });
@@ -500,7 +498,7 @@ describe('Systems.Browser', () => {
   it('throws a clear sentence when the client does not implement press()', async () => {
     const { client } = fakeClient();
 
-    await expect(new BrowserDriver(client).press('Enter')).rejects.toThrow(/press/);
+    await expect(BrowserDriver.of(client).press('Enter')).rejects.toThrow(/press/);
   });
 
   it('delegates check/uncheck/hover/focus to the client', async () => {
@@ -514,7 +512,7 @@ describe('Systems.Browser', () => {
       hover: async () => void calls.push('hover'),
       focus: async () => void calls.push('focus'),
     };
-    const driver = new BrowserDriver(rich);
+    const driver = BrowserDriver.of(rich);
 
     await driver.check(target);
     await driver.uncheck(target);
@@ -528,9 +526,9 @@ describe('Systems.Browser', () => {
     const { client } = fakeClient();
     const target: SerializedLocator = { kind: 'role', role: 'checkbox', name: 'Done x' };
 
-    await expect(new BrowserDriver(client).check(target)).rejects.toThrow(/check/);
-    await expect(new BrowserDriver(client).hover(target)).rejects.toThrow(/hover/);
-    await expect(new BrowserDriver(client).focus(target)).rejects.toThrow(/focus/);
+    await expect(BrowserDriver.of(client).check(target)).rejects.toThrow(/check/);
+    await expect(BrowserDriver.of(client).hover(target)).rejects.toThrow(/hover/);
+    await expect(BrowserDriver.of(client).focus(target)).rejects.toThrow(/focus/);
   });
 
   it('delegates waitFor() to the client, with the locator', async () => {
@@ -538,7 +536,7 @@ describe('Systems.Browser', () => {
     const awaited: SerializedLocator[] = [];
     const target: SerializedLocator = { kind: 'role', role: 'button', name: 'Run' };
 
-    await new BrowserDriver({ ...client, waitFor: async (locator) => void awaited.push(locator) }).waitFor(target);
+    await BrowserDriver.of({ ...client, waitFor: async (locator) => void awaited.push(locator) }).waitFor(target);
 
     expect(awaited).toEqual([target]);
   });
@@ -546,7 +544,7 @@ describe('Systems.Browser', () => {
   it('throws a clear sentence when the client does not implement waitFor()', async () => {
     const { client } = fakeClient();
 
-    await expect(new BrowserDriver(client).waitFor({ kind: 'role', role: 'button', name: 'Run' })).rejects.toThrow('The browser client does not implement waitFor(): the `actor.waitFor` gesture requires it.');
+    await expect(BrowserDriver.of(client).waitFor({ kind: 'role', role: 'button', name: 'Run' })).rejects.toThrow('The browser client does not implement waitFor(): the `actor.waitFor` gesture requires it.');
   });
 
   it('delegates clear() to the client, with the locator', async () => {
@@ -555,7 +553,7 @@ describe('Systems.Browser', () => {
     const target: SerializedLocator = { kind: 'label', value: 'Assignee' };
     const withClear: BrowserClient = { ...client, clear: async (locator) => void cleared.push(locator) };
 
-    await new BrowserDriver(withClear).clear(target);
+    await BrowserDriver.of(withClear).clear(target);
 
     expect(cleared).toEqual([target]);
   });
@@ -564,7 +562,7 @@ describe('Systems.Browser', () => {
     const { client } = fakeClient();
     const target: SerializedLocator = { kind: 'label', value: 'Assignee' };
 
-    await expect(new BrowserDriver(client).clear(target)).rejects.toThrow(/clear/);
+    await expect(BrowserDriver.of(client).clear(target)).rejects.toThrow(/clear/);
   });
 
   // dragTo is the first BINARY verb: two locators, source then destination, in that order.
@@ -578,7 +576,7 @@ describe('Systems.Browser', () => {
       dragTo: async (from, to) => void dragged.push({ source: from, destination: to }),
     };
 
-    await new BrowserDriver(withDrag).dragTo(source, destination);
+    await BrowserDriver.of(withDrag).dragTo(source, destination);
 
     expect(dragged).toEqual([{ source, destination }]);
   });
@@ -587,7 +585,7 @@ describe('Systems.Browser', () => {
     const { client } = fakeClient();
     const target: SerializedLocator = { kind: 'testId', value: 'group-Done' };
 
-    await expect(new BrowserDriver(client).dragTo(target, target)).rejects.toThrow(/dragTo/);
+    await expect(BrowserDriver.of(client).dragTo(target, target)).rejects.toThrow(/dragTo/);
   });
 });
 
@@ -595,25 +593,25 @@ describe('BrowserDriver — presence on screen', () => {
   const screenOf = (observable: unknown) => (observable as { screen?: { projection?: DomProjection } }).screen;
 
   it('gives its projection to a journal obtained before its page registers it', () => {
-    const driver = new BrowserDriver(fakeClient().client);
+    const driver = BrowserDriver.of(fakeClient().client);
     const toasts = driver.journal('layout::toasts');
     driver.register(journal('layout::toasts'));
     expect(screenOf(toasts)?.projection?.select).toBe('.toast');
   });
 
   it('carries its projection on a DOM state', () => {
-    const driver = new BrowserDriver(fakeClient().client);
+    const driver = BrowserDriver.of(fakeClient().client);
     const state = { ...journal('/tasks::taskList'), mode: 'state' as const };
     expect(screenOf(driver.state(state))?.projection).toBe(state);
   });
 
   it('counts the route as displayed, with no element to point at', () => {
-    expect(screenOf(new BrowserDriver(fakeClient().client).route())).toEqual({});
+    expect(screenOf(BrowserDriver.of(fakeClient().client).route())).toEqual({});
   });
 
   it('leaves storage and cookies off screen', () => {
-    const driver = new BrowserDriver(fakeClient().client);
-    expect(screenOf(driver.storage())).toBeUndefined();
+    const driver = BrowserDriver.of(fakeClient().client);
+    expect(screenOf(driver.localStorage())).toBeUndefined();
     expect(screenOf(driver.cookies())).toBeUndefined();
   });
 });
@@ -622,7 +620,7 @@ describe('a page journal, declared by the pages outside systems', () => {
   it('is recognised, and a plain journal is not', () => {
     const { client } = fakeClient();
 
-    expect(isPageJournal(new BrowserDriver(client).journal('layout::toasts'))).toBe(true);
+    expect(isPageJournal(BrowserDriver.of(client).journal('layout::toasts'))).toBe(true);
     expect(isPageJournal({ name: 'dom:layout::toasts', form: 'journal' })).toBe(false);
   });
 });
@@ -630,7 +628,7 @@ describe('a page journal, declared by the pages outside systems', () => {
 describe('BrowserDriver — the elements a gesture would act on', () => {
   it('counts what the client finds on screen', async () => {
     const { client } = fakeClient();
-    const driver = new BrowserDriver({ ...client, countVisible: async () => 3 });
+    const driver = BrowserDriver.of({ ...client, countVisible: async () => 3 });
 
     expect(await driver.visibleMatches({ kind: 'role', role: 'button', name: 'Remove' })).toBe(3);
   });
@@ -639,6 +637,6 @@ describe('BrowserDriver — the elements a gesture would act on', () => {
   it('counts nothing when the client does not', async () => {
     const { client } = fakeClient();
 
-    expect(await new BrowserDriver(client).visibleMatches({ kind: 'role', role: 'button', name: 'Remove' })).toBeUndefined();
+    expect(await BrowserDriver.of(client).visibleMatches({ kind: 'role', role: 'button', name: 'Remove' })).toBeUndefined();
   });
 });

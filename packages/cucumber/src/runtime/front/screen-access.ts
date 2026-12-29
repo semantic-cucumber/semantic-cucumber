@@ -1,9 +1,10 @@
 import { optionalBrowserDriver } from '@semantic-cucumber/system/internal';
-import type { SessionState } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import type { ActRecord } from '../../model/facts/run/observed-run';
 import type { Actor } from '../actors/actor';
 import type { Presented } from '../actors/authentication';
 import { browserSessions, difference, isEmptySession, type SessionPort } from './browser-session';
+import { browserLocales } from './browser-locale';
 
 /**
  * Who acts on the screen and as what, gesture by gesture: a page counts in the access context it was reached in. A
@@ -13,7 +14,7 @@ import { browserSessions, difference, isEmptySession, type SessionPort } from '.
  */
 export class ScreenAccess {
   private acting: { readonly actor: Actor; readonly act: ActRecord } | undefined;
-  private signingIn: { readonly actor: Actor; readonly before: SessionState } | undefined;
+  private signingIn: { readonly actor: Actor; readonly before: Adapters.SessionState } | undefined;
   private signedIn = new WeakSet<Actor>();
 
   constructor(private readonly port: () => SessionPort | undefined) {}
@@ -68,5 +69,6 @@ export const screenAccess = new ScreenAccess(() => {
 /** The browser outlives the scenario: what the library knows of its session must not. */
 export function forgetTheScreen(): void {
   browserSessions.forget();
+  browserLocales.forget();
   screenAccess.forget();
 }

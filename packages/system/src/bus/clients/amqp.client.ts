@@ -1,6 +1,6 @@
 import { loadOptional } from '../../drivers/interop';
 import { SharedOpening } from '../../drivers/shared-opening';
-import type { BusBacklog, BusMessage, BusTap, MessageBusClient, ObservedMessage, TapOptions } from './message-bus-client';
+import type { BusBacklog, BusMessage, BusTap, BusClient, ObservedMessage, TapOptions } from './message-bus-client';
 
 export interface AmqpConfig {
   /** `amqp://user:password@host:5672/vhost`. */
@@ -24,7 +24,7 @@ export const DEFAULT_EXCHANGE = 'amq.topic';
  * `amqplib` is loaded on first use, like the other engine clients: a team that does not observe
  * RabbitMQ does not install it.
  */
-export function amqplibClient(config: AmqpConfig): MessageBusClient {
+export function amqplibClient(config: AmqpConfig): BusClient {
   const exchange = config.exchange ?? DEFAULT_EXCHANGE;
   const connection = new SharedOpening(() => openConnection(config.url));
   const connect = (): Promise<AmqpConnection> => connection.get();
@@ -75,8 +75,8 @@ export function amqplibClient(config: AmqpConfig): MessageBusClient {
         return 'unknown';
       }
       // The queues of the services are theirs, unnamed to the library: whether they consumed the
-      // suite's message cannot be read without the management API.
-      return published.length > 0 ? 'unknown' : 'drained';
+      // suite's message cannot be read without the management API. They are given the time to.
+      return published.length > 0 ? 'consuming' : 'drained';
     },
 
     tap(options?: TapOptions): BusTap {

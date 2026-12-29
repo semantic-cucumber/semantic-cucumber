@@ -8,6 +8,7 @@ import { unprovenCauseOf, unprovenWaysOf } from '../../../../../packages/cucumbe
 import { upgradedModelOf } from '../../../../../packages/cucumber/src/report/pages/run-report/document/upgraded-model';
 import { frontHomePageViewOf, frontSynthesisOf } from '../../../../../packages/cucumber/src/report/pages/run-report/front/home/front-home-input';
 import { scriptScreenOf } from '../../../../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/scenario/script/script-view';
+import { failuresScreenOf } from '../../../../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/failures/failures-view';
 import { statusSaidOf } from '../../../../../packages/cucumber/src/report/ui/text/case-labels';
 import { glanceOf } from '../../../../../packages/cucumber/src/model/judgements/project/project-glance';
 import { contextKey } from '../../../../../packages/cucumber/src/model/judgements/project/access-contexts';
@@ -23,7 +24,7 @@ import { reportMutations, type EditedSuite } from '../../../../../tools/report-m
 //   step, and appends the variants after the paths of the suite (run-configuration.ts, withWayVariants);
 // - features/catalog/stock.feature holds 8 scenarios. They write the nominal case and the outage of « Ask to be told
 //   when a product is back » and the nominal case of « Cancel a stock alert », and no other scenario writes them.
-// Assumed, not read: the suite as written passes, every scenario of it. A scenario said passed, a call said captured
+// The suite as written passes, every scenario of it: `ReportSuite.play()` fails otherwise. A scenario said passed, a call said captured
 // and a way said proven rest on that.
 const storefront = reportMutations('apps/demo-shop/storefront');
 const integration = 'apps/demo-shop/storefront/test/integration';
@@ -202,6 +203,12 @@ describe('a run of the whole storefront that Cucumber stopped at its first failu
     expect([...new Set(scriptTitlesOf(model, failing))]).toEqual([JSON.stringify({ key: 'gherkin.notRunScenarioStopped' })]);
     expect(neverStarted.length).toBeGreaterThan(0);
     expect([...new Set(scriptTitlesOf(model, neverStarted))]).toEqual([JSON.stringify({ key: 'gherkin.notRunScenarioNotStarted' })]);
+  });
+
+  it('shows in the Failures view the hook that stopped the failing scenario, and the message it threw', () => {
+    const rows = failuresScreenOf(upgradedModelOf(stoppedAtTheFirstFailure.report))?.groups.flatMap((group) => group.rows);
+
+    expect(rows).toMatchObject([{ name: FAILING_SCENARIO, step: { key: 'failures.hook.before' }, message: 'stopped on purpose' }]);
   });
 
   it('holds the scenario that failed, and skipped the other scenarios of its feature and every variant, which come after the suite', () => {

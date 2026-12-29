@@ -15,6 +15,10 @@ export const reportShell = {
   'settings.file': 'Your settings: {file}',
   'settings.fileOnly': 'This report is a file: change your settings with semantic-cucumber config ({file}).',
   'presence.waiting': 'Server stopped — waiting for it to come back…',
+  // night-review:start j17
+  'served.noRight': 'This page can only be read. Open it again with semantic-cucumber report to use its buttons.',
+  'presence.reopen': 'New results may be waiting. Open this page again with semantic-cucumber report to see them.',
+  // night-review:end
   'address.notFound': 'This link names {what}, which this report does not hold: the nearest view is shown.',
   'tab.summary': 'Summary',
   'tab.useCases': 'Use cases',

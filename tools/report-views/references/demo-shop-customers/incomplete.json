@@ -223,6 +223,45 @@
    }
   }
  },
+ "earlyEmptiness": {
+  "all": 2,
+  "exampleKind": "earlyEmptiness",
+  "explanation": {
+   "key": "incomplete.explain.earlyEmptiness"
+  },
+  "families": [
+   {
+    "count": 2,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 2,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "earlyEmptiness"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 2,
+    "total": 20
+   }
+  }
+ },
  "missedOutage": {
   "all": 2,
   "exampleKind": "missedOutage",

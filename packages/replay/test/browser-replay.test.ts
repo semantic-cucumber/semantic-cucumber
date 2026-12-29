@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { DomKeyframe } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { BrowserReplay } from '../src/browser-replay';
 import type { FetchAsset } from '../src/asset-refetcher';
 import { fakePage } from './fake-page';
@@ -10,7 +10,7 @@ const logo: FetchAsset = async (url) =>
 describe('BrowserReplay', () => {
   it('hands subscribers the keyframe taken before each gesture', async () => {
     const replay = new BrowserReplay(fakePage().scripting, { fetchAsset: logo, rrwebBundle: () => '' });
-    const received: DomKeyframe[] = [];
+    const received: Adapters.DomKeyframe[] = [];
     replay.onKeyframe((keyframe) => received.push(keyframe));
 
     await replay.beforeGesture({ verb: 'click', element: 'save' });
@@ -20,7 +20,7 @@ describe('BrowserReplay', () => {
 
   it('returns the outcome keyframe to the caller without broadcasting it to subscribers', async () => {
     const replay = new BrowserReplay(fakePage().scripting, { fetchAsset: logo, rrwebBundle: () => '' });
-    const received: DomKeyframe[] = [];
+    const received: Adapters.DomKeyframe[] = [];
     replay.onKeyframe((keyframe) => received.push(keyframe));
 
     const keyframe = await replay.captureOutcome();
@@ -31,7 +31,7 @@ describe('BrowserReplay', () => {
 
   it('keeps the default page the browser opened on, with its resources', async () => {
     const replay = new BrowserReplay(fakePage().scripting, { fetchAsset: logo, rrwebBundle: () => '' });
-    const received: DomKeyframe[] = [];
+    const received: Adapters.DomKeyframe[] = [];
     replay.onKeyframe((keyframe) => received.push(keyframe));
     expect(replay.startingPage()).toBeUndefined();
 
@@ -44,7 +44,7 @@ describe('BrowserReplay', () => {
 
   it('keeps stylesheets once in the store and broadcasts only their reference, after collecting their resources', async () => {
     const replay = new BrowserReplay(fakePage({ styled: true }).scripting, { fetchAsset: logo, rrwebBundle: () => '' });
-    const received: DomKeyframe[] = [];
+    const received: Adapters.DomKeyframe[] = [];
     replay.onKeyframe((keyframe) => received.push(keyframe));
 
     await replay.beforeGesture({ verb: 'click', element: 'save' });
@@ -127,7 +127,7 @@ describe('BrowserReplay', () => {
 
   it('broadcasts nothing when the page cannot be captured', async () => {
     const replay = new BrowserReplay(fakePage({ failing: true }).scripting, { fetchAsset: logo, rrwebBundle: () => '' });
-    const received: DomKeyframe[] = [];
+    const received: Adapters.DomKeyframe[] = [];
     replay.onKeyframe((keyframe) => received.push(keyframe));
 
     await replay.beforeGesture({ verb: 'click', element: 'save' });

@@ -1,5 +1,6 @@
 export {
-  SEQUENCE_FORMAT_VERSION,
+  SEQUENCE_FORMAT,
+  isReadableTraceLine,
   lastSequenceStartOf,
   sequenceNotStartedLine,
   sequenceStartedLine,

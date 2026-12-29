@@ -1,0 +1,4 @@
+{
+  "request": { "method": "POST", "urlPath": "/courier/receipts" },
+  "response": { "status": 201 }
+}

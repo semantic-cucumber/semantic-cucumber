@@ -1,5 +1,5 @@
-import type { DomProjection, SerializedLocator } from '@semantic-cucumber/system';
-import { DISABLED_SOURCE } from '@semantic-cucumber/replay';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import { DISABLED_SOURCE } from '@semantic-cucumber/replay/internal';
 import { By } from './locators';
 import { noteContainer, noteTarget } from './declared-containers';
 import { testIdSelector } from '../../../vocabulary/plain-css';
@@ -7,19 +7,21 @@ import { rowsDeclaration, type RowsDeclaration } from './list-rows';
 import { declaredErrorCss, textboxReadingSource, type TextboxReading } from './textbox';
 import { CHECKBOX_READING_SOURCE, CHECKBOX_SHOWN_SOURCE, SHOWN_WHATEVER_DISPLAYED_SOURCE, type CheckboxReading } from './checkbox';
 import { ACTION_KINDS, Kind, KIND_ICON } from './kinds';
-import { deferredHandle, elementGiven, elementOf, isSelector, locatorOf, withElement } from './element-handles';
+import { deferredHandle, elementGiven, elementOf, isLocator, isSelector, locatorOf, withElement } from './element-handles';
+import type { AriaRole } from './aria-roles';
 import { declaredName, reading, selectorOf, type ElementOptions, type ReadingOf } from './element-reading';
 import { radioGroup } from './radio-group';
+import { dropdown } from './choice/dropdown';
 
 export { ACTION_KINDS, Kind, KIND_ICON };
-export { deferredHandle, elementGiven, elementOf, isSelector, locatorOf, withElement };
+export { deferredHandle, elementGiven, elementOf, isLocator, isSelector, locatorOf, withElement };
 export { selectorOf, type ElementOptions, type ReadingOf };
 
 /**
  * The same descriptor to act on an element and to observe it: data, not a function, resolved by the driver to
  * its own `getBy*`. Only the type comes from `system`, never runtime, so the package boundary holds.
  */
-export type Locator = SerializedLocator;
+export type Locator = Adapters.SerializedLocator;
 
 /**
  * `select` is the scope, `data` the reading: `data` always maps one resolved element to one object, the fan-out
@@ -37,7 +39,7 @@ export interface Selector<T = unknown> {
   /** Report caption, for the payload and the capture. Defaults to the key. */
   readonly description?: string;
   /** Reading mode, when not the kind's default — a toaster read as what is shown now. */
-  readonly read?: DomProjection['mode'];
+  readonly read?: Adapters.DomProjection['mode'];
   /** CSS of the items read inside each element of the scope — a table's rows, a tab bar's tabs. */
   readonly items?: string;
   /** How `actor.choose`, `confirm` and `dismiss` act on this element — only on the kinds that have a gesture. */
@@ -46,9 +48,11 @@ export interface Selector<T = unknown> {
   readonly rows?: RowsDeclaration<never, never>;
   /** The name its factory was given, `UI.components.checkbox('Gift wrapping')`: a failed state check names the element by it. */
   readonly name?: string;
+  /** A dropdown that allows several choices. */
+  readonly multiple?: true;
 }
 
-/** A toaster's selector: its kind is known to the page, which then offers its `shown` reading. */
+/** A toaster's selector: its kind is known to the page, which then offers its `visible` reading. */
 export type ToasterSelector<T = unknown> = Selector<T> & { readonly kind: Kind.TOASTER };
 
 /** A selector whose kind the types know: a page then knows what its handle is, and a check which states it reads. */
@@ -60,7 +64,7 @@ export type ActionSelector<T = unknown> = SelectorOf<Kind.BUTTON | Kind.LINK, T>
 /** The gestures an element brings: what `choose`, `confirm` and `dismiss` resolve to. */
 export interface ElementGestures {
   /** The role of a choice inside the element (a tab bar's `tab` or `link`, a menu's `menuitem`). */
-  readonly choiceRole?: string;
+  readonly choiceRole?: AriaRole;
   /** A dialog's actions, located inside the dialog. */
   readonly confirm?: Locator;
   readonly dismiss?: Locator;
@@ -80,6 +84,15 @@ export interface ElementHandle<K extends Kind = Kind> {
   readonly [ELEMENT_KIND]: K;
 }
 
+/** A dialog of a page, which `confirm` and `dismiss` answer. */
+export type DialogHandle = ElementHandle<Kind.DIALOG>;
+
+/** A disclosure of a page, which `expand` and `collapse` act on. */
+export type DisclosureHandle = ElementHandle<Kind.DISCLOSURE>;
+
+/** A page's element `choose` picks a choice in. */
+export type ChoiceHandle = ElementHandle<Kind.DROPDOWN | Kind.TABS | Kind.MENU | Kind.RADIOGROUP>;
+
 /** What a gesture acts on: an element of a page, a `UI.components` element, or a `UI.by` locator. */
 export type Actionable = ElementHandle | Selector | Locator;
 
@@ -90,7 +103,7 @@ export type ActionTarget = ElementHandle<Kind.BUTTON | Kind.LINK> | ActionSelect
 export type ActionOption = string | Actionable;
 
 /** A name becomes the locator of `role` with that accessible name; anything else is resolved to its locator. */
-function locate(target: ActionOption, role: string): Locator {
+function locate(target: ActionOption, role: AriaRole): Locator {
   return typeof target === 'string' ? By.role(role, target) : locatorOf(target);
 }
 
@@ -116,7 +129,7 @@ const BUTTON_READING = `(element) => ({ text: (element.textContent || '').trim()
 /** Whether the element is disabled, by the rule the action inventory reads too. */
 export const DISABLED_READING = reading<{ disabled: boolean }>(`(element) => ({ disabled: (${DISABLED_SOURCE})(element) })`);
 
-const LINK_READING = "(element) => ({ text: (element.textContent || '').trim(), href: element.getAttribute('href') || '' })";
+const LINK_READING = `(element) => ({ text: (element.textContent || '').trim(), href: element.getAttribute('href') || '', enabled: !(${DISABLED_SOURCE})(element) })`;
 
 /** Whether a disclosure is open: its content laid out with a height, else its trigger's `aria-expanded`; `null` when neither says. */
 function expandedReading(contentCss: string | undefined): string {
@@ -166,7 +179,7 @@ export const Dom = {
   dialog<T = { heading: string }, F extends string = never>(
     target: ElementTarget,
     options: ElementOptions<T, F> & { confirm?: ActionOption; dismiss?: ActionOption } = {},
-  ): Selector<NoInfer<ReadingOf<T, F>>> {
+  ): SelectorOf<Kind.DIALOG, NoInfer<ReadingOf<T, F>>> {
     const select = noteContainer(locate(target, 'dialog'));
     const gestures: ElementGestures = {
       ...(options.confirm === undefined ? {} : { confirm: dialogAction(options.confirm, select) }),
@@ -185,7 +198,7 @@ export const Dom = {
     );
   },
   /** A list: the target locates its items, one row each — the text, or the `fields` given; `actions`, a row's targets. */
-  list<T = Record<string, string>, F extends string = never, A extends string = never>(
+  list<T = { text: string }, F extends string = never, A extends string = never>(
     target: Locator,
     options: ElementOptions<T, F> & { actions?: Readonly<Record<A, ActionOption>> } = {},
   ): Selector<NoInfer<ReadingOf<T, F>>> & ([A] extends [never] ? unknown : { readonly rows: RowsDeclaration<F, A> }) {
@@ -240,33 +253,22 @@ export const Dom = {
     if (typeof target === 'string') throw namedElement(target);
     return readSelector<T, F>(Kind.ELEMENT, target, readingOrOptions, options);
   },
-  /** A select field, by its label: read for its value, acted on with `actor.choose(field, option)`. */
-  dropdown<T = { value: string; options: string[] }, F extends string = never>(target: ElementTarget, options: ElementOptions<T, F> = {}): Selector<NoInfer<ReadingOf<T, F>>> {
-    return selectorOf(
-      Kind.DROPDOWN,
-      typeof target === 'string' ? By.label(target) : locatorOf(target),
-      reading<T>(
-        "(element) => ({ value: element.value !== undefined ? String(element.value) : (element.textContent || '').trim(), " +
-          "options: element.options ? Array.from(element.options).map((option) => (option.textContent || '').trim()) : [] })",
-      ),
-      options,
-      { gestures: { choiceRole: 'option' } },
-    );
-  },
+  /** A select field, acted on by `actor.choose`. With `multiple`, it takes a list. */
+  dropdown,
   /**
-   * A tab bar: one row per tab, `{ name, selected }`; `actor.choose(tabs, name)` clicks the tab of
+   * A tab bar: one row per tab, `{ label, selected }`; `actor.choose(tabs, name)` clicks the tab of
    * that name inside the bar. `tab: 'link'` for a navigation made of links.
    */
-  tabs<T = { name: string; selected: boolean }, F extends string = never>(
+  tabs<T = { label: string; selected: boolean }, F extends string = never>(
     target: ElementTarget,
     options: ElementOptions<T, F> & { tab?: 'tab' | 'link' } = {},
-  ): Selector<NoInfer<ReadingOf<T, F>>> {
+  ): SelectorOf<Kind.TABS, NoInfer<ReadingOf<T, F>>> {
     const tab = options.tab ?? 'tab';
     return selectorOf(
       Kind.TABS,
       noteContainer(locate(target, 'tablist')),
       reading<T>(
-        "(element) => ({ name: (element.textContent || '').trim(), selected: element.getAttribute('aria-selected') === 'true' " +
+        "(element) => ({ label: (element.textContent || '').trim(), selected: element.getAttribute('aria-selected') === 'true' " +
           "|| element.getAttribute('aria-current') === 'page' || element.classList.contains('active') })",
       ),
       options,
@@ -276,8 +278,8 @@ export const Dom = {
   /** A menu behind its trigger: read `{ expanded }`; `actor.choose(menu, entry)` opens it, then picks. */
   menu<T = { expanded: boolean }, F extends string = never>(
     trigger: ElementTarget,
-    options: ElementOptions<T, F> & { entry?: string } = {},
-  ): Selector<NoInfer<ReadingOf<T, F>>> {
+    options: ElementOptions<T, F> & { entry?: AriaRole } = {},
+  ): SelectorOf<Kind.MENU, NoInfer<ReadingOf<T, F>>> {
     return selectorOf(
       Kind.MENU,
       noteTarget(noteContainer(locate(trigger, 'button'))),
@@ -295,7 +297,7 @@ export const Dom = {
   disclosure<T = { expanded: boolean | null }, F extends string = never>(
     trigger: ElementTarget,
     options: ElementOptions<T, F> & { content?: Locator } = {},
-  ): Selector<NoInfer<ReadingOf<T, F>>> {
+  ): SelectorOf<Kind.DISCLOSURE, NoInfer<ReadingOf<T, F>>> {
     const { content } = options;
     if (content !== undefined && (content.kind !== 'css' || content.within !== undefined)) {
       throw new Error(
@@ -311,8 +313,8 @@ export const Dom = {
   button<T = { text: string; enabled: boolean }, F extends string = never>(target: ElementTarget, options: ElementOptions<T, F> = {}): SelectorOf<Kind.BUTTON, NoInfer<ReadingOf<T, F>>> {
     return selectorOf(Kind.BUTTON, noteTarget(locate(target, 'button')), reading<T>(BUTTON_READING), options, declaredName(target));
   },
-  /** A link, by its name or a locator: read `{ text, href }`, `href` as written in the page. */
-  link<T = { text: string; href: string }, F extends string = never>(target: ElementTarget, options: ElementOptions<T, F> = {}): SelectorOf<Kind.LINK, NoInfer<ReadingOf<T, F>>> {
+  /** A link, by its name or a locator: read `{ text, href, enabled }`, `href` as written in the page. */
+  link<T = { text: string; href: string; enabled: boolean }, F extends string = never>(target: ElementTarget, options: ElementOptions<T, F> = {}): SelectorOf<Kind.LINK, NoInfer<ReadingOf<T, F>>> {
     return selectorOf(Kind.LINK, noteTarget(locate(target, 'link')), reading<T>(LINK_READING), options, declaredName(target));
   },
   /**
@@ -339,5 +341,6 @@ export const Dom = {
     const shownWhen = reading<boolean>(toggleWith === undefined ? CHECKBOX_SHOWN_SOURCE : SHOWN_WHATEVER_DISPLAYED_SOURCE);
     return selectorOf(Kind.CHECKBOX, noteTarget(select), reading<T>(CHECKBOX_READING_SOURCE), reads, { ...declaredName(target), ...gestures, shownWhen });
   },
+  /** A group of radio buttons, acted on by `actor.choose`, by value or by name. */
   radioGroup,
 };

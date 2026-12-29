@@ -1,10 +1,9 @@
 {
   "cucumber/src/analysis/declarations/families.ts › readSystemFamilies": 92,
   "cucumber/src/analysis/declarations/step-declarations.ts › readDeclarations": 78,
-  "cucumber/src/analysis/sources/feature-corpus.ts › readFeature": 61,
   "cucumber/src/entry-points/cli/generate/existing/existing-init.ts › runInitExisting": 70,
   "cucumber/src/entry-points/cli/report/report-command.ts › runReportCommand": 82,
-  "cucumber/src/entry-points/formatters/execution-report.ts › ExecutionReportFormatter.finished": 97,
+  "cucumber/src/entry-points/formatters/execution-report.ts › ExecutionReportFormatter.report": 97,
   "cucumber/src/entry-points/lsp/composer/composer-observation.ts › composerObservation": 64,
   "cucumber/src/entry-points/lsp/server.ts › startServer": 207,
   "cucumber/src/model/judgements/project/coverage/action-coverage.ts › buildActionCoverage": 68,
@@ -71,7 +70,6 @@
   "system/src/bus/clients/kafka.client.ts › confluentKafkaClient": 114,
   "system/src/bus/clients/kafka.client.ts › kafkaTap": 82,
   "system/src/contracts/bus.contract.ts › busEngineContract": 76,
-  "system/src/contracts/cache.contract.ts › cacheEngineContract": 72,
   "system/src/contracts/document.contract.ts › documentEngineContract": 90,
   "system/src/contracts/sql.contract.ts › sqlEngineContract": 104
 }

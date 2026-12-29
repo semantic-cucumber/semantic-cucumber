@@ -10,7 +10,10 @@ export interface RecordedRequest {
    */
   readonly calledUrl?: string;
   readonly method: string;
-  /** The body decoded by the rule of `decodeBody`: a callback never parses it by hand. */
+  /**
+   * The body, never parsed by hand in a callback: JSON under a JSON type, text under another declared type, and
+   * without a type JSON when it parses, text otherwise.
+   */
   readonly body: unknown;
   /** The body exactly as it left, for a comparison to the byte (a signature, a literal template). */
   readonly bodyText: string;
@@ -83,8 +86,8 @@ export interface StubDefinition {
   match: {
     method: string;
     path: string;
-    /** `contains`: partial match, somewhere in the body. `equals`: the body is this JSON, array order ignored. */
-    body?: { contains?: readonly Record<string, unknown>[]; equals?: Record<string, unknown> };
+    /** `matches`: partial match, somewhere in the body. `equals`: the body is this JSON, array order ignored. */
+    body?: { matches?: readonly Record<string, unknown>[]; equals?: Record<string, unknown> };
     headers?: Readonly<Record<string, string>>;
   };
   /** The parameters whose value is fixed; the rest of the path and query stays free. */
@@ -92,6 +95,11 @@ export interface StubDefinition {
   response: { status: number; body?: unknown; file?: ServedFile };
   /** Served only once a write it names was accepted: the read an application makes after writing. */
   after?: AfterWrite;
+  /**
+   * A stub built on the one of its name touches it up and keeps its rank. Any other becomes the last posed, so that
+   * it covers what was posed since: a whole API put down answers for a resource mocked before.
+   */
+  keepsPlace?: boolean;
 }
 
 export interface AfterWrite {
@@ -105,7 +113,7 @@ export interface AfterWrite {
 
 /**
  * Transport-neutral (method, path, body, response), never the WireMock mapping format: `WiremockDriver` and the browser
- * driver both implement it, which keeps `Systems.ExternalAPI` agnostic of the transport.
+ * driver both implement it, which keeps `Systems.ExternalApi` agnostic of the transport.
  */
 export interface ExternalApiDriver {
   /** Once before the first scenario; no-op without a baseline. */
@@ -124,4 +132,19 @@ export interface ExternalApiDriver {
   everything(): Promise<RecordedRequest[]>;
   /** Every mock the server holds, as the server writes it, the suite's own included; none where it cannot list them. */
   mappings?(): Promise<readonly Readonly<Record<string, unknown>>[]>;
+  /** The mock server's address, when the driver knows it. */
+  readonly address?: string;
+  /**
+   * Set when a mount point puts the backend under a path or on a server of its own.
+   * @internal
+   */
+  readonly mount?: BackendMount;
+}
+
+/** @internal */
+export interface BackendMount {
+  readonly server: ExternalApiDriver;
+  pathOnServer(path: string): string;
+  /** A call of the server as the backend's operations declare its route, the prefix taken off. */
+  asDeclared(request: RecordedRequest): RecordedRequest;
 }

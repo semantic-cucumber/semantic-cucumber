@@ -167,7 +167,7 @@ Coverage
     Place an order   2 missing: nominal, forbidden (403)
 …
 ✔ 1 scenario passed
-Your report: http://localhost:4242/projects/shop/
+Your report: http://localhost:4242/open?to=/projects/shop/#…
 ```
 
 `run` executes the suite, writes the report under `reports/` and serves it in the background. The summary compares
@@ -176,13 +176,15 @@ the cases covered by the run with those expected for the use case. This scenario
 
 ### Next
 
+<!-- night-review:start message-rename -->
 - **The same service, to the end**: sign the customer in, mock the external APIs it calls, and check the order it
   records. The [Start from scratch](https://semantic-cucumber.dev/tutorials/start-from-scratch) tutorial follows it
   on a demo you clone.
 - Start and stop the service and its infrastructure from `run`, and play the same suite on several engines:
   [`semantic-cucumber.json`](https://semantic-cucumber.dev/docs/reference/configuration) and
   [stacks](https://semantic-cucumber.dev/docs/run/stacks).
-- Events, message buses, caches, mailboxes: [systems](https://semantic-cucumber.dev/docs/systems/message-buses). A front end: [testing a front end](https://semantic-cucumber.dev/docs/test-a-front/wiring-the-browser).
+- Messages, message buses, caches, mailboxes: [systems](https://semantic-cucumber.dev/docs/systems/message-buses). A front end: [testing a front end](https://semantic-cucumber.dev/docs/test-a-front/wiring-the-browser).
+<!-- night-review:end -->
 
 ## You already have a Cucumber suite
 
@@ -196,7 +198,7 @@ npx --no-install semantic-cucumber init
 `init` finds your features, your steps, your loader and the variables your support files read. It writes
 `semantics/init.ts`, makes your suite load `semantics/` before your steps, and attaches your step files. It also adds
 `npm run test:integration:semantic`, which plays the scenarios tagged `@semantic`. `--dry-run` shows what it would
-write. A suite that drives a browser with Playwright also needs `@semantic-cucumber/playwright`.
+write. It asks the name of the project, shown in the reports. In a script, give it with `--name`. A suite that drives a browser needs `@semantic-cucumber/system`, and `@semantic-cucumber/playwright` to drive it with Playwright.
 
 Use the steps in the walkthrough above to migrate a first scenario. Tag it `@semantic`, then run it with
 `npm run test:integration:semantic`. Before planning the rest of the migration, consider the following:

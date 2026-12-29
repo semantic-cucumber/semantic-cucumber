@@ -1,5 +1,6 @@
 import type { EffectsNotJudged } from '../../../model/facts/run/execution';
 import type { ScenarioIdentity } from '../../../vocabulary/scenario-identity';
+import { forgetRecordsOf } from '../attempts/forget-records';
 
 export interface ScenarioEffectsNotJudged extends ScenarioIdentity {
   readonly reason: EffectsNotJudged | undefined;
@@ -20,6 +21,9 @@ export const effectsJudgementLog = {
   },
   snapshot(): readonly ScenarioEffectsNotJudged[] {
     return records();
+  },
+  forget(scenario: ScenarioIdentity): void {
+    forgetRecordsOf(records(), scenario);
   },
   reset(): void {
     records().length = 0;

@@ -1,3 +1,4 @@
+import { isActorsAct } from '../../../vocabulary/steps/convention';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { missedOutagesOf } from '../../../model/dependencies/dependency-outage';
@@ -10,13 +11,13 @@ import { DIAGNOSTIC_SOURCES, type Range } from '../protocol';
 import type { FoundRun, RunModels } from './run-models';
 import { scenarioHolding } from '../workspace/scopes';
 import { referencesOf } from '../workspace/touched-systems';
-import { unmockedQueriesOwedBy } from '../../../model/judgements/project/run/unmocked-gap';
+import { unmockedQueriesOwedBy } from '../../../model/judgements/project/run/gaps/unmocked-gap';
 import { unverifiedEffectsOf } from '../../../model/judgements/project/migration/unverified-effects';
 import { writesReadAsStateOf, type ChangeVerb, type WriteReadAsState } from '../../../model/judgements/project/migration/writes-read-as-state';
-import { sliceOf } from '../../../model/scenario-building/observation-recording';
+import { sliceOf } from '../../../model/scenario-building/system-resolver';
 import type { WrittenCheck } from '../../../authoring/source/written-checks';
 
-export type FindingKind = 'uncalledStub' | 'missedOutage' | 'unmockedQuery' | 'silentEffect' | 'writeReadAsState' | 'possibleLeak' | 'unjudgedSuccess';
+export type FindingKind = 'uncalledStub' | 'missedOutage' | 'unmockedQuery' | 'earlyEmptiness' | 'silentEffect' | 'writeReadAsState' | 'possibleLeak' | 'unjudgedSuccess';
 
 /** The check of a definition whose verb alone changes: its callback reads the same value under the other verb. */
 export interface VerbChange {
@@ -71,6 +72,10 @@ export function scenarioFindings(project: EditorProject, { scenario: played, exe
     findings.push(finding('missedOutage', step === undefined ? onScenario : stepRange(step), 2, translate('editor.finding.missedOutage', { failure: missed })));
   }
   for (const operation of unmockedQueriesOwedBy(execution)) findings.push(finding('unmockedQuery', onScenario, 2, translate('editor.finding.unmockedQuery', { operation })));
+  for (const early of execution?.earlyEmptiness ?? []) {
+    const step = scenario.find((candidate) => candidate.text === early.text);
+    findings.push(finding('earlyEmptiness', step === undefined ? onScenario : stepRange(step), 2, translate('editor.finding.earlyEmptiness')));
+  }
   const readAsState = writesReadAsStateOf(scenario.map((step) => readingsOf(project, step)), execution);
   for (const effect of unverifiedEffectsOf(execution)) {
     const system = effect.systemKey ?? effect.system;
@@ -80,7 +85,7 @@ export function scenarioFindings(project: EditorProject, { scenario: played, exe
     else findings.push(readAsStateFinding(project, reading, advised, translate));
   }
 
-  const act = scenario.find((step) => step.played[0]?.matches.some(({ declaration }) => declaration.operation === 'ActorPerforms'));
+  const act = scenario.find((step) => step.played[0]?.matches.some(({ declaration }) => isActorsAct(declaration.operation)));
   const onAct = act === undefined ? onScenario : stepRange(act);
   switch (played.scope?.reading) {
     case 'possibleLeak':

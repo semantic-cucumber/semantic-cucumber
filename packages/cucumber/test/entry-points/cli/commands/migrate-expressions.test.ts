@@ -50,7 +50,7 @@ describe('semantic-cucumber migrate-expressions', () => {
   it('outside a terminal, writes only with --yes, and fails without it', async () => {
     const root = projectWith({ 'steps/a.steps.ts': STEPS });
     const without = run(root, {});
-    expect(await without.done).toBe(1);
+    expect(await without.done).toBe(2);
     expect(without.read()).toBe(STEPS);
     expect(without.err.join('\n')).toContain('add --yes');
 
@@ -70,7 +70,7 @@ describe('semantic-cucumber migrate-expressions', () => {
       () => Promise.reject(new MenusUnavailableError()),
     );
 
-    expect(code).toBe(1);
+    expect(code).toBe(2);
     expect(err.join('\n')).toContain('@semantic-cucumber/cucumber is not installed in this project');
     expect(fs.readFileSync(path.join(root, 'steps/a.steps.ts'), 'utf8')).toBe(STEPS);
   });

@@ -1,3 +1,4 @@
+import { postJson } from '../../../../shell/served/server-request';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { useCommand } from '../../../../shell/navigation/page-link';
 import { usePageContext } from '../../../../shell/start/page-context';
@@ -102,11 +103,7 @@ export function ArrangeDialog({ view }: { readonly view: ArrangeView }) {
   const save = () => {
     setSaving(true);
     const members = data.projects.filter((project) => checked[project.id]).map((project) => project.id);
-    fetch(data.address, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ application: (name.current?.value ?? '').trim(), members }),
-    }).then(
+    postJson(data.address, { application: (name.current?.value ?? '').trim(), members }).then(
       (response) =>
         response.text().then((text) => {
           if (response.ok) {
@@ -133,11 +130,7 @@ export function ArrangeDialog({ view }: { readonly view: ArrangeView }) {
     };
     setChecking(true);
     setHubLine({ text: data.words.checking, path: 'view.data.words.checking' });
-    fetch(data.hubAddress, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ owner: { kind: 'application', name: application }, url: hubUrl.current?.value ?? '' }),
-    }).then(
+    postJson(data.hubAddress, { owner: { kind: 'application', name: application }, url: hubUrl.current?.value ?? '' }).then(
       (response) => response.json().then((answer: HubAnswer['body']) => answered({ ok: response.ok, body: answer })),
       () => answered(null),
     );

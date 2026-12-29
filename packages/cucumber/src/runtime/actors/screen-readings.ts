@@ -1,4 +1,5 @@
-import type { BrowserDriver, SerializedLocator } from '@semantic-cucumber/system';
+import type { BrowserDriver } from '@semantic-cucumber/system/internal';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { severalOnScreen } from '../front/elements/one-on-screen';
 
 /** How long a reading of the screen is done again, and how often: the time a rendering takes to settle. */
@@ -25,7 +26,7 @@ export async function readUntil<T>(read: () => Promise<T>, settled: (value: T) =
  * rendered again shows its old and new rows a moment, so several elements are read again until the wait runs out.
  * Nothing found is left to the gesture, which waits for its element as it always did.
  */
-export async function awaitSingleTarget(driver: BrowserDriver, locator: SerializedLocator, pace: ReadingPace = SETTLING): Promise<void> {
+export async function awaitSingleTarget(driver: BrowserDriver, locator: Adapters.SerializedLocator, pace: ReadingPace = SETTLING): Promise<void> {
   const found = await readUntil(() => driver.visibleMatches(locator), (count) => count === undefined || count <= 1, pace);
   if (found !== undefined && found > 1) throw severalOnScreen(locator, found);
 }

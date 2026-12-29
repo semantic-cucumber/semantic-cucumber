@@ -19,7 +19,7 @@ const model = {
     total: 4,
     complete: 1,
     semantic: 1,
-    counts: { noUseCase: 0, classicGiven: 2, classicThen: 1, undefinedStep: 0, severalActs: 0, unassertedEffect: 1, uncalledMock: 0, missedOutage: 0, unmockedQuery: 0 },
+    counts: { noUseCase: 0, classicGiven: 2, classicThen: 1, undefinedStep: 0, severalActs: 0, unassertedEffect: 1, uncalledMock: 0, missedOutage: 0, unmockedQuery: 0, earlyEmptiness: 0 },
     scenarios: [
       {
         key: PLACE,

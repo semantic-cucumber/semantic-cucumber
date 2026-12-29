@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { spawn, type ChildProcess } from 'node:child_process';
 
 export interface ProcessOutcome {
   readonly exitCode: number;
@@ -10,6 +10,8 @@ export interface ProcessOptions {
   readonly cwd: string;
   readonly env: NodeJS.ProcessEnv;
   readonly timeoutMs?: number;
+  /** Handed the process once started, for a scenario that signals it. */
+  readonly started?: (child: ChildProcess) => void;
 }
 
 const DEFAULT_TIMEOUT_MS = 60_000;
@@ -17,6 +19,7 @@ const DEFAULT_TIMEOUT_MS = 60_000;
 export function runProcess(command: string, args: readonly string[], options: ProcessOptions): Promise<ProcessOutcome> {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, { cwd: options.cwd, env: options.env, stdio: ['ignore', 'pipe', 'pipe'] });
+    options.started?.(child);
     let stdout = '';
     let stderr = '';
     child.stdout.on('data', (chunk: Buffer) => (stdout += chunk.toString()));

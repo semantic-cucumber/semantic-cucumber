@@ -77,7 +77,7 @@ export interface Shaped {
   readonly declaresActor?: ActorTypeDraft;
   /** The systems declared on the way, each in its own file. */
   readonly declaresSystems?: readonly SystemDeclared[];
-  /** The event a `When.EventReceived` delivers, declared on the way. */
+  /** The event a `When.MessageReceived` delivers, declared on the way. */
   readonly declaresEvent?: { readonly files: readonly FileWritten[] };
   /** The pages and elements a Then reads on the screen, declared on the way. */
   readonly declaresScreen?: { readonly files: readonly FileWritten[]; readonly unlisted: readonly string[] };

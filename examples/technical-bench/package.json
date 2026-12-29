@@ -13,6 +13,7 @@
     "ti:refused-channel": "tsx test/expect-refused-channel.ts",
     "ti:calls": "tsx test/expect-calls.ts",
     "ti:failing-way": "tsx test/expect-failing-way.ts",
+    "ti:own-driver": "tsx test/expect-own-driver.ts",
     "ti:browser": "cd browser && semantic-cucumber run"
   },
   "dependencies": {

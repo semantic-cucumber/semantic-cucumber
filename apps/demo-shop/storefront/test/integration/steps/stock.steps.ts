@@ -6,21 +6,21 @@ import { inventory } from '../semantics/systems/inventory';
 import { notifications } from '../semantics/systems/notifications';
 
 Given.Fact('inventory has no {sku:string} left').applyIn(inventory.stockLevels, (stockLevels, { sku }) =>
-  stockLevels.succeeds([{ sku, available: 0 }]),
+  stockLevels.succeedsWith(200, [{ sku, available: 0 }]),
 );
 Given.Fact('inventory has no {sku:string} left, expected back on {date:string}').applyIn(inventory.stockLevels, (stockLevels, { sku, date }) =>
-  stockLevels.succeeds([{ sku, available: 0, expectedBack: date }]),
+  stockLevels.succeedsWith(200, [{ sku, available: 0, expectedBack: date }]),
 );
 Given.Fact('inventory cannot tell the stock').applyIn(inventory.stockLevels, (stockLevels) => stockLevels.failsWith(503, { error: 'A partner is unavailable' }));
 
 Given.Fact('notifications accepts the alert as {alertId:string}').applyIn(notifications.createStockAlert, (createStockAlert, { alertId }) =>
-  createStockAlert.succeeds({ id: alertId }),
+  createStockAlert.succeedsWith(201, { id: alertId }),
 );
 Given.Fact('notifications cannot take the alert').applyIn(notifications.createStockAlert, (createStockAlert) =>
   createStockAlert.failsWith(503, { error: 'A partner is unavailable' }),
 );
 Given.Fact('notifications accepts to cancel {alertId:string}').applyIn(notifications.cancelStockAlert, (cancelStockAlert, { alertId }) =>
-  cancelStockAlert.whenParams({ alertId }).succeeds(),
+  cancelStockAlert.whenParams({ alertId }).succeedsWith(204),
 );
 
 When.ActorPerforms('a/the {actor} asks to be told at {email:string} when {sku:string} is back', ({ actor, email, sku }) =>
@@ -49,7 +49,7 @@ Then.Fact('notifications received an alert for {sku:string} to {email:string}').
   calls.should.contain({ body: { sku, email } }),
 );
 Then.Fact('notifications received the cancellation of {alertId:string}').requested(notifications.cancelStockAlert, within('5s'), (calls, { alertId }) =>
-  calls.should.contain({ path: { alertId } }),
+  calls.should.contain({ params: { alertId } }),
 );
 
 Then.Fact('notifications was asked for the deals of the category too').requested(notifications.createStockAlert, within('5s'), (calls) =>

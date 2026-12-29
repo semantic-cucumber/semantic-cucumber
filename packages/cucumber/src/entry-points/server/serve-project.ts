@@ -3,9 +3,11 @@ import { registeredLaunchOf, type KnownProject } from '../../workspace/registry/
 import type { Browser, ServeOptions } from './serve';
 import type { ReportSettings } from '../../report/pages/run-report/document/render-report';
 import { delegatedRunner } from './runs/delegated-run';
-import { PORTS_LOOKED_AT } from './hub-client';
+import { PORTS_LOOKED_AT, type UnprovenServer } from './access/server-client';
 import { ProjectHub, type RegistryWrites } from './project-hub';
-import { compatibleVersions, newerVersion } from './versions';
+import { openingAddress } from './access/access-routes';
+import { openThrough } from './access/opening-file';
+import { newerVersion, servesVersion } from './versions';
 import type { ProjectLaunch } from '../../workspace/registry/project-launch';
 import type { ProjectView } from './project-site';
 
@@ -29,9 +31,10 @@ export interface ServeProjectDependencies {
   readonly note: (message: string) => void;
   /** Where a detached server writes its output. */
   readonly logFile: string;
+  /** The file of the user's the browser is sent to a page through. */
+  readonly openingFile: (port: number, page: string) => string;
+  readonly inATerminal: boolean;
 }
-
-
 
 let serving = false;
 
@@ -49,38 +52,11 @@ export function servesInThisProcess(): boolean {
  */
 export async function serveProject(launch: ProjectLaunch, page: ProjectView, open: boolean, dependencies: ServeProjectDependencies): Promise<void> {
   const { browser, port } = dependencies;
-  const address = (base: string, id: string): string => `${base}projects/${encodeURIComponent(id)}/${page === 'report' ? '' : page}`;
-  const reveal = async (url: string, how: 'served' | 'confided' | 'started', at: number, id: string): Promise<void> => {
-    dependencies.announce(url, how);
-    // A tab showing this project already follows the server, and reloads by itself: no second one.
-    const shown = how !== 'served' && browser.showing !== undefined && (await browser.showing(at, id, how === 'started' ? TABS_FIND_A_NEW_SERVER_MS : 0));
-    if (open && !shown) browser.open(url);
-  };
-  const { translate, version } = dependencies;
-  const { confide, locate, start, stop, free } = browser;
-  if (confide !== undefined && locate !== undefined && start !== undefined && stop !== undefined && free !== undefined) {
-    const servers = await Promise.all(Array.from({ length: PORTS_LOOKED_AT }, (_, step) => port + step).map(async (at) => ({ at, identity: await locate(at) })));
-    const compatible = servers.find(({ identity }) => identity !== undefined && compatibleVersions(identity.version, version));
-    if (compatible?.identity !== undefined) {
-      if (newerVersion(version, compatible.identity.version)) {
-        // The most recent version serves everyone: it reads what an older one writes, not the other way round.
-        const launches = (await stop(compatible.at)) ?? [];
-        await start(compatible.at, dependencies.logFile);
-        for (const former of registeredLaunches(launches, launch, dependencies.registered())) await confide(compatible.at, former);
-        dependencies.note(translate('cli.serverTakenOver', { former: compatible.identity.version, version }));
-      }
-      const id = await confide(compatible.at, launch);
-      await reveal(address(`http://localhost:${compatible.at}/`, id), 'confided', compatible.at, id);
-      return;
-    }
-    const other = servers.find(({ identity }) => identity !== undefined)?.identity;
-    let at = port;
-    while (!(await free(at))) at += 1;
-    if (other !== undefined) dependencies.note(translate('cli.serverIncompatible', { other: other.version, version, port: String(at) }));
-    await start(at, dependencies.logFile);
-    dependencies.note(translate('cli.serverStarted', { port: String(at) }));
-    const id = await confide(at, launch);
-    await reveal(address(`http://localhost:${at}/`, id), 'started', at, id);
+  const pathOf = (id: string): string => `/projects/${encodeURIComponent(id)}/${page === 'report' ? '' : page}`;
+  if (reachesDetachedServers(browser)) {
+    const { at, how } = await serverFor(launch, browser, dependencies);
+    const id = await browser.confide(at, launch);
+    await reveal({ at, how, id, page: pathOf(id) }, open, browser, dependencies);
     return;
   }
   // A world that cannot start a detached server (tests): the server runs in this process.
@@ -97,15 +73,78 @@ export async function serveProject(launch: ProjectLaunch, page: ProjectView, ope
   serving = true;
   browser.serve(
     (route) => hub.render(route),
-    (base) => void reveal(address(base, id), 'served', port, id),
+    (base) => {
+      const url = `${base.slice(0, -1)}${pathOf(id)}`;
+      dependencies.announce(url, 'served');
+      if (open) browser.open(url);
+    },
     {
       runs: (prefix) => hub.runs(prefix),
       data: (route) => hub.data(route),
-      control: (route, method) => hub.control(route, method),
+      control: (route, method, right) => hub.control(route, method, right),
       ...(dependencies.writeSetting !== undefined ? { settings: dependencies.writeSetting } : {}),
       listening: { port, onPortTaken: dependencies.onPortTaken },
     },
   );
+}
+
+type DetachedServers = Browser & Required<Pick<Browser, 'locate' | 'confide' | 'start' | 'stop' | 'free' | 'ticket' | 'unproven'>>;
+
+function reachesDetachedServers(browser: Browser): browser is DetachedServers {
+  const { locate, confide, start, stop, free, ticket, unproven } = browser;
+  return [locate, confide, start, stop, free, ticket, unproven].every((reach) => reach !== undefined);
+}
+
+interface ChosenServer {
+  readonly at: number;
+  readonly how: 'confided' | 'started';
+}
+
+/** The user's server that can serve the project, replaced when older; else one started for it. */
+async function serverFor(launch: ProjectLaunch, browser: DetachedServers, dependencies: ServeProjectDependencies): Promise<ChosenServer> {
+  const { port, version, translate } = dependencies;
+  const servers = await Promise.all(Array.from({ length: PORTS_LOOKED_AT }, (_, step) => port + step).map(async (at) => ({ at, identity: await browser.locate(at) })));
+  const compatible = servers.find(({ identity }) => identity !== undefined && servesVersion(identity, version));
+  if (compatible?.identity === undefined) return startedBeside(servers.find(({ identity }) => identity !== undefined)?.identity?.version, browser, dependencies);
+  const { at, identity } = compatible;
+  if (!newerVersion(version, identity.version)) return { at, how: 'confided' };
+  // The most recent version serves everyone: it reads what an older one writes, not the other way round.
+  const launches = await browser.stop(at);
+  if (launches === undefined) return startedBeside(identity.version, browser, dependencies);
+  await browser.start(at, dependencies.logFile);
+  for (const former of registeredLaunches(launches, launch, dependencies.registered())) await browser.confide(at, former);
+  dependencies.note(translate('cli.serverTakenOver', { former: identity.version, version }));
+  return { at, how: 'confided' };
+}
+
+async function startedBeside(other: string | undefined, browser: DetachedServers, dependencies: ServeProjectDependencies): Promise<ChosenServer> {
+  const { version, translate } = dependencies;
+  let at = dependencies.port;
+  let unproven: UnprovenServer | undefined;
+  while (!(await browser.free(at))) {
+    unproven ??= await browser.unproven(at);
+    at += 1;
+  }
+  if (other !== undefined) dependencies.note(translate('cli.serverIncompatible', { other, version, port: String(at) }));
+  else if (unproven?.kind === 'former') dependencies.note(translate('cli.serverFormer', { other: unproven.version, port: String(at) }));
+  else if (unproven?.kind === 'foreign') dependencies.note(translate('cli.serverForeign', { port: String(at) }));
+  await browser.start(at, dependencies.logFile);
+  dependencies.note(translate('cli.serverStarted', { port: String(at) }));
+  return { at, how: 'started' };
+}
+
+/** Says the address and opens it. Each goes with a ticket of its own, which gives the page the right to act. */
+async function reveal(served: ChosenServer & { readonly id: string; readonly page: string }, open: boolean, browser: DetachedServers, dependencies: ServeProjectDependencies): Promise<void> {
+  const { at, how, id, page } = served;
+  const base = `http://localhost:${at}/`;
+  const bare = `${base.slice(0, -1)}${page}`;
+  // The project is served already: without a ticket, its page still opens, to be read.
+  const withATicket = async (): Promise<string> => browser.ticket(at).then((ticket) => openingAddress(base, page, ticket), () => bare);
+  // Outside a terminal, the address goes to a log others may read, and nobody clicks it before the ticket is over.
+  dependencies.announce(dependencies.inATerminal ? await withATicket() : bare, how);
+  // A tab showing this project already follows the server, and reloads by itself: no second one.
+  const shown = browser.showing !== undefined && (await browser.showing(at, id, how === 'started' ? TABS_FIND_A_NEW_SERVER_MS : 0));
+  if (open && !shown) openThrough(dependencies.openingFile(at, page), await withATicket(), browser.open);
 }
 
 // Only the folders are taken from what the stopped server answers: any program listening on its port may answer with
@@ -125,7 +164,7 @@ export async function confideIfServed(launch: ProjectLaunch, browser: Browser, p
   if (browser.locate === undefined || browser.confide === undefined) return;
   for (let at = port; at < port + PORTS_LOOKED_AT; at += 1) {
     const identity = await browser.locate(at);
-    if (identity !== undefined && compatibleVersions(identity.version, version)) {
+    if (identity !== undefined && servesVersion(identity, version)) {
       await browser.confide(at, launch);
       return;
     }

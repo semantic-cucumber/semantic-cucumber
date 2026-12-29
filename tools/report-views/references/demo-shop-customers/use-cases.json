@@ -528,7 +528,17 @@
     ],
     "summary": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "family": "database",
+     "generic": false,
+     "label": "addresses.created",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:customers"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {
@@ -699,7 +709,17 @@
     ],
     "summary": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "family": "database",
+     "generic": false,
+     "label": "addresses.updated",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:customers"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {
@@ -915,6 +935,15 @@
       "key": "family.event"
      },
      "system": "bus:customers"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "customers.created",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:customers"
     }
    ],
    "eyebrow": {
@@ -1100,7 +1129,26 @@
     ],
     "summary": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "family": "database",
+     "generic": false,
+     "label": "addresses.removed",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:customers"
+    },
+    {
+     "family": "database",
+     "generic": false,
+     "label": "customers.updated",
+     "nature": {
+      "key": "family.database"
+     },
+     "system": "db:customers"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {

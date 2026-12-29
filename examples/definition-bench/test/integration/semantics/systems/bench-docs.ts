@@ -18,4 +18,4 @@ class BenchDocs extends Systems.DocumentDatabase.with({
   }
 }
 
-export const benchDocs = new BenchDocs();
+export const benchDocs = BenchDocs.create();

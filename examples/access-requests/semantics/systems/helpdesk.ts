@@ -11,7 +11,7 @@ const shareAnOrderReadOnly = Operation.command({
     path: '/helpdesk-api/v1/orders/:orderId/shares',
     // Declarative, never a predicate: the same constraint recognises the call
     // and poses the stub. It tells a read-only share from one support may edit.
-    body: { contains: [{ access: 'read-only' }] },
+    body: { matches: [{ access: 'read-only' }] },
     // Coverage: helpdesk only answers the shop's token, so a scenario fails if the
     // application stops sending it.
     headers: { Authorization: 'Bearer helpdesk-shop' },
@@ -24,7 +24,7 @@ const readAnOrder = Operation.query({
   match: { method: 'GET', path: '/helpdesk-api/v1/orders/:orderId' },
 });
 
-export const helpdesk = Systems.ExternalAPI.create({
+export const helpdesk = Systems.ExternalApi.create({
   name: 'helpdesk',
   operations: {
     shareReadOnly: shareAnOrderReadOnly,

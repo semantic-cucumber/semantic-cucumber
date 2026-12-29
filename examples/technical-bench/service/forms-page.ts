@@ -81,6 +81,21 @@ export const RADIOS_PAGE = `${HEAD('Radios bench')}
 </script>
 ${TAIL}`;
 
+export const LISTS_PAGE = `${HEAD('Lists bench')}
+  <label for="toppings">Toppings</label>
+  <select id="toppings" multiple>
+    <option value="cheese">Cheese</option>
+    <option value="ham" selected>Ham</option>
+    <option value="olives" selected>Olives</option>
+    <option value="basil">Basil</option>
+  </select>
+  <label for="delivery">Delivery</label>
+  <select id="delivery">
+    <option value="standard">Standard</option>
+    <option value="express">Express</option>
+  </select>
+${TAIL}`;
+
 export const STATES_PAGE = `${HEAD('States bench')}
   <h1>States</h1>
   <button disabled>Send</button>

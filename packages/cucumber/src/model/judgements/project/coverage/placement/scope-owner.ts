@@ -1,11 +1,12 @@
-import type { ReplayOverlay, SerializedLocator } from '@semantic-cucumber/system';
+
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { plainCss } from '../../../../../vocabulary/plain-css';
 import { declaresAction, isParentRoute, LAYOUT_ROUTE } from '../declarations/page-declarations';
 import type { CoveragePage } from '../action-coverage';
 
 export interface ScopedElement {
   readonly scopes?: Readonly<Record<string, number>>;
-  readonly overlay?: ReplayOverlay;
+  readonly overlay?: Adapters.ReplayOverlay;
   readonly inside?: readonly string[];
 }
 
@@ -59,7 +60,7 @@ function declaresOverlayOf(page: CoveragePage, element: ScopedElement): boolean 
 }
 
 // A selector is told by the browser; a name is compared as a gesture finds it, to the dialog or to the menu's button.
-function standsIn(element: ScopedElement, kind: string, declared: SerializedLocator): boolean {
+function standsIn(element: ScopedElement, kind: string, declared: Adapters.SerializedLocator): boolean {
   const selector = plainCss(declared);
   if (selector !== undefined) return element.inside?.includes(selector) === true;
   const found = kind === 'MENU' ? element.overlay?.trigger : element.overlay;

@@ -1,4 +1,5 @@
-import type { ReplayOverlay, ReplayScreenFacts, SerializedLocator } from '@semantic-cucumber/system';
+
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { locatorIdentity, withoutChosenRow } from '../../../facts/project/locator-identity';
 import { declarationOf, declarationsOf, LAYOUT_ROUTE, type Declaration, type DeclaredElement } from './declarations/page-declarations';
 import { actionIdentity, actionPlacement, NUMBERED, type CountedElement } from './placement/action-placement';
@@ -46,14 +47,14 @@ export interface InventoriedElement {
   readonly inside?: readonly string[];
   readonly selectedBy?: readonly string[];
   readonly scopes?: Readonly<Record<string, number>>;
-  readonly overlay?: ReplayOverlay;
+  readonly overlay?: Adapters.ReplayOverlay;
 }
 
 interface CoverageFrame extends Pick<UseCaseFrame, 'url' | 'moment' | 'step' | 'useCase'> {
   readonly viewport?: { readonly width: number; readonly height: number };
-  readonly gesture?: { readonly verb: string; readonly value?: string; readonly target?: { readonly nodeId?: number; readonly box?: Box }; readonly targetLocator?: SerializedLocator };
+  readonly gesture?: { readonly verb: string; readonly value?: string; readonly target?: { readonly nodeId?: number; readonly box?: Box }; readonly targetLocator?: Adapters.SerializedLocator };
   readonly interactives?: readonly InventoriedElement[];
-  readonly screen?: ReplayScreenFacts;
+  readonly screen?: Adapters.ReplayScreenFacts;
 }
 
 export interface CoverageRun extends Pick<UseCaseRun, 'passed' | 'gherkin'> {
@@ -68,12 +69,12 @@ export interface CoveragePage {
   readonly role?: string;
   /** Where it is shown, as the run recorded it; none for a page the run did not list. */
   readonly scope?: { readonly roots: readonly string[] } | { readonly wholeScreen: true };
-  readonly targets: readonly { readonly key?: string; readonly serialized?: SerializedLocator }[];
+  readonly targets: readonly { readonly key?: string; readonly serialized?: Adapters.SerializedLocator }[];
   readonly regions: readonly {
     readonly key?: string;
-    readonly serialized?: SerializedLocator;
-    readonly confirm?: SerializedLocator;
-    readonly dismiss?: SerializedLocator;
+    readonly serialized?: Adapters.SerializedLocator;
+    readonly confirm?: Adapters.SerializedLocator;
+    readonly dismiss?: Adapters.SerializedLocator;
     readonly choiceRole?: string;
     readonly kind?: string;
   }[];

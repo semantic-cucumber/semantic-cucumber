@@ -216,7 +216,7 @@ function readStringConstants(content: string): Map<string, string> {
 }
 
 /**
- * The opening of a system declaration: `Systems.ExternalAPI.create({` or, for a subclass,
+ * The opening of a system declaration: `Systems.ExternalApi.create({` or, for a subclass,
  * `Systems.Mailbox.with({` (the bare class names `ExternalApiSystem`, `MailboxSystem` too).
  * The capture stops on the brace of the `{ name, operations }` object, read by `balanced`.
  */
@@ -253,7 +253,7 @@ function bindingIdentity(identity: {
  * The bindings that make a sentence's `inventory.reserveStock` resolvable without running: the
  * variable, its system and, for each key, the declaration constant it binds.
  *
- * Two forms, the two ways of declaring a system: `const x = Systems.ExternalAPI.create({ name,
+ * Two forms, the two ways of declaring a system: `const x = Systems.ExternalApi.create({ name,
  * operations })`, and `class X extends Systems.Mailbox.with({ name, operations }) { … }` whose
  * instance is bound by `const x = X.create()`.
  */

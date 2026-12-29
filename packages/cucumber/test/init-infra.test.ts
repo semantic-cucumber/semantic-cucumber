@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { WiremockDriver, back, httpDriver } from '@semantic-cucumber/system';
-import { forgetDrivers } from '@semantic-cucumber/system/internal';
+import { back } from '@semantic-cucumber/system';
+import { httpDriver, forgetDrivers, WiremockDriver } from '@semantic-cucumber/system/internal';
 import { Actors, initSemantics, type Infra } from '../src';
 import { executionLog } from '../src/runtime/observation/execution-log';
 
@@ -33,7 +33,7 @@ describe('initSemantics({ infra })', () => {
   });
 
   it('registers the drivers the infra carries, which systems find by family', () => {
-    const infra = back().withApi({ baseUrl: 'http://localhost:8081' });
+    const infra = back().withExternalApis({ mockUrl: 'http://localhost:8081' });
 
     initSemanticsUntilRunner({ actors: { member: Member }, infra });
 
@@ -41,7 +41,7 @@ describe('initSemantics({ infra })', () => {
   });
 
   it('stays optional: a call without infra leaves the registry alone', () => {
-    const infra = back().withApi({ baseUrl: 'http://localhost:8081' });
+    const infra = back().withExternalApis({ mockUrl: 'http://localhost:8081' });
     initSemanticsUntilRunner({ actors: { member: Member }, infra });
 
     initSemanticsUntilRunner({ actors: { member: Member } });
@@ -51,7 +51,7 @@ describe('initSemantics({ infra })', () => {
 
   it("notes that the run cannot record its tests' calls to the application when the infra gives no address of it", () => {
     const send = async () => ({ status: 200, headers: {}, body: undefined });
-    const unrecorded = (infra: Infra): boolean => {
+    const unrecorded = (infra: ReturnType<typeof back>): boolean => {
       initSemanticsUntilRunner({ actors: { member: Member }, infra });
       return executionLog.snapshotSutCallsUnrecorded();
     };

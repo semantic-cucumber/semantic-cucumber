@@ -54,7 +54,7 @@ export function writeHubSite(clone: string, descriptor: HubDescriptor, surroundi
     writeFile(path.join(site, page.file), page.file.endsWith('.html') ? asStaticPage(rendered, page.route, files) : rendered);
   }
   for (const apart of servedApartFiles(surroundings.locale)) writeFile(path.join(site, apart.address.slice(1)), apart.body);
-  writeFile(path.join(site, 'index.html'), redirectTo(homeOf(descriptor, store)));
+  writeFile(path.join(site, 'index.html'), redirectTo(homeOf(descriptor)));
 }
 
 /** The application's home and Box view, or none for a project alone; every project of the store that kept a run. */
@@ -101,10 +101,9 @@ function momentOf(store: ProjectStore): Date {
 }
 
 /** Where the site opens: the application's home, or the project's report. */
-function homeOf(descriptor: HubDescriptor, store: ProjectStore): string {
+function homeOf(descriptor: HubDescriptor): string {
   if (descriptor.kind === 'application') return `applications/${encodeURIComponent(descriptor.name)}/`;
-  const project = store.projects().find((candidate) => candidate.name === descriptor.name);
-  return `projects/${encodeURIComponent(project?.id ?? descriptor.name)}/`;
+  return `projects/${encodeURIComponent(descriptor.id)}/`;
 }
 
 /**

@@ -33,12 +33,14 @@ const THEN_INTENTS: readonly (OperationIntent & { readonly group: ThenGroup })[]
 
 const WHEN_INTENTS: readonly OperationIntent[] = [
   { operation: 'ActorPerforms', tags: [], weight: 0 },
-  { operation: 'EventReceived', tags: [], clues: /\b(events?|arrives?|is received|receives?)\b/i, weight: 3 },
+  { operation: 'ActorInteractsWithUI', tags: ['screen'], weight: 0 },
+  { operation: 'MessageReceived', tags: [], clues: /\b(events?|arrives?|is received|receives?|messages? (is |are )?(published|delivered|consumed|emitted))\b/i, weight: 3 },
 ];
 
 /** What happens: the operations of the keyword, those the step suggests first, then those the project writes most. */
 export function whenOperationStep(project: EditorProject, stepText: string, translate: Translator): AskedStep {
-  return operationStep(project, { keyword: 'When', intents: WHEN_INTENTS, stepText }, translate);
+  const intents = project.isFront() ? WHEN_INTENTS : WHEN_INTENTS.filter((intent) => intent.operation !== 'ActorInteractsWithUI');
+  return operationStep(project, { keyword: 'When', intents, stepText }, translate);
 }
 
 /**

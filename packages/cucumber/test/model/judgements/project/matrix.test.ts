@@ -32,7 +32,7 @@ const STATUS: StepDeclaration = {
   pattern: 'the response status is {outcome}',
   source: 'statut',
   role: 'outcome',
-  operation: 'Result',
+  operation: 'HttpStatus',
   file: 'steps/api.steps.ts',
   line: 9,
 };
@@ -491,7 +491,7 @@ describe('buildMatrix', () => {
     });
   });
 
-  // The actor is read by type, whatever the placeholder is named; the action and the outcome by name.
+  // The actor is read by type, whatever the placeholder is named; the action by name.
   it('crosses an actor written {who:actor} the same way', () => {
     const namedActorCall: StepDeclaration = { ...CALL, pattern: '(a ){who:actor} calls {verb} {action}', source: 'appel nommé' };
 
@@ -579,7 +579,7 @@ describe('buildMatrix', () => {
       pattern: 'inventory confirms an order:',
       source: 'inventory confirms an order:',
       role: 'action',
-      operation: 'EventReceived',
+      operation: 'MessageReceived',
       receives: 'orderConfirmed',
       file: 'steps.ts',
       line: 1,

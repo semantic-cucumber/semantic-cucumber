@@ -30,10 +30,24 @@ describe('the routes of the projects in a served report', () => {
     expect(resolveProjectRoute('/projects/orders/execution', choices)).toEqual({ kind: 'current', route: '/execution' });
   });
 
+  it('serves the current project live even when it has a report of its own, never that frozen file', () => {
+    const withReport = choices.map((choice) => (choice.current ? { ...choice, report: path.join(home, 'front.html') } : choice));
+    const render = withProjectRoutes((route) => `live ${route}`, () => withReport, createTranslator(CATALOGS.en, 'en'));
+
+    expect(render('/projects/orders/execution')).toBe('live /execution');
+  });
+
   it('accepts the id with the hash of the path, which a link may carry', () => {
     const hashed = hashedProjectId({ path: '/back', name: 'orders' });
 
     expect(resolveProjectRoute(`/projects/${hashed}/`, choices)).toEqual({ kind: 'current', route: '/' });
+  });
+
+  it('serves, of the clones of one project, the one played last when a link carries the id they share', () => {
+    const clone = (folder: string, lastRun: string): ProjectChoice => ({ id: hashedProjectId({ path: folder, name: 'orders' }), name: 'orders', path: folder, lastRun, current: false });
+    const clones = [clone('/exports/orders', '2026-12-01T10:00:00.000Z'), clone('/work/orders', '2026-12-20T10:00:00.000Z')];
+
+    expect(resolveProjectRoute('/projects/orders/', clones)).toEqual({ kind: 'noReport', choice: clones[1] });
   });
 
   it('serves another project by the last report it wrote, and says so of one without', () => {

@@ -1,10 +1,11 @@
 import path from 'node:path';
 import { AstBuilder, GherkinClassicTokenMatcher, Parser } from '@cucumber/gherkin';
-import { IdGenerator, StepKeywordType, type Scenario } from '@cucumber/messages';
+import { IdGenerator, StepKeywordType, type GherkinDocument, type Scenario } from '@cucumber/messages';
 import type { NarrativeRole } from '../../vocabulary/steps/narrative-role';
 import { playedScenarioName, scenarioKey, withExampleValues } from '../../vocabulary/scenario-identity';
 import { useCaseTagOf, type UseCaseTagReading } from '../../vocabulary/use-case-tag';
 import { diskSources, type ProjectSources } from './project-sources';
+import { unreadableFeatureOf } from '../../support/failures/unreadable-feature';
 import { posixPath } from '../../support/posix-path';
 
 export interface StepOccurrence {
@@ -19,6 +20,10 @@ export interface StepOccurrence {
   readonly scenarioLine: number;
   /** The scenario as the run knows it: file, case line and the name Cucumber gives it. */
   readonly key: string;
+  /** The `Rule` its scenario is written under. */
+  readonly rule?: string;
+  /** The line of the `Examples` row its scenario plays. */
+  readonly exampleLine?: number;
   /** The use case its scenario tests, by its `@use-case` tag; absent reads as none. */
   readonly useCaseTag?: UseCaseTagReading;
 }
@@ -32,8 +37,7 @@ const ROLE_OF_KEYWORD_TYPE: Partial<Record<StepKeywordType, NarrativeRole>> = {
 
 /** The official parser rather than a line reader: doc strings, tables, comments and tags are traps it already handles. */
 export function readFeature(file: string, root: string, sources: ProjectSources = diskSources): StepOccurrence[] {
-  const parser = new Parser(new AstBuilder(IdGenerator.uuid()), new GherkinClassicTokenMatcher());
-  const document = parser.parse(sources.read(file));
+  const document = parsedFeature(file, sources.read(file));
   const relative = posixPath(path.relative(root, file) || path.basename(file));
   const found: StepOccurrence[] = [];
 
@@ -41,27 +45,8 @@ export function readFeature(file: string, root: string, sources: ProjectSources 
   // set from the scenario using it, and the branches view lost exactly what it looks for.
   const background: Step[] = [];
 
-  const emit = (scenario: Scenario, inherited: readonly Step[]): void => {
-    const steps = [...inherited, ...roled(scenario.steps)];
-
-    // An outline is a template: read as is, it put « GET <endpoint> » in the model instead of the Examples' routes.
-    for (const { cells, values, line, rowId } of casesOf(scenario)) {
-      const key = scenarioKey(relative, line ?? scenario.location.line, withExampleValues(scenario.name, values));
-      const useCaseTag = useCaseTagOf(document, rowId === undefined ? [scenario.id] : [scenario.id, rowId]);
-      for (const step of steps) {
-        found.push({
-          text: withExampleValues(step.text, values),
-          role: step.role,
-          keyword: step.keyword,
-          feature: relative,
-          scenario: playedScenarioName(scenario.name, cells === undefined ? undefined : { cells, values }),
-          line: step.line,
-          scenarioLine: scenario.location.line,
-          key,
-          useCaseTag,
-        });
-      }
-    }
+  const emit = (scenario: Scenario, inherited: readonly Step[], rule?: string): void => {
+    found.push(...occurrencesOf(scenario, [...inherited, ...roled(scenario.steps)], { document, feature: relative, rule }));
   };
 
   for (const child of document.feature?.children ?? []) {
@@ -84,13 +69,37 @@ export function readFeature(file: string, root: string, sources: ProjectSources 
           continue;
         }
         if (ruleChild.scenario !== undefined) {
-          emit(ruleChild.scenario, [...background, ...ruleBackground]);
+          emit(ruleChild.scenario, [...background, ...ruleBackground], child.rule.name);
         }
       }
     }
   }
 
   return found;
+}
+
+/** The steps of a scenario as it plays them. An outline is a template: read as is, it put « GET <endpoint> » in the model instead of the Examples' routes. */
+function occurrencesOf(scenario: Scenario, steps: readonly Step[], { document, feature, rule }: { readonly document: GherkinDocument; readonly feature: string; readonly rule: string | undefined }): StepOccurrence[] {
+  return casesOf(scenario).flatMap(({ cells, values, line, rowId }) => {
+    const played = {
+      feature,
+      scenario: playedScenarioName(scenario.name, cells === undefined ? undefined : { cells, values }),
+      scenarioLine: scenario.location.line,
+      key: scenarioKey(feature, line ?? scenario.location.line, withExampleValues(scenario.name, values)),
+      ...(rule === undefined ? {} : { rule }),
+      ...(line === undefined ? {} : { exampleLine: line }),
+      useCaseTag: useCaseTagOf(document, rowId === undefined ? [scenario.id] : [scenario.id, rowId]),
+    };
+    return steps.map((step) => ({ ...played, text: withExampleValues(step.text, values), role: step.role, keyword: step.keyword, line: step.line }));
+  });
+}
+
+function parsedFeature(file: string, content: string): GherkinDocument {
+  try {
+    return new Parser(new AstBuilder(IdGenerator.uuid()), new GherkinClassicTokenMatcher()).parse(content);
+  } catch (error) {
+    throw unreadableFeatureOf(file, error);
+  }
 }
 
 interface Step {

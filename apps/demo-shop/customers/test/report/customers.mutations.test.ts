@@ -1,8 +1,12 @@
+import { keptUnder } from '../../../../../tools/report-mutations/kept-values';
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { runOf } from '../../../../../tools/report-mutations/expectations';
 import { reportMutations, type MutationHandle } from '../../../../../tools/report-mutations/report-suite';
+import { backWaysForwardShown, guidanceItemsShown } from '../../../../../tools/report-mutations/ways-forward';
+import { holesSheetShown, showsEffect } from '../../../../../tools/report-mutations/holes-screen';
 
 const customers = reportMutations('apps/demo-shop/customers', { stack: 'mysql,kafka' });
 const facts = customers.sweep.without.Then.Fact().mutants;
@@ -18,8 +22,32 @@ const named = customers.edited('../../semantic-cucumber.json', [
   ['  "application": "demo-shop",\n', '  "application": "demo-shop",\n  "secrets": { "mask": ["email"], "show": ["password_hash"] },\n'],
 ]);
 
+// A new account checked against constraints it cannot meet: more than three failed logins, and a password hash written by the author.
+const unmetConstraints = customers.edited('steps/accounts.steps.ts', [
+  [
+    "created.should.contain({ id: ValueIs.present(), email, name, password_hash: ValueIs.present(), status: 'ACTIVE' })",
+    "created.should.contain({ id: ValueIs.present(), email, name, failed_logins: ValueIs.greaterThan(3), password_hash: ValueIs.oneOf('not-the-hash'), status: 'ACTIVE' })",
+  ],
+]);
+
 beforeAll(() => customers.play(), 20 * 60_000);
 afterAll(() => customers.cleanUp());
+
+describe('a constraint of ValueIs', () => {
+  it('passes on a new account that has an identifier and a password hash, whatever their values', () => {
+    expect(customers.scenario('A visitor creates an account')).toPass();
+  });
+
+  it('fails a real run when no account meets it, written alike in the console and in the report, a value the author wrote masked', () => {
+    const { run } = runOf({ model: unmetConstraints.report, scenario: 'A visitor creates an account' });
+    const failure = run.steps?.find((step) => step.status === 'failed')?.message ?? '';
+
+    expect(failure).toContain('failed_logins: ValueIs.greaterThan(3)');
+    expect(failure).not.toContain('not-the-hash');
+    expect(unmetConstraints.printed.runConsole).toContain('failed_logins: ValueIs.greaterThan(3)');
+    expect(unmetConstraints.printed.runConsole).not.toContain('not-the-hash');
+  });
+});
 
 describe('every fact the suite checks', () => {
   for (const mutant of facts.filter((mutant) => !onTheBus(mutant))) {
@@ -49,6 +77,31 @@ describe('a status no longer asserted', () => {
 
   it('costs the report one covered case', () => {
     expect(alone.change((shown) => shown.synthesis.score.coveredCases)).toBe(-1);
+  });
+});
+
+// The seven cases are those the score of the suite as written says missing, none of them written. The two holes:
+// customers announces the deletion of an account on its bus, which no Then of delete-account.feature checks, and a wrong
+// password counts a failed sign-in in the customers table (mysql-customer-store.ts:32, the default stack), which no Then of
+// sign-in.feature:16 checks. « Choose the default address » covers its nominal case alone and owes three more.
+describe('the call to action of the home', () => {
+  it('asks to write the missing cases, then to check the unchecked effects, then to test beyond the nominal case', () => {
+    expect(backWaysForwardShown(customers.report)).toEqual([
+      { kind: 'cases', count: 7 },
+      { kind: 'holes', count: 2 },
+      { kind: 'shallow', count: 1 },
+    ]);
+    expect(guidanceItemsShown(customers.report, 'cases')).toEqual([
+      { label: 'Add a delivery address', detail: 'unauthenticated' },
+      { label: 'Choose the default address', detail: 'unauthenticated, forbidden, resource not found' },
+      { label: "Read a customer's account", detail: 'unauthenticated, resource not found' },
+      { label: "Read a customer's default address", detail: 'unauthenticated' },
+    ]);
+    const holes = holesSheetShown(customers.report);
+    expect(holes.map((block) => block.useCase).sort()).toEqual(['Delete my account', 'Sign in']);
+    expect(showsEffect(holes.find((block) => block.useCase === 'Delete my account')!.effects, 'bus:customers')).toBe(true);
+    expect(showsEffect(holes.find((block) => block.useCase === 'Sign in')!.effects, 'db:customers.customers')).toBe(true);
+    expect(guidanceItemsShown(customers.report, 'shallow')).toEqual([{ label: 'Choose the default address', detail: null }]);
   });
 });
 
@@ -197,10 +250,10 @@ describe('the secrets a run handles', () => {
 
   // accounts/delete-account.feature: an account deleted keeps an empty hash, which tells it was erased and stays shown.
   it('masks the hash of a password in the rows of the customers database', () => {
-    const facts = runFacts();
+    const hashes = runFacts().split('\n').flatMap((facts) => keptUnder(JSON.parse(facts), 'password_hash'));
 
-    expect(facts).toContain(String.raw`\"password_hash\":\"<redacted>\"`);
-    expect(facts).not.toMatch(/\\"password_hash\\":\\"(?!<redacted>|\\")/);
+    expect(hashes).toContain('<redacted>');
+    expect(hashes.filter((hash) => hash !== '<redacted>' && hash !== '')).toEqual([]);
   });
 });
 

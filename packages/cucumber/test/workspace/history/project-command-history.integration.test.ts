@@ -7,6 +7,7 @@ import {
   lastRunOfTheProject,
   leaveOutForGood,
   libraryRun,
+  libraryRunUnderCi,
   machineStore,
   PROJECT_NAME,
   projectFolder,
@@ -14,6 +15,8 @@ import {
   runProjectCommand,
   runsShownFromTheFiles,
   scenarioFeature,
+  storeLeftForCollect,
+  suiteModelText,
   suitePlayedByTheLastRun,
   write,
 } from './project-probe';
@@ -56,6 +59,20 @@ describe('a run of the library', () => {
     expect(run.status, String(run.stdout) + String(run.stderr)).toBe(0);
     expect(historyPoints()).toBe(1);
   }, 120_000);
+
+  it('under CI, leaves in its reports the store a collect gathers', () => {
+    const run = libraryRunUnderCi();
+
+    expect(run.status, String(run.stdout) + String(run.stderr)).toBe(0);
+    expect(storeLeftForCollect()).toBe(true);
+  }, 120_000);
+
+  it('under CI, leaves no store for a collect after a run narrowed to a feature', () => {
+    const run = libraryRunUnderCi('features/first.feature');
+
+    expect(run.status, String(run.stdout) + String(run.stderr)).toBe(0);
+    expect(storeLeftForCollect()).toBe(false);
+  }, 120_000);
 });
 
 describe('a run on a stack narrower than the default one', () => {
@@ -64,16 +81,16 @@ describe('a run on a stack narrower than the default one', () => {
     write('features/first.feature', `@narrow\n${scenarioFeature('First')}`);
     const complete = libraryRun();
     expect(complete.status, String(complete.stdout) + String(complete.stderr)).toBe(0);
-    const suiteModel = fs.readFileSync(path.join(projectFolder(), 'reports', `${PROJECT_NAME}.model.json`), 'utf8');
+    const suiteModel = suiteModelText();
 
     const narrow = libraryRun('--stack', 'narrow');
 
     expect(narrow.status, String(narrow.stdout) + String(narrow.stderr)).toBe(0);
     const store = machineStore();
     const tracks = store.history.tracks(PROJECT_NAME);
-    expect(tracks.flatMap((track) => store.history.track(PROJECT_NAME, track).map((point) => point.stack)).sort()).toEqual(['full', 'narrow']);
-    expect(tracks.flatMap((track) => store.keptStacks(PROJECT_NAME, track))).toEqual(['full', 'narrow']);
-    expect(fs.readFileSync(path.join(projectFolder(), 'reports', `${PROJECT_NAME}.model.json`), 'utf8')).toBe(suiteModel);
+    expect(tracks.flatMap((track) => store.history.track(PROJECT_NAME, track).map((point) => point.played.stack)).sort()).toEqual(['full', 'narrow']);
+    expect(tracks.flatMap((track) => store.keptRuns(PROJECT_NAME).stacks(track))).toEqual(['full', 'narrow']);
+    expect(suiteModelText()).toBe(suiteModel);
   }, 240_000);
 });
 
@@ -168,14 +185,16 @@ describe('the run of reference of a project, read from the files of its runs', (
     expect(runsShownFromTheFiles()).toEqual({ complete: false, partial: { played: 1, total: 2 } });
   }, 120_000);
 
-  it('stays the whole run after a run of the library narrowed to a feature, told as a partial one played since', () => {
+  it('stays the whole run after a run of the library narrowed to a feature, its model untouched, told as a partial one played since', () => {
     const whole = libraryRun();
     expect(whole.status, String(whole.stdout) + String(whole.stderr)).toBe(0);
+    const suiteModel = suiteModelText();
 
     const narrowed = libraryRun('features/first.feature');
 
     expect(narrowed.status, String(narrowed.stdout) + String(narrowed.stderr)).toBe(0);
     expect(runsShownFromTheFiles()).toEqual({ complete: true, partial: { played: 1, total: 2 } });
+    expect(suiteModelText()).toBe(suiteModel);
   }, 240_000);
 });
 

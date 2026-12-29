@@ -1,9 +1,9 @@
-import { TableRowsWatch, type Instances, type RowsLimits, type SqlDriver, type TableChange, type WatchedRows } from '@semantic-cucumber/system';
-import { sqlRows } from '@semantic-cucumber/system/internal';
-import type { AnyObservable } from '../observation';
+import { type SqlDriver } from '@semantic-cucumber/system';
+import { type Instances, TableRowsWatch, type RowsLimits, type TableChange, type WatchedRows, sqlRows } from '@semantic-cucumber/system/internal';
 import type { StepWatcher } from '../observed-steps';
 import { bareNameOf, ignoredTables } from './table-names';
 import type { Touch } from '../../../model/facts/run/observed-run';
+import type { SystemRegistry } from '../../systems/systems';
 
 /** A database of the infra, its rows and the tables it lists. */
 export interface ObservedDatabase {
@@ -30,7 +30,7 @@ export class TableTouches implements StepWatcher {
 
   constructor(
     private readonly databases: () => readonly ObservedDatabase[],
-    private readonly declaredStates: () => readonly AnyObservable[],
+    private readonly systems: Pick<SystemRegistry, 'declaredStates'>,
     private readonly ignore: readonly string[],
     private readonly limits: RowsLimits,
   ) {}
@@ -66,7 +66,7 @@ export class TableTouches implements StepWatcher {
   /** The tables the project declares that the catalogue of the current base does not list: another base's. */
   private declaredElsewhere(instance: string, listed: readonly string[]): string[] {
     const bare = new Set(listed);
-    const declared = this.declaredStates()
+    const declared = this.systems.declaredStates()
       .map((state) => state.storedTable)
       .filter((stored) => stored?.instance === instance && !bare.has(bareNameOf(stored.table)))
       .map((stored) => stored!.table);
@@ -75,7 +75,7 @@ export class TableTouches implements StepWatcher {
 
   /** The view of the whole table names it, rather than a slice of it: its system, and the table's key in it. */
   private ownerOf(instance: string, table: string): { readonly systemKey: string; readonly part: string } | undefined {
-    const whole = this.declaredStates().find(
+    const whole = this.systems.declaredStates().find(
       (state) => state.storedTable?.instance === instance && !state.storedTable.sliced && sameTable(state.storedTable.table, table),
     );
     if (whole?.storedTable === undefined) return undefined;

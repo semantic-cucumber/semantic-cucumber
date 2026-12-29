@@ -25,7 +25,7 @@ const closeAccount = Operation.command({
   match: { method: 'DELETE', path: '/customers/me' },
 });
 
-export const customers = Systems.ExternalAPI.create({
+export const customers = Systems.ExternalApi.create({
   name: 'customers',
   operations: { signIn, myProfile, addAddress, makeDefaultAddress, closeAccount },
 });

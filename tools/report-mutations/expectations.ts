@@ -3,10 +3,13 @@ import { isDecidable } from '../../packages/cucumber/src/model/judgements/projec
 import type { ReportModel } from '../../packages/cucumber/src/model/judgements/project/model';
 import { rightsViewOf } from '../../packages/cucumber/src/report/pages/run-report/back/rights/rights-view';
 import type { UndeclaredCall, UndeclaredTable } from '../../packages/cucumber/src/model/facts/run/observed-run';
+import type { ScenarioStatus } from '../../packages/cucumber/src/model/facts/run/execution';
 import { boxContextOf, runOfScenario, type BoxModel } from '../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/scenario/box/box-reading';
 import { scenarioFlowOf, scenarioHeadOf } from '../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/scenario/box/scenario-head';
 import { runKeyOf } from '../../packages/cucumber/src/vocabulary/scenario-identity';
 import { reportScreensOf } from '../report-views/screens';
+import { backHomeCardsOf } from './ways-forward';
+import { useCaseSheetOf } from '../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/use-cases/sheet/use-case-sheet';
 
 /** A failure message, or nothing when the report shows what was expected. */
 export type Verdict = string | undefined;
@@ -69,10 +72,36 @@ export function runOf({ model, scenario }: ScenarioInReport) {
   return { entry, run };
 }
 
+export interface ScenarioNotPassed {
+  readonly key: string;
+  readonly status: ScenarioStatus;
+  readonly brokenStep?: string;
+}
+
+export function scenariosNotPassed(model: ReportModel): ScenarioNotPassed[] {
+  return Object.entries(model.execution?.byScenario ?? {})
+    .filter(([, run]) => run.status !== 'passed')
+    .map(([key, run]) => {
+      const brokenStep = failureCauseOf(run);
+      return { key, status: run.status, ...(brokenStep === undefined ? {} : { brokenStep }) };
+    });
+}
+
+// A hook that fails leaves its steps skipped: the cause is then the hook's own.
+function failureCauseOf(run: ReturnType<typeof runOf>['run']): string | undefined {
+  const broken = run.steps?.find((step) => step.status !== 'passed' && step.status !== 'skipped');
+  if (broken !== undefined) return broken.message === undefined ? broken.text : `${broken.text} — ${broken.message}`;
+  const hooks = run.failedHooks?.map((hook) => `${hook.kind} hook — ${hook.message}`) ?? [];
+  return hooks.length === 0 ? undefined : hooks.join('; ');
+}
+
 /** A mutant that fails proves nothing about what the report sees: the scenario stopped before its end. */
 export function playedThrough(subject: ScenarioInReport, role: string): Verdict {
   const { run } = runOf(subject);
-  return run.status === 'passed' ? undefined : `The ${role} "${subject.scenario}" did not pass (${run.status}): nothing can be judged on it.`;
+  if (run.status === 'passed') return undefined;
+  const failureCause = failureCauseOf(run);
+  const cause = failureCause === undefined ? '' : ` It broke on: ${failureCause}`;
+  return `The ${role} "${subject.scenario}" did not pass (${run.status}): nothing can be judged on it.${cause}`;
 }
 
 /** A mutant meant to fail that passed shows nothing of what a failure leaves behind. */
@@ -128,16 +157,8 @@ export function testGapsOffered(model: ReportModel, expected: readonly (readonly
 
 /** The reasons the way forward « Fill the holes » of the home gives, each with its count, the main one first. */
 export function testGapsOfferedOn(model: ReportModel): (readonly [reason: string, count: unknown])[] {
-  const { tracks } = reportScreensOf(model, new Date(0)).home as { readonly tracks: { readonly shown: readonly TestGapsCard[]; readonly folded: readonly TestGapsCard[] } };
-  const card = [...tracks.shown, ...tracks.folded].find(({ kind }) => kind === 'holes');
+  const card = backHomeCardsOf(model).find(({ kind }) => kind === 'holes');
   return card === undefined ? [] : [[reasonNamedBy(card.unit.key), card.n] as const, ...(card.others ?? []).map(({ key, params }) => [reasonNamedBy(key), params?.['count']] as const)];
-}
-
-interface TestGapsCard {
-  readonly kind: string;
-  readonly n: number;
-  readonly unit: { readonly key: string };
-  readonly others?: readonly { readonly key: string; readonly params?: Readonly<Record<string, unknown>> }[];
 }
 
 function reasonNamedBy(key: string): string {
@@ -340,6 +361,11 @@ export function dependenciesSaidOnSheet(model: ReportModel, action: string, pill
   const summary = Object.entries(sheets).find(([name]) => name === action || name.startsWith(`${action} · `))?.[1].dependencies?.summary;
   const said = summary ? `${summary.covered.text.key} beside ${summary.said.params.tested} of ${summary.said.params.total}` : 'nothing';
   return said === `${pill} beside ${tested} of ${owed}` ? undefined : `The sheet of "${action}" says of its dependencies ${said}, not ${pill} beside ${tested} of ${owed}.`;
+}
+
+/** The effects the sheet of a use case says its scenarios check, each as its system then its label. */
+export function effectsOnSheet(model: ReportModel, action: string): string[] {
+  return useCaseSheetOf(actionNamed(model, action), model as never).effects.map((effect) => `${effect.system} ${effect.label}`);
 }
 
 export function actionShown(model: ReportModel, description: string): Verdict {

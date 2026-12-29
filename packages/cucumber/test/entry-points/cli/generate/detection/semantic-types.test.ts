@@ -66,7 +66,7 @@ import { back } from '@semantic-cucumber/system';
 
 initSemantics({
   actors: {},
-  infra: back({ baseUrl }).withBus({ url, messageFactories: { customers: (eventName, payload) => ({ type: eventName, payload }) } }),
+  infra: back({ baseUrl }).withBus({ url, messageFactories: { customers: (messageName, payload) => ({ type: messageName, payload }) } }),
 });
 `;
     const browser = `export const infra = front({ baseUrl }).withPush('websocket', { url: '**/live', messageFactories: { relay: toRelay } });`;
@@ -132,5 +132,46 @@ describe('the types of an actor the library declares', () => {
 
     expect(source).toContain("import type { Actors as LibraryActors } from '@semantic-cucumber/cucumber';");
     expect(source).toContain('    visitor: InstanceType<typeof LibraryActors.Anonymous>;');
+  });
+
+  it('follows an actor of a front to the entry it comes from, augmenting the package all the same', () => {
+    const source = semanticTypesSource("import { initSemantics } from '@semantic-cucumber/cucumber';\nimport { Actors } from '@semantic-cucumber/cucumber/front';\n\ninitSemantics({ actors: { visitor: Actors.Anonymous } });\n");
+
+    expect(source).toContain("import type { Actors as LibraryFrontActors } from '@semantic-cucumber/cucumber/front';");
+    expect(source).toContain('    visitor: InstanceType<typeof LibraryFrontActors.Anonymous>;');
+    expect(source).toContain("declare module '@semantic-cucumber/cucumber' {");
+  });
+
+  it('names apart the actors of the two entries, when init.ts imports both', () => {
+    const source = semanticTypesSource("import { Actors } from '@semantic-cucumber/cucumber/front';\nimport { Actors as BackActors } from '@semantic-cucumber/cucumber';\n\ninitSemantics({ actors: { visitor: Actors.Anonymous, billing: BackActors.Service } });\n");
+
+    expect(source).toContain('    visitor: InstanceType<typeof LibraryFrontActors.Anonymous>;');
+    expect(source).toContain('    billing: InstanceType<typeof LibraryActors.Service>;');
+  });
+});
+
+describe('the generated file once a formatter rewrote it', () => {
+  const rewritten = (actors: string, suite = '') =>
+    `declare module '@semantic-cucumber/cucumber' {\n${actors}\n\n${suite}  interface SemanticTypesLoaded {\n    loaded: true;\n  }\n}\n\nexport {};\n`;
+
+  it('reads no name in an empty interface closed on its opening line', () => {
+    expect(generatedTypeNames(rewritten('  interface SemanticActors {}'))).toEqual([]);
+  });
+
+  it('names only the actor declared since, not what the next interface holds', () => {
+    expect(semanticTypesDrift(rewritten('  interface SemanticActors {}'), ['customer'])).toEqual({ missing: ['customer'], stale: [] });
+  });
+
+  it('reads a name written between double quotes', () => {
+    const actors = '  interface SemanticActors {\n    customer: InstanceType<typeof Customer>;\n    "guest customer": InstanceType<typeof Guest>;\n  }';
+    const suite = '  interface SemanticTypes {\n    "order id": number;\n  }\n\n';
+
+    expect(generatedTypeNames(rewritten(actors, suite))).toEqual(['customer', 'guest customer', 'order id']);
+  });
+
+  it('reads each interface apart when an empty one comes before a filled one', () => {
+    const suite = '  interface SemanticTypes {\n    orderId: number;\n  }\n\n  interface SemanticTypeNames {}\n\n';
+
+    expect(generatedTypeNames(rewritten('  interface SemanticActors {}', suite))).toEqual(['orderId']);
   });
 });

@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { REPOSITORY_ROOT } from '../../../package-paths';
-import { cucumberConfigurationFile, suiteConfigurationFile, cucumberProfilesOf, profilesWithoutConfiguration, nodeStripsTypes, resolveFromProject, stepLoadingOf, inModulePackage, resolveImportFromProject, typeScriptLoaderActive, typeScriptPreparation, withOnlyRunExecutionReport } from '../../../../src/entry-points/cli/run/run-loader';
+import { cucumberConfigurationFile, suiteConfigurationFile, cucumberProfilesOf, profilesWithoutConfiguration, nodeStripsTypes, resolveFromProject, stepLoadingOf, resolveImportFromProject, typeScriptLoaderActive, typeScriptPreparation, withOnlyRunExecutionReport } from '../../../../src/entry-points/cli/run/run-loader';
 
 describe('typeScriptPreparation', () => {
   it('registers tsx for TypeScript steps loaded as ES modules, when the project has it', () => {
@@ -217,38 +217,5 @@ describe('how steps load without a Cucumber configuration of the project', () =>
   it('imports the steps as modules when ts-node does not resolve, whatever their package', () => {
     expect(stepLoadingOf({ tsNodeResolvable: false, stepsInModulePackage: false })).toBe('import');
     expect(stepLoadingOf({ tsNodeResolvable: false, stepsInModulePackage: true })).toBe('import');
-  });
-});
-
-describe('inModulePackage', () => {
-  const made: string[] = [];
-  afterEach(() => made.splice(0).forEach((directory) => fs.rmSync(directory, { recursive: true, force: true })));
-
-  function project(manifest: Record<string, unknown> | undefined): string {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'semantic-package-type-'));
-    made.push(root);
-    if (manifest !== undefined) fs.writeFileSync(path.join(root, 'package.json'), JSON.stringify(manifest));
-    fs.mkdirSync(path.join(root, 'test/integration'), { recursive: true });
-    return root;
-  }
-
-  it('is read from the nearest package.json up from the folder', () => {
-    expect(inModulePackage(path.join(project({ type: 'module' }), 'test/integration'))).toBe(true);
-    expect(inModulePackage(path.join(project({ type: 'commonjs' }), 'test/integration'))).toBe(false);
-    expect(inModulePackage(path.join(project({ name: 'shop' }), 'test/integration'))).toBe(false);
-  });
-
-  it('is false for a package.json that cannot be read', () => {
-    const root = project(undefined);
-    fs.writeFileSync(path.join(root, 'package.json'), '{ "type": "module",');
-
-    expect(inModulePackage(path.join(root, 'test/integration'))).toBe(false);
-  });
-
-  it('is the nearest package.json that decides, a nested one included', () => {
-    const root = project({ type: 'module' });
-    fs.writeFileSync(path.join(root, 'test/package.json'), JSON.stringify({ type: 'commonjs' }));
-
-    expect(inModulePackage(path.join(root, 'test/integration'))).toBe(false);
   });
 });

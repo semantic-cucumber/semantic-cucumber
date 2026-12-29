@@ -73,14 +73,14 @@ export const SOURCES: FixtureFile[] = [
       import { Systems, table } from '@semantic-cucumber/system';
       class BaseOrderDb extends Systems.SqlDatabase.with({ name: 'db:order', tables: { order: table('order', { key: 'id' }) } }) {}
       export class OrderDb extends BaseOrderDb {}
-      export const orderDb = new OrderDb();
+      export const orderDb = OrderDb.create();
     `,
   },
   {
     path: 'semantics/systems/customers.ts',
     text: `
       import { Systems } from '@semantic-cucumber/system';
-      export const customers = Systems.ExternalAPI.create({ backend: 'customers', name: 'profiles', operations: { addAddress } });
+      export const customers = Systems.ExternalApi.create({ backend: 'customers', name: 'profiles', operations: { addAddress } });
     `,
   },
   {

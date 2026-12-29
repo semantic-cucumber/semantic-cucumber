@@ -16,7 +16,7 @@ const PRODUCER = /^[\w.-]+$/;
 const WIRE_NAME = /^\S+$/;
 const EVENT_STEPS = 4;
 
-type DeclaredEvent = ReturnType<EditorProject['declaredEvents']>[number];
+type DeclaredEvent = ReturnType<EditorProject['declaredMessages']>[number];
 
 /** The event a step delivers: its constant, the file it is imported from, and what declaring it writes, when new. */
 export interface EventPicked {
@@ -27,7 +27,7 @@ export interface EventPicked {
 
 /** One the project declares, grouped by the service that publishes it, or a new one: asked at once when none is. */
 export function eventPicked(ask: (step: AskedStep) => string, project: EditorProject, translate: Translator): EventPicked {
-  const events = project.declaredEvents();
+  const events = project.declaredMessages();
   const chosen = events.length === 0 ? NEW_EVENT : ask(eventStep(events, translate));
   const known = events.find((event) => event.name === chosen);
   if (known !== undefined) return { name: known.name, file: known.file };
@@ -55,7 +55,7 @@ function eventStep(events: readonly DeclaredEvent[], translate: Translator): Ask
   };
 }
 
-/** Who publishes it, on which topic, under which names: what `generate use-case --new-event` asks. */
+/** Who publishes it, on which topic, under which names: what `generate use-case --new-message` asks. */
 function newEventAsked(ask: (step: AskedStep) => string, events: readonly DeclaredEvent[], translate: Translator): NewEvent {
   const producers = [...new Set(events.flatMap((event) => (event.producer === undefined ? [] : [event.producer])))].sort();
   const producer = pickedOrTyped(ask, producers, 'eventProducer', 'newProducer', eventGroup(1, translate), translate);
@@ -116,12 +116,12 @@ export function eventDeclaredCheck(project: EditorProject, step: string, value: 
     case 'eventId': {
       if (!WIRE_NAME.test(typed)) return { ok: false, message: translate('editor.wizard.definition.event.eventId.invalid') };
       const topic = topicAnswered(answers);
-      const carried = project.declaredEvents().find((event) => event.topic === topic && event.id === typed);
+      const carried = project.declaredMessages().find((event) => event.topic === topic && event.id === typed);
       return carried === undefined ? { ok: true } : { ok: false, message: translate('editor.wizard.definition.event.eventId.taken', { topic: carried.topic, id: typed, name: carried.name, file: shown(carried.file) }) };
     }
     case 'eventConstant': {
       if (!USE_CASE_NAME.test(typed)) return { ok: false, message: translate('editor.wizard.definition.event.eventConstant.invalid') };
-      const declared = project.declaredEvents().find((event) => event.name === typed);
+      const declared = project.declaredMessages().find((event) => event.name === typed);
       return declared === undefined ? { ok: true } : { ok: false, message: translate('editor.wizard.definition.event.eventConstant.taken', { name: typed, file: shown(declared.file) }) };
     }
     default:

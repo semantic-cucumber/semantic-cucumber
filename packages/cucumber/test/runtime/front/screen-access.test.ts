@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { SessionState } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { AnonymousActor } from '../../../src/runtime/actors/actor';
 import type { Presented } from '../../../src/runtime/actors/authentication';
 import type { ActRecord } from '../../../src/model/facts/run/observed-run';
@@ -7,10 +7,10 @@ import { ScreenAccess } from '../../../src/runtime/front/screen-access';
 import type { SessionPort } from '../../../src/runtime/front/browser-session';
 
 class FakeBrowser implements SessionPort {
-  storage: Record<string, string> = {};
+  localStorage: Record<string, string> = {};
 
-  async readSession(): Promise<SessionState> {
-    return { cookies: {}, storage: { ...this.storage }, sessionStorage: {} };
+  async readSession(): Promise<Adapters.SessionState> {
+    return { cookies: {}, localStorage: { ...this.localStorage }, sessionStorage: {} };
   }
 
   async applySession(): Promise<void> {}
@@ -43,7 +43,7 @@ describe('ScreenAccess', () => {
     const { browser, screen, visitor } = setUp();
     await screen.beginSignIn(visitor);
     await screen.gesture(visitor, anonymous);
-    browser.storage.token = 'token-of-alice';
+    browser.localStorage.token = 'token-of-alice';
 
     await screen.settle();
 
@@ -53,7 +53,7 @@ describe('ScreenAccess', () => {
   it('keeps the visitor signed in through the form for its next gestures, though it presents nothing itself', async () => {
     const { browser, screen, visitor } = setUp();
     await screen.beginSignIn(visitor);
-    browser.storage.token = 'token-of-alice';
+    browser.localStorage.token = 'token-of-alice';
 
     await screen.gesture(visitor, anonymous);
 
@@ -73,7 +73,7 @@ describe('ScreenAccess', () => {
   // What was there before the sign-in is the app's or another actor's: only what it adds is a session.
   it('does not take what was in the browser before the sign-in for a session', async () => {
     const { browser, screen, visitor } = setUp();
-    browser.storage.cart = '2 items';
+    browser.localStorage.cart = '2 items';
     await screen.beginSignIn(visitor);
     await screen.gesture(visitor, anonymous);
 
@@ -85,7 +85,7 @@ describe('ScreenAccess', () => {
   it('forgets who acted and who signed in between two scenarios', async () => {
     const { browser, screen, visitor } = setUp();
     await screen.beginSignIn(visitor);
-    browser.storage.token = 'token-of-alice';
+    browser.localStorage.token = 'token-of-alice';
     await screen.gesture(visitor, anonymous);
 
     screen.forget();

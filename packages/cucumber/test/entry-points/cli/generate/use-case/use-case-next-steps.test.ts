@@ -67,37 +67,37 @@ describe('the next step once a use case is declared', () => {
     );
   });
 
-  it('says to deliver its event with When.EventReceived, for a use case an event triggers', () => {
+  it('says to deliver its message with When.MessageReceived, for a use case a message triggers', () => {
     const text = useCaseNextSteps({ description: 'Reorder the missing stock', name: 'reorderStock', domain: 'catalog', trigger: { kind: 'event', event: 'stockShortage' } }, translate);
 
-    expect(text).toContain('➜ Next step: play this use case in a scenario, with When.EventReceived\n  in a steps file:\n');
-    expect(text).toContain("When.EventReceived('reorder the missing stock:',\n      (incoming: IncomingEvent, { docString: payload }) => incoming.deliver(stockShortage, payload));");
-    expect(text).toContain('then, on the scenario, the tag that names this use case among those the event triggers:\n    @use-case:reorderStock');
+    expect(text).toContain('➜ Next step: play this use case in a scenario, with When.MessageReceived\n  in a steps file:\n');
+    expect(text).toContain("When.MessageReceived('reorder the missing stock:',\n      (incoming: MessageDelivery, { docString: payload }) => incoming.deliver(stockShortage, payload));");
+    expect(text).toContain('then, on the scenario, the tag that names this use case among those the message triggers:\n    @use-case:reorderStock');
   });
 
-  it('says to complete the payload type of an event it created', () => {
+  it('says to complete the payload type of a message it created', () => {
     const text = useCaseNextSteps(
       { description: 'Reorder the missing stock', name: 'reorderStock', domain: 'catalog', trigger: { kind: 'event', event: 'stockLow', newEvent: { producer: 'inventory', topic: 'inventory', id: 'StockLow', name: 'stockLow' } } },
       translate,
-      { eventsFile: 'semantics/events/inventory.ts' },
+      { eventsFile: 'semantics/messages/inventory.ts' },
     );
 
     expect(text).toContain('StockLow');
-    expect(text).toContain('semantics/events/inventory.ts');
+    expect(text).toContain('semantics/messages/inventory.ts');
   });
 
-  it('warns, explaining what a factory is, that any scenario sending an event fails while no factory is declared', () => {
+  it('warns, explaining what a factory is, that any scenario sending a message fails while no factory is declared', () => {
     const text = useCaseNextSteps({ description: 'Reorder the missing stock', name: 'reorderStock', domain: 'catalog', trigger: { kind: 'event', event: 'stockShortage' } }, translate, {
       missingFactoryIn: 'semantics/init.ts',
     });
 
     expect(text.split('\n').slice(-6)).toEqual([
       '',
-      '⚠ Before playing it: no message factory is declared: any scenario that sends this event will fail.',
+      '⚠ Before playing it: no message factory is declared: any scenario that sends this message will fail.',
       '  A factory turns what the scenario writes into the message sent on the bus: its encoding, its envelope, as the service that reads it expects them.',
       '  Declare a factory in semantics/init.ts, on the channel, in the format of your real messages, e.g.:',
-      '    .withBus({ url, messageFactories: { json: (eventName, payload) => ({ type: eventName, payload }) } })',
-      '  eventName: the name of the event on the wire; payload: what the scenario writes.',
+      '    .withBus({ url, messageFactories: { json: (messageName, payload) => ({ type: messageName, payload }) } })',
+      '  messageName: the name of the message on the wire; payload: what the scenario writes.',
     ]);
   });
 

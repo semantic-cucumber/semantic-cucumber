@@ -5,7 +5,7 @@ import { Customer } from './actors/customer.actor';
 
 const infra = back({ baseUrl: process.env['APP_BASE_URL'] ?? 'http://localhost:3000' })
   .withDatabase({ url: process.env['DATABASE_URL'] ?? 'mysql://root@localhost:3306/shop' })
-  .withApi({ baseUrl: process.env['MOCK_BASE_URL'] ?? 'http://localhost:8080' });
+  .withExternalApis({ mockUrl: process.env['MOCK_BASE_URL'] ?? 'http://localhost:8080' });
 
 initSemantics({
   infra,

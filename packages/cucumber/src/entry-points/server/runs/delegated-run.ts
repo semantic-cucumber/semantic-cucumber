@@ -1,12 +1,10 @@
+import { LIVE_SCENARIOS_VARIABLE } from '../../../configuration/project/run-variables';
 import { spawn, type ChildProcess } from 'node:child_process';
 import path from 'node:path';
 import { STOP_MESSAGE } from '../../cli/environment/run-environment';
 import type { Runner } from './run-channel';
 import type { ProjectLaunch } from '../../../workspace/registry/project-launch';
 import { packageManifest } from '../../../support/package-manifest';
-
-/** Set by the server for a run its page started: the formatter then streams each scenario for the page's console. */
-export const LIVE_SCENARIOS_VARIABLE = 'SEMANTIC_CUCUMBER_LIVE_SCENARIOS';
 
 /** The command line of the project's own library, wherever the server runs from. */
 export function projectCli(projectPath: string): string {

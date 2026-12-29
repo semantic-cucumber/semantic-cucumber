@@ -1,19 +1,20 @@
+import { engineOf } from '../../src/internal';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Engines, engineFor } from '../../src/drivers/engines';
+import { engineFor } from '../../src/drivers/engines';
+import { Adapters } from '../../src/adapters';
 import { back } from '../../src/drivers/back';
-import { Drivers } from '../../src/drivers/drivers';
+import { forgetDrivers } from '../../src/drivers/driver-registry';
 import { sqlDriver } from '../../src/drivers/driver-registry';
 import { mysqlDialect } from '../../src/sql/clients/sql-dialect';
 import type { SqlClient } from '../../src/sql/clients/sql-client';
 
 afterEach(() => {
-  Engines.forget();
-  Drivers.forget();
+  forgetDrivers();
 });
 
 const inMemory: SqlClient = { query: async () => [], close: async () => undefined };
 
-const sqlite = Engines.sql({
+const sqlite = Adapters.sqlEngine({
   name: 'sqlite',
   schemes: ['sqlite'],
   dialect: { ...mysqlDialect, engine: 'sqlite', fingerprint: undefined },
@@ -22,54 +23,68 @@ const sqlite = Engines.sql({
 
 describe('Engines', () => {
   it('knows the built-in engines by the scheme of their URL', () => {
-    expect(Engines.of('mysql://u:p@h:3306/d').name).toBe('mysql');
-    expect(Engines.of('postgresql://u:p@h:5432/d').name).toBe('postgres');
-    expect(Engines.of('mongodb+srv://cluster/d').model).toBe('document');
-    expect(Engines.of('rediss://h:6379').model).toBe('cache');
-    expect(Engines.of('kafka://h:9092').name).toBe('kafka');
-    expect(Engines.of('AMQP://h:5672').name).toBe('rabbitmq');
+    expect(engineOf('mysql://u:p@h:3306/d').name).toBe('mysql');
+    expect(engineOf('postgresql://u:p@h:5432/d').name).toBe('postgres');
+    expect(engineOf('mongodb+srv://cluster/d').model).toBe('document');
+    expect(engineOf('rediss://h:6379').model).toBe('cache');
+    expect(engineOf('kafka://h:9092').name).toBe('kafka');
+    expect(engineOf('AMQP://h:5672').name).toBe('rabbitmq');
   });
 
   it('lists the known schemes for an unknown one, and never echoes the URL, which may carry a password', () => {
-    const unknown = () => Engines.of('sqlite://user:secret@localhost/shop');
+    const unknown = () => engineOf('sqlite://user:secret@localhost/shop');
 
-    expect(unknown).toThrow(/No engine for "sqlite:\/\/" URLs\. Known: mysql:\/\/, .*Engines\.register/);
+    expect(unknown).toThrow(/No engine for "sqlite:\/\/" URLs\. Known: mysql:\/\/, .*back\(\{ extraEngines/);
     expect(unknown).not.toThrow(/secret/);
   });
 
-  it('makes a registered engine available to the infra, by its URL alone', () => {
-    Engines.register(sqlite);
-
-    back().withDatabase({ url: 'sqlite:///tmp/shop.db' }).activate();
+  it('takes an engine of the project listed in back()', () => {
+    back({ extraEngines: [sqlite] }).withDatabase({ url: 'sqlite:///tmp/shop.db' }).activate();
 
     expect(sqlDriver().engine).toBe('sqlite');
   });
 
-  it('accepts schemes written with their colon or slashes', () => {
-    Engines.register(Engines.sql({ ...sqlite, schemes: ['SQLite://'] }));
+  it('serves every declaration that follows, caches and buses included', () => {
+    const asked: string[] = [];
+    const cache = Adapters.cacheEngine({ name: 'memory', schemes: ['memory'], client: (url) => (asked.push(url), {} as Adapters.CacheClient) });
+    const bus = Adapters.busEngine({ name: 'queue', schemes: ['queue'], client: (config) => (asked.push(config.url), {} as Adapters.BusClient) });
 
-    expect(Engines.of('sqlite:///tmp/shop.db').name).toBe('sqlite');
+    back({ extraEngines: [cache, bus] }).withCache({ url: 'memory://carts' }).withBus({ url: 'queue://events' });
+
+    expect(asked).toEqual(['memory://carts', 'queue://events']);
+  });
+
+  it('keeps the engines of one back() from the next', () => {
+    back({ extraEngines: [sqlite] });
+
+    expect(() => back().withDatabase({ url: 'sqlite:///tmp/shop.db' })).toThrow(/No engine/);
+  });
+
+  it('chooses a built-in engine by the URL beside the extra ones, so that a stack switches by its URL alone', () => {
+    back({ extraEngines: [sqlite] }).withDatabase({ url: 'mysql://u:p@h:3306/d' }).activate();
+
+    expect(sqlDriver().engine).toBe('mysql');
+  });
+
+  it('accepts schemes written with their colon or slashes', () => {
+    expect(engineOf('sqlite:///tmp/shop.db', [Adapters.sqlEngine({ ...sqlite, schemes: ['SQLite://'] })]).name).toBe('sqlite');
   });
 
   // Taking mysql:// over in silence would change what an infra observes without a line changing.
-  it('refuses a scheme that already names another engine', () => {
-    expect(() => Engines.register(Engines.sql({ ...sqlite, schemes: ['mysql'] }))).toThrow(
-      /"mysql:\/\/" already names the engine "mysql": "sqlite" cannot take it/,
-    );
+  it('refuses in back() a scheme that already names a built-in engine, before any URL asks for it', () => {
+    const taking = Adapters.sqlEngine({ ...sqlite, schemes: ['mysql'] });
+
+    expect(() => back({ extraEngines: [taking] })).toThrow(/"mysql:\/\/" already names the engine "mysql": "sqlite" cannot take it/);
   });
 
-  it('accepts the same engine registered twice, as two imports of a module would', () => {
-    Engines.register(sqlite);
+  it('refuses two extra engines naming one scheme', () => {
+    const other = Adapters.sqlEngine({ ...sqlite, name: 'libsql' });
 
-    expect(() => Engines.register(sqlite)).not.toThrow();
+    expect(() => engineOf('sqlite:///tmp/shop.db', [sqlite, other])).toThrow(/"sqlite:\/\/" already names the engine "sqlite": "libsql" cannot take it/);
   });
 
-  it('forgets the registered engines, back to the built-in ones', () => {
-    Engines.register(sqlite);
-    Engines.forget();
-
-    expect(() => Engines.of('sqlite:///tmp/shop.db')).toThrow(/No engine/);
-    expect(Engines.list().map((engine) => engine.name)).toEqual(['mysql', 'postgres', 'mongo', 'redis', 'kafka', 'rabbitmq']);
+  it('accepts the same engine listed twice, as two lists put together would', () => {
+    expect(engineOf('sqlite:///tmp/shop.db', [sqlite, sqlite]).name).toBe('sqlite');
   });
 });
 

@@ -6,7 +6,10 @@ Feature: A response is read by its type, its headers kept
   Scenario: Every Set-Cookie of a response is kept
     When Ada reads the preferences
     Then Ada receives 200
-    And Ada is given the cookies "session=bench-session; Path=/; HttpOnly" and "theme=dark; Path=/"
+    And Ada is given the cookies:
+      | cookie                                   |
+      | session=bench-session; Path=/; HttpOnly  |
+      | theme=dark; Path=/                       |
 
   Scenario: A CSV is read as text
     When Ada exports the orders
@@ -18,3 +21,8 @@ Feature: A response is read by its type, its headers kept
     Then Ada receives 200
     And Ada is given 21 bytes starting with "%PDF-1.4"
     And the bytes 9 to 13 of the invoice Ada is given are "25 E2 E3 CF D3"
+
+  Scenario: A redirect is read as itself
+    When Ada asks for the latest export
+    Then Ada receives 302
+    And Ada is sent to "/exports/orders.csv"

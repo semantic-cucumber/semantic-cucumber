@@ -7,7 +7,7 @@ export default defineConfig({
   ...root,
   test: {
     ...root.test,
-    include: ['apps/demo-shop/*/test/report/**/*.mutations.test.ts', 'examples/technical-bench/browser/test/report/**/*.mutations.test.ts', 'examples/technical-bench/test/report/**/*.mutations.test.ts'],
+    include: ['apps/demo-shop/*/test/report/**/*.mutations.test.ts', 'examples/technical-bench/browser/test/report/**/*.mutations.test.ts', 'examples/technical-bench/test/report/**/*.mutations.test.ts', 'examples/technical-bench/identification/test/report/**/*.mutations.test.ts', 'examples/technical-bench/declaration-forms/test/report/**/*.mutations.test.ts'],
     pool: 'forks',
     fileParallelism: false,
   },

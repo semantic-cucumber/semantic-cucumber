@@ -20,7 +20,7 @@ function repository(overrides: Partial<GuideRepository> = {}, state: Partial<Gui
   };
 }
 
-const guideOf = (...repositories: GuideRepository[]): CiGuide => ({ forge: 'github', results, repositories });
+const guideOf = (...repositories: GuideRepository[]): CiGuide => ({ forge: 'github', pages: true, results, repositories });
 const stepOf = (html: string, id: string): string => html.split(/<li(?=[^>]*data-guide-step=)/).find((step) => step.includes(`data-guide-step="${id}"`)) ?? '';
 const listsIn = (step: string): string[][] =>
   [...step.matchAll(/<ol class="guide-settings">(.*?)<\/ol>/g)].map((list) => [...(list[1] ?? '').matchAll(/<li[^>]*>(.*?)<\/li>/g)].map((item) => item[1] ?? ''));

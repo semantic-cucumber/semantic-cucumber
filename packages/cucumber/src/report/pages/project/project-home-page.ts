@@ -2,7 +2,7 @@ import { CATALOGS } from '../../../i18n/catalogs';
 import { DEFAULT_LOCALE, type Locale } from '../../../i18n/locale';
 import { createTranslator } from '../../../i18n/translate';
 import { forgettableIdOf, projectRail, railProjects } from '../shared/rail/project-rail';
-import type { ProjectGlance } from '../../../model/judgements/project/project-glance';
+import type { ProjectGlance, UnreadModel } from '../../../model/judgements/project/project-glance';
 import { projectHomeViewOf } from './project-home-view';
 import type { ProjectHistoryView } from '../../../workspace/history/trends/project-history-view';
 import { historyDataOf, historyScreenViewOf } from '../shared/history/history-screen-view';
@@ -65,6 +65,8 @@ export interface ProjectHomePage {
   readonly addresses?: ProjectHomeAddresses;
   /** The last run and the gauges, as the run froze them; none before a first run. */
   readonly glance?: ProjectGlance;
+  /** The last run kept is one this version cannot read. */
+  readonly unread?: UnreadModel;
   /**
    * A run that played part of the suite: played since the complete run the glance reads, or `alone` when no complete
    * run was ever made, the glance then reading it.

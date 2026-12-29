@@ -1,10 +1,11 @@
 import fs from 'node:fs';
-import type { ReplayAssets } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { shownPath } from '../../../../configuration/project/shown-path';
 import { userSettingsFile } from '../../../../configuration/user/user-settings-access';
 import type { CheckResult } from '../../../../model/check';
 import type { ScenarioRun } from '../../../../model/facts/run/execution';
-import { readRunAssets, readRunFile, writeRunFile } from '../../../../model/facts/run/run-file';
+import type { HeldSystems } from '../../../../model/facts/run/held-systems';
+import { readRunAssets, readRunFile, readRunProvenance, writeRunFile, type RunProvenance } from '../../../../model/facts/run/run-file';
 import { endRun } from '../../../../report/generation/run-end';
 import { projectName } from '../../../../workspace/registry/project-name';
 import type { ReportsLayout } from '../../../../configuration/project/reports-layout';
@@ -18,12 +19,14 @@ import { mergeStackRuns, type StackRun } from './run-matrix';
 
 interface MergedRun {
   readonly runs: ScenarioRun[];
-  readonly assets?: ReplayAssets;
+  readonly assets?: Adapters.ReplayAssets;
+  readonly provenance: RunProvenance;
+  readonly heldSystems?: HeldSystems;
 }
 
 export function writeMergedRun(played: readonly StackRun[], reports: ReportsLayout): MergedRun {
   const merged = mergeStackRuns(played);
-  writeRunFile(reports.runFile, merged.runs, { assets: merged.assets, testRunHookFailed: played.some((run) => run.testRunHookFailed) });
+  writeRunFile(reports.runFile, merged.runs, { assets: merged.assets, provenance: merged.provenance, heldSystems: merged.heldSystems, testRunHookFailed: played.some((run) => run.testRunHookFailed) });
   return merged;
 }
 
@@ -48,6 +51,7 @@ export function writeMatrixModel(base: string, reports: ReportsLayout, analysis:
     analysis,
     runs: readRunFile(runFile),
     ...(routes !== undefined ? { routes } : {}),
+    provenance: readRunProvenance(runFile),
     replayAssets: readRunAssets(runFile),
     history: { kind: 'decided', stack: undefined },
   });

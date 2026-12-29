@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import type { HttpClient } from '../../src/http/http-client';
+import type { WiremockAdminClient } from '../../src/http/wiremock-admin-client';
 import { Operation } from '../../src/http/operations/operation';
 import { createOperations } from '../../src/http/operations/operation-composite';
 import { WiremockDriver } from '../../src/http/wiremock.driver';
@@ -8,7 +8,7 @@ import { forgetStubbedQueries, stubbedCommands, stubbedQueries, stubMarkOf } fro
 afterEach(() => forgetStubbedQueries());
 
 function silentDriver(journal: readonly object[] = []): WiremockDriver {
-  const client: HttpClient = {
+  const client: WiremockAdminClient = {
     async getJson<T>(): Promise<T> {
       // Newest first, as WireMock answers.
       return { requests: [...journal].reverse() } as T;
@@ -24,7 +24,7 @@ function silentDriver(journal: readonly object[] = []): WiremockDriver {
     },
     async putText(): Promise<void> {},
   };
-  return new WiremockDriver(client);
+  return WiremockDriver.of(client);
 }
 
 const readOrder = () =>
@@ -44,7 +44,7 @@ describe('the registry of stubbed queries', () => {
 
   it('registers a query once a Given stubs it (succeeds)', async () => {
     const query = readOrder();
-    await query.succeeds({ owners: [] });
+    await query.succeedsWith(200, { owners: [] });
 
     expect(stubbedQueries()).toContain(query);
   });
@@ -53,13 +53,13 @@ describe('the registry of stubbed queries', () => {
     const refusing = readOrder();
     await refusing.failsWith(409);
     const byBody = readOrder();
-    await byBody.whenBody.equals({ id: 1 }).succeeds();
+    await byBody.whenBody.equals({ id: 1 }).succeedsWith(200);
 
     expect(stubbedQueries()).toEqual(expect.arrayContaining([refusing, byBody]));
   });
 
   it('is forgotten between two scenarios', async () => {
-    await readOrder().succeeds({});
+    await readOrder().succeedsWith(200, {});
     expect(stubbedQueries()).toHaveLength(1);
 
     forgetStubbedQueries();
@@ -71,18 +71,18 @@ describe('the registry of stubbed queries', () => {
 describe('the registry of stubbed commands', () => {
   it('registers a command once a Given stubs it, apart from the queries', async () => {
     const succeeding = cancelLabel();
-    await succeeding.succeeds({ trackingNumber: 'TRK-1' });
+    await succeeding.succeedsWith(200, { trackingNumber: 'TRK-1' });
     const failing = cancelLabel();
     await failing.failsWith(409);
     const byBody = cancelLabel();
-    await byBody.whenBody.equals({ id: 1 }).succeeds();
+    await byBody.whenBody.equals({ id: 1 }).succeedsWith(200);
 
     expect(stubbedCommands()).toEqual([succeeding, failing, byBody]);
     expect(stubbedQueries()).toEqual([]);
   });
 
   it('is forgotten between two scenarios, with the queries', async () => {
-    await cancelLabel().succeeds();
+    await cancelLabel().succeedsWith(200);
 
     forgetStubbedQueries();
 
@@ -103,7 +103,7 @@ describe('the mark of a stubbed operation', () => {
     const journal = [callOf('/orders/o-0')];
     const query = readOrderOn(journal);
 
-    await query.succeeds({});
+    await query.succeedsWith(200, {});
     await aCallLater();
     journal.push(callOf('/orders/o-1'));
 
@@ -114,10 +114,10 @@ describe('the mark of a stubbed operation', () => {
     const journal: object[] = [];
     const query = readOrderOn(journal);
 
-    await query.whenParams({ orderId: 'o-1' }).succeeds({});
+    await query.whenParams({ orderId: 'o-1' }).succeedsWith(200, {});
     await aCallLater();
     journal.push(callOf('/orders/o-1'));
-    await query.whenParams({ orderId: 'o-2' }).succeeds({});
+    await query.whenParams({ orderId: 'o-2' }).succeedsWith(200, {});
     await aCallLater();
 
     expect(await query.since((await stubMarkOf(query))!)).toHaveLength(1);
@@ -131,7 +131,7 @@ describe('the mark of a stubbed operation', () => {
     }).cancelOrder;
 
     await down.unavailable();
-    await command.succeeds();
+    await command.succeedsWith(200);
     await aCallLater();
     journal.push(callOf('/orders/o-1'));
 
@@ -141,7 +141,7 @@ describe('the mark of a stubbed operation', () => {
 
   it('is taken again by the next stub when the journal could not be read', async () => {
     let readable = false;
-    const flaky: HttpClient = {
+    const flaky: WiremockAdminClient = {
       async getJson<T>(): Promise<T> {
         if (!readable) throw new Error('the mock server did not answer');
         return { requests: [] } as T;
@@ -157,21 +157,21 @@ describe('the mark of a stubbed operation', () => {
       },
       async putText(): Promise<void> {},
     };
-    const query = createOperations({ name: 'orders' }, new WiremockDriver(flaky), {
+    const query = createOperations({ name: 'orders' }, WiremockDriver.of(flaky), {
       readOrder: Operation.query({ description: 'Read an order', match: { method: 'GET', path: '/orders/:orderId' } }),
     }).readOrder;
 
-    await expect(query.succeeds({})).rejects.toThrow('the mock server did not answer');
+    await expect(query.succeedsWith(200, {})).rejects.toThrow('the mock server did not answer');
     readable = true;
     await aCallLater();
-    await query.succeeds({});
+    await query.succeedsWith(200, {});
 
     expect(await stubMarkOf(query)).toEqual({ at: 0 });
   });
 
   it('is forgotten between two scenarios', async () => {
     const query = readOrder();
-    await query.succeeds({});
+    await query.succeedsWith(200, {});
 
     forgetStubbedQueries();
 

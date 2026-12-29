@@ -15,7 +15,7 @@ export interface RouteCalls {
   readonly samples?: readonly CallSample[];
 }
 
-/** A route a service expects of one of its systems (`Operation.match`), under the backend that holds its URL. */
+/** A route a service expects of one of its systems (`Command.match`), under the backend that holds its URL. */
 export interface ExpectedRoute {
   readonly system: string;
   readonly method: string;

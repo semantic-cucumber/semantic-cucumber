@@ -1,12 +1,12 @@
 import { Given, Then, throughout, When, within } from '@semantic-cucumber/cucumber';
-import type { IncomingEvent } from '@semantic-cucumber/cucumber';
+import type { MessageDelivery } from '@semantic-cucumber/cucumber';
 
-import { orderDelivered } from '../semantics/events/shipping';
+import { orderDelivered } from '../semantics/messages/shipping';
 import { liveChannel } from '../semantics/systems/live-channel';
 
 Given.Fact('Grace muted the live news of the order {orderId:string}').applyIn(liveChannel, (channel, { orderId }) => channel.mute(orderId));
 
-When.EventReceived('shipping announces that an order is delivered:', (incoming: IncomingEvent, { docString: payload }) =>
+When.MessageReceived('shipping announces that an order is delivered:', (incoming: MessageDelivery, { docString: payload }) =>
   incoming.deliver(orderDelivered, payload),
 );
 

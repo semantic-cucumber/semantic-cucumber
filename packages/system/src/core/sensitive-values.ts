@@ -1,4 +1,4 @@
-import { InstantBound } from './instant';
+import { EXPECTED_RULE, isExpectedRule } from './expected-rule';
 
 export const REDACTED = '<redacted>';
 
@@ -6,18 +6,36 @@ export const REDACTED = '<redacted>';
 const SECRET_WORDS = ['password', 'passwd', 'passphrase', 'motdepasse', 'secret', 'apikey', 'accesskey', 'subscriptionkey', 'privatekey'];
 // The last word of a header, of a column or of a dotted attribute: `set-cookie`, `http.request.header.authorization`.
 const SECRET_ENDINGS = ['token', 'cookie', 'authorization'];
-const SECRET_NAMES = new Set(['pwd', 'mdp', 'pin', 'otp', 'cvv', 'cvc', 'auth', 'credential', 'credentials', 'jsessionid', 'connectsid', 'csrf', 'codeverifier']);
+const SECRET_NAMES = new Set(['pwd', 'mdp', 'pin', 'otp', 'cvv', 'cvc', 'auth', 'credential', 'credentials', 'jsessionid', 'phpsessid', 'aspnetsessionid', 'laravelsession', 'connectsid', 'csrf', 'codeverifier']);
 // A secret in an address or a form, a business word in a body: a promotion `code`, the `signature` of a contract.
 const ADDRESS_SECRET_NAMES = new Set(['code', 'sig', 'signature', 'xamzsignature', 'xamzcredential', 'xgoogsignature', 'xgoogcredential']);
 // A session is a secret where it is a cookie, and a business identifier in most bodies and tables.
 const SESSION_COOKIES = new Set(['session', 'sessionid', 'sid']);
+const COOKIE_NAME_PREFIXES = /^__(?:host|secure)-/i;
 const JSON_WEB_TOKENS = /eyJ[\w-]{1,4096}\.eyJ[\w-]{1,8192}\.[\w-]{0,1024}/g;
 const BEARER_CREDENTIALS = /\bBearer\s+(?!<redacted>)[\w.~+/=-]{20,}/g;
 // In a form body or the query of an address only: a statement (`SET password_hash=?`) is no value to mask.
-const NAMED_VALUES = /(^|[?&])([\w.%[\]-]+)=([^&\s#]+)/g;
+// The comma before a space separates two images of a list.
+const NAMED_VALUES = /(^|[?&])([\w.%[\]-]+)=(?!<redacted>)([^&\s#]+?)(?=,?(?:[&\s#]|$))/g;
+// An address a text quotes or holds in `url(…)` ends where it was opened, never before: a secret may hold a quote or a
+// bracket, which no encoding of an address escapes. Bounded, for a page of millions of characters without a space.
+const QUOTED_ADDRESSES = /(["'`])([^"'`\s?]{0,4096}\?)((?:(?!\\?\1(?![\p{L}\p{N}]))\S){0,8192})/gu;
+const ADDRESSES_IN_BRACKETS = /(\()([^"'`\s?()]{0,4096}\?)((?:(?!\)(?![\p{L}\p{N}]))\S){0,8192})/gu;
 // A quoted value after a name, as a diff, a body cut short or a statement writes it. An empty one tells a value was erased.
 const QUOTED_VALUES = /(?<![\w.-])(?<nameQuote>["'`]?)(?<name>[\w.-]{1,64})\k<nameQuote>(?<separator>\s*[:=]\s*)(?<quote>["'])(?:\\.|(?!\k<quote>)[^\\\n]){1,4096}\k<quote>/g;
-const ADDRESS_PASSWORDS = /\b([a-z][\w+.-]{0,30}:\/\/)[^\s/@:]{1,256}:[^\s/@]{1,256}@/gi;
+// A cache is often given a password and no user; a password may hold an `@`. A port that ends an address, or is
+// followed by more text, is none: `https://shop.example:8443,alice@shop.example` lists an address and a mail. What
+// comes before a host, told by its port or its path, is one all the same: `postgres://shop:2024,Prod@db/orders`.
+const PORT = '\\d{1,5}(?:[,;?#)"\'`<}\\\\]|$)(?![^\\s/@]*@[^\\s/@:,;]+(?::\\d|\\/))';
+const ADDRESS_PASSWORDS = new RegExp(`\\b([a-z][\\w+.-]{0,30}:\\/\\/)[^\\s/@:?#]{0,256}:(?!${PORT})[^\\s/@]{1,256}(?:@[^\\s/@:,;]{1,256})*@`, 'gi');
+// On the web all that stands before the host is a credential, a token alone included. A host already read is not one:
+// what follows it, a comma, a tag or a bracket, starts another text.
+const HOST_THEN_ANOTHER_TEXT = '(?:[\\w-]+(?:\\.[\\w-]+)+(?::\\d{1,5})?|[\\w-]+:\\d{1,5}|localhost)[,;)(\'}]';
+const WEB_CREDENTIALS = new RegExp(`\\b((?:https?|wss?):\\/\\/)(?!${HOST_THEN_ANOTHER_TEXT})[^\\s/?#"\`<>{}\\\\]{1,512}@`, 'gi');
+// The content of an XML element that holds text alone, a CDATA section included.
+const XML_ELEMENTS = /<((?:[\w.-]{1,64}:)?([\w.-]{1,64}))(\s[^<>]{0,1024})?>(\s{0,256}<!\[CDATA\[[\s\S]{0,8192}?\]\]>\s{0,256}|[^<]{1,8192})<\/\1>/g;
+// The value of a multipart field runs to the next boundary, or to the end of a body cut short.
+const MULTIPART_FIELDS = /(Content-Disposition:[^\r\n]{0,512}?;\s?name="([^"\r\n]{1,64})"[^\r\n]{0,512}(?:\r?\n[A-Za-z-]{1,64}:[^\r\n]{0,512}){0,8}\r?\n\r?\n)(?!\r?\n--)([\s\S]+?)(?=\r?\n--|$)/gi;
 const BASIC_CREDENTIALS = /\bBasic\s+([A-Za-z0-9+/]{8,4096}={0,2})(?![\w+/=])/g;
 
 function normalized(name: string): string {
@@ -70,8 +88,10 @@ function isSecretInAddress(name: string): boolean {
   return isSensitiveName(name) || isAmongUnlessShown(ADDRESS_SECRET_NAMES, name);
 }
 
-function isSessionCookieName(name: string): boolean {
-  return isAmongUnlessShown(SESSION_COOKIES, name);
+function isSecretCookieName(name: string): boolean {
+  if (declared.show.has(normalized(name))) return false;
+  const unprefixed = name.replace(COOKIE_NAME_PREFIXES, '');
+  return isSensitiveName(name) || isSensitiveName(unprefixed) || isAmongUnlessShown(SESSION_COOKIES, unprefixed);
 }
 
 function isAmongUnlessShown(names: ReadonlySet<string>, name: string): boolean {
@@ -88,15 +108,26 @@ export function isSensitiveName(name: string): boolean {
 }
 
 /**
- * Whether the field `key` of `holder` is published masked: under a sensitive name, or as the `value` of a
- * `{ name, value }` pair, a cookie or a header, named after one. A value that is absent, empty or a flag tells
- * nothing of the secret, and stays.
+ * Whether the field `key` of `holder` is published masked: under a sensitive name, or as the `value` of a pair named
+ * after one, a `{ name, value }` cookie or header, a `{ key, value }` entry of the browser storage, its value a text. A value that is absent, empty or a flag tells
+ * nothing of the secret, and stays, as does a rule a Then expects that carries no value the author wrote.
  */
 export function isMaskedField(holder: unknown, key: string, value: unknown): boolean {
-  if (value === null || value === undefined || value === '' || typeof value === 'boolean') return false;
+  if (!mayHoldSecret(value)) return false;
   if (isSensitiveName(key)) return true;
-  if (key !== 'value' || !isRecord(holder) || typeof holder['name'] !== 'string') return false;
-  return isSensitiveName(holder['name']) || isSessionCookieName(holder['name']);
+  if (key !== 'value' || !isRecord(holder)) return false;
+  const pairName = isStorageEntry(holder, value) ? holder['key'] : holder['name'];
+  return typeof pairName === 'string' && isSecretCookieName(pairName);
+}
+
+// The key of a message or of a cache entry is no name: only the pair the browser storage is read as, a text under a key.
+function isStorageEntry(holder: Readonly<Record<string, unknown>>, value: unknown): boolean {
+  return Object.keys(holder).length === 2 && 'key' in holder && (typeof value === 'string' || isExpectedRule(value));
+}
+
+function mayHoldSecret(value: unknown): boolean {
+  if (value === null || value === undefined || value === '' || typeof value === 'boolean') return false;
+  return !isExpectedRule(value) || value[EXPECTED_RULE].carriesWrittenValues;
 }
 
 /**
@@ -109,8 +140,8 @@ export function withoutSecrets<Value>(value: Value): Value;
 export function withoutSecrets(value: unknown): unknown {
   if (typeof value === 'string') return textWithoutSecrets(value);
   if (Array.isArray(value)) return value.map((element) => withoutSecrets(element));
-  // A bound an author expects holds no secret, and must stay one to be shown as written.
-  if (value instanceof Date || value instanceof RegExp || value instanceof InstantBound) return value;
+  // A rule is masked whole, by the field that holds it, never within: it must stay one to be shown as written.
+  if (value instanceof Date || value instanceof RegExp || isExpectedRule(value)) return value;
   if (hasOwnSerialization(value)) return withoutSecrets(value.toJSON());
   if (isRecord(value)) {
     return Object.fromEntries(Object.entries(value).map(([key, nested]) => [key, isMaskedField(value, key, nested) ? REDACTED : publishedField(key, nested)]));
@@ -118,12 +149,14 @@ export function withoutSecrets(value: unknown): unknown {
   return value;
 }
 
+// What the cookies add to the rule comes after it, on what it left: a branch of their own once lost what it masked.
 function publishedField(key: string, value: unknown): unknown {
-  return normalized(key) === 'cookies' && isRecord(value) ? withoutSessionCookies(value) : withoutSecrets(value);
+  const published = withoutSecrets(value);
+  return normalized(key) === 'cookies' && isRecord(published) && !isExpectedRule(published) ? withoutSecretCookies(published) : published;
 }
 
-function withoutSessionCookies(cookies: Readonly<Record<string, unknown>>): Record<string, unknown> {
-  return Object.fromEntries(Object.entries(cookies).map(([name, cookie]) => [name, isSessionCookieName(name) && typeof cookie === 'string' && cookie !== '' ? REDACTED : withoutSecrets(cookie)]));
+function withoutSecretCookies(cookies: Readonly<Record<string, unknown>>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(cookies).map(([name, cookie]) => [name, isSecretCookieName(name) && mayHoldSecret(cookie) ? REDACTED : cookie]));
 }
 
 function textWithoutSecrets(text: string): string {
@@ -135,18 +168,43 @@ function textWithoutSecrets(text: string): string {
   }
   // A long body in base64 holds `eyJ` by the thousand and no token: the search is only run where one may stand.
   const withoutTokens = text.includes('.eyJ') ? text.replace(JSON_WEB_TOKENS, REDACTED) : text;
-  return withoutNamedValues(withoutCredentials(withoutTokens));
+  return withoutNamedValues(withoutMarkupValues(withoutCredentials(withoutTokens)));
 }
 
 function withoutCredentials(text: string): string {
   const withoutBearers = replacedWhereItMayStand(text, 'Bearer', BEARER_CREDENTIALS, () => `Bearer ${REDACTED}`);
   const withoutBasics = replacedWhereItMayStand(withoutBearers, 'Basic', BASIC_CREDENTIALS, (written, encoded) => (isUserAndPassword(encoded) ? `Basic ${REDACTED}` : written));
-  return replacedWhereItMayStand(withoutBasics, '://', ADDRESS_PASSWORDS, (_written, scheme) => `${scheme}${REDACTED}@`);
+  const withoutTokens = replacedWhereItMayStand(withoutBasics, '://', WEB_CREDENTIALS, (_written, scheme) => `${scheme}${REDACTED}@`);
+  return replacedWhereItMayStand(withoutTokens, '://', ADDRESS_PASSWORDS, (_written, scheme) => `${scheme}${REDACTED}@`);
+}
+
+function withoutMarkupValues(text: string): string {
+  const withoutElements = replacedWhereItMayStand(text, '</', XML_ELEMENTS, withoutSecretContent);
+  return replacedWhereItMayStand(withoutElements, 'name="', MULTIPART_FIELDS, withoutSecretPart);
+}
+
+function withoutSecretContent(element: string, tag: string, localName: string, attributes: string | undefined, content: string): string {
+  return isSensitiveName(localName) && content.trim() !== '' ? `<${tag}${attributes ?? ''}>${REDACTED}</${tag}>` : element;
+}
+
+// A multipart body is a form: its fields are judged as those of an address.
+function withoutSecretPart(part: string, headers: string, name: string): string {
+  return isSecretInAddress(name) ? `${headers}${REDACTED}` : part;
 }
 
 function withoutNamedValues(text: string): string {
   const withoutQuoted = replacedWhereItMayStand(text, ':', QUOTED_VALUES, withoutQuotedSecret, '=');
-  return replacedWhereItMayStand(withoutQuoted, '=', NAMED_VALUES, (pair, before, name) => (isSecretInAddress(decoded(name)) ? `${before}${name}=${REDACTED}` : pair));
+  const inQuotes = replacedWhereItMayStand(withoutQuoted, '?', QUOTED_ADDRESSES, withoutNamedPairs);
+  const inAddresses = replacedWhereItMayStand(inQuotes, '?', ADDRESSES_IN_BRACKETS, withoutNamedPairs);
+  return replacedWhereItMayStand(inAddresses, '=', NAMED_VALUES, withoutNamedSecret);
+}
+
+function withoutNamedPairs(_address: string, opened: string, before: string, query: string): string {
+  return `${opened}${before}${`?${query}`.replace(NAMED_VALUES, withoutNamedSecret).slice(1)}`;
+}
+
+function withoutNamedSecret(pair: string, before: string, name: string): string {
+  return isSecretInAddress(decoded(name)) ? `${before}${name}=${REDACTED}` : pair;
 }
 
 function withoutQuotedSecret(pair: string, ...matched: unknown[]): string {

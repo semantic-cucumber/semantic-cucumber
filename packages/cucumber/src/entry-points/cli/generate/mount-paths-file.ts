@@ -1,9 +1,10 @@
+import { CONFIGURATION_FILE } from '../../../configuration/project/schema/configuration-file';
 import fs from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
-import { RUN_CONFIG_FILE } from '../../../model/sequence/sequence-diagnosis-reader';
 import { declaresMountPath, MountPathError, mountPathProblem, normalizedMountPath } from '../../../authoring/planning/mount-path';
 import type { FileWrite } from '../../../authoring/planning/plan';
+import { lineIndentAt, objectSpan } from './json-text';
 
 type Configuration = Record<string, unknown>;
 
@@ -21,17 +22,20 @@ export class MountPointsFileError extends Error {
 
 const MEMBERS_PATH = ['mocks', 'mountPoints'] as const;
 
-// Only the members added change: the rest of the file is the person's, kept as written, its layout included.
-export function planMountPaths(projectRoot: string, paths: Readonly<Record<string, string>>): FileWrite | undefined {
+/**
+ * Only the members added change: the rest of the file is the person's, kept as written, its layout included. `planned`, what init already adds to the file: both go in one write.
+ */
+export function planMountPaths(projectRoot: string, paths: Readonly<Record<string, string>>, planned?: string): FileWrite | undefined {
   if (Object.values(paths).every((typed) => normalizedMountPath(typed) === '')) return undefined;
-  const file = path.join(projectRoot, RUN_CONFIG_FILE);
+  const file = path.join(projectRoot, CONFIGURATION_FILE);
   const exists = fs.existsSync(file);
-  const text = exists ? fs.readFileSync(file, 'utf8') : '{}\n';
+  const written = planned ?? (exists ? fs.readFileSync(file, 'utf8') : undefined);
+  const text = written ?? '{}\n';
   const configuration = readConfiguration(file, text);
   const added = pathsToAdd(declaredMountPoints(configuration), paths);
   if (Object.keys(added).length === 0) return undefined;
 
-  const content = exists ? withMountPointsAdded(text, configuration, added) : `{\n${block([...MEMBERS_PATH], added, '  ', '  ')}\n}\n`;
+  const content = written !== undefined ? withMountPointsAdded(text, configuration, added) : `{\n${block([...MEMBERS_PATH], added, '  ', '  ')}\n}\n`;
   if (!isDeepStrictEqual(readConfiguration(file, content), withMountPoints(configuration, added))) {
     throw new Error(`${file}: its "mocks.mountPoints" cannot be added to alone, write the paths there by hand.`);
   }
@@ -39,7 +43,7 @@ export function planMountPaths(projectRoot: string, paths: Readonly<Record<strin
 }
 
 export function mountPointsDeclaredIn(projectRoot: string): Record<string, string> {
-  const file = path.join(projectRoot, RUN_CONFIG_FILE);
+  const file = path.join(projectRoot, CONFIGURATION_FILE);
   return fs.existsSync(file) ? declaredMountPoints(readConfiguration(file, fs.readFileSync(file, 'utf8'))) : {};
 }
 
@@ -129,54 +133,4 @@ function block(keys: readonly string[], added: Readonly<Record<string, string>>,
       .join(',\n');
   }
   return `${indent}${JSON.stringify(key)}: {\n${block(rest, added, `${indent}${unit}`, unit)}\n${indent}}`;
-}
-
-interface Span {
-  readonly open: number;
-  readonly close: number;
-}
-
-function objectSpan(text: string, keys: readonly string[]): Span {
-  let span = bracesFrom(text, text.indexOf('{'));
-  for (const key of keys) span = memberObject(text, span, key);
-  return span;
-}
-
-function memberObject(text: string, span: Span, key: string): Span {
-  let depth = 0;
-  for (let index = span.open + 1; index < span.close; index += 1) {
-    const character = text[index];
-    if (character === '"') {
-      const end = stringEnd(text, index);
-      const member = /^\s*:\s*\{/.exec(text.slice(end + 1));
-      if (depth === 0 && member !== null && JSON.parse(text.slice(index, end + 1)) === key) return bracesFrom(text, end + member[0].length);
-      index = end;
-    } else if (character === '{' || character === '[') depth += 1;
-    else if (character === '}' || character === ']') depth -= 1;
-  }
-  throw new Error(`"${key}" is not an object of its own in the file.`);
-}
-
-function bracesFrom(text: string, open: number): Span {
-  let depth = 0;
-  for (let index = open; index < text.length; index += 1) {
-    const character = text[index];
-    if (character === '"') index = stringEnd(text, index);
-    else if (character === '{') depth += 1;
-    else if (character === '}' && --depth === 0) return { open, close: index };
-  }
-  throw new Error('The file closes no object.');
-}
-
-function stringEnd(text: string, quote: number): number {
-  for (let index = quote + 1; index < text.length; index += 1) {
-    if (text[index] === '\\') index += 1;
-    else if (text[index] === '"') return index;
-  }
-  return text.length;
-}
-
-function lineIndentAt(text: string, index: number): string {
-  const lineStart = text.lastIndexOf('\n', index) + 1;
-  return /^[ \t]*/.exec(text.slice(lineStart))?.[0] ?? '';
 }

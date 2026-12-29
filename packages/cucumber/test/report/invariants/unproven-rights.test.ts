@@ -20,8 +20,12 @@ interface Sampled {
 
 const success = (code: string) => code.startsWith('2');
 
-function playedBy(action: ActionEntry, actor: string): readonly string[] {
-  return [...new Set(action.branches.filter((branch) => branch.actor === actor).flatMap((branch) => branch.played.map((scenario) => scenario.key)))];
+const ranIn = (bench: BenchModel, key: string): boolean => bench.runs.some((run) => run.feature.endsWith(`/${key.split(':')[0]}`) && key.endsWith(`:${run.line}|${run.scenario}`));
+
+// A scenario a tag leaves out of the run is written on its branch yet proves nothing: only those that ran are counted.
+function playedBy(bench: BenchModel, action: ActionEntry, actor: string): readonly string[] {
+  const written = action.branches.filter((branch) => branch.actor === actor).flatMap((branch) => branch.played.map((scenario) => scenario.key));
+  return [...new Set(written)].filter((key) => ranIn(bench, key));
 }
 
 /** A caller declared as someone, every act of whose scenarios presented nothing, proves no right on a reserved entry. */
@@ -78,7 +82,7 @@ function expectedOf(bench: BenchModel, action: ActionEntry, actor: string, keys:
 function samplesOf(bench: BenchModel, keep: (played: readonly string[]) => boolean): Sampled[] {
   const placeOf = new Map(bench.facts.analysis.models.map((model) => [model.key, { feature: model.feature, line: model.line }]));
   const keys = new Set(bench.model.actions.flatMap((action) => action.rights.flatMap((right) => {
-    const played = playedBy(action, right.actor);
+    const played = playedBy(bench, action, right.actor);
     return keep(played) ? played : [];
   })));
   return [...keys].flatMap((key) => {
@@ -101,7 +105,7 @@ describe('a right whose only scenario did not pass, on the real benches', () => 
           const after = withScenarioStatus(bench, sole, status).model;
           for (const action of bench.model.actions) {
             for (const before of action.rights) {
-              const played = playedBy(action, before.actor);
+              const played = playedBy(bench, action, before.actor);
               const now = rightOf(after, action.name, before.actor);
               if (played.length === 1 && played[0] === sole.key) {
                 const expected = expectedOf(bench, action, before.actor, played);
@@ -123,7 +127,7 @@ describe('a right one of whose scenarios failed beside others that passed, on th
         const after = withScenarioStatus(bench, failing, 'failed').model;
         for (const action of bench.model.actions) {
           for (const before of action.rights) {
-            const played = playedBy(action, before.actor);
+            const played = playedBy(bench, action, before.actor);
             // Out of scope, a proven success reads what its run measured, which no written code tells.
             if (played.length < 2 || !played.includes(failing.key) || action.branches.some((branch) => branch.actor === before.actor && branch.scopeRelation === 'outOfScope')) continue;
             const passed = played.filter((key) => key !== failing.key);
@@ -169,7 +173,7 @@ function expectTheGridAgrees(bench: BenchModel, action: ActionEntry, now: Action
   if (kind === undefined || before?.scenarios !== 1 || !before.covered) return;
   expect(now.uiCases?.find((entry) => entry.kind === kind), `${action.name} · ${kind}`).toMatchObject({ covered: false, proof: 'failed' });
   for (const actor of model.actors) {
-    if (playedBy(action, actor).length !== 1) continue;
+    if (playedBy(bench, action, actor).length !== 1) continue;
     expect(['unproven', 'unknown'], `${action.name} · ${actor}`).toContain(now.rights.find((right) => right.actor === actor)?.grant);
   }
 }

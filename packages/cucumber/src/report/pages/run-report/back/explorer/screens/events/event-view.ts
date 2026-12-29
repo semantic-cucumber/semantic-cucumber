@@ -19,6 +19,7 @@ interface EventCaseReading {
 export interface EventReading {
   readonly id: string;
   readonly topic: string;
+  readonly bus?: string;
   readonly domain: string;
   readonly producer?: string;
   readonly scenarios: number;
@@ -58,7 +59,7 @@ export function groupEventsByProducer<Event extends EventReading>(events: readon
 export function filterEvents<Event extends EventReading>(events: readonly Event[], text: string): Event[] {
   const needle = text.trim().toLowerCase();
   if (needle === '') return [...events];
-  return events.filter((event) => [event.id, event.topic, event.domain, event.producer ?? ''].some((field) => field.toLowerCase().includes(needle)));
+  return events.filter((event) => [event.id, event.topic, event.bus ?? '', event.domain, event.producer ?? ''].some((field) => field.toLowerCase().includes(needle)));
 }
 
 /** The use cases an event triggers, in its order, each with its expected cases counted: a zero shows the gap. */
@@ -109,6 +110,7 @@ export interface UseCaseOfEvent extends UseCaseSummary {
 export interface EventCard {
   readonly id: string;
   readonly topic: string;
+  readonly bus?: string;
   readonly neverReceived: boolean;
   /** Absent for an event never received: its card shows no figure. */
   readonly scenarios?: number;
@@ -176,6 +178,7 @@ export function eventCardsOf(events: readonly EventReading[], useCases: readonly
       events: group.events.map((event) => ({
         id: event.id,
         topic: event.topic,
+        ...(event.bus === undefined ? {} : { bus: event.bus }),
         neverReceived: !event.covered,
         ...(event.covered ? { scenarios: event.scenarios } : {}),
         noUseCase: (event.useCases ?? []).length === 0,
@@ -183,6 +186,10 @@ export function eventCardsOf(events: readonly EventReading[], useCases: readonly
       })),
     })),
   };
+}
+
+function addressSaid({ bus, topic }: { readonly bus?: string; readonly topic: string }): CatalogText {
+  return bus === undefined ? { key: 'events.topic', params: { topic } } : { key: 'events.busTopic', params: { bus, topic } };
 }
 
 export function eventSheetOf(event: EventReading, useCases: readonly UseCaseOfEventReading[], scenarios: readonly NamedScenarioReading[]): EventSheet {
@@ -259,7 +266,7 @@ export function eventsScreenOf(events: readonly EventReading[], useCases: readon
             count: { key: 'events.count', params: { count: group.events.length } },
             cards: group.events.map((card) => ({
               id: card.id,
-              topic: { key: 'events.topic', params: { topic: card.topic } },
+              topic: addressSaid(card),
               figure: card.scenarios === undefined ? null : { value: card.scenarios, label: { key: 'systems.stat.scenarios', params: { count: card.scenarios } } },
               badges: [...(card.neverReceived ? [{ key: 'events.neverReceived' } as CatalogText] : []), ...(card.noUseCase ? [{ key: 'events.noUseCase' } as CatalogText] : [])],
               useCases: card.useCases.map(useCaseRow),
@@ -282,7 +289,7 @@ export function eventSheetScreenOf(event: EventReading, useCases: readonly UseCa
   return {
     eyebrow: { key: 'events.dialog.eyebrow', params: { producer } as CatalogText['params'] },
     title: event.id,
-    meta: { key: 'events.topic', params: { topic: event.topic } },
+    meta: addressSaid(event),
     figures: [
       { value: String(sheet.receivers.length), label: { key: 'events.figure.scenarios', params: { count: sheet.receivers.length } } },
       { value: `${sheet.coveredCases} / ${sheet.expectedCases}`, label: { key: 'events.figure.cases' } },

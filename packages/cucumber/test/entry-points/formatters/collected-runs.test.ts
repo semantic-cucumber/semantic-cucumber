@@ -4,6 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ExecutionReportFormatter from '../../../src/entry-points/formatters/execution-report';
 import { executionLog } from '../../../src/runtime/observation/execution-log';
 import { forgetRefusalRecords, recordRefusal } from '../../../src/runtime/front/refusal-log';
+import { landmarksLog } from '../../../src/runtime/replay/landmarks-log';
+import { pageScopesLog } from '../../../src/runtime/replay/page-scopes-log';
+import { unobservedLog } from '../../../src/runtime/observation/closing/unobserved-log';
+import { unmockedQueriesLog } from '../../../src/runtime/observation/closing/unmocked-queries-log';
+import { effectsJudgementLog } from '../../../src/runtime/observation/closing/effects-judgement-log';
 import type { ScenarioRun } from '../../../src/model/facts/run/execution';
 import { writeRunVariables } from '../../../src/configuration/project/run-variables';
 
@@ -25,7 +30,7 @@ function attemptOf({ name, line, status = 'PASSED', willBeRetried = false, tags 
   return {
     willBeRetried,
     pickle: { uri: 'features\\ordering\\cancel.feature', name, location: { line }, tags: tags.map((tag) => ({ name: tag })), steps: [{ id: 'p1', text: 'the customer cancels' }] },
-    testCase: { testSteps: [{ id: 't1', pickleStepId: 'p1' }] },
+    testCase: { id: 'case-1', testSteps: [{ id: 't1', pickleStepId: 'p1' }] },
     stepResults: { t1: result(status, 2, status === 'FAILED' ? 'Expected 1 row' : undefined) },
     worstTestStepResult: { status },
   };
@@ -60,6 +65,11 @@ const movement = (name: string, rows: readonly unknown[]) => ({ system: { name }
 beforeEach(() => {
   executionLog.reset();
   forgetRefusalRecords();
+  landmarksLog.reset();
+  pageScopesLog.reset();
+  unmockedQueriesLog.reset();
+  unobservedLog.reset();
+  effectsJudgementLog.reset();
   vi.useFakeTimers();
   vi.setSystemTime(ENDED_AT);
   clearRunVariables();
@@ -240,6 +250,39 @@ describe('the runs a formatter collects at the end of a run', () => {
     expect(runs).toEqual([
       { ...cancel, status: 'passed', durationMs: 2000, endedAt: ENDED_AT.getTime(), traceId: 'trace-2', sutCalls: [{ method: 'POST', path: '/attempt-2' }] },
     ]);
+  });
+
+  it('the run of a scenario played again says only what its last attempt met on the page and at its closing', () => {
+    const landmark = (url: string) => [{ step: 1, locator: { role: 'button', name: 'Cancel' }, url }] as never[];
+    executionLog.beginAttempt(cancel, 'trace-1');
+    recordRefusal(cancel, { kind: 'forbidden' });
+    landmarksLog.record(cancel, landmark('/orders/attempt-1'));
+    pageScopesLog.record(cancel, [{ route: '/orders', wholeScreen: true }]);
+    unmockedQueriesLog.record(cancel, [{ operation: 'carrier:createLabel', method: 'POST', path: '/labels', count: 1, samples: [] }]);
+    effectsJudgementLog.record(cancel, 'noAct');
+    executionLog.beginAttempt(cancel, 'trace-2');
+    landmarksLog.record(cancel, landmark('/orders/attempt-2'));
+
+    const runs = collectedRuns(
+      attemptOf({ name: 'A customer cancels', line: 4, status: 'FAILED', willBeRetried: true }),
+      attemptOf({ name: 'A customer cancels', line: 4 }),
+    );
+
+    expect(runs).toEqual([{ ...cancel, status: 'passed', durationMs: 2000, endedAt: ENDED_AT.getTime(), traceId: 'trace-2', landmarks: landmark('/orders/attempt-2') }]);
+  });
+
+  it('the run of a scenario says each system it could not see, and nothing of an attempt played again', () => {
+    executionLog.beginAttempt(refund, 'trace-1');
+    unobservedLog.record(refund, [{ reason: 'channelRefused', system: 'ws:live', cause: 'refused (401)' }]);
+    unobservedLog.record(refund, [{ reason: 'busLate', system: 'default', waitedMs: 500 }]);
+    executionLog.beginAttempt(cancel, 'trace-2');
+    unobservedLog.record(cancel, [{ reason: 'busLate', system: 'default', waitedMs: 500 }]);
+    executionLog.beginAttempt(cancel, 'trace-3');
+
+    const [refunded, cancelled] = collectedRuns(attemptOf({ name: 'A refund is paid', line: 9 }), attemptOf({ name: 'A customer cancels', line: 4 }));
+
+    expect(refunded?.unobserved).toEqual([{ reason: 'channelRefused', system: 'ws:live', cause: 'refused (401)' }, { reason: 'busLate', system: 'default', waitedMs: 500 }]);
+    expect(cancelled).not.toHaveProperty('unobserved');
   });
 
   it("keeps what another scenario observed when one starts an attempt", () => {

@@ -144,6 +144,13 @@ describe('the response of a scenario, on each stack', () => {
     ]);
   });
 
+  it('says no answer for a failed run that got no code, rather than nothing', () => {
+    const reads = scenario({ scenario: 'a customer reads the account details', line: 11, outcomes: ['200'] });
+    const model = buildReportModel(resultOf([reads]), { runs: [runOf(reads, { status: 'failed' })] });
+
+    expect(Object.values(model.execution?.byScenario ?? {}).map((run) => run.response)).toStrictEqual([{ expected: ['200'], unexpected: false }]);
+  });
+
   it('judges nothing for a run that kept no code, as a run of an older version', () => {
     const reads = scenario({ scenario: 'a customer reads the account details', line: 11, outcomes: ['200'] });
     const model = buildReportModel(resultOf([reads]), { runs: [runOf(reads)] });

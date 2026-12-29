@@ -8,12 +8,12 @@ import { CodeLensRefreshRequest, createConnection, DidChangeWatchedFilesNotifica
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { diskSources, editorSources } from '../../analysis/sources/project-sources';
 import { resolveIntegrationBase } from '../../configuration/project/integration-base';
-import { loadRunConfig } from '../../configuration/project/run-config';
+import { usableRunConfig } from '../../configuration/project/run-config';
 import { actorView } from './views/actor-view';
 import { boxView } from './views/box-view';
 import { caseBadges } from './runs/case-badges';
 import { featureLenses } from './language-features/code-lenses';
-import { quickFixes } from './language-features/code-actions';
+import { misplacedActorsImportActions, quickFixes } from './language-features/code-actions';
 import { verbChangeActions } from './runs/verb-change-action';
 import { neutralValueDiagnostics, preparedValueRename, valueActions, valueRenamed, ValueRenameRefused, type SourceAt } from './language-features/value-actions';
 import { completionsAt } from './language-features/completion';
@@ -21,7 +21,7 @@ import { composedFeature } from './composer/composed-feature';
 import { composerView, composerWrite } from './composer/composer-view';
 import { definitionsAt } from './language-features/definition';
 import { readDisplaySettings, SHOWS_EVERYTHING, type DisplaySetting, type Shows } from './workspace/display-settings';
-import { miswrittenPageRouteDiagnostics, refusalByRouteDiagnostics, stepDiagnostics } from './language-features/diagnostics';
+import { misplacedActDiagnostics, misplacedActorsImportDiagnostics, miswrittenPageRouteDiagnostics, refusalByRouteDiagnostics, stepDiagnostics } from './language-features/diagnostics';
 import { analysedProject } from './workspace/analysed-project';
 import type { EditorProject, ResolvedStep } from './workspace/editor-project';
 import { featureSummary } from './language-features/feature-summary';
@@ -152,7 +152,7 @@ export function startServer(reader: MessageReader, writer: MessageWriter): Conne
   });
 
   const valueActionsAt = (uri: string, range: Range) => (featureAt(uri) === undefined ? valueActions(sourceAt(uri), uri, range, translate) : []);
-  connection.onCodeAction(({ textDocument, context, range }) => [...quickFixes(textDocument.uri, context.diagnostics, (line) => lineOf(textDocument.uri, line), translate), ...verbChangeActions(context.diagnostics, (uri) => sourceAt(uri)?.text, translate), ...valueActionsAt(textDocument.uri, range)]);
+  connection.onCodeAction(({ textDocument, context, range }) => [...quickFixes(textDocument.uri, context.diagnostics, (line) => lineOf(textDocument.uri, line), translate), ...verbChangeActions(context.diagnostics, (uri) => sourceAt(uri)?.text, translate), ...misplacedActorsImportActions(context.diagnostics, textDocument.uri, sourceAt(textDocument.uri)?.text, translate), ...valueActionsAt(textDocument.uri, range)]);
 
   connection.onPrepareRename(({ textDocument, position }) => preparedValueRename(sourceAt(textDocument.uri), textDocument.uri, position));
   connection.onRenameRequest(({ textDocument, position, newName }) => refusedAsInvalid(() => valueRenamed(sourceAt(textDocument.uri), textDocument.uri, position, newName, translate)));
@@ -290,11 +290,13 @@ function wizardLabels(translate: Translate<MessageKey>): WizardLabels {
 function definitionDiagnostics(source: SourceAt | undefined, uri: string, translate: Translate<MessageKey>) {
   if (source === undefined) return [];
   const shown = (file: string) => uriOf(path.join(source.project.root, file)) === uri;
-  const { refusalsByRoute, miswrittenPageRoutes } = source.project.analysis;
+  const { refusalsByRoute, miswrittenPageRoutes, misplacedActs, misplacedActorsImports } = source.project.analysis;
   return [
     ...neutralValueDiagnostics(source, uri, translate),
     ...refusalByRouteDiagnostics(refusalsByRoute, shown, source.text, translate),
     ...miswrittenPageRouteDiagnostics(miswrittenPageRoutes, shown, source.text, translate),
+    ...misplacedActDiagnostics(misplacedActs, shown, source.text, translate),
+    ...misplacedActorsImportDiagnostics(misplacedActorsImports, shown, source.text, translate),
   ];
 }
 
@@ -314,7 +316,7 @@ function featureDiagnostics(feature: { project: EditorProject; file: string; tex
 
 function readModel(file: string): RunModel | undefined {
   try {
-    return parseRunModel(fs.readFileSync(file, 'utf8'));
+    return parseRunModel(fs.readFileSync(file, 'utf8'), file);
   } catch {
     return undefined;
   }
@@ -348,7 +350,7 @@ class EditorWorkspace {
     readonly root: string,
     private readonly documents: TextDocuments<TextDocument>,
   ) {
-    this.suiteRoot = resolveIntegrationBase(path.resolve(root, loadRunConfig(root).root ?? '.'));
+    this.suiteRoot = resolveIntegrationBase(path.resolve(root, usableRunConfig(root).root ?? '.'));
     this.runs = new RunModels(reportsOf(root), diskSources, (file) => fs.statSync(file).mtimeMs);
   }
 

@@ -1,4 +1,5 @@
-import type { HttpClient, HttpResponse, Send } from '../../src/index';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import type { HttpClient, HttpResponse } from '../../src/index';
 
 /** Compiled, never run: a `@ts-expect-error` that stops being true becomes an error itself. */
 declare const http: HttpClient;
@@ -18,4 +19,4 @@ export async function readsTheBodyItTyped(): Promise<void> {
 }
 
 // @ts-expect-error — a transport answers a status, the headers and the body.
-export const partial: Send = async () => ({ status: 200 });
+export const partial: Adapters.SendRequest = async () => ({ status: 200 });

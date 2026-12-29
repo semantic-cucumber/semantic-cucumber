@@ -110,9 +110,14 @@ export function SceneOutput({
       data-system={output.system}
     >
       <FamilyIcon family={output.family} />
-      <div class="uc-card-name" {...shownAt(`${path}.system`)}>
-        {output.system}
+      <div class="uc-card-name" {...shownAt(`${path}.title`)}>
+        {output.title}
       </div>
+      {output.sub ? (
+        <div class="uc-card-view" {...shownAt(`${path}.sub`)}>
+          {output.sub}
+        </div>
+      ) : null}
       <div class="uc-card-type" {...shownAt(`${path}.state`)}>
         {translate(output.state)}
       </div>

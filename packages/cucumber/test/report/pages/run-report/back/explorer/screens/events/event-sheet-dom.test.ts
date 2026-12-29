@@ -6,7 +6,7 @@ import type { ReportModel } from '../../../../../../../../src/model/judgements/p
 import { renderFromModel } from '../../../../../../../../src/report/pages/run-report/document/render-report';
 import { openPage, type OpenPage } from '../../../../../../screen-guards/page-reading';
 
-// The sheet of an event, as the reader uses it: opened from its card, its scenarios picked, its Box lent, then closed.
+// The sheet of a message, as the reader uses it: opened from its card, its scenarios picked, its Box lent, then closed.
 process.env.TZ = 'UTC';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -38,7 +38,7 @@ const dialog = (page: OpenPage) => page.document.getElementById('eventDlg') as H
 const options = (page: OpenPage) => Array.from(page.document.querySelectorAll<HTMLOptionElement>('#eventScenario option')).map((option) => option.textContent);
 const boxIn = (page: OpenPage, selector: string) => page.document.querySelector(`${selector} #usecaseBox`) !== null;
 
-describe('the sheet of an event', () => {
+describe('the sheet of a message', () => {
   it('opens on its card, headed by its producer, its name and its topic, a scenario for each that receives it', async () => {
     const page = await events();
 
@@ -49,12 +49,12 @@ describe('the sheet of an event', () => {
       page.document.getElementById('eventDlgEyebrow')?.textContent,
       page.document.getElementById('eventDlgTitle')?.textContent,
       page.document.getElementById('eventDlgMeta')?.textContent,
-    ]).toEqual(['Event · shipping', 'OrderShipped', `topic ${notifications.events!.find((event) => event.id === 'OrderShipped')!.topic}`]);
+    ]).toEqual(['Message · shipping', 'OrderShipped', `topic ${notifications.events!.find((event) => event.id === 'OrderShipped')!.topic}`]);
     expect(options(page).length).toBe(4);
     expect(boxIn(page, '#eventBox')).toBe(true);
   });
 
-  it('draws another event anew over the one it showed', async () => {
+  it('draws another message anew over the one it showed', async () => {
     const page = await events();
     await click(page, card(page, 'OrderShipped'));
     dialog(page).close();
@@ -82,7 +82,7 @@ describe('the sheet of an event', () => {
     expect((page.document.getElementById('eventScenario') as HTMLSelectElement).selectedIndex).toBe(0);
   });
 
-  it('says when no scenario receives the event, and lends no Box', async () => {
+  it('says when no scenario receives the message, and lends no Box', async () => {
     const page = await events(withUnreceived);
 
     await click(page, card(page, 'NobodyListens'));

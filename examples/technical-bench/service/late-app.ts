@@ -1,21 +1,28 @@
 import type { BenchRequest, BenchResponse } from './routes.ts';
 
-const SEEN_AFTER_MS = 300;
+const SEEN_AFTER_MS = 1000;
 const STAMPED_AFTER_MS = 600;
 
-// A page that keeps writing after it loaded: it notes it was seen once a slow call answers, well after the browser
-// said the page was there, and stamps itself on a gesture, after a slower call still.
+// A page that keeps writing after it loaded: it notes it was seen and shows so once a slow call answers, well after the
+// browser said the page was there, and stamps itself on a gesture, after another slow call.
 const PAGE = `<!doctype html><html><head><meta charset="utf-8"><title>Late bench</title></head><body>
 <main>
   <button id="stamp" type="button">Stamp the page</button>
   <p data-testid="stamped"></p>
+  <p data-testid="receipt" hidden>Receipt kept</p>
+  <p data-testid="stamp-error" hidden>The stamp could not be saved</p>
+  <p data-testid="seen" hidden>Seen</p>
 </main>
 <script>
-  fetch('/late/seen').then(() => sessionStorage.setItem('bench.seen', 'late page'));
+  fetch('/late/seen').then(() => {
+    sessionStorage.setItem('bench.seen', 'late page');
+    document.querySelector('[data-testid="seen"]').hidden = false;
+  });
   document.getElementById('stamp').addEventListener('click', async () => {
     await fetch('/late/stamp', { method: 'POST' });
     sessionStorage.setItem('bench.stamp', 'stamped');
     document.querySelector('[data-testid="stamped"]').textContent = 'Stamped';
+    document.querySelector('[data-testid="receipt"]').hidden = false;
   });
 </script>
 </body></html>`;

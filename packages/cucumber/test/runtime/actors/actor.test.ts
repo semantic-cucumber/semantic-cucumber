@@ -1,13 +1,16 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Drivers, useDrivers } from '@semantic-cucumber/system';
+import { Drivers, useDrivers } from '@semantic-cucumber/system/internal';
 import { forgetDrivers } from '@semantic-cucumber/system/internal';
-import type { BrowserClient } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { Actor } from '../../../src/runtime/actors/actor';
+import { identityOf } from '../../../src/runtime/actors/actor-identity';
+import { FrontHumanActor } from '../../../src/runtime/actors/front-actors';
+import { screenActor } from './screen-actor';
 import { ActorRegistry, ActorTypeRegistry } from '../../../src/runtime/actors/actor-registry';
 import { enteringActors } from '../../../src/runtime/actors/actor-parameter';
 import { CurrentActors } from '../../../src/runtime/actors/current-actors';
 import { UI } from '../../../src/runtime/front/pages';
-import type { SerializedLocator } from '@semantic-cucumber/system';
+
 import { librarySlotTypes } from '../../../src/runtime/actors/actor-slot-types';
 import { gestureClock } from '../../../src/runtime/actors/gesture-clock';
 
@@ -53,8 +56,8 @@ describe('ActorRegistry', () => {
     const unnamed = registry.resolve('customer');
     const alice = registry.create('Alice', types().get('customer')!);
 
-    expect(unnamed.unnamed).toBe(true);
-    expect(alice.unnamed).toBe(false);
+    expect(identityOf(unnamed).unnamed).toBe(true);
+    expect(identityOf(alice).unnamed).toBe(false);
     expect(alice.name).toBe('Alice');
     expect(alice.type).toBe('customer');
   });
@@ -133,7 +136,7 @@ describe('librarySlotTypes — the actor types of sentences', () => {
     expect(actor?.resolve('merchandiser', first)).not.toBe(actor?.resolve('merchandiser', second));
   });
 
-  it('hands the current World registry to createActor', () => {
+  it('hands the current World registry to Actors.create', () => {
     const { slots, current } = catalog();
     const world = {};
 
@@ -164,25 +167,25 @@ describe('CurrentActors', () => {
   });
 });
 
-describe('hasRoles', () => {
+describe('assignRoles', () => {
   // The only thing an `ActorHasRoles` without a callback triggers.
   it('replaces the actor’s role list', () => {
     const alice = new Customer('Alice', 'customer');
 
-    alice.hasRoles(['support', 'warehouse']);
+    identityOf(alice).assignRoles(['support', 'warehouse']);
 
-    expect(alice.roles).toEqual(['support', 'warehouse']);
+    expect(identityOf(alice).roles).toEqual(['support', 'warehouse']);
   });
 
   it('starts from an empty list by default', () => {
-    expect(new Merchandiser('Bob', 'merchandiser').roles).toEqual([]);
+    expect(identityOf(new Merchandiser('Bob', 'merchandiser')).roles).toEqual([]);
   });
 
-  // An actor whose role is held by an API sets it asynchronously: the lib awaits what `hasRoles` returns.
+  // An actor whose role is held by an API sets it asynchronously: the lib awaits what `assignRoles` returns.
   it('honors an asynchronous override', async () => {
     class Async extends Actor {
       applied?: readonly string[];
-      async hasRoles(roles: readonly string[]): Promise<void> {
+      protected override async assignRoles(roles: readonly string[]): Promise<void> {
         await Promise.resolve();
         this.applied = roles;
         this.roles = [...roles];
@@ -190,20 +193,29 @@ describe('hasRoles', () => {
     }
     const zoe = new Async('Zoe', 'customer');
 
-    await zoe.hasRoles(['buyer']);
+    await identityOf(zoe).assignRoles(['buyer']);
 
     expect(zoe.applied).toEqual(['buyer']);
-    expect(zoe.roles).toEqual(['buyer']);
+    expect(identityOf(zoe).roles).toEqual(['buyer']);
+  });
+
+  // Left under the former name, an override would never be called: `ActorHasRoles` would pass and mock nothing.
+  it('refuses an actor still declaring hasRoles, naming its new name', () => {
+    class Former extends Actor {
+      hasRoles(): void {}
+    }
+
+    expect(() => new ActorTypeRegistry().define('member', Former)).toThrow(/hasRoles\(\)[\s\S]*assignRoles\(\)/);
   });
 });
 
 describe('Actor — UI gestures', () => {
-  function fakeBrowser(visibleOf: (locator: SerializedLocator) => number = () => 1) {
-    const clicks: SerializedLocator[] = [];
-    const fills: { locator: SerializedLocator; value: string }[] = [];
-    const selects: { locator: SerializedLocator; option: string }[] = [];
+  function fakeBrowser(visibleOf: (locator: Adapters.SerializedLocator) => number = () => 1) {
+    const clicks: Adapters.SerializedLocator[] = [];
+    const fills: { locator: Adapters.SerializedLocator; value: string }[] = [];
+    const selects: { locator: Adapters.SerializedLocator; option: string | readonly string[] }[] = [];
     let current = 'http://localhost:4201/';
-    const client: BrowserClient = {
+    const client: Adapters.BrowserClient = {
       async open() {},
       async navigate(to) {
         current = to;
@@ -211,7 +223,7 @@ describe('Actor — UI gestures', () => {
       async currentUrl() {
         return current;
       },
-      async readStorage() {
+      async readLocalStorage() {
         return {};
       },
       async snapshot(projection) {
@@ -253,7 +265,7 @@ describe('Actor — UI gestures', () => {
     const spy = fakeBrowser();
     useDrivers({ browser: Drivers.browser(spy.client) });
 
-    await new Actor('front', 'front').navigate('/warehouse/wh-1');
+    await screenActor('front').navigate('/warehouse/wh-1');
 
     expect(spy.urlNow()).toBe('/warehouse/wh-1');
   });
@@ -263,7 +275,7 @@ describe('Actor — UI gestures', () => {
     useDrivers({ browser: Drivers.browser(spy.client) });
     const target = UI.by.role('button', { name: 'Configure' });
 
-    await new Actor('front', 'front').click(target);
+    await screenActor('front').click(target);
 
     expect(spy.clicks()).toEqual([{ kind: 'role', role: 'button', name: 'Configure' }]);
   });
@@ -273,7 +285,7 @@ describe('Actor — UI gestures', () => {
     const spy = fakeBrowser(() => 2);
     useDrivers({ browser: Drivers.browser(spy.client) });
 
-    await expect(new Actor('front', 'front').click(UI.by.role('button', 'Remove'))).rejects.toThrow('The button "Remove" matches 2 elements on screen.');
+    await expect(screenActor('front').click(UI.by.role('button', 'Remove'))).rejects.toThrow('The button "Remove" matches 2 elements on screen.');
     expect(spy.clicks()).toEqual([]);
   });
 
@@ -281,7 +293,7 @@ describe('Actor — UI gestures', () => {
     const spy = fakeBrowser((locator) => (locator.kind === 'css' && locator.value === '.slot' ? 3 : 1));
     useDrivers({ browser: Drivers.browser(spy.client) });
 
-    await expect(new Actor('front', 'front').dragTo(UI.by.css('.photo'), UI.by.css('.slot'))).rejects.toThrow('The element css ".slot" matches 3 elements on screen.');
+    await expect(screenActor('front').dragTo(UI.by.css('.photo'), UI.by.css('.slot'))).rejects.toThrow('The element css ".slot" matches 3 elements on screen.');
     expect(spy.clicks()).toEqual([]);
   });
 
@@ -290,7 +302,7 @@ describe('Actor — UI gestures', () => {
     const spy = fakeBrowser(() => 2);
     useDrivers({ browser: Drivers.browser(spy.client) });
 
-    await expect(new Actor('front', 'front').check(UI.components.checkbox('Gift wrapping'))).rejects.toThrow('matches 2 elements on screen');
+    await expect(screenActor('front').check(UI.components.checkbox('Gift wrapping'))).rejects.toThrow('matches 2 elements on screen');
     expect(spy.clicks()).toEqual([]);
   });
 
@@ -299,28 +311,98 @@ describe('Actor — UI gestures', () => {
     useDrivers({ browser: Drivers.browser(spy.client) });
     const field = UI.by.label('Nom');
 
-    await new Actor('front', 'front').fill(field, 'Alice');
+    await screenActor('front').fill(field, 'Alice');
 
     expect(spy.fills()).toEqual([{ locator: { kind: 'label', value: 'Nom' }, value: 'Alice' }]);
   });
 
-  it('picks an option in a target — the select verb', async () => {
+  it('picks an option of a select a locator names', async () => {
     const spy = fakeBrowser();
-    useDrivers({ browser: Drivers.browser(spy.client) });
+    useDrivers({ browser: Drivers.browser({ ...spy.client, snapshot: async (projection) => ({ subject: projection.subject, items: [{ options: [{ value: 'RIBBON', label: 'Ribbon' }], multiple: false }] }) }) });
     const editor = UI.by.testId('gift-wrap-select');
 
-    await new Actor('front', 'front').select(editor, 'RIBBON');
+    await screenActor('front').choose(editor, 'RIBBON');
 
     expect(spy.selects()).toEqual([{ locator: { kind: 'testId', value: 'gift-wrap-select' }, option: 'RIBBON' }]);
   });
 
+  const dropdownShowing = (read: object) => {
+    const spy = fakeBrowser();
+    useDrivers({ browser: Drivers.browser({ ...spy.client, snapshot: async (projection) => ({ subject: projection.subject, items: [read] }) }) });
+    return spy;
+  };
+
+  const toppings = UI.page({
+    route: '/pizza',
+    scope: UI.by.css('main'),
+    access: 'public',
+    description: 'A pizza',
+    elements: { toppings: UI.components.dropdown('Toppings', { multiple: true }) },
+  }).toppings;
+
+  const OFFERED = [
+    { value: 'cheese', label: 'Cheese' },
+    { value: 'ham', label: 'Ham' },
+  ];
+
+  it('gives a dropdown declared multiple the whole list at once', async () => {
+    const spy = dropdownShowing({ options: OFFERED });
+
+    await screenActor('front').choose(toppings, ['cheese', 'Ham']);
+
+    expect(spy.selects()).toEqual([{ locator: { kind: 'label', value: 'Toppings' }, option: ['cheese', 'Ham'] }]);
+  });
+
+  it('empties the selection of a dropdown given an empty list', async () => {
+    const spy = dropdownShowing({ options: OFFERED });
+
+    await screenActor('front').choose(toppings, []);
+
+    expect(spy.selects().map(({ option }) => option)).toEqual([[]]);
+  });
+
+  it('waits for the options of a dropdown as long as a gesture waits, past the time a reading settles', async () => {
+    const spy = fakeBrowser();
+    const filledAt = Date.now() + 2_300;
+    const snapshot: Adapters.BrowserClient['snapshot'] = async (projection) => ({ subject: projection.subject, items: [{ options: Date.now() < filledAt ? [] : OFFERED }] });
+    useDrivers({ browser: Drivers.browser({ ...spy.client, gestureTimeout: 10_000, snapshot }) });
+
+    await screenActor('front').choose(toppings, ['ham']);
+
+    expect(spy.selects()).toHaveLength(1);
+  });
+
+  it('chooses nothing in a dropdown whose choice cannot be read, and says why', async () => {
+    const spy = dropdownShowing({ unreadableChoices: 'its <select> allows only one choice.' });
+
+    await expect(screenActor('front').choose(toppings, ['cheese'])).rejects.toThrow('choose "cheese": its <select> allows only one choice.');
+    expect(spy.selects()).toEqual([]);
+  });
+
+  it('gives a select a locator names what is asked, one choice or several', async () => {
+    const spy = dropdownShowing({ options: OFFERED, multiple: true });
+
+    await screenActor('front').choose(UI.by.label('Toppings'), ['ham', 'Cheese']);
+
+    expect(spy.selects()).toEqual([{ locator: { kind: 'label', value: 'Toppings' }, option: ['ham', 'Cheese'] }]);
+  });
+
+  it('chooses nothing where a locator names a list of one choice and several are given', async () => {
+    const spy = dropdownShowing({ options: OFFERED, multiple: false });
+
+    await expect(screenActor('front').choose(UI.by.label('Toppings'), ['ham', 'cheese'])).rejects.toThrow(
+      'choose "ham", "cheese": this <select> takes one choice, and 2 were given.',
+    );
+    expect(spy.selects()).toEqual([]);
+  });
+
   // A sign the application is ready, which the next gesture's own target cannot give: shown before the application answers it.
   it('waits for a target to be shown, through the client, without acting on it', async () => {
-    const awaited: SerializedLocator[] = [];
+    const awaited: Adapters.SerializedLocator[] = [];
     const spy = fakeBrowser();
     useDrivers({ browser: Drivers.browser({ ...spy.client, waitFor: async (locator) => void awaited.push(locator) }) });
 
-    await new Actor('front', 'front').waitFor(UI.by.role('button', { name: 'Run' }));
+    await screenActor('front').waitFor(UI.by.role('button', { name: 'Run' }));
 
     expect(awaited).toEqual([{ kind: 'role', role: 'button', name: 'Run' }]);
     expect(spy.clicks()).toEqual([]);
@@ -328,11 +410,11 @@ describe('Actor — UI gestures', () => {
 
   // A key press acts on the focused element: the target of the next press is given, not reached through the tab order.
   it('gives the focus to a target, through the client, without clicking it', async () => {
-    const focused: SerializedLocator[] = [];
+    const focused: Adapters.SerializedLocator[] = [];
     const spy = fakeBrowser();
     useDrivers({ browser: Drivers.browser({ ...spy.client, focus: async (locator) => void focused.push(locator) }) });
 
-    await new Actor('front', 'front').focus(UI.by.role('button', { name: 'Run' }));
+    await screenActor('front').focus(UI.by.role('button', { name: 'Run' }));
 
     expect(focused).toEqual([{ kind: 'role', role: 'button', name: 'Run' }]);
     expect(spy.clicks()).toEqual([]);
@@ -342,28 +424,28 @@ describe('Actor — UI gestures', () => {
     const spy = fakeBrowser();
     useDrivers({ browser: Drivers.browser(spy.client) });
 
-    await new Actor('front', 'front').click(UI.by.role('button', { name: 'Pay' }));
+    await screenActor('front').click(UI.by.role('button', { name: 'Pay' }));
 
     expect(gestureClock.last().gesture).toBe('click the button "Pay"');
   });
 
   // A clear error rather than silence; a back corpus without a browser simply never calls these gestures.
   it('throws when no browser driver is plugged', async () => {
-    await expect(new Actor('front', 'front').navigate('/x')).rejects.toThrow(/No "browser" driver/);
+    await expect(screenActor('front').navigate('/x')).rejects.toThrow(/No "browser" driver/);
   });
 });
 
 describe('Actor — expanding an element', () => {
   function browserShowing(expanded: boolean | null, renderedAfterReads = 0) {
-    const clicks: SerializedLocator[] = [];
+    const clicks: Adapters.SerializedLocator[] = [];
     let reads = 0;
-    const client: BrowserClient = {
+    const client: Adapters.BrowserClient = {
       async open() {},
       async navigate() {},
       async currentUrl() {
         return '/';
       },
-      async readStorage() {
+      async readLocalStorage() {
         return {};
       },
       async snapshot(projection) {
@@ -390,7 +472,7 @@ describe('Actor — expanding an element', () => {
     const spy = browserShowing(false);
     useDrivers({ browser: Drivers.browser(spy.client) });
 
-    await new Actor('front', 'front').expand(page().notifications);
+    await screenActor('front').expand(page().notifications);
 
     expect(spy.clicks()).toEqual([{ kind: 'role', role: 'button', name: 'Notifications' }]);
   });
@@ -399,7 +481,7 @@ describe('Actor — expanding an element', () => {
     const spy = browserShowing(false, 2);
     useDrivers({ browser: Drivers.browser(spy.client) });
 
-    await new Actor('front', 'front').expand(page().notifications);
+    await screenActor('front').expand(page().notifications);
 
     expect(spy.clicks()).toHaveLength(1);
   });
@@ -408,7 +490,7 @@ describe('Actor — expanding an element', () => {
     const spy = browserShowing(true);
     useDrivers({ browser: Drivers.browser(spy.client) });
 
-    await new Actor('front', 'front').expand(page().notifications);
+    await screenActor('front').expand(page().notifications);
 
     expect(spy.clicks()).toEqual([]);
   });
@@ -417,28 +499,28 @@ describe('Actor — expanding an element', () => {
     const spy = browserShowing(true);
     useDrivers({ browser: Drivers.browser(spy.client) });
 
-    await new Actor('front', 'front').collapse(page().notifications);
+    await screenActor('front').collapse(page().notifications);
 
     expect(spy.clicks()).toHaveLength(1);
   });
 });
 
 describe('Actor — choosing a tab', () => {
-  function barShowing(names: readonly string[], renderedAfterReads = 0) {
-    const clicks: SerializedLocator[] = [];
+  function barShowing(names: readonly string[], renderedAfterReads = 0, rows: readonly object[] = names.map((label) => ({ label, selected: false }))) {
+    const clicks: Adapters.SerializedLocator[] = [];
     let reads = 0;
-    const client: BrowserClient = {
+    const client: Adapters.BrowserClient = {
       async open() {},
       async navigate() {},
       async currentUrl() {
         return '/';
       },
-      async readStorage() {
+      async readLocalStorage() {
         return {};
       },
       async snapshot(projection) {
         reads += 1;
-        return { subject: projection.subject, items: reads > renderedAfterReads ? names.map((name) => ({ name, selected: false })) : [] };
+        return { subject: projection.subject, items: reads > renderedAfterReads ? [...rows] : [] };
       },
       async isVisible() {
         return true;
@@ -460,9 +542,24 @@ describe('Actor — choosing a tab', () => {
     const spy = barShowing(['Tâches', 'Compte'], 2);
     useDrivers({ browser: Drivers.browser(spy.client) });
 
-    await new Actor('front', 'front').choose(layout().tabs, 'Compte');
+    await screenActor('front').choose(layout().tabs, 'Compte');
 
     expect(spy.clicks()).toEqual([{ kind: 'role', role: 'link', name: 'Compte', within: { kind: 'css', value: 'header nav' } }]);
+  });
+
+  it('says the tabs are read without a label, where their own reading gives none', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout'] });
+    try {
+      const spy = barShowing([], 0, [{ name: 'Compte' }]);
+      useDrivers({ browser: Drivers.browser(spy.client) });
+
+      const choosing = screenActor('front').choose(layout().tabs, 'Compte');
+      const failure = expect(choosing).rejects.toThrow('the tabs are read without a label');
+      await vi.runAllTimersAsync();
+      await failure;
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('says which tabs the bar shows when the requested one is missing, without clicking', async () => {
@@ -472,7 +569,7 @@ describe('Actor — choosing a tab', () => {
       const spy = barShowing(['Tâches', 'Compte']);
       useDrivers({ browser: Drivers.browser(spy.client) });
 
-      const choosing = new Actor('front', 'front').choose(layout().tabs, 'Comptes');
+      const choosing = screenActor('front').choose(layout().tabs, 'Comptes');
       const failure = expect(choosing).rejects.toThrow(/no tab of that name in the tab bar — it shows "Tâches", "Compte"/);
       await vi.runAllTimersAsync();
       await failure;
@@ -480,5 +577,45 @@ describe('Actor — choosing a tab', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe('an actor class whose member is named like a gesture', () => {
+  it('is refused for a method, inherited from a class of the project included', () => {
+    class Opener extends FrontHumanActor {
+      override async open(): Promise<void> {}
+    }
+    class Manager extends Opener {}
+
+    expect(() => new ActorTypeRegistry().define('manager', Manager)).toThrow('Actor "manager" (Manager) declares open, the name of a screen gesture. Rename it.');
+  });
+
+  it('is refused for a field', () => {
+    const Holding = class Holder extends Actor {
+      constructor(name: string, type: string) {
+        super(name, type);
+        Object.assign(this, { check: 'the first one' });
+      }
+    };
+
+    expect(() => new ActorTypeRegistry().define('holder', Holding)).toThrow('declares check, the name of a screen gesture');
+  });
+
+  it.each(['performs', 'resultOf'])('is refused for %s, which the steps give', (member) => {
+    class Clerk extends Actor {}
+    Object.defineProperty(Clerk.prototype, member, { value: () => undefined });
+
+    expect(() => new ActorTypeRegistry().define('clerk', Clerk)).toThrow(`Actor "clerk" (Clerk) declares ${member}, which the library gives an actor in its steps. Rename it.`);
+  });
+
+  it('is named too when its constructor fails as its members are read', () => {
+    class Broken extends Actor {
+      constructor(name: string, type: string) {
+        super(name, type);
+        throw new Error('no directory');
+      }
+    }
+
+    expect(() => new ActorTypeRegistry().define('clerk', Broken)).toThrow('Actor "clerk" (Broken) could not be built to check its members: no directory');
   });
 });

@@ -1,7 +1,7 @@
 import { scenarioKey } from '../../../../../src/vocabulary/scenario-identity';
 import type { ScenarioModel } from '../../../../../src/model/scenario-model';
 import type { ScenarioRun } from '../../../../../src/model/facts/run/execution';
-import { buildReportModel, type ReportAnalysis, type ReportModel } from '../../../../../src/model/judgements/project/model';
+import { buildReportModel, type AnalysisFacts, type ReportModel } from '../../../../../src/model/judgements/project/model';
 
 const ORDERS = 'features/orders/place-order.feature';
 const ORDER_ACCESS = 'features/orders/order-access.feature';
@@ -49,7 +49,7 @@ export const analysis = {
   events: [{ name: 'stockReplenished', id: 'stock.replenished', topic: 'stock', line: 3 }],
   featureFiles: 4,
   stepFiles: 1,
-} as unknown as ReportAnalysis;
+} as unknown as AnalysisFacts;
 
 export const inventory = { routes: [{ method: 'POST', path: '/orders' }, { method: 'DELETE', path: '/orders/{orderId}' }, { method: 'GET', path: '/products' }, { method: 'GET', path: '/products/{productId}' }, { method: 'GET', path: '/products/featured' }, { method: 'GET', path: '/stock' }] };
 

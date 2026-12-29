@@ -1,17 +1,12 @@
+import type { Adapters } from '../adapters';
 import { isPlainObject } from '../core/plain-object';
 
-/**
- * One check of an engine against the port of its model: a sentence, and what proves it.
- *
- * A contract is a list of cases, not a test file: the library depends on no test runner, so the
- * engine's author plays the cases in theirs —
- * `for (const check of sqlEngineContract(…)) it(check.name, check.run)`.
- * The cases share the store and run in order; each one starts from what it cleans itself.
- */
-export interface ContractCase {
+export interface ContractCaseShape {
   readonly name: string;
   run(): Promise<void>;
 }
+
+export type ContractCase = Adapters.ContractCase;
 
 /** Fails a case with the sentence of what the engine got wrong. */
 export function expectThat(condition: boolean, failure: string): void {

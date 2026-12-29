@@ -28,10 +28,10 @@ beforeAll(async () => {
   // The next scenario: the library resets the browser, then the scenario seeds what its customer brings.
   documentsServed = 0;
   await client.reset();
-  await client.seedStorage({ cart: 'seeded by the next scenario' });
+  await client.seedLocalStorage({ cart: 'seeded by the next scenario' });
   await new Promise((resolve) => setTimeout(resolve, 600));
 
-  storageAfterTheLateWrite = (await client.readSession()).storage;
+  storageAfterTheLateWrite = (await client.readSession()).localStorage;
   await client.close();
 }, 60_000);
 

@@ -19,8 +19,8 @@ function inventory(played: readonly (readonly [number, string, number, string?])
   fs.writeFileSync(path.join(folder, 'semantic-cucumber.json'), JSON.stringify({ stacks: { mysql: { vars: {} }, postgres: { vars: {}, tags: '@migrated' } }, defaultStack: 'mysql' }));
   const store = new ProjectStore(fs.mkdtempSync(path.join(os.tmpdir(), 'history-')));
   const history = store.history;
-  const point = (day: number, stack: string, covered: number, stackTags?: string): ProjectSnapshot =>
-    snapshot({ at: at(day), stack, ...(stackTags !== undefined ? { stackTags } : {}), measures: { scenarios: 13, cases: { covered, total: 13 }, semanticPercent: 80 } }, { commit: `c${day}` });
+  const point = (day: number, stack: string, covered: number, tags?: string): ProjectSnapshot =>
+    snapshot({ at: at(day), played: { stack, ...(tags !== undefined ? { tags } : {}) }, measures: { scenarios: 13, cases: { covered, total: 13 }, semanticPercent: 80 } }, { commit: `c${day}` });
   for (const [day, stack, covered, tags] of played) {
     history.record('demo-shop-inventory', point(day, stack, covered, tags));
   }
@@ -62,7 +62,7 @@ describe('the history of a project played on several stacks', () => {
   it('tells the server home the curve of its default stack', () => {
     const { store, project } = inventory();
 
-    expect(new RunRepository(project, store, undefined).curve().map((line) => line.stack)).toEqual(['mysql', 'mysql']);
+    expect(new RunRepository(project, store, undefined).curve().map((line) => line.played.stack)).toEqual(['mysql', 'mysql']);
   });
 
   it('finds a point on the curve of another stack by its name', () => {
@@ -79,8 +79,8 @@ describe('the history of a project played on several stacks', () => {
     store.history.record('shop', snapshot({ at: at(10), measures: { scenarios: 2, cases: { covered: 2, total: 10 }, semanticPercent: 80 } }, { commit: 'f1', branch: 'main' }));
     store.history.record('shop', snapshot({ at: at(12), measures: { scenarios: 2, cases: { covered: 4, total: 10 }, semanticPercent: 80 } }, { commit: 'f2', branch: 'main' }));
     const kept = fs.mkdtempSync(path.join(os.tmpdir(), 'kept-'));
-    for (const file of ['model.json', 'run.json']) fs.writeFileSync(path.join(kept, file), '{}');
-    store.keepLatest('shop', 'feat/x', { model: path.join(kept, 'model.json'), run: path.join(kept, 'run.json') });
+    fs.writeFileSync(path.join(kept, 'model.json'), '{}');
+    store.keepLatest('shop', 'feat/x', { model: path.join(kept, 'model.json'), at: new Date(at(12)) });
     const runs = new RunRepository(project, store, undefined);
 
     expect(runs.shown().track).toBeUndefined();

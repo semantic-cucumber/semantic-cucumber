@@ -1,13 +1,18 @@
+import { withoutCredentials } from '../../support/text/without-credentials';
+import { NewerStore } from '../../workspace/history/store-format';
 import type { MessageKey, Translate } from '../../i18n';
-import { storeIdOf, type ProjectStore } from '../../workspace/history/project-store';
+import { type ProjectStore } from '../../workspace/history/project-store';
+import { projectAtAnotherAddress } from '../../workspace/registry/identity/copied-identity';
+import { projectIdOf } from '../../workspace/registry/identity/project-identity';
 import type { Git } from '../../workspace/sharing/git-runner';
 import { inspectHub, occupiedBy } from '../../workspace/sharing/hub-access';
 import { fetchFromHub } from '../../workspace/sharing/hub-fetch';
-import { hubTakes, type HubDescriptor } from '../../workspace/sharing/hub-descriptor';
+import { hubTakes, isUsable, type HubDescriptor } from '../../workspace/sharing/hub-descriptor';
 import { publishToHub } from '../../workspace/sharing/publication/hub-publication';
-import { HubRefused } from '../../workspace/sharing/hub-refused';
+import { rememberPublication } from '../../workspace/sharing/publication/publication-memory';
+import { gitTextOf, HubRefused } from '../../workspace/sharing/hub-refused';
 import { hubStateOf, type HubOwner, type HubView } from '../../workspace/sharing/hub-state';
-import { refusalKey } from '../../workspace/sharing/hub-target';
+import { refusalKey, refuseCopiedIdentity, refuseUnknownIdentity } from '../../workspace/sharing/hub-target';
 import { remoteHead } from '../../workspace/sharing/hub-head';
 import { HubLog } from '../../workspace/sharing/hub-log';
 import { HubMemory } from '../../workspace/sharing/hub-memory';
@@ -66,13 +71,18 @@ export class HubControl {
   viewOf(owner: HubOwner): HubView | undefined {
     const resolved = this.resolve(owner);
     if (resolved === undefined) return undefined;
+    const view = this.exchangesWith(resolved);
+    return { ...view, ...(view.url === undefined ? {} : { url: withoutCredentials(view.url) }), ...(view.refused === undefined ? {} : { refused: { ...view.refused, address: withoutCredentials(view.refused.address) } }) };
+  }
+
+  private exchangesWith(resolved: Resolved): HubView {
     const state = hubStateOf(resolved.members);
     const store = this.surroundings.store();
     if (state.url === undefined || store === undefined) return state;
     const publishedAt = HubLog.publications(store.root).lastAt(state.url);
     const fetchedAt = HubLog.fetches(store.root).lastAt(state.url);
-    const projects = storedProjectsOf(resolved.members);
-    const pending = pendingPublication(store, projects, { ...(publishedAt !== undefined ? { at: publishedAt } : {}), ...buildOf(new HubMemory(store.root).of(state.url).build) }, this.surroundings.build);
+    const projects = storedProjectsOf(resolved.members.filter((member) => projectAtAnotherAddress(store, member) === undefined));
+    const pending = pendingPublication(store, projects, { ...(publishedAt !== undefined ? { at: publishedAt } : {}), ...new HubMemory(store.root).of(state.url) }, this.surroundings.build);
     return { ...state, ...(publishedAt !== undefined ? { publishedAt } : {}), ...(fetchedAt !== undefined ? { fetchedAt } : {}), ...(pending !== undefined ? { pending } : {}) };
   }
 
@@ -82,25 +92,28 @@ export class HubControl {
     const resolved = owner === undefined ? undefined : this.resolve(owner);
     if (resolved === undefined) return refused(404, this.surroundings.translate('hub.unknown'));
     const wanted = url === '' ? undefined : url;
+    let publishesPages: boolean | undefined;
     if (wanted !== undefined) {
+      if (withoutCredentials(wanted) !== wanted) return refused(409, this.surroundings.translate('hub.refusal.credentials'));
+      if (!isUsable(resolved.descriptor)) return refused(409, this.refusalSaid('unusable-name', '', resolved.descriptor.name));
       const access = inspectHub(wanted, this.surroundings.git);
-      if (!access.reachable) return refused(409, this.refusalSaid(access.refusal, '', resolved.descriptor.name), access.said);
-      const names = resolved.members.map((member) => member.name);
-      if (access.holds !== undefined && !hubTakes(access.holds, resolved.descriptor, names)) {
+      if (!access.reachable) return refused(409, this.refusalSaid(access.refusal, '', resolved.descriptor.name), gitTextOf(access.refusal, access.said));
+      if (access.holds !== undefined && !hubTakes(access.holds, resolved.descriptor, storedProjectsOf(resolved.members))) {
         const [refusal, holds] = occupiedBy(access.holds);
         return refused(409, this.refusalSaid(refusal, holds, resolved.descriptor.name));
       }
+      publishesPages = access.publishesPages;
     }
     try {
       const written = writeDeclarations(resolved.members.map((project) => ({ project, declarations: resolved.declarations(project, wanted) })));
-      return jsonAnswer({ written: written.filter(({ outcome }) => outcome !== 'unchanged').map(({ project, file, outcome }) => ({ project: project.name, file, outcome })) });
+      return jsonAnswer({ written: written.filter(({ outcome }) => outcome !== 'unchanged').map(({ project, file, outcome }) => ({ project: project.name, file, outcome })), ...(publishesPages === undefined ? {} : { publishesPages }) });
     } catch (error) {
       if (error instanceof DeclarationRefused) return refused(409, this.surroundings.translate('arrange.refused', { project: error.project.name, reason: error.reason }));
       throw error;
     }
   }
 
-  /** `{ owner }`: the owner's projects, from this machine's store, sent to the repository they declare. */
+  /** `{ owner, pages }`: the owner's projects, from this machine's store, sent to the repository they declare; `pages` when the user chose. */
   publish(fields: BodyFields): ControlAnswer {
     const { owner } = request(fields);
     const resolved = owner === undefined ? undefined : this.resolve(owner);
@@ -110,6 +123,8 @@ export class HubControl {
     const store = this.surroundings.store();
     if (store === undefined) return refused(409, this.surroundings.translate('hub.noStore'));
     try {
+      refuseUnknownIdentity(resolved.members);
+      refuseCopiedIdentity(resolved.members, store);
       const { site } = this.surroundings;
       const published = publishToHub(
         {
@@ -117,17 +132,17 @@ export class HubControl {
           descriptor: resolved.descriptor,
           projects: storedProjectsOf(resolved.members),
           store,
+          ...(typeof fields.pages === 'boolean' ? { pages: fields.pages } : {}),
           ...(site !== undefined ? { site: (clone: string) => site(clone, resolved.descriptor) } : {}),
         },
         this.surroundings.git,
         this.surroundings.now(),
       );
-      HubLog.publications(store.root).record(url, this.surroundings.now());
-      this.remember(store, url, published.commit, site !== undefined ? this.surroundings.build : undefined);
-      return jsonAnswer({ ...published, url });
+      this.heads.delete(url);
+      rememberPublication(store, url, published, this.surroundings.build, this.surroundings.now());
+      return jsonAnswer({ ...published, url: withoutCredentials(url) });
     } catch (error) {
-      if (error instanceof HubRefused) return refused(409, this.refusalSaid(error.refusal, error.said, resolved.descriptor.name), error.said);
-      throw error;
+      return this.refusedExchange(error, resolved.descriptor.name);
     }
   }
 
@@ -141,13 +156,15 @@ export class HubControl {
     const store = this.surroundings.store();
     if (store === undefined) return refused(409, this.surroundings.translate('hub.noStore'));
     try {
+      refuseUnknownIdentity(resolved.members);
       const fetched = fetchFromHub({ url, descriptor: resolved.descriptor, projects: storedProjectsOf(resolved.members) }, store, this.surroundings.git);
       HubLog.fetches(store.root).record(url, this.surroundings.now());
-      this.remember(store, url, fetched.commit);
-      return jsonAnswer({ ...fetched, url });
+      this.heads.delete(url);
+      const { commit, publishesPages } = fetched;
+      new HubMemory(store.root).remember(url, { ...(commit === undefined ? {} : { head: commit }), ...(publishesPages === undefined ? {} : { pages: publishesPages }) });
+      return jsonAnswer({ ...fetched, url: withoutCredentials(url) });
     } catch (error) {
-      if (error instanceof HubRefused) return refused(409, this.refusalSaid(error.refusal, error.said, resolved.descriptor.name), error.said);
-      throw error;
+      return this.refusedExchange(error, resolved.descriptor.name);
     }
   }
 
@@ -192,7 +209,7 @@ export class HubControl {
     if (resolved === undefined) return refused(404, this.surroundings.translate('hub.unknown'));
     const { url } = hubStateOf(resolved.members);
     if (url === undefined) return refused(409, this.surroundings.translate('hub.none'));
-    const guide = ciGuideOf(url, resolved.members, this.surroundings.git);
+    const guide = this.guideFor(url, resolved.members);
     return jsonAnswer(guide === undefined ? { supported: false } : { supported: true, steps: guideStepsViewOf(guide) });
   }
 
@@ -206,7 +223,7 @@ export class HubControl {
     const resolved = owner === undefined ? undefined : this.resolve(owner);
     if (resolved === undefined || typeof log !== 'string') return refused(404, this.surroundings.translate('hub.unknown'));
     const url = hubStateOf(resolved.members).url ?? '';
-    const guide = ciGuideOf(url, resolved.members, this.surroundings.git);
+    const guide = this.guideFor(url, resolved.members);
     const results = gitlabProjectOf(url)?.path ?? '';
     const translate = this.surroundings.translate;
     const diagnoses = diagnoseCiLog(log).map(({ failure, step, then }) => ({
@@ -220,7 +237,7 @@ export class HubControl {
   guideOf(owner: HubOwner): CiGuide | undefined {
     const resolved = this.resolve(owner);
     const url = resolved === undefined ? undefined : hubStateOf(resolved.members).url;
-    return resolved === undefined || url === undefined ? undefined : ciGuideOf(url, resolved.members, this.surroundings.git);
+    return resolved === undefined || url === undefined ? undefined : this.guideFor(url, resolved.members);
   }
 
   /**
@@ -233,12 +250,18 @@ export class HubControl {
     const resolved = owner === undefined ? undefined : this.resolve(owner);
     if (resolved === undefined) return refused(404, this.surroundings.translate('hub.unknown'));
     const { url } = hubStateOf(resolved.members);
-    const guide = url === undefined ? undefined : ciGuideOf(url, resolved.members, this.surroundings.git);
+    const guide = url === undefined ? undefined : this.guideFor(url, resolved.members);
     const repository = guide?.repositories.find((candidate) => candidate.root === root && candidate.project !== undefined);
     if (guide === undefined || repository === undefined) return refused(404, this.surroundings.translate('hub.unknown'));
-    const { file, added } = guide.forge === 'github' ? writeResultsWorkflow(repository.root, repository.reports, guide.results) : addResultsJob(repository.root, guide.results);
+    const { file, added } = guide.forge === 'github' ? writeResultsWorkflow(repository.root, repository.reports, guide.results) : addResultsJob(repository.root, guide.results, guide.pages);
     const written = guide.forge === 'github' ? 'hub.guide.github.written' : 'hub.guide.written';
     return jsonAnswer({ file, added, said: this.surroundings.translate(written, { file: shortPipelineFile(repository.root, guide.forge) }) });
+  }
+
+  private guideFor(url: string, members: readonly ProjectChoice[]): CiGuide | undefined {
+    const store = this.surroundings.store();
+    const pages = store !== undefined && new HubMemory(store.root).of(url).pages === true;
+    return ciGuideOf({ url, pages }, members, this.surroundings.git);
   }
 
   private headOf(url: string): string | undefined {
@@ -250,10 +273,10 @@ export class HubControl {
     return commit;
   }
 
-  /** The repository's commit after this machine published or fetched — what it has seen —, and the build its pages were rendered by. */
-  private remember(store: ProjectStore, url: string, head: string | undefined, build?: string): void {
-    this.heads.delete(url);
-    new HubMemory(store.root).remember(url, { ...(head !== undefined ? { head } : {}), ...buildOf(build) });
+  private refusedExchange(error: unknown, name: string): ControlAnswer {
+    if (error instanceof HubRefused) return refused(409, this.refusalSaid(error.refusal, error.said, name), gitTextOf(error.refusal, error.said));
+    if (error instanceof NewerStore) return refused(409, this.surroundings.translate('history.storeNewer'));
+    throw error;
   }
 
   private refusalSaid(refusal: Parameters<typeof refusalKey>[0], holds: string, name: string): string {
@@ -269,7 +292,7 @@ export class HubControl {
     }
     const project = choices.find((choice) => choice.id === owner.id);
     if (project === undefined) return undefined;
-    if (owner.joining === undefined || owner.joining.trim() === '') return { descriptor: { kind: 'project', name: project.name }, members: [project], declarations: (_project, url) => [hubLine(url)] };
+    if (owner.joining === undefined || owner.joining.trim() === '') return { descriptor: { kind: 'project', name: project.name, id: projectIdOf(project) }, members: [project], declarations: (_project, url) => [hubLine(url)] };
     const application = owner.joining.trim();
     // Joining, the project declares its application after its repository: the application stays first in its file.
     const members = [...choices.filter((choice) => choice.application === application && choice.id !== project.id), project];
@@ -283,7 +306,7 @@ export class HubControl {
 
 /** The projects of the store behind these members: two folders of one name are one project there. */
 function storedProjectsOf(members: readonly ProjectChoice[]): string[] {
-  return [...new Set(members.map((member) => storeIdOf(member.name)))];
+  return [...new Set(members.map((member) => projectIdOf(member)))];
 }
 
 function request(fields: BodyFields): { owner?: HubOwner; url: string } {
@@ -295,10 +318,6 @@ function request(fields: BodyFields): { owner?: HubOwner; url: string } {
   return { url };
 }
 
-function buildOf(build: string | undefined): { build?: string } {
-  return build === undefined ? {} : { build };
-}
-
-function refused(status: number, said: string, detail = ''): ControlAnswer {
-  return { status, body: JSON.stringify({ said, ...(detail !== '' ? { detail } : {}) }), contentType: 'application/json; charset=utf-8' };
+function refused(status: number, said: string, detail?: string): ControlAnswer {
+  return { status, body: JSON.stringify({ said, ...(detail !== undefined ? { detail } : {}) }), contentType: 'application/json; charset=utf-8' };
 }

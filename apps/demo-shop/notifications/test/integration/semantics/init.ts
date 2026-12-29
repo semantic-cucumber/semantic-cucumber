@@ -15,13 +15,13 @@ const infra = back({ baseUrl: process.env['NOTIFICATIONS_URL'] ?? 'http://localh
     // The TI topology feeds notifications from its own topic (see docker-compose.yml).
     topicPrefix: 'notifications-ti',
     // The demo-shop envelope: the business data under payload, the event as type.
-    messageFactories: { envelope: (eventName, payload) => ({ type: eventName, payload }) },
+    messageFactories: { envelope: (messageName, payload) => ({ type: messageName, payload }) },
     // The exchange the bench services publish to, when the stack runs RabbitMQ.
     exchange: 'shop',
     clientId: 'notifications-ti',
   })
-  .withApi({
-    baseUrl: process.env['PARTNERS_URL'] ?? 'http://localhost:9091',
+  .withExternalApis({
+    mockUrl: process.env['PARTNERS_URL'] ?? 'http://localhost:9091',
     baseline: { mappings: fileURLToPath(new URL('../mapping', import.meta.url)) },
   })
   .withCache({ url: process.env['REDIS_URL'] ?? 'redis://localhost:6380' })

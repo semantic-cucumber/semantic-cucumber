@@ -36,7 +36,7 @@ function repositoryOf(...services: string[]): string {
     fs.writeFileSync(path.join(project, 'features', 'a.feature'), `Feature: ${service}\n\n  Scenario: In ${service}\n    Given a step\n`);
     const model = path.join(project, 'model.json');
     fs.writeFileSync(model, JSON.stringify(buildReportModel(check({ root: project }), { project: service })));
-    hub.keepLatest(service, 'main', { model, run: writeEmptyRun(project) });
+    hub.keepLatest(service, 'main', { model, at: new Date('2026-11-05T10:00:00Z') });
   }
   return clone;
 }
@@ -84,7 +84,7 @@ describe('the pages of a repository of results, exported for Pages', () => {
     const clone = repositoryOf('api');
     fs.mkdirSync(path.join(clone, 'public', 'gone'), { recursive: true });
 
-    writeHubSite(clone, { kind: 'project', name: 'api' }, surroundings);
+    writeHubSite(clone, { kind: 'project', name: 'Our API // v2', id: 'api' }, surroundings);
 
     expect(read(clone, 'index.html')).toContain('url=projects/api/');
     expect(fs.existsSync(path.join(clone, 'public', 'applications'))).toBe(false);
@@ -101,12 +101,12 @@ describe('the runs of each branch, exported for Pages', () => {
     fs.writeFileSync(path.join(project, 'features', 'a.feature'), 'Feature: api\n\n  Scenario: On the feature branch\n    Given a step\n');
     const model = path.join(project, 'model.json');
     fs.writeFileSync(model, JSON.stringify(buildReportModel(check({ root: project }), { project: 'api' })));
-    store.history.record('api', snapshot({ at: '2026-11-05T10:00:00Z', stack: 'mysql' }, { branch: 'feat/x', commit: 'c9' }));
-    store.keepLatest('api', 'feat/x', { model, run: writeEmptyRun(project) }, 'mysql');
+    store.history.record('api', snapshot({ at: '2026-11-05T10:00:00Z', played: { stack: 'mysql' } }, { branch: 'feat/x', commit: 'c9' }));
+    store.keepLatest('api', 'feat/x', { model, at: new Date('2026-11-05T10:00:00Z') }, 'mysql');
 
-    writeHubSite(clone, { kind: 'project', name: 'api' }, surroundings);
+    writeHubSite(clone, { kind: 'project', name: 'Our API // v2', id: 'api' }, surroundings);
 
-    const page = read(clone, 'projects/api/execution/feat-x/mysql.html');
+    const page = read(clone, 'projects/api/execution/feat-x~79b4cc55/mysql.html');
     expect(page).toContain(STATIC_SITE_MARK);
     expect(page).toContain('On the feature branch');
   });
@@ -119,7 +119,7 @@ describe('the same data, exported again', () => {
     const second = path.join(root, 'elsewhere');
     fs.cpSync(first, second, { recursive: true });
     fs.rmSync(path.join(second, 'public'), { recursive: true });
-    for (const service of ['api', 'catalog']) fs.utimesSync(path.join(second, 'projects', service, 'latest', 'main', 'run.json'), new Date(), new Date('2030-01-01T00:00:00Z'));
+    for (const service of ['api', 'catalog']) fs.utimesSync(path.join(second, 'projects', service, 'latest', 'main', 'model.json'), new Date(), new Date('2030-01-01T00:00:00Z'));
 
     writeHubSite(second, { kind: 'application', name: 'Marketplace' }, surroundings);
 
@@ -167,9 +167,3 @@ describe('a page of the server made to live below any path', () => {
     expect(page).toContain('href=\\"/inside\\"');
   });
 });
-
-function writeEmptyRun(project: string): string {
-  const run = path.join(project, 'run.json');
-  fs.writeFileSync(run, '{}');
-  return run;
-}

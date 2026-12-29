@@ -10,6 +10,7 @@ declare module '@semantic-cucumber/cucumber' {
 
   interface SemanticMessageFactories {
     calibrator: true;
+    auditor: true;
   }
 
   interface SemanticTypesLoaded {

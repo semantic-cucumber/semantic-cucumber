@@ -1,9 +1,8 @@
-import { UI } from '../../src';
+import { UI, within, type UIActor } from '../../src';
 import type { ThenAccessDenied } from '../../src/runtime/front/access-denied-step';
-import type { Actor } from '../../src/runtime/actors/actor';
 
 // What a page declares: the components it reads and acts on, apart from the bare locators it only acts on.
-declare const actor: Actor;
+declare const actor: UIActor;
 declare const AccessDenied: ThenAccessDenied;
 
 const CartPage = UI.page({
@@ -86,3 +85,13 @@ UI.page({ route: '/i', scope: { ...UI.by.css('main'), within: UI.by.css('#app') 
 // A list kept in a constant of the project, as a layout's roots shared by several suites.
 const CHROME = [UI.by.css('header'), UI.by.css('footer')];
 UI.layout({ description: 'Chrome', scope: CHROME, elements: {} });
+
+AccessDenied('the visitor is sent to sign in').notifiedBy(CartPage);
+AccessDenied('the visitor is told why').notifiedBy(CartPage.total);
+// @ts-expect-error an object that is neither a page nor something on screen says nothing
+AccessDenied('the visitor is told nothing').notifiedBy({});
+
+AccessDenied('the visitor is told {reason:string}').notifiedBy(CartPage.total, (blocks, { reason }) => blocks.should.contain({ text: reason }));
+AccessDenied('the visitor is told why, later').notifiedBy(CartPage.total, within('10s'), (blocks) => blocks.should.haveCount(1));
+// @ts-expect-error a page is judged by its route alone: nothing of it is read by a callback.
+AccessDenied('the visitor is sent away').notifiedBy(CartPage, () => undefined);

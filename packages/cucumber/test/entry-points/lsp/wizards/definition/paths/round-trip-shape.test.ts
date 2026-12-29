@@ -66,7 +66,7 @@ describe('the choices a definition is made of, compared with the ones its author
   });
 
   it('tells the event a When delivers', () => {
-    const received = "When.EventReceived('shipping announces it:', (incoming, docString) => incoming.deliver(orderDelivered, docString));";
+    const received = "When.MessageReceived('shipping announces it:', (incoming, docString) => incoming.deliver(orderDelivered, docString));";
 
     expect(signatureDifferences(signatureOf(received.replace('orderDelivered', 'orderShipped'))!, signatureOf(received)!, [])).toEqual(['event delivered: orderShipped ≠ expected orderDelivered']);
   });

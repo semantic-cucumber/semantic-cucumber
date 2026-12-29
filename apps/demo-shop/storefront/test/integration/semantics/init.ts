@@ -1,4 +1,5 @@
-import { Actors, initSemantics } from '@semantic-cucumber/cucumber';
+import { initSemantics } from '@semantic-cucumber/cucumber';
+import { Actors } from '@semantic-cucumber/cucumber/front';
 import { Customer } from './actors/customer.actor';
 import { infra } from './browser';
 import { AccountPage } from './pages/account.page';

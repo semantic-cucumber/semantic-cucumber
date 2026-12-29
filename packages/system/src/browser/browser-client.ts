@@ -1,34 +1,16 @@
+import type { Adapters } from '../adapters';
 import type { ReplayCapture } from './replay';
 
-/**
- * Data, not a function: the library knows neither `getByRole` nor a selector, the client resolves the
- * intention, as it already owns actionability. `css` is the explicit way out.
- */
-export type SerializedLocator = (
-  | { readonly kind: 'css'; readonly value: string }
-  | { readonly kind: 'testId'; readonly value: string }
-  /** The accessible name is matched exactly unless `exact: false` asks for a substring. */
-  | { readonly kind: 'role'; readonly role: string; readonly name?: string; readonly exact?: boolean }
-  /** A part of the label is enough unless `exact: true` asks for the whole: a gesture fails when several elements match. */
-  | { readonly kind: 'label'; readonly value: string; readonly exact?: boolean }
-  | { readonly kind: 'text'; readonly value: string }
-) & {
-  /** Searched inside this other element only — a dialog's own button, a tab of one tab bar. */
-  readonly within?: SerializedLocator;
-  /** Kept only when, for each entry, an element its CSS names inside holds exactly that text: a list's row by what it shows. */
-  readonly has?: readonly ContentFilter[];
-};
+export type SerializedLocator = Adapters.SerializedLocator;
 
-export interface ContentFilter {
+export interface ContentFilterShape {
   readonly select: string;
   readonly text: string;
 }
 
-/**
- * The serialized callbacks run in the page, not in the test: the corpus keeps them pure and serializable, the library
- * never inspects them.
- */
-export interface DomProjection {
+export type ContentFilter = Adapters.ContentFilter;
+
+export interface DomProjectionShape {
   /** Page-scoped: `${page}::${key}`, e.g. `layout::toasts`. */
   readonly subject: string;
 
@@ -71,8 +53,9 @@ export interface DomProjection {
   readonly description?: string;
 }
 
-/** `items` is what is asserted, `capture` only what is shown: pixels are never judged. */
-export interface DomApparition {
+export type DomProjection = Adapters.DomProjection;
+
+export interface DomApparitionShape {
   readonly subject: string;
 
   readonly items: readonly unknown[];
@@ -82,6 +65,8 @@ export interface DomApparition {
 
   readonly description?: string;
 }
+
+export type DomApparition = Adapters.DomApparition;
 
 /** A cookie with what decides where it goes: given as a bare value, it is set on the application's address. */
 export interface SessionCookie {
@@ -95,8 +80,7 @@ export interface SessionCookie {
   readonly sameSite?: 'Strict' | 'Lax' | 'None';
 }
 
-/** What a `Given.BrowserIs` sets: the conditions the browser plays the scenario under, which the app reads but no test measures. */
-export interface BrowserConditions {
+export interface BrowserConditionsShape {
   /** The instant the page reads as now, fixed: ISO 8601 or milliseconds since the epoch. Timers still run. */
   readonly clock?: string | number;
   /** `false`: the page loads, then the network is cut, mocks included; a page cannot load offline. */
@@ -106,39 +90,42 @@ export interface BrowserConditions {
   readonly screen?: { readonly width: number; readonly height: number };
 }
 
+export type BrowserConditions = Adapters.BrowserConditions;
+
 export const BROWSER_CONDITIONS: readonly (keyof BrowserConditions)[] = ['clock', 'online', 'permissions', 'screen'];
 
 /** Where a `Systems.BrowserStorage` keeps its keys. */
-export type StorageArea = 'local' | 'session' | 'cookies';
+export type StorageArea = 'localStorage' | 'sessionStorage' | 'cookies';
 
-/** An IndexedDB database as a `Systems.BrowserDatabase` declares it. */
-export interface IndexedDbShape {
+export interface IndexedDbShapeShape {
   readonly name: string;
   readonly version: number;
   readonly stores: readonly IndexedDbStoreShape[];
 }
 
-/** What `createObjectStore` receives when the library creates the store. */
-export interface IndexedDbStoreShape {
+export type IndexedDbShape = Adapters.IndexedDbShape;
+
+export interface IndexedDbStoreShapeShape {
   readonly name: string;
   readonly keyPath?: string;
   readonly autoIncrement?: boolean;
 }
 
-/** An actor's session as data, which the library sets, removes and applies again. */
-export interface SessionState {
+export type IndexedDbStoreShape = Adapters.IndexedDbStoreShape;
+
+export interface SessionStateShape {
   readonly cookies: Readonly<Record<string, string | SessionCookie>>;
   /** `localStorage`. */
-  readonly storage: Readonly<Record<string, string>>;
+  readonly localStorage: Readonly<Record<string, string>>;
   /** Where MSAL and oidc-client-ts keep their tokens by default. */
   readonly sessionStorage?: Readonly<Record<string, string>>;
 }
 
-/**
- * The port to a driven browser: the real technology (Playwright, Puppeteer) lives in the corpus. The library sees
- * "a page renders appearances per subject", never a `.toast`; a screenshot is taken inside the client.
- */
-export interface BrowserClient {
+export type SessionState = Adapters.SessionState;
+
+export type Locale = Adapters.Locale;
+
+export interface BrowserClientShape {
   /** How long a gesture waits for its element before the client fails it, when the client says so. */
   readonly gestureTimeout?: number;
 
@@ -174,17 +161,17 @@ export interface BrowserClient {
 
   /**
    * `localStorage` as a flat map. Optional, unlike `currentUrl`: only a corpus that observes the storage needs
-   * it; without it `Browser.storage` throws a clear sentence.
+   * it; without it `Browser.localStorage` throws a clear sentence.
    */
-  readStorage?(): Promise<Record<string, string>>;
+  readLocalStorage?(): Promise<Record<string, string>>;
 
   /**
    * Writes these `localStorage` entries, the others kept. Optional for the same reason: only a corpus that declares a
    * `Systems.BrowserStorage` and sets it in a `Given` needs it.
    */
-  seedStorage?(entries: Record<string, string>): Promise<void>;
+  seedLocalStorage?(entries: Record<string, string>): Promise<void>;
 
-  /** `sessionStorage`, like `readStorage` and `seedStorage`: only a corpus declaring an `area: 'session'` needs them. */
+  /** `sessionStorage`, like `readLocalStorage` and `seedLocalStorage`: only a corpus declaring an `area: 'sessionStorage'` needs them. */
   readSessionStorage?(): Promise<Record<string, string>>;
   seedSessionStorage?(entries: Record<string, string>): Promise<void>;
 
@@ -206,7 +193,13 @@ export interface BrowserClient {
    */
   applyConditions?(conditions: BrowserConditions): Promise<void>;
 
-  /** Optional for the same reason as `readStorage`; without it `Browser.cookies` throws a clear sentence. */
+  /**
+   * Takes this language and time zone on the pages it shows, what is left out being the configured one, until the next
+   * call or `reset`. Optional: only a corpus giving an actor `useLocale` needs it.
+   */
+  useLocale?(locale: Locale): Promise<void>;
+
+  /** Optional for the same reason as `readLocalStorage`; without it `Browser.cookies` throws a clear sentence. */
   readCookies?(): Promise<Record<string, string>>;
 
   /**
@@ -252,8 +245,10 @@ export interface BrowserClient {
 
   fill(locator: SerializedLocator, value: string): Promise<void>;
 
-  /** `option` is the value or the label. */
-  select(locator: SerializedLocator, option: string): Promise<void>;
+  /**
+   * `option`, by value else by label. A list, for a `<select multiple>` alone: the selection becomes exactly it.
+   */
+  select(locator: SerializedLocator, option: string | readonly string[]): Promise<void>;
 
   /**
    * Acts on the focused element (`page.keyboard.press`), given by `focus` or by a previous gesture. Optional, like the
@@ -293,3 +288,5 @@ export interface BrowserClient {
 
   close(): Promise<void>;
 }
+
+export type BrowserClient = Adapters.BrowserClient;

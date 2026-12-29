@@ -1,3 +1,4 @@
+import { EXIT_CODE, type ExitCode } from '../exit-code';
 import type { MessageKey, Translate } from '../../../i18n';
 import {
   convertibleCount,
@@ -41,7 +42,7 @@ export async function migrateExpressions(
   console: Output,
   translate: Translate<MessageKey>,
   prompter: (() => Promise<Prompter>) | undefined,
-): Promise<number> {
+): Promise<ExitCode> {
   const plan = planExpressionMigration(options.root);
   if (plan.length === 0) {
     console.out(translate('expressions.nothing'));
@@ -55,10 +56,10 @@ export async function migrateExpressions(
     if (prompter === undefined) {
       // Asked to write and writing nothing is a failure a script must see, not a success.
       console.err(translate('expressions.notWritten'));
-      return 1;
+      return EXIT_CODE.refused;
     }
     const asked = await openedPrompter(prompter, options.root, console, translate);
-    if (asked === undefined) return 1;
+    if (asked === undefined) return EXIT_CODE.refused;
     if (!(await asked.confirm(translate('expressions.ask.write', { count }), true))) {
       console.out(translate('expressions.nothingWritten'));
       return 0;

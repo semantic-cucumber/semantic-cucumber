@@ -6,7 +6,7 @@ import { helpdesk } from '../semantics/systems/helpdesk';
 // Bound to the order: an unbound stub would answer for the whole route, and two
 // orders of one scenario would step on each other.
 Given.Fact('the order {orderId:string} exists in helpdesk').applyIn(helpdesk.readOrder, (readOrder, { orderId }) =>
-  readOrder.whenParams({ orderId }).succeeds({ id: orderId }),
+  readOrder.whenParams({ orderId }).succeedsWith(200, { id: orderId }),
 );
 
 When.ActorPerforms('{actor} requests a support access to the order {orderId:string}', ({ actor: customer, orderId }) =>
@@ -18,7 +18,7 @@ When.ActorPerforms('{actor} requests a support access to the order {orderId:stri
 Then.HttpStatus('{actor} receives {int}');
 
 Then.Fact('the order {orderId:string} is shared read-only with support').requested(helpdesk.shareReadOnly, (calls, { orderId }) =>
-  calls.should.contain({ path: { orderId } }),
+  calls.should.contain({ params: { orderId } }),
 );
 
 Then.Fact('no order is shared with support').not.requested(helpdesk.shareReadOnly, immediately());

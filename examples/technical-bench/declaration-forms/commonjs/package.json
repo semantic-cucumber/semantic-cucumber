@@ -1,0 +1,6 @@
+{
+  "name": "@examples/technical-bench-declaration-forms-commonjs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The same shop checked by a CommonJS suite: its steps load a copy of the library the report formatter does not."
+}

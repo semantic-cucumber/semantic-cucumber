@@ -2,11 +2,11 @@
 const SUGGESTION_DISTANCE = 2;
 
 /** The candidate a mistyped word most likely meant — an option, a command, a domain —, if one is close enough. */
-export function closestAmong(word: string, candidates: readonly string[]): string | undefined {
+export function closestAmong(word: string, candidates: readonly string[], furthest: number = SUGGESTION_DISTANCE): string | undefined {
   let best: { readonly candidate: string; readonly distance: number } | undefined;
   for (const candidate of candidates) {
     const distance = editDistance(word, candidate);
-    if (distance <= SUGGESTION_DISTANCE && (best === undefined || distance < best.distance)) best = { candidate, distance };
+    if (distance <= furthest && (best === undefined || distance < best.distance)) best = { candidate, distance };
   }
   return best?.candidate;
 }

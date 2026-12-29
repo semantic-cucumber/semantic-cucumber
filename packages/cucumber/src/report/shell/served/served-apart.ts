@@ -32,6 +32,18 @@ export function servedApartAt(route: string): ServedApart | undefined {
   return dictionary === undefined ? undefined : { address: route, body: dictionary, contentType: SCRIPT };
 }
 
+/**
+ * The page with the digest of each script it loads apart: a browser keeps them for good, one planted by a program that
+ * held the port meanwhile included, and runs none that differs. Not on a published site, whose pages open from files,
+ * where a browser checks no digest and refuses the script.
+ */
+export function withServedApartVerified(html: string): string {
+  return html.replace(/<script src="([^"]+)"><\/script>/g, (script, address: string) => {
+    const served = servedApartAt(address);
+    return served === undefined ? script : `<script src="${address}" integrity="sha256-${createHash('sha256').update(served.body).digest('base64')}"></script>`;
+  });
+}
+
 /** What a site published in `locale` writes beside its pages: the dictionary of its language, then the components' script. */
 export function servedApartFiles(locale: Locale): ServedApart[] {
   return [dictionaryAddress(locale), serverPagesScriptAddress()].flatMap((address) => servedApartAt(address) ?? []);

@@ -1,25 +1,14 @@
+import { engineOf } from '@semantic-cucumber/system/internal';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
 import { Server as SocketIoServer } from 'socket.io';
 
-import {
-  Drivers,
-  Engines,
-  back,
-  busEngineContract,
-  cacheEngineContract,
-  documentEngineContract,
-  sqlEngineContract,
-  type BusEngine,
-  type CacheEngine,
-  type ContractCase,
-  type DocumentEngine,
-  type SqlEngine,
-} from '@semantic-cucumber/system';
-// The push contract played the way the library plays it, through its internal entry: the node10 resolution cannot see
-// that entry, so no driver cell may use it.
-import { pushDriver } from '@semantic-cucumber/system/internal';
+import { back, Systems } from '@semantic-cucumber/system';
+import { Adapters } from '@semantic-cucumber/system/adapters';
+// The push contract played, and the drivers forgotten, the way the library does it, through its internal entry: the
+// node10 resolution cannot see that entry, so no driver cell may use it.
+import { closeDrivers, forgetDrivers, pushDriver } from '@semantic-cucumber/system/internal';
 
 /**
  * Copied into a driver cell of the compatibility matrix, and run there by the cell's own loader: the
@@ -41,8 +30,8 @@ const urls = {
 
 // The contract's table, in each engine's own DDL: the guide leaves it to the engine's author.
 const contractTable = {
-  mysql: 'CREATE TABLE IF NOT EXISTS contract_rows (id INT PRIMARY KEY, label VARCHAR(50), payload JSON)',
-  postgres: 'CREATE TABLE IF NOT EXISTS contract_rows (id INTEGER PRIMARY KEY, label TEXT, payload JSONB)',
+  mysql: 'CREATE TABLE IF NOT EXISTS contract_rows (id INT PRIMARY KEY, label VARCHAR(50), payload JSON, moment DATETIME)',
+  postgres: 'CREATE TABLE IF NOT EXISTS contract_rows (id INTEGER PRIMARY KEY, label TEXT, payload JSONB, moment TIMESTAMP)',
 } as const;
 
 interface EngineVerdict {
@@ -58,7 +47,7 @@ function withTimeout(work: Promise<void>, name: string): Promise<void> {
   ]);
 }
 
-async function play(engine: string, cases: () => Promise<readonly ContractCase[]>): Promise<EngineVerdict> {
+async function play(engine: string, cases: () => Promise<readonly Adapters.ContractCase[]>): Promise<EngineVerdict> {
   const failures: string[] = [];
   let passed = 0;
   // Said before each case: a process that exits mid-way, a promise left hanging with nothing to keep Node up,
@@ -80,17 +69,17 @@ async function play(engine: string, cases: () => Promise<readonly ContractCase[]
   return { engine, passed, failures };
 }
 
-async function sqlCases(name: 'mysql' | 'postgres'): Promise<readonly ContractCase[]> {
-  const engine = Engines.of(urls[name]) as SqlEngine;
+async function sqlCases(name: 'mysql' | 'postgres'): Promise<readonly Adapters.ContractCase[]> {
+  const engine = engineOf(urls[name]) as Adapters.SqlEngine;
   const client = engine.client(urls[name]);
   await client.query(contractTable[name], []);
   await client.query('DELETE FROM contract_rows', []);
   await client.close();
-  return sqlEngineContract({ engine, url: urls[name] });
+  return Adapters.contracts.sql({ engine, url: urls[name] });
 }
 
 /** The socket.io client as a view uses it: what the server emits is collected, what a view sends is emitted. */
-async function socketIoCases(): Promise<readonly ContractCase[]> {
+async function socketIoCases(): Promise<readonly Adapters.ContractCase[]> {
   const server = createServer();
   const io = new SocketIoServer(server);
   const received: unknown[] = [];
@@ -101,7 +90,9 @@ async function socketIoCases(): Promise<readonly ContractCase[]> {
     }),
   );
   await new Promise<void>((resolve) => server.listen(0, resolve));
-  back().withPush('socket.io', { url: `http://localhost:${(server.address() as AddressInfo).port}` }).activate();
+  const infra = back().withPush('socket.io', { url: `http://localhost:${(server.address() as AddressInfo).port}` });
+  (infra as unknown as { activate(): void }).activate();
+  const channel = Systems.PushChannel.create({ name: 'push:compat', messages: {} });
   const until = async (check: () => boolean, what: string): Promise<void> => {
     for (let tries = 0; !check(); tries += 1) {
       if (tries > 200) throw new Error(what);
@@ -112,7 +103,7 @@ async function socketIoCases(): Promise<readonly ContractCase[]> {
     {
       name: 'an emitted event is collected under its name',
       run: async () => {
-        await pushDriver().watch();
+        await channel.watch();
         (await connected).emit('orderShipped', { orderId: 'o-1' });
         await until(() => pushDriver().collected().some((message) => message.subject === 'orderShipped'), 'orderShipped never collected');
       },
@@ -122,23 +113,33 @@ async function socketIoCases(): Promise<readonly ContractCase[]> {
       run: async () => {
         await pushDriver().send('mute', { orderId: 'o-1' });
         await until(() => received.length === 1, 'mute never received');
-        await pushDriver().close();
-        Drivers.forget();
+        await closeDrivers();
+        forgetDrivers();
         io.close();
       },
     },
   ];
 }
 
+async function replaceInMongo(collection: string, document: Record<string, unknown>): Promise<void> {
+  const { MongoClient } = await import('mongodb');
+  const connection = await new MongoClient(urls.mongo).connect();
+  try {
+    await connection.db().collection(collection).replaceOne({ docId: document['docId'] }, { ...document }, { upsert: true });
+  } finally {
+    await connection.close();
+  }
+}
+
 async function main(): Promise<void> {
   const verdicts = [
     await play('mysql', () => sqlCases('mysql')),
     await play('postgres', () => sqlCases('postgres')),
-    await play('mongo', async () => documentEngineContract({ engine: Engines.of(urls.mongo) as DocumentEngine, url: urls.mongo })),
-    await play('redis', async () => cacheEngineContract({ engine: Engines.of(urls.redis) as CacheEngine, url: urls.redis })),
-    await play('kafka', async () => busEngineContract({ engine: Engines.of(urls.kafka) as BusEngine, config: { url: urls.kafka }, timeoutMs: 20_000 })),
+    await play('mongo', async () => Adapters.contracts.document({ engine: engineOf(urls.mongo) as Adapters.DocumentEngine, url: urls.mongo, writeAsService: replaceInMongo })),
+    await play('redis', async () => Adapters.contracts.cache({ engine: engineOf(urls.redis) as Adapters.CacheEngine, url: urls.redis })),
+    await play('kafka', async () => Adapters.contracts.bus({ engine: engineOf(urls.kafka) as Adapters.BusEngine, config: { url: urls.kafka }, timeoutMs: 20_000 })),
     await play('rabbitmq', async () =>
-      busEngineContract({ engine: Engines.of(urls.rabbitmq) as BusEngine, config: { url: urls.rabbitmq, exchange: 'amq.topic' }, timeoutMs: 20_000 }),
+      Adapters.contracts.bus({ engine: engineOf(urls.rabbitmq) as Adapters.BusEngine, config: { url: urls.rabbitmq, exchange: 'amq.topic' }, timeoutMs: 20_000 }),
     ),
     await play('socket.io', socketIoCases),
   ];

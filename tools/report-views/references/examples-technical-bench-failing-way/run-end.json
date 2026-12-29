@@ -1,7 +1,7 @@
 {
  "en": [
   "Coverage",
-  "  Cases proven: 1 of 31 expected (3.2%), over 16 use cases and 1 event.",
+  "  Cases proven: 1 of 31 expected (3.2%), over 16 use cases and 1 message.",
   "  Written: 15. 14 were not played by this run.",
   "    Apply a calibration to a sensor, received in Avro   nominal",
   "    Ask each external API for its token                 nominal",
@@ -18,7 +18,6 @@
   "    … and 10 more use cases, in the report",
   "  1 scenario has several Whens, outside the cases and the dependencies: features/push/live-channel.feature:19",
   "     → semantic-cucumber check shows its When too many, and how to keep only one.",
-  "  1 role, reason, scope, way or property name the analysis cannot trace back to a written value (for example a parameter, a let or a package import), so the report does not show it: steps/http.steps.ts:32 'the query as asked'",
   "",
   "Never tested with a dependency down",
   "  Ask the three external APIs for their tokens   carrier:tokens (read), catalog:tokens (read), payments:tokens (read)",
@@ -34,7 +33,7 @@
  ],
  "fr": [
   "Couverture",
-  "  Cas prouvés : 1 sur 31 attendus (3,2 %), sur 16 use cases et 1 événement.",
+  "  Cas prouvés : 1 sur 31 attendus (3,2 %), sur 16 use cases et 1 message.",
   "  Écrits : 15. 14 n'ont pas été joués par ce run.",
   "    Apply a calibration to a sensor, received in Avro   nominal",
   "    Ask each external API for its token                 nominal",
@@ -51,7 +50,6 @@
   "    … et 10 autres use cases, dans le rapport",
   "  1 scénario a plusieurs When, hors des cas et des dépendances : features/push/live-channel.feature:19",
   "     → semantic-cucumber check montre son When de trop, et comment n'en garder qu'un.",
-  "  1 rôle, raison, périmètre, façon ou nom de propriété que l'analyse ne peut pas remonter jusqu'à une valeur écrite (par exemple un paramètre, un let ou un import de paquet), et que le rapport n'affiche donc pas : steps/http.steps.ts:32 'the query as asked'",
   "",
   "Jamais testés avec une dépendance en panne",
   "  Ask the three external APIs for their tokens   carrier:tokens (lue), catalog:tokens (lue), payments:tokens (lue)",

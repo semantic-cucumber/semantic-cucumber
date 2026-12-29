@@ -12,6 +12,9 @@
       "@semantic-cucumber/system": [
         "../../packages/system/src/index.ts"
       ],
+      "@semantic-cucumber/system/adapters": [
+        "../../packages/system/src/adapters.ts"
+      ],
       "@semantic-cucumber/system/internal": [
         "../../packages/system/src/internal.ts"
       ]

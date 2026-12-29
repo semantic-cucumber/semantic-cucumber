@@ -26,7 +26,7 @@ function client(filtersByContent: boolean) {
     async select() {},
     async close() {},
   };
-  return { driver: new BrowserDriver(port), clicked, read };
+  return { driver: BrowserDriver.of(port), clicked, read };
 }
 
 const bobsRow: SerializedLocator = { kind: 'css', value: 'li', has: [{ select: 'strong', text: 'Bob' }] };

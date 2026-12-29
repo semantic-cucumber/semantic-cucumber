@@ -1,19 +1,26 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { Instant } from '@semantic-cucumber/system';
-import { Events } from '../../../src/runtime/use-cases/event';
-import { forgetEvents, useEvents } from '../../../src/runtime/systems/event-transport';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Instant } from '../../../src/vocabulary/time/instant';
+import { Messages } from '../../../src/runtime/use-cases/event';
+import { forgetEvents, useMessageTransport } from '../../../src/runtime/systems/event-transport';
 import { OPERATIONS_BY_KEYWORD, SEMANTIC_OPERATIONS, type SemanticOperation } from '../../../src/vocabulary/steps/convention';
 import { Actor } from '../../../src/runtime/actors/actor';
+import { ActorProperty } from '../../../src/runtime/actors/actor-property';
+import { identityOf } from '../../../src/runtime/actors/actor-identity';
 import { UseCase } from '../../../src/runtime/use-cases/use-case';
 import type { ActorConstructor } from '../../../src/runtime/actors/actor-registry';
 import { actorsOf } from '../../../src/runtime/actors/actor-parameter';
 import { authenticationOf } from '../../../src/runtime/actors/authentication';
-import { Drivers, immediately, Operation, Systems, throughout, within, type RecordedRequest, useDrivers } from '@semantic-cucumber/system';
+import { immediately, Operation, Systems, throughout, within, type RecordedRequest } from '@semantic-cucumber/system';
+import { Drivers, useDrivers } from '@semantic-cucumber/system/internal';
 import { forgetDrivers, isThroughout, isWithin, recordedRequest } from '@semantic-cucumber/system/internal';
 import { withKeywordOperations, withOperations, type EffectDependencies } from '../../../src/runtime/steps/semantic-operations';
 import { EffectRegistry } from '../../../src/runtime/fact-checks/effects';
 import { isAssertMarker, type ExpectedTable } from '../../../src/runtime/fact-checks/row-match';
 import { dataTable, stepHarness } from './play-step';
+import { builtByLibrary } from '../../built-by-library';
+
+// The hand-made targets of these tests stand for declared systems: whether a real one is held is `unheld-target.test.ts`'s.
+vi.mock('../../../src/runtime/systems/unheld-target', () => ({ unheldPartOf: () => undefined }));
 
 type Attached = { readonly table: ExpectedTable; readonly docString: Readonly<Record<string, unknown>> };
 
@@ -27,6 +34,8 @@ interface Named {
 }
 const readingItsName = (system: Named): string => system.name;
 const isNamed = (name: Checked): void => name.should['match']!(/./);
+/** A project's own observable, the smallest system a check reads. */
+const observed = (name: string) => builtByLibrary({ name, form: 'state' as const, mark: async () => null, since: async () => [] });
 
 class Customer extends Actor {}
 class Member extends Actor {
@@ -117,7 +126,7 @@ describe('the Cucumber edge', () => {
     const { ops, play } = operations();
     const seen: unknown[] = [];
     ops.Fact('the label is {label:string}').holdsIn(
-      { name: 'db:x' },
+      observed('db:x'),
       (db: Named, { label, docString }: Record<string, unknown>) => {
         seen.push([label, docString]);
         return db.name;
@@ -136,7 +145,7 @@ describe('the Cucumber edge', () => {
 
   it('surfaces the callback failure in both styles', async () => {
     const { ops, play } = operations();
-    ops.Fact('it fails').holdsIn({ name: 'db:x' }, readingItsName, () => {
+    ops.Fact('it fails').holdsIn(observed('db:x'), readingItsName, () => {
       throw new Error('boom');
     });
 
@@ -148,7 +157,7 @@ describe('the Cucumber edge', () => {
     const { ops, play } = operations();
     const seen: unknown[] = [];
     ops.Fact('the {kind:word} rows exist').holdsIn(
-      { name: 'db:x' },
+      observed('db:x'),
       (db: Named, { kind, table, docString }: Record<string, unknown>) => {
         seen.push({ kind, table, docString });
         return db.name;
@@ -176,7 +185,7 @@ describe('the Cucumber edge', () => {
     const ops = withOperations(harness.define, { phrases: harness.phrases }) as unknown as Record<'Fact', (...a: unknown[]) => { holdsIn(...checked: unknown[]): void }>;
     let whenValue: unknown;
     ops.Fact('it happened {when:ago}').holdsIn(
-      { name: 'db:x' },
+      observed('db:x'),
       (db: Named, { when }: Record<string, unknown>) => {
         whenValue = when;
         return db.name;
@@ -198,7 +207,7 @@ describe('the Cucumber edge', () => {
     let openedAt: unknown;
     let keptFor: unknown;
     ops.Fact('the request was opened {openedAt:instant}').holdsIn(
-      { name: 'db:x' },
+      observed('db:x'),
       (db: Named, values: Record<string, unknown>) => {
         openedAt = values['openedAt'];
         return db.name;
@@ -206,7 +215,7 @@ describe('the Cucumber edge', () => {
       isNamed,
     );
     lengthOps.Fact('an address kept for {keptFor:duration}').holdsIn(
-      { name: 'db:x' },
+      observed('db:x'),
       (db: Named, values: Record<string, unknown>) => {
         keptFor = values['keptFor'];
         return db.name;
@@ -228,7 +237,7 @@ describe('the Cucumber edge', () => {
   it('refuses placeholders without a type at compile time, in a single error', () => {
     const { ops, compile } = operations();
     ops.ActorPerforms('{customer} opens warehouse {warehouseId}', () => undefined);
-    ops.Fact('the order {orderId} exists').holdsIn({ name: 'db:x' }, readingItsName, isNamed);
+    ops.Fact('the order {orderId} exists').holdsIn(observed('db:x'), readingItsName, isNamed);
 
     expect(() => compile()).toThrow(/2 placeholders name a type that does not exist[\s\S]*\{warehouseId\}[\s\S]*\{orderId\}/);
   });
@@ -330,13 +339,13 @@ describe('roles, scope and facts', () => {
 
     await harness.play('the Alice acts as a customer', undefined, world);
 
-    expect(actor.roles).toEqual(['customer']);
+    expect(identityOf(actor).roles).toEqual(['customer']);
   });
 
-  it('ActorHasRoles without a callback awaits an overridden async hasRoles', async () => {
+  it('ActorHasRoles without a callback awaits an overridden async assignRoles', async () => {
     class Async extends Actor {
       applied?: readonly string[];
-      override async hasRoles(roles: readonly string[]): Promise<void> {
+      override async assignRoles(roles: readonly string[]): Promise<void> {
         await Promise.resolve();
         this.applied = roles;
       }
@@ -365,7 +374,7 @@ describe('roles, scope and facts', () => {
   it('ResourceInScope needs no actor, and takes its scope label out of what Cucumber receives', async () => {
     const { ops, registered, play } = operations();
     let played = false;
-    ops.ResourceInScope('the order {order:resource} belongs to another', 'another-customer').applyIn({ name: 'orders' }, () => {
+    ops.ResourceInScope('the order {order:resource} belongs to another', 'another-customer').applyIn(builtByLibrary({ name: 'orders' }), () => {
       played = true;
     });
 
@@ -383,6 +392,29 @@ describe('roles, scope and facts', () => {
     await play('the customer has not completed');
 
     expect(seen[0]).toBeInstanceOf(Customer);
+  });
+
+  it('hands establish the values of the phrase, in place as in a property declared apart', async () => {
+    const { ops, play } = operations();
+    const seen: unknown[] = [];
+    const establish = (_actor: unknown, { language }: { language: string }) => seen.push(language);
+    ops.ActorProperty('the {customer} reads in {language:string}', { name: 'language', establish });
+    ops.ActorProperty('the {customer} writes in {language:string}', new ActorProperty('language', { establish }));
+
+    await play('the customer reads in "French"', undefined, {}, 0);
+    await play('the customer writes in "German"', undefined, {}, 1);
+
+    expect(seen).toEqual(['French', 'German']);
+  });
+
+  it('lets establish read the DataTable of its step', async () => {
+    const { ops, play } = operations();
+    const seen: unknown[] = [];
+    ops.ActorProperty('the {customer} holds:', { name: 'holds', establish: (_actor: unknown, { table }: { table: ExpectedTable }) => seen.push(table.hashes()) });
+
+    await play('the customer holds:', dataTable([{ sku: 'A-1' }]));
+
+    expect(seen).toEqual([[{ sku: 'A-1' }]]);
   });
 
   it('refuses, for the property of an actor, a 2nd argument that is not a fact', () => {
@@ -457,6 +489,15 @@ describe('Then.HttpStatus', () => {
       "Step.HttpStatus('{customer} receives {status:int}') checks the status alone. To read the whole result, write " +
         "Then.Result('{customer} receives {status:int}').of(useCase, (result, { … }) => …).",
     );
+  });
+
+  it('is refused when its phrase writes no status to compare, a number written in full included', () => {
+    for (const phrase of ['{customer} is refused', '{customer} receives 403', 'the call is refused']) {
+      const { ops, compile } = operations();
+      ops.HttpStatus(phrase);
+
+      expect(() => compile()).toThrow(`Step.HttpStatus('${phrase}') names no status to compare.`);
+    }
   });
 
   it('reads, when its phrase names no actor, the status of the last use case a When played', async () => {
@@ -713,7 +754,7 @@ describe('ways of doing', () => {
 });
 
 describe('Then.State', () => {
-  const outbox = { name: 'mail:outbox' };
+  const outbox = observed('mail:outbox');
 
   it('removes the system before handing over to Cucumber', () => {
     const { ops, registered } = operations();
@@ -740,8 +781,52 @@ describe('Then.State', () => {
     expect(receivedArguments).toEqual([[outbox, { address: 'marie@exemple.fr' }]]);
   });
 
+  it('refuses a system of messages, a message being sent rather than held', () => {
+    const inbox = builtByLibrary({ name: 'mail:inbox', semanticFamily: 'message' as const, form: 'journal' as const, mark: () => 0, since: () => [] });
+
+    expect(() => operations().ops.Fact('no mail was sent').holdsIn(inbox, readingItsName, isNamed)).toThrowError(
+      "Step.Fact('no mail was sent').holdsIn(…) does not read messages, and \"mail:inbox\" holds nothing but what was sent. Read it with .sent(…) on a mailbox, a topic or a push message, or with .not.sent(…, immediately()) when nothing was to be sent.",
+    );
+  });
+
+  // Built by the library and not by hand: the family a view states is what the refusal reads.
+  it.each([
+    ['bus', () => Systems.MessageBus.create({ name: 'bus:held', topics: {} })],
+    ['push', () => Systems.PushChannel.create({ name: 'push:live', messages: {} })],
+  ])('refuses a whole declared view of the %s family, which says no semantic family itself', (_family, declare) => {
+    const view = declare();
+
+    expect(() => operations().ops.Fact('nothing was published').holdsIn(view, readingItsName, isNamed)).toThrowError(/\.holdsIn\(…\) does not read messages/);
+  });
+
   it('refuses a phrase without a system', () => {
     expect(() => operations().ops.Fact('the outbox is empty').holdsIn('mailbox', () => undefined)).toThrowError(/\.holdsIn\(…\) takes the system first/);
+  });
+
+  it('refuses an object that only has a name, the report would show it as a system', () => {
+    expect(() => operations().ops.Fact('the answer is kept').holdsIn({ name: 'api:last-answer' }, readingItsName, isNamed)).toThrowError(
+      /Step\.Fact\('the answer is kept'\)\.holdsIn\(…\) takes the system first.*Received: an object named "api:last-answer"/,
+    );
+  });
+
+  it('refuses an object written by hand, whatever it looks like', () => {
+    const byHand = { name: 'db:shop', family: 'database', form: 'state', mark: async () => null, since: async () => [] };
+
+    expect(() => operations().ops.Fact('the shop is kept').holdsIn(byHand, readingItsName, isNamed)).toThrow(/declared with Systems[\s\S]*db:shop/);
+  });
+
+  it('refuses an element of a page, which the screen verbs read', () => {
+    const link = builtByLibrary({ name: 'dom:shop::link', form: 'state', readsPresent: true, screen: { projection: {} }, mark: async () => null, since: async () => [] });
+
+    expect(() => operations().ops.Fact('the link is there').holdsIn(link, isNamed)).toThrowError(
+      /"dom:shop::link" is an element of a page.*\.shown\(dom:shop::link, …\)/,
+    );
+  });
+
+  it('accepts a declared view, which is no observable itself', () => {
+    const shopDb = Systems.SqlDatabase.create({ name: 'db:shop', tables: {} });
+
+    expect(() => operations().ops.Fact('the shop is kept').holdsIn(shopDb, readingItsName, isNamed)).not.toThrow();
   });
 
   describe('a system that observes nothing', () => {
@@ -749,7 +834,7 @@ describe('Then.State', () => {
     const addAddress = Operation.command({ description: 'Grant an access', match: { method: 'POST', path: '/accesses' } });
 
     it('is refused when it declares only queries, naming the operation to observe instead', () => {
-      const directory = Systems.ExternalAPI.create({ name: 'customers', operations: { findUser } });
+      const directory = Systems.ExternalApi.create({ name: 'customers', operations: { findUser } });
 
       expect(() => operations().ops.Fact('the directory is never asked').not.requested(directory, immediately())).toThrowError(
         /"customers" declares no command[\s\S]*any assertion on it would pass[\s\S]*observe the operation itself \(findUser\): \.not\.requested\(<system>\.findUser, immediately\(\)\)/,
@@ -757,13 +842,13 @@ describe('Then.State', () => {
     });
 
     it('lets the query itself be observed', () => {
-      const directory = Systems.ExternalAPI.create({ name: 'customers', operations: { findUser } });
+      const directory = Systems.ExternalApi.create({ name: 'customers', operations: { findUser } });
 
       expect(() => operations().ops.Fact('the directory is never asked').not.requested(directory.findUser, immediately())).not.toThrow();
     });
 
     it('lets a system with a command be observed as a whole', () => {
-      const customers = Systems.ExternalAPI.create({ name: 'customers', operations: { findUser, addAddress } });
+      const customers = Systems.ExternalApi.create({ name: 'customers', operations: { findUser, addAddress } });
 
       expect(() => operations().ops.Fact('accounts receives no command').not.requested(customers, immediately())).not.toThrow();
     });
@@ -781,21 +866,21 @@ describe('Then.State', () => {
 
 describe('Then.Fact(…).requested: the callback reads the calls', () => {
   function outbound(note?: string) {
-    return {
+    return builtByLibrary({
       name: 'customers:addAddress',
       description: 'Grant an access',
       semanticFamily: 'call' as const,
       form: 'journal' as const,
       mark: () => 0,
       since: () => [] as RecordedRequest[],
-      callOf: (request: RecordedRequest) => ({ path: { orderId: request.url.split('/')[2] ?? '' }, query: {}, body: request.body, request }),
+      callOf: (request: RecordedRequest) => ({ params: { orderId: request.url.split('/')[2] ?? '' }, query: {}, body: request.body, request }),
       nearMissesNote: async () => note,
-    };
+    });
   }
   const grant = (orderId: string, body: unknown) =>
     recordedRequest({ url: `/orders/${orderId}/access`, method: 'POST', bodyText: JSON.stringify(body) });
 
-  it('gives the callback each call as { path, query, body, request }', async () => {
+  it('gives the callback each call as { params, query, body, request }', async () => {
     const received: unknown[] = [];
     const sent = grant('s-1', { days: 3 });
     const { ops, play } = operations({ effects: deltas([sent]) });
@@ -806,13 +891,13 @@ describe('Then.Fact(…).requested: the callback reads the calls', () => {
 
     await play('accounts was asked to grant an access');
 
-    expect(received).toEqual([{ path: { orderId: 's-1' }, query: {}, body: { days: 3 }, request: sent }]);
+    expect(received).toEqual([{ params: { orderId: 's-1' }, query: {}, body: { days: 3 }, request: sent }]);
   });
 
   it('compares a call to the phrase by a written assertion', async () => {
     const { ops, play } = operations({ effects: deltas([grant('s-1', { days: 3 })]) });
     ops.Fact('accounts granted {days:int} days on {orderId:string}').requested(outbound(), (calls: Checked, { days, orderId }: Record<string, unknown>) =>
-      calls.should['contain']!({ path: { orderId }, body: { days } }),
+      calls.should['contain']!({ params: { orderId }, body: { days } }),
     );
 
     await expect(play('accounts granted 3 days on "s-1"')).resolves.toBeUndefined();
@@ -861,8 +946,8 @@ describe('Then.Fact(…).requested: the callback reads the calls', () => {
 
   it('gives an absence filter the calls too', async () => {
     const { ops, play } = operations({ effects: deltas([grant('s-1', {})]) });
-    ops.Fact('nothing is granted on {orderId:string}').not.requested(outbound(), immediately(), (calls: { path: { orderId: string } }[], { orderId }: Record<string, unknown>) =>
-      calls.filter((call) => call.path.orderId === orderId),
+    ops.Fact('nothing is granted on {orderId:string}').not.requested(outbound(), immediately(), (calls: { params: { orderId: string } }[], { orderId }: Record<string, unknown>) =>
+      calls.filter((call) => call.params.orderId === orderId),
     );
 
     await expect(play('nothing is granted on "s-2"')).resolves.toBeUndefined();
@@ -907,7 +992,7 @@ describe('the time a gesture in the browser is given', () => {
 });
 
 describe('the phrase that grants itself time', () => {
-  const journal = { name: 'socket', form: 'journal' as const, mark: () => 0, since: () => [] as unknown[] };
+  const journal = builtByLibrary({ name: 'socket', form: 'journal' as const, mark: () => 0, since: () => [] as unknown[] });
 
   it('removes the marker and gives the step the time to reach its end', () => {
     const { ops, registered } = operations({ effects: deltas([]) });
@@ -928,7 +1013,7 @@ describe('the phrase that grants itself time', () => {
     const { ops, play } = operations();
     let attempts = 0;
     ops.Fact('an order exists').holdsIn(
-      { name: 'db:orders' },
+      observed('db:orders'),
       within('2s'),
       (db: Named) => {
         attempts += 1;
@@ -947,7 +1032,7 @@ describe('the phrase that grants itself time', () => {
     const { ops, play } = operations();
     let attempts = 0;
     ops.Fact('an order exists').holdsIn(
-      { name: 'db:orders' },
+      observed('db:orders'),
       (): string => {
         attempts += 1;
         throw new Error('no order');
@@ -963,7 +1048,7 @@ describe('the phrase that grants itself time', () => {
 describe('Then.State — throughout (holds over a window)', () => {
   it('removes the marker before registration', () => {
     const { ops, registered } = operations();
-    ops.Fact('the session remains open').holdsIn({ name: 'db:shipping' }, throughout(20, 5), readingItsName, isNamed);
+    ops.Fact('the session remains open').holdsIn(observed('db:shipping'), throughout(20, 5), readingItsName, isNamed);
 
     expect(registered[0]?.args.some(isThroughout)).toBe(false);
   });
@@ -972,7 +1057,7 @@ describe('Then.State — throughout (holds over a window)', () => {
     const { ops, play } = operations();
     let attempts = 0;
     ops.Fact('the session remains open').holdsIn(
-      { name: 'db:shipping' },
+      observed('db:shipping'),
       throughout(20, 5),
       (db: Named) => {
         attempts += 1;
@@ -990,7 +1075,7 @@ describe('Then.State — throughout (holds over a window)', () => {
     const { ops, play } = operations();
     let attempts = 0;
     ops.Fact('the session remains open').holdsIn(
-      { name: 'db:shipping' },
+      observed('db:shipping'),
       throughout(1_000, 5),
       (db: Named) => {
         attempts += 1;
@@ -1005,15 +1090,15 @@ describe('Then.State — throughout (holds over a window)', () => {
   });
 });
 
-describe('When.EventReceived', () => {
+describe('When.MessageReceived', () => {
   afterEach(() => forgetEvents());
 
-  it('injects the incoming event first, then the named object, {handler} included', async () => {
-    useEvents({ publish: async () => undefined, messageFactories: { json: (eventName, payload) => ({ type: eventName, payload }) } });
+  it('injects the incoming message first, then the named object, {handler} included', async () => {
+    useMessageTransport({ publish: async () => undefined, messageFactories: { json: (eventName, payload) => ({ type: eventName, payload }) } });
     const { ops, play } = operations();
-    const event = Events.message({ topic: 'setup', event: 'ProductStockChanged' });
+    const event = Messages.create({ topic: 'setup', name: 'ProductStockChanged' });
     const seen: unknown[] = [];
-    ops.EventReceived(
+    ops.MessageReceived(
       'a product stock change is notified to {handler:word} for {userId:string}',
       async (incoming: { deliver: (e: unknown, payload: unknown) => Promise<void> }, named: Record<string, unknown>) => {
         seen.push(named);
@@ -1027,11 +1112,11 @@ describe('When.EventReceived', () => {
   });
 
   it('hands the DocString as docString', async () => {
-    useEvents({ publish: async () => undefined, messageFactories: { json: (eventName, payload) => ({ type: eventName, payload }) } });
+    useMessageTransport({ publish: async () => undefined, messageFactories: { json: (eventName, payload) => ({ type: eventName, payload }) } });
     const { ops, play } = operations();
-    const event = Events.message({ topic: 't', event: 'X' });
+    const event = Messages.create({ topic: 't', name: 'X' });
     let payload: unknown;
-    ops.EventReceived('inventory announces a shortage:', async (incoming: { deliver: (e: unknown, payload: unknown) => Promise<void> }, { docString }: Record<string, unknown>) => {
+    ops.MessageReceived('inventory announces a shortage:', async (incoming: { deliver: (e: unknown, payload: unknown) => Promise<void> }, { docString }: Record<string, unknown>) => {
       payload = docString;
       await incoming.deliver(event, docString);
     });
@@ -1041,18 +1126,19 @@ describe('When.EventReceived', () => {
     expect(payload).toEqual({ sku: 'mug' });
   });
 
-  it('throws when the callback does not deliver the event', async () => {
-    useEvents({ publish: async () => undefined, messageFactories: { json: (eventName, payload) => ({ type: eventName, payload }) } });
+  it('throws when the callback does not deliver the message', async () => {
+    useMessageTransport({ publish: async () => undefined, messageFactories: { json: (eventName, payload) => ({ type: eventName, payload }) } });
     const { ops, play } = operations();
-    ops.EventReceived('a product stock change is received', async () => {});
+    ops.MessageReceived('a product stock change is received', async () => {});
 
-    await expect(play('a product stock change is received')).rejects.toThrow(/must deliver the event it is given/);
+    await expect(play('a product stock change is received')).rejects.toThrow(/must deliver a message/);
   });
 });
 
 describe('Then.SideEffect', () => {
-  const mailbox = { name: 'http:mail', form: 'journal' as const, mark: () => 0, since: () => [] };
-  const table = { name: 'db:orders', form: 'table' as const, mark: () => 0, since: () => [] };
+  const mailbox = builtByLibrary({ name: 'http:mail', form: 'journal' as const, mark: () => 0, since: () => [] });
+  const table = builtByLibrary({ name: 'db:orders', form: 'table' as const, mark: () => 0, since: () => [] });
+  const announced = { ...table, semanticFamily: 'message' as const };
 
   it('hands the delta first, then the named object', async () => {
     const { ops, play } = operations({ effects: deltas([{ to: 'a@x' }]) });
@@ -1095,7 +1181,7 @@ describe('Then.SideEffect', () => {
           movedNeighbours: async () => [{ name: 'db:orderHistory.orderHistory.updated', delta: [{ before: { accountId: '002' }, after: { accountId: '001' } }] }],
         }) as never,
     };
-    const created = { name: 'db:orderHistory.orderHistory.created', form: 'journal', mark: async () => 0, since: async () => [] };
+    const created = builtByLibrary({ name: 'db:orderHistory.orderHistory.created', form: 'journal', mark: async () => 0, since: async () => [] });
     const { ops, play } = operations({ effects });
     ops.Fact('the order history gains an order').changedIn(created, (rows: unknown[]) => expect(rows).toHaveLength(1));
 
@@ -1109,23 +1195,23 @@ describe('Then.SideEffect', () => {
     await expect(play('no mail is sent')).rejects.toThrow(/marie@exemple.fr/);
   });
 
-  it('a bare verb checks that something happened, and nothing more', async () => {
+  it('a bare .sent checks that something happened, and nothing more', async () => {
     const filled = operations({ effects: deltas([{ id: 'o-1', paid: false }]) });
-    filled.ops.Fact('an order has been created').changedIn(table);
+    filled.ops.Fact('an order has been created').sent(announced);
     await expect(filled.play('an order has been created')).resolves.toBeUndefined();
 
     const empty = operations({ effects: deltas([]) });
-    empty.ops.Fact('an order has been created').changedIn(table);
+    empty.ops.Fact('an order has been created').sent(announced);
     await expect(empty.play('an order has been created')).rejects.toThrow(/at least one element/);
   });
 
   it('refuses a DataTable that its definition has no callback to compare', async () => {
     const { ops, play } = operations({ effects: deltas([{ id: 'o-1' }]) });
-    ops.Fact('the following order has been created').changedIn(table);
+    ops.Fact('the following order has been created').sent(announced);
 
     await expect(play('the following order has been created', dataTable([{ id: 'o-1' }]))).rejects.toThrow(
       "Step.Fact('the following order has been created') is played with a DataTable, but its definition has no callback to compare it. " +
-        'Write it: .changedIn(db:orders, (observed, { table }) => observed.should.containExactly(table))',
+        'Write it: .sent(db:orders, (observed, { table }) => observed.should.containExactly(table))',
     );
   });
 
@@ -1177,7 +1263,7 @@ describe('Then.SideEffect', () => {
 
   it('without initSemantics, refuses the bare verb instead of passing', async () => {
     const { ops, play } = operations();
-    ops.Fact('an order has been created').changedIn(table);
+    ops.Fact('an order has been created').sent(announced);
 
     await expect(play('an order has been created')).rejects.toThrow(/initSemantics/);
   });
@@ -1199,10 +1285,10 @@ describe('Then.SideEffect', () => {
     await expect(filled.play('no notification is created')).rejects.toThrow(/nothing/);
   });
 
-  it('a bare verb composes with within and replays until something happened', async () => {
+  it('a bare .sent composes with within and replays until something happened', async () => {
     const effects = deltas([], [], [{ id: 'o-1' }]);
     const { ops, play } = operations({ effects });
-    ops.Fact('an order has been created').changedIn(table, within('2s'));
+    ops.Fact('an order has been created').sent(announced, within('2s'));
 
     await play('an order has been created');
 
@@ -1212,8 +1298,8 @@ describe('Then.SideEffect', () => {
 
 describe('Cucumber’s step options, 2nd and only 2nd', () => {
   const slow = { timeout: 60_000 };
-  const journal = { name: 'socket', form: 'journal' as const, mark: () => 0, since: () => [] as unknown[] };
-  const addAddress = { name: 'customers:addAddress', description: 'Grant an access', semanticFamily: 'call' as const, form: 'journal' as const, mark: () => 0, since: () => [] as unknown[] };
+  const journal = builtByLibrary({ name: 'socket', form: 'journal' as const, mark: () => 0, since: () => [] as unknown[] });
+  const addAddress = builtByLibrary({ name: 'customers:addAddress', description: 'Grant an access', semanticFamily: 'call' as const, form: 'journal' as const, mark: () => 0, since: () => [] as unknown[] });
 
   it('passes the options to Cucumber before what qualifies the phrase', () => {
     const { ops, registered } = operations();
@@ -1227,7 +1313,7 @@ describe('Cucumber’s step options, 2nd and only 2nd', () => {
 
   it('passes the options to Cucumber before the system or the operation', () => {
     const { ops, registered } = operations({ effects: deltas([]) });
-    ops.Fact('an order exists', slow).holdsIn({ name: 'db:orders' }, within('2s'), readingItsName, isNamed);
+    ops.Fact('an order exists', slow).holdsIn(observed('db:orders'), within('2s'), readingItsName, isNamed);
     ops.Fact('a live notification is delivered', slow).changedIn(journal, within('20s'), () => undefined);
     ops.Fact('the grant is requested', slow).requested(addAddress, within('5s'));
 
@@ -1237,7 +1323,7 @@ describe('Cucumber’s step options, 2nd and only 2nd', () => {
   it('passes the options of a phrase the library checks itself, or that brings the broker', () => {
     const { ops, registered } = operations();
     ops.HttpStatus('the {customer} receives {status:int}', slow);
-    ops.EventReceived('a product stock change is received', slow, async () => undefined);
+    ops.MessageReceived('a product stock change is received', slow, async () => undefined);
 
     expect(registered.map((step) => step.args.slice(1, -1))).toEqual([[slow], [slow]]);
   });
@@ -1258,7 +1344,7 @@ describe('Cucumber’s step options, 2nd and only 2nd', () => {
 });
 
 describe('the forms a check refuses', () => {
-  const mailbox = { name: 'mail:outbox', form: 'journal' as const, mark: () => 0, since: () => [] };
+  const mailbox = builtByLibrary({ name: 'mail:outbox', form: 'journal' as const, mark: () => 0, since: () => [] });
   const keyword = (name: 'Given' | 'Then') => {
     const harness = stepHarness();
     return withKeywordOperations(name, harness.define, { phrases: harness.phrases }) as unknown as Record<string, (...args: any[]) => any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -1275,7 +1361,7 @@ describe('the forms a check refuses', () => {
     const refusals = [
       () => ops.Fact('a').changedIn('mailbox', () => undefined),
       () => ops.Fact('b').holdsIn('mailbox', () => undefined),
-      () => ops.Fact('d').not.changedIn(Systems.ExternalAPI.create({ name: 'customers', operations: { findUser: Operation.query({ description: 'Find', match: { method: 'GET', path: '/u' } }) } }), immediately()),
+      () => ops.Fact('d').not.changedIn(Systems.ExternalApi.create({ name: 'customers', operations: { findUser: Operation.query({ description: 'Find', match: { method: 'GET', path: '/u' } }) } }), immediately()),
     ];
     const messages = refusals.map((refusal) => {
       try {
@@ -1287,5 +1373,30 @@ describe('the forms a check refuses', () => {
     });
 
     expect(messages.filter((message) => message === 'no refusal' || /SideEffect|OperationRequested|State\('/.test(message))).toEqual([]);
+  });
+});
+
+describe('a When of gestures', () => {
+  afterEach(() => forgetDrivers());
+
+  it('requires an actor in the phrase', () => {
+    const { ops, compile } = operations();
+    ops.ActorInteractsWithUI('the user opens the menu', () => undefined);
+
+    expect(() => compile()).toThrow(/names no actor, and the operation acts on one/);
+  });
+
+  it('is given the time and the pace of gestures, as an act is', () => {
+    useDrivers({ browser: Drivers.browser({ gestureTimeout: 30_000 } as never) });
+    const { ops, registered } = operations();
+    ops.ActorInteractsWithUI('{customer} opens warehouse {warehouseId:word}', () => undefined);
+
+    expect((registered[0]?.args[1] as { timeout?: unknown } | undefined)?.timeout).toBe(-1);
+  });
+
+  it('refuses a resource, which only an act of a use case is judged on', () => {
+    const { ops } = operations();
+
+    expect(() => ops.ActorInteractsWithUI('{customer} opens warehouse {id:resource}', () => undefined)).toThrow(/Here, write \{x:string\}/);
   });
 });

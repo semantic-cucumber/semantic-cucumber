@@ -10,6 +10,7 @@ import {
   unmockedQueriesInRunConsole,
   unverifiedEffectsInCheck,
   unverifiedEffectsInRunConsole,
+  holesInRunConsole,
   type Listing,
   type Printed,
   type ScoreSaid,
@@ -68,9 +69,19 @@ export function holeEverywhere(subject: ScenarioEverywhere, system: string): Ver
   const { printed, scenario } = subject;
   return combined([
     [PAGE, holeShown(subject, system)],
-    [RUN_CONSOLE, scenarioInListing(unverifiedEffectsInRunConsole(printed.runConsole), scenario, 'among the scenarios that left an effect unchecked')],
+    [RUN_CONSOLE, holeInRunConsole(subject, system)],
     [CHECK, checkReadTheRun(printed.check) ? namedInListing(unverifiedEffectsInCheck(printed.check), scenario, system, 'as changing') : 'it read no run.'],
   ]);
+}
+
+// By use case, the console names the effect under the use case of the scenario, and the scenarios set apart by name.
+function holeInRunConsole({ model, printed, scenario }: ScenarioEverywhere, system: string): Judged {
+  const named = scenarioInListing(unverifiedEffectsInRunConsole(printed.runConsole), scenario, 'among the scenarios that left an effect unchecked');
+  const holes = holesInRunConsole(printed.runConsole);
+  if (named === undefined || holes.named.size === 0) return named;
+  const actions = model.scenarios.find((each) => each.scenario === scenario)?.actions ?? [];
+  if (actions.some((action) => (holes.named.get(action) ?? []).some((effect) => showsSystem(system, effect)))) return undefined;
+  return holes.cut ? CUT : `${system} is among the effects of none of ${actions.join(', ') || 'its use cases'}: ${[...holes.named].map(([action, effects]) => `${action} (${effects.join(', ')})`).join(', ')}.`;
 }
 
 export function uncalledStubEverywhere(subject: ScenarioEverywhere, stub: string): Verdict {

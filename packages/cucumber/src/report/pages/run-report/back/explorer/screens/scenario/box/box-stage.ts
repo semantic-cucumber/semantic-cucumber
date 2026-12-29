@@ -1,7 +1,7 @@
 import { reachedItsChecks } from '../../../../../../../../model/judgements/project/migration/unverified-effects';
 import type { ScenarioResponse } from '../../../../../../../../model/judgements/project/scenario-response';
 import type { PayloadEffect } from '../payload/payload-view';
-import { answerPayloadsOf } from './box-answer';
+import { answerPayloadsOf, judgedCodesOf } from './box-answer';
 import { namesSystem } from '../../../../../../../../model/dependencies/system-names';
 import { isItsOwnCore, startingActorsOf, startingEventOf, type StartedBy } from '../../../../../../../../model/scenario-start';
 import { httpCodeToneOf, type HttpCodeTone } from '../../../../../../../ui/http-code-tone';
@@ -32,6 +32,7 @@ export interface BoxSample {
   readonly system: string;
   readonly systemKey?: string;
   readonly systemName?: string;
+  readonly partsRead?: readonly string[];
   readonly samples?: readonly string[];
   /** On a read of the screen: the rank of the step that read it. */
   readonly step?: number;
@@ -129,6 +130,7 @@ export interface AbsenceTile {
   readonly kind: 'absence';
   readonly family: string;
   readonly system: string;
+  readonly heading: TileHeading;
   readonly label: string;
   readonly check: OutputCheck;
 }
@@ -158,6 +160,7 @@ export interface BoxStage {
   readonly core: BoxCore;
   readonly outcomes: readonly { readonly code: string; readonly tone: HttpCodeTone }[];
   readonly unexpected?: { readonly expected: readonly string[]; readonly received: string };
+  readonly unanswered?: { readonly expected: readonly string[] };
   readonly answer?: readonly PayloadEffect[];
   /** Triggered by an event without an actor: no arrow back to a caller. */
   readonly eventTriggered: boolean;
@@ -255,6 +258,7 @@ export function payloadsOfOutput(observed: readonly BoxSample[], effect: BoxEffe
     if (effect.op) return madeByOperation(sample, effect.system, effect.op);
     return (
       sample.system === effect.system ||
+      sample.systemKey === effect.system ||
       sample.system.startsWith(`${effect.system}:`) ||
       sample.system.startsWith(`${effect.system} → `) ||
       (effect.family === 'event' && topicTailOf(sample.system) === topicTailOf(effect.system)) ||
@@ -290,7 +294,7 @@ export function boxStageOf(scenario: BoxScenario, run: BoxRun | undefined, conte
     returns: returnsOf(reading.effects, reading.answeredFromOutputs, (system) => isPutDown(reading.down, reading.answeredFromOutputs, system), (effect) => payloadsOfOutput([...reading.observed, ...reading.silent], effect, context.systems)),
     core: boxCoreOf(scenario, run, context),
     outcomes: scenario.outcomes.map((code) => ({ code, tone: httpCodeToneOf(code) })),
-    ...(run?.response?.unexpected === true ? { unexpected: { expected: run.response.expected, received: run.response.received } } : {}),
+    ...judgedCodesOf(run?.response),
     ...withAnswer(answerPayloadsOf(run?.response)),
     eventTriggered,
   };
@@ -374,6 +378,7 @@ function outputTilesOf(reading: StageReading): (BoxTile | AbsenceTile)[] {
       kind: 'absence',
       family: absence.family,
       system: absence.system,
+      heading: tileHeadingOf(absence.system, reading.context.apis),
       label: absence.label,
       check: absenceCheckOf(inline ? [] : checkingStepStatusesOf(scenario, run, absence.system, absence.key), run?.status),
     })),

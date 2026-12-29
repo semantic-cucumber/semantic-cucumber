@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { initSourceOf, type SemanticsLayout } from '../templates/layout';
 import { kebabCase, pascalCase, systemNameOf, wordsOf } from './naming';
+import { actorsModuleOf } from '../../support/module-specifier';
 import { indentOfSource } from '../source/source-indent';
 import { registerInInit, addTableToView, isListed, specifierFrom, type Registration } from '../source/registration';
 import type { ActorRequest, DatabaseViewRequest, GenerationRequest, InitSetup, PageRequest, SystemRequest, TableRequest } from './request';
@@ -40,8 +41,6 @@ export class ActorDeclaredError extends Error {
     super(`${actor} is already declared in ${file}: nothing was written.`);
   }
 }
-
-const LIBRARY = '@semantic-cucumber/cucumber';
 
 export function planGeneration(request: GenerationRequest, layout: SemanticsLayout): GenerationPlan {
   // A project without init.ts gets one, then the generation lists its declaration in it as usual.
@@ -86,11 +85,11 @@ export function planActor(request: ActorRequest, layout: SemanticsLayout, starte
   refuseDeclaredActor(request.name, key, layout, started);
   if (request.actorKind === 'Anonymous') {
     const initFile = declarationFile(request, layout.semanticsDir);
-    return withRegistration(layout, undefined, { property: 'actors', entry: `${key}: Actors.Anonymous`, importName: 'Actors', file: initFile, specifier: LIBRARY }, started);
+    return withRegistration(layout, undefined, { property: 'actors', entry: `${key}: Actors.Anonymous`, importName: 'Actors', file: initFile, specifier: actorsModuleOf(request.infra) }, started);
   }
   const file = declarationFile(request, layout.semanticsDir);
   const className = pascalCase(request.name);
-  return withRegistration(layout, newFile(file, actorSource(request.name, request.actorKind)), {
+  return withRegistration(layout, newFile(file, actorSource(request.name, request.actorKind, request.infra)), {
     property: 'actors',
     entry: `${key}: ${className}`,
     importName: className,

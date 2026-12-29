@@ -53,21 +53,21 @@ describe('the cards of the Systems view', () => {
     expect(systemCardsOf(entries, { text: '', family: '' }, owedFamilies).groups).toEqual([
       {
         cards: [
-          { failureBadge: 'never', family: 'database', name: 'db:shipping', neverObserved: false, prepared: 1, scenarios: 3, verified: 2 },
-          { family: 'cache', name: 'cache:sessions', neverObserved: false, prepared: 0, scenarios: 1, verified: 0 },
+          { failureBadge: 'never', family: 'database', name: 'db:shipping', neverObserved: false, prepared: 1, scenarios: 3, verified: 2, down: 0 },
+          { family: 'cache', name: 'cache:sessions', neverObserved: false, prepared: 0, scenarios: 1, verified: 0, down: 0 },
         ],
         group: 'data',
       },
       {
         cards: [
-          { failureBadge: 'met', family: 'partner', name: 'customers:profiles', neverObserved: false, prepared: 2, scenarios: 2, verified: 0 },
-          { failureBadge: 'never', family: 'partner', name: 'carrier:tracking-api', neverObserved: true, prepared: 0, scenarios: 0, verified: 0 },
-          { failureBadge: 'missed', family: 'partner', name: 'billing:api', neverObserved: false, prepared: 0, scenarios: 1, verified: 0 },
-          { failureBadge: 'unverified', family: 'partner', name: 'ledger:api', neverObserved: false, prepared: 0, scenarios: 1, verified: 0 },
+          { failureBadge: 'met', family: 'partner', name: 'customers:profiles', neverObserved: false, prepared: 2, scenarios: 2, verified: 0, down: 1 },
+          { failureBadge: 'never', family: 'partner', name: 'carrier:tracking-api', neverObserved: true, prepared: 0, scenarios: 0, verified: 0, down: 0 },
+          { failureBadge: 'missed', family: 'partner', name: 'billing:api', neverObserved: false, prepared: 0, scenarios: 1, verified: 0, down: 0 },
+          { failureBadge: 'unverified', family: 'partner', name: 'ledger:api', neverObserved: false, prepared: 0, scenarios: 1, verified: 0, down: 0 },
         ],
         group: 'partners',
       },
-      { cards: [{ family: 'mail', name: 'mail:outbox', neverObserved: false, prepared: 0, scenarios: 1, verified: 1 }], group: 'messages' },
+      { cards: [{ family: 'mail', name: 'mail:outbox', neverObserved: false, prepared: 0, scenarios: 1, verified: 1, down: 0 }], group: 'messages' },
     ]);
   });
 });

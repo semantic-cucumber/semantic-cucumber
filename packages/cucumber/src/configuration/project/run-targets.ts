@@ -1,3 +1,4 @@
+import { RefusedInput } from '../../support/failures/refused-input';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -16,7 +17,7 @@ export function resolveRunTargets(targets: readonly string[], cwd: string, base:
       const candidate = path.resolve(from, file);
       if (fs.existsSync(candidate)) return `${candidate}${lines}`;
     }
-    throw new Error(`No such folder or .feature file: ${file} (looked from ${cwd} and from ${base}).`);
+    throw new RefusedInput(`No such folder or .feature file: ${file} (looked from ${cwd} and from ${base}).`);
   });
 }
 

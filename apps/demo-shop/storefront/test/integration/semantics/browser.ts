@@ -1,4 +1,4 @@
-import { front } from '@semantic-cucumber/playwright';
+import { front } from '@semantic-cucumber/system';
 
 // APP_BASE_URL picks the implementation: the same suite plays Angular (:4320) and vanilla (:4321).
 // The services are the storefront's partners: the browser answers for them, as WireMock does for a service.
@@ -7,6 +7,6 @@ export const infra = front({
   headless: process.env['HEADLESS'] !== 'false',
   replay: process.env['REPLAY'] === 'true',
 })
-  .withApi('interception')
+  .withExternalApis('interception')
   // notifications relays a push flat: its fields next to its type.
-  .withPush('websocket', { url: '**/live', messageFactories: { relay: (eventName, payload) => ({ type: eventName, ...(payload as object) }) } });
+  .withPush('websocket', { url: '**/live', messageFactories: { relay: (messageName, payload) => ({ type: messageName, ...(payload as object) }) } });

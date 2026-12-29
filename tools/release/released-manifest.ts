@@ -49,7 +49,35 @@ export function strayFiles(paths: readonly string[]): string[] {
 
 /** The packages of the lib a published declaration file imports though they are never published: TS2307 for its user. */
 export function unpublishedImports(declarations: string): string[] {
-  const imported = [...declarations.matchAll(/(?:from\s+|import\()['"](@semantic-cucumber\/[\w-]+)['"]/g)].map((match) => match[1]!);
   const published = new Set<string>(PUBLISHED.map((name) => `${SCOPE}${name}`));
+  const imported = librarySpecifiers(declarations).map(packageOf);
   return [...new Set(imported)].filter((name) => !published.has(name));
+}
+
+/**
+ * The entries below a package root a published declaration file imports: the node10 resolution ignores `exports`,
+ * so without `typesVersions` their types are silently `any` for its user, or TS2307 without skipLibCheck.
+ */
+export function subpathImports(declarations: string): string[] {
+  return librarySpecifiers(declarations).filter((specifier) => specifier !== packageOf(specifier));
+}
+
+/** What a published declaration file imports from the lib and its user cannot reach. */
+export function unreachableImports(declarations: string, typed: ReadonlySet<string> = new Set()): string[] {
+  return [...unpublishedImports(declarations), ...subpathImports(declarations).filter((specifier) => !typed.has(specifier))];
+}
+
+/** The entries below its root a package gives the node10 resolution the types of. */
+export function typedSubpaths(manifest: Manifest): Set<string> {
+  const versions = manifest.typesVersions as { readonly '*'?: Record<string, unknown> } | undefined;
+  return new Set(Object.keys(versions?.['*'] ?? {}).map((entry) => `${manifest.name}/${entry}`));
+}
+
+function librarySpecifiers(declarations: string): string[] {
+  const specifiers = [...declarations.matchAll(/(?:from\s+|import\s*\(\s*|import\s+|require\(\s*|declare\s+module\s+|reference\s+types=)['"](@semantic-cucumber\/[^'"]+)['"]/g)].map((match) => match[1]!);
+  return [...new Set(specifiers)];
+}
+
+function packageOf(specifier: string): string {
+  return specifier.split('/').slice(0, 2).join('/');
 }

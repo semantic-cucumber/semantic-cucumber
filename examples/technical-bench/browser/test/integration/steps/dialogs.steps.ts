@@ -2,7 +2,7 @@ import { Then, When, within } from '@semantic-cucumber/cucumber';
 
 import { DialogsPage } from '../semantics/pages/dialogs.page';
 
-When.ActorPerforms('{actor} cancels the order in its dialog', async ({ actor }) => {
+When.ActorInteractsWithUI('{actor} cancels the order in its dialog', async ({ actor }) => {
   await actor.open(DialogsPage);
   await actor.confirm(DialogsPage.cancelDialog);
 });

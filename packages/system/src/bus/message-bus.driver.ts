@@ -1,4 +1,4 @@
-import { BUS_ASSIGNMENT_BOUND_MS, type BusMessage, type BusTap, type MessageBusClient } from './clients/message-bus-client';
+import { BUS_ASSIGNMENT_BOUND_MS, type BusMessage, type BusTap, type BusClient } from './clients/message-bus-client';
 import { JournalObservable, rewoundJournal, type JournalMark } from '../core/journal';
 import { TopicMessage } from './topic-message';
 import { announceSentToService } from '../core/sent-to-service';
@@ -32,8 +32,13 @@ export class MessageBusDriver {
   private readonly prefix: string;
   private subscribed = false;
 
-  constructor(
-    private readonly client: MessageBusClient,
+  /** @internal */
+  static of(client: BusClient, options: MessageBusDriverOptions = {}): MessageBusDriver {
+    return new MessageBusDriver(client, options);
+  }
+
+  private constructor(
+    private readonly client: BusClient,
     options: MessageBusDriverOptions = {},
   ) {
     this.prefix = options.topicPrefix ?? '';
@@ -52,6 +57,7 @@ export class MessageBusDriver {
   /**
    * Declares topics to collect; the subscription opens with `open`. Once it is open, a topic not
    * already watched is refused: messages published before it would be missing from its journal.
+   * @internal
    */
   watch(topics: readonly string[]): void {
     const unwatched = topics.filter((topic) => !this.watched.has(topic));
@@ -68,6 +74,7 @@ export class MessageBusDriver {
   /**
    * Subscribes to every declared topic, once — before the first scenario: a subscription taken
    * after the act would not have seen what the act produced. Without topics, nothing is opened.
+   * @internal
    */
   async open(): Promise<void> {
     if (this.subscribed || this.watched.size === 0) return;
@@ -88,29 +95,30 @@ export class MessageBusDriver {
   /** Publishes bytes as they are, text as UTF-8, anything else as JSON. */
   publish(
     topic: string,
-    payload: unknown,
+    body: unknown,
     key: string | Uint8Array | null = null,
     headers: Readonly<Record<string, string>> = {},
   ): Promise<void> {
     this.published.add(topic);
-    announceSentToService({ kind: 'bus', topic, payload });
+    announceSentToService({ kind: 'bus', topic, payload: body });
     return this.client.publish({
       topic: this.topicName(topic),
       key: typeof key === 'string' ? UTF8.encode(key) : key,
       headers,
-      ...encoded(payload),
+      ...encoded(body),
     });
   }
 
   /**
    * Empties the collector. Between campaigns, not between scenarios: an act is scoped by its mark,
    * and emptying during an observation fails the delta rather than falsifying it.
+   * @internal
    */
   reset(): void {
     this.received.length = 0;
   }
 
-  /** Forgets the topics the suite published to: a scenario waits only for its own messages. */
+  /** @internal Forgets the topics the suite published to: a scenario waits only for its own messages. */
   forgetPublished(): void {
     this.published.clear();
   }
@@ -118,9 +126,10 @@ export class MessageBusDriver {
   /**
    * Waits, at most `boundMs`, for the messages still on their way: the last reading of a
    * scenario would otherwise miss a message the service published before answering, or the write it
-   * makes once it has consumed the suite's event. A bus that cannot tell gets the whole bound, and
-   * only when the suite published to it: waiting on every scenario would cost a run minutes. A topic
+   * makes once it has consumed the suite's event. A bus that cannot tell gets the whole bound: taken for
+   * drained, it credited the next scenario with a message of this one. A topic
    * being taken in by the subscription adds `BUS_ASSIGNMENT_BOUND_MS` to the wait for its messages.
+   * @internal
    */
   async settle(boundMs: number, clock: SettleClock = REAL_CLOCK): Promise<Settling> {
     if (!this.subscribed && this.published.size === 0) return 'settled';
@@ -128,12 +137,12 @@ export class MessageBusDriver {
     const startedAt = clock.now();
     let sawAssigning = false;
     for (;;) {
-      const backlog = (await this.client.backlog?.(published)) ?? 'unknown';
+      const backlog = await this.client.backlog(published);
       sawAssigning ||= backlog === 'assigning';
       if (backlog === 'drained') return 'settled';
       if (backlog === 'unknown') {
-        if (published.length > 0) await clock.wait(boundMs);
-        return 'settled';
+        await clock.wait(Math.max(0, startedAt + boundMs - clock.now()));
+        return 'unverified';
       }
       if (backlog === 'consuming') {
         if (clock.now() >= startedAt + boundMs) return 'settled';
@@ -151,6 +160,7 @@ export class MessageBusDriver {
     return this.received.filter((message) => topicMatches(real, message.topic));
   }
 
+  /** @internal */
   close(): Promise<void> {
     return this.client.close();
   }
@@ -165,8 +175,11 @@ function encoded(payload: unknown): { value: Uint8Array; contentType?: string } 
   return { value: UTF8.encode(text), contentType: 'application/json' };
 }
 
-/** `late`: messages were still on their way when the bound ran out. */
-export type Settling = 'settled' | 'late';
+/**
+ * `late`: messages were still on their way when the bound ran out. `unverified`: the bound was waited for a bus that
+ * could not tell whether any was.
+ */
+export type Settling = 'settled' | 'late' | 'unverified';
 
 export interface SettleClock {
   now(): number;
@@ -230,6 +243,7 @@ export class TopicObservable<E> extends JournalObservable<E> {
   }
 
   private decoded(messages: readonly BusMessage[]): readonly E[] {
-    return messages.map((message) => this.decode(new TopicMessage(message)));
+    // A deletion has no content to decode: a decode written for a content would fail on none.
+    return messages.map((message) => (message.deleted ? (null as E) : this.decode(TopicMessage.of(message))));
   }
 }

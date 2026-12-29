@@ -8,7 +8,7 @@ describe('the systems a project declares, as an editor leads to them', () => {
     const source = [
       "import { Systems } from '@semantic-cucumber/system';",
       '',
-      'export const carrier = Systems.ExternalAPI.create({',
+      'export const carrier = Systems.ExternalApi.create({',
       "  backend: 'carrier',",
       "  name: 'labels',",
       '  operations: { createLabel: createALabel },',
@@ -16,13 +16,13 @@ describe('the systems a project declares, as an editor leads to them', () => {
     ].join('\n');
 
     expect(systemsOf(['/p/carrier.ts', source])).toEqual([
-      { variable: 'carrier', kind: 'ExternalAPI', canonicalName: 'carrier:labels', operations: ['createLabel'], file: '/p/carrier.ts', line: 2 },
+      { variable: 'carrier', kind: 'ExternalApi', canonicalName: 'carrier:labels', operations: ['createLabel'], file: '/p/carrier.ts', line: 2 },
     ]);
   });
 
   it('an instance of a class built with its kind, even when the class lives in another file', () => {
     const declaration = ["class CustomersDb extends Systems.SqlDatabase.with({", "  name: 'db:customers',", '  tables: { customers: table(\'customers\') },', '}) {}'].join('\n');
-    const instance = ['// export const ghost = new CustomersDb();', 'export const customersDb = new CustomersDb();'].join('\n');
+    const instance = ['// export const ghost = CustomersDb.create();', 'export const customersDb = CustomersDb.create();'].join('\n');
 
     expect(systemsOf(['/p/db.ts', declaration], ['/p/index.ts', instance])).toEqual([
       { variable: 'customersDb', kind: 'SqlDatabase', canonicalName: 'db:customers', parts: ['tables.customers'], keylessParts: ['tables.customers'], file: '/p/index.ts', line: 1 },
@@ -46,7 +46,7 @@ describe('the systems a project declares, as an editor leads to them', () => {
       '  },',
       "  collections: { notes: collection('notes', { key: ['shop', 'id'] }), logs: collection('logs') },",
       '}) {}',
-      'export const shopDb = new ShopDb();',
+      'export const shopDb = ShopDb.create();',
     ].join('\n');
 
     expect(systemsOf(['/p/shop.db.ts', source])).toEqual([expect.objectContaining({ variable: 'shopDb', keylessParts: ['tables.events', 'tables.settings', 'tables.labels', 'collections.logs'] })]);
@@ -74,7 +74,7 @@ describe('the systems a project declares, as an editor leads to them', () => {
       "  name: 'db:shop',",
       "  tables: { orders: table<OrderRow>('orders', { key: 'id' }), 'order-lines': table('order_lines') },",
       "  collections: { carts: collection('carts') },",
-      "  keys: { session: key('session:*') },",
+      "  keys: { session: cacheKeys('session:*') },",
       '});',
     ].join('\n');
 
@@ -85,7 +85,7 @@ describe('the systems a project declares, as an editor leads to them', () => {
     const source = [
       "class Store extends Systems.DocumentDatabase.with({ name: 'db:store', collections: { carts: collection('carts') } }) {}",
       'class Carts extends Store {}',
-      'export const carts = new Carts();',
+      'export const carts = Carts.create();',
     ].join('\n');
 
     expect(systemsOf(['/p/carts.ts', source])[0]?.parts).toEqual(['collections.carts']);
@@ -96,7 +96,7 @@ describe('the systems a project declares, as an editor leads to them', () => {
       'class Outbox extends JournalObservable<Message> {',
       "  readonly semanticFamily = 'message' as const;",
       '}',
-      'export const outbox = new Outbox();',
+      'export const outbox = Outbox.create();',
     ].join('\n');
 
     expect(systemsOf(['/p/outbox.ts', source])).toEqual([{ variable: 'outbox', kind: 'Observable', family: 'message', file: '/p/outbox.ts', line: 3 }]);

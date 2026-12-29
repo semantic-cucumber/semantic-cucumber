@@ -10,7 +10,7 @@ export class SupportAgent extends Actors.Human {
     return `${this.name.toLowerCase().replace(/[^a-z0-9]+/g, '.')}@support.demo-shop.test`;
   }
 
-  credentials(): Credentials {
+  protected credentials(): Credentials {
     return { headers: { Authorization: `Bearer ${signToken({ kind: 'support', sub: this.email }, AUTH_SECRET)}` } };
   }
 }

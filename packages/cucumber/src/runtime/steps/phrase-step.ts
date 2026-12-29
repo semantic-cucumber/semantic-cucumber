@@ -293,7 +293,7 @@ export function atCucumberBoundary(step: PhraseStep, body: StepBody, legacy?: Le
     const outcome =
       legacy?.applies() === true
         ? legacy.play(this, raw, attachment)
-        : step.resolve(raw, this).then((values) => body.call(this, { values, ...attachmentOf(attachment) }));
+        : step.resolve(raw, this).then((values) => refusingUnreadAttachment(step, { values, ...attachmentOf(attachment) }, (input) => body.call(this, input)));
     if (done === undefined || attachment !== undefined) return outcome;
 
     outcome.then(
@@ -305,6 +305,21 @@ export function atCucumberBoundary(step: PhraseStep, body: StepBody, legacy?: Le
 
   Object.defineProperty(boundary, 'length', { value: slotCount + 1 });
   return boundary;
+}
+
+const UNPLAYED: readonly unknown[] = ['pending', 'skipped'];
+
+/** A DataTable or a DocString nobody reads would let the step pass whatever it says. */
+async function refusingUnreadAttachment(step: PhraseStep, input: StepInput, play: (input: StepInput) => unknown): Promise<unknown> {
+  const key = ATTACHMENT_KEYS.find((attached) => input[attached] !== undefined);
+  if (key === undefined) return play(input);
+  let read = false;
+  const result = await play({ ...input, attachmentRead: () => (read = true) });
+  if (read || UNPLAYED.includes(result)) return result;
+  throw new Error(
+    `${step.operation}('${step.phrase.source}') is played with a ${key === 'table' ? 'DataTable' : 'DocString'}, but no callback reads it, ` +
+      `so nothing is compared with it. If this operation takes a callback, read it there, as (…, { ${key} }) => …. Otherwise remove it from the step.`,
+  );
 }
 
 function attachmentOf(attachment: unknown): { table?: unknown; docString?: unknown } {

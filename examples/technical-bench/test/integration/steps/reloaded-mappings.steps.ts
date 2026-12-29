@@ -30,7 +30,7 @@ Then.Fact('the catalog receives the notice {text:string}').requested(catalog.pos
 
 // Read by the stub's name, unlike .requested, which reads by route.
 Then('the catalog notice stub has received the notice {string}', async (text: string) => {
-  const calls = await catalog.postNotice.all();
+  const calls = await catalog.noticeStubCalls();
   if (!calls.some((call) => (call.body as { text?: string } | undefined)?.text === text)) {
     throw new Error(`The stub "${CATALOG_NOTICE_STUB}" received no notice "${text}".`);
   }

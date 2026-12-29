@@ -36,7 +36,7 @@ const coincidence = (file: string, line: number, rank: number): ParameterTypeCoi
 const translate = createTranslator(CATALOGS.en, 'en');
 
 describe('the summary at the end of a run', () => {
-  it('names no event in the scope of the score when the service only publishes its events', () => {
+  it('names no message in the scope of the score when the service only publishes its messages', () => {
     const publishing = buildSynthesis(
       [{ name: 'Confirm an order', constant: 'confirmOrder', domain: 'orders', cases: [{ kind: 'nominal', expected: true, applies: true, covered: true }], dependencies: [] } as unknown as ActionEntry],
       [],
@@ -87,7 +87,7 @@ describe('the summary at the end of a run', () => {
     expect(formatRunSummary(summary, translate)).toContain('    Place an order   unauthenticated (401), forbidden (403), by “legacy”');
   });
 
-  it('names the event cases a use case a message triggers never covered, as the score counts them', () => {
+  it('names the message cases a use case a message triggers never covered, as the score counts them', () => {
     const summary = summarizeRun(
       model([
         {
@@ -188,13 +188,13 @@ describe('the summary at the end of a run', () => {
     expect(summary.untestedDependencies).toEqual([{ action: 'Hand over', names: ['carrier:labels'] }]);
   });
 
-  it('says the cases proven over the actions and the events, and why fewer than written', () => {
+  it('says the cases proven over the actions and the messages, and why fewer than written', () => {
     const scored = (score: Record<string, number>) =>
       ({ synthesis: { score: { coveredCases: 5, totalCases: 10, percent: 50, actions: 3, complete: 0, ...score } }, actions: [], scopeFindings: [], systems: [], corpus: { inheritedScenarios: 0 }, incompleteness: { scenarios: [] } }) as unknown as SummarisedModel;
     const onRabbit = [{ ...run('A', false), stack: 'postgres,rabbit' } as ScenarioRun];
 
     const proven = formatRunSummary(summarizeRun(scored({ events: 2, writtenCases: 8, notPlayedCases: 2, failedCases: 1 }), onRabbit), translate);
-    expect(proven).toContain('Cases proven: 5 of 10 expected (50%), over 3 use cases and 2 events.');
+    expect(proven).toContain('Cases proven: 5 of 10 expected (50%), over 3 use cases and 2 messages.');
     expect(proven).toContain('Written: 8. 2 were not played on postgres + rabbit, 1 is covered only by a scenario that failed.');
 
     const throughAWay = formatRunSummary(summarizeRun(scored({ events: 2, writtenCases: 8, notPlayedCases: 3, notPlayedThroughWayCases: 2 }), onRabbit), translate);
@@ -356,7 +356,7 @@ describe('the summary at the end of a run', () => {
       const text = formatRunSummary(summarizeRun(model([], [], [], 2), [run('Create a shipment', false), received]), translate);
 
       expect(text).toContain(
-        '  The only scenario judged, out of 2, left no unverified effect on a declared system. A call to an undeclared route is not counted here, and the Box of the scenario shows it apart. Scenarios triggered by an event are not judged on their effects.',
+        '  The only scenario judged, out of 2, left no unverified effect on a declared system. A call to an undeclared route is not counted here, and the Box of the scenario shows it apart. Scenarios triggered by a message are not judged on their effects.',
       );
     });
 
@@ -515,7 +515,7 @@ describe("the end of a run that recorded none of its tests' calls to the applica
     expect(formatRunSummary(summarizeRun(withRoutes, unrecorded), translate)).not.toContain('map');
   });
 
-  it('says nothing for a service without routes, tested through its events only', () => {
+  it('says nothing for a service without routes, tested through its messages only', () => {
     const eventsOnly = { ...model([]), project: 'notifications', http: { routes: [] } } as unknown as SummarisedModel;
 
     expect(summarizeRun(eventsOnly, unrecorded)).not.toHaveProperty('unrecordedApplicationCalls');

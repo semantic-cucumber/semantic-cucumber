@@ -1,6 +1,9 @@
+import { describedFailure } from '../described-failure';
+import { EXIT_CODE, exitCodeOfRefusal, leftAMenu, type ExitCode } from '../exit-code';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { MessageKey, Translate } from '../../../i18n';
+import { RefusedInput } from '../../../support/failures/refused-input';
 import { AmbiguousSemanticsError, readSemanticsLayout } from '../../../authoring/templates/layout';
 import { ActorDeclaredError, applyPlan, FileExistsError, planGeneration, type FileWrite, type GenerationPlan } from '../../../authoring/planning/plan';
 import { MountPathError, refuseNoPath } from '../../../authoring/planning/mount-path';
@@ -9,7 +12,8 @@ import { systemNameOf } from '../../../authoring/planning/naming';
 import { completeRequest, ExclusiveArgumentsError, InvalidArgumentError, MenusUnavailableError, MissingArgumentError, MissingOneOfError, PageRouteError, PageScopeError, type Prompter } from './questions';
 import { GENERATOR_KINDS, type GeneratorKind, type PartialRequest } from '../../../authoring/planning/request';
 import { shownPath } from '../../../configuration/project/shown-path';
-import { SEMANTIC_TYPES_FILE, withPlannedSemanticTypes, withSemanticTypes } from './detection/semantic-types';
+import { SEMANTIC_TYPES_FILE } from '../../../analysis/sources/generated-types-file';
+import { withPlannedSemanticTypes, withSemanticTypes } from './detection/semantic-types';
 import { suiteGapsOf } from './detection/suite-gaps';
 import { installedDrivers, storeShownBy } from './detection/system-detection';
 import { generateUseCase } from './use-case/generate-use-case';
@@ -33,13 +37,13 @@ export interface GenerateDependencies {
 
 const GENERATE_VALUE_FLAGS = [
   '--family', '--domain', '--db', '--route', '--infra', '--base-url', '--store', '--root',
-  '--description', '--name', '--event', '--new-event', '--page', '--access', '--kind', '--role', '--mount-path', '--scope',
+  '--description', '--name', '--message', '--new-message', '--page', '--access', '--kind', '--role', '--mount-path', '--scope',
 ] as const;
 
 const USE_CASE_KINDS = ['use-case', 'usecase'];
 
 /** `semantic-cucumber generate <use-case|actor|system|table|page> [name] [--flags]`. */
-export async function runGenerate(argv: readonly string[], console: GenerateConsole, dependencies: GenerateDependencies): Promise<number> {
+export async function runGenerate(argv: readonly string[], console: GenerateConsole, dependencies: GenerateDependencies): Promise<ExitCode> {
   const { translate } = dependencies;
   const [kind, ...rest] = argv;
   if (kind === undefined) {
@@ -49,7 +53,7 @@ export async function runGenerate(argv: readonly string[], console: GenerateCons
   if (!isGeneratorKind(kind) && !USE_CASE_KINDS.includes(kind)) {
     // A kind given and unknown is named: the usage alone left the reader looking for what was wrong.
     console.err(translate('generate.unknownKind', { kind, kinds: [USE_CASE_KINDS[0], ...GENERATOR_KINDS].join(', ') }));
-    return 1;
+    return EXIT_CODE.refused;
   }
 
   const flags = flagsOf(readCheckedCommandLine(rest, GENERATE_SPECIFICATIONS[isGeneratorKind(kind) ? kind : 'use-case']));
@@ -72,7 +76,7 @@ export async function runGenerate(argv: readonly string[], console: GenerateCons
     const message = describeError(error, translate, dependencies.cwd);
     if (message === undefined) throw error;
     console.err(message);
-    return 1;
+    return exitCodeOfRefusal(error);
   }
 }
 
@@ -185,8 +189,8 @@ function givenUseCase(flags: Flags): GivenUseCase {
     name: value('--name'),
     domain: value('--domain'),
     route: value('--route'),
-    event: value('--event'),
-    newEvent: value('--new-event'),
+    event: value('--message'),
+    newEvent: value('--new-message'),
     page: value('--page'),
     access: value('--access'),
     infra: value('--infra'),
@@ -231,11 +235,12 @@ function addedLines(current: string, next: string): string[] {
 
 export function describeError(error: unknown, translate: Translate<MessageKey>, projectRoot?: string): string | undefined {
   // Ctrl-C in a menu: what was already written stays, and the person knows it.
-  if (error instanceof Error && error.name === 'ExitPromptError') return translate('generate.cancelled');
+  if (leftAMenu(error)) return translate('generate.cancelled');
   if (error instanceof MenusUnavailableError) {
     // An undeclared copy, left by a copy tool, never had its dependencies installed: npm install would remove it.
     return translate(projectRoot === undefined || declaresLibrary(projectRoot) ? 'generate.menusUnavailable' : 'generate.menusUnavailable.undeclared');
   }
+  if (error instanceof RefusedInput) return describedFailure(error, translate) ?? error.message;
   if (error instanceof MissingArgumentError) {
     return `${translate('generate.missing', { argument: error.argument })}\n\n${translate('generate.usage')}`;
   }

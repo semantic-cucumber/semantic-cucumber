@@ -8,7 +8,6 @@ export const SEMANTIC_GROUPS = [
   'actorType',
   'verb',
   'action',
-  'outcome',
   'entity',
 ] as const;
 
@@ -56,7 +55,8 @@ export const SEMANTIC_OPERATIONS = [
   'ActorHasInvalidCredentials',
   'BrowserIs',
   'ActorPerforms',
-  'EventReceived',
+  'ActorInteractsWithUI',
+  'MessageReceived',
   'Result',
   'HttpStatus',
   'State',
@@ -64,6 +64,12 @@ export const SEMANTIC_OPERATIONS = [
 ] as const;
 
 export type SemanticOperation = (typeof SEMANTIC_OPERATIONS)[number];
+
+export const ACTS_OF_AN_ACTOR: ReadonlySet<string> = new Set(['ActorPerforms', 'ActorInteractsWithUI'] satisfies SemanticOperation[]);
+
+export function isActorsAct(operation: string | undefined): boolean {
+  return operation !== undefined && ACTS_OF_AN_ACTOR.has(operation);
+}
 
 export type Keyword = 'Given' | 'When' | 'Then';
 
@@ -86,7 +92,7 @@ export const OPERATIONS_BY_KEYWORD = {
     'BrowserIs',
     'State',
   ],
-  When: ['ActorPerforms', 'EventReceived'],
+  When: ['ActorPerforms', 'ActorInteractsWithUI', 'MessageReceived'],
   Then: ['Result', 'HttpStatus', 'Fact'],
 } as const satisfies Record<Keyword, readonly SemanticOperation[]>;
 
@@ -118,12 +124,12 @@ export interface ReadSlot {
   readonly typeName?: string;
 }
 
-/** The facts carried by a placeholder's name: `{verb}`, `{action}`, `{outcome}`…. */
-const FACTS_BY_NAME: readonly SemanticGroup[] = ['verb', 'action', 'outcome', 'entity'];
+/** The facts carried by a placeholder's name: `{verb}`, `{action}`, `{entity}`. */
+const FACTS_BY_NAME: readonly SemanticGroup[] = ['verb', 'action', 'entity'];
 
 /**
  * A phrase's semantic facts. The actor is read by type — a placeholder holding an actor — and, among
- * several, the one named before `.performs(`: never guessed. The other facts are
+ * several, the one that performs or makes the gesture: never guessed. The other facts are
  * read by the placeholder's name.
  */
 export function extractFacts(

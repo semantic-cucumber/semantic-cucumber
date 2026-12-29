@@ -1,4 +1,5 @@
-import type { PlainRow, SentToService, ServedFileFacts } from '@semantic-cucumber/system';
+import type { ServedFileFacts } from '@semantic-cucumber/system';
+import type { PlainRow, SentToService } from '@semantic-cucumber/system/internal';
 
 export type StepPhase = 'given' | 'when' | 'then';
 
@@ -94,9 +95,9 @@ export interface MessageTouch {
   readonly partition: number;
   readonly key?: string;
   readonly headers?: Readonly<Record<string, string>>;
-  /** JSON as read, text, `{ schemaId, base64 }` for Confluent Avro, base64 for other bytes. */
+  /** JSON as read, text, `{ schemaId, base64 }` for Confluent Avro, base64 for other bytes, null for a deletion. */
   readonly value: unknown;
-  readonly encoding: 'json' | 'text' | 'avro' | 'bytes';
+  readonly encoding: 'json' | 'text' | 'avro' | 'bytes' | 'deletion';
   /** The declared topic it travels on, `bus:orders`. */
   readonly systemKey?: string;
 }
@@ -134,10 +135,13 @@ export interface ActRecord {
   readonly throughSignIn?: true;
 }
 
-/** The HTTP code an act of the scenario got, in the order the acts ran. */
+/** An act of the scenario, in the order the acts ran. */
 export interface AnsweredAct {
   readonly useCase: string;
-  readonly status: number;
+  /** Absent when the act threw, or returned no HTTP response. */
+  readonly status?: number;
+  /** Absent outside a Cucumber run. */
+  readonly phase?: StepPhase;
   /** Absent when the act returned a response it built itself: none of its requests is known to be the one. */
   readonly request?: number;
 }
@@ -187,6 +191,23 @@ export interface StaticCall {
   readonly count: number;
   /** What each call sent and the answer it got, as the payload view reads them. */
   readonly samples: readonly string[];
+}
+
+/** What the access refusals of a scenario left of it. */
+export interface RefusalFacts {
+  /**
+   * The refusal a `Then.UI.AccessDenied` confirmed, its kind told by the identity the actor presented; `atOpening` when
+   * the last gesture tried before it was the opening of a page, which is then the page refused.
+   */
+  readonly refusal?: { readonly kind: 'unauthenticated' | 'forbidden'; readonly atOpening?: true };
+  /** The `When` phrases a refusal ended before they were played through: none of their ways of doing is proven by it. */
+  readonly cutWaySteps?: readonly string[];
+}
+
+/** A step whose emptiness on screen held from the first read. */
+export interface EarlyEmptiness {
+  readonly line: number;
+  readonly text: string;
 }
 
 export interface UnmockedQuery {
@@ -243,4 +264,18 @@ export interface ScopedAct {
   readonly status?: number;
   /** Whether the response held nothing, never the body: a body may carry someone else's data into the model. */
   readonly emptyResponse?: boolean;
+}
+
+/**
+ * What a run could not see of a scenario's systems: its push channel refused the connection, a bus still carried
+ * messages once the wait was over or could not tell whether it did, a view was built too late to be reset or subscribed. Its effects may be missing.
+ */
+export interface Unobserved {
+  readonly reason: 'channelRefused' | 'busLate' | 'busUnverified' | 'viewBuiltLate';
+  /** The view, or the name of the bus in the infra. */
+  readonly system: string;
+  /** What the application answered to a refused connection. */
+  readonly cause?: string;
+  /** How long a late bus was waited for. */
+  readonly waitedMs?: number;
 }

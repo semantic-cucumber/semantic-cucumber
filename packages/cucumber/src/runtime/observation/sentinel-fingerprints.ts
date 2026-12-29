@@ -11,9 +11,9 @@ export interface MovedSentinel {
 }
 
 /**
- * The blind spot no phrase closes: a scenario that writes to a table and asserts nothing. Reading every declared table
- * each scenario would be a full scan, so only a cheap fingerprint is taken before and after the acts; a table that
- * changed and that no phrase covered is an untested write.
+ * The blind spot no phrase closes: a scenario that writes to a table and asserts nothing. A fingerprint is taken before
+ * and after the acts, computed by the engine where it can, which spares reading the table whole; a table that changed
+ * and that no phrase covered is an untested write.
  */
 export class SentinelFingerprints {
   private sentinels: readonly AnyObservable[] = [];

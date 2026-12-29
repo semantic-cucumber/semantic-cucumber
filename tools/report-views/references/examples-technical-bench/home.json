@@ -41,51 +41,51 @@
    "label": {
     "key": "home.more.features",
     "params": {
-     "count": 14
+     "count": 17
     }
    },
-   "value": "14"
+   "value": "17"
   },
   "nominal": {
    "hint": [
     {
      "key": "home.more.nominalTotal",
      "params": {
-      "total": 23
+      "total": 30
      }
     }
    ],
    "label": {
     "key": "home.more.nominal",
     "params": {
-     "count": 21,
-     "percent": 91.3
+     "count": 26,
+     "percent": 86.7
     }
    },
-   "nominalScenarios": 21,
-   "totalScenarios": 23
+   "nominalScenarios": 26,
+   "totalScenarios": 30
   },
   "passed": null,
   "quality": {
-   "percent": 92.3
+   "percent": 92.7
   },
   "scenarios": {
    "label": {
     "key": "home.more.scenarios",
     "params": {
-     "count": 24
+     "count": 31
     }
    },
-   "value": "24"
+   "value": "31"
   },
   "useCases": {
    "label": {
     "key": "home.more.actions",
     "params": {
-     "count": 17
+     "count": 21
     }
    },
-   "value": "17"
+   "value": "21"
   }
  },
  "domains": {
@@ -186,15 +186,15 @@
    },
    {
     "cases": {
-     "percent": 50,
+     "percent": 46.9,
      "text": {
       "key": "home.domain.cases",
       "params": {
-       "covered": 13,
-       "total": 26
+       "covered": 15,
+       "total": 32
       }
      },
-     "tier": "mid"
+     "tier": "low"
     },
     "domain": "http",
     "matrix": {
@@ -241,6 +241,29 @@
           }
          ],
          "name": "Ask each external API for its token"
+        },
+        {
+         "cells": [
+          {
+           "state": "uncovered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Ask for the latest export, answered by a redirect"
         },
         {
          "cells": [
@@ -516,6 +539,52 @@
            "state": "notApplicable"
           }
          ],
+         "name": "Renew the token of the catalog"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
+         "name": "Replace a notice of the catalog"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          },
+          {
+           "state": "uncovered"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicableAccessHint"
+           },
+           "state": "notApplicable"
+          },
+          {
+           "hint": {
+            "key": "case.notApplicable"
+           },
+           "state": "notApplicable"
+          }
+         ],
          "name": "Upload a file as multipart"
         }
        ]
@@ -531,12 +600,12 @@
    },
    {
     "cases": {
-     "percent": 66.7,
+     "percent": 75,
      "text": {
       "key": "home.domain.cases",
       "params": {
-       "covered": 2,
-       "total": 3
+       "covered": 3,
+       "total": 4
       }
      },
      "tier": "mid"
@@ -606,6 +675,14 @@
           }
          ],
          "name": "Apply a calibration to a sensor, received in Avro"
+        },
+        {
+         "cells": [
+          {
+           "state": "covered"
+          }
+         ],
+         "name": "Audit a sensor, asked for on the broker of the audits"
         }
        ]
       }
@@ -629,8 +706,8 @@
       "detail": {
        "key": "home.exp.casesDetail",
        "params": {
-        "covered": 16,
-        "total": 33
+        "covered": 19,
+        "total": 40
        }
       }
      }
@@ -648,17 +725,17 @@
   "quality": {
    "byDomain": [
     {
+     "domain": "push",
+     "percent": 90,
+     "tier": "high"
+    },
+    {
      "domain": "http",
-     "percent": 90.6,
+     "percent": 91.8,
      "tier": "high"
     },
     {
      "domain": "bus",
-     "percent": 100,
-     "tier": "high"
-    },
-    {
-     "domain": "push",
      "percent": 100,
      "tier": "high"
     }
@@ -688,17 +765,17 @@
     "fraction": {
      "key": "home.stat.casesFraction",
      "params": {
-      "covered": 16,
-      "total": 33
+      "covered": 19,
+      "total": 40
      }
     },
     "gap": [],
     "kind": "cases",
-    "percent": 48.5,
+    "percent": 47.5,
     "tier": "low"
    },
    {
-    "barPercent": 87.5,
+    "barPercent": 90.3,
     "incomplete": {
      "key": "home.stat.incomplete",
      "params": {
@@ -706,23 +783,23 @@
      }
     },
     "kind": "semantic",
-    "semantic": 21,
+    "semantic": 28,
     "tier": "high",
-    "total": 24
+    "total": 31
    },
    {
     "kind": "lastRun",
     "run": {
      "failing": false,
      "opens": null,
-     "passed": 22,
+     "passed": 27,
      "statuses": [
       {
        "failure": false,
        "said": {
         "key": "home.run.passed",
         "params": {
-         "count": 22
+         "count": 27
         }
        }
       },
@@ -736,7 +813,7 @@
        }
       }
      ],
-     "total": 22
+     "total": 27
     }
    }
   ],
@@ -815,7 +892,7 @@
     {
      "key": "question.case.unauthenticated",
      "params": {
-      "action": "Ask the carrier for its token, if it hands any"
+      "action": "Ask for the latest export, answered by a redirect"
      }
     }
    ]
@@ -831,7 +908,7 @@
     {
      "key": "question.case.unauthenticated",
      "params": {
-      "action": "Ask the three external APIs for their tokens"
+      "action": "Ask the carrier for its token, if it hands any"
      }
     }
    ]
@@ -849,20 +926,20 @@
    {
     "defect": false,
     "kind": "shallow",
-    "n": 14,
+    "n": 16,
     "note": null,
     "others": [],
     "sentence": {
      "key": "guide.shallow.sentence",
      "params": {
-      "count": 14
+      "count": 16
      }
     },
     "sheet": "shallow",
     "unit": {
      "key": "guide.shallow.unit",
      "params": {
-      "count": 14
+      "count": 16
      }
     },
     "verb": {
@@ -881,20 +958,20 @@
    {
     "defect": false,
     "kind": "cases",
-    "n": 17,
+    "n": 21,
     "note": null,
     "others": [],
     "sentence": {
      "key": "guide.cases.sentence",
      "params": {
-      "count": 17
+      "count": 21
      }
     },
     "sheet": "cases",
     "unit": {
      "key": "guide.cases.unit",
      "params": {
-      "count": 17
+      "count": 21
      }
     },
     "verb": {
@@ -906,16 +983,23 @@
     "kind": "holes",
     "n": 1,
     "note": null,
-    "others": [],
+    "others": [
+     {
+      "key": "testGap.unmockedQuery",
+      "params": {
+       "count": 1
+      }
+     }
+    ],
     "sentence": {
-     "key": "guide.unmockedQuery.sentence",
+     "key": "guide.holes.sentence",
      "params": {
       "count": 1
      }
     },
-    "sheet": "unmockedQuery",
+    "sheet": "holes",
     "unit": {
-     "key": "guide.unmockedQuery.unit",
+     "key": "guide.holes.unit",
      "params": {
       "count": 1
      }
@@ -934,7 +1018,7 @@
      "key": "guide.incomplete.sentence",
      "params": {
       "count": 3,
-      "total": 24
+      "total": 31
      }
     },
     "sheet": "incomplete",
@@ -965,5 +1049,41 @@
   },
   "state": "unmeasured"
  },
- "ways": null
+ "ways": {
+  "cards": [
+   {
+    "failing": false,
+    "step": "‹actor› reads the echo with the query {query:string} by one of its ways",
+    "ways": [
+     {
+      "byDefault": {
+       "key": "ways.byDefault"
+      },
+      "count": {
+       "key": "ways.notPlayedByThisRun"
+      },
+      "countFails": false,
+      "dot": "",
+      "name": "the query as asked",
+      "runs": []
+     },
+     {
+      "byDefault": null,
+      "count": {
+       "key": "ways.notPlayedByThisRun"
+      },
+      "countFails": false,
+      "dot": "",
+      "name": "a lost query, failing on purpose",
+      "runs": []
+     }
+    ]
+   }
+  ],
+  "intro": [
+   {
+    "key": "ways.intro"
+   }
+  ]
+ }
 }

@@ -1,12 +1,12 @@
 import type { NamedPartsDelta } from '../core/composite';
 import { declaredState } from '../core/declared-state';
 import { cacheDriver, DEFAULT_INSTANCE } from '../drivers/driver-registry';
-import type { KeyEntry, RedisDriver, RedisValue } from './redis.driver';
+import type { KeyEntry, CacheDriver, CacheValue } from './cache.driver';
 import type { StateObservable } from '../core/state';
 import type { Observable, ObservedAs, System } from '../core/system';
-import type { DeclaredView } from '../core/tables';
-import { declarationSeal, declareView, type DeclarationSeal } from '../core/view-declaration';
+import { creatableOnlyByDeclaration, declareView, type DeclarationSeal, type DeclaredView } from '../core/view-declaration';
 import type { ViewSettings } from '../core/declared-views';
+import type { BUILT_BY_SEMANTIC_CUCUMBER } from '../core/built-by-library';
 
 /**
  * A cache is internal state, not a third party: writing to it is not an outgoing write, unlike a mail or an event, so
@@ -19,30 +19,47 @@ export abstract class CacheSystem implements System {
 
   readonly family = 'cache';
 
+  declare readonly [BUILT_BY_SEMANTIC_CUCUMBER]: true;
+
   protected constructor(seal: DeclarationSeal, declaration: CacheDeclaration<KeysDeclarations>) {
     declareView(this, seal, 'Cache', declaration);
   }
 
   /** The Redis driver, for the view's own setup helpers (`this.driver.set(…)`, `deleteAll`). */
-  protected get driver(): RedisDriver {
+  protected get driver(): CacheDriver {
     return cacheDriver(this.cache, this.name);
   }
 
+  /**
+   * The base class of a system with methods of your own, instantiated by `create()`.
+   *
+   * ```ts
+   * class Carts extends Systems.Cache.with({ name: 'carts', keys }) {}
+   * const carts = Carts.create();
+   * ```
+   */
   static with<T extends KeysDeclarations>(declaration: CacheDeclaration<T>): DeclaredView<CacheSystem, { readonly keys: KeysGroup<T> }> {
     class Declared extends CacheSystem {
       override readonly name = declaration.name;
       override readonly cache = declaration.cache ?? DEFAULT_INSTANCE;
       readonly keys = declareKeys(this.name, () => this.driver, declaration.keys);
 
-      constructor() {
-        super(declarationSeal(), declaration);
+      constructor(seal: DeclarationSeal) {
+        super(seal, declaration);
       }
     }
-    return Declared;
+    return creatableOnlyByDeclaration(Declared);
   }
 
+  /**
+   * Declares a system in one call, when it needs no method of your own. Otherwise extend `with(…)`.
+   *
+   * ```ts
+   * const carts = Systems.Cache.create({ name: 'carts', keys });
+   * ```
+   */
   static create<T extends KeysDeclarations>(declaration: CacheDeclaration<T>): CacheSystem & { readonly keys: KeysGroup<T> } {
-    return new (CacheSystem.with(declaration))();
+    return CacheSystem.with(declaration).create();
   }
 }
 
@@ -60,7 +77,7 @@ export interface KeySource {
 }
 
 /** A key pattern a cache view declares to observe, and the type of its values. */
-export interface KeysDeclaration<V = RedisValue> {
+export interface KeysDeclaration<V = CacheValue> {
   readonly pattern: string;
   /** @internal Carries the value type to the facets; never set at runtime. */
   readonly value?: V;
@@ -70,13 +87,13 @@ export interface KeysDeclaration<V = RedisValue> {
  * Declares an observed key pattern, and the type of its values.
  *
  * ```ts
- * carts: keys<{ items: string; updatedAt: string }>('cart:*'),
+ * carts: cacheKeys<{ items: string; updatedAt: string }>('cart:*'),
  * ```
  *
  * The generic types the value expected; it does not check it. Redis stores strings only, and the
  * library never guesses a number: decode with `derived`.
  */
-export function keys<V = RedisValue>(pattern: string): KeysDeclaration<V> {
+export function cacheKeys<V = CacheValue>(pattern: string): KeysDeclaration<V> {
   return { pattern };
 }
 
@@ -91,7 +108,7 @@ type KeysFacets<V> = {
   readonly removed: ObservedAs<'stored', readonly KeyEntry<V>[], KeyEntry<V>[]>;
 };
 
-type ValueOf<D> = D extends KeysDeclaration<infer V> ? V : RedisValue;
+type ValueOf<D> = D extends KeysDeclaration<infer V> ? V : CacheValue;
 
 /** The key patterns a cache view declares, by the name its sentences use. */
 export type KeysDeclarations = Record<string, KeysDeclaration<any>>;

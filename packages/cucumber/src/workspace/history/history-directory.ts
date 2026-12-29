@@ -1,61 +1,109 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { replaceFile } from '../../support/files/replaced-file';
+import { NO_BRANCH, trackFileName } from './branches/track-file-name';
+import { writingAlone } from './project-lock';
 import type { ProjectSnapshot } from './trends/project-snapshot';
+import { snapshotIn } from './trends/snapshot-format';
 
-/** The track of a snapshot taken on a detached HEAD, or outside a repository. */
-export const NO_BRANCH = 'no-branch';
-
-/**
- * The track a snapshot belongs to: a series of measures that follow each other. On the machine, its branch; in a
- * CI, the name the pipeline publishes it under — `preprod` runs the code of `main`, elsewhere.
- */
+/** The track a snapshot belongs to: the series of the measures of its branch. */
 export function trackOf(snapshot: ProjectSnapshot): string {
-  return snapshot.track ?? snapshot.revision.branch ?? NO_BRANCH;
+  return snapshot.revision.branch ?? NO_BRANCH;
 }
 
-/** Where a project's track files lie, given its id. */
-export type HistoryFolder = (projectId: string) => string;
+/** A line of a track file: as it was written, and what this version reads of it. */
+export interface HistoryLine {
+  readonly text: string;
+  readonly snapshot: ProjectSnapshot;
+}
+
+/** A line of a later version, or cut short by a crash: kept as it is, never read. */
+interface UnreadLine {
+  readonly text: string;
+  readonly snapshot?: undefined;
+}
 
 /**
- * The histories of a store: one JSON line per snapshot in a file per track, under each project's
- * folder. The machine's store and a central repository's clone are laid out alike; `folderOf` reads another layout —
- * the one 077 first wrote, which the store takes over.
+ * The histories of a store: one JSON line per snapshot in a file per track, under each project's folder. The machine's
+ * store and a central repository's clone are laid out alike. A line kept is written back as it was, whatever version
+ * wrote it: rewriting a file must cost the others nothing.
  */
 export class HistoryDirectory {
-  private readonly folderOf: HistoryFolder;
-
-  constructor(root: string, folderOf?: HistoryFolder) {
-    this.folderOf = folderOf ?? ((projectId) => path.join(root, projectId, 'history'));
-  }
+  /** `writing` runs a write in a project's folder, alone; it throws where this version may not write. */
+  constructor(
+    private readonly root: string,
+    private readonly writing: <Result>(folder: string, write: () => Result) => Result = writingAlone,
+  ) {}
 
   /**
-   * Adds a snapshot to its project's history. A clean snapshot replaces the one of the same commit, stack and
-   * source: running a commit again re-measures it, it does not add a point to its curve.
+   * Adds a snapshot to its project's history. A clean snapshot replaces the one of the same commit, stack and machine:
+   * running a commit again re-measures it, it does not add a point to its curve. Answers false when a more recent
+   * measure stands there already.
    */
-  record(projectId: string, snapshot: ProjectSnapshot): void {
-    const file = this.fileOf(projectId, trackOf(snapshot));
-    const kept = readSnapshots(file).filter((former) => !sameMeasure(former, snapshot));
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, [...kept, snapshot].map((line) => `${JSON.stringify(line)}\n`).join(''));
+  record(projectId: string, snapshot: ProjectSnapshot): boolean {
+    return this.bring(projectId, [{ text: JSON.stringify(snapshot), snapshot }]) === 1;
+  }
+
+  /** Records lines as they were written in another store; answers how many came in. */
+  bring(projectId: string, brought: readonly HistoryLine[]): number {
+    return this.writing(this.projectFolder(projectId), () => {
+      const files = new TrackFiles(this.files(projectId));
+      const added = brought.filter((line) => files.add(line, this.fileOf(projectId, trackOf(line.snapshot))));
+      files.save();
+      return added.length;
+    });
   }
 
   /** A track's snapshots, oldest first. */
   track(projectId: string, track: string): ProjectSnapshot[] {
-    return readSnapshots(this.fileOf(projectId, track)).sort((left, right) => left.at.localeCompare(right.at));
+    return this.lines(projectId, track).map(({ snapshot }) => snapshot);
   }
 
-  /** The tracks a project has a history on, as their snapshots name them. */
+  /** A track's snapshots with the lines that hold them, oldest first. */
+  lines(projectId: string, track: string): HistoryLine[] {
+    return this.readLines(projectId)
+      .filter(({ snapshot }) => trackOf(snapshot) === track)
+      .sort((left, right) => left.snapshot.at.localeCompare(right.snapshot.at));
+  }
+
+  /** All that the history of a project holds, to tell whether it changed since. */
+  contentOf(projectId: string): string {
+    return this.files(projectId).sort().map((file) => fs.readFileSync(file, 'utf8')).join('');
+  }
+
+  /** Whether a later version wrote lines this one cannot read. */
+  holdsUnreadLines(projectId: string): boolean {
+    return this.files(projectId).flatMap(readLines).some((line) => !isRead(line));
+  }
+
+  /** The tracks a project has a history on. The lines say them: a file of a former version may hold two. */
   tracks(projectId: string): string[] {
-    return this.files(projectId).flatMap((file) => readSnapshots(file).slice(0, 1).map(trackOf)).sort();
+    return [...new Set(this.readLines(projectId).map(({ snapshot }) => trackOf(snapshot)))].sort();
   }
 
-  /** Rewrites a project's history without the snapshots `remove` picks; a file left empty goes. */
+  /** Takes out of a project's history the snapshots `remove` picks; a file left empty goes. */
   remove(projectId: string, remove: (snapshot: ProjectSnapshot) => boolean): void {
-    for (const file of this.files(projectId)) {
-      const kept = readSnapshots(file).filter((snapshot) => !remove(snapshot));
-      if (kept.length === 0) fs.rmSync(file);
-      else fs.writeFileSync(file, kept.map((line) => `${JSON.stringify(line)}\n`).join(''));
-    }
+    if (this.files(projectId).length === 0) return;
+    this.writing(this.projectFolder(projectId), () => {
+      for (const file of this.files(projectId)) {
+        const lines = readLines(file);
+        const kept = lines.filter((line) => line.snapshot === undefined || !remove(line.snapshot));
+        if (kept.length === 0) fs.rmSync(file);
+        else if (kept.length < lines.length) writeLines(file, kept);
+      }
+    });
+  }
+
+  private readLines(projectId: string): HistoryLine[] {
+    return this.files(projectId).flatMap((file) => readLines(file).filter(isRead));
+  }
+
+  private projectFolder(projectId: string): string {
+    return path.join(this.root, projectId);
+  }
+
+  private folderOf(projectId: string): string {
+    return path.join(this.projectFolder(projectId), 'history');
   }
 
   private fileOf(projectId: string, track: string): string {
@@ -69,9 +117,37 @@ export class HistoryDirectory {
   }
 }
 
-/** A track as a file name: `feat/x` reads `feat-x`; two tracks that collapse together still say theirs on each line. */
-export function trackFileName(track: string): string {
-  return track.replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^[-.]+/, '') || NO_BRANCH;
+/** The files of a project's history while lines are added: a measure taken again leaves the file that held it. */
+class TrackFiles {
+  private readonly lines: Map<string, (HistoryLine | UnreadLine)[]>;
+  private readonly changed = new Set<string>();
+
+  constructor(files: readonly string[]) {
+    this.lines = new Map(files.map((file) => [file, readLines(file)]));
+  }
+
+  /** False when a more recent measure stands there already. */
+  add(line: HistoryLine, file: string): boolean {
+    const isSame = ({ snapshot }: HistoryLine | UnreadLine): boolean => snapshot !== undefined && sameMeasure(snapshot, line.snapshot);
+    const holding = [...this.lines].filter(([, lines]) => lines.some(isSame));
+    if (holding.some(([, lines]) => lines.some((former) => isSame(former) && isLater(former.snapshot!, line.snapshot)))) return false;
+    for (const [held, lines] of holding) this.change(held, lines.filter((former) => !isSame(former)));
+    this.change(file, [...(this.lines.get(file) ?? []), line]);
+    return true;
+  }
+
+  // The files that gained a line first: interrupted, the save leaves a measure twice rather than nowhere.
+  save(): void {
+    const [emptied, kept] = [[...this.changed].filter((file) => this.lines.get(file)!.length === 0), [...this.changed].filter((file) => this.lines.get(file)!.length > 0)];
+    for (const file of kept.reverse()) writeLines(file, this.lines.get(file)!);
+    for (const file of emptied) fs.rmSync(file, { force: true });
+  }
+
+  private change(file: string, lines: (HistoryLine | UnreadLine)[]): void {
+    this.lines.set(file, lines);
+    this.changed.delete(file);
+    this.changed.add(file);
+  }
 }
 
 function sameMeasure(former: ProjectSnapshot, snapshot: ProjectSnapshot): boolean {
@@ -81,46 +157,52 @@ function sameMeasure(former: ProjectSnapshot, snapshot: ProjectSnapshot): boolea
     former.revision.commit !== null &&
     former.revision.commit === snapshot.revision.commit &&
     trackOf(former) === trackOf(snapshot) &&
-    former.stack === snapshot.stack &&
-    former.source.kind === snapshot.source.kind &&
-    former.source.name === snapshot.source.name
+    former.played.stack === snapshot.played.stack &&
+    former.measuredBy.kind === snapshot.measuredBy.kind &&
+    former.measuredBy.id === snapshot.measuredBy.id
   );
 }
 
-// The server's pages read every project's history several times each: a file is parsed again only once it changed.
-const readFiles = new Map<string, { readonly version: string; readonly snapshots: readonly ProjectSnapshot[] }>();
+function isLater(one: ProjectSnapshot, other: ProjectSnapshot): boolean {
+  return new Date(one.at).getTime() > new Date(other.at).getTime();
+}
 
-/** A file's snapshots, a list of its own for each reader; a line that does not read is skipped. */
-function readSnapshots(file: string): ProjectSnapshot[] {
+function isRead(line: HistoryLine | UnreadLine): line is HistoryLine {
+  return line.snapshot !== undefined;
+}
+
+function writeLines(file: string, lines: readonly (HistoryLine | UnreadLine)[]): void {
+  replaceFile(file, lines.map(({ text }) => `${text}\n`).join(''));
+}
+
+// The server's pages read every project's history several times each: a file is parsed again only once it changed.
+const readFiles = new Map<string, { readonly version: string; readonly lines: readonly (HistoryLine | UnreadLine)[] }>();
+
+/** A file's lines, a list of its own for each reader. */
+function readLines(file: string): (HistoryLine | UnreadLine)[] {
   let version: string;
   try {
     const stat = fs.statSync(file);
-    version = `${stat.mtimeMs}:${stat.ctimeMs}:${stat.size}`;
+    version = `${stat.ino}:${stat.mtimeMs}:${stat.ctimeMs}:${stat.size}`;
   } catch {
     return [];
   }
   const known = readFiles.get(file);
-  if (known?.version === version) return [...known.snapshots];
-  const snapshots = parsedSnapshots(file);
-  readFiles.set(file, { version, snapshots });
-  return [...snapshots];
+  if (known?.version === version) return [...known.lines];
+  const lines = fs
+    .readFileSync(file, 'utf8')
+    .split('\n')
+    .filter((text) => text.trim() !== '')
+    .map(readLine);
+  readFiles.set(file, { version, lines });
+  return [...lines];
 }
 
-/** A line that does not read — cut short by a crash, written by a newer version — is skipped. */
-function parsedSnapshots(file: string): ProjectSnapshot[] {
-  let content: string;
+function readLine(text: string): HistoryLine | UnreadLine {
   try {
-    content = fs.readFileSync(file, 'utf8');
+    const snapshot = snapshotIn(JSON.parse(text));
+    return snapshot === undefined ? { text } : { text, snapshot };
   } catch {
-    return [];
+    return { text };
   }
-  return content.split('\n').flatMap((line) => {
-    if (line.trim() === '') return [];
-    try {
-      const snapshot = JSON.parse(line) as ProjectSnapshot;
-      return snapshot.version === 1 ? [snapshot] : [];
-    } catch {
-      return [];
-    }
-  });
 }

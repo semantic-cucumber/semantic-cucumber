@@ -1,10 +1,9 @@
-import type { BrowserConditions } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { browserDriver } from '@semantic-cucumber/system/internal';
-import type { StepBody } from '../phrase-step';
 import { type Callback, refusePositionalCallback, takingNamed } from './callbacks';
 import type { Body, BodyRequest } from './step-body';
 
-type ConditionsOf = (named: Record<string, unknown>) => BrowserConditions;
+type ConditionsOf = (named: Record<string, unknown>) => Adapters.BrowserConditions;
 
 /** `Given.BrowserIs(phrase, conditions)`: the conditions written, or computed from the phrase's named object. */
 export function browserIsBody({ passed, step }: BodyRequest): Body {
@@ -14,10 +13,14 @@ export function browserIsBody({ passed, step }: BodyRequest): Body {
   if (typeof given === 'function') refusePositionalCallback(given as Callback, step.phrase.source, 1, 'BrowserIs');
   passed.splice(1, 1);
   const conditionsOf: ConditionsOf = typeof given === 'function' ? (given as ConditionsOf) : () => given;
-  return { code: takingNamed((named) => browserDriver().applyConditions(conditionsOf(named as Record<string, unknown>))) as StepBody };
+  return {
+    code: takingNamed(function (this: unknown, named) {
+      return browserDriver().applyConditions(conditionsOf.call(this, named as Record<string, unknown>));
+    }),
+  };
 }
 
-function isConditions(value: unknown): value is BrowserConditions {
+function isConditions(value: unknown): value is Adapters.BrowserConditions {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 

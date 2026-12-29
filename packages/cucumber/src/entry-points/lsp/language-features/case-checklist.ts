@@ -52,7 +52,7 @@ function routeLens(project: EditorProject, entryLine: number | undefined, declar
     covered: expected.filter((entry) => entry.covered).length,
     expected: expected.length,
     marks: cases.map((entry) => markedName(entry, translate)).join('  '),
-    date: localDateTime(new Date(checklist.modified).toISOString()),
+    date: localDateTime(new Date(checklist.ranAt).toISOString()),
   };
   const title = route === undefined || entryLine !== undefined ? translate('editor.lens.cases', counts) : translate('editor.lens.casesOfRoute', { ...counts, route });
   const listTitle = route === undefined ? translate('editor.cases.title', { description: checklist.action.name }) : translate('editor.cases.titleOfRoute', { description: checklist.action.name, route });

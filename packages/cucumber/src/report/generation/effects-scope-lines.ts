@@ -22,16 +22,16 @@ const REASONS: Readonly<Record<UnjudgedReason, MessageKey>> = {
  * apart. Empty when every execution was judged: the finding then reads as wide as it is. Empty too when the only ones
  * set apart did not pass: a scenario that fails is seen without it, and the line would be read at every red run.
  */
-export function effectsScopeLines(scope: EffectsScope, unverified: number, translate: Translate<MessageKey>): string[] {
+export function effectsScopeLines(scope: EffectsScope, anythingLeft: boolean, translate: Translate<MessageKey>): string[] {
   if (scope.reasons.every((reason) => reason === 'notPassed')) return [];
   const unit: Unit = scope.executions === scope.scenarios ? 'scenarios' : 'executions';
-  const said = [headOf(scope, unverified, unit, translate), ...scope.reasons.map((reason) => translate(REASONS[reason]))].join(' ');
+  const said = [headOf(scope, anythingLeft, unit, translate), ...scope.reasons.map((reason) => translate(REASONS[reason]))].join(' ');
   return unit === 'executions' ? [said, `  ${translate('effects.scope.ways')}`] : [said];
 }
 
-function headOf(scope: EffectsScope, unverified: number, unit: Unit, translate: Translate<MessageKey>): string {
+function headOf(scope: EffectsScope, anythingLeft: boolean, unit: Unit, translate: Translate<MessageKey>): string {
   if (scope.judged === 0) return translate(HEADS[unit].noneJudged, { count: scope.executions, total: scope.executions });
   const counts = { count: scope.judged, judged: scope.judged, total: scope.executions };
-  if (unverified > 0) return translate(HEADS[unit].covers, counts);
+  if (anythingLeft) return translate(HEADS[unit].covers, counts);
   return `${translate(HEADS[unit].noneLeft, counts)} ${translate('effects.undeclaredRoutes')}`;
 }

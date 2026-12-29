@@ -13,8 +13,8 @@ const { root, project } = fixtureProject(
     {
       path: 'semantics/storage.ts',
       text: `
-        import { Systems, key } from '@semantic-cucumber/system';
-        export const shopStorage = Systems.BrowserStorage.create({ name: 'storage:shop', area: 'local', keys: { cart: key('cart'), savedForLater: key('later') } });
+        import { Systems, storageKey } from '@semantic-cucumber/system';
+        export const shopStorage = Systems.BrowserStorage.create({ name: 'storage:shop', area: 'localStorage', keys: { cart: storageKey('cart'), savedForLater: storageKey('later') } });
         export const ordersDb = Systems.SqlDatabase.create({ name: 'db:orders', tables: { orderLines: 'order_lines' } });
       `,
     },
@@ -43,7 +43,7 @@ const translate = createTranslator(CATALOGS.en, 'en');
 const steps = project.stepsOf(path.join(root, 'features/cart.feature'));
 const onScenario = { start: { line: 2, character: 2 }, end: { line: 2, character: 30 } };
 const runThatLeft = (system: string, change: object): FoundRun =>
-  ({ scenario: { key: 'k', feature: 'features/cart.feature', line: 3 }, execution: { status: 'passed', silentEffects: [{ system, systemKey: system, change, samples: [] }] }, model: {} as never, modified: 0 }) as FoundRun;
+  ({ scenario: { key: 'k', feature: 'features/cart.feature', line: 3 }, execution: { status: 'passed', silentEffects: [{ system, systemKey: system, change, samples: [] }] }, model: {} as never, ranAt: 0 }) as FoundRun;
 
 describe('a write of the When the last run saw, that a Then only reads as it stands', () => {
   it('is said on that Then, with the verb that checks the write', () => {

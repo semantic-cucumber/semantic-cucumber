@@ -4,13 +4,13 @@ import { NotFoundPage } from '../semantics/pages/access/not-found.page';
 import { UnauthorizedPage } from '../semantics/pages/access/unauthorized.page';
 import { CatalogManagementPage } from '../semantics/pages/catalog-management.page';
 
-When.ActorPerforms('a {actor} asks for {address:string}', ({ actor, address }) => actor.navigate(address));
-When.ActorPerforms('a {actor} opens an unknown page', ({ actor }) => actor.navigate('/no-such-page'));
+When.ActorInteractsWithUI('a {actor} asks for {address:string}', ({ actor, address }) => actor.navigate(address));
+When.ActorInteractsWithUI('a {actor} opens an unknown page', ({ actor }) => actor.navigate('/no-such-page'));
 
 // Only a merchandiser has the tab: the address is the one way every role shares.
-When.ActorPerforms('the {customer} opens catalog management', ({ customer }) => customer.navigate('/admin'));
+When.ActorInteractsWithUI('the {customer} opens catalog management', ({ customer }) => customer.navigate('/admin'));
 
-When.ActorPerforms('the {actor} chooses to sign in to continue', ({ actor }) => actor.click(UnauthorizedPage.signIn));
+When.ActorInteractsWithUI('the {actor} chooses to sign in to continue', ({ actor }) => actor.click(UnauthorizedPage.signIn));
 
 Then.UI.RouteIs('the visitor/customer lands on {string}', within('5s'));
 

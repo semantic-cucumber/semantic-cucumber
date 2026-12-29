@@ -158,13 +158,13 @@ describe('the Actions view of the Explorer', () => {
     ]);
   });
 
-  it('lists the event cases of a use case a request and a message trigger, after its HTTP cases, and counts them', async () => {
+  it('lists the message cases of a use case a request and a message trigger, after its HTTP cases, and counts them', async () => {
     const { window, document, clean, card } = await explorer('actions');
 
     card('Cancel the shipments of a deleted customer')?.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter' }));
 
     const rows = [...document.querySelectorAll('#detailBody table.cases tbody tr')].map((row) => clean(row.querySelector('td')?.textContent));
-    expect(rows.slice(-2)).toEqual(['nominal · by event', 'dependency down · by event']);
+    expect(rows.slice(-2)).toEqual(['nominal · by message', 'dependency down · by message']);
     expect(clean(document.querySelectorAll('#detailBody .sheet-figures > div')[1]?.textContent)).toBe('3 / 5expected cases covered3 covered · 2 not coveredoutside the score: 1 not applicable');
   });
 });

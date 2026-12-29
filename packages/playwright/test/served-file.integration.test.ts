@@ -30,7 +30,7 @@ beforeAll(async () => {
   );
   await client.navigate('/');
   await new Promise((resolve) => setTimeout(resolve, 500));
-  received = (await client.readSession()).storage['received'];
+  received = (await client.readSession()).localStorage['received'];
   await client.close();
 }, 60_000);
 

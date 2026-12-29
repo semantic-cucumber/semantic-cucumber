@@ -22,4 +22,4 @@ class StockDb extends Systems.SqlDatabase.with({
   }
 }
 
-export const stockDb = new StockDb();
+export const stockDb = StockDb.create();

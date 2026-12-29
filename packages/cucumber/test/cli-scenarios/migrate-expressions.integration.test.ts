@@ -21,10 +21,10 @@ describe('migrate-expressions, outside a terminal', () => {
     expect(project.read(STEPS)).toBe(REGULAR_EXPRESSION_STEPS);
   });
 
-  it('writes nothing without --yes, and exits with 1', async () => {
+  it('writes nothing without --yes, and exits with 2', async () => {
     const outcome = await semanticCucumber(project, 'migrate-expressions');
 
-    expect(outcome.exitCode).toBe(1);
+    expect(outcome.exitCode).toBe(2);
     expect(project.read(STEPS)).toBe(REGULAR_EXPRESSION_STEPS);
   });
 

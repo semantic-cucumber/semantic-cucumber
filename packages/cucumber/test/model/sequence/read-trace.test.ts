@@ -8,7 +8,7 @@ function linesOf(ndjson: string): string[] {
 
 function line(overrides: Record<string, unknown> = {}): string {
   return JSON.stringify({
-    formatVersion: 1,
+    format: 2,
     span: {
       traceId: 't1',
       spanId: 's1',
@@ -37,13 +37,20 @@ describe('readTrace', () => {
   });
 
   it('tolerates a truncated last line, counting it as rejected', () => {
-    const result = readTrace(linesOf(`${line()}\n{"formatVersion":1,"span":{"traceId`));
+    const result = readTrace(linesOf(`${line()}\n{"format":2,"span":{"traceId`));
     expect(result.spans).toHaveLength(1);
     expect(result.skipped).toBe(1);
   });
 
+  // The service may keep the instrumentation of a former version, in a repository of its own.
+  it('reads the lines a former instrumentation writes', () => {
+    const { format: _format, ...former } = JSON.parse(line()) as Record<string, unknown>;
+
+    expect(readTrace(linesOf(JSON.stringify({ formatVersion: 1, ...former }))).spans).toHaveLength(1);
+  });
+
   it('ignores a line of an unknown format version', () => {
-    const future = JSON.stringify({ formatVersion: 999, span: { traceId: 't' } });
+    const future = JSON.stringify({ format: 999, span: { traceId: 't' } });
     const result = readTrace(linesOf(`${line()}\n${future}\n`));
     expect(result.spans).toHaveLength(1);
     expect(result.skipped).toBe(1);

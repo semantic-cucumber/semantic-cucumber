@@ -29,25 +29,32 @@ const sectionLabels = (step: WizardStep | undefined) => (step?.kind === 'choice'
 const changesOf = (edit: unknown) => (edit as { changes: Record<string, { newText: string }[]> }).changes;
 
 describe('creating a When, from what happens', () => {
-  it('asks what happens: an actor does something, or the application receives an event', () => {
+  it('asks what happens: an actor does something, or the application receives a message', () => {
     const operation = wizard('When', 'a merchandiser removes the order "42"').walk([]).current;
 
     expect(operation).toMatchObject({ id: 'operation', question: 'What happens?' });
     expect(operation?.kind === 'choice' && operation.sections.flatMap((section) => section.options.map((option) => [option.id, option.label]))).toEqual([
       ['ActorPerforms', 'An actor does something'],
-      ['EventReceived', 'The application receives an event'],
+      ['MessageReceived', 'The application receives a message'],
     ]);
   });
 
-  it('suggests an event when the step says the application receives one', () => {
-    const operation = wizard('When', 'the shop receives an order paid event').walk([]).current;
+  it('suggests a message when the step says the application receives one', () => {
+    const operation = wizard('When', 'the shop receives an order paid message').walk([]).current;
 
-    expect(operation?.kind === 'choice' && operation.sections[0]).toMatchObject({ label: 'Suggested by the step', options: [{ id: 'EventReceived' }] });
+    expect(operation?.kind === 'choice' && operation.sections[0]).toMatchObject({ label: 'Suggested by the step', options: [{ id: 'MessageReceived' }] });
   });
 
-  it('receives an event, the files already receiving events first', () => {
-    const walk = wizard('When', 'the shop receives an order paid event').walk([
-      ['operation', 'EventReceived'],
+  it('suggests a message when the step says one is published, not when an actor writes one', () => {
+    const suggested = (stepText: string) => wizard('When', stepText).walk([]).current;
+
+    expect(suggested('the warehouse message is published for the order "42"')).toMatchObject({ sections: [{ label: 'Suggested by the step', options: [{ id: 'MessageReceived' }] }, {}] });
+    expect(suggested('a merchandiser writes a message about the order "42"')).not.toMatchObject({ sections: [{ label: 'Suggested by the step' }, {}] });
+  });
+
+  it('receives a message, the files already receiving messages first', () => {
+    const walk = wizard('When', 'the shop receives an order paid message').walk([
+      ['operation', 'MessageReceived'],
       ['newProducer', 'payments'],
       ['newTopic', 'payments'],
       ['eventId', 'OrderPaid'],
@@ -60,7 +67,7 @@ describe('creating a When, from what happens', () => {
       ['steps/order.steps.ts', 'order.steps.ts'],
       ['steps/legacy.steps.ts', 'legacy.steps.ts'],
     ]);
-    expect(walk.preview?.code).toBe("When.EventReceived(\n  'the shop receives an order paid event',\n  (incoming) => incoming.deliver(orderPaid, ),\n);");
+    expect(walk.preview?.code).toBe("When.MessageReceived(\n  'the shop receives an order paid message',\n  (incoming) => incoming.deliver(orderPaid, ),\n);");
   });
 });
 
@@ -211,7 +218,7 @@ describe('starting the assistant from a step of a feature, over the protocol', (
     session.open(uri, 'Feature: Close\n\n  Scenario: Alice closes the account\n    Given Alice is a customer\n    When Alice signs in\n    And Alice closes the account\n      """\n      {}\n      """\n');
     const start = await session.request<WizardState>('semanticCucumber/wizard/start', { kind: 'definition', at: { uri, range: { start: { line: 5, character: 0 }, end: { line: 5, character: 0 } } } });
     const move = (value: string) => session.request<WizardState>('semanticCucumber/wizard/move', { session: start.session, move: { kind: 'answer', step: 'operation', value } });
-    const event = await move('EventReceived');
+    const event = await move('MessageReceived');
     const performs = await move('ActorPerforms');
     await session.shutdown();
 
@@ -286,7 +293,7 @@ describe('a When on a use case played on the screen', () => {
     },
     {
       path: 'semantics/init.ts',
-      text: "import { initSemantics } from '@semantic-cucumber/cucumber';\nimport { front } from '@semantic-cucumber/playwright';\nimport { Customer } from './actors';\nimport { OrderPage } from './pages/order.page';\ninitSemantics({ actors: { customer: Customer }, pages: [OrderPage], infra: front({ baseUrl }) });\n",
+      text: "import { initSemantics } from '@semantic-cucumber/cucumber';\nimport { front } from '@semantic-cucumber/system';\nimport { Customer } from './actors';\nimport { OrderPage } from './pages/order.page';\ninitSemantics({ actors: { customer: Customer }, pages: [OrderPage], infra: front({ baseUrl }) });\n",
     },
     {
       path: 'semantics/domains/order/use-cases.ts',
@@ -310,6 +317,25 @@ describe('a When on a use case played on the screen', () => {
   afterAll(() => fs.rmSync(screenRoot, { recursive: true, force: true }));
   const playing = (stepText: string, useCase: string) =>
     definitionWizard(screenProject, { keyword: 'When', stepText, introduced: new Map(), withDocString: false, feature: featureHolding('When', stepText, new Map()) }, translate).walk([['operation', 'ActorPerforms'], ['action', useCase]]);
+
+  const gestures = (stepText: string, answers: WizardAnswers = []) =>
+    definitionWizard(screenProject, { keyword: 'When', stepText, introduced: new Map(), withDocString: false, feature: featureHolding('When', stepText, new Map()) }, translate).walk([['operation', 'ActorInteractsWithUI'], ...answers]);
+
+  it('offers on a front a When of gestures, that plays no use case', () => {
+    const operation = definitionWizard(screenProject, { keyword: 'When', stepText: 'a customer opens the menu', introduced: new Map(), withDocString: false, feature: featureHolding('When', 'a customer opens the menu', new Map()) }, translate).walk([]).current;
+
+    expect(operation?.kind === 'choice' && operation.sections.flatMap((section) => section.options.map((option) => [option.id, option.label]))).toContainEqual([
+      'ActorInteractsWithUI',
+      'An actor acts on the screen',
+    ]);
+  });
+
+  it('asks no use case, and leaves the gesture to complete', () => {
+    const walk = gestures('a customer opens the menu');
+
+    expect(walk.current).toMatchObject({ id: 'file' });
+    expect(walk.preview?.code).toBe("When.ActorInteractsWithUI(\n  'a {actor} opens the menu',\n  ({ actor }) => actor.click(),\n);");
+  });
 
   // A visitor trying a screen kept for a customer is a case the scenario plays: the application refuses, never the type.
   it('opens the slot to any actor, as for a route', () => {

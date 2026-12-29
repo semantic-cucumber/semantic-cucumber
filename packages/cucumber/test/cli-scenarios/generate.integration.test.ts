@@ -28,7 +28,7 @@ describe('generate, outside a terminal, in a project that has no init.ts yet', (
 
     const outcome = await semanticCucumber(project, 'generate', 'system', 'catalog');
 
-    expect(outcome.exitCode).not.toBe(0);
+    expect(outcome.exitCode).toBe(2);
     expect(everythingPrinted(outcome)).toContain('--infra');
     expect(project.contents()).toEqual(before);
   });
@@ -38,7 +38,7 @@ describe('generate, outside a terminal, in a project that has no init.ts yet', (
 
     const outcome = await semanticCucumber(project, 'generate', 'use-case', '--description', 'Place an order', '--infra', 'back');
 
-    expect(outcome.exitCode).not.toBe(0);
+    expect(outcome.exitCode).toBe(2);
     expect(everythingPrinted(outcome)).toContain('--route');
     expect(project.contents()).toEqual(before);
   });
@@ -109,7 +109,7 @@ describe('generate builds a back-end suite one declaration at a time', () => {
   });
 
   it('writes an external API among the shared systems when no domain is given', () => {
-    expect(project.read('semantics/systems/catalog.ts')).toContain('ExternalAPI');
+    expect(project.read('semantics/systems/catalog.ts')).toContain('ExternalApi');
   });
 
   // An actor init.ts does not declare yet, whose file is there: the refusal of a declared actor cannot answer for it.
@@ -170,7 +170,7 @@ describe('generate builds a front-end suite', () => {
   it('starts init.ts on a front-end infrastructure and lists the page in it', () => {
     expect(outcome.exitCode).toBe(0);
     const init = project.read('semantics/init.ts');
-    expect(init).toContain("from '@semantic-cucumber/playwright'");
+    expect(init).toContain("from '@semantic-cucumber/system'");
     expect(init).toContain("process.env['APP_BASE_URL'] ?? 'http://localhost:4200'");
     expect(init).toMatch(/pages: \[[^\]]*cart/i);
   });
@@ -185,7 +185,7 @@ describe('generate builds a front-end suite', () => {
   it('refuses a page without --route', async () => {
     const refused = await semanticCucumber(project, 'generate', 'page', 'checkout');
 
-    expect(refused.exitCode).not.toBe(0);
+    expect(refused.exitCode).toBe(2);
     expect(project.has('semantics/pages/checkout.page.ts')).toBe(false);
   });
 
@@ -216,22 +216,22 @@ describe('generate refuses what it cannot write, and says why', () => {
   it('refuses a kind it does not know, naming the ones it does', async () => {
     const outcome = await semanticCucumber(project, 'generate', 'widget', 'cart');
 
-    expect(outcome.exitCode).toBe(1);
+    expect(outcome.exitCode).toBe(2);
     expect(everythingPrinted(outcome)).toContain('use-case, actor, system, table, page');
   });
 
   it('refuses an actor nature it does not know, naming the ones it does', async () => {
     const outcome = await semanticCucumber(project, 'generate', ...actorOf('robot:Robot'));
 
-    expect(outcome.exitCode).toBe(1);
+    expect(outcome.exitCode).toBe(2);
     expect(everythingPrinted(outcome)).toContain('Human, Anonymous, Service, Consumer, Cron, Webhook, System');
     expect(project.has('semantics/actors/robot.actor.ts')).toBe(false);
   });
 
-  it('refuses an actor already declared, with exit code 1', async () => {
+  it('refuses an actor already declared, with exit code 2', async () => {
     const outcome = await semanticCucumber(project, 'generate', ...actorOf('customer:Service'));
 
-    expect(outcome.exitCode).toBe(1);
+    expect(outcome.exitCode).toBe(2);
     expect(everythingPrinted(outcome)).toContain('customer is already declared in semantics/init.ts');
   });
 
@@ -265,11 +265,11 @@ describe('generate writes each family and store as the documentation shows', () 
   });
 
   it('declares a system without behaviour in one create call', () => {
-    expect(project.read('semantics/systems/catalog.ts')).toContain('export const catalog = Systems.ExternalAPI.create({');
+    expect(project.read('semantics/systems/catalog.ts')).toContain('export const catalog = Systems.ExternalApi.create({');
   });
 
   it('declares a class only when the system needs behaviour of its own, a mailbox too', () => {
-    expect(project.read('semantics/domains/billing/views/payments.ts')).toContain('class Payments extends Systems.ExternalAPI.with({');
+    expect(project.read('semantics/domains/billing/views/payments.ts')).toContain('class Payments extends Systems.ExternalApi.with({');
     expect(project.read('semantics/systems/mailer.ts')).toContain('export const mailer = Systems.Mailbox.create({');
   });
 
@@ -289,7 +289,7 @@ describe('generate in an init.ts it cannot edit', () => {
 
   beforeAll(async () => {
     project = ScratchProject.create('generate-manual', { ...emptyProject(), 'semantics/init.ts': HAND_WRITTEN_INIT });
-    outcome = await semanticCucumber(project, 'generate', ...actorOf('admin:Human'));
+    outcome = await semanticCucumber(project, 'generate', ...actorOf('admin:Human'), '--infra', 'back');
   }, SCENARIO_TIMEOUT_MS);
   afterAll(() => project.remove());
 

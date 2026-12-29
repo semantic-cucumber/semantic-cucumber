@@ -98,10 +98,20 @@ export function propertyOpening(source: string, within: number, property: string
 export function addImport(source: string, name: string, specifier: string, options: { readonly typeOnly?: boolean } = {}): string {
   const typeOnly = options.typeOnly === true;
   const read = importsOf(source);
-  const fromCucumber = specifier === SEMANTIC_CUCUMBER_MODULE ? importOfCucumber(read.imports, name) : undefined;
-  if (fromCucumber !== undefined) return movedToTheLibrary(source, read.imports, fromCucumber, typeOnly);
+  const fromCucumber = specifier === SEMANTIC_CUCUMBER_MODULE ? importFrom(CUCUMBER_MODULE, read.imports, (bound) => bound.importedName === name && bound.localName === name) : undefined;
+  if (fromCucumber !== undefined) return movedImport(source, read.imports, fromCucumber, { to: SEMANTIC_CUCUMBER_MODULE, typeOnly });
   if (read.namesBoundByRequire.includes(name) || read.imports.some((written) => binds(written, name))) return source;
   return insertedImport(source, read, name, specifier, typeOnly);
+}
+
+/**
+ * One name of the file moved from the import of a module to another's, the other names staying where they are. The
+ * source comes back as it was when it binds no such name from there.
+ */
+export function withImportMoved(source: string, localName: string, { from, to }: { readonly from: string; readonly to: string }): string {
+  const { imports } = importsOf(source);
+  const moved = importFrom(from, imports, (bound) => bound.localName === localName);
+  return moved === undefined ? source : movedImport(source, imports, moved, { to, typeOnly: true });
 }
 
 function binds(written: WrittenImport, name: string): boolean {
@@ -161,38 +171,39 @@ function joinedImport(source: string, written: WrittenImport, { open, names }: N
   return following === undefined ? insertAt(source, last.end, `${partedBy}${added}`) : insertAt(source, following.start, `${added}${partedBy}`);
 }
 
-interface ImportOfCucumber {
+interface BoundImport {
   readonly written: WrittenImport;
   readonly named: NamedBindings;
   readonly bound: ImportedName;
 }
 
-function importOfCucumber(imports: readonly WrittenImport[], name: string): ImportOfCucumber | undefined {
+function importFrom(specifier: string, imports: readonly WrittenImport[], isTheName: (bound: ImportedName) => boolean): BoundImport | undefined {
   for (const written of imports) {
-    const bound = written.specifier === CUCUMBER_MODULE ? written.named?.names.find((candidate) => candidate.importedName === name && candidate.localName === name) : undefined;
+    const bound = written.specifier === specifier ? written.named?.names.find(isTheName) : undefined;
     if (bound !== undefined && written.named !== undefined) return { written, named: written.named, bound };
   }
   return undefined;
 }
 
 /** It stays a type only where the file read it as one and the definition asks no more: a value either side makes it a value. */
-function movedToTheLibrary(source: string, imports: readonly WrittenImport[], fromCucumber: ImportOfCucumber, askedAsType: boolean): string {
-  const { written, named, bound } = fromCucumber;
-  const typeOnly = askedAsType && (written.typeOnly || bound.typeOnly);
+function movedImport(source: string, imports: readonly WrittenImport[], moved: BoundImport, asked: { readonly to: string; readonly typeOnly: boolean }): string {
+  const { written, named, bound } = moved;
+  const name = bound.importedName === bound.localName ? bound.localName : `${bound.importedName} as ${bound.localName}`;
+  const typeOnly = asked.typeOnly && (written.typeOnly || bound.typeOnly);
   const aloneInItsImport = named.names.length === 1 && written.defaultBinding === undefined;
-  const libraryTakesIt = imports.some((other) => other.specifier === SEMANTIC_CUCUMBER_MODULE && joinableBy(other, typeOnly));
-  // Alone in its import and with no import of the library to join, it keeps its place: a directive above it, an import
+  const joinsAnother = imports.some((other) => other.specifier === asked.to && joinableBy(other, typeOnly));
+  // Alone in its import and with no import of its new module to join, it keeps its place: a directive above it, an import
   // played for its effect before it, stay first, and what the import says after its module stays said.
-  if (aloneInItsImport && !libraryTakesIt) {
+  if (aloneInItsImport && !joinsAnother) {
     const quote = source[written.specifierEnd - 1];
-    const upToItsModule = `import ${typeOnly ? 'type ' : ''}{ ${bound.localName} } from ${quote}${SEMANTIC_CUCUMBER_MODULE}${quote}`;
+    const upToItsModule = `import ${typeOnly ? 'type ' : ''}{ ${name} } from ${quote}${asked.to}${quote}`;
     return replacedBetween(source, written.start, written.specifierEnd, upToItsModule);
   }
-  const without = aloneInItsImport ? withoutImport(source, written) : withoutName(source, fromCucumber);
-  return insertedImport(without, importsOf(without), bound.localName, SEMANTIC_CUCUMBER_MODULE, typeOnly);
+  const without = aloneInItsImport ? withoutImport(source, written) : withoutName(source, moved);
+  return insertedImport(without, importsOf(without), name, asked.to, typeOnly);
 }
 
-function withoutName(source: string, { written, named, bound }: ImportOfCucumber): string {
+function withoutName(source: string, { written, named, bound }: BoundImport): string {
   // The last name of an import that has a default too: the braces go, the default stays.
   if (named.names.length === 1 && written.defaultBinding !== undefined) return source.slice(0, written.defaultBinding.end) + source.slice(named.end);
   // A name alone on its line goes with its line, the others keeping theirs and their comments. The last one, written

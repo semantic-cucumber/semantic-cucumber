@@ -1,4 +1,4 @@
-import { loadRunConfig, type RunFileConfig } from '../../configuration/project/run-config';
+import { usableRunConfig, type RunFileConfig } from '../../configuration/project/run-config';
 import { isHubUrl } from '../sharing/hub-url';
 
 /** The repository a project's results are shared in, as its file declares it, or the address its file declares and the rule refuses. */
@@ -14,16 +14,12 @@ export interface HubDeclaration {
 export function hubDeclarationOf(config: RunFileConfig): HubDeclaration {
   const { hub } = config;
   if (hub === undefined) return {};
-  const address = typeof hub === 'string' ? hub.trim() : JSON.stringify(hub);
+  const address = hub.trim();
   if (address === '') return {};
   return isHubUrl(address) ? { hub: address } : { refusedAddress: address };
 }
 
 /** The repository of the project at `projectPath`, read anew at each page; a file the server cannot read declares none. */
 export function projectHubDeclaration(projectPath: string): HubDeclaration {
-  try {
-    return hubDeclarationOf(loadRunConfig(projectPath));
-  } catch {
-    return {};
-  }
+  return hubDeclarationOf(usableRunConfig(projectPath));
 }

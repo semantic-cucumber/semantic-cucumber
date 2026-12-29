@@ -1,4 +1,5 @@
 import type { SequenceSpanRecord } from '@semantic-cucumber/sequence-format';
+import type { WithoutMachineFolders } from '../../support/text/machine-folders';
 import { isSensitiveName, REDACTED, withoutSecrets } from '@semantic-cucumber/system/internal';
 
 const BOUND_VALUES = 'db.query.parameters';
@@ -10,11 +11,11 @@ export function withoutBoundSecrets(attributes: SequenceSpanRecord['attributes']
   return identifiers.some(isSensitiveName) ? { ...attributes, [BOUND_VALUES]: REDACTED } : attributes;
 }
 
-/** A line of the trace as the run publishes it: kept as written when it holds no secret. */
-export function publishedTraceLine(line: string): string {
+/** A line of the trace as the run publishes it: kept as written when it holds no secret and names no folder of the machine. */
+export function publishedTraceLine(line: string, withoutFolders: WithoutMachineFolders): string {
   const parsed = jsonLineOf(line);
-  if (parsed === undefined) return withoutSecrets(line);
-  const published = JSON.stringify(withoutSecrets(withBoundSecretsMasked(parsed)));
+  if (parsed === undefined) return withoutFolders(withoutSecrets(line));
+  const published = JSON.stringify(withoutFolders(withoutSecrets(withBoundSecretsMasked(parsed))));
   return published === JSON.stringify(parsed) ? line : published;
 }
 

@@ -166,3 +166,17 @@ describe('writeWayVariants', () => {
     expect(fs.readFileSync(path.join(directory, '1', 'tasks', 'tasks.feature'), 'utf8')).toContain('Open the board · via the home link');
   });
 });
+
+describe('the scenario a way is replayed in, when some expect a refusal', () => {
+  const opens = (line: number, then: string) => ({ uri: 'a.feature', line, steps: ['opens the board', then] });
+  const board = { ways: ['the tab'], matches: (text: string) => text === 'opens the board' };
+  const refuses = (scenario: { readonly steps: readonly string[] }) => scenario.steps.includes('is denied');
+
+  it('is the first one expecting none, as a refused When stops before its end', () => {
+    expect(planWayVariants([opens(3, 'is denied'), opens(9, 'sees it')], [board], 'coverage', refuses)).toEqual([{ uri: 'a.feature', line: 9, way: 'the tab' }]);
+  });
+
+  it('is the first one of the corpus when all expect one', () => {
+    expect(planWayVariants([opens(3, 'is denied'), opens(9, 'is denied')], [board], 'coverage', refuses)).toEqual([{ uri: 'a.feature', line: 3, way: 'the tab' }]);
+  });
+});

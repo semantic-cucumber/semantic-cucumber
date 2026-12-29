@@ -1,3 +1,4 @@
+import type { PagesOutcome } from '../../../../../src/workspace/sharing/publication/pages-outcome';
 import { describe, expect, it } from 'vitest';
 import type { HubView } from '../../../../../src/workspace/sharing/hub-state';
 import type { HubPanel } from '../../../../../src/report/pages/shared/hub/hub-offer';
@@ -171,6 +172,8 @@ describe("the repository's news", () => {
 describe('a count said, and the end of an exchange', () => {
   const words = {
     pushed: ['1 project published to {url}', '2 projects published to {url}'],
+    pushedAlone: ['1 project published alone to {url}', '2 projects published alone to {url}'],
+    pages: { warning: 'Anyone may read the pages.', unserved: 'No job serves them.', undecided: 'Nobody chose the pages.', declined: 'The refusal is kept.', left: 'Old pages stay.' },
     unchanged: 'nothing new to publish to {url}',
     added: ['1 run added from {url}', '2 runs added from {url}'],
     nothingNew: 'nothing new in {url}',
@@ -179,6 +182,19 @@ describe('a count said, and the end of an exchange', () => {
 
   it('puts the count in the singular or plural form', () => {
     expect([countedSaid(['1 more', '2 more'], 1), countedSaid(['1 more', '2 more'], 7), countedSaid(['1 more', '2 more'], 0)]).toEqual(['1 more', '7 more', '0 more']);
+  });
+
+  it('says what became of the pages: put online, for the first time, or kept out while old ones stay', () => {
+    const said = (outcome: PagesOutcome, left = false, pushed = true, served = true) => exchangeOutcomeOf('publish', true, { pushed, projects: 1, url: 'x', pages: { outcome, left, served } }, words);
+
+    expect([said('published'), said('first-published'), said('undecided'), said('declined', true), said('declined', true, false), said('published', false, true, false)]).toEqual([
+      '1 project published to x',
+      '1 project published to x Anyone may read the pages.',
+      '1 project published alone to x Nobody chose the pages.',
+      '1 project published alone to x Old pages stay.',
+      'nothing new to publish to x Old pages stay.',
+      '1 project published alone to x',
+    ]);
   });
 
   it('says what a publication or a fetch did, or why it failed', () => {

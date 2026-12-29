@@ -1,17 +1,17 @@
 {
  "all": {
-  "all": 6,
+  "all": 8,
   "explanation": {
    "key": "incomplete.explain.all"
   },
   "families": [
    {
-    "count": 6,
+    "count": 8,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 6,
+      "count": 8,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -24,7 +24,7 @@
   "familyKinds": [],
   "groups": [
    {
-    "densityPercent": 5.2,
+    "densityPercent": 5.1,
     "domain": "cart",
     "problems": 5,
     "rows": [
@@ -212,6 +212,68 @@
     "scenarios": 4
    },
    {
+    "densityPercent": 1.2,
+    "domain": "account",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "dom:layout::toasts",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 8,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "description": "The toaster",
+          "samples": [
+           "{\"status\":\"error\",\"text\":\"The catalog could not be loaded\"}"
+          ],
+          "system": "dom:layout::toasts",
+          "systemKey": "dom:layout::toasts"
+         }
+        ],
+        "peekable": true,
+        "text": "dom:layout::toasts"
+       }
+      ],
+      "feature": "features/account/sign-in.feature",
+      "key": "account/sign-in.feature:6|A visitor signs in and lands on the catalog",
+      "line": 6,
+      "name": "A visitor signs in and lands on the catalog",
+      "problems": [
+       {
+        "detail": "dom:layout::toasts",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 8,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "description": "The toaster",
+          "samples": [
+           "{\"status\":\"error\",\"text\":\"The catalog could not be loaded\"}"
+          ],
+          "system": "dom:layout::toasts",
+          "systemKey": "dom:layout::toasts"
+         }
+        ],
+        "peekable": true,
+        "text": "dom:layout::toasts"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   },
+   {
     "densityPercent": 0.4,
     "domain": "catalog",
     "problems": 1,
@@ -272,6 +334,68 @@
     "scenarios": 1
    },
    {
+    "densityPercent": 3.3,
+    "domain": "catalog-management",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "dom:layout::toasts",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 29,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "description": "The toaster",
+          "samples": [
+           "{\"status\":\"success\",\"text\":\"Product created\"}"
+          ],
+          "system": "dom:layout::toasts",
+          "systemKey": "dom:layout::toasts"
+         }
+        ],
+        "peekable": true,
+        "text": "dom:layout::toasts"
+       }
+      ],
+      "feature": "features/catalog-management/board.feature",
+      "key": "catalog-management/board.feature:26|Ticking On sale publishes a draft",
+      "line": 26,
+      "name": "Ticking On sale publishes a draft",
+      "problems": [
+       {
+        "detail": "dom:layout::toasts",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 29,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "description": "The toaster",
+          "samples": [
+           "{\"status\":\"success\",\"text\":\"Product created\"}"
+          ],
+          "system": "dom:layout::toasts",
+          "systemKey": "dom:layout::toasts"
+         }
+        ],
+        "peekable": true,
+        "text": "dom:layout::toasts"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   },
+   {
     "densityPercent": 0.7,
     "domain": "orders",
     "problems": 1,
@@ -290,7 +414,7 @@
            "kind": "entries"
           },
           "samples": [
-           "{\"url\":\"http://localhost:4320/orders/o-1001/hide\",\"method\":\"POST\",\"bodyText\":\"\",\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/orders\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"calledUrl\":\"http://localhost:4320/api/orders/orders/o-1001/hide\"}"
+           "{\"url\":\"http://localhost:4320/orders/o-1001/hide\",\"method\":\"POST\",\"bodyText\":\"\",\"responseStatus\":204,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/orders\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"calledUrl\":\"http://localhost:4320/api/orders/orders/o-1001/hide\"}"
           ],
           "system": "orders → hideOrder",
           "systemKey": "orders",
@@ -318,7 +442,7 @@
            "kind": "entries"
           },
           "samples": [
-           "{\"url\":\"http://localhost:4320/orders/o-1001/hide\",\"method\":\"POST\",\"bodyText\":\"\",\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/orders\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"calledUrl\":\"http://localhost:4320/api/orders/orders/o-1001/hide\"}"
+           "{\"url\":\"http://localhost:4320/orders/o-1001/hide\",\"method\":\"POST\",\"bodyText\":\"\",\"responseStatus\":204,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/orders\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"calledUrl\":\"http://localhost:4320/api/orders/orders/o-1001/hide\"}"
           ],
           "system": "orders → hideOrder",
           "systemKey": "orders",
@@ -340,25 +464,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 6,
+    "count": 8,
     "total": 115
    }
   }
  },
  "classicGiven": {
-  "all": 6,
+  "all": 8,
   "exampleKind": "classicGiven",
   "explanation": {
    "key": "incomplete.explain.classicGiven"
   },
   "families": [
    {
-    "count": 6,
+    "count": 8,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 6,
+      "count": 8,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -379,25 +503,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 6,
+    "count": 8,
     "total": 115
    }
   }
  },
  "classicThen": {
-  "all": 6,
+  "all": 8,
   "exampleKind": "classicThen",
   "explanation": {
    "key": "incomplete.explain.classicThen"
   },
   "families": [
    {
-    "count": 6,
+    "count": 8,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 6,
+      "count": 8,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -418,25 +542,64 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 6,
+    "count": 8,
+    "total": 115
+   }
+  }
+ },
+ "earlyEmptiness": {
+  "all": 8,
+  "exampleKind": "earlyEmptiness",
+  "explanation": {
+   "key": "incomplete.explain.earlyEmptiness"
+  },
+  "families": [
+   {
+    "count": 8,
+    "family": "testGaps",
+    "hasMenu": true,
+    "kinds": [
+     {
+      "count": 8,
+      "kind": "unassertedEffect",
+      "needsRun": true
+     }
+    ],
+    "name": {
+     "key": "incomplete.family.testGaps"
+    }
+   }
+  ],
+  "familyKinds": [],
+  "filteredKinds": [
+   "earlyEmptiness"
+  ],
+  "groups": [],
+  "scope": {
+   "key": "incomplete.scope.run"
+  },
+  "title": {
+   "key": "incomplete.title",
+   "params": {
+    "count": 8,
     "total": 115
    }
   }
  },
  "missedOutage": {
-  "all": 6,
+  "all": 8,
   "exampleKind": "missedOutage",
   "explanation": {
    "key": "incomplete.explain.missedOutage"
   },
   "families": [
    {
-    "count": 6,
+    "count": 8,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 6,
+      "count": 8,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -457,25 +620,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 6,
+    "count": 8,
     "total": 115
    }
   }
  },
  "noUseCase": {
-  "all": 6,
+  "all": 8,
   "exampleKind": "noUseCase",
   "explanation": {
    "key": "incomplete.explain.noUseCase"
   },
   "families": [
    {
-    "count": 6,
+    "count": 8,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 6,
+      "count": 8,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -496,25 +659,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 6,
+    "count": 8,
     "total": 115
    }
   }
  },
  "severalActs": {
-  "all": 6,
+  "all": 8,
   "exampleKind": "severalActs",
   "explanation": {
    "key": "incomplete.explain.severalActs"
   },
   "families": [
    {
-    "count": 6,
+    "count": 8,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 6,
+      "count": 8,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -535,25 +698,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 6,
+    "count": 8,
     "total": 115
    }
   }
  },
  "unassertedEffect": {
-  "all": 6,
+  "all": 8,
   "exampleKind": "unassertedEffect",
   "explanation": {
    "key": "incomplete.explain.unassertedEffect"
   },
   "families": [
    {
-    "count": 6,
+    "count": 8,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 6,
+      "count": 8,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -569,7 +732,7 @@
   ],
   "groups": [
    {
-    "densityPercent": 5.2,
+    "densityPercent": 5.1,
     "domain": "cart",
     "problems": 5,
     "rows": [
@@ -757,6 +920,68 @@
     "scenarios": 4
    },
    {
+    "densityPercent": 1.2,
+    "domain": "account",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "dom:layout::toasts",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 8,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "description": "The toaster",
+          "samples": [
+           "{\"status\":\"error\",\"text\":\"The catalog could not be loaded\"}"
+          ],
+          "system": "dom:layout::toasts",
+          "systemKey": "dom:layout::toasts"
+         }
+        ],
+        "peekable": true,
+        "text": "dom:layout::toasts"
+       }
+      ],
+      "feature": "features/account/sign-in.feature",
+      "key": "account/sign-in.feature:6|A visitor signs in and lands on the catalog",
+      "line": 6,
+      "name": "A visitor signs in and lands on the catalog",
+      "problems": [
+       {
+        "detail": "dom:layout::toasts",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 8,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "description": "The toaster",
+          "samples": [
+           "{\"status\":\"error\",\"text\":\"The catalog could not be loaded\"}"
+          ],
+          "system": "dom:layout::toasts",
+          "systemKey": "dom:layout::toasts"
+         }
+        ],
+        "peekable": true,
+        "text": "dom:layout::toasts"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   },
+   {
     "densityPercent": 0.4,
     "domain": "catalog",
     "problems": 1,
@@ -817,6 +1042,68 @@
     "scenarios": 1
    },
    {
+    "densityPercent": 3.3,
+    "domain": "catalog-management",
+    "problems": 1,
+    "rows": [
+     {
+      "collapsedProblems": [
+       {
+        "detail": "dom:layout::toasts",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 29,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "description": "The toaster",
+          "samples": [
+           "{\"status\":\"success\",\"text\":\"Product created\"}"
+          ],
+          "system": "dom:layout::toasts",
+          "systemKey": "dom:layout::toasts"
+         }
+        ],
+        "peekable": true,
+        "text": "dom:layout::toasts"
+       }
+      ],
+      "feature": "features/catalog-management/board.feature",
+      "key": "catalog-management/board.feature:26|Ticking On sale publishes a draft",
+      "line": 26,
+      "name": "Ticking On sale publishes a draft",
+      "problems": [
+       {
+        "detail": "dom:layout::toasts",
+        "dimmed": false,
+        "kind": "unassertedEffect",
+        "line": 29,
+        "payloads": [
+         {
+          "change": {
+           "count": 1,
+           "kind": "entries"
+          },
+          "description": "The toaster",
+          "samples": [
+           "{\"status\":\"success\",\"text\":\"Product created\"}"
+          ],
+          "system": "dom:layout::toasts",
+          "systemKey": "dom:layout::toasts"
+         }
+        ],
+        "peekable": true,
+        "text": "dom:layout::toasts"
+       }
+      ]
+     }
+    ],
+    "scenarios": 1
+   },
+   {
     "densityPercent": 0.7,
     "domain": "orders",
     "problems": 1,
@@ -835,7 +1122,7 @@
            "kind": "entries"
           },
           "samples": [
-           "{\"url\":\"http://localhost:4320/orders/o-1001/hide\",\"method\":\"POST\",\"bodyText\":\"\",\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/orders\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"calledUrl\":\"http://localhost:4320/api/orders/orders/o-1001/hide\"}"
+           "{\"url\":\"http://localhost:4320/orders/o-1001/hide\",\"method\":\"POST\",\"bodyText\":\"\",\"responseStatus\":204,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/orders\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"calledUrl\":\"http://localhost:4320/api/orders/orders/o-1001/hide\"}"
           ],
           "system": "orders → hideOrder",
           "systemKey": "orders",
@@ -863,7 +1150,7 @@
            "kind": "entries"
           },
           "samples": [
-           "{\"url\":\"http://localhost:4320/orders/o-1001/hide\",\"method\":\"POST\",\"bodyText\":\"\",\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/orders\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"calledUrl\":\"http://localhost:4320/api/orders/orders/o-1001/hide\"}"
+           "{\"url\":\"http://localhost:4320/orders/o-1001/hide\",\"method\":\"POST\",\"bodyText\":\"\",\"responseStatus\":204,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"application/json\",\"authorization\":\"<redacted>\",\"cookie\":\"<redacted>\",\"origin\":\"http://localhost:4320\",\"referer\":\"http://localhost:4320/orders\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"},\"calledUrl\":\"http://localhost:4320/api/orders/orders/o-1001/hide\"}"
           ],
           "system": "orders → hideOrder",
           "systemKey": "orders",
@@ -885,25 +1172,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 6,
+    "count": 8,
     "total": 115
    }
   }
  },
  "uncalledMock": {
-  "all": 6,
+  "all": 8,
   "exampleKind": "uncalledMock",
   "explanation": {
    "key": "incomplete.explain.uncalledMock"
   },
   "families": [
    {
-    "count": 6,
+    "count": 8,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 6,
+      "count": 8,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -924,25 +1211,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 6,
+    "count": 8,
     "total": 115
    }
   }
  },
  "undefinedStep": {
-  "all": 6,
+  "all": 8,
   "exampleKind": "undefinedStep",
   "explanation": {
    "key": "incomplete.explain.undefinedStep"
   },
   "families": [
    {
-    "count": 6,
+    "count": 8,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 6,
+      "count": 8,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -963,25 +1250,25 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 6,
+    "count": 8,
     "total": 115
    }
   }
  },
  "unmockedQuery": {
-  "all": 6,
+  "all": 8,
   "exampleKind": "unmockedQuery",
   "explanation": {
    "key": "incomplete.explain.unmockedQuery"
   },
   "families": [
    {
-    "count": 6,
+    "count": 8,
     "family": "testGaps",
     "hasMenu": true,
     "kinds": [
      {
-      "count": 6,
+      "count": 8,
       "kind": "unassertedEffect",
       "needsRun": true
      }
@@ -1002,7 +1289,7 @@
   "title": {
    "key": "incomplete.title",
    "params": {
-    "count": 6,
+    "count": 8,
     "total": 115
    }
   }

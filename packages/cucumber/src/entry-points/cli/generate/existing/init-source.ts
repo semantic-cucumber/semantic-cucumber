@@ -5,7 +5,7 @@ import type { SuiteKind } from './suite-detection';
 
 const INFRA_OF: Readonly<Record<SuiteKind, { readonly factory: string; readonly module: string }>> = {
   back: { factory: 'back', module: '@semantic-cucumber/system' },
-  front: { factory: 'front', module: '@semantic-cucumber/playwright' },
+  front: { factory: 'front', module: '@semantic-cucumber/system' },
 };
 
 /** The connections each kind of infra takes: a browser reaches no database, it reads the app it drives. */
@@ -37,7 +37,7 @@ export function existingInitSource(
     ...(connections.broker === undefined
       ? []
       : [`// ${translate('existing.initSource.busWithoutTopic')}`, option('.withBus', 'url', connections.broker, last('broker'))]),
-    ...(connections.mock === undefined ? [] : [option('.withApi', 'baseUrl', connections.mock, last('mock'))]),
+    ...(connections.mock === undefined ? [] : [option('.withExternalApis', 'mockUrl', connections.mock, last('mock'))]),
     ...(connections.cache === undefined ? [] : [option('.withCache', 'url', connections.cache, last('cache'))]),
   ];
   const { factory, module } = INFRA_OF[kind];

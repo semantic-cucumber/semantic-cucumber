@@ -32,7 +32,7 @@ const FRONT: FixtureFile[] = [
     path: 'semantics/init.ts',
     text: `
       import { initSemantics } from '@semantic-cucumber/cucumber';
-      import { front } from '@semantic-cucumber/playwright';
+      import { front } from '@semantic-cucumber/system';
       import { Customer } from './actors';
       import { CartPage } from './pages/cart.page';
       initSemantics({ actors: { customer: Customer }, pages: [CartPage], infra: front({ baseUrl }) });

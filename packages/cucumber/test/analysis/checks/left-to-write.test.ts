@@ -39,6 +39,16 @@ Then.Fact(
     expect(declaration?.leftToWrite?.map((left) => [left.kind, left.target])).toEqual([['body', 'Layout.toasts']]);
   });
 
+  it('reads an empty callback of a notification, of a refused access as of a business refusal', () => {
+    for (const operation of ['AccessDenied', 'BusinessRefusal']) {
+      const [declaration] = declarationsOf(`
+Then.UI.${operation}('the customer is told why').notifiedBy(Layout.toasts, (toasts) => {});
+`);
+
+      expect(declaration?.leftToWrite?.map((left) => [left.kind, left.target])).toEqual([['body', 'Layout.toasts']]);
+    }
+  });
+
   it('reads a body holding only the comment an assistant writes there as a body still to write', () => {
     const [declaration] = declarationsOf(`
 Then.Fact('a toast says {value:string}').shown(Layout.toasts, within('5s'), (shown, { value }) => {
@@ -52,11 +62,11 @@ Then.Fact('a toast says {value:string}').shown(Layout.toasts, within('5s'), (sho
   it('reads an empty answer of an API stubbed in a facet, for the API the facet applies in', () => {
     const [declaration] = declarationsOf(`
 Given.Fact('customers knows the customer').applyIn(customers.readProfile, (readProfile) =>
-  readProfile.succeeds({}),
+  readProfile.succeedsWith(200, {}),
 );
 `);
 
-    expect(declaration?.leftToWrite).toEqual([{ kind: 'answer', target: 'customers.readProfile', ...place(2, 23, 25) }]);
+    expect(declaration?.leftToWrite).toEqual([{ kind: 'answer', target: 'customers.readProfile', ...place(2, 32, 34) }]);
   });
 
   it('reads an empty row inserted in a table, for the table', () => {
@@ -136,9 +146,9 @@ Then.Fact('the cart keeps {sku:string}').holdsIn(
 
   it('keeps a filled answer, row or body, and an answer given with no body', () => {
     const [declaration] = declarationsOf(`
-Given.Fact('customers knows the customer as {name:string}').applyIn(customers.readProfile, (readProfile, { name }) => readProfile.succeeds({ name }))
+Given.Fact('customers knows the customer as {name:string}').applyIn(customers.readProfile, (readProfile, { name }) => readProfile.succeedsWith(200, { name }))
   .applyIn(customersDb, (customersDb) => customersDb.tables.address.insert({ id: 'a-home' }))
-  .applyIn(inventory.releaseStock, (releaseStock) => releaseStock.succeeds());
+  .applyIn(inventory.releaseStock, (releaseStock) => releaseStock.succeedsWith(200));
 `);
 
     expect(declaration?.leftToWrite).toBeUndefined();
@@ -155,7 +165,7 @@ Then.Fact('the order {id:string} is still open').holdsIn(ordersDb, (ordersDb, { 
 
   it('reads each place of the definition it belongs to, in the order written', () => {
     const found = declarationsOf(`
-Given.Fact('the profile and the address').applyIn(customers.readProfile, (readProfile) => readProfile.succeeds({}))
+Given.Fact('the profile and the address').applyIn(customers.readProfile, (readProfile) => readProfile.succeedsWith(200, {}))
   .applyIn(customersDb, (customersDb) => customersDb.tables.address.insert({}));
 Given.Fact('nothing left').applyIn(customersDb, (customersDb) => customersDb.lock('c-1'));
 `);

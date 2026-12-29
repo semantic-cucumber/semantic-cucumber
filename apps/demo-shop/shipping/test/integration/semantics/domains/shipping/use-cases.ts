@@ -1,7 +1,7 @@
 import { UseCases } from '@semantic-cucumber/cucumber';
 
-import { orderConfirmed } from '../../events/inventory';
-import { orderCancelled } from '../../events/orders';
+import { orderConfirmed } from '../../messages/inventory';
+import { orderCancelled } from '../../messages/orders';
 
 export type ShipmentView = { id: string; orderId: string; status: string; trackingNumber: string | null };
 

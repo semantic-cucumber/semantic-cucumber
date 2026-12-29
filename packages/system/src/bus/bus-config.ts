@@ -1,8 +1,5 @@
-/**
- * Where a bus is, and what its engine needs. Options of the other engine are ignored: the same
- * infra line serves a Kafka stack and a RabbitMQ one, the URL alone switching between them.
- */
-export interface BusConfig {
+import type { Adapters } from '../adapters';
+export interface BusConfigShape {
   readonly url: string;
   /** Prepended to every business topic — `staging.shop` + `orders`. */
   readonly topicPrefix?: string;
@@ -13,11 +10,16 @@ export interface BusConfig {
   /** Kafka: the client id of the test consumer and producer. */
   readonly clientId?: string;
   /**
-   * The formats of the producers whose events the suite publishes, by name: `(eventName, payload) => message`.
-   * An object leaves as JSON, a string as UTF-8, bytes as they are. Read on the default bus, the one events go out on.
+   * The formats of the producers whose events the suite publishes, by name: `(messageName, payload) => message`.
+   * An object leaves as JSON, a string as UTF-8, bytes as they are. Read for the messages that go out on this bus.
    */
   readonly messageFactories?: Readonly<Record<string, MessageFactory>>;
 }
 
-/** Shapes the message of an event from its type and its payload: the format of its producer. */
-export type MessageFactory = (eventName: string, payload: unknown) => unknown;
+export type BusConfig = Adapters.BusConfig;
+
+/**
+ * Shapes the message of an event from its type and its payload, the format of its producer. An object leaves as JSON,
+ * a string as UTF-8, bytes (`Uint8Array`) as they are, so an Avro or Protobuf producer is one more factory.
+ */
+export type MessageFactory = (messageName: string, payload: unknown) => unknown;

@@ -55,7 +55,13 @@ export class FactChecks {
     const attachment = attachmentOf(input);
     if (attachment !== undefined && !this.checks.some((check) => check.hasCallback)) throw this.uncompared(attachment, 'has no callback to compare it');
     let read = false;
-    const traced: StepInput = { ...input, attachmentRead: () => (read = true) };
+    const traced: StepInput = {
+      ...input,
+      attachmentRead: () => {
+        read = true;
+        input.attachmentRead?.();
+      },
+    };
     const outcomes = await Promise.allSettled(this.checks.map(({ check }) => Promise.resolve().then(() => check.call(self, traced))));
     const failures = outcomes.filter((outcome) => outcome.status === 'rejected');
     if (failures.length === 0) {

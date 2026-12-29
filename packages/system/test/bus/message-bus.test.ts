@@ -4,6 +4,7 @@ import { MessageBusSystem, topic, type TopicDeclarations } from '../../src/bus/m
 import { MessageBusDriver } from '../../src/bus/message-bus.driver';
 import { forgetDrivers, openBuses, useDrivers } from '../../src/drivers/driver-registry';
 import { fakeBus } from '../support/fake-bus';
+import { WATCH_VIEW } from '../../src/core/view-lifecycle';
 
 const decode = (message: { json<T>(): T }) => message.json<{ type: string }>().type;
 
@@ -19,33 +20,33 @@ afterEach(() => forgetDrivers());
 
 describe('Systems.MessageBus.with', () => {
   it('builds without any driver injected, as a corpus module loads before initSemantics', () => {
-    expect(() => new ShipmentEvents()).not.toThrow();
+    expect(() => ShipmentEvents.create()).not.toThrow();
   });
 
   // The engine never shows: the report reads the same on Kafka and on RabbitMQ.
   it('names each journal after its business topic, without engine nor prefix', () => {
-    expect(new ShipmentEvents().topics.shipment.name).toBe('bus:shipment');
+    expect(ShipmentEvents.create().topics.shipment.name).toBe('bus:shipment');
   });
 
   it('subscribes the topics of every view once, through the bus of the infra', async () => {
     const { client, subscriptions } = fakeBus();
-    useDrivers({ bus: { default: new MessageBusDriver(client, { topicPrefix: 'shop' }) } });
+    useDrivers({ bus: { default: MessageBusDriver.of(client, { topicPrefix: 'shop' }) } });
     const notifications = MessageBusSystem.create({ name: 'bus:notification', topics: { orderNotification: topic('orderNotification') } });
 
-    await new ShipmentEvents().watch();
-    await notifications.watch();
+    await ShipmentEvents.create()[WATCH_VIEW]();
+    await notifications[WATCH_VIEW]();
     await openBuses();
 
     expect(subscriptions).toEqual([['shop.shipment', 'shop.orderNotification']]);
   });
 
   it('reads its topic from the bus it names, decoded', async () => {
-    const audit = new MessageBusDriver(fakeBus().client);
+    const audit = MessageBusDriver.of(fakeBus().client);
     const { client } = fakeBus();
-    useDrivers({ bus: { default: new MessageBusDriver(client), audit } });
+    useDrivers({ bus: { default: MessageBusDriver.of(client), audit } });
     const auditEvents = MessageBusSystem.create({ name: 'bus:audit', bus: 'audit', topics: { trail: topic('trail', decode) } });
 
-    await auditEvents.watch();
+    await auditEvents[WATCH_VIEW]();
     await openBuses();
     const mark = await auditEvents.topics.trail.mark();
     await audit.publish('trail', { type: 'Logged' });
@@ -54,11 +55,11 @@ describe('Systems.MessageBus.with', () => {
   });
 
   it('reads no driver when it declares no topic', async () => {
-    await expect(MessageBusSystem.create({ name: 'bus:silent', topics: {} }).watch()).resolves.toBeUndefined();
+    await expect(MessageBusSystem.create({ name: 'bus:silent', topics: {} })[WATCH_VIEW]()).resolves.toBeUndefined();
   });
 
   it('says which bus is missing, and for which view', async () => {
-    await expect(new ShipmentEvents().watch()).rejects.toThrow(/No bus \(the default one\) in the infra, needed by the view "bus:shipment".*withBus/);
+    await expect(ShipmentEvents.create()[WATCH_VIEW]()).rejects.toThrow(/No bus \(the default one\) in the infra, needed by the view "bus:shipment".*withBus/);
   });
 
   it('says which named bus is missing', async () => {
@@ -70,10 +71,10 @@ describe('Systems.MessageBus.with', () => {
 
 /** A view on the default bus of a fake broker, subscribed: what `publish` sends, its topics collect. */
 async function observed<T extends TopicDeclarations>(topics: T) {
-  const driver = new MessageBusDriver(fakeBus().client);
+  const driver = MessageBusDriver.of(fakeBus().client);
   useDrivers({ bus: { default: driver } });
   const view = MessageBusSystem.create({ name: 'bus:observed', topics });
-  await view.watch();
+  await view[WATCH_VIEW]();
   await openBuses();
   return { driver, topics: view.topics };
 }
@@ -96,6 +97,15 @@ describe('reading the messages of a topic', () => {
     await driver.publish('trail', 'not json at all');
 
     await expect(topics.trail.since(mark)).rejects.toThrow(/"trail".*not JSON.*not json at all/s);
+  });
+
+  it('never quotes a broken message that opens like JSON, which may hold a secret', async () => {
+    const { driver, topics } = await observed({ trail: topic('trail') });
+    const mark = await topics.trail.mark();
+
+    await driver.publish('trail', '{"password":hunter2}');
+
+    await expect(topics.trail.since(mark)).rejects.toThrow(expect.objectContaining({ message: expect.not.stringContaining('hunter2') }));
   });
 
   it('decodes only what arrived since the mark: an earlier message that is not JSON fails nothing', async () => {

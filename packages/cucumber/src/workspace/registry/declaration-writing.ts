@@ -1,3 +1,4 @@
+import { CONFIGURATION_FILE } from '../../configuration/project/schema/configuration-file';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DeclarationFileError, withDeclaration, type DeclaredKey } from './declaration-file';
@@ -33,8 +34,6 @@ export class DeclarationRefused extends Error {
   }
 }
 
-const CONFIG = 'semantic-cucumber.json';
-
 /**
  * Writes lines in the projects' files, all or none: every file is read and edited in memory first, so that a file
  * that cannot be changed leaves the others as they were — half an application would be worse than none. A
@@ -42,13 +41,13 @@ const CONFIG = 'semantic-cucumber.json';
  */
 export function writeDeclarations(changes: readonly { readonly project: DeclaringProject; readonly declarations: readonly Declaration[] }[]): WrittenFile[] {
   const edits = changes.map(({ project, declarations }) => {
-    const file = path.join(project.path, CONFIG);
+    const file = path.join(project.path, CONFIGURATION_FILE);
     const former = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : undefined;
     try {
       const text = declarations.reduce<string | undefined>((current, { key, value }) => withDeclaration(current, key, value), former);
       return { project, file, text, outcome: text === former ? ('unchanged' as const) : text === undefined ? ('deleted' as const) : former === undefined ? ('created' as const) : ('changed' as const) };
     } catch (error) {
-      if (error instanceof DeclarationFileError) throw new DeclarationRefused(project, `${CONFIG} left as it is: ${error.message}`);
+      if (error instanceof DeclarationFileError) throw new DeclarationRefused(project, `${CONFIGURATION_FILE} left as it is: ${error.message}`);
       throw error;
     }
   });

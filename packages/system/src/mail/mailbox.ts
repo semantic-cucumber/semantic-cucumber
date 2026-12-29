@@ -22,6 +22,13 @@ export abstract class MailboxSystem extends OperationComposite {
     super(resolveDriver, seal, declaration, 'Mailbox');
   }
 
+  /**
+   * Declares a system in one call, when it needs no method of your own. Otherwise extend `with(…)`.
+   *
+   * ```ts
+   * const mailbox = Systems.Mailbox.create({ name: 'mailbox', operations });
+   * ```
+   */
   static create<T extends OperationDeclarations>(declaration: SystemDeclaration<T>): ComposedSystem<MailboxSystem, T> {
     return MailboxSystem.with(declaration).create();
   }

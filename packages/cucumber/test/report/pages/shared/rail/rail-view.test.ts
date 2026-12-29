@@ -77,8 +77,54 @@ const namesakes: ProjectChoice[] = [
   project("tools-b", { name: "tools", path: "/b/clone/tools", live: true }),
   project("tools-c", { name: "tools", path: "/c/one/tools", live: true }),
   project("web-a", { name: "web", path: "/x/front/web", live: true }),
-  project("web-b", { name: "web", path: "/y/back/site", live: true }),
+  project("web-b", { name: "web", path: "store:k3v9x2mq4tza", stored: true }),
 ];
+
+describe("a project cloned in several folders", () => {
+  const clones: ProjectChoice[] = [
+    project("orders-1a2b3c", { name: "Orders", path: "/work/orders", live: true, lastRun: "2026-10-28T10:00:00Z", application: "Shop" }),
+    project("billing", { name: "Billing", live: true }),
+    project("orders-4d5e6f", { name: "Orders", path: "/trial/orders", live: true, lastRun: "2026-10-29T10:00:00Z", application: "Shop", current: true }),
+  ];
+
+  it("is one entry that opens the clone played last, its folders under it, each with its own page and run", () => {
+    const { groups } = railViewOf(clones, "en");
+
+    expect(groups[0]).toMatchObject({ application: { count: "1 project" } });
+    expect(groups[0]!.projects).toMatchObject([
+      {
+        name: "Orders",
+        folder: null,
+        run: null,
+        href: "/projects/orders-4d5e6f/home",
+        state: "current",
+        clones: [
+          { folder: "work", run: "last run 2026-10-28 10:00", href: "/projects/orders-1a2b3c/home", state: "" },
+          { folder: "trial", run: "last run 2026-10-29 10:00", href: "/projects/orders-4d5e6f/home", state: "current" },
+        ],
+      },
+    ]);
+  });
+
+  it("bears the mark of the page shown, whichever clone it is", () => {
+    const markWithShown = (shown: number) => railViewOf(clones.map((clone, index) => ({ ...clone, current: index === shown })), "en").groups[0]!.projects[0]!.mark;
+    const markOf = (path: string) => railViewOf([project("orders", { name: "Orders", path })], "en").groups[0]!.projects[0]!.mark;
+
+    expect([markWithShown(0), markWithShown(2)]).toEqual([markOf("/work/orders"), markOf("/trial/orders")]);
+  });
+
+  it("is one entry under its application, though one clone alone declares it", () => {
+    const { application: _application, ...undeclared } = clones[0]!;
+
+    expect(
+      railViewOf([undeclared, clones[1]!, clones[2]!], "en").groups.map(({ application, projects }) => [application?.name, projects.map(({ name, clones: folders }) => [name, folders.length])]),
+    ).toEqual([["Shop", [["Orders", 2]]], [undefined, [["Billing", 0]]]]);
+  });
+
+  it("changes nothing for a project in one folder", () => {
+    expect(railViewOf(clones, "en").groups[1]!.projects).toMatchObject([{ name: "Billing", run: "no run yet", clones: [] }]);
+  });
+});
 
 describe("the groups of the rail", () => {
   it("lists the projects under one heading when no application is declared", () => {
@@ -221,6 +267,7 @@ describe("an entry of the rail", () => {
         front: null,
         href: "/projects/orders/home",
         state: "current",
+        clones: [],
       },
       {
         name: "catalog",
@@ -232,6 +279,7 @@ describe("an entry of the rail", () => {
         front: null,
         href: "/projects/catalog/home",
         state: "",
+        clones: [],
       },
       {
         name: "ledger",
@@ -243,6 +291,7 @@ describe("an entry of the rail", () => {
         front: null,
         href: "/projects/ledger/home",
         state: "",
+        clones: [],
       },
       {
         name: "billing",
@@ -254,6 +303,7 @@ describe("an entry of the rail", () => {
         front: null,
         href: "/projects/billing/",
         state: "",
+        clones: [],
       },
       {
         name: "archive",
@@ -265,6 +315,7 @@ describe("an entry of the rail", () => {
         front: null,
         href: null,
         state: "disabled",
+        clones: [],
       },
       {
         name: "shop-web",
@@ -276,6 +327,7 @@ describe("an entry of the rail", () => {
         front: "front: where the users of its application come in",
         href: "/projects/shop-web/home",
         state: "",
+        clones: [],
       },
       {
         name: "unregistered",
@@ -287,6 +339,7 @@ describe("an entry of the rail", () => {
         front: null,
         href: null,
         state: "disabled",
+        clones: [],
       },
     ]);
   });
@@ -294,11 +347,12 @@ describe("an entry of the rail", () => {
   it("cuts the npm scope off a name unless two names would read the same, and tells namesakes apart by their folders", () => {
     expect(
       railViewOf(namesakes, "en").groups.flatMap((group) =>
-        group.projects.map(({ name, mark, said, folder }) => ({
+        group.projects.map(({ name, mark, said, folder, clones }) => ({
           name,
           letters: mark.letters,
           said,
           folder,
+          ...(clones.length === 0 ? {} : { clones: clones.map((clone) => clone.folder) }),
         })),
       ),
     ).toEqual([
@@ -324,17 +378,11 @@ describe("an entry of the rail", () => {
         name: "tools",
         letters: "TO",
         said: "/a/clone/tools",
-        folder: "a/clone",
+        folder: null,
+        clones: ["a/clone", "b/clone", "c/one"],
       },
-      {
-        name: "tools",
-        letters: "TO",
-        said: "/b/clone/tools",
-        folder: "b/clone",
-      },
-      { name: "tools", letters: "TO", said: "/c/one/tools", folder: "c/one" },
       { name: "web", letters: "WE", said: "/x/front/web", folder: "web" },
-      { name: "web", letters: "WE", said: "/y/back/site", folder: "site" },
+      { name: "web", letters: "WE", said: "web", folder: "k3v9x2mq4tza" },
     ]);
   });
 

@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { ReportsLayout } from '../../../configuration/project/reports-layout';
-import { loadRunConfig } from '../../../configuration/project/run-config';
+import { usableRunConfig } from '../../../configuration/project/run-config';
 import { forgeOf, PIPELINE_FILE, pipelineStateOf, type CiForge, type ForgeProject, type PipelineState } from './ci-wiring';
 import { hostedProjectOf, type HostedProject } from '../hub-url';
 import { githubPipelineStateOf, RESULTS_WORKFLOW_FILE, resultsWorkflowOf } from './github-wiring';
@@ -29,6 +29,8 @@ export interface CiGuide {
   readonly forge: CiForge;
   readonly results: HostedProject;
   readonly repositories: readonly GuideRepository[];
+  /** Whether the results repository publishes the report's pages: only then is there anything to rebuild. */
+  readonly pages: boolean;
 }
 
 /** A project of the owner, where it lives on this machine. */
@@ -37,11 +39,16 @@ export interface GuidedProject {
   readonly path: string;
 }
 
+export interface ResultsRepository {
+  readonly url: string;
+  readonly pages: boolean;
+}
+
 /** None when the results repository is neither on GitLab nor on GitHub. */
-export function ciGuideOf(url: string, projects: readonly GuidedProject[], git: Git): CiGuide | undefined {
+export function ciGuideOf({ url, pages }: ResultsRepository, projects: readonly GuidedProject[], git: Git): CiGuide | undefined {
   const forge = forgeOf(url);
   if (forge === undefined) return undefined;
-  return { forge: forge.forge, results: forge.project, repositories: repositoriesOf(projects, git, forge) };
+  return { forge: forge.forge, results: forge.project, repositories: repositoriesOf(projects, git, forge, pages), pages };
 }
 
 export function pipelineFileOf(forge: CiForge): string {
@@ -49,7 +56,7 @@ export function pipelineFileOf(forge: CiForge): string {
 }
 
 /** The projects grouped by the repository they live in: a monorepo of services has one pipeline. */
-function repositoriesOf(projects: readonly GuidedProject[], git: Git, results: ForgeProject): GuideRepository[] {
+function repositoriesOf(projects: readonly GuidedProject[], git: Git, results: ForgeProject, pages: boolean): GuideRepository[] {
   const byRoot = new Map<string, GuidedProject[]>();
   for (const project of projects) {
     const answer = git(['rev-parse', '--show-toplevel'], project.path);
@@ -63,9 +70,9 @@ function repositoriesOf(projects: readonly GuidedProject[], git: Git, results: F
     const hosted = forgeOf(address);
     const project = hosted?.forge === results.forge ? hosted.project : undefined;
     const name = hostedProjectOf(address)?.path ?? path.basename(root);
-    const reports = members.map((member) => `${toPosix(path.relative(root, ReportsLayout.ofSuite(member.path, loadRunConfig(member.path).reports).folder))}/`);
+    const reports = members.map((member) => `${toPosix(path.relative(root, ReportsLayout.ofSuite(member.path, usableRunConfig(member.path).reports).folder))}/`);
     const onGithub = results.forge === 'github';
-    const state = onGithub ? githubPipelineStateOf(root, reports, results.project) : pipelineStateOf(root, reports);
+    const state = onGithub ? githubPipelineStateOf(root, reports, results.project) : pipelineStateOf(root, reports, pages);
     const workflow = onGithub ? resultsWorkflowOf(root, reports, results.project) : undefined;
     return {
       root,

@@ -1,11 +1,20 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { reportMutations } from '../../../../../tools/report-mutations/report-suite';
+import { backWaysForwardShown, guidanceItemsShown } from '../../../../../tools/report-mutations/ways-forward';
+import { departuresFromTheReference } from '../../../../../tools/report-mutations/reference-screens';
+import { reportScreensOf } from '../../../../../tools/report-views/screens';
 
 const inventory = reportMutations('apps/demo-shop/inventory', { stack: 'mysql,kafka' });
 
 beforeAll(() => inventory.play(), 20 * 60_000);
 afterAll(() => inventory.cleanUp());
+
+describe('the screens of the suite as written', () => {
+  it('are those of the reference, read as a replay', () => {
+    expect(departuresFromTheReference('demo-shop-inventory', inventory.asPlayed)).toEqual([]);
+  });
+});
 
 describe('every fact the suite checks', () => {
   for (const mutant of inventory.sweep.without.Then.Fact().mutants) {
@@ -21,6 +30,14 @@ describe('every status the suite asserts', () => {
       expect(mutant).toShowWhatItsKindImplies();
     });
   }
+});
+
+// The one case the score of the suite as written says missing: restocking a product without a token (no 401 asserted).
+describe('the call to action of the home', () => {
+  it('asks to write the one missing case', () => {
+    expect(backWaysForwardShown(inventory.report)).toEqual([{ kind: 'cases', count: 1 }]);
+    expect(guidanceItemsShown(inventory.report, 'cases')).toEqual([{ label: 'Restock a product', detail: 'unauthenticated' }]);
+  });
 });
 
 describe('the suite as written', () => {
@@ -50,6 +67,15 @@ describe('the suite as written', () => {
 
 // The findings of 088: these fail until it fixes them.
 describe('what the report once got wrong', () => {
+  // reserve-stock.feature names what the service is told, « RESERVED » or « SHORTAGE », with a placeholder called outcome.
+  it('lists as response codes only the statuses its phrases assert', () => {
+    const screens = JSON.stringify(reportScreensOf(inventory.report, new Date(0)));
+    const listed = [...screens.matchAll(/"code":"([^"]*)"/g)].map((match) => match[1]!);
+
+    expect(listed).toContain('200');
+    expect([...new Set(listed.filter((code) => !/^\d{3}$/.test(code)))]).toEqual([]);
+  });
+
   it('measures its HTTP routes against the routes of its OpenAPI', () => {
     const routes = inventory.report.http;
     // The mysql,kafka stack filters no tag, so the scenarios outside @migrated play too:

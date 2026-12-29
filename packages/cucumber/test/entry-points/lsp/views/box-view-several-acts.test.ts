@@ -25,12 +25,12 @@ describe('the Box the editor opens on a scenario that plays several acts', () =>
 });
 
 describe('the label at the core of the editor’s Box', () => {
-  it('names the use case a scenario plays, or the event it receives', () => {
+  it('names the use case a scenario plays, or the message it receives', () => {
     expect(coreLabel({ actions: ['Cancel an order'] }, translate)).toBe('USE CASE');
     expect(coreLabel({ actions: [], events: ['OrderCancelled'] }, translate)).toBe('USE CASE');
   });
 
-  it('names the scenario itself when it plays no use case and receives no event, as the report’s Box does', () => {
+  it('names the scenario itself when it plays no use case and receives no message, as the report’s Box does', () => {
     expect(coreLabel({ actions: [] }, translate)).toBe('SCENARIO');
     expect(coreLabel({}, createTranslator(CATALOGS.fr, 'fr'))).toBe('SCÉNARIO');
   });
@@ -99,28 +99,36 @@ describe('what the editor’s Box says of an expected call to an operation, made
 
 describe('the status the editor’s Box shows on the arrow back to the actor', () => {
   it('is the status the act got, the one expected said beside it when it differs', () => {
-    expect(answeredOutcome(['202'], [{ useCase: 'Place an order', status: 201 }], translate)).toEqual({ outcomes: ['201'], expectedOutcome: '202 expected' });
+    expect(answeredOutcome(['202'], { answeredActs: [{ useCase: 'Place an order', status: 201 }] }, translate)).toEqual({ outcomes: ['201'], expectedOutcome: '202 expected' });
   });
 
   it('is the status the act got, alone, when it is the one expected', () => {
-    expect(answeredOutcome(['201'], [{ useCase: 'Place an order', status: 201 }], translate)).toEqual({ outcomes: ['201'] });
+    expect(answeredOutcome(['201'], { answeredActs: [{ useCase: 'Place an order', status: 201 }] }, translate)).toEqual({ outcomes: ['201'] });
   });
 
   it('is the status of the last act: the acts before it set the scene', () => {
-    expect(answeredOutcome(['403'], [{ useCase: 'Sign in', status: 200 }, { useCase: 'Cancel an order', status: 403 }], translate)).toEqual({ outcomes: ['403'] });
+    expect(answeredOutcome(['403'], { answeredActs: [{ useCase: 'Sign in', status: 200 }, { useCase: 'Cancel an order', status: 403 }] }, translate)).toEqual({ outcomes: ['403'] });
+  });
+
+  it('shows no code and says no answer was recorded for an act that threw', () => {
+    expect(answeredOutcome(['201'], { answeredActs: [{ useCase: 'Place an order' }], status: 'failed' }, translate)).toEqual({ outcomes: [], expectedOutcome: '201 expected · no answer recorded' });
+  });
+
+  it('says no answer was recorded in French too, for a run that stopped before its act', () => {
+    expect(answeredOutcome(['201', '202'], { status: 'failed' }, createTranslator(CATALOGS.fr, 'fr'))).toEqual({ outcomes: [], expectedOutcome: '201, 202 attendus · aucune réponse relevée' });
   });
 
   it('is the statuses the scenario expects when the run recorded no answer', () => {
-    expect(answeredOutcome(['201', '202'], undefined, translate)).toEqual({ outcomes: ['201', '202'] });
+    expect(answeredOutcome(['201', '202'], {}, translate)).toEqual({ outcomes: ['201', '202'] });
   });
 });
 
 describe('what the editor’s Box says of an input a reaction called', () => {
-  it('says its origin unverified when no Then after the event checks it, as the report’s Box does', () => {
+  it('says its origin unverified when no Then after the message checks it, as the report’s Box does', () => {
     const scenario = { key: 'k', feature: 'f', line: 1, inputs: [{ system: 'customers', ops: ['read the address'], unverifiedOrigin: true as const }] };
 
     expect(boxInputs({ systems: [] } as never, scenario, { status: 'passed' }, translate)).toEqual([
-      { name: { text: 'customers' }, label: 'read the address · called during the event, provenance unverified', intention: 'system', payloads: [] },
+      { name: { text: 'customers' }, label: 'read the address · called while the message was handled, provenance unverified', intention: 'system', payloads: [] },
     ]);
   });
 });

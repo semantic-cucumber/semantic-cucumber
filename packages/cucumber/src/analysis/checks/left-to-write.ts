@@ -1,5 +1,6 @@
 import { splitTopLevel } from '../sources/constant-values';
 import { callArguments } from '../sources/source-text';
+import { WAITING_COMBINATORS } from '../../vocabulary/steps/absence-reading';
 
 export interface SourcePosition {
   /** 0-based. */
@@ -22,13 +23,15 @@ const TARGET = new RegExp(String.raw`^${IDENTIFIER_CHAIN}$`, 'u');
 const USE_CASES = new RegExp(String.raw`^(?:${IDENTIFIER_CHAIN}|\[[^[\]]*\])$`, 'u');
 const NO_USE_CASE = /^\[\s*\]$/;
 // A check's budget stands between its target and its callbacks: `.shown(Layout.toasts, within('5s'), (shown) => {})`.
-const BUDGET = /^(?:within|throughout|immediately)\(/;
+const BUDGET = new RegExp(String.raw`^(?:${WAITING_COMBINATORS}|immediately)\(`);
 const EMPTY_BODY = /^(?:async\s+)?(?:\([^)]*\)|[\p{L}_$][\p{L}\p{N}_$]*)\s*=>\s*(\{\s*\})$/u;
-const EMPTY_ANSWER = /\.succeeds\(\s*(\{\s*\})\s*\)/gu;
+const EMPTY_ANSWER = /\.succeedsWith\(\s*[\p{L}\p{N}_$.]+\s*,\s*(\{\s*\})\s*,?\s*\)/gu;
 const EMPTY_ROW = new RegExp(String.raw`(${IDENTIFIER_CHAIN})\.insert\(\s*(\{\s*\})\s*\)`, 'gu');
 const RESULT = 'Then.Result';
 /** What a Result chains, to give with the chains read when the definition is one. */
 export const RESULT_CHAIN = 'of';
+/** The form of a refusal whose callback reads what an element shows, after its target like a check. */
+export const NOTIFICATION_CHAIN = 'notifiedBy';
 
 /** An argument as written, and where it starts in the file. */
 interface WrittenArgument {

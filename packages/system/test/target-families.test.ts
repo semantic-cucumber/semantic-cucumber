@@ -5,7 +5,9 @@ import { together } from '../src/core/composite';
 import { forgetDeclaredViews } from '../src/core/declared-views';
 import { derived } from '../src/core/derived';
 import { forgetDrivers } from '../src/drivers/driver-registry';
-import { CacheSystem, keys, message, MailboxSystem, Operation, Systems, table, topic } from '../src/index';
+import { cacheKeys, pushMessage, Operation, Systems, table, topic } from '../src/index';
+import { CacheSystem } from '../src/cache/cache';
+import { MailboxSystem } from '../src/mail/mailbox';
 import type { Row } from '../src/sql/clients/sql-client';
 
 afterEach(() => {
@@ -30,7 +32,7 @@ function ordersDb() {
 describe('the semantic family a target carries', () => {
   it('is stored for a table, its facets and a key pattern', () => {
     const orders = ordersDb().tables.orders;
-    const cache = CacheSystem.create({ name: 'cache:orders', keys: { orders: keys('order:*') } });
+    const cache = CacheSystem.create({ name: 'cache:orders', keys: { orders: cacheKeys('order:*') } });
 
     expect(orders.semanticFamily).toBe('stored');
     expect(orders.created.semanticFamily).toBe('stored');
@@ -40,7 +42,7 @@ describe('the semantic family a target carries', () => {
   });
 
   it('is a call for a command, a query and an external API as a whole', () => {
-    const shop = Systems.ExternalAPI.create({ name: 'shop', operations: { placeOrder, findOrder } });
+    const shop = Systems.ExternalApi.create({ name: 'shop', operations: { placeOrder, findOrder } });
 
     expect(shop.placeOrder.semanticFamily).toBe('call');
     expect(shop.findOrder.semanticFamily).toBe('call');
@@ -59,7 +61,7 @@ describe('the semantic family a target carries', () => {
   it('keeps a call for the same command declared in an external API next to a mailbox', () => {
     class Mailbox extends MailboxSystem.with({ name: 'mail:outbox', operations: { report: sendReport } }) {}
     const mailbox = Mailbox.create();
-    const reporting = Systems.ExternalAPI.create({ name: 'reporting', operations: { report: sendReport } });
+    const reporting = Systems.ExternalApi.create({ name: 'reporting', operations: { report: sendReport } });
 
     expect(mailbox.report.semanticFamily).toBe('message');
     expect(reporting.report.semanticFamily).toBe('call');
@@ -67,14 +69,14 @@ describe('the semantic family a target carries', () => {
 
   it('is a message for a topic and for a push message', () => {
     const events = Systems.MessageBus.create({ name: 'bus:orders', topics: { orders: topic('orders') } });
-    const live = Systems.PushChannel.create({ name: 'push:live', messages: { shipped: message('orderShipped') } });
+    const live = Systems.PushChannel.create({ name: 'push:live', messages: { shipped: pushMessage('orderShipped') } });
 
     expect(events.topics.orders.semanticFamily).toBe('message');
     expect(live.messages.shipped.semanticFamily).toBe('message');
   });
 
   it('is shown for what a page journal caught, a state for what a page shows now', () => {
-    const driver = new BrowserDriver({} as BrowserClient);
+    const driver = BrowserDriver.of({} as BrowserClient);
 
     expect(driver.journal('layout::toasts').semanticFamily).toBe('shown');
     expect(driver.state({ subject: 'checkout::summary', select: '.summary', selectKind: 'css', data: '', mode: 'state', capture: false }).semanticFamily).toBe(
@@ -91,8 +93,8 @@ describe('the semantic family a target carries', () => {
   });
 
   it('is the family its parts share for a composite, and none when they differ', () => {
-    const shop = Systems.ExternalAPI.create({ name: 'shop', operations: { placeOrder } });
-    const billing = Systems.ExternalAPI.create({ name: 'billing', operations: { placeOrder } });
+    const shop = Systems.ExternalApi.create({ name: 'shop', operations: { placeOrder } });
+    const billing = Systems.ExternalApi.create({ name: 'billing', operations: { placeOrder } });
     class Mailbox extends MailboxSystem.with({ name: 'mail:outbox', operations: { report: sendReport } }) {}
     const mailbox = Mailbox.create();
 

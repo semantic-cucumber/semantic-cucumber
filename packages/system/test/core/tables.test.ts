@@ -2,7 +2,7 @@ import { afterEach, describe, expect, expectTypeOf, it } from 'vitest';
 import { descendantsOf } from '../../src/core/composite';
 import { assertNoChange } from '../../src/core/delta';
 import { useDrivers, forgetDrivers } from '../../src/drivers/driver-registry';
-import { collection, DocumentDatabaseSystem, SqlDatabaseSystem, table } from '../../src/core/tables';
+import { collection, DocumentDatabaseSystem, SqlDatabaseSystem, table, type TableDeclaration } from '../../src/core/tables';
 import { SqlDriver } from '../../src/sql/sql.driver';
 import { mysqlDialect } from '../../src/sql/clients/sql-dialect';
 import type { DocumentDriver } from '../../src/document/document.driver';
@@ -24,7 +24,7 @@ function fakeDatabase(rows: Row[]) {
     async close(): Promise<void> {},
   };
 
-  const source = new SqlDriver(client, mysqlDialect);
+  const source = SqlDriver.of(client, mysqlDialect);
   useDrivers({ sql: { default: source } });
   return { source, queries };
 }
@@ -49,12 +49,12 @@ describe('the lazy resolution of the driver', () => {
   it('builds without any injected driver', () => {
     forgetDrivers();
 
-    expect(() => new OrderDb()).not.toThrow();
+    expect(() => OrderDb.create()).not.toThrow();
   });
 
   it('reads the driver only on the first mark, not at construction', () => {
     forgetDrivers();
-    const db = new OrderDb();
+    const db = OrderDb.create();
 
     expect(db.tables.order.created.name).toBe('db:orders.order.created');
 
@@ -64,7 +64,7 @@ describe('the lazy resolution of the driver', () => {
 
   it('resolves the fingerprint lazily, once the driver is injected', () => {
     forgetDrivers();
-    const db = new OrderDb();
+    const db = OrderDb.create();
     const table = db.tables.order as { fingerprint?: () => Promise<string> };
 
     fakeDatabase([{ id: 1 }]);
@@ -84,7 +84,7 @@ describe('the declared tables of a system', () => {
 
   it('names each facet after the system, the table and the kind', () => {
     fakeDatabase([]);
-    const db = new OrderDb();
+    const db = OrderDb.create();
 
     expect(db.tables.order.created.name).toBe('db:orders.order.created');
     expect(db.tables.lines.removed.name).toBe('db:orders.lines.removed');
@@ -114,7 +114,7 @@ describe('the declared tables of a system', () => {
   it('gives each facet its share of the delta', async () => {
     const rows: Row[] = [{ id: 1, status: 'PLACED' }];
     fakeDatabase(rows);
-    const db = new OrderDb();
+    const db = OrderDb.create();
     const created = db.tables.order.created;
     const updated = db.tables.order.updated;
 
@@ -132,7 +132,7 @@ describe('the declared tables of a system', () => {
   it('gives the delta of the whole table by facet, typed by its rows', async () => {
     const rows: Row[] = [{ id: 1, status: 'PLACED' }];
     fakeDatabase(rows);
-    const order = new OrderDb().tables.order;
+    const order = OrderDb.create().tables.order;
 
     const mark = await order.mark();
     rows[0] = { id: 1, status: 'SHIPPED' };
@@ -148,7 +148,7 @@ describe('the declared tables of a system', () => {
 
   it('offers no updated part on the delta of a table without a key, at the type as at runtime', async () => {
     fakeDatabase([]);
-    const free = new OrderDb().tables.free;
+    const free = OrderDb.create().tables.free;
 
     const delta = await free.since(await free.mark());
 
@@ -160,7 +160,7 @@ describe('the declared tables of a system', () => {
   // Three facets must not make three queries: that would be three instants for a single mark.
   it('reads the table once for simultaneous marks', async () => {
     const { queries } = fakeDatabase([{ id: 1 }]);
-    const db = new OrderDb();
+    const db = OrderDb.create();
 
     await Promise.all([
       db.tables.order.created.mark(),
@@ -173,7 +173,7 @@ describe('the declared tables of a system', () => {
 
   it('reads again for a later mark', async () => {
     const { queries } = fakeDatabase([{ id: 1 }]);
-    const db = new OrderDb();
+    const db = OrderDb.create();
 
     await db.tables.order.created.mark();
     await new Promise((resolve) => setTimeout(resolve, 5));
@@ -185,7 +185,7 @@ describe('the declared tables of a system', () => {
   // Without a key, "the same row" is undefined: an update is a removal then a creation, and the facet does not exist.
   it('offers "updated" only when a key is declared', () => {
     fakeDatabase([]);
-    const db = new OrderDb();
+    const db = OrderDb.create();
 
     expect('updated' in db.tables.order).toBe(true);
     expect('updated' in db.tables.lines).toBe(true);
@@ -195,7 +195,7 @@ describe('the declared tables of a system', () => {
 
   it('is never a journal: a state costs a query', () => {
     fakeDatabase([]);
-    const db = new OrderDb();
+    const db = OrderDb.create();
 
     expect(db.tables.order.created.form).toBe('state');
   });
@@ -220,7 +220,7 @@ describe('a view declared in one object', () => {
       }
     }
 
-    await new OrdersDb().reset();
+    await OrdersDb.create().reset();
 
     expect(queries).toEqual(['DELETE FROM `orders`']);
   });
@@ -243,7 +243,7 @@ describe('a view declared in one object', () => {
 
   it('refuses a view of rows on a database of documents, at first use', () => {
     useDrivers({ document: { default: {} as DocumentDriver } });
-    const db = new OrderDb();
+    const db = OrderDb.create();
 
     expect(() => db.tables.order.created.mark()).toThrow(
       /holds documents, but the view "db:orders" reads rows/,
@@ -304,7 +304,7 @@ describe('the declared table, taken as a whole', () => {
   it('returns what its three facets return, under their names', async () => {
     const rows: Row[] = [{ id: 1, status: 'PLACED' }, { id: 2, status: 'PLACED' }];
     fakeDatabase(rows);
-    const db = new OrderDb();
+    const db = OrderDb.create();
 
     const mark = await db.tables.order.mark();
     rows[0] = { id: 1, status: 'SHIPPED' };
@@ -326,7 +326,7 @@ describe('the declared table, taken as a whole', () => {
   it('lets none() cover the three kinds at once', async () => {
     const rows: Row[] = [{ id: 1, status: 'PLACED' }];
     fakeDatabase(rows);
-    const db = new OrderDb();
+    const db = OrderDb.create();
 
     const mark = await db.tables.order.mark();
     rows[0] = { id: 1, status: 'SHIPPED' };
@@ -342,7 +342,7 @@ describe('the declared table, taken as a whole', () => {
   // facets.
   it('declares its facets as its leaves', () => {
     fakeDatabase([]);
-    const db = new OrderDb();
+    const db = OrderDb.create();
 
     expect(descendantsOf(db.tables.order).map((leaf) => leaf.name)).toEqual([
       'db:orders.order.created',
@@ -358,7 +358,7 @@ describe('the declared table, taken as a whole', () => {
   it('is never a journal, and neither are its facets', () => {
     fakeDatabase([]);
 
-    expect(new OrderDb().tables.order.form).toBe('state');
+    expect(OrderDb.create().tables.order.form).toBe('state');
   });
 });
 
@@ -463,13 +463,33 @@ describe('a table declared with its columns', () => {
   });
 
   it('refuses at compile time a filter on a property the row does not have', () => {
-    type Session = { sessionId: string; action: string };
+    type Session = { sessionId: string; action: string; data: { owner: string } };
     fakeDatabase([]);
     const db = SqlDatabaseSystem.create({ name: 'db:shop', tables: { session: table<Session>('session') } });
 
     void db.tables.session.rows({ sessionId: 's1', 'data.owner': 'Alice' });
     // @ts-expect-error — a typo in a property name would filter on a column that does not exist.
     void db.tables.session.rows({ sesionId: 's1' });
+  });
+
+  it('refuses an undefined value in a filter, which would read nothing without a word', async () => {
+    const missing = undefined as string | undefined;
+    fakeDatabase([]);
+    const db = SqlDatabaseSystem.create({ name: 'db:shop', tables: { stock: table<{ sku: string }>('stock_entry') } });
+
+    expect(() => table<{ sku: string }>('stock_entry', { where: { sku: missing } })).toThrow('stock_entry: the filter on "sku" is undefined. Give it a value, or null for an empty column.');
+    await expect(db.tables.stock.rows({ sku: missing })).rejects.toThrow('stock_entry: the filter on "sku" is undefined.');
+  });
+
+  it('refuses to insert through a slice the type does not see, without sending a query', async () => {
+    const declaration: TableDeclaration = table('shipments', { where: { state: 'held' } });
+    const { queries } = fakeDatabase([]);
+    const db = SqlDatabaseSystem.create({ name: 'db:shipments', tables: { held: declaration } });
+
+    await expect(db.tables.held.insert({ id: 1 })).rejects.toThrow(
+      'db:shipments.held.insert: this table is a slice of shipments, declared with where. Declare the whole table to insert into it.',
+    );
+    expect(queries).toEqual([]);
   });
 
   it('inserts into a collection through the document driver', async () => {
@@ -503,7 +523,7 @@ describe('a seed from a DataTable', () => {
       },
       async close(): Promise<void> {},
     };
-    useDrivers({ sql: { default: new SqlDriver(client, mysqlDialect) } });
+    useDrivers({ sql: { default: SqlDriver.of(client, mysqlDialect) } });
     return writes;
   }
 
@@ -636,7 +656,7 @@ describe('a seed from a DataTable', () => {
     const writes: (readonly unknown[])[] = [];
     const client: SqlClient = { query: async (_sql, params) => (writes.push(params), []), close: async () => {} };
     const { catalog: _none, fingerprint: _hash, ...withoutCatalog } = mysqlDialect;
-    useDrivers({ sql: { default: new SqlDriver(client, withoutCatalog) } });
+    useDrivers({ sql: { default: SqlDriver.of(client, withoutCatalog) } });
 
     await expect(stockDb().tables.stock.insert(dataTable([{ id: '007', quantity: '2' }]))).rejects.toThrow(
       'stock.insert: the engine does not tell its columns, and the table declares none of "id", "quantity". ' +
@@ -657,7 +677,7 @@ describe('a seed from a DataTable', () => {
       },
       async close(): Promise<void> {},
     };
-    useDrivers({ sql: { default: new SqlDriver(client, mysqlDialect) } });
+    useDrivers({ sql: { default: SqlDriver.of(client, mysqlDialect) } });
 
     await stockDb().tables.stock.insert(dataTable([{ id: 'a1' }]));
     await stockDb().tables.stock.insert(dataTable([{ id: 'a2' }]));

@@ -18,4 +18,4 @@ class LibraryDb extends Systems.SqlDatabase.with({
   }
 }
 
-export const libraryDb = new LibraryDb();
+export const libraryDb = LibraryDb.create();

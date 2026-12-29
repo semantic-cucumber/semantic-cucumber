@@ -1,26 +1,15 @@
-/**
- * A pushed message, as the project's client hands it over: split in two by the client itself.
- *
- * Neither field is on the wire. Each application pushes in its own format; its client knows it,
- * and answers two questions about every message it receives: what is it called, and what else
- * does it carry. With socket.io, the event name and its data; with a JSON frame, the frame's own
- * name field (`type`, `event`…) and the rest of the frame; with SSE, `event:` and `data:`; with a
- * channel that pushes a single kind unnamed, a constant the client picks.
- */
-export interface PushedMessage {
+import type { Adapters } from '../adapters';
+export interface PushedMessageShape {
   /** What the message is called: the views sort the connection's messages by it. */
   readonly subject: string;
 
-  /** What the client set beside the name; a phrase receives it, typed by `message<T>(subject)`. */
+  /** What the client set beside the name; a phrase receives it, typed by `pushMessage<T>(subject)`. */
   readonly body: unknown;
 }
 
-/**
- * A port because socket.io, native WebSocket and SSE share neither API nor protocol: the project supplies rooms, auth,
- * URL and technology, and the library only ever sees "a connection yields messages by subject", never a project's
- * event or room.
- */
-export interface PushClient {
+export type PushedMessage = Adapters.PushedMessage;
+
+export interface PushClientShape {
   /**
    * Connecting, authenticating and joining the project's channels all happen inside `open`.
    *
@@ -39,3 +28,5 @@ export interface PushClient {
    */
   send?(subject: string, body: unknown): Promise<void>;
 }
+
+export type PushClient = Adapters.PushClient;

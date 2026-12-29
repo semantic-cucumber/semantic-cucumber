@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { sequenceStartOf } from '@semantic-cucumber/sequence-format';
+import type { WithoutMachineFolders } from '../../support/text/machine-folders';
 import { linesOfFile } from './file-lines';
 import { publishedTraceLine } from './published-span';
 import { traceToJoin } from './sequence-diagnosis-reader';
@@ -12,6 +13,8 @@ import { traceToJoin } from './sequence-diagnosis-reader';
  */
 export function emptyTraceKeepingLastStart(file: string): void {
   if (!fs.existsSync(file)) return;
+  // Opened to be written first: the error of a read names no file, so nothing could say which one cannot be used.
+  fs.closeSync(fs.openSync(file, 'r+'));
   let lastStart: string | undefined;
   for (const line of linesOfFile(file)) if (sequenceStartOf(line) !== undefined) lastStart = line;
   fs.truncateSync(file, 0);
@@ -23,12 +26,12 @@ export function emptyTraceKeepingLastStart(file: string): void {
  * then written back into the same file, which the service may hold; left untouched when no line holds a secret. A
  * line the service appends while the trace is written back may be lost, as when it is emptied before a run.
  */
-export function maskTraceInPlace(file: string): { readonly unmaskedBecause?: string } {
+export function maskTraceInPlace(file: string, withoutFolders: WithoutMachineFolders): { readonly unmaskedBecause?: string } {
   let aside: string | undefined;
   try {
     aside = fs.mkdtempSync(path.join(os.tmpdir(), 'semantic-cucumber-trace-'));
     const masked = path.join(aside, 'sequence.ndjson');
-    if (!wroteMaskedCopy(file, masked)) return {};
+    if (!wroteMaskedCopy(file, masked, withoutFolders)) return {};
     fs.truncateSync(file, 0);
     writeLines(file, linesOfFile(masked));
     return {};
@@ -40,13 +43,13 @@ export function maskTraceInPlace(file: string): { readonly unmaskedBecause?: str
   }
 }
 
-/** Whether a line of the trace held a secret: when none did, the trace is left as the service wrote it. */
-function wroteMaskedCopy(file: string, copy: string): boolean {
+/** Whether a line of the trace held a secret or a folder of the machine: when none did, the trace is left as the service wrote it. */
+function wroteMaskedCopy(file: string, copy: string, withoutFolders: WithoutMachineFolders): boolean {
   let masked = false;
   const descriptor = fs.openSync(copy, 'a');
   try {
     for (const line of linesOfFile(file)) {
-      const published = publishedTraceLine(line);
+      const published = publishedTraceLine(line, withoutFolders);
       masked ||= published !== line;
       fs.writeSync(descriptor, `${published}\n`);
     }

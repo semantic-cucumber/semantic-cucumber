@@ -28,7 +28,7 @@ export class Customer extends Actors.Human {
     return customerIdOf(this.name);
   }
 
-  credentials(): Credentials {
+  protected credentials(): Credentials {
     return { headers: { Authorization: `Bearer ${signToken({ kind: 'customer', sub: this.email }, AUTH_SECRET)}` } };
   }
 }

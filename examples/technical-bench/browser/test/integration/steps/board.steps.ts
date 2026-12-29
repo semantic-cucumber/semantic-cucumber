@@ -2,7 +2,7 @@ import { Then, When, within } from '@semantic-cucumber/cucumber';
 
 import { BoardPage } from '../semantics/pages/board.page';
 
-When.ActorPerforms('{actor} makes a text bold and goes to the next photos', async ({ actor }) => {
+When.ActorInteractsWithUI('{actor} makes a text bold and goes to the next photos', async ({ actor }) => {
   await actor.open(BoardPage);
   await actor.click(BoardPage.bold);
   await actor.click(BoardPage.next);

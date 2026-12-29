@@ -23,7 +23,11 @@ const clean = {
   uiStartsUnread: [],
   uiWiderThanPage: [],
   refusalsByRoute: [],
+  misplacedActs: [],
+  misplacedActorsImports: [],
+  publicIdentityMembers: [],
   duplicateEvents: [],
+  sharedMessageNames: [],
   unknownFactories: [],
   missingFactories: [],
   unnamedFactories: [],
@@ -68,6 +72,36 @@ describe('reportCheck', () => {
     expect(report.text).toContain("→ Write access: 'authenticated', 'restricted', 'public' or 'login', in plain or through a constant.");
   });
 
+  it('says a public member of an actor identity at its line, with the word to write', () => {
+    const member = { file: 'semantics/actors/customer.actor.ts', line: 6, actor: 'Customer', member: 'credentials' };
+    const report = reportCheck({ ...clean, publicIdentityMembers: [member] } as unknown as CheckResult, en);
+
+    expect(report.problems).toBe(1);
+    expect(report.text).toContain('semantics/actors/customer.actor.ts:6   Customer.credentials');
+    expect(report.text).toContain('→ Write protected in front of it.');
+    expect(report.text).not.toContain('✖');
+  });
+
+  it('refuses Actors imported from the other kind of suite, at its line, with the module to import from', () => {
+    const front = { file: 'semantics/init.ts', line: 1, names: ['Actors', 'HumanActor'], shape: 'front', expected: '@semantic-cucumber/cucumber/front' };
+    const report = reportCheck({ ...clean, misplacedActorsImports: [front] } as unknown as CheckResult, en);
+
+    expect(report.problems).toBe(1);
+    expect(report.text).toContain('1 file of a front imports the Actors of a back.');
+    expect(report.text).toContain('semantics/init.ts:1   Actors, HumanActor');
+    expect(report.text).toContain("→ Import them from '@semantic-cucumber/cucumber/front'.");
+  });
+
+  it('counts apart, in its verdict, the values computed by a function and those the analysis cannot follow', () => {
+    const unreadValues = [
+      { file: 'semantics/actors/customer.actor.ts', line: 4, expression: 'roleOf()', cause: 'call' },
+      { file: 'semantics/actors/customer.actor.ts', line: 7, expression: 'scopeOf()', cause: 'call' },
+      { file: 'semantics/actors/support.actor.ts', line: 3, expression: 'role', cause: 'unfollowed' },
+    ];
+    const report = reportCheck({ ...clean, unreadValues } as unknown as CheckResult, en);
+    expect(report.text.split('\n')).toContain('✖ 2 problems: 2 values computed by a function, 1 value the analysis cannot follow.');
+  });
+
   it('refuses an access the analysis cannot follow, and a screen whose entries declare different accesses, at their line', () => {
     const accessProblems = [
       { file: 'semantics/domains/orders/actions.ts', line: 3, action: 'Place an order', expression: 'access', cause: 'unfollowed' },
@@ -94,7 +128,7 @@ describe('reportCheck', () => {
     expect(report.problems).toBe(2);
     expect(report.text).toContain('✖ 1 use case says no way to trigger it.');
     expect(report.text).toContain('semantics/domains/orders/actions.ts:3   Ping');
-    expect(report.text).toContain('→ Give it an http section (route, access, exec), a ui section (access, exec) or a message (an event declared with Events.message).');
+    expect(report.text).toContain('→ Give it an http section (route, access, exec), a ui section (access, exec) or a message (declared with Messages.create).');
     expect(report.text).toContain('✖ 1 use case declares a route without its method or its path.');
     expect(report.text).toContain('semantics/domains/orders/actions.ts:9   Place an order');
     expect(report.text).toContain("→ Write route: { method: 'GET', path: '/…' }, or one such object per variant.");
@@ -131,6 +165,12 @@ describe('reportCheck', () => {
     expect(refusedByCheck({ ...clean, refusalsByRoute } as unknown as CheckResult)).toBe(false);
   });
 
+  it('refuses a phrase an old definition also matches, which the run refuses as ambiguous', () => {
+    const sharedPhraseCollisions = [{ text: 'the customer is not enabled' }];
+
+    expect(refusedByCheck({ ...clean, sharedPhraseCollisions } as unknown as CheckResult)).toBe(true);
+  });
+
   it('refuses a page whose route is not written from its first /, at its line, with the route to write', () => {
     const miswrittenPageRoutes = [
       { file: 'semantics/pages/order.page.ts', line: 4, page: 'OrderPage', route: 'orders/:orderId', corrected: '/orders/:orderId' },
@@ -165,7 +205,25 @@ describe('reportCheck', () => {
     expect(report.text).toContain(en('check.unresolvedMocks.remedy'));
   });
 
-  it('refuses an event declared twice, with both places', () => {
+  it('warns of a name two addresses share, as a limit of the library that counts as no problem', () => {
+    const sharedMessageNames = [
+      {
+        name: 'Cancelled',
+        sites: [
+          { topic: 'billing', bus: 'ledger', file: 'semantics/messages/billing.ts', line: 3 },
+          { topic: 'orders', file: 'semantics/messages/sales.ts', line: 5 },
+        ],
+      },
+    ];
+    const report = reportCheck({ ...clean, sharedMessageNames } as unknown as CheckResult, en, [], { strict: true });
+
+    expect(report.problems).toBe(0);
+    expect(report.text).toContain('⚠ 1 message name is shared by several addresses. Since the report cannot tell these messages apart');
+    expect(report.text).toContain('    Cancelled   ledger · billing semantics/messages/billing.ts:3, orders semantics/messages/sales.ts:5');
+    expect(report.text).toContain('A current limit of the library, to be lifted in a next version.');
+  });
+
+  it('refuses a message declared twice, with both places', () => {
     const duplicateEvents = [
       {
         topic: 'inventory',
@@ -179,54 +237,54 @@ describe('reportCheck', () => {
     const report = reportCheck({ ...clean, duplicateEvents } as unknown as CheckResult, en);
 
     expect(report.problems).toBe(1);
-    expect(report.text).toContain('✖ 1 event is declared twice.');
+    expect(report.text).toContain('✖ 1 message is declared twice.');
     expect(report.text).toContain('    inventory · OrderConfirmed   semantics/domains/shipping/actions.ts:4, semantics/domains/notification/actions.ts:9');
-    expect(report.text).toContain('→ Declare it once in semantics/events/<producer>.ts and import it in each use case.');
+    expect(report.text).toContain('→ Declare it once in semantics/messages/<producer>.ts and import it in each use case.');
   });
 
-  it('refuses an event naming a message factory no channel declares', () => {
-    const unknownFactories = [{ file: 'semantics/events/inventory.ts', line: 3, event: 'OrderConfirmed', factory: 'customers', declared: ['json', 'carrier'] }];
+  it('refuses a message naming a message factory no channel declares', () => {
+    const unknownFactories = [{ file: 'semantics/messages/inventory.ts', line: 3, event: 'OrderConfirmed', factory: 'customers', declared: ['json', 'carrier'] }];
     const report = reportCheck({ ...clean, unknownFactories } as unknown as CheckResult, en);
 
     expect(report.problems).toBe(1);
-    expect(report.text).toContain('✖ 1 event names a message factory no channel declares.');
-    expect(report.text).toContain('    semantics/events/inventory.ts:3   OrderConfirmed: customers');
+    expect(report.text).toContain('✖ 1 message names a message factory no channel declares.');
+    expect(report.text).toContain('    semantics/messages/inventory.ts:3   OrderConfirmed: customers');
     expect(report.text).toContain('→ Name one the channel declares (json, carrier), or declare it in messageFactories, where the channel is declared.');
   });
 
-  it('refuses the events delivered to the service while no channel declares a message factory', () => {
+  it('refuses the messages delivered to the service while no channel declares a message factory', () => {
     const missingFactories = [
-      { file: 'semantics/events/inventory.ts', line: 3, event: 'OrderConfirmed' },
-      { file: 'semantics/events/orders.ts', line: 8, event: 'OrderCancelled' },
+      { file: 'semantics/messages/inventory.ts', line: 3, event: 'OrderConfirmed' },
+      { file: 'semantics/messages/orders.ts', line: 8, event: 'OrderCancelled' },
     ];
     const report = reportCheck({ ...clean, missingFactories } as unknown as CheckResult, en);
 
     expect(report.problems).toBe(1);
-    expect(report.text).toContain('✖ 2 events are delivered to the service, and no channel declares a message factory.');
-    expect(report.text).toContain('    semantics/events/inventory.ts:3   OrderConfirmed');
-    expect(report.text).toContain('    semantics/events/orders.ts:8   OrderCancelled');
+    expect(report.text).toContain('✖ 2 messages are delivered to the service, and no channel declares a message factory.');
+    expect(report.text).toContain('    semantics/messages/inventory.ts:3   OrderConfirmed');
+    expect(report.text).toContain('    semantics/messages/orders.ts:8   OrderCancelled');
     expect(report.text).toContain(
-      '→ Declare messageFactories where the channel is declared, e.g. messageFactories: { json: (eventName, payload) => ({ type: eventName, payload }) }.',
+      '→ Declare messageFactories where the channel is declared, e.g. messageFactories: { json: (messageName, payload) => ({ type: messageName, payload }) }.',
     );
   });
 
-  it('refuses an event naming no message factory while its channel declares several', () => {
-    const unnamedFactories = [{ file: 'semantics/events/inventory.ts', line: 3, event: 'OrderConfirmed', declared: ['json', 'carrier'] }];
+  it('refuses a message naming no message factory while its channel declares several', () => {
+    const unnamedFactories = [{ file: 'semantics/messages/inventory.ts', line: 3, event: 'OrderConfirmed', declared: ['json', 'carrier'] }];
     const report = reportCheck({ ...clean, unnamedFactories } as unknown as CheckResult, en);
 
     expect(report.problems).toBe(1);
-    expect(report.text).toContain('✖ 1 event names no message factory, and its channel declares several.');
-    expect(report.text).toContain('    semantics/events/inventory.ts:3   OrderConfirmed');
+    expect(report.text).toContain('✖ 1 message names no message factory, and its channel declares several.');
+    expect(report.text).toContain('    semantics/messages/inventory.ts:3   OrderConfirmed');
     expect(report.text).toContain("→ Write factory: '<name>' in its declaration, among json, carrier.");
   });
 
-  it('refuses an event whose address is not written in plain', () => {
-    const unreadEventAddresses = [{ file: 'semantics/events/inventory.ts', line: 7, name: 'stockMoved' }];
+  it('refuses a message whose address is not written in plain', () => {
+    const unreadEventAddresses = [{ file: 'semantics/messages/inventory.ts', line: 7, name: 'stockMoved' }];
     const report = reportCheck({ ...clean, unreadEventAddresses } as unknown as CheckResult, en);
 
     expect(report.problems).toBe(1);
-    expect(report.text).toContain('✖ 1 event does not write its topic and its event in plain.');
-    expect(report.text).toContain('    semantics/events/inventory.ts:7   stockMoved');
+    expect(report.text).toContain('✖ 1 message does not write its address (bus, topic, name) in plain.');
+    expect(report.text).toContain('    semantics/messages/inventory.ts:7   stockMoved');
     expect(report.text).toContain('→ Write them as literals: the report, the map between services and check read them without running.');
   });
 
@@ -278,19 +336,19 @@ describe('reportCheck', () => {
     expect(report.text).toContain('→ Write the backend of a declared external API (catalog, payments), or remove the mount point.');
   });
 
-  it('warns of a scenario of an event that does not say which use case it tests: it counts outside their coverage', () => {
+  it('warns of a scenario of a message that does not say which use case it tests: it counts outside their coverage', () => {
     const useCaseTagProblems = [
       { file: 'features/shipping/left.feature', line: 3, scenario: 'Live', cause: 'missing', written: [], candidates: ['mailParcelLeft', 'tellParcelLeft'] },
     ];
     const report = reportCheck({ ...clean, useCaseTagProblems } as unknown as CheckResult, en);
 
     expect(report.problems).toBe(1);
-    expect(report.text).toContain('⚠ 1 event scenario has no @use-case tag: it is therefore attached to no use case and does not count in the coverage of your use cases\' cases.');
-    expect(report.text).toContain('    features/shipping/left.feature:3   Live   (its event triggers mailParcelLeft, tellParcelLeft)');
+    expect(report.text).toContain('⚠ 1 message scenario has no @use-case tag: it is therefore attached to no use case and does not count in the coverage of your use cases\' cases.');
+    expect(report.text).toContain('    features/shipping/left.feature:3   Live   (its message triggers mailParcelLeft, tellParcelLeft)');
     expect(report.text).toContain('→ Tag the scenario, or its feature, with @use-case:<the constant of the use case>.');
   });
 
-  it('refuses a tag that names two use cases, an unknown one, one of two domains, or one the event does not trigger', () => {
+  it('refuses a tag that names two use cases, an unknown one, one of two domains, or one the message does not trigger', () => {
     const useCaseTagProblems = [
       { file: 'f.feature', line: 2, scenario: 'Both', cause: 'conflict', written: ['a', 'b'], candidates: ['a', 'b'] },
       { file: 'f.feature', line: 6, scenario: 'Typo', cause: 'unknown', written: ['tellCustomr'], candidates: ['tellCustomer'] },
@@ -304,11 +362,11 @@ describe('reportCheck', () => {
     expect(report.text).toContain('    f.feature:2   Both   @use-case:a, @use-case:b');
     expect(report.text).toContain('→ A scenario tests one use case: keep one, or write a scenario per use case.');
     expect(report.text).toContain('✖ 1 scenario names a use case nothing declares.');
-    expect(report.text).toContain('    f.feature:6   Typo   @use-case:tellCustomr   (its event triggers tellCustomer)');
+    expect(report.text).toContain('    f.feature:6   Typo   @use-case:tellCustomr   (its message triggers tellCustomer)');
     expect(report.text).toContain('✖ 1 scenario names a use case two domains hold.');
     expect(report.text).toContain('    f.feature:9   Twice   @use-case:prepare   (write notification.prepare or shipping.prepare)');
-    expect(report.text).toContain('✖ 1 scenario names a use case its event does not trigger.');
-    expect(report.text).toContain('    f.feature:12   Other   @use-case:stopShipment   (its event triggers tellCustomer)');
+    expect(report.text).toContain('✖ 1 scenario names a use case its message does not trigger.');
+    expect(report.text).toContain('    f.feature:12   Other   @use-case:stopShipment   (its message triggers tellCustomer)');
   });
 
   it('refuses a step that plays a use case of several triggers without saying which, or by a name it cannot read', () => {

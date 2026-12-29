@@ -1,6 +1,5 @@
-import { mountPointProblems, resolvedMount } from '@semantic-cucumber/system/internal';
+import { resolvedMount } from '@semantic-cucumber/system/internal';
 import type { MessageKey, Translate } from '../../../i18n';
-import { describeMountPointProblems } from '../../../configuration/project/mount-point-messages';
 import type { MocksConfig } from '../../../configuration/project/run-config';
 
 export interface MountVariables {
@@ -10,14 +9,10 @@ export interface MountVariables {
   readonly problems: readonly { readonly backend: string; readonly variable: string }[];
 }
 
-/** Why `run` stops before starting anything: a mount point it cannot read, then a variable it cannot compute. */
-export function mountRefusal(mocks: MocksConfig | undefined, translate: Translate<MessageKey>): string | undefined {
-  const atByBackend = Object.fromEntries(Object.entries(mocks?.mountPoints ?? {}).map(([backend, mount]) => [backend, mount.at]));
-  const unreadable = describeMountPointProblems(mountPointProblems(atByBackend), translate);
-  if (unreadable.length > 0) return unreadable.join('\n');
+export function uncomputedMountVariables(mocks: MocksConfig | undefined, translate: Translate<MessageKey>): string | undefined {
   const { problems } = mountVariables(mocks);
   if (problems.length === 0) return undefined;
-  return problems.map(({ backend, variable }) => translate('run.mountPoints.overridesWithoutSeenByApp', { backend, variable })).join('\n');
+  return problems.map(({ backend, variable }) => `✖ ${translate('run.mountPoints.overridesWithoutSeenByApp', { backend, variable })}`).join('\n');
 }
 
 /**

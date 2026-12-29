@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { DomKeyframe } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { restoreKeyframe, restoreSnapshot, SharedNodeTable, type SharedSnapshot } from '../src/snapshot-sharing';
 
 /** A page as rrweb serializes it, ids chosen far from their pre-order positions. */
@@ -21,7 +21,7 @@ const page = (title: string, ids: { card: number; column: number }) => ({
   ],
 });
 
-const keyframe = (snapshot: unknown, extra: Partial<DomKeyframe> = {}): DomKeyframe => ({
+const keyframe = (snapshot: unknown, extra: Partial<Adapters.DomKeyframe> = {}): Adapters.DomKeyframe => ({
   moment: 'gesture',
   url: 'http://localhost:4300/tasks',
   viewport: { width: 1280, height: 720 },

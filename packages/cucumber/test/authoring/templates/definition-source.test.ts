@@ -12,7 +12,7 @@ describe('the code of a new Given', () => {
       STYLE,
     );
     expect(marked(source)).toBe(
-      "Given.Fact(\n    'the parcel {tracking:string} is found',\n).applyIn(\n    carrier.findParcel,\n    (findParcel, { tracking }) => findParcel.succeeds({|}),\n);",
+      "Given.Fact(\n    'the parcel {tracking:string} is found',\n).applyIn(\n    carrier.findParcel,\n    (findParcel, { tracking }) => findParcel.succeedsWith(200, {|}),\n);",
     );
   });
 
@@ -94,7 +94,7 @@ describe('the code of a new Given', () => {
 
   it('presents an actor by its name and type, whatever article the step writes', () => {
     const source = definitionSource({ keyword: 'Given', operation: 'ActorIs', pattern: '{actorName} is a(n) {actorType}', slots: [] }, STYLE);
-    expect(marked(source)).toBe("Given.Actor(\n    '{actorName} is a(n) {actorType}',\n    ({ actorName, actorType }) => createActor(actorName, actorType),\n);|");
+    expect(marked(source)).toBe("Given.Actor(\n    '{actorName} is a(n) {actorType}',\n    ({ actorName, actorType }) => Actors.create(actorName, actorType),\n);|");
   });
 
   it('gives the actor its roles, the library applying them', () => {
@@ -140,7 +140,7 @@ describe('the code of a new Then', () => {
     const lines = { expression: 'CartPage.lines', parameter: 'lines', isOperation: false };
     expect(definitionSource({ keyword: 'Then', operation: 'shown', pattern: 'the cart lists its lines', slots: [], target: lines }, STYLE).text).toContain(').shown(\n    CartPage.lines,\n    (lines) => {');
     expect(definitionSource({ keyword: 'Then', operation: 'shown', callback: false, budget: 'within', duration: '5s', pattern: 'the cart is shown', slots: [], target: lines }, STYLE).text).toContain(").shown(\n    CartPage.lines,\n    within('5s'),\n);");
-    expect(definitionSource({ keyword: 'Then', operation: 'shown', absent: true, pattern: 'the cart is empty', slots: [], target: lines }, STYLE).text).toContain(').not.shown(\n    CartPage.lines,\n);');
+    expect(definitionSource({ keyword: 'Then', operation: 'shown', absent: true, budget: 'immediately', pattern: 'the cart is empty', slots: [], target: lines }, STYLE).text).toContain(').not.shown(\n    CartPage.lines,\n    immediately(),\n);');
   });
 
   // An absence says when it is read and checks nothing more: no callback.
@@ -184,7 +184,7 @@ describe('the code of a new Then', () => {
     expect(marked(absence('shopStorage.keys.cart', 'key'))).toBe("Then.Fact(\n    'the cart is not kept',\n).holdsIn(\n    shopStorage.keys.cart,\n    (cart) => cart.should.beAbsent(),\n);|");
     expect(absence('cartDb.stores.lines', 'rows').text).toContain(').holdsIn(\n    cartDb.stores.lines,\n    (lines, { sku }) => lines.where({  }).should.beEmpty(),\n);');
     expect(absence('Browser.route', 'rows').text).toContain(').holdsIn(\n    Browser.route,\n    (route, { sku }) => route.where({  }).should.beEmpty(),\n);');
-    expect(absence('Browser.storage', 'rows').text).toContain(').holdsIn(\n    Browser.storage,\n    (storage, { sku }) => storage.where({  }).should.beEmpty(),\n);');
+    expect(absence('Browser.localStorage', 'rows').text).toContain(').holdsIn(\n    Browser.localStorage,\n    (localStorage, { sku }) => localStorage.where({  }).should.beEmpty(),\n);');
     expect(absence('Browser.cookies', 'rows').text).toContain(').holdsIn(\n    Browser.cookies,\n    (cookies, { sku }) => cookies.where({  }).should.beEmpty(),\n);');
   });
 
@@ -359,6 +359,11 @@ describe('a phrase written as a string of the code', () => {
 });
 
 describe('the code of a new When', () => {
+  it('writes a When of gestures with a gesture left to complete, which does not compile yet', () => {
+    const source = definitionSource({ keyword: 'When', operation: 'ActorInteractsWithUI', pattern: 'a {actor} opens the menu', slots: [{ name: 'actor', type: 'actor', value: 'merchandiser' }] }, STYLE);
+    expect(marked(source)).toBe("When.ActorInteractsWithUI(\n    'a {actor} opens the menu',\n    ({ actor }) => actor.click(|),\n);");
+  });
+
   it('has the actor perform the action picked, the cursor where its parameters go', () => {
     const source = definitionSource({ keyword: 'When', operation: 'ActorPerforms', pattern: 'a {actor} cancels the order {order:string}', slots: [{ name: 'actor', type: 'actor', value: 'merchandiser' }, { name: 'order', type: 'string', value: '42' }], action: 'cancelOrder' }, STYLE);
     expect(marked(source)).toBe("When.ActorPerforms(\n    'a {actor} cancels the order {order:string}',\n    ({ actor, order }) => actor.performs(cancelOrder|),\n);");
@@ -385,17 +390,17 @@ describe('the code of a new When', () => {
   });
 
   it('delivers the event picked, its DocString as the message: nothing is left to write', () => {
-    const source = definitionSource({ keyword: 'When', operation: 'EventReceived', pattern: 'a product stock update is emitted:', slots: [], withDocString: true, event: 'stockUpdated' }, STYLE);
-    expect(marked(source)).toBe("When.EventReceived(\n    'a product stock update is emitted:',\n    (incoming, { docString }) => incoming.deliver(stockUpdated, docString),\n);|");
+    const source = definitionSource({ keyword: 'When', operation: 'MessageReceived', pattern: 'a product stock update is emitted:', slots: [], withDocString: true, event: 'stockUpdated' }, STYLE);
+    expect(marked(source)).toBe("When.MessageReceived(\n    'a product stock update is emitted:',\n    (incoming, { docString }) => incoming.deliver(stockUpdated, docString),\n);|");
   });
 
   it('leaves the message to write after the event picked when the step has no DocString', () => {
-    const source = definitionSource({ keyword: 'When', operation: 'EventReceived', pattern: 'a warehouse goes offline', slots: [], withDocString: false, event: 'warehouseOffline' }, STYLE);
+    const source = definitionSource({ keyword: 'When', operation: 'MessageReceived', pattern: 'a warehouse goes offline', slots: [], withDocString: false, event: 'warehouseOffline' }, STYLE);
     expect(marked(source)).toContain('    (incoming) => incoming.deliver(warehouseOffline, |),');
   });
 
   it('leaves the event to write when none is picked yet', () => {
-    const source = definitionSource({ keyword: 'When', operation: 'EventReceived', pattern: 'a warehouse goes offline', slots: [], withDocString: true }, STYLE);
+    const source = definitionSource({ keyword: 'When', operation: 'MessageReceived', pattern: 'a warehouse goes offline', slots: [], withDocString: true }, STYLE);
     expect(marked(source)).toContain('    (incoming, { docString }) => incoming.deliver(|, docString),');
   });
 });

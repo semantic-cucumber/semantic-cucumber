@@ -15,6 +15,17 @@ describe('the banner of a run Cucumber stopped before some scenarios', () => {
     expect(interruptedRunShownOf(runOf(['c']))).toEqual({ started: 2, total: 3, at: new Date(ENDED_AT) });
   });
 
+  it('is dated by the last of its stacks, as the banner of a partial run is', () => {
+    const lastStack = ENDED_AT + 60_000;
+    const onEveryStack = (suitePlayed: 'whole' | 'part') => {
+      const run = runOf(['c'], suitePlayed);
+      return { ...run, execution: { ...run.execution, matrix: { verdict: { endedAt: lastStack } } } };
+    };
+
+    expect(interruptedRunShownOf(onEveryStack('whole'))?.at).toEqual(new Date(lastStack));
+    expect(partialRunShownOf(undefined, onEveryStack('part'))?.at).toEqual(new Date(lastStack));
+  });
+
   it('says on a front that the measures of the whole suite are left to a complete run', () => {
     const front = { pages: [{ kind: 'page', route: '/cart' }] };
 

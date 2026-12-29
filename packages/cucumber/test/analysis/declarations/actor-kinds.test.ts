@@ -146,6 +146,17 @@ describe('readActorRoles', () => {
     expect([...readActorRoles([source])]).toEqual([['customer', ['support']]]);
   });
 
+  it('reads them on a protected field, of a class with type parameters too', () => {
+    const source = `
+      class Customer<Token> extends Bearer<Token> implements Named {
+        protected override roles: string[] = ['support'];
+      }
+      initSemantics({ actors: { customer: Customer } });
+    `;
+
+    expect(readActorRoles([source]).get('customer')).toEqual(['support']);
+  });
+
   it('reads several default roles', () => {
     const source = `
       class Staff extends HumanActor {

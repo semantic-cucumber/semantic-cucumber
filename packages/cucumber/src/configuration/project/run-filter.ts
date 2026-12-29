@@ -1,3 +1,4 @@
+import { RefusedInput } from '../../support/failures/refused-input';
 import path from 'node:path';
 import type { ISourcesCoordinates } from '@cucumber/cucumber/api';
 import { allOf } from './run-stacks';
@@ -131,7 +132,7 @@ export function selectScenarios(stackTags: string | undefined, tags: string | un
     return filter === undefined ? {} : { filter };
   }
   if (stackTags === undefined) {
-    throw new Error(
+    throw new RefusedInput(
       '--all-scenarios plays a stack without its "tags", to tell which scenarios pass on it already: ' +
         'the chosen stacks declare none.',
     );

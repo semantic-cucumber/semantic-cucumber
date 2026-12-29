@@ -39,6 +39,7 @@
   .hub-steps span { padding: .15rem .5rem; border: 1px solid var(--line); }
   .hub-steps span.on { border-color: var(--green); color: var(--green); font-weight: 700; }
   .hub-choice { display: grid; gap: .6rem; }
+  .hub-choice[hidden] { display: none; }
   .hub-choice label { display: grid; grid-template-columns: 1.2rem minmax(0, 1fr); gap: .2rem .6rem; border: 1px solid var(--line); background: var(--panel); padding: .75rem .9rem; cursor: pointer; }
   .hub-choice label.on { border-color: var(--green); }
   .hub-choice small { grid-column: 2; color: var(--muted); font-size: .8rem; }
@@ -54,6 +55,7 @@
   .hub-field small { font-weight: 400; color: var(--muted); }
   .hub-check { margin: 0; font-size: .86rem; border: 1px solid var(--line); padding: .7rem .9rem; background: var(--panel); }
   .hub-check.ok { border-color: var(--green); }
+  .hub-detail { margin: .5rem 0 0; font-size: .78rem; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--line); padding: .6rem .9rem; background: var(--panel); }
   .hub-check.busy { display: flex; align-items: center; gap: .75rem; }
   .hub-check.busy::before { content: ''; flex: none; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--green); animation: hub-spin .8s linear infinite; }
   @keyframes hub-spin { to { transform: rotate(360deg); } }

@@ -1,7 +1,7 @@
 import * as http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { DomKeyframe } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { PlaywrightBrowserClient } from '../src/playwright-browser-client';
 
 const PAGE = `<!doctype html><html><body>
@@ -12,7 +12,7 @@ const PAGE = `<!doctype html><html><body>
 
 let server: http.Server;
 let client: PlaywrightBrowserClient;
-const keyframes: DomKeyframe[] = [];
+const keyframes: Adapters.DomKeyframe[] = [];
 
 beforeAll(async () => {
   server = http.createServer((_request, response) => response.writeHead(200, { 'content-type': 'text/html' }).end(PAGE));

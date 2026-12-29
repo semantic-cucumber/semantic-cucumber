@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
-import type { DomKeyframe, ReplayTarget } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+
 import { restoreSnapshot, type SharedNode } from './snapshot-restore';
 
 export { restoreSnapshot, type SharedNode };
@@ -30,7 +31,7 @@ interface SerializedNode {
 export class SharedNodeTable {
   private readonly table = new Map<string, SharedNode>();
 
-  share<Keyframe extends DomKeyframe>(keyframe: Keyframe): Keyframe {
+  share<Keyframe extends Adapters.DomKeyframe>(keyframe: Keyframe): Keyframe {
     if (typeof keyframe.snapshot !== 'object' || keyframe.snapshot === null) return keyframe;
     const positions = preorderPositions(keyframe.snapshot as SerializedNode);
     const root = this.store(keyframe.snapshot as SerializedNode, positions);
@@ -75,7 +76,7 @@ export class SharedNodeTable {
 }
 
 /** A keyframe as it was captured, its snapshot restored from the table it was shared through. */
-export function restoreKeyframe<Keyframe extends DomKeyframe>(keyframe: Keyframe, nodes: Readonly<Record<string, SharedNode>>): Keyframe {
+export function restoreKeyframe<Keyframe extends Adapters.DomKeyframe>(keyframe: Keyframe, nodes: Readonly<Record<string, SharedNode>>): Keyframe {
   const snapshot = keyframe.snapshot as Partial<SharedSnapshot> | null;
   if (typeof snapshot !== 'object' || snapshot === null || typeof snapshot.shared !== 'string') return keyframe;
   return { ...keyframe, snapshot: restoreSnapshot(snapshot.shared, nodes) };
@@ -95,7 +96,7 @@ function preorderPositions(root: SerializedNode): Map<number, number> {
 }
 
 // An id missing from the snapshot keeps only its box: better no node than the wrong one.
-function atPosition<Located extends ReplayTarget>(located: Located, positions: ReadonlyMap<number, number>): Located {
+function atPosition<Located extends Adapters.ReplayTarget>(located: Located, positions: ReadonlyMap<number, number>): Located {
   if (located.nodeId === undefined) return located;
   const position = positions.get(located.nodeId);
   const { nodeId: _captured, ...rest } = located;

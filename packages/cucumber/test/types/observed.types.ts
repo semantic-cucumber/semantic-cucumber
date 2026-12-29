@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import type { Instant } from '@semantic-cucumber/system';
+import { ValueIs } from '../../src/vocabulary/expected-values/value-is';
+import type { Instant } from '../../src/vocabulary/time/instant';
+import type { ValueVocabulary } from '../../src/runtime/observed-values/vocabulary';
 import type { Observed, ObservedCollection } from '../../src/runtime/observed-values/observed-types';
 
 interface Line {
@@ -95,6 +97,61 @@ void orders.some((order) => order.quantity > 1);
 void orders.reduce((sum, order) => sum + order.quantity, 0);
 void JSON.stringify(orders);
 
+declare const amount: { should: ValueVocabulary<number> };
+declare const label: { should: ValueVocabulary<string> };
+orders.should.contain({ id: ValueIs.present(), quantity: ValueIs.present(), placedAt: ValueIs.present(), lines: ValueIs.present(), payload: ValueIs.present() });
+orders.should.contain({ quantity: ValueIs.greaterThan(1), status: ValueIs.oneOf('PAID', 'CANCELLED') });
+orders.should.contain({ placedAt: ValueIs.after(placed), lines: [{ price: ValueIs.atMost(10), sku: ValueIs.oneOf('MUG-01') }] });
+bodies.should.contain({ placedAt: ValueIs.before(new Date(0)), at: ValueIs.present() });
+amount.should.match(ValueIs.atLeast(2));
+label.should.match(ValueIs.oneOf('MUG-01'));
+
+declare const counters: ObservedCollection<{ total: bigint }>;
+counters.should.contain({ total: ValueIs.greaterThan(1) });
+
+orders.should.contain({ id: ValueIs.null(), quantity: ValueIs.absent(), status: ValueIs.noneOf('CANCELLED'), placedAt: ValueIs.between(placed, new Date()) });
+orders.should.contain({ quantity: ValueIs.between(1, 10), lines: [{ price: ValueIs.noneOf(0) }] });
+counters.should.contain({ total: ValueIs.between(1, 10) });
+
+// @ts-expect-error — a range of numbers reads a number, not a date.
+orders.should.contain({ placedAt: ValueIs.between(1, 10) });
+
+// @ts-expect-error — nor are its bounds a number and a date.
+orders.should.contain({ quantity: ValueIs.between(1, new Date()) });
+
+// @ts-expect-error — none of texts, where a number is read.
+orders.should.contain({ quantity: ValueIs.noneOf('1') });
+
+// @ts-expect-error — none of nothing would say nothing.
+orders.should.contain({ status: ValueIs.noneOf() });
+
+// @ts-expect-error — an object read is never absent nor null.
+orders[0]!.should.match(ValueIs.absent());
+
+// @ts-expect-error — an object is matched by its fields: present says nothing of a whole object read.
+orders[0]!.should.match(ValueIs.present());
+
+// @ts-expect-error — one of nothing would never be met.
+orders.should.contain({ status: ValueIs.oneOf() });
+
+// @ts-expect-error — a numeric bound reads a number, not a text.
+orders.should.contain({ id: ValueIs.greaterThan(1) });
+
+// @ts-expect-error — nor a date.
+orders.should.contain({ placedAt: ValueIs.lessThan(1) });
+
+// @ts-expect-error — a bound of dates reads a date or a text, not a number.
+orders.should.contain({ quantity: ValueIs.after(placed) });
+
+// @ts-expect-error — one of texts, where a number is read.
+orders.should.contain({ quantity: ValueIs.oneOf('1') });
+
+// @ts-expect-error — a constraint is a rule, and equal compares whole values.
+orders[0]!.should.equal({ id: ValueIs.present(), quantity: 2, status: 'PAID', placedAt: placed, lines: [], payload: null });
+
+// @ts-expect-error — nor on a value read alone.
+amount.should.equal(ValueIs.atLeast(2));
+
 // @ts-expect-error — a date is compared with a date or an instant, not with an object that has none of its fields.
 orders.should.contain({ placedAt: {} });
 
@@ -180,3 +237,12 @@ orders[0]!.lines[0]!.should.equal({ sku: /^MUG-/, price: 12 });
 orders[0]!.lines[0]!.should.equal({ sku });
 // @ts-expect-error — and no field it does not carry.
 orders[0]!.lines[0]!.should.equal({ sku, price: 12, discount: 0 });
+
+orders.should.contain({ lines: ValueIs.ofLength(2) });
+orders[0]!.should.match({ lines: ValueIs.ofLength(0) });
+
+// @ts-expect-error — a text is no list.
+orders.should.contain({ status: ValueIs.ofLength(4) });
+
+// @ts-expect-error — nor a number.
+orders.should.contain({ quantity: ValueIs.ofLength(1) });

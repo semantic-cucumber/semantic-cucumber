@@ -42,8 +42,6 @@ Then.Fact('one button').shown(CartPage.checkOut, (button) => button.should.haveC
 Then.Fact('one button, read as a list').shown(CartPage.checkOut, (buttons: Observed<readonly { text: string; enabled: boolean }[]>) => buttons.should.beEmpty());
 // @ts-expect-error — a list has no enabled state.
 Then.Fact('the lines are disabled').shown(CartPage.lines, within('5s'), (rows) => rows.should.beDisabled());
-// @ts-expect-error — nor has a link.
-Then.Fact('help is enabled').shown(CartPage.help, (link) => link.should.beEnabled());
 // @ts-expect-error — nor a block read for its text.
 Then.Fact('the total is disabled').shown(CartPage.total, (blocks) => blocks.should.beDisabled());
 // @ts-expect-error — nor a button whose reading was replaced by one without the state.
@@ -105,11 +103,28 @@ const ProductPage = UI.page({
 Then.Fact('four stars are chosen').shown(ProductPage.rating, within('5s'), (group) => group.should.haveChosen('4'));
 Then.Fact('express delivery is chosen').shown(ProductPage.delivery, (group) => group.should.haveChosen('Express'));
 Then.Fact('the rating can be given').shown(ProductPage.rating, (group) => group.should.beEnabled());
-Then.Fact('the rating is read').shown(ProductPage.rating, (group) => group.should.match({ name: 'Your rating' }));
+Then.Fact('the rating is read').shown(ProductPage.rating, (group) => group.should.match({ label: 'Your rating' }));
 Then.Fact('{stars:string} are chosen').shown(ProductPage.rating, (group, { stars }) => group.should.haveChosen(stars));
 
-// @ts-expect-error — a dropdown has a value, no chosen radio.
-Then.Fact('the category is chosen').shown(ProductPage.category, (dropdowns) => dropdowns.should.haveChosen('Lamps'));
+Then.Fact('the category is chosen').shown(ProductPage.category, (category) => category.should.haveChosen('Lamps'));
+Then.Fact('the category can be changed').shown(ProductPage.category, (category) => category.should.beEnabled());
+// @ts-expect-error — one choice is a text, not a list.
+Then.Fact('the categories are chosen').shown(ProductPage.category, (category) => category.should.haveChosen(['Lamps']));
+// @ts-expect-error — a dropdown reads what it chose, no value.
+Then.Fact('the category is read').shown(ProductPage.category, (category) => category.should.match({ value: 'lamps' }));
+
+const PizzaPage = UI.page({
+  route: '/pizza',
+  scope: UI.by.css('main'),
+  access: 'public',
+  description: 'A pizza',
+  elements: { toppings: UI.components.dropdown('Toppings', { multiple: true }) },
+});
+
+Then.Fact('cheese and ham are chosen').shown(PizzaPage.toppings, (toppings) => toppings.should.haveChosen(['cheese', 'ham']));
+Then.Fact('two toppings are chosen').shown(PizzaPage.toppings, (toppings) => toppings.chosen.should.haveCount(2));
+// @ts-expect-error — several choices are a list.
+Then.Fact('cheese is chosen').shown(PizzaPage.toppings, (toppings) => toppings.should.haveChosen('cheese'));
 // @ts-expect-error — nor has a checkbox.
 Then.Fact('gift wrapping is chosen').shown(ProductPage.wrap, (box) => box.should.haveChosen('yes'));
 // @ts-expect-error — nor a button.
@@ -118,3 +133,15 @@ Then.Fact('checking out is chosen').shown(CartPage.checkOut, (button) => button.
 Then.Fact('the rating is ticked').shown(ProductPage.rating, (group) => group.should.beChecked());
 // @ts-expect-error — a choice is named: the group alone says nothing to choose.
 Then.Fact('a rating is chosen').shown(ProductPage.rating, (group) => group.should.haveChosen());
+
+// A link a refusal may find disabled is checked the same way in a should.
+Then.Fact('help is not offered').shown(CartPage.help, (link) => link.should.beDisabled());
+Then.Fact('help is offered').shown(CartPage.help, (link) => link.should.beEnabled());
+
+// A list declaring no field reads the text of each row, and nothing else.
+// @ts-expect-error the list reads { text }, so a mistyped key is refused.
+Then.Fact('the cart holds a misspelled mug').shown(CartPage.lines, (rows) => rows.should.contain({ txet: 'Mug' }));
+
+UI.by.role('button', 'Pay');
+// @ts-expect-error no such role: the element would only be missing at run.
+UI.by.role('buton', 'Pay');

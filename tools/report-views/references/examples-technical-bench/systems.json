@@ -3,7 +3,7 @@
   "count": {
    "key": "systems.found",
    "params": {
-    "count": 5
+    "count": 6
    }
   },
   "empty": null,
@@ -25,31 +25,41 @@
         "label": {
          "key": "systems.stat.scenarios",
          "params": {
-          "count": 5
+          "count": 8
          }
         },
-        "value": 5,
+        "value": 8,
         "zero": false
        },
        {
         "label": {
          "key": "systems.stat.prepared",
          "params": {
-          "count": 3
+          "count": 4
          }
         },
-        "value": 3,
+        "value": 4,
         "zero": false
        },
        {
         "label": {
          "key": "systems.stat.verified",
          "params": {
-          "count": 2
+          "count": 4
          }
         },
-        "value": 2,
+        "value": 4,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "catalog:tokens",
@@ -97,6 +107,16 @@
         },
         "value": 0,
         "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "carrier:tokens",
@@ -138,6 +158,16 @@
        {
         "label": {
          "key": "systems.stat.verified",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
          "params": {
           "count": 0
          }
@@ -197,6 +227,16 @@
         },
         "value": 3,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "bus:readings",
@@ -207,6 +247,56 @@
      {
       "badges": [],
       "family": "push",
+      "figures": [
+       {
+        "label": {
+         "key": "systems.stat.scenarios",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.prepared",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.verified",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
+       }
+      ],
+      "name": "push:live",
+      "nature": {
+       "key": "family.push"
+      }
+     },
+     {
+      "badges": [],
+      "family": "event",
       "figures": [
        {
         "label": {
@@ -237,18 +327,28 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
-      "name": "push:live",
+      "name": "bus:audit-log",
       "nature": {
-       "key": "family.push"
+       "key": "family.event"
       }
      }
     ],
     "count": {
      "key": "systems.count",
      "params": {
-      "count": 2
+      "count": 3
      }
     },
     "title": {
@@ -284,6 +384,116 @@
   ]
  },
  "sheets": {
+  "bus:audit-log": {
+   "empty": null,
+   "eyebrow": {
+    "key": "systems.dialog.eyebrow",
+    "params": {
+     "family": {
+      "key": "family.event"
+     }
+    }
+   },
+   "figures": [
+    {
+     "label": {
+      "key": "systems.stat.scenarios",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": 1,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.prepared",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.verified",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": 1,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    }
+   ],
+   "links": [
+    {
+     "see": "events",
+     "text": {
+      "key": "systems.seeEvents"
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "key": "bus/a-second-bus.feature:7|An audit asked for on the second bus reaches the service",
+     "name": "An audit asked for on the second bus reaches the service",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    }
+   ],
+   "scenariosTitle": {
+    "key": "systems.dialog.scenarios",
+    "params": {
+     "count": 1
+    }
+   },
+   "sections": [
+    {
+     "slices": [
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "bus/a-second-bus.feature:7|An audit asked for on the second bus reaches the service",
+           "name": "An audit asked for on the second bus reaches the service"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "Message bus"
+      }
+     ],
+     "title": {
+      "key": "systems.slice.messages"
+     }
+    }
+   ],
+   "title": "bus:audit-log"
+  },
   "bus:readings": {
    "empty": null,
    "eyebrow": {
@@ -324,6 +534,16 @@
      },
      "value": 3,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [
@@ -406,7 +626,7 @@
          }
         }
        ],
-       "name": "Event"
+       "name": "Message bus"
       }
      ],
      "title": {
@@ -450,6 +670,16 @@
     {
      "label": {
       "key": "systems.stat.verified",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
       "params": {
        "count": 0
       }
@@ -563,31 +793,41 @@
      "label": {
       "key": "systems.stat.scenarios",
       "params": {
-       "count": 5
+       "count": 8
       }
      },
-     "value": 5,
+     "value": 8,
      "zero": false
     },
     {
      "label": {
       "key": "systems.stat.prepared",
       "params": {
-       "count": 3
+       "count": 4
       }
      },
-     "value": 3,
+     "value": 4,
      "zero": false
     },
     {
      "label": {
       "key": "systems.stat.verified",
       "params": {
-       "count": 2
+       "count": 4
       }
      },
-     "value": 2,
+     "value": 4,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [
@@ -599,6 +839,18 @@
     }
    ],
    "scenarios": [
+    {
+     "key": "http/after-write-mounted.feature:6|The catalog hands another token once one is revoked, under its mount point",
+     "name": "The catalog hands another token once one is revoked, under its mount point",
+     "roles": [
+      {
+       "role": "prepared",
+       "text": {
+        "key": "systems.role.prepared"
+       }
+      }
+     ]
+    },
     {
      "key": "http/reloaded-mappings.feature:10|A notice is posted, after the suite reloaded its mappings",
      "name": "A notice is posted, after the suite reloaded its mappings",
@@ -614,6 +866,30 @@
     {
      "key": "http/reloaded-mappings.feature:16|The next scenario still reads the reloaded stub",
      "name": "The next scenario still reads the reloaded stub",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "http/replaced-notice.feature:10|The first notice is posted with nothing to withdraw",
+     "name": "The first notice is posted with nothing to withdraw",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "http/replaced-notice.feature:15|A notice replaces the previous one",
+     "name": "A notice replaces the previous one",
      "roles": [
       {
        "role": "verified",
@@ -663,7 +939,7 @@
    "scenariosTitle": {
     "key": "systems.dialog.scenarios",
     "params": {
-     "count": 5
+     "count": 8
     }
    },
    "sections": [
@@ -673,6 +949,10 @@
        "folds": [
         {
          "scenarios": [
+          {
+           "key": "http/after-write-mounted.feature:6|The catalog hands another token once one is revoked, under its mount point",
+           "name": "The catalog hands another token once one is revoked, under its mount point"
+          },
           {
            "key": "http/several-mock-servers.feature:6|The three external APIs answer, two under one mock server and one on its own",
            "name": "The three external APIs answer, two under one mock server and one on its own"
@@ -689,7 +969,7 @@
          "summary": {
           "key": "systems.usedBy",
           "params": {
-           "count": 3
+           "count": 4
           }
          }
         }
@@ -714,17 +994,44 @@
           {
            "key": "http/reloaded-mappings.feature:16|The next scenario still reads the reloaded stub",
            "name": "The next scenario still reads the reloaded stub"
+          },
+          {
+           "key": "http/replaced-notice.feature:10|The first notice is posted with nothing to withdraw",
+           "name": "The first notice is posted with nothing to withdraw"
+          },
+          {
+           "key": "http/replaced-notice.feature:15|A notice replaces the previous one",
+           "name": "A notice replaces the previous one"
           }
          ],
          "summary": {
           "key": "systems.usedBy",
           "params": {
-           "count": 2
+           "count": 4
           }
          }
         }
        ],
        "name": "Post a notice"
+      },
+      {
+       "folds": [
+        {
+         "scenarios": [
+          {
+           "key": "http/replaced-notice.feature:15|A notice replaces the previous one",
+           "name": "A notice replaces the previous one"
+          }
+         ],
+         "summary": {
+          "key": "systems.usedBy",
+          "params": {
+           "count": 1
+          }
+         }
+        }
+       ],
+       "name": "Withdraw a notice"
       }
      ],
      "title": {
@@ -768,6 +1075,16 @@
     {
      "label": {
       "key": "systems.stat.verified",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
       "params": {
        "count": 0
       }
@@ -881,10 +1198,10 @@
      "label": {
       "key": "systems.stat.scenarios",
       "params": {
-       "count": 1
+       "count": 2
       }
      },
-     "value": 1,
+     "value": 2,
      "zero": false
     },
     {
@@ -901,18 +1218,40 @@
      "label": {
       "key": "systems.stat.verified",
       "params": {
-       "count": 1
+       "count": 2
       }
      },
-     "value": 1,
+     "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
    "scenarios": [
     {
-     "key": "push/live-channel.feature:10|A pushed alert is read from the channel",
+     "key": "push/live-channel.feature:13|A pushed alert is read from the channel",
      "name": "A pushed alert is read from the channel",
+     "roles": [
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
+      }
+     ]
+    },
+    {
+     "key": "push/live-channel.feature:32|A check on a refused channel fails, never read as a silence",
+     "name": "A check on a refused channel fails, never read as a silence",
      "roles": [
       {
        "role": "verified",
@@ -926,7 +1265,7 @@
    "scenariosTitle": {
     "key": "systems.dialog.scenarios",
     "params": {
-     "count": 1
+     "count": 2
     }
    },
    "sections": [
@@ -937,7 +1276,7 @@
         {
          "scenarios": [
           {
-           "key": "push/live-channel.feature:10|A pushed alert is read from the channel",
+           "key": "push/live-channel.feature:13|A pushed alert is read from the channel",
            "name": "A pushed alert is read from the channel"
           }
          ],

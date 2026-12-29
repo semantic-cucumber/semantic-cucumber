@@ -12,7 +12,7 @@ initSemantics({
     const ordersUrl = await startOrders(dependencies);
     return back({ baseUrl: ordersUrl })
       .withDatabase({ url: dependencies.databaseUrl })
-      .withApi({ baseUrl: dependencies.partnersUrl })
+      .withExternalApis({ mockUrl: dependencies.partnersUrl })
       .withBus({ url: dependencies.brokerUrl, topicPrefix: 'shop', clientId: 'orders-ti' });
   },
 });

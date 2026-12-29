@@ -61,5 +61,5 @@ export function partOf(path: readonly string[]): string | undefined {
 
 /** A Given that stubs an external API's operation poses a dependency, not a state. */
 export function stubsAnExternalApi(references: readonly TouchedReference[]): boolean {
-  return references.some((reference) => reference.system?.kind === 'ExternalAPI' && reference.path.length > 0);
+  return references.some((reference) => reference.system?.kind === 'ExternalApi' && reference.path.length > 0);
 }

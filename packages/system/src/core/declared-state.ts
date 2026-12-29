@@ -4,6 +4,7 @@ import type { RowsDelta } from './row-diff';
 import { ROW_IDENTITY, type StateObservable } from './state';
 import type { Observable, SemanticFamily, StoredTable } from './system';
 import { SharedRead, SharedReads } from './shared-read';
+import { BUILT_BY_SEMANTIC_CUCUMBER } from './built-by-library';
 
 /** A kind of change a declared state can be asserted on, each one a facet. */
 export type ChangeGenre = keyof RowsDelta<unknown>;
@@ -32,6 +33,7 @@ export function declaredState<R>(
   for (const genre of genres) facets[genre] = slice.facet(genre, (delta) => delta[genre]) as never;
 
   return {
+    [BUILT_BY_SEMANTIC_CUCUMBER]: true,
     name,
     form: 'state',
     semanticFamily: STORED,
@@ -87,6 +89,7 @@ class DeclaredSlice<R> {
 
   facet<D>(genre: ChangeGenre, part: (delta: RowsDelta<R>) => D): Observable<readonly R[], D> {
     const facet: Observable<readonly R[], D> = {
+      [BUILT_BY_SEMANTIC_CUCUMBER]: true,
       name: `${this.name}.${genre}`,
       form: 'state',
       semanticFamily: STORED,

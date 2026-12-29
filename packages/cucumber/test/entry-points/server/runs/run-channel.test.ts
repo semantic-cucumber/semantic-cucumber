@@ -75,6 +75,17 @@ describe('stopping a run from its page', () => {
     expect(reader(channel)).toContainEqual({ event: 'stopping', data: { forced: false } });
   });
 
+  it('tells a page that joins after a stopped run ended only how it ended, no longer that it is stopping', async () => {
+    const { channel, end } = controlledRun();
+    channel.start();
+    await settle();
+    channel.stop();
+    end(false);
+    await settle();
+
+    expect(reader(channel).filter((event) => event.event !== null)).toEqual([{ event: 'done', data: { success: false, stopped: 'gentle' } }]);
+  });
+
   it('has nothing to stop when no run goes on', () => {
     expect(controlledRun().channel.stop()).toBe('idle');
   });
@@ -131,5 +142,79 @@ describe('a run that ends having written its report', () => {
     expect(writtenSince(file)(startedAt)).toBe(true);
 
     fs.rmSync(folder, { recursive: true, force: true });
+  });
+});
+
+/** A run that writes the next of its lines when it starts, then waits for the test to end it. */
+function writingRun(lines: string[]) {
+  let end: (success: boolean) => void = () => undefined;
+  const channel = new RunChannel({
+    run: (onLine) => {
+      onLine(lines.shift()!);
+      return new Promise<boolean>((resolve) => (end = resolve));
+    },
+  });
+  return { channel, end: (success: boolean) => end(success) };
+}
+
+const linesOf = (events: { event: string | null; data: unknown }[]): string[] =>
+  events.map((event) => (event.data as { line?: string }).line).filter((line) => line !== undefined);
+
+describe('the output a page reads, from one run to the next', () => {
+  it('replays to a page joining the second run only what the second run wrote', async () => {
+    const { channel, end } = writingRun(['A', 'B']);
+    channel.start();
+    await settle();
+    end(true);
+    await settle();
+    channel.start();
+    await settle();
+
+    expect(linesOf(reader(channel))).toEqual(['B']);
+  });
+
+  it('tells a page that followed the first run to clear it when the second one starts', async () => {
+    const { channel, end } = writingRun(['A', 'B']);
+    channel.start();
+    await settle();
+    const events = reader(channel);
+    end(true);
+    await settle();
+
+    channel.start();
+    await settle();
+
+    expect(events.slice(events.findIndex((event) => event.event === 'done') + 1)).toEqual([
+      { event: null, data: { reset: true } },
+      { event: null, data: { line: 'B' } },
+    ]);
+  });
+
+  it('writes why a run could not be launched, and ends it failed', async () => {
+    const channel = new RunChannel({ run: () => Promise.reject(new Error('no cli')) });
+    const events = reader(channel);
+
+    channel.start();
+    await settle();
+
+    expect(linesOf(events).join('')).toContain('no cli');
+    expect(events.find((event) => event.event === 'done')?.data).toEqual({ success: false });
+  });
+
+  it('writes nothing more to a page once it has closed', async () => {
+    const { channel, end } = writingRun(['A']);
+    const handlers: Record<string, () => void> = {};
+    const written: string[] = [];
+    const response = { writeHead: () => response, write: (chunk: string) => written.push(chunk) } as unknown as ServerResponse;
+    channel.follow({ on: (event: string, handler: () => void) => (handlers[event] = handler) } as unknown as IncomingMessage, response);
+    channel.start();
+    await settle();
+    expect(written).toHaveLength(2);
+
+    handlers['close']!();
+    end(true);
+    await settle();
+
+    expect(written).toHaveLength(2);
   });
 });

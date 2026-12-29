@@ -13,8 +13,8 @@ const noFork = (): undefined => undefined;
 describe('the curves of a project', () => {
   it('draws one curve per stack, the shown stack named by its branch alone and first', () => {
     const directory = history();
-    directory.record('inventory', snapshot({ at: at(1), stack: 'mysql + kafka' }, { commit: 'm1' }));
-    directory.record('inventory', snapshot({ at: at(2), stack: 'postgres + rabbit', stackTags: '@migrated' }, { commit: 'm1' }));
+    directory.record('inventory', snapshot({ at: at(1), played: { stack: 'mysql + kafka' } }, { commit: 'm1' }));
+    directory.record('inventory', snapshot({ at: at(2), played: { stack: 'postgres + rabbit', tags: '@migrated' } }, { commit: 'm1' }));
 
     const curves = projectCurves(directory, 'inventory', 'main', 'mysql + kafka', noFork);
 
@@ -26,9 +26,9 @@ describe('the curves of a project', () => {
 
   it('compares a branch with main on its own stack', () => {
     const directory = history();
-    directory.record('inventory', snapshot({ at: at(1), stack: 'mysql + kafka' }, { commit: 'm1' }));
-    directory.record('inventory', snapshot({ at: at(2), stack: 'postgres + rabbit' }, { commit: 'm1' }));
-    directory.record('inventory', snapshot({ at: at(3), stack: 'postgres + rabbit' }, { commit: 'b1', branch: 'feat/x' }));
+    directory.record('inventory', snapshot({ at: at(1), played: { stack: 'mysql + kafka' } }, { commit: 'm1' }));
+    directory.record('inventory', snapshot({ at: at(2), played: { stack: 'postgres + rabbit' } }, { commit: 'm1' }));
+    directory.record('inventory', snapshot({ at: at(3), played: { stack: 'postgres + rabbit' } }, { commit: 'b1', branch: 'feat/x' }));
 
     const curves = projectCurves(directory, 'inventory', 'feat/x', 'mysql + kafka', noFork);
 
@@ -42,7 +42,7 @@ describe('the curves of a project', () => {
 
   it('keeps the curve of the branch checked out on the shown stack, even before its first point', () => {
     const directory = history();
-    directory.record('inventory', snapshot({ at: at(1), stack: 'mysql + kafka' }, { commit: 'm1' }));
+    directory.record('inventory', snapshot({ at: at(1), played: { stack: 'mysql + kafka' } }, { commit: 'm1' }));
 
     expect(projectCurves(directory, 'inventory', 'feat/y', 'mysql + kafka', noFork)[0]).toMatchObject({ name: 'feat/y', track: 'feat/y', stack: 'mysql + kafka' });
   });
@@ -62,12 +62,12 @@ describe('the stack a project shows first', () => {
   });
 
   it('is no stack for a project that declares none', () => {
-    expect(shownStackOf(project({}), [snapshot({ stack: '' })])).toBe('');
+    expect(shownStackOf(project({}), [snapshot({ played: { stack: '' } })])).toBe('');
   });
 
   it('is the stack last measured when the configuration cannot tell', () => {
     const elsewhere = path.join(os.tmpdir(), 'no-such-project');
 
-    expect(shownStackOf(elsewhere, [snapshot({ at: at(1), stack: 'a' }), snapshot({ at: at(2), stack: 'b' })])).toBe('b');
+    expect(shownStackOf(elsewhere, [snapshot({ at: at(1), played: { stack: 'a' } }), snapshot({ at: at(2), played: { stack: 'b' } })])).toBe('b');
   });
 });

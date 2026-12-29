@@ -43,6 +43,16 @@
         },
         "value": 8,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "storage:shop",
@@ -83,6 +93,16 @@
         },
         "value": 3,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "storage:shop-db",
@@ -123,6 +143,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "storage:shop-cookies",
@@ -163,6 +193,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "storage:tab",
@@ -208,20 +248,30 @@
         "label": {
          "key": "systems.stat.prepared",
          "params": {
-          "count": 50
+          "count": 49
          }
         },
-        "value": 50,
+        "value": 49,
         "zero": false
        },
        {
         "label": {
          "key": "systems.stat.verified",
          "params": {
-          "count": 8
+          "count": 14
          }
         },
-        "value": 8,
+        "value": 14,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
         "zero": false
        }
       ],
@@ -255,10 +305,10 @@
         "label": {
          "key": "systems.stat.prepared",
          "params": {
-          "count": 20
+          "count": 19
          }
         },
-        "value": 20,
+        "value": 19,
         "zero": false
        },
        {
@@ -269,6 +319,16 @@
          }
         },
         "value": 9,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 2
+         }
+        },
+        "value": 2,
         "zero": false
        }
       ],
@@ -317,6 +377,16 @@
         },
         "value": 5,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "customers",
@@ -364,6 +434,16 @@
         },
         "value": 0,
         "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "shipping",
@@ -396,10 +476,10 @@
         "label": {
          "key": "systems.stat.prepared",
          "params": {
-          "count": 8
+          "count": 7
          }
         },
-        "value": 8,
+        "value": 7,
         "zero": false
        },
        {
@@ -411,6 +491,16 @@
         },
         "value": 0,
         "zero": true
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 1
+         }
+        },
+        "value": 1,
+        "zero": false
        }
       ],
       "name": "inventory",
@@ -443,10 +533,10 @@
         "label": {
          "key": "systems.stat.prepared",
          "params": {
-          "count": 4
+          "count": 3
          }
         },
-        "value": 4,
+        "value": 3,
         "zero": false
        },
        {
@@ -457,6 +547,16 @@
          }
         },
         "value": 5,
+        "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 1
+         }
+        },
+        "value": 1,
         "zero": false
        }
       ],
@@ -511,6 +611,16 @@
         },
         "value": 31,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:layout::toasts",
@@ -551,6 +661,16 @@
         },
         "value": 27,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:route",
@@ -591,6 +711,16 @@
         },
         "value": 7,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/cart::lines",
@@ -631,6 +761,16 @@
         },
         "value": 6,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/cart::total",
@@ -671,6 +811,16 @@
         },
         "value": 5,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/orders/:orderId::order",
@@ -711,6 +861,16 @@
         },
         "value": 5,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:cookies",
@@ -751,6 +911,16 @@
         },
         "value": 4,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/admin::products",
@@ -791,6 +961,16 @@
         },
         "value": 4,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::photo",
@@ -831,6 +1011,16 @@
         },
         "value": 4,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::product",
@@ -871,6 +1061,16 @@
         },
         "value": 4,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:layout::accountMenu",
@@ -911,6 +1111,16 @@
         },
         "value": 3,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/account::addresses",
@@ -951,6 +1161,16 @@
         },
         "value": 3,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/cart::checkout",
@@ -991,6 +1211,16 @@
         },
         "value": 3,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/cart::savedForLater",
@@ -1031,6 +1261,16 @@
         },
         "value": 3,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/orders/:orderId::delivery",
@@ -1071,6 +1311,16 @@
         },
         "value": 3,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products::products",
@@ -1111,6 +1361,16 @@
         },
         "value": 3,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::reviewSummary",
@@ -1151,6 +1411,16 @@
         },
         "value": 3,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::thumbnails",
@@ -1191,6 +1461,16 @@
         },
         "value": 3,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/unauthorized::notice",
@@ -1231,6 +1511,16 @@
         },
         "value": 3,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:layout::deliveryOffer",
@@ -1271,6 +1561,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/::recentlyViewed",
@@ -1311,6 +1611,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/cart::checkOut",
@@ -1351,6 +1661,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/cart::empty",
@@ -1391,6 +1711,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/cart::giftWrap",
@@ -1431,6 +1761,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/cart::giftWrapCost",
@@ -1471,6 +1811,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/cart::offlineNotice",
@@ -1511,6 +1861,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/orders::orders",
@@ -1551,6 +1911,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/orders/:orderId::item",
@@ -1591,6 +1961,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products::photos",
@@ -1631,6 +2011,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products::suggestions",
@@ -1671,6 +2061,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::addToCart",
@@ -1711,6 +2111,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::alertForm",
@@ -1751,6 +2161,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::alertSet",
@@ -1791,6 +2211,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::comment",
@@ -1831,6 +2261,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::deliveryPromise",
@@ -1871,6 +2311,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::related",
@@ -1911,6 +2361,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::reviews",
@@ -1951,6 +2411,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:layout::accountMenuEntries",
@@ -1991,6 +2461,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:layout::menuButton",
@@ -2031,6 +2511,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:layout::navigation",
@@ -2071,6 +2561,16 @@
         },
         "value": 2,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "live",
@@ -2111,6 +2611,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/::hero",
@@ -2151,6 +2661,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/account::closeDialog",
@@ -2191,6 +2711,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/account::newAddress",
@@ -2231,6 +2761,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/account::signedIn",
@@ -2271,6 +2811,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/admin::panel",
@@ -2311,6 +2861,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/cart::cart",
@@ -2351,6 +2911,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/cart::deliveryAddress",
@@ -2391,6 +2961,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/cart::photos",
@@ -2431,6 +3011,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/forbidden::notice",
@@ -2471,6 +3061,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/login::error",
@@ -2511,6 +3111,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/not-found::notice",
@@ -2551,6 +3161,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/orders/:orderId::cancelDialog",
@@ -2591,6 +3211,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/orders/:orderId::following",
@@ -2631,6 +3261,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/orders/:orderId::tracking",
@@ -2671,6 +3311,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products::availability",
@@ -2711,6 +3361,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products::loadError",
@@ -2751,6 +3411,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::alertEmail",
@@ -2791,6 +3461,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::description",
@@ -2831,6 +3511,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::noReviews",
@@ -2871,6 +3561,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::postReview",
@@ -2911,6 +3611,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::priceTooltip",
@@ -2951,6 +3661,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::rating",
@@ -2991,6 +3711,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::ratingShares",
@@ -3031,6 +3761,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::signInToReview",
@@ -3071,6 +3811,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:/products/:sku::stockState",
@@ -3111,6 +3861,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:layout::identity",
@@ -3151,6 +3911,16 @@
         },
         "value": 1,
         "zero": false
+       },
+       {
+        "label": {
+         "key": "systems.stat.down",
+         "params": {
+          "count": 0
+         }
+        },
+        "value": 0,
+        "zero": true
        }
       ],
       "name": "dom:layout::tabs",
@@ -3229,20 +3999,30 @@
      "label": {
       "key": "systems.stat.prepared",
       "params": {
-       "count": 50
+       "count": 49
       }
      },
-     "value": 50,
+     "value": 49,
      "zero": false
     },
     {
      "label": {
       "key": "systems.stat.verified",
       "params": {
-       "count": 8
+       "count": 14
       }
      },
-     "value": 8,
+     "value": 14,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
      "zero": false
     }
    ],
@@ -3300,6 +4080,12 @@
        "text": {
         "key": "systems.role.prepared"
        }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
       }
      ]
     },
@@ -3307,12 +4093,6 @@
      "key": "catalog/browse.feature:29|The catalog fails to load, says so, then loads when tried again",
      "name": "The catalog fails to load, says so, then loads when tried again",
      "roles": [
-      {
-       "role": "prepared",
-       "text": {
-        "key": "systems.role.prepared"
-       }
-      },
       {
        "role": "failure",
        "text": {
@@ -3462,6 +4242,12 @@
        "text": {
         "key": "systems.role.prepared"
        }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
       }
      ]
     },
@@ -3473,6 +4259,12 @@
        "role": "prepared",
        "text": {
         "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
        }
       }
      ]
@@ -3684,6 +4476,12 @@
        "text": {
         "key": "systems.role.prepared"
        }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
       }
      ]
     },
@@ -3888,6 +4686,12 @@
        "text": {
         "key": "systems.role.prepared"
        }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
+       }
       }
      ]
     },
@@ -3899,6 +4703,12 @@
        "role": "prepared",
        "text": {
         "key": "systems.role.prepared"
+       }
+      },
+      {
+       "role": "verified",
+       "text": {
+        "key": "systems.role.verified"
        }
       }
      ]
@@ -4507,6 +5317,16 @@
      },
      "value": 5,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [
@@ -4975,6 +5795,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -5041,6 +5871,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -5119,6 +5959,16 @@
      },
      "value": 3,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -5209,6 +6059,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -5275,6 +6135,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -5341,6 +6211,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -5407,6 +6287,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -5473,6 +6363,16 @@
      },
      "value": 4,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -5575,6 +6475,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -5641,6 +6551,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -5719,6 +6639,16 @@
      },
      "value": 3,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -5809,6 +6739,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -5875,6 +6815,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -5953,6 +6903,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -6031,6 +6991,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -6109,6 +7079,16 @@
      },
      "value": 7,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -6247,6 +7227,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -6325,6 +7315,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -6391,6 +7391,16 @@
      },
      "value": 3,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -6481,6 +7491,16 @@
      },
      "value": 6,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -6607,6 +7627,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -6673,6 +7703,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -6739,6 +7779,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -6805,6 +7855,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -6871,6 +7931,16 @@
      },
      "value": 3,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -6961,6 +8031,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -7027,6 +8107,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -7105,6 +8195,16 @@
      },
      "value": 5,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -7219,6 +8319,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -7285,6 +8395,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -7363,6 +8483,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -7441,6 +8571,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -7507,6 +8647,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -7585,6 +8735,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -7663,6 +8823,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -7741,6 +8911,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -7819,6 +8999,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -7885,6 +9075,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -7951,6 +9151,16 @@
      },
      "value": 4,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -8053,6 +9263,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -8119,6 +9339,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -8185,6 +9415,16 @@
      },
      "value": 4,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -8287,6 +9527,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -8353,6 +9603,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -8419,6 +9679,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -8497,6 +9767,16 @@
      },
      "value": 3,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -8587,6 +9867,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -8665,6 +9955,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -8731,6 +10031,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -8797,6 +10107,16 @@
      },
      "value": 3,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -8887,6 +10207,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -8953,6 +10283,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -9019,6 +10359,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -9097,6 +10447,16 @@
      },
      "value": 3,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -9187,6 +10547,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -9265,6 +10635,16 @@
      },
      "value": 3,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -9355,6 +10735,16 @@
      },
      "value": 5,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -9469,6 +10859,16 @@
      },
      "value": 4,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -9571,6 +10971,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -9649,6 +11059,16 @@
      },
      "value": 3,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -9739,6 +11159,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -9805,6 +11235,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -9883,6 +11323,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -9961,6 +11411,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -10027,6 +11487,16 @@
      },
      "value": 31,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -10453,6 +11923,16 @@
      },
      "value": 27,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -10816,10 +12296,10 @@
      "label": {
       "key": "systems.stat.prepared",
       "params": {
-       "count": 8
+       "count": 7
       }
      },
-     "value": 8,
+     "value": 7,
      "zero": false
     },
     {
@@ -10831,6 +12311,16 @@
      },
      "value": 0,
      "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": 1,
+     "zero": false
     }
    ],
    "links": [
@@ -10870,12 +12360,6 @@
      "key": "catalog/stock.feature:24|When inventory cannot tell, the product stays on sale",
      "name": "When inventory cannot tell, the product stays on sale",
      "roles": [
-      {
-       "role": "prepared",
-       "text": {
-        "key": "systems.role.prepared"
-       }
-      },
       {
        "role": "failure",
        "text": {
@@ -11049,6 +12533,16 @@
      },
      "value": 2,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -11139,10 +12633,10 @@
      "label": {
       "key": "systems.stat.prepared",
       "params": {
-       "count": 4
+       "count": 3
       }
      },
-     "value": 4,
+     "value": 3,
      "zero": false
     },
     {
@@ -11153,6 +12647,16 @@
       }
      },
      "value": 5,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 1
+      }
+     },
+     "value": 1,
      "zero": false
     }
    ],
@@ -11235,12 +12739,6 @@
      "key": "catalog/stock.feature:65|An alert that cannot be set says so, and can be set again",
      "name": "An alert that cannot be set says so, and can be set again",
      "roles": [
-      {
-       "role": "prepared",
-       "text": {
-        "key": "systems.role.prepared"
-       }
-      },
       {
        "role": "verified",
        "text": {
@@ -11386,10 +12884,10 @@
      "label": {
       "key": "systems.stat.prepared",
       "params": {
-       "count": 20
+       "count": 19
       }
      },
-     "value": 20,
+     "value": 19,
      "zero": false
     },
     {
@@ -11400,6 +12898,16 @@
       }
      },
      "value": 9,
+     "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 2
+      }
+     },
+     "value": 2,
      "zero": false
     }
    ],
@@ -11590,12 +13098,6 @@
      "key": "orders/checkout.feature:38|An order that cannot be placed asks to try again",
      "name": "An order that cannot be placed asks to try again",
      "roles": [
-      {
-       "role": "prepared",
-       "text": {
-        "key": "systems.role.prepared"
-       }
-      },
       {
        "role": "verified",
        "text": {
@@ -12009,6 +13511,16 @@
      },
      "value": 0,
      "zero": true
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [
@@ -12301,6 +13813,16 @@
      },
      "value": 8,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -12713,6 +14235,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -12818,6 +14350,16 @@
      },
      "value": 3,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],
@@ -12961,6 +14503,16 @@
      },
      "value": 1,
      "zero": false
+    },
+    {
+     "label": {
+      "key": "systems.stat.down",
+      "params": {
+       "count": 0
+      }
+     },
+     "value": 0,
+     "zero": true
     }
    ],
    "links": [],

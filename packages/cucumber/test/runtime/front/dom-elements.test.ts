@@ -1,7 +1,8 @@
+// @vitest-environment happy-dom
 import { afterEach, describe, expect, it } from 'vitest';
-import { Drivers, useDrivers } from '@semantic-cucumber/system';
+import { Drivers, useDrivers } from '@semantic-cucumber/system/internal';
 import { forgetDrivers } from '@semantic-cucumber/system/internal';
-import type { BrowserClient, DomProjection } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { UI, Kind, elementOf, forgetDeclaredPages, registerDeclaredPages, usePages } from '../../../src/runtime/front/pages';
 import { gestureToAnswer, gestureToDisclose, gesturesToChoose, missingTab } from '../../../src/runtime/front/element-gestures';
 
@@ -11,9 +12,9 @@ function node(text: string, extra: Record<string, unknown> = {}): Element {
 }
 
 function recordingClient() {
-  let installed: readonly DomProjection[] = [];
-  const snapshots: DomProjection[] = [];
-  const client: BrowserClient = {
+  let installed: readonly Adapters.DomProjection[] = [];
+  const snapshots: Adapters.DomProjection[] = [];
+  const client: Adapters.BrowserClient = {
     async open(journals) {
       installed = journals;
     },
@@ -21,7 +22,7 @@ function recordingClient() {
     async currentUrl() {
       return '/';
     },
-    async readStorage() {
+    async readLocalStorage() {
       return {};
     },
     async snapshot(projection) {
@@ -180,6 +181,14 @@ describe('the factories of UI.components', () => {
   it('read the tabs of a link bar when asked', () => {
     expect(UI.components.tabs(UI.by.css('nav'), { tab: 'link' }).items).toBe('a[href], [role="link"]');
     expect(UI.components.tabs('Sections').items).toBe('[role="tab"]');
+  });
+
+  it('reads each tab by its label and whether it is the one selected', () => {
+    const tab = document.createElement('button');
+    tab.setAttribute('aria-selected', 'true');
+    tab.textContent = ' History ';
+
+    expect(UI.components.tabs('Sections').data(tab)).toEqual({ label: 'History', selected: true });
   });
 });
 
@@ -348,5 +357,33 @@ describe('missingTab', () => {
   it('says no tab is on screen when the bar shows nothing', () => {
 
     expect(missingTab('Tâches', [])?.message).toMatch(/no tab on screen/);
+  });
+});
+
+describe('a reading given to an element', () => {
+  const read = (element: Element) => ({ amount: element.textContent });
+
+  it('is refused with `fields`, which would be ignored', () => {
+    expect(() => UI.components.section('Total', { data: read, fields: { amount: '.amount' } })).toThrow('gives both `data` and `fields`');
+    expect(() => UI.components.list(UI.by.css('li'), { data: read, fields: { sku: '.sku' } })).toThrow('gives both `data` and `fields`');
+  });
+
+  it('is accepted with `fields` on a list with row actions, whose fields find a row', () => {
+    const rows = () => UI.components.list(UI.by.css('li'), { data: read, fields: { sku: '.sku' }, actions: { remove: 'Remove' } });
+
+    expect(rows).not.toThrow();
+  });
+});
+
+describe('the reading of a link', () => {
+  const linkRead = (markup: string) => {
+    const holder = document.createElement('div');
+    holder.innerHTML = markup;
+    return UI.components.link('Help').data(holder.firstElementChild!);
+  };
+
+  it('tells whether it is disabled, by the rule of a button', () => {
+    expect(linkRead('<a href="/guide">Help</a>')).toEqual({ text: 'Help', href: '/guide', enabled: true });
+    expect(linkRead('<a href="/guide" aria-disabled="true">Help</a>')).toEqual({ text: 'Help', href: '/guide', enabled: false });
   });
 });

@@ -1,5 +1,5 @@
 import type { Locator } from '@playwright/test';
-import { CONCEALED_VALUE, FILLS_PASSWORD_SOURCE } from '@semantic-cucumber/replay';
+import { CONCEALED_VALUE, FILLS_PASSWORD_SOURCE } from '@semantic-cucumber/replay/internal';
 
 const fillsPassword = new Function(`return (${FILLS_PASSWORD_SOURCE})`)() as (element: Element) => boolean;
 

@@ -73,7 +73,7 @@ describe('the incomplete scenarios', () => {
       key: 'event',
       actions: ['Record a payment', 'List my orders'],
       gherkin: [
-        { text: 'a payment is received:', role: 'action', semantic: true, line: 4, operation: 'EventReceived' },
+        { text: 'a payment is received:', role: 'action', semantic: true, line: 4, operation: 'MessageReceived' },
         { text: 'the customer lists their orders', role: 'action', semantic: true, line: 5, operation: 'ActorPerforms' },
       ],
     });
@@ -91,12 +91,18 @@ describe('the incomplete scenarios', () => {
     const gestures = judged({
       actions: [],
       gherkin: [
-        { text: 'the customer opens their cart', role: 'action', semantic: true, line: 4, operation: 'ActorPerforms' },
-        { text: 'the customer checks out', role: 'action', semantic: true, line: 5, operation: 'ActorPerforms' },
+        { text: 'the customer opens their cart', role: 'action', semantic: true, line: 4, operation: 'ActorInteractsWithUI' },
+        { text: 'the customer checks out', role: 'action', semantic: true, line: 5, operation: 'ActorInteractsWithUI' },
       ],
     });
 
     expect(judgeScenarios([gestures], [], [], undefined, { front: true }).scenarios).toEqual([]);
+  });
+
+  it('asks a use case of a front When that performs, as on a back', () => {
+    const empty = judged({ actions: [], gherkin: [{ text: 'the customer checks out', role: 'action', semantic: true, line: 5, operation: 'ActorPerforms' }] });
+
+    expect(judgeScenarios([empty], [], [], undefined, { front: true }).scenarios[0]?.problems).toEqual([{ kind: 'noUseCase', line: 5, text: 'the customer checks out' }]);
   });
 
   it('counts as several Whens two use cases of the screen, or gestures beside a use case, placed at the gestures', () => {
@@ -329,7 +335,7 @@ describe('the incomplete scenarios', () => {
     const result = judgeScenarios([judged(), twoGivens], [], []);
 
     expect(result).toMatchObject({ total: 2, complete: 1 });
-    expect(result.counts).toEqual({ noUseCase: 0, classicGiven: 1, classicThen: 0, undefinedStep: 0, severalActs: 0, unassertedEffect: 0, uncalledMock: 0, missedOutage: 0, unmockedQuery: 0 });
+    expect(result.counts).toEqual({ noUseCase: 0, classicGiven: 1, classicThen: 0, undefinedStep: 0, severalActs: 0, unassertedEffect: 0, uncalledMock: 0, missedOutage: 0, unmockedQuery: 0, earlyEmptiness: 0 });
   });
 
   it('counts as semantic a scenario the report reads whole, even with a gap its run found in the test', () => {
@@ -344,6 +350,16 @@ describe('the incomplete scenarios', () => {
   });
 });
 
+describe('an emptiness true from the first read', () => {
+  it('is a gap of the test, said at its step', () => {
+    const runs = { [`${feature}:3`]: { status: 'passed', earlyEmptiness: [{ line: 6, text: 'nothing is saved' }] } };
+    const result = judgeScenarios([judged()], [], [], runs);
+
+    expect(result.scenarios[0]?.problems).toContainEqual({ kind: 'earlyEmptiness', line: 6, text: 'nothing is saved', detail: 'nothing is saved' });
+    expect(result.counts.earlyEmptiness).toBe(1);
+  });
+});
+
 describe('the families of problems, by their consequence', () => {
   it('ranges each kind in exactly one family', () => {
     const ranged = Object.values(INCOMPLETENESS_FAMILIES).flat();
@@ -354,8 +370,18 @@ describe('the families of problems, by their consequence', () => {
   // The family a reader opens from the home's "to migrate" is the exact complement of the semantic gauge.
   it('tells apart what keeps a scenario from being semantic and what a run finds missing in its test', () => {
     expect(INCOMPLETENESS_FAMILIES).toEqual({
-      testGaps: ['unassertedEffect', 'uncalledMock', 'missedOutage', 'unmockedQuery'],
+      testGaps: ['unassertedEffect', 'uncalledMock', 'missedOutage', 'unmockedQuery', 'earlyEmptiness'],
       outOfCoverage: ['undefinedStep', 'classicGiven', 'classicThen', 'noUseCase', 'severalActs'],
     });
+  });
+});
+
+describe('a scenario whose When makes gestures only', () => {
+  const gestures = judged({
+    gherkin: [{ text: 'a customer opens the menu', role: 'action', semantic: true, operation: 'ActorInteractsWithUI', line: 5 }],
+  });
+
+  it('is without use case on a back', () => {
+    expect(judgeScenarios([gestures], [], []).scenarios[0]?.problems).toEqual([{ kind: 'noUseCase', line: 5, text: 'a customer opens the menu' }]);
   });
 });

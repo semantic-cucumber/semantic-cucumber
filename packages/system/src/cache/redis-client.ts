@@ -1,18 +1,14 @@
+import type { Adapters } from '../adapters';
 import { loadOptional } from '../drivers/interop';
 
-/** One page of a `SCAN`: the cursor to resume from (`'0'` once done) and the keys found. */
-export interface ScanPage {
+export interface ScanPageShape {
   readonly cursor: string;
   readonly keys: readonly string[];
 }
 
-/**
- * The Redis port: what an observation and a scenario setup need, nothing more.
- *
- * Narrow on purpose — it keeps the driver testable without a server, and lets a project plug
- * another client than node-redis behind it.
- */
-export interface RedisClient {
+export type ScanPage = Adapters.ScanPage;
+
+export interface CacheClientShape {
   scan(cursor: string, pattern: string): Promise<ScanPage>;
   type(key: string): Promise<string>;
   get(key: string): Promise<string | null>;
@@ -27,13 +23,15 @@ export interface RedisClient {
   close(): Promise<void>;
 }
 
+export type CacheClient = Adapters.CacheClient;
+
 /**
  * The node-redis client behind the port.
  *
  * `redis` is not a dependency of the library: loaded on first use, so a project that does not
  * observe Redis does not install it. The connection is lazy, like `mysql2Client`.
  */
-export function redisClient(url: string): RedisClient {
+export function redisClient(url: string): CacheClient {
   let connection: Promise<NodeRedisConnection> | null = null;
   const connect = (): Promise<NodeRedisConnection> =>
     (connection ??= openConnection(url).catch((error: unknown) => {

@@ -1,4 +1,4 @@
-import { ACCESSIBLE_TEXT_SOURCE } from '@semantic-cucumber/replay';
+import { ACCESSIBLE_TEXT_SOURCE } from '@semantic-cucumber/replay/internal';
 
 /**
  * The accessible name of an element, as source run in the page: `aria-labelledby`, whose ids are looked up in the root

@@ -1,5 +1,6 @@
 import { hasMoved, isChannelNotObserved, optionalBrowserDriver } from '@semantic-cucumber/system/internal';
 import type { AnyObservable, Movement } from '../observation/observation';
+import { fingerprintOf } from '../observation/sentinel-fingerprints';
 import type { UseCasePlay } from '../use-cases/ui-openings';
 
 interface ActGesture {
@@ -30,6 +31,8 @@ export class FrontActs {
   private movedOnLeftPages = new Set<AnyObservable>();
   // A page left without a gesture on it moved by itself: nothing of it is the use case's.
   private gesturedOnThisPage = false;
+  // The first step after the act reads the page: one still loading showed none of what its calls bring yet.
+  private openedPageLoading = false;
   // A page writes after its calls answered, past the moment the browser says it is there: its marks are taken again
   // once it settled, at the first gesture, or what it wrote while loading would read as written by the gesture.
   private arrivalToMarkAgain = false;
@@ -44,9 +47,11 @@ export class FrontActs {
     this.arrivalToMarkAgain = false;
     this.acting = false;
     this.inBrowser = false;
+    this.openedPageLoading = false;
   }
 
   enterStep(isAction: boolean): void {
+    if (isAction && !this.acting) this.openedPageLoading = false;
     this.acting = isAction;
   }
 
@@ -56,6 +61,7 @@ export class FrontActs {
     if (!this.acting) return false;
     if (opens) await this.leavePage();
     else this.gesturedOnThisPage = true;
+    if (opens) this.openedPageLoading = true;
     this.gestures.push({ play, opens });
     return true;
   }
@@ -72,6 +78,14 @@ export class FrontActs {
     this.gesturedOnThisPage = false;
     this.arrivalToMarkAgain = true;
     return true;
+  }
+
+  noteThePageAtRest(): void {
+    this.openedPageLoading = false;
+  }
+
+  leavesAnOpenedPageLoading(): boolean {
+    return this.openedPageLoading;
   }
 
   awaitsTheSettledPage(): boolean {
@@ -140,11 +154,6 @@ export class FrontActs {
       throw error;
     }
   }
-}
-
-function fingerprintOf(system: AnyObservable): (() => Promise<string>) | undefined {
-  const fingerprint = (system as { fingerprint?: () => Promise<string> }).fingerprint;
-  return typeof fingerprint === 'function' ? () => fingerprint.call(system) : undefined;
 }
 
 export const frontActs = new FrontActs();

@@ -1,5 +1,6 @@
 import { executionLog } from '../observation/execution-log';
 import type { Actor } from '../actors/actor';
+import { identityOf } from '../actors/actor-identity';
 import { currentScenarioTraceId } from '../../model/scenario-trace';
 
 /**
@@ -40,7 +41,7 @@ class ScopeLedger {
     const placed = this.resourcesByScenario.get(traceId);
     executionLog.recordScopedAct(traceId, {
       actor: actor.type,
-      actorScopes: [...new Set([...actor.scopes(), ...(this.granted.get(actor) ?? [])])],
+      actorScopes: [...new Set([...identityOf(actor).scopes(), ...(this.granted.get(actor) ?? [])])],
       targets: this.pendingTargets.map((resource) => ({ resource, scopes: [...(placed?.get(resource) ?? [])] })),
       ...(status === undefined ? {} : { status }),
       ...(emptyResponse === undefined ? {} : { emptyResponse }),

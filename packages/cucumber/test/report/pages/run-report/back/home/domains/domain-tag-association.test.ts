@@ -4,7 +4,7 @@ import { associateDomainTag } from '../../../../../../../src/report/pages/run-re
 describe('associating a tag with a domain, from the served report', () => {
   it('sends the domain and the tag, and says the file the server wrote', async () => {
     const sent: unknown[] = [];
-    const post = async (address: string, body: string) => (sent.push([address, JSON.parse(body)]), new Response(JSON.stringify({ file: 'features/orders/domain.json' })));
+    const post = async (address: string, body: unknown) => (sent.push([address, body]), new Response(JSON.stringify({ file: 'features/orders/domain.json' })));
 
     expect(await associateDomainTag('/tags/orders', 'orders', '@orders', post)).toEqual({ kind: 'written', file: 'features/orders/domain.json' });
     expect(sent).toEqual([['/tags/orders', { domain: 'orders', tag: '@orders' }]]);

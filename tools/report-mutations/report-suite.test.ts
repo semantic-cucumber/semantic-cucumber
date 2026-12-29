@@ -296,6 +296,38 @@ describe('a scenario read on a traced run', () => {
   });
 });
 
+describe('a suite whose scenarios as written must pass', () => {
+  const failing = { status: 'failed', steps: [{ text: 'And an account is created', status: 'failed', message: 'Expected 1 row, got 0' }] };
+
+  it('fails its play when a scenario does not pass as written, naming the scenario, its status, the run and the step that broke', async () => {
+    const suite = suiteWith(() => played([{ name: scenario, run: failing }]));
+    suite.scenario(scenario);
+
+    await expect(suite.play()).rejects.toThrow(/"A visitor creates an account" did not pass \(failed\) in as-written-1: And an account is created — Expected 1 row, got 0/);
+  });
+
+  it('fails its play when a scenario does not pass on the traced run', async () => {
+    const suite = suiteWith((run) => played([{ name: scenario, run: run.traced === true ? failing : {} }]));
+    suite.scenario(scenario).traced();
+
+    await expect(suite.play()).rejects.toThrow(/did not pass \(failed\) in traced-1/);
+  });
+
+  it('names the run of several that a scenario did not pass', async () => {
+    const suite = suiteWith((run) => played([{ name: scenario, run: run.name === 'as-written-2' ? failing : {} }]));
+    suite.scenario(scenario).notFlaky(3);
+
+    await expect(suite.play()).rejects.toThrow(/in as-written-2/);
+  });
+
+  it('lets a mutant fail: only the suite as written must pass', async () => {
+    const suite = suiteWith((run) => played([{ name: scenario, run: run.name.startsWith('as-written') ? {} : failing }]));
+    suite.mutate(scenario).without('And an account is created').failing().alone();
+
+    await expect(suite.play()).resolves.toBeUndefined();
+  });
+});
+
 describe('the stack a suite is played on', () => {
   it('is the one the environment imposes when the suite chose none', () => {
     expect(stackOf({}, { REPORT_MUTATIONS_STACK: 'all' })).toBe('all');

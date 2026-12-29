@@ -1,12 +1,14 @@
-export type StepOfScenario = { readonly pickle?: { readonly id?: string; readonly name?: string }; readonly testCaseStartedId?: string };
+import type { PickledScenario } from '../../vocabulary/scenario-identity';
+
+export type StepOfScenario = PickledScenario & { readonly pickle?: { readonly id?: string }; readonly testCaseStartedId?: string };
 
 type HookRegistrar = (options: { timeout: number }, handler: (parameter: StepOfScenario) => Promise<void>) => void;
 
 /**
  * Runs a task before the first step of each scenario, after every `BeforeAll` and `Before` of the suite has run. A step
  * hook, not a `Before`: Cucumber counts a `Before` as a step of every scenario. Every step of a scenario awaits the same
- * promise: after a failure, each step fails on the real cause instead of running without what the task set up; the
- * next attempt tries again.
+ * promise: after a failure, no step runs without what the task set up, and the next attempt tries
+ * again.
  */
 export function beforeEachScenarioFirstStep(beforeStep: HookRegistrar, timeoutMs: number, task: (step: StepOfScenario) => Promise<void>): void {
   let attempt: string | undefined;

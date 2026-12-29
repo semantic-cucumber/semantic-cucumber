@@ -1,5 +1,6 @@
 import { Kind } from '../front/elements/kinds';
-import { radioChosenBy, radioShown, type RadioOption } from '../front/elements/radio-group';
+import { choiceAmong, choiceShown, unreadableChoices, type ChoiceOption } from '../front/elements/choice/choice-option';
+import type { RadioOption } from '../front/elements/radio-group';
 import type { Subject, Vocabulary } from './observed';
 import { isWholeReading } from './provenance';
 import { check } from './verification';
@@ -29,9 +30,16 @@ export interface ChosenState {
   readonly options: readonly RadioOption[];
 }
 
+/** What a dropdown declared `multiple` reads of its choice. */
+export interface ManyChosenState {
+  readonly chosen: readonly RadioOption[];
+  readonly options: readonly RadioOption[];
+}
+
 export interface EnabledChecks {
   /** Neither `:disabled` nor under `aria-disabled="true"`, its own or the nearest ancestor's that carries it. */
   beEnabled(): void;
+  /** `:disabled`, or under `aria-disabled="true"`. A group of radios or a dropdown is also disabled when every choice is. */
   beDisabled(): void;
 }
 
@@ -55,6 +63,11 @@ export interface ChosenChecks {
   haveChosen(choice: string): void;
 }
 
+export interface ManyChosenChecks {
+  /** Exactly these options are selected, each by its value, else by its label, in any order. */
+  haveChosen(choices: readonly string[]): void;
+}
+
 type ChecksOfAState = (subject: Subject) => object;
 
 const enabledChecks: ChecksOfAState = ({ data, provenance }): EnabledChecks => ({
@@ -71,15 +84,28 @@ const checkedChecks: ChecksOfAState = ({ data, provenance }): CheckedChecks => (
   beUnchecked: () => check(provenance, 'beUnchecked', () => assertChecked(data, false)),
 });
 
-const chosenChecks: ChecksOfAState = ({ data, provenance }): ChosenChecks => ({
-  haveChosen: (choice) => check(provenance, 'haveChosen', () => assertChosen(data, choice)),
-});
+/** How a failure names what a choice offers. */
+interface ChoiceWords {
+  readonly offered: 'radios' | 'options';
+  readonly shownTextWord: 'name' | 'label';
+}
+
+const choiceChecks =
+  (words: ChoiceWords): ChecksOfAState =>
+  ({ data, provenance }) => ({
+    haveChosen: (choice: string | readonly string[]) => check(provenance, 'haveChosen', () => assertChosen(data, choice, words)),
+  });
+
+const radioChecks = choiceChecks({ offered: 'radios', shownTextWord: 'name' });
+const dropdownChecks = choiceChecks({ offered: 'options', shownTextWord: 'label' });
 
 const STATE_CHECKS: Partial<Record<Kind, readonly ChecksOfAState[]>> = {
   [Kind.BUTTON]: [enabledChecks],
+  [Kind.LINK]: [enabledChecks],
   [Kind.TEXTBOX]: [enabledChecks, invalidChecks],
   [Kind.CHECKBOX]: [enabledChecks, checkedChecks],
-  [Kind.RADIOGROUP]: [enabledChecks, chosenChecks],
+  [Kind.RADIOGROUP]: [enabledChecks, radioChecks],
+  [Kind.DROPDOWN]: [enabledChecks, dropdownChecks],
 };
 
 /**
@@ -105,14 +131,35 @@ function assertChecked(element: object, wantChecked: boolean): readonly unknown[
   return [element];
 }
 
-function assertChosen(element: object, choice: string): readonly unknown[] {
-  const { chosen, options } = stateOf<ChosenState>(element, '"chosen" and "options"', (read) => Array.isArray(read.options) && read.chosen !== undefined);
-  const expected = radioChosenBy(options, choice);
-  if (expected === undefined) throw new Error(`None of its radios has the value or the name "${choice}". It offers ${options.map(radioShown).join(', ')}.`);
-  if (chosen?.value !== expected.value || chosen.label !== expected.label) {
-    throw new Error(`Expected ${radioShown(expected)}, but ${chosen === null ? 'none' : radioShown(chosen)} is chosen.`);
+type ReadChoice = ChosenState | ManyChosenState;
+
+function assertChosen(element: object, choice: string | readonly string[], words: ChoiceWords): readonly unknown[] {
+  const unreadable = unreadableChoices(element);
+  if (unreadable !== undefined) throw new Error(unreadable);
+  const { chosen, options } = stateOf<ReadChoice>(element, '"chosen" and "options"', (read) => Array.isArray(read.options) && read.chosen !== undefined);
+  const several = Array.isArray(chosen);
+  if (several !== Array.isArray(choice)) {
+    throw new Error(several ? 'It allows several choices: give haveChosen a list.' : 'It allows one choice: give haveChosen a text, not a list.');
   }
+  const expected = [choice].flat().map((each) => expectedOption(options, each, words));
+  const selected = [chosen ?? []].flat();
+  if (!sameOptions(expected, selected)) throw new Error(`Expected ${shownOptions(expected)}, but ${shownOptions(selected)} is chosen.`);
   return [element];
+}
+
+function expectedOption(options: readonly ChoiceOption[], choice: string, { offered, shownTextWord }: ChoiceWords): ChoiceOption {
+  const option = choiceAmong(options, choice);
+  if (option === undefined) throw new Error(`None of its ${offered} has the value or the ${shownTextWord} "${choice}". It offers ${shownOptions(options)}.`);
+  return option;
+}
+
+function sameOptions(expected: readonly ChoiceOption[], selected: readonly ChoiceOption[]): boolean {
+  const written = (options: readonly ChoiceOption[]) => JSON.stringify(options.map(({ value, label }) => JSON.stringify([value, label])).sort());
+  return written(expected) === written(selected);
+}
+
+function shownOptions(options: readonly ChoiceOption[]): string {
+  return options.length === 0 ? 'none' : options.map(choiceShown).join(', ');
 }
 
 // The remedy is in the message: a check that finds no message cannot tell a page that shows none from one that does not link it.

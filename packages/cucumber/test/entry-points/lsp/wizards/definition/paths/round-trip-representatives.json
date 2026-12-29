@@ -2,7 +2,7 @@
  {
   "project": "storefront",
   "file": "steps/actors.steps.ts",
-  "line": 12,
+  "line": 13,
   "pattern": "the {customer}'s session has expired",
   "writing": {
    "family": "ActorHasInvalidCredentials",
@@ -14,7 +14,7 @@
  {
   "project": "storefront",
   "file": "steps/actors.steps.ts",
-  "line": 8,
+  "line": 9,
   "pattern": "the {actor} is signed in as a merchandiser",
   "writing": {
    "family": "ActorHasRoles",
@@ -37,24 +37,12 @@
   }
  },
  {
-  "project": "orders",
-  "file": "steps/actor.steps.ts",
-  "line": 3,
-  "pattern": "{actorName} is a {actorType}",
-  "writing": {
-   "family": "ActorIs",
-   "traits": [
-    "type of the suite"
-   ]
-  }
- },
- {
   "project": "storefront",
   "file": "steps/orders.steps.ts",
   "line": 65,
   "pattern": "the {customer} checks out",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{type of actor}"
    ]
@@ -66,7 +54,7 @@
   "line": 40,
   "pattern": "a/the {actor} opens the product {sku:string}",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}",
     "quoted value",
@@ -80,10 +68,22 @@
   "line": 79,
   "pattern": "the {actor} looks at photo {index:int}",
   "writing": {
-   "family": "ActorPerforms · acts on the screen",
+   "family": "ActorInteractsWithUI",
    "traits": [
     "{actor}",
     "number"
+   ]
+  }
+ },
+ {
+  "project": "orders",
+  "file": "steps/actor.steps.ts",
+  "line": 3,
+  "pattern": "{actorName} is a {actorType}",
+  "writing": {
+   "family": "ActorIs",
+   "traits": [
+    "type of the suite"
    ]
   }
  },
@@ -160,7 +160,7 @@
  {
   "project": "storefront",
   "file": "steps/actors.steps.ts",
-  "line": 6,
+  "line": 7,
   "pattern": "the {actor} is signed in",
   "writing": {
    "family": "ActorSignedIn",
@@ -213,31 +213,6 @@
   "pattern": "it is {time:string} for the customer",
   "writing": {
    "family": "BrowserIs",
-   "traits": [
-    "actor in clear",
-    "quoted value"
-   ]
-  }
- },
- {
-  "project": "notifications",
-  "file": "steps/notification.steps.ts",
-  "line": 21,
-  "pattern": "inventory announces a stock shortage:",
-  "writing": {
-   "family": "EventReceived · deliver",
-   "traits": [
-    "doc string"
-   ]
-  }
- },
- {
-  "project": "shipping",
-  "file": "steps/shipping.steps.ts",
-  "line": 61,
-  "pattern": "orders announces that the order {orderId:string} of {customer:string} is cancelled",
-  "writing": {
-   "family": "EventReceived · deliver",
    "traits": [
     "actor in clear",
     "quoted value"
@@ -435,7 +410,7 @@
   "line": 181,
   "pattern": "inventory is never called",
   "writing": {
-   "family": "Fact · notRequested ExternalAPI",
+   "family": "Fact · notRequested ExternalApi",
    "traits": []
   }
  },
@@ -537,7 +512,7 @@
   "line": 71,
   "pattern": "orders received no gift wrapping",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": []
   }
  },
@@ -547,7 +522,7 @@
   "line": 168,
   "pattern": "inventory is asked to reserve {quantity:int} {sku:string} for {customer}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "{type of actor}",
     "quoted value",
@@ -561,7 +536,7 @@
   "line": 126,
   "pattern": "the carrier is asked for a label for the order {reference:string}",
   "writing": {
-   "family": "Fact · requested ExternalAPI",
+   "family": "Fact · requested ExternalApi",
    "traits": [
     "actor in clear",
     "quoted value"
@@ -574,7 +549,7 @@
   "line": 188,
   "pattern": "the order {orderId:string} is refunded",
   "writing": {
-   "family": "Fact · requested ExternalAPI · updatedIn SqlDatabase",
+   "family": "Fact · requested ExternalApi · updatedIn SqlDatabase",
    "traits": [
     "quoted value",
     "names a table"
@@ -646,7 +621,7 @@
  {
   "project": "storefront",
   "file": "steps/account.steps.ts",
-  "line": 30,
+  "line": 31,
   "pattern": "the account lists:",
   "writing": {
    "family": "Fact · shown not a system",
@@ -792,6 +767,31 @@
     "{actor}",
     "number",
     "optional or alternative text"
+   ]
+  }
+ },
+ {
+  "project": "notifications",
+  "file": "steps/notification.steps.ts",
+  "line": 21,
+  "pattern": "inventory announces a stock shortage:",
+  "writing": {
+   "family": "MessageReceived · deliver",
+   "traits": [
+    "doc string"
+   ]
+  }
+ },
+ {
+  "project": "shipping",
+  "file": "steps/shipping.steps.ts",
+  "line": 61,
+  "pattern": "orders announces that the order {orderId:string} of {customer:string} is cancelled",
+  "writing": {
+   "family": "MessageReceived · deliver",
+   "traits": [
+    "actor in clear",
+    "quoted value"
    ]
   }
  },
@@ -984,7 +984,7 @@
   "line": 58,
   "pattern": "inventory is unavailable",
   "writing": {
-   "family": "State · applyIn ExternalAPI",
+   "family": "State · applyIn ExternalApi",
    "traits": []
   }
  },
@@ -994,7 +994,7 @@
   "line": 33,
   "pattern": "orders is unavailable",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": []
   }
  },
@@ -1004,7 +1004,7 @@
   "line": 15,
   "pattern": "catalog sells in {category:string}:",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value",
     "data table"
@@ -1017,7 +1017,7 @@
   "line": 34,
   "pattern": "the customer's account no longer exists",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "actor in clear"
    ]
@@ -1029,7 +1029,7 @@
   "line": 14,
   "pattern": "the catalog sells {sku:string} at {price:float}",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation",
+   "family": "State · applyIn ExternalApi operation",
    "traits": [
     "quoted value",
     "number"
@@ -1042,7 +1042,7 @@
   "line": 66,
   "pattern": "{customer} paid the order {orderId:string}, since cancelled",
   "writing": {
-   "family": "State · applyIn ExternalAPI operation · applyIn SqlDatabase",
+   "family": "State · applyIn ExternalApi operation · applyIn SqlDatabase",
    "traits": [
     "{type of actor}",
     "quoted value",

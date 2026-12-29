@@ -1,8 +1,12 @@
 import { createServer, request, type Server } from 'node:http';
 import { afterEach, describe, expect, it } from 'vitest';
+import { ServerAccess } from '../../../src/entry-points/server/access/server-access';
+import { RIGHT_HEADER } from '../../../src/report/shell/served/page-right';
 import { RunChannel } from '../../../src/entry-points/server/runs/run-channel';
 import { isSameOrigin, serveReport } from '../../../src/entry-points/server/serve';
 
+const access = new ServerAccess('the-token');
+const WITH_A_RIGHT = { [RIGHT_HEADER]: 'the-token' };
 const servers: Server[] = [];
 afterEach(async () => {
   await Promise.all(servers.splice(0).map((server) => new Promise((resolve) => server.close(resolve))));
@@ -19,7 +23,7 @@ async function freePort(): Promise<number> {
 
 function serve(port: number, onPortTaken?: (taken: number, used: number) => void, channel = new RunChannel({ run: async () => true })): Promise<string> {
   return new Promise((resolve) => {
-    servers.push(serveReport(() => 'page', resolve, { runs: () => channel, listening: { port, ...(onPortTaken ? { onPortTaken } : {}) } }));
+    servers.push(serveReport(() => 'page', resolve, { access, runs: () => channel, listening: { port, ...(onPortTaken ? { onPortTaken } : {}) } }));
   });
 }
 
@@ -46,7 +50,7 @@ describe('a request that acts on the served report', () => {
   it('is refused from another origin: any page in the browser may aim at localhost', async () => {
     const url = await serve(await freePort());
 
-    const response = await fetch(new URL('/run', url), { method: 'POST', headers: { origin: 'https://evil.example' } });
+    const response = await fetch(new URL('/run', url), { method: 'POST', headers: { ...WITH_A_RIGHT, origin: 'https://evil.example' } });
 
     expect(response.status).toBe(403);
   });
@@ -54,7 +58,7 @@ describe('a request that acts on the served report', () => {
   it('is taken from the report itself', async () => {
     const url = await serve(await freePort());
 
-    const response = await fetch(new URL('/run', url), { method: 'POST', headers: { origin: url.replace(/\/$/, '') } });
+    const response = await fetch(new URL('/run', url), { method: 'POST', headers: { ...WITH_A_RIGHT, origin: url.replace(/\/$/, '') } });
 
     expect(response.status).toBe(202);
   });
@@ -62,14 +66,14 @@ describe('a request that acts on the served report', () => {
   it('stops the run going on, and answers that there is none to stop otherwise', async () => {
     const channel = new RunChannel({ run: () => new Promise<boolean>(() => undefined), stop: () => undefined });
     const url = await serve(await freePort(), undefined, channel);
-    const stop = () => fetch(new URL('/stop', url), { method: 'POST', headers: { origin: url.replace(/\/$/, '') } });
+    const stop = () => fetch(new URL('/stop', url), { method: 'POST', headers: { ...WITH_A_RIGHT, origin: url.replace(/\/$/, '') } });
 
     expect((await stop()).status).toBe(409);
     channel.start();
     expect((await stop()).status).toBe(202);
   });
 
-  it('counts localhost and 127.0.0.1 on its port as itself, and a request without origin as no browser’s', () => {
+  it('counts localhost and 127.0.0.1 on its port as itself, and leaves a request without origin, no browser’s, to its right', () => {
     expect(isSameOrigin('http://localhost:4242', 4242)).toBe(true);
     expect(isSameOrigin('http://127.0.0.1:4242', 4242)).toBe(true);
     expect(isSameOrigin('http://localhost:4243', 4242)).toBe(false);
@@ -110,6 +114,7 @@ describe('the settings written from the report', () => {
     return new Promise((resolve) => {
       servers.push(
         serveReport(() => 'page', resolve, {
+          access,
           settings: (key, value) => {
             if (key === 'port' && value === '80') return 'Invalid port "80"';
             written.push([key, value]);
@@ -123,7 +128,7 @@ describe('the settings written from the report', () => {
   it('writes a setting the report sends, and answers the refusal of an invalid one', async () => {
     const written: [string, string | undefined][] = [];
     const url = await serveWithSettings(written);
-    const post = (body: object) => fetch(new URL('/settings', url), { method: 'POST', body: JSON.stringify(body) });
+    const post = (body: object) => fetch(new URL('/settings', url), { method: 'POST', headers: WITH_A_RIGHT, body: JSON.stringify(body) });
 
     expect((await post({ key: 'locale', value: 'fr' })).status).toBe(204);
     const refused = await post({ key: 'port', value: '80' });
@@ -136,7 +141,7 @@ describe('the settings written from the report', () => {
     const written: [string, string | undefined][] = [];
     const url = await serveWithSettings(written);
 
-    const response = await fetch(new URL('/settings', url), { method: 'POST', body: 'not json' });
+    const response = await fetch(new URL('/settings', url), { method: 'POST', headers: WITH_A_RIGHT, body: 'not json' });
 
     expect(response.status).toBe(400);
     expect(written).toEqual([]);
@@ -146,6 +151,7 @@ describe('the settings written from the report', () => {
     const url = await new Promise<string>((resolve) => {
       servers.push(
         serveReport(() => 'page', resolve, {
+          access,
           settings: () => {
             throw new Error('the settings file is read-only');
           },
@@ -153,7 +159,7 @@ describe('the settings written from the report', () => {
       );
     });
 
-    const response = await fetch(new URL('/settings', url), { method: 'POST', body: '{"key":"locale","value":"fr"}' });
+    const response = await fetch(new URL('/settings', url), { method: 'POST', headers: WITH_A_RIGHT, body: '{"key":"locale","value":"fr"}' });
 
     expect(response.status).toBe(500);
     expect(await response.text()).toBe('the settings file is read-only');
@@ -164,7 +170,7 @@ describe('the settings written from the report', () => {
     const written: [string, string | undefined][] = [];
     const url = await serveWithSettings(written);
 
-    const response = await fetch(new URL('/settings', url), { method: 'POST', headers: { origin: 'https://evil.example' }, body: '{"key":"locale","value":"fr"}' });
+    const response = await fetch(new URL('/settings', url), { method: 'POST', headers: { ...WITH_A_RIGHT, origin: 'https://evil.example' }, body: '{"key":"locale","value":"fr"}' });
 
     expect(response.status).toBe(403);
     expect(written).toEqual([]);

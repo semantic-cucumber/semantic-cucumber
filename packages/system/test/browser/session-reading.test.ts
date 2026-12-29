@@ -8,7 +8,7 @@ const client: BrowserClient = {
   async currentUrl() {
     return '/';
   },
-  async readStorage() {
+  async readLocalStorage() {
     return {};
   },
   async snapshot(projection) {
@@ -27,6 +27,6 @@ describe('a browser driver', () => {
   // A sign-in by the form is measured only where the session can be read: elsewhere it is not measured, never refused.
   it('says whether its client can read the session the application placed', () => {
     expect(Drivers.browser(client).readsSession()).toBe(false);
-    expect(Drivers.browser({ ...client, readSession: async () => ({ cookies: {}, storage: {} }) }).readsSession()).toBe(true);
+    expect(Drivers.browser({ ...client, readSession: async () => ({ cookies: {}, localStorage: {} }) }).readsSession()).toBe(true);
   });
 });

@@ -1,27 +1,29 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import type { SessionCookie, SessionState } from '@semantic-cucumber/system';
+import type { SessionCookie } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { AnonymousActor, HumanActor, type Credentials } from '../../../src/runtime/actors/actor';
+import { identityOf } from '../../../src/runtime/actors/actor-identity';
 import { authenticationOf, useSessionCapture } from '../../../src/runtime/actors/authentication';
 import { BrowserSessions, difference, type SessionPort } from '../../../src/runtime/front/browser-session';
 
 class FakeBrowser implements SessionPort {
   cookies: Record<string, string | SessionCookie> = {};
-  storage: Record<string, string> = {};
+  localStorage: Record<string, string> = {};
   sessionStorage: Record<string, string> = {};
 
-  async readSession(): Promise<SessionState> {
-    return { cookies: { ...this.cookies }, storage: { ...this.storage }, sessionStorage: { ...this.sessionStorage } };
+  async readSession(): Promise<Adapters.SessionState> {
+    return { cookies: { ...this.cookies }, localStorage: { ...this.localStorage }, sessionStorage: { ...this.sessionStorage } };
   }
 
-  async applySession(session: SessionState): Promise<void> {
+  async applySession(session: Adapters.SessionState): Promise<void> {
     Object.assign(this.cookies, session.cookies);
-    Object.assign(this.storage, session.storage);
+    Object.assign(this.localStorage, session.localStorage);
     Object.assign(this.sessionStorage, session.sessionStorage);
   }
 
-  async removeSession(session: SessionState): Promise<void> {
+  async removeSession(session: Adapters.SessionState): Promise<void> {
     for (const name of Object.keys(session.cookies)) delete this.cookies[name];
-    for (const key of Object.keys(session.storage)) delete this.storage[key];
+    for (const key of Object.keys(session.localStorage)) delete this.localStorage[key];
     for (const key of Object.keys(session.sessionStorage ?? {})) delete this.sessionStorage[key];
   }
 }
@@ -42,6 +44,20 @@ function setUp() {
 afterEach(() => useSessionCapture(undefined));
 
 describe('the actor’s session in the browser', () => {
+  it('arrives with the local and session storage the credentials of the actor declare', async () => {
+    const { browser, sessions } = setUp();
+    class Returning extends HumanActor {
+      override credentials(): Credentials {
+        return { localStorage: { theme: 'dark' }, sessionStorage: { cartId: '42' } };
+      }
+    }
+
+    await sessions.prepare(new Returning('member', 'member'));
+
+    expect(browser.localStorage).toEqual({ theme: 'dark' });
+    expect(browser.sessionStorage).toEqual({ cartId: '42' });
+  });
+
   it('sets the session of the acting actor', async () => {
     const { browser, sessions } = setUp();
 
@@ -103,7 +119,7 @@ describe('the actor’s session in the browser', () => {
     authenticationOf(member).signIn();
     await sessions.prepare(member);
 
-    member.signOut();
+    identityOf(member).signOut();
 
     expect((await sessions.prepare(member))?.authenticated).toBe(false);
     expect(browser.cookies).toEqual({});
@@ -126,7 +142,7 @@ describe('the actor’s session in the browser', () => {
         // A gesture of the sign-in itself: it must not ask for the session again.
         await this.sessions.prepare(this);
         this.browser.cookies.auth = 'Alice';
-        this.browser.storage.token = 'jwt';
+        this.browser.localStorage.token = 'jwt';
       }
     }
 
@@ -137,7 +153,7 @@ describe('the actor’s session in the browser', () => {
 
       expect((await sessions.prepare(alice))?.authenticated).toBe(true);
       expect(await authenticationOf(alice).present()).toEqual({
-        credentials: { cookies: { auth: 'Alice' }, storage: { token: 'jwt' } },
+        credentials: { cookies: { auth: 'Alice' }, localStorage: { token: 'jwt' } },
         authenticated: true,
       });
     });
@@ -190,7 +206,7 @@ describe('the actor’s session in the browser', () => {
     it('refuses to call the actor anonymous when its sign-in finds its session already in the browser', async () => {
       const { browser, sessions } = setUp();
       browser.cookies.auth = 'Alice';
-      browser.storage.token = 'jwt';
+      browser.localStorage.token = 'jwt';
       const alice = new GestureMember('Alice', 'member', browser, sessions);
 
       await expect(sessions.prepare(alice)).rejects.toThrow(/"Alice" signed in.*nothing the library could see/s);
@@ -262,7 +278,7 @@ describe('the actor’s session in the browser', () => {
 
       expect(alice.logins).toBe(1);
       expect(browser.cookies).toEqual({ auth: 'Alice' });
-      expect(browser.storage).toEqual({ token: 'jwt' });
+      expect(browser.localStorage).toEqual({ token: 'jwt' });
     });
   });
 
@@ -293,19 +309,19 @@ describe('the session difference', () => {
     const sso = { value: 'Alice-sso', domain: 'idp.example', path: '/' };
     expect(
       difference(
-        { cookies: { sso: { ...sso }, theme: 'dark' }, storage: {}, sessionStorage: { 'oidc.user': 'token' } },
-        { cookies: { sso, theme: 'dark' }, storage: {}, sessionStorage: {} },
+        { cookies: { sso: { ...sso }, theme: 'dark' }, localStorage: {}, sessionStorage: { 'oidc.user': 'token' } },
+        { cookies: { sso, theme: 'dark' }, localStorage: {}, sessionStorage: {} },
       ),
-    ).toEqual({ cookies: {}, storage: {}, sessionStorage: { 'oidc.user': 'token' } });
+    ).toEqual({ cookies: {}, localStorage: {}, sessionStorage: { 'oidc.user': 'token' } });
   });
 
   it('keeps only what is set or changed', () => {
 
     expect(
       difference(
-        { cookies: { theme: 'dark', auth: 'Alice' }, storage: { token: 'new' } },
-        { cookies: { theme: 'dark' }, storage: { token: 'old' } },
+        { cookies: { theme: 'dark', auth: 'Alice' }, localStorage: { token: 'new' } },
+        { cookies: { theme: 'dark' }, localStorage: { token: 'old' } },
       ),
-    ).toEqual({ cookies: { auth: 'Alice' }, storage: { token: 'new' }, sessionStorage: {} });
+    ).toEqual({ cookies: { auth: 'Alice' }, localStorage: { token: 'new' }, sessionStorage: {} });
   });
 });

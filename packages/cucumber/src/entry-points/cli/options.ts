@@ -9,6 +9,7 @@ import type { RouteReading } from '../../model/judgements/project/route-reading'
 import { shownPath } from '../../configuration/project/shown-path';
 import { resolveIntegrationBase } from '../../configuration/project/integration-base';
 import type { Console } from './console';
+import { EXIT_CODE, type ExitCode } from './exit-code';
 import type { ProjectSources, RouteOptions } from './command-line/project-options';
 
 /**
@@ -55,6 +56,24 @@ export function routesNotice(console: Console, translate: Translate<MessageKey>)
     announcedRouteSources.add(source);
     console.err(routeSourceNotice(source, shownPath(source), translate));
   };
+}
+
+/** Why a page or a model cannot be written, said, and the code it ends with. A usual run file may be missing: no one named it. */
+export function refusalToRead(
+  asked: { readonly command: string; readonly sources: Pick<ProjectSources, 'root' | 'features'>; readonly fromRun: string | undefined },
+  analysis: { readonly featureFiles: number },
+  console: Console,
+  translate: Translate<MessageKey>,
+): ExitCode | undefined {
+  if (analysis.featureFiles === 0) {
+    console.err(nothingAnalysed(asked.command, asked.sources, translate));
+    return EXIT_CODE.nothingToTest;
+  }
+  if (asked.fromRun !== undefined && !fs.existsSync(path.resolve(asked.fromRun))) {
+    console.err(translate('cli.fileNotFound', { path: path.resolve(asked.fromRun) }));
+    return EXIT_CODE.refused;
+  }
+  return undefined;
 }
 
 /** Nothing analysed, and how to point the command that was run at the scenarios — not `check` for every one. */

@@ -2,10 +2,9 @@ import { frontOfModel } from './applications/front-model';
 import fs from 'node:fs';
 import path from 'node:path';
 import { resolveIntegrationBase } from '../../configuration/project/integration-base';
-import { projectName } from './project-name';
+import { projectFolderOf, projectName } from './project-name';
 import { loadRunConfig } from '../../configuration/project/run-config';
-import { modelFileName } from '../../model/facts/run/frozen-model';
-import { ReportsLayout } from '../../configuration/project/reports-layout';
+import { ReportsLayout, modelFileName } from '../../configuration/project/reports-layout';
 import type { ProjectLaunch } from './project-launch';
 import type { ProjectUse } from './project-registry';
 
@@ -29,11 +28,9 @@ export function projectInPlace(place: CommandPlace): ProjectInPlace | undefined 
   const config = loadRunConfig(place.cwd);
   const base = resolveIntegrationBase(path.resolve(place.cwd, place.rootGiven ? place.root : (config.root ?? place.root)));
   if (!['features', 'semantics'].some((folder) => fs.existsSync(path.join(base, folder)))) return undefined;
-  const fromCwd = path.relative(place.cwd, base);
-  const insideCwd = !fromCwd.startsWith('..') && !path.isAbsolute(fromCwd);
   return {
-    // The folder the project is worked from, where its reports land; a suite reached by --root from elsewhere is its own.
-    path: insideCwd ? place.cwd : base,
+    // The folder the project is worked from, where its reports land; a suite reached by --root from elsewhere has its own.
+    path: projectFolderOf(base, place.cwd),
     name: projectName(base, place.cwd),
     reports: ReportsLayout.ofRun(place.cwd, place.reports, config.reports).folder,
   };

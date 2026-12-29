@@ -17,8 +17,15 @@
    "description": "Read a photo",
    "items": [
     {
-     "choices": [],
-     "compare": null,
+     "choices": [
+      {
+       "index": 1,
+       "title": "the photo API serves the photo \"7\" from \"fixtures/lighthouse.png\""
+      }
+     ],
+     "compare": {
+      "key": "apis.compareWith"
+     },
      "context": {
       "key": "apis.contextOne",
       "params": {
@@ -50,7 +57,44 @@
        "kind": "samples"
       }
      },
-     "sample": "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":200,\"responseFile\":{\"name\":\"fixtures/lighthouse.png\",\"contentType\":\"image/png\",\"size\":73},\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36\",\"sec-ch-ua\":\"\\\"Chromium\\\";v=\\\"158\\\", \\\"Not.A/Brand\\\";v=\\\"24\\\", \\\"HeadlessChrome\\\";v=\\\"158\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"Linux\\\"\"}}",
+     "sample": "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":200,\"responseFile\":{\"name\":\"fixtures/lighthouse.png\",\"contentType\":\"image/png\",\"size\":73},\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}",
+     "title": "the photo API serves the photo \"7\" from \"fixtures/lighthouse.png\""
+    },
+    {
+     "choices": [
+      {
+       "index": 0,
+       "title": "the photo API serves the photo \"7\" from \"fixtures/lighthouse.png\""
+      }
+     ],
+     "compare": {
+      "key": "apis.compareWith"
+     },
+     "context": {
+      "key": "apis.contextOne",
+      "params": {
+       "name": "The page tells that the photo API was put down after it served the photo"
+      }
+     },
+     "response": {
+      "samples": {
+       "items": [
+        {
+         "body": null,
+         "kind": "request",
+         "method": "GET",
+         "response": null,
+         "status": {
+          "code": 503,
+          "tone": "caution"
+         },
+         "url": "http://localhost:3910/api/photos/7"
+        }
+       ],
+       "kind": "samples"
+      }
+     },
+     "sample": "{\"url\":\"http://localhost:3910/api/photos/7\",\"method\":\"GET\",\"bodyText\":\"\",\"responseStatus\":503,\"responseBodyText\":\"\",\"headers\":{\"accept\":\"*/*\",\"referer\":\"http://localhost:3910/photos\",\"user-agent\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36\",\"sec-ch-ua\":\"\\\"HeadlessChrome\\\";v=\\\"153\\\", \\\"Not_A Brand\\\";v=\\\"8\\\", \\\"Chromium\\\";v=\\\"153\\\"\",\"sec-ch-ua-mobile\":\"?0\",\"sec-ch-ua-platform\":\"\\\"macOS\\\"\"}}",
      "title": "the photo API serves the photo \"7\" from \"fixtures/lighthouse.png\""
     }
    ],
@@ -79,7 +123,7 @@
            {
             "key": "apis.mockedIn",
             "params": {
-             "count": 1
+             "count": 2
             }
            }
           ]

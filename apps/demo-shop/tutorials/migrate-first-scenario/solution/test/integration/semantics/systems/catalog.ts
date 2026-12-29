@@ -1,6 +1,6 @@
 import { Operation, Systems } from '@semantic-cucumber/system';
 
-export const catalog = Systems.ExternalAPI.create({
+export const catalog = Systems.ExternalApi.create({
   name: 'catalog',
   operations: {
     readProduct: Operation.query({

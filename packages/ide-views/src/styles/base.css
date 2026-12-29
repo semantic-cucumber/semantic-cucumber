@@ -1,0 +1,4 @@
+:root { color-scheme: light dark; --line: var(--sc-panel-border, rgb(128 128 128 / 35%)); --muted: var(--sc-descriptionForeground); --accent: var(--sc-focusBorder, #3794ff);
+  --warn: var(--sc-editorWarning-foreground, #d29922); --ok: var(--sc-testing-iconPassed, #3fb950); --ko: var(--sc-testing-iconFailed, #f85149);
+  --card: var(--sc-editorWidget-background, var(--sc-editor-background)); }
+.said-apart { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

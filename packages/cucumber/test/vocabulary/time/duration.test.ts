@@ -1,6 +1,6 @@
 import { ParameterType, ParameterTypeRegistry } from '@cucumber/cucumber-expressions';
 import { describe, expect, it } from 'vitest';
-import { Instant } from '@semantic-cucumber/system';
+import { Instant } from '../../../src/vocabulary/time/instant';
 import { parseDuration } from '../../../src/vocabulary/time/duration';
 import { ScenarioClock } from '../../../src/vocabulary/time/scenario-clock';
 import { builtInSlotTypes } from '../../../src/vocabulary/slots/built-in-slot-types';

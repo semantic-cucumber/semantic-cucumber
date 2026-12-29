@@ -1,5 +1,6 @@
 import type { RecordedPageScope } from '../../vocabulary/page-scope';
 import type { ScenarioIdentity } from '../../vocabulary/scenario-identity';
+import { forgetRecordsOf } from '../observation/attempts/forget-records';
 
 export interface ScenarioPageScopes extends ScenarioIdentity {
   readonly pageScopes: readonly RecordedPageScope[];
@@ -23,6 +24,9 @@ export const pageScopesLog = {
   },
   snapshot(): readonly ScenarioPageScopes[] {
     return records();
+  },
+  forget(scenario: ScenarioIdentity): void {
+    forgetRecordsOf(records(), scenario);
   },
   reset(): void {
     records().length = 0;

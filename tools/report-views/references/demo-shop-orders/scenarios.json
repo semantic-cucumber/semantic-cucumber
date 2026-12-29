@@ -30,7 +30,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-1/cancel\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"o-1\\\",\\n  \\\"status\\\": \\\"CANCELLED\\\"\\n}\"}"
+       ],
+       "system": "POST /orders/o-1/cancel"
+      }
+     ]
     },
     "inputs": [
      {
@@ -107,7 +118,7 @@
          "kind": "entries"
         },
         "samples": [
-         "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+         "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":204,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
         ],
         "system": "inventory:reservations:releaseStock",
         "systemKey": "inventory:reservations"
@@ -196,6 +207,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-1/cancel\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"o-1\\\",\\n  \\\"status\\\": \\\"CANCELLED\\\"\\n}\"}"
+      ],
+      "system": "POST /orders/o-1/cancel"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -251,7 +273,7 @@
       },
       "kind": "tile",
       "label": {
-       "systemLabel": "Event"
+       "systemLabel": "Message bus"
       },
       "payloads": [
        {
@@ -286,7 +308,7 @@
          "kind": "entries"
         },
         "samples": [
-         "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+         "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":204,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
         ],
         "system": "inventory:reservations:releaseStock",
         "systemKey": "inventory:reservations"
@@ -453,7 +475,7 @@
           "kind": "entries"
          },
          "samples": [
-          "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+          "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":204,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
          ],
          "system": "inventory:reservations:releaseStock",
          "systemKey": "inventory:reservations"
@@ -541,7 +563,7 @@
           "kind": "entries"
          },
          "samples": [
-          "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+          "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":204,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
          ],
          "system": "inventory:reservations:releaseStock",
          "systemKey": "inventory:reservations"
@@ -723,7 +745,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-1/cancel\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"o-1\\\",\\n  \\\"status\\\": \\\"CANCELLED\\\"\\n}\"}"
+       ],
+       "system": "POST /orders/o-1/cancel"
+      }
+     ]
     },
     "inputs": [
      {
@@ -800,7 +833,7 @@
          "kind": "entries"
         },
         "samples": [
-         "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+         "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":204,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
         ],
         "system": "inventory:reservations:releaseStock",
         "systemKey": "inventory:reservations"
@@ -889,6 +922,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-1/cancel\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"o-1\\\",\\n  \\\"status\\\": \\\"CANCELLED\\\"\\n}\"}"
+      ],
+      "system": "POST /orders/o-1/cancel"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -944,7 +988,7 @@
       },
       "kind": "tile",
       "label": {
-       "systemLabel": "Event"
+       "systemLabel": "Message bus"
       },
       "payloads": [
        {
@@ -979,7 +1023,7 @@
          "kind": "entries"
         },
         "samples": [
-         "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+         "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":204,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
         ],
         "system": "inventory:reservations:releaseStock",
         "systemKey": "inventory:reservations"
@@ -1172,7 +1216,7 @@
           "kind": "entries"
          },
          "samples": [
-          "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+          "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":204,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
          ],
          "system": "inventory:reservations:releaseStock",
          "systemKey": "inventory:reservations"
@@ -1260,7 +1304,7 @@
           "kind": "entries"
          },
          "samples": [
-          "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":200,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
+          "{\"url\":\"/releases\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-1\\\",\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"inventory:reservations:releaseStock-scenario\"},\"responseStatus\":204,\"responseBodyText\":\"\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"authorization\":\"<redacted>\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"47\"},\"body\":{\"orderId\":\"o-1\",\"sku\":\"mug-blue\",\"quantity\":1}}"
          ],
          "system": "inventory:reservations:releaseStock",
          "systemKey": "inventory:reservations"
@@ -1442,7 +1486,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-2/cancel\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"o-2\\\",\\n  \\\"status\\\": \\\"CANCELLED\\\"\\n}\"}"
+       ],
+       "system": "POST /orders/o-2/cancel"
+      }
+     ]
     },
     "inputs": [
      {
@@ -1572,7 +1627,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "inventory:reservations"
+      "sub": "reservations",
+      "system": "inventory:reservations",
+      "title": "Inventory"
      }
     ],
     "returns": [],
@@ -1593,6 +1650,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-2/cancel\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"o-2\\\",\\n  \\\"status\\\": \\\"CANCELLED\\\"\\n}\"}"
+      ],
+      "system": "POST /orders/o-2/cancel"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -1649,7 +1717,7 @@
       },
       "kind": "tile",
       "label": {
-       "systemLabel": "Event"
+       "systemLabel": "Message bus"
       },
       "payloads": [
        {
@@ -1723,6 +1791,10 @@
      {
       "check": "verified",
       "family": "partner",
+      "heading": {
+       "backend": "inventory",
+       "sub": "reservations"
+      },
       "kind": "absence",
       "label": "inventory is never called",
       "system": "inventory:reservations"
@@ -2035,7 +2107,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-1/cancel\",\"responseStatus\":\"502\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"o-1\\\",\\n  \\\"status\\\": \\\"CONFIRMED\\\",\\n  \\\"error\\\": \\\"inventory refused to release the stock: HTTP 503\\\"\\n}\"}"
+       ],
+       "system": "POST /orders/o-1/cancel"
+      }
+     ]
     },
     "inputs": [
      {
@@ -2107,7 +2190,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:audit"
+      "sub": null,
+      "system": "db:audit",
+      "title": "audit"
      },
      {
       "check": "verified",
@@ -2117,7 +2202,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      }
     ],
     "returns": [
@@ -2162,6 +2249,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-1/cancel\",\"responseStatus\":\"502\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"o-1\\\",\\n  \\\"status\\\": \\\"CONFIRMED\\\",\\n  \\\"error\\\": \\\"inventory refused to release the stock: HTTP 503\\\"\\n}\"}"
+      ],
+      "system": "POST /orders/o-1/cancel"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -2238,6 +2336,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "audit"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:audit"
@@ -2245,6 +2347,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:orders"
@@ -2553,7 +2659,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-1/cancel\",\"responseStatus\":\"401\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Signing in is required.\\\"\\n}\"}"
+       ],
+       "system": "POST /orders/o-1/cancel"
+      }
+     ]
     },
     "inputs": [
      {
@@ -2596,7 +2713,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:audit"
+      "sub": null,
+      "system": "db:audit",
+      "title": "audit"
      },
      {
       "check": "verified",
@@ -2606,7 +2725,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      }
     ],
     "returns": [],
@@ -2627,6 +2748,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-1/cancel\",\"responseStatus\":\"401\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Signing in is required.\\\"\\n}\"}"
+      ],
+      "system": "POST /orders/o-1/cancel"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -2677,6 +2809,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "audit"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:audit"
@@ -2684,6 +2820,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:orders"
@@ -2905,7 +3045,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-1/cancel\",\"responseStatus\":\"403\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Not allowed on this order.\\\"\\n}\"}"
+       ],
+       "system": "POST /orders/o-1/cancel"
+      }
+     ]
     },
     "inputs": [
      {
@@ -2948,7 +3099,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:audit"
+      "sub": null,
+      "system": "db:audit",
+      "title": "audit"
      },
      {
       "check": "verified",
@@ -2958,7 +3111,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      }
     ],
     "returns": [],
@@ -2979,6 +3134,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-1/cancel\",\"responseStatus\":\"403\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Not allowed on this order.\\\"\\n}\"}"
+      ],
+      "system": "POST /orders/o-1/cancel"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -3029,6 +3195,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "audit"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:audit"
@@ -3036,6 +3206,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:orders"
@@ -3267,7 +3441,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-404/cancel\",\"responseStatus\":\"404\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No order o-404.\\\"\\n}\"}"
+       ],
+       "system": "POST /orders/o-404/cancel"
+      }
+     ]
     },
     "inputs": [
      {
@@ -3310,7 +3495,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:audit"
+      "sub": null,
+      "system": "db:audit",
+      "title": "audit"
      },
      {
       "check": "verified",
@@ -3320,7 +3507,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      },
      {
       "check": "verified",
@@ -3330,7 +3519,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "inventory:reservations"
+      "sub": "reservations",
+      "system": "inventory:reservations",
+      "title": "Inventory"
      }
     ],
     "returns": [],
@@ -3351,6 +3542,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-404/cancel\",\"responseStatus\":\"404\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No order o-404.\\\"\\n}\"}"
+      ],
+      "system": "POST /orders/o-404/cancel"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -3401,6 +3603,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "audit"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:audit"
@@ -3408,6 +3614,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:orders"
@@ -3415,6 +3625,10 @@
      {
       "check": "verified",
       "family": "partner",
+      "heading": {
+       "backend": "inventory",
+       "sub": "reservations"
+      },
       "kind": "absence",
       "label": "inventory is never called",
       "system": "inventory:reservations"
@@ -3650,7 +3864,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-1/hide\",\"responseStatus\":\"204\"}"
+       ],
+       "system": "POST /orders/o-1/hide"
+      }
+     ]
     },
     "inputs": [
      {
@@ -3732,6 +3957,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-1/hide\",\"responseStatus\":\"204\"}"
+      ],
+      "system": "POST /orders/o-1/hide"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4012,7 +4248,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-2/hide\",\"responseStatus\":\"204\"}"
+       ],
+       "system": "POST /orders/o-2/hide"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4055,7 +4302,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:audit"
+      "sub": null,
+      "system": "db:audit",
+      "title": "audit"
      },
      {
       "check": "verified",
@@ -4065,7 +4314,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      }
     ],
     "returns": [],
@@ -4086,6 +4337,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-2/hide\",\"responseStatus\":\"204\"}"
+      ],
+      "system": "POST /orders/o-2/hide"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4136,6 +4398,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "audit"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:audit"
@@ -4143,6 +4409,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:orders"
@@ -4348,7 +4618,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-3/hide\",\"responseStatus\":\"401\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Signing in is required.\\\"\\n}\"}"
+       ],
+       "system": "POST /orders/o-3/hide"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4391,7 +4672,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:audit"
+      "sub": null,
+      "system": "db:audit",
+      "title": "audit"
      },
      {
       "check": "verified",
@@ -4401,7 +4684,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      }
     ],
     "returns": [],
@@ -4422,6 +4707,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-3/hide\",\"responseStatus\":\"401\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Signing in is required.\\\"\\n}\"}"
+      ],
+      "system": "POST /orders/o-3/hide"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4472,6 +4768,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "audit"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:audit"
@@ -4479,6 +4779,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:orders"
@@ -4700,7 +5004,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/orders\",\"responseStatus\":\"200\",\"responseBodyText\":\"[\\n  {\\n    \\\"id\\\": \\\"o-2\\\",\\n    \\\"customer\\\": \\\"alice@demo-shop.test\\\",\\n    \\\"sku\\\": \\\"mug-blue\\\",\\n    \\\"quantity\\\": 1,\\n    \\\"status\\\": \\\"CANCELLED\\\",\\n    \\\"unitPrice\\\": 0,\\n    \\\"giftWrap\\\": false\\n  },\\n  {\\n    \\\"id\\\": \\\"o-1\\\",\\n    \\\"customer\\\": \\\"alice@demo-shop.test\\\",\\n    \\\"sku\\\": \\\"mug-blue\\\",\\n    \\\"quantity\\\": 1,\\n    \\\"status\\\": \\\"CONFIRMED\\\",\\n    \\\"unitPrice\\\": 0,\\n    \\\"giftWrap\\\": false\\n  }\\n]\"}"
+       ],
+       "system": "GET /orders"
+      }
+     ]
     },
     "inputs": [
      {
@@ -4756,6 +5071,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/orders\",\"responseStatus\":\"200\",\"responseBodyText\":\"[\\n  {\\n    \\\"id\\\": \\\"o-2\\\",\\n    \\\"customer\\\": \\\"alice@demo-shop.test\\\",\\n    \\\"sku\\\": \\\"mug-blue\\\",\\n    \\\"quantity\\\": 1,\\n    \\\"status\\\": \\\"CANCELLED\\\",\\n    \\\"unitPrice\\\": 0,\\n    \\\"giftWrap\\\": false\\n  },\\n  {\\n    \\\"id\\\": \\\"o-1\\\",\\n    \\\"customer\\\": \\\"alice@demo-shop.test\\\",\\n    \\\"sku\\\": \\\"mug-blue\\\",\\n    \\\"quantity\\\": 1,\\n    \\\"status\\\": \\\"CONFIRMED\\\",\\n    \\\"unitPrice\\\": 0,\\n    \\\"giftWrap\\\": false\\n  }\\n]\"}"
+      ],
+      "system": "GET /orders"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -4989,7 +5315,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/orders\",\"responseStatus\":\"200\",\"responseBodyText\":\"[\\n  {\\n    \\\"id\\\": \\\"o-1\\\",\\n    \\\"customer\\\": \\\"alice@demo-shop.test\\\",\\n    \\\"sku\\\": \\\"mug-blue\\\",\\n    \\\"quantity\\\": 1,\\n    \\\"status\\\": \\\"CONFIRMED\\\",\\n    \\\"unitPrice\\\": 0,\\n    \\\"giftWrap\\\": false\\n  }\\n]\"}"
+       ],
+       "system": "GET /orders"
+      }
+     ]
     },
     "inputs": [
      {
@@ -5045,6 +5382,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/orders\",\"responseStatus\":\"200\",\"responseBodyText\":\"[\\n  {\\n    \\\"id\\\": \\\"o-1\\\",\\n    \\\"customer\\\": \\\"alice@demo-shop.test\\\",\\n    \\\"sku\\\": \\\"mug-blue\\\",\\n    \\\"quantity\\\": 1,\\n    \\\"status\\\": \\\"CONFIRMED\\\",\\n    \\\"unitPrice\\\": 0,\\n    \\\"giftWrap\\\": false\\n  }\\n]\"}"
+      ],
+      "system": "GET /orders"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5278,7 +5626,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/orders\",\"responseStatus\":\"200\",\"responseBodyText\":\"[]\"}"
+       ],
+       "system": "GET /orders"
+      }
+     ]
     },
     "inputs": [
      {
@@ -5333,6 +5692,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/orders\",\"responseStatus\":\"200\",\"responseBodyText\":\"[]\"}"
+      ],
+      "system": "GET /orders"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5565,7 +5935,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/orders\",\"responseStatus\":\"401\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Signing in is required.\\\"\\n}\"}"
+       ],
+       "system": "GET /orders"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -5593,6 +5974,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/orders\",\"responseStatus\":\"401\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Signing in is required.\\\"\\n}\"}"
+      ],
+      "system": "GET /orders"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5761,7 +6153,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"GET\",\"url\":\"/orders\",\"responseStatus\":\"403\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Only a customer has an order history.\\\"\\n}\"}"
+       ],
+       "system": "GET /orders"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -5789,6 +6192,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"GET\",\"url\":\"/orders\",\"responseStatus\":\"403\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Only a customer has an order history.\\\"\\n}\"}"
+      ],
+      "system": "GET /orders"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -5936,6 +6350,421 @@
    }
   }
  },
+ "ordering/place-order.feature:100|An order sent again under the same idempotency key is not placed twice": {
+  "box": {
+   "scene": {
+    "core": {
+     "draft": null,
+     "kind": {
+      "key": "box.core.useCase"
+     },
+     "name": "Place an order",
+     "status": null,
+     "sub": {
+      "route": true,
+      "text": "POST /orders"
+     }
+    },
+    "handlers": null,
+    "headings": {
+     "inputs": {
+      "key": "box.inputs"
+     },
+     "outputs": {
+      "key": "box.outputs"
+     }
+    },
+    "http": {
+     "codes": [
+      {
+       "code": "200",
+       "tone": "ok"
+      }
+     ],
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"o-1\\\",\\n  \\\"status\\\": \\\"CONFIRMED\\\"\\n}\"}"
+       ],
+       "system": "POST /orders"
+      }
+     ]
+    },
+    "inputs": [
+     {
+      "family": "database",
+      "kind": "tile",
+      "label": "ordersDb",
+      "operation": null,
+      "payloadBadge": "◉ payload",
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2,\"status\":\"CONFIRMED\",\"unit_price\":0,\"visibility\":\"SHOWN\",\"packaging\":\"PLAIN\",\"idempotency_key\":\"k-1\",\"placed_at\":\"<time>\"}"
+        ],
+        "system": "db:orders.orders / db:orders.orders.created",
+        "systemKey": "db:orders.orders",
+        "systemName": "db:orders.orders.created"
+       }
+      ],
+      "state": "plain",
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders",
+      "type": {
+       "key": "systemType.base"
+      }
+     }
+    ],
+    "noInput": null,
+    "noOutput": null,
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "kind": "absence",
+      "label": "no order is recorded",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
+     },
+     {
+      "check": "verified",
+      "family": "partner",
+      "kind": "absence",
+      "label": "inventory is never called",
+      "state": {
+       "key": "box.absenceVerified"
+      },
+      "sub": "reservations",
+      "system": "inventory:reservations",
+      "title": "Inventory"
+     }
+    ],
+    "returns": [],
+    "staticCalls": null,
+    "trigger": {
+     "actors": [
+      {
+       "icon": "person",
+       "kind": {
+        "key": "actorKind.human"
+       },
+       "name": "Customer"
+      }
+     ]
+    },
+    "undeclaredCalls": null,
+    "unmocked": null,
+    "unverifiedCalls": null
+   },
+   "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"200\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"o-1\\\",\\n  \\\"status\\\": \\\"CONFIRMED\\\"\\n}\"}"
+      ],
+      "system": "POST /orders"
+     }
+    ],
+    "core": {
+     "drafts": 0,
+     "kind": "useCase",
+     "name": {
+      "text": "Place an order"
+     },
+     "sub": {
+      "route": "POST /orders"
+     }
+    },
+    "eventTriggered": false,
+    "inputs": [
+     {
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
+      "kind": "tile",
+      "label": {
+       "text": "ordersDb"
+      },
+      "payloads": [
+       {
+        "change": {
+         "count": 1,
+         "kind": "entries"
+        },
+        "samples": [
+         "{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2,\"status\":\"CONFIRMED\",\"unit_price\":0,\"visibility\":\"SHOWN\",\"packaging\":\"PLAIN\",\"idempotency_key\":\"k-1\",\"placed_at\":\"<time>\"}"
+        ],
+        "system": "db:orders.orders / db:orders.orders.created",
+        "systemKey": "db:orders.orders",
+        "systemName": "db:orders.orders.created"
+       }
+      ],
+      "state": "plain",
+      "system": "db:orders"
+     }
+    ],
+    "outcomes": [
+     {
+      "code": "200",
+      "tone": "ok"
+     }
+    ],
+    "outputs": [
+     {
+      "check": "verified",
+      "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
+      "kind": "absence",
+      "label": "no order is recorded",
+      "system": "db:orders"
+     },
+     {
+      "check": "verified",
+      "family": "partner",
+      "heading": {
+       "backend": "inventory",
+       "sub": "reservations"
+      },
+      "kind": "absence",
+      "label": "inventory is never called",
+      "system": "inventory:reservations"
+     }
+    ],
+    "returns": [],
+    "trigger": {
+     "actors": [
+      {
+       "kind": "human",
+       "name": "customer"
+      }
+     ]
+    }
+   }
+  },
+  "script": {
+   "empty": null,
+   "heading": {
+    "key": "explore.scenario.asWritten"
+   },
+   "lines": [
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is a "
+      },
+      {
+       "actor": true,
+       "text": "customer"
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Given",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice placed the order \"o-1\" under the idempotency key \"k-1\""
+      }
+     ],
+     "role": "context",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "ordersDb",
+       "payloads": [],
+       "sub": null,
+       "title": "ordersDb"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": {
+      "key": "gherkin.towardCore"
+     },
+     "error": null,
+     "keyword": "When",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice orders 2 units of \"mug-blue\" again, under the idempotency key \"k-1\""
+      }
+     ],
+     "role": "action",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "Then",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice receives 200"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "Alice is answered the order \"o-1\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "no order is recorded"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "db:orders",
+       "payloads": [],
+       "sub": null,
+       "title": "orders"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
+       "text": "inventory is never called"
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": true,
+       "key": "inventory:reservations",
+       "payloads": [],
+       "sub": "reservations",
+       "title": "Inventory"
+      }
+     ],
+     "warnings": null
+    }
+   ],
+   "title": null
+  },
+  "sequence": {
+   "hint": {
+    "key": "sequence.noneHint"
+   },
+   "kind": "none",
+   "title": {
+    "key": "sequence.none"
+   }
+  }
+ },
  "ordering/place-order.feature:14|The stock is reserved, the order is confirmed": {
   "box": {
    "scene": {
@@ -5967,7 +6796,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"<uuid>\\\",\\n  \\\"status\\\": \\\"CONFIRMED\\\"\\n}\"}"
+       ],
+       "system": "POST /orders"
+      }
+     ]
     },
     "inputs": [
      {
@@ -6126,6 +6966,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":2}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"<uuid>\\\",\\n  \\\"status\\\": \\\"CONFIRMED\\\"\\n}\"}"
+      ],
+      "system": "POST /orders"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -6566,6 +7417,49 @@
      "parts": [
       {
        "actor": false,
+       "text": "the audit trail records the order as \"PLACED\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:audit.events.created",
+       "payloads": [
+        {
+         "change": {
+          "count": 2,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"order_id\":\"<uuid>\",\"event\":\"PLACED\"}",
+          "{\"order_id\":\"<uuid>\",\"event\":\"CONFIRMED\"}"
+         ],
+         "system": "db:audit.events.created",
+         "systemKey": "db:audit.events.created"
+        }
+       ],
+       "sub": "events.created",
+       "title": "audit"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
        "text": "the audit trail records the order as \"CONFIRMED\""
       }
      ],
@@ -6650,7 +7544,7 @@
    }
   }
  },
- "ordering/place-order.feature:25|A gift wrapped order is recorded as such": {
+ "ordering/place-order.feature:26|A gift wrapped order is recorded as such": {
   "box": {
    "scene": {
     "core": {
@@ -6681,7 +7575,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1,\\\"giftWrap\\\":true}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"<uuid>\\\",\\n  \\\"status\\\": \\\"CONFIRMED\\\"\\n}\"}"
+       ],
+       "system": "POST /orders"
+      }
+     ]
     },
     "inputs": [
      {
@@ -6840,6 +7745,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1,\\\"giftWrap\\\":true}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"<uuid>\\\",\\n  \\\"status\\\": \\\"CONFIRMED\\\"\\n}\"}"
+      ],
+      "system": "POST /orders"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -7258,6 +8174,49 @@
      "parts": [
       {
        "actor": false,
+       "text": "the audit trail records the order as \"PLACED\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:audit.events.created",
+       "payloads": [
+        {
+         "change": {
+          "count": 2,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"order_id\":\"<uuid>\",\"event\":\"PLACED\"}",
+          "{\"order_id\":\"<uuid>\",\"event\":\"CONFIRMED\"}"
+         ],
+         "system": "db:audit.events.created",
+         "systemKey": "db:audit.events.created"
+        }
+       ],
+       "sub": "events.created",
+       "title": "audit"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
        "text": "the audit trail records the order as \"CONFIRMED\""
       }
      ],
@@ -7342,7 +8301,7 @@
    }
   }
  },
- "ordering/place-order.feature:35|The stock is short, the order awaits it": {
+ "ordering/place-order.feature:37|The stock is short, the order awaits it": {
   "box": {
    "scene": {
     "core": {
@@ -7373,7 +8332,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-red\\\",\\\"quantity\\\":3}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"<uuid>\\\",\\n  \\\"status\\\": \\\"AWAITING_STOCK\\\"\\n}\"}"
+       ],
+       "system": "POST /orders"
+      }
+     ]
     },
     "inputs": [
      {
@@ -7532,6 +8502,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"201\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-red\\\",\\\"quantity\\\":3}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"<uuid>\\\",\\n  \\\"status\\\": \\\"AWAITING_STOCK\\\"\\n}\"}"
+      ],
+      "system": "POST /orders"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -7908,6 +8889,49 @@
      "parts": [
       {
        "actor": false,
+       "text": "the audit trail records the order as \"PLACED\""
+      }
+     ],
+     "role": "outcome",
+     "state": null,
+     "systems": [
+      {
+       "absent": false,
+       "key": "db:audit.events.created",
+       "payloads": [
+        {
+         "change": {
+          "count": 2,
+          "kind": "entries"
+         },
+         "samples": [
+          "{\"order_id\":\"<uuid>\",\"event\":\"PLACED\"}",
+          "{\"order_id\":\"<uuid>\",\"event\":\"AWAITING_STOCK\"}"
+         ],
+         "system": "db:audit.events.created",
+         "systemKey": "db:audit.events.created"
+        }
+       ],
+       "sub": "events.created",
+       "title": "audit"
+      }
+     ],
+     "warnings": null
+    },
+    {
+     "core": null,
+     "error": null,
+     "keyword": "And",
+     "mark": {
+      "glyph": "✓",
+      "title": {
+       "key": "status.passed"
+      },
+      "tone": "pass"
+     },
+     "parts": [
+      {
+       "actor": false,
        "text": "the audit trail records the order as \"AWAITING_STOCK\""
       }
      ],
@@ -7992,7 +9016,7 @@
    }
   }
  },
- "ordering/place-order.feature:46|Inventory is unavailable, the order stays placed": {
+ "ordering/place-order.feature:49|Inventory is unavailable, the order stays placed": {
   "box": {
    "scene": {
     "core": {
@@ -8023,7 +9047,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"503\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"<uuid>\\\",\\n  \\\"status\\\": \\\"PLACED\\\",\\n  \\\"error\\\": \\\"inventory could not reserve the stock of order <uuid>\\\"\\n}\"}"
+       ],
+       "system": "POST /orders"
+      }
+     ]
     },
     "inputs": [
      {
@@ -8185,6 +9220,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"503\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"<uuid>\\\",\\n  \\\"status\\\": \\\"PLACED\\\",\\n  \\\"error\\\": \\\"inventory could not reserve the stock of order <uuid>\\\"\\n}\"}"
+      ],
+      "system": "POST /orders"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -8643,7 +9689,7 @@
    }
   }
  },
- "ordering/place-order.feature:57|A product the catalogue no longer sells cannot be ordered": {
+ "ordering/place-order.feature:60|A product the catalogue no longer sells cannot be ordered": {
   "box": {
    "scene": {
     "core": {
@@ -8674,7 +9720,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"422\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-old\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"the catalogue does not sell mug-old\\\"\\n}\"}"
+       ],
+       "system": "POST /orders"
+      }
+     ]
     },
     "inputs": [
      {
@@ -8716,7 +9773,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      },
      {
       "check": "verified",
@@ -8726,7 +9785,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "inventory:reservations"
+      "sub": "reservations",
+      "system": "inventory:reservations",
+      "title": "Inventory"
      }
     ],
     "returns": [],
@@ -8747,6 +9808,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"422\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-old\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"the catalogue does not sell mug-old\\\"\\n}\"}"
+      ],
+      "system": "POST /orders"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -8796,6 +9868,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is recorded",
       "system": "db:orders"
@@ -8803,6 +9879,10 @@
      {
       "check": "verified",
       "family": "partner",
+      "heading": {
+       "backend": "inventory",
+       "sub": "reservations"
+      },
       "kind": "absence",
       "label": "inventory is never called",
       "system": "inventory:reservations"
@@ -9012,7 +10092,7 @@
    }
   }
  },
- "ordering/place-order.feature:64|Nothing is recorded while the catalogue is unavailable": {
+ "ordering/place-order.feature:67|Nothing is recorded while the catalogue is unavailable": {
   "box": {
    "scene": {
     "core": {
@@ -9043,7 +10123,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"503\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"the catalogue could not give the price of mug-blue\\\"\\n}\"}"
+       ],
+       "system": "POST /orders"
+      }
+     ]
     },
     "inputs": [
      {
@@ -9087,7 +10178,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      },
      {
       "check": "verified",
@@ -9097,7 +10190,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "inventory:reservations"
+      "sub": "reservations",
+      "system": "inventory:reservations",
+      "title": "Inventory"
      }
     ],
     "returns": [],
@@ -9118,6 +10213,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"503\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"the catalogue could not give the price of mug-blue\\\"\\n}\"}"
+      ],
+      "system": "POST /orders"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -9167,6 +10273,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is recorded",
       "system": "db:orders"
@@ -9174,6 +10284,10 @@
      {
       "check": "verified",
       "family": "partner",
+      "heading": {
+       "backend": "inventory",
+       "sub": "reservations"
+      },
       "kind": "absence",
       "label": "inventory is never called",
       "system": "inventory:reservations"
@@ -9383,7 +10497,7 @@
    }
   }
  },
- "ordering/place-order.feature:71|An invalid order is refused": {
+ "ordering/place-order.feature:74|An invalid order is refused": {
   "box": {
    "scene": {
     "core": {
@@ -9414,7 +10528,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":0}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"quantity must be a positive integer.\\\"\\n}\"}"
+       ],
+       "system": "POST /orders"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -9430,7 +10555,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      },
      {
       "check": "verified",
@@ -9440,7 +10567,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "inventory:reservations"
+      "sub": "reservations",
+      "system": "inventory:reservations",
+      "title": "Inventory"
      }
     ],
     "returns": [],
@@ -9461,6 +10590,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"400\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":0}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"quantity must be a positive integer.\\\"\\n}\"}"
+      ],
+      "system": "POST /orders"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -9483,6 +10623,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is recorded",
       "system": "db:orders"
@@ -9490,6 +10634,10 @@
      {
       "check": "verified",
       "family": "partner",
+      "heading": {
+       "backend": "inventory",
+       "sub": "reservations"
+      },
       "kind": "absence",
       "label": "inventory is never called",
       "system": "inventory:reservations"
@@ -9657,7 +10805,7 @@
    }
   }
  },
- "ordering/place-order.feature:77|A customer who is not signed in cannot order": {
+ "ordering/place-order.feature:80|A customer who is not signed in cannot order": {
   "box": {
    "scene": {
     "core": {
@@ -9688,7 +10836,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"A signed-in customer is required.\\\"\\n}\"}"
+       ],
+       "system": "POST /orders"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -9704,7 +10863,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      },
      {
       "check": "verified",
@@ -9714,7 +10875,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "inventory:reservations"
+      "sub": "reservations",
+      "system": "inventory:reservations",
+      "title": "Inventory"
      }
     ],
     "returns": [],
@@ -9735,6 +10898,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"A signed-in customer is required.\\\"\\n}\"}"
+      ],
+      "system": "POST /orders"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -9757,6 +10931,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is recorded",
       "system": "db:orders"
@@ -9764,6 +10942,10 @@
      {
       "check": "verified",
       "family": "partner",
+      "heading": {
+       "backend": "inventory",
+       "sub": "reservations"
+      },
       "kind": "absence",
       "label": "inventory is never called",
       "system": "inventory:reservations"
@@ -9953,7 +11135,7 @@
    }
   }
  },
- "ordering/place-order.feature:84|Support cannot place an order": {
+ "ordering/place-order.feature:87|Support cannot place an order": {
   "box": {
    "scene": {
     "core": {
@@ -9984,7 +11166,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"403\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Only a customer places an order.\\\"\\n}\"}"
+       ],
+       "system": "POST /orders"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -10000,7 +11193,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      },
      {
       "check": "verified",
@@ -10010,7 +11205,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "inventory:reservations"
+      "sub": "reservations",
+      "system": "inventory:reservations",
+      "title": "Inventory"
      }
     ],
     "returns": [],
@@ -10031,6 +11228,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"403\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Only a customer places an order.\\\"\\n}\"}"
+      ],
+      "system": "POST /orders"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -10053,6 +11261,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is recorded",
       "system": "db:orders"
@@ -10060,6 +11272,10 @@
      {
       "check": "verified",
       "family": "partner",
+      "heading": {
+       "backend": "inventory",
+       "sub": "reservations"
+      },
       "kind": "absence",
       "label": "inventory is never called",
       "system": "inventory:reservations"
@@ -10253,7 +11469,7 @@
    }
   }
  },
- "ordering/place-order.feature:91|A visitor cannot place an order": {
+ "ordering/place-order.feature:94|A visitor cannot place an order": {
   "box": {
    "scene": {
     "core": {
@@ -10284,7 +11500,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"A signed-in customer is required.\\\"\\n}\"}"
+       ],
+       "system": "POST /orders"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -10300,7 +11527,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      },
      {
       "check": "verified",
@@ -10310,7 +11539,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "inventory:reservations"
+      "sub": "reservations",
+      "system": "inventory:reservations",
+      "title": "Inventory"
      }
     ],
     "returns": [],
@@ -10331,6 +11562,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders\",\"responseStatus\":\"401\",\"bodyText\":\"{\\\"sku\\\":\\\"mug-blue\\\",\\\"quantity\\\":1}\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"A signed-in customer is required.\\\"\\n}\"}"
+      ],
+      "system": "POST /orders"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -10353,6 +11595,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is recorded",
       "system": "db:orders"
@@ -10360,6 +11606,10 @@
      {
       "check": "verified",
       "family": "partner",
+      "heading": {
+       "backend": "inventory",
+       "sub": "reservations"
+      },
       "kind": "absence",
       "label": "inventory is never called",
       "system": "inventory:reservations"
@@ -10543,387 +11793,6 @@
    }
   }
  },
- "ordering/place-order.feature:97|An order sent again under the same idempotency key is not placed twice": {
-  "box": {
-   "scene": {
-    "core": {
-     "draft": null,
-     "kind": {
-      "key": "box.core.useCase"
-     },
-     "name": "Place an order",
-     "status": null,
-     "sub": {
-      "route": true,
-      "text": "POST /orders"
-     }
-    },
-    "handlers": null,
-    "headings": {
-     "inputs": {
-      "key": "box.inputs"
-     },
-     "outputs": {
-      "key": "box.outputs"
-     }
-    },
-    "http": {
-     "codes": [
-      {
-       "code": "200",
-       "tone": "ok"
-      }
-     ],
-     "label": "HTTP"
-    },
-    "inputs": [
-     {
-      "family": "database",
-      "kind": "tile",
-      "label": "ordersDb",
-      "operation": null,
-      "payloadBadge": "◉ payload",
-      "payloads": [
-       {
-        "change": {
-         "count": 1,
-         "kind": "entries"
-        },
-        "samples": [
-         "{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2,\"status\":\"CONFIRMED\",\"unit_price\":0,\"visibility\":\"SHOWN\",\"packaging\":\"PLAIN\",\"idempotency_key\":\"k-1\",\"placed_at\":\"<time>\"}"
-        ],
-        "system": "db:orders.orders / db:orders.orders.created",
-        "systemKey": "db:orders.orders",
-        "systemName": "db:orders.orders.created"
-       }
-      ],
-      "state": "plain",
-      "sub": null,
-      "system": "db:orders",
-      "title": "orders",
-      "type": {
-       "key": "systemType.base"
-      }
-     }
-    ],
-    "noInput": null,
-    "noOutput": null,
-    "outputs": [
-     {
-      "check": "verified",
-      "family": "database",
-      "kind": "absence",
-      "label": "no order is recorded",
-      "state": {
-       "key": "box.absenceVerified"
-      },
-      "system": "db:orders"
-     },
-     {
-      "check": "verified",
-      "family": "partner",
-      "kind": "absence",
-      "label": "inventory is never called",
-      "state": {
-       "key": "box.absenceVerified"
-      },
-      "system": "inventory:reservations"
-     }
-    ],
-    "returns": [],
-    "staticCalls": null,
-    "trigger": {
-     "actors": [
-      {
-       "icon": "person",
-       "kind": {
-        "key": "actorKind.human"
-       },
-       "name": "Customer"
-      }
-     ]
-    },
-    "undeclaredCalls": null,
-    "unmocked": null,
-    "unverifiedCalls": null
-   },
-   "stage": {
-    "core": {
-     "drafts": 0,
-     "kind": "useCase",
-     "name": {
-      "text": "Place an order"
-     },
-     "sub": {
-      "route": "POST /orders"
-     }
-    },
-    "eventTriggered": false,
-    "inputs": [
-     {
-      "family": "database",
-      "heading": {
-       "sub": "",
-       "title": "orders"
-      },
-      "kind": "tile",
-      "label": {
-       "text": "ordersDb"
-      },
-      "payloads": [
-       {
-        "change": {
-         "count": 1,
-         "kind": "entries"
-        },
-        "samples": [
-         "{\"id\":\"o-1\",\"customer\":\"alice@demo-shop.test\",\"sku\":\"mug-blue\",\"quantity\":2,\"status\":\"CONFIRMED\",\"unit_price\":0,\"visibility\":\"SHOWN\",\"packaging\":\"PLAIN\",\"idempotency_key\":\"k-1\",\"placed_at\":\"<time>\"}"
-        ],
-        "system": "db:orders.orders / db:orders.orders.created",
-        "systemKey": "db:orders.orders",
-        "systemName": "db:orders.orders.created"
-       }
-      ],
-      "state": "plain",
-      "system": "db:orders"
-     }
-    ],
-    "outcomes": [
-     {
-      "code": "200",
-      "tone": "ok"
-     }
-    ],
-    "outputs": [
-     {
-      "check": "verified",
-      "family": "database",
-      "kind": "absence",
-      "label": "no order is recorded",
-      "system": "db:orders"
-     },
-     {
-      "check": "verified",
-      "family": "partner",
-      "kind": "absence",
-      "label": "inventory is never called",
-      "system": "inventory:reservations"
-     }
-    ],
-    "returns": [],
-    "trigger": {
-     "actors": [
-      {
-       "kind": "human",
-       "name": "customer"
-      }
-     ]
-    }
-   }
-  },
-  "script": {
-   "empty": null,
-   "heading": {
-    "key": "explore.scenario.asWritten"
-   },
-   "lines": [
-    {
-     "core": null,
-     "error": null,
-     "keyword": "Given",
-     "mark": {
-      "glyph": "✓",
-      "title": {
-       "key": "status.passed"
-      },
-      "tone": "pass"
-     },
-     "parts": [
-      {
-       "actor": false,
-       "text": "Alice is a "
-      },
-      {
-       "actor": true,
-       "text": "customer"
-      }
-     ],
-     "role": "context",
-     "state": null,
-     "systems": [],
-     "warnings": null
-    },
-    {
-     "core": null,
-     "error": null,
-     "keyword": "Given",
-     "mark": {
-      "glyph": "✓",
-      "title": {
-       "key": "status.passed"
-      },
-      "tone": "pass"
-     },
-     "parts": [
-      {
-       "actor": false,
-       "text": "Alice placed the order \"o-1\" under the idempotency key \"k-1\""
-      }
-     ],
-     "role": "context",
-     "state": null,
-     "systems": [
-      {
-       "absent": false,
-       "key": "ordersDb",
-       "payloads": [],
-       "sub": null,
-       "title": "ordersDb"
-      }
-     ],
-     "warnings": null
-    },
-    {
-     "core": {
-      "key": "gherkin.towardCore"
-     },
-     "error": null,
-     "keyword": "When",
-     "mark": {
-      "glyph": "✓",
-      "title": {
-       "key": "status.passed"
-      },
-      "tone": "pass"
-     },
-     "parts": [
-      {
-       "actor": false,
-       "text": "Alice orders 2 units of \"mug-blue\" again, under the idempotency key \"k-1\""
-      }
-     ],
-     "role": "action",
-     "state": null,
-     "systems": [],
-     "warnings": null
-    },
-    {
-     "core": null,
-     "error": null,
-     "keyword": "Then",
-     "mark": {
-      "glyph": "✓",
-      "title": {
-       "key": "status.passed"
-      },
-      "tone": "pass"
-     },
-     "parts": [
-      {
-       "actor": false,
-       "text": "Alice receives 200"
-      }
-     ],
-     "role": "outcome",
-     "state": null,
-     "systems": [],
-     "warnings": null
-    },
-    {
-     "core": null,
-     "error": null,
-     "keyword": "And",
-     "mark": {
-      "glyph": "✓",
-      "title": {
-       "key": "status.passed"
-      },
-      "tone": "pass"
-     },
-     "parts": [
-      {
-       "actor": false,
-       "text": "Alice is answered the order \"o-1\""
-      }
-     ],
-     "role": "outcome",
-     "state": null,
-     "systems": [],
-     "warnings": null
-    },
-    {
-     "core": null,
-     "error": null,
-     "keyword": "And",
-     "mark": {
-      "glyph": "✓",
-      "title": {
-       "key": "status.passed"
-      },
-      "tone": "pass"
-     },
-     "parts": [
-      {
-       "actor": false,
-       "text": "no order is recorded"
-      }
-     ],
-     "role": "outcome",
-     "state": null,
-     "systems": [
-      {
-       "absent": true,
-       "key": "db:orders",
-       "payloads": [],
-       "sub": null,
-       "title": "orders"
-      }
-     ],
-     "warnings": null
-    },
-    {
-     "core": null,
-     "error": null,
-     "keyword": "And",
-     "mark": {
-      "glyph": "✓",
-      "title": {
-       "key": "status.passed"
-      },
-      "tone": "pass"
-     },
-     "parts": [
-      {
-       "actor": false,
-       "text": "inventory is never called"
-      }
-     ],
-     "role": "outcome",
-     "state": null,
-     "systems": [
-      {
-       "absent": true,
-       "key": "inventory:reservations",
-       "payloads": [],
-       "sub": "reservations",
-       "title": "Inventory"
-      }
-     ],
-     "warnings": null
-    }
-   ],
-   "title": null
-  },
-  "sequence": {
-   "hint": {
-    "key": "sequence.noneHint"
-   },
-   "kind": "none",
-   "title": {
-    "key": "sequence.none"
-   }
-  }
- },
  "ordering/refund-order.feature:11|Support refunds a cancelled order": {
   "box": {
    "scene": {
@@ -10955,7 +11824,18 @@
        "tone": "ok"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-2/refund\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"o-2\\\",\\n  \\\"status\\\": \\\"REFUNDED\\\"\\n}\"}"
+       ],
+       "system": "POST /orders/o-2/refund"
+      }
+     ]
     },
     "inputs": [
      {
@@ -11003,7 +11883,7 @@
          "kind": "entries"
         },
         "samples": [
-         "{\"url\":\"/refunds\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"payments:refunds:refundPayment:body:{\\\"contains\\\":[{\\\"orderId\\\":\\\"o-2\\\"}]}\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"orderId\":\"o-2\"},\"responseBody\":{\"orderId\":\"o-2\"}}"
+         "{\"url\":\"/refunds\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"payments:refunds:refundPayment:body:{\\\"matches\\\":[{\\\"orderId\\\":\\\"o-2\\\"}]}\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"orderId\":\"o-2\"},\"responseBody\":{\"orderId\":\"o-2\"}}"
         ],
         "system": "payments:refunds:refundPayment",
         "systemKey": "payments:refunds"
@@ -11084,7 +11964,7 @@
          "kind": "entries"
         },
         "samples": [
-         "{\"url\":\"/refunds\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"payments:refunds:refundPayment:body:{\\\"contains\\\":[{\\\"orderId\\\":\\\"o-2\\\"}]}\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"orderId\":\"o-2\"},\"responseBody\":{\"orderId\":\"o-2\"}}"
+         "{\"url\":\"/refunds\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"payments:refunds:refundPayment:body:{\\\"matches\\\":[{\\\"orderId\\\":\\\"o-2\\\"}]}\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"orderId\":\"o-2\"},\"responseBody\":{\"orderId\":\"o-2\"}}"
         ],
         "system": "payments:refunds:refundPayment",
         "systemKey": "payments:refunds"
@@ -11114,6 +11994,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-2/refund\",\"responseStatus\":\"200\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"o-2\\\",\\n  \\\"status\\\": \\\"REFUNDED\\\"\\n}\"}"
+      ],
+      "system": "POST /orders/o-2/refund"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -11178,7 +12069,7 @@
          "kind": "entries"
         },
         "samples": [
-         "{\"url\":\"/refunds\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"payments:refunds:refundPayment:body:{\\\"contains\\\":[{\\\"orderId\\\":\\\"o-2\\\"}]}\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"orderId\":\"o-2\"},\"responseBody\":{\"orderId\":\"o-2\"}}"
+         "{\"url\":\"/refunds\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"payments:refunds:refundPayment:body:{\\\"matches\\\":[{\\\"orderId\\\":\\\"o-2\\\"}]}\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"orderId\":\"o-2\"},\"responseBody\":{\"orderId\":\"o-2\"}}"
         ],
         "system": "payments:refunds:refundPayment",
         "systemKey": "payments:refunds"
@@ -11252,7 +12143,7 @@
          "kind": "entries"
         },
         "samples": [
-         "{\"url\":\"/refunds\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"payments:refunds:refundPayment:body:{\\\"contains\\\":[{\\\"orderId\\\":\\\"o-2\\\"}]}\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"orderId\":\"o-2\"},\"responseBody\":{\"orderId\":\"o-2\"}}"
+         "{\"url\":\"/refunds\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"payments:refunds:refundPayment:body:{\\\"matches\\\":[{\\\"orderId\\\":\\\"o-2\\\"}]}\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"orderId\":\"o-2\"},\"responseBody\":{\"orderId\":\"o-2\"}}"
         ],
         "system": "payments:refunds:refundPayment",
         "systemKey": "payments:refunds"
@@ -11360,7 +12251,7 @@
           "kind": "entries"
          },
          "samples": [
-          "{\"url\":\"/refunds\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"payments:refunds:refundPayment:body:{\\\"contains\\\":[{\\\"orderId\\\":\\\"o-2\\\"}]}\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"orderId\":\"o-2\"},\"responseBody\":{\"orderId\":\"o-2\"}}"
+          "{\"url\":\"/refunds\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"payments:refunds:refundPayment:body:{\\\"matches\\\":[{\\\"orderId\\\":\\\"o-2\\\"}]}\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"orderId\":\"o-2\"},\"responseBody\":{\"orderId\":\"o-2\"}}"
          ],
          "system": "payments:refunds:refundPayment",
          "systemKey": "payments:refunds"
@@ -11455,7 +12346,7 @@
           "kind": "entries"
          },
          "samples": [
-          "{\"url\":\"/refunds\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"payments:refunds:refundPayment:body:{\\\"contains\\\":[{\\\"orderId\\\":\\\"o-2\\\"}]}\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"orderId\":\"o-2\"},\"responseBody\":{\"orderId\":\"o-2\"}}"
+          "{\"url\":\"/refunds\",\"method\":\"POST\",\"bodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"host\":\"partners:8080\",\"matched\":true,\"servedBy\":{\"id\":\"<uuid>\",\"name\":\"payments:refunds:refundPayment:body:{\\\"matches\\\":[{\\\"orderId\\\":\\\"o-2\\\"}]}\"},\"responseStatus\":200,\"responseBodyText\":\"{\\\"orderId\\\":\\\"o-2\\\"}\",\"headers\":{\"host\":\"partners:8080\",\"connection\":\"keep-alive\",\"content-type\":\"application/json\",\"accept\":\"*/*\",\"accept-language\":\"*\",\"sec-fetch-mode\":\"cors\",\"user-agent\":\"node\",\"accept-encoding\":\"gzip, deflate\",\"content-length\":\"17\"},\"body\":{\"orderId\":\"o-2\"},\"responseBody\":{\"orderId\":\"o-2\"}}"
          ],
          "system": "payments:refunds:refundPayment",
          "systemKey": "payments:refunds"
@@ -11572,7 +12463,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-5/refund\",\"responseStatus\":\"502\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"o-5\\\",\\n  \\\"status\\\": \\\"CANCELLED\\\",\\n  \\\"error\\\": \\\"the payment provider refused the refund: HTTP 503\\\"\\n}\"}"
+       ],
+       "system": "POST /orders/o-5/refund"
+      }
+     ]
     },
     "inputs": [
      {
@@ -11644,7 +12546,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:audit"
+      "sub": null,
+      "system": "db:audit",
+      "title": "audit"
      },
      {
       "check": "verified",
@@ -11654,7 +12558,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      }
     ],
     "returns": [
@@ -11699,6 +12605,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-5/refund\",\"responseStatus\":\"502\",\"responseBodyText\":\"{\\n  \\\"id\\\": \\\"o-5\\\",\\n  \\\"status\\\": \\\"CANCELLED\\\",\\n  \\\"error\\\": \\\"the payment provider refused the refund: HTTP 503\\\"\\n}\"}"
+      ],
+      "system": "POST /orders/o-5/refund"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -11775,6 +12692,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "audit"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:audit"
@@ -11782,6 +12703,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:orders"
@@ -12116,7 +13041,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-3/refund\",\"responseStatus\":\"409\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"The order is CONFIRMED.\\\"\\n}\"}"
+       ],
+       "system": "POST /orders/o-3/refund"
+      }
+     ]
     },
     "inputs": [
      {
@@ -12159,7 +13095,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:audit"
+      "sub": null,
+      "system": "db:audit",
+      "title": "audit"
      },
      {
       "check": "verified",
@@ -12169,7 +13107,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      }
     ],
     "returns": [],
@@ -12190,6 +13130,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-3/refund\",\"responseStatus\":\"409\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"The order is CONFIRMED.\\\"\\n}\"}"
+      ],
+      "system": "POST /orders/o-3/refund"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -12240,6 +13191,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "audit"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:audit"
@@ -12247,6 +13202,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:orders"
@@ -12478,7 +13437,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-4/refund\",\"responseStatus\":\"403\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Not allowed on this order.\\\"\\n}\"}"
+       ],
+       "system": "POST /orders/o-4/refund"
+      }
+     ]
     },
     "inputs": [
      {
@@ -12521,7 +13491,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:audit"
+      "sub": null,
+      "system": "db:audit",
+      "title": "audit"
      },
      {
       "check": "verified",
@@ -12531,7 +13503,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      }
     ],
     "returns": [],
@@ -12552,6 +13526,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-4/refund\",\"responseStatus\":\"403\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Not allowed on this order.\\\"\\n}\"}"
+      ],
+      "system": "POST /orders/o-4/refund"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -12602,6 +13587,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "audit"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:audit"
@@ -12609,6 +13598,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:orders"
@@ -12840,7 +13833,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-404/refund\",\"responseStatus\":\"404\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No order o-404.\\\"\\n}\"}"
+       ],
+       "system": "POST /orders/o-404/refund"
+      }
+     ]
     },
     "inputs": [],
     "noInput": {
@@ -12856,7 +13860,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:audit"
+      "sub": null,
+      "system": "db:audit",
+      "title": "audit"
      },
      {
       "check": "verified",
@@ -12866,7 +13872,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      }
     ],
     "returns": [],
@@ -12887,6 +13895,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-404/refund\",\"responseStatus\":\"404\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"No order o-404.\\\"\\n}\"}"
+      ],
+      "system": "POST /orders/o-404/refund"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -12909,6 +13928,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "audit"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:audit"
@@ -12916,6 +13939,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:orders"
@@ -13117,7 +14144,18 @@
        "tone": "caution"
       }
      ],
-     "label": "HTTP"
+     "label": "HTTP",
+     "payloads": [
+      {
+       "change": {
+        "kind": "answer"
+       },
+       "samples": [
+        "{\"method\":\"POST\",\"url\":\"/orders/o-6/refund\",\"responseStatus\":\"401\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Signing in is required.\\\"\\n}\"}"
+       ],
+       "system": "POST /orders/o-6/refund"
+      }
+     ]
     },
     "inputs": [
      {
@@ -13160,7 +14198,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:audit"
+      "sub": null,
+      "system": "db:audit",
+      "title": "audit"
      },
      {
       "check": "verified",
@@ -13170,7 +14210,9 @@
       "state": {
        "key": "box.absenceVerified"
       },
-      "system": "db:orders"
+      "sub": null,
+      "system": "db:orders",
+      "title": "orders"
      }
     ],
     "returns": [],
@@ -13191,6 +14233,17 @@
     "unverifiedCalls": null
    },
    "stage": {
+    "answer": [
+     {
+      "change": {
+       "kind": "answer"
+      },
+      "samples": [
+       "{\"method\":\"POST\",\"url\":\"/orders/o-6/refund\",\"responseStatus\":\"401\",\"responseBodyText\":\"{\\n  \\\"error\\\": \\\"Signing in is required.\\\"\\n}\"}"
+      ],
+      "system": "POST /orders/o-6/refund"
+     }
+    ],
     "core": {
      "drafts": 0,
      "kind": "useCase",
@@ -13241,6 +14294,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "audit"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:audit"
@@ -13248,6 +14305,10 @@
      {
       "check": "verified",
       "family": "database",
+      "heading": {
+       "sub": "",
+       "title": "orders"
+      },
       "kind": "absence",
       "label": "no order is changed",
       "system": "db:orders"

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { type SemanticOperation } from '../../../src/vocabulary/steps/convention';
 import { withOperations } from '../../../src/runtime/steps/semantic-operations';
+import { builtByLibrary } from '../../built-by-library';
 
 type Shape = 'phrase' | 'options' | 'body';
 
@@ -16,7 +17,7 @@ function receivedByCucumber(register: (operations: Record<SemanticOperation, (..
 }
 
 const property = { name: 'restricted', establish: () => undefined };
-const requests = { name: 'requests' };
+const requests = builtByLibrary({ name: 'requests' });
 
 describe('what an operation leaves Cucumber of the arguments it was given', () => {
   it.each<[string, (operations: Record<SemanticOperation, (...args: unknown[]) => unknown>) => void]>([
@@ -33,7 +34,7 @@ describe('what an operation leaves Cucumber of the arguments it was given', () =
     ['a state', (o) => o.State('the stock is empty')],
     ['a resource in a scope', (o) => o.ResourceInScope('a request {hash:resource} on order {order:scope}')],
     ['a resource in a scope named by its label', (o) => o.ResourceInScope('the requests of another account', 'another account')],
-    ['an event received', (o) => o.EventReceived('the order is paid', () => undefined)],
+    ['an event received', (o) => o.MessageReceived('the order is paid', () => undefined)],
     ['an HTTP status the library checks', (o) => o.HttpStatus('the {actor} receives {int}')],
     ['a result', (o) => o.Result('the {actor} is answered')],
   ])('%s: the phrase and one body', (_name, register) => {

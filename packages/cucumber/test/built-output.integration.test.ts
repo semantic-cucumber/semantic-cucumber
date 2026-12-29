@@ -3,11 +3,28 @@ import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import ts from 'typescript';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { PUBLISHED_SCHEMA } from '../src/configuration/project/schema/published-schema';
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(packageRoot, 'dist');
 const require = createRequire(import.meta.url);
+
+interface Library {
+  readonly Actors: Readonly<Record<string, object>>;
+}
+
+/** The lines tsc refuses in a source that is never written to disk. */
+function diagnosticLines(file: string, source: string, module: ts.ModuleKind, moduleResolution: ts.ModuleResolutionKind): number[] {
+  const options: ts.CompilerOptions = { module, moduleResolution, target: ts.ScriptTarget.ES2022, strict: true, noEmit: true, skipLibCheck: true };
+  const host = ts.createCompilerHost(options);
+  const onDisk = { fileExists: host.fileExists.bind(host), getSourceFile: host.getSourceFile.bind(host) };
+  host.fileExists = (name) => name === file || onDisk.fileExists(name);
+  host.getSourceFile = (name, version) => (name === file ? ts.createSourceFile(name, source, version, true) : onDisk.getSourceFile(name, version));
+  const program = ts.createProgram([file], options, host);
+  return ts.getPreEmitDiagnostics(program, program.getSourceFile(file)).map((diagnostic) => diagnostic.file!.getLineAndCharacterOfPosition(diagnostic.start!).line + 1);
+}
 
 /**
  * Parity is checked on the compiled output, not only on the sources: `export * from '@cucumber/cucumber'` goes through
@@ -56,6 +73,12 @@ describe('compiled output', () => {
     }
   });
 
+  it('ships the schema an editor completes semantic-cucumber.json with', () => {
+    const shipped: unknown = JSON.parse(fs.readFileSync(require.resolve('@semantic-cucumber/cucumber/schema.json'), 'utf8'));
+
+    expect(shipped).toEqual(PUBLISHED_SCHEMA);
+  });
+
   it('produces a type declaration for each format', () => {
     // Without the .d.cts, a CommonJS project resolves the ESM declaration and TypeScript refuses the import, though it
     // runs.
@@ -75,8 +98,51 @@ describe('compiled output', () => {
     // replay's blob images, the screen's access — 932 KB on 2026-11-08; the editor's assistants and the verbs of the
     // screen — 1000 KB on 2026-11-11; the front's acts, the mount paths and the refusal pages — 1112 KB on 2026-11-20; the answer
     // of the act, what a run played of the suite and the coverage of a part — 1224 KB on 2026-11-28; the scope of a
-    // page, what a screen tells beside its actions and the two counts of a page — 1307 KB on 2026-12-02.
-    expect(bundle.length).toBeLessThan(1_400_000);
+    // page, what a screen tells beside its actions and the two counts of a page — 1307 KB on 2026-12-02; the masked
+    // secrets, the shared results and the identity of a project — 1401 KB on 2026-12-21; the report and the refusals of
+    // the 1.0 with the tooltips of its API — 1475 KiB on 2026-12-28.
+    expect(bundle.length).toBeLessThan(1_600_000);
     expect(bundle).not.toContain('SupportCodeLibraryBuilder');
+  });
+
+  // Two copies of the actors would give a front classes its own library does not know.
+  it('gives a front actors of the very library its steps import, in both formats', async () => {
+    const cjs = [require('@semantic-cucumber/cucumber'), require('@semantic-cucumber/cucumber/front')] as Library[];
+    const esm = (await Promise.all([import(path.join(dist, 'index.js')), import(path.join(dist, 'front.js'))])) as Library[];
+
+    for (const [library, front] of [cjs, esm]) {
+      expect(Object.getPrototypeOf(front!.Actors['Human'])).toBe(Object.getPrototypeOf(library!.Actors['Human']));
+      expect(front!.Actors['create']).toBe(library!.Actors['create']);
+    }
+  });
+
+  // The build may move them to a chunk the entry only re-exports: what matters is that `declare module` still reaches them.
+  it.each([
+    ['bundler', ts.ModuleKind.ESNext, ts.ModuleResolutionKind.Bundler, 'probe.ts'],
+    ['NodeNext, ESM', ts.ModuleKind.NodeNext, ts.ModuleResolutionKind.NodeNext, 'probe.mts'],
+    ['NodeNext, CommonJS', ts.ModuleKind.NodeNext, ts.ModuleResolutionKind.NodeNext, 'probe.cts'],
+  ])('lets a suite augment its interfaces through the published declarations (%s)', (_resolution, module, moduleResolution, file) => {
+    const augmented = ['SemanticActors', 'SemanticTypes', 'SemanticTypeNames', 'SemanticMessageFactories', 'SemanticTypesLoaded'];
+    const probe = [
+      `import type { ${augmented.join(', ')} } from '@semantic-cucumber/cucumber';`,
+      "declare module '@semantic-cucumber/cucumber' {",
+      ...augmented.map((name) => `  interface ${name} { probe: true }`),
+      '}',
+      ...augmented.map((name, index) => `export const reached${index}: keyof ${name} = 'probe';`),
+      "export const control: keyof SemanticActors = 'nobody';",
+    ].join('\n');
+
+    expect(diagnosticLines(path.join(packageRoot, 'test', file), probe, module, moduleResolution)).toEqual([probe.split('\n').length]);
+  });
+
+  it.each([
+    ['node10', { module: ts.ModuleKind.CommonJS, moduleResolution: ts.ModuleResolutionKind.Node10, ignoreDeprecations: '6.0' }],
+    ['node16', { module: ts.ModuleKind.Node16, moduleResolution: ts.ModuleResolutionKind.Node16 }],
+    ['bundler', { module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler }],
+  ])('resolves the types of the front entry with moduleResolution %s', (_name, options) => {
+    const from = path.join(packageRoot, 'test', 'consumer.ts');
+    const { resolvedModule } = ts.resolveModuleName('@semantic-cucumber/cucumber/front', from, options, ts.sys);
+
+    expect(path.basename(resolvedModule?.resolvedFileName ?? '')).toMatch(/^front\.d\.c?ts$/);
   });
 });

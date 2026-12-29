@@ -41,6 +41,16 @@ process.on('SIGTERM', () => {
 });
 `;
 
+const SLOW_DOWN = `import { record } from './journal.mjs';
+record('down');
+setTimeout(() => {}, 3_000);
+`;
+
+const HANGING_UP = `import { record } from './journal.mjs';
+record('up-waits');
+setTimeout(() => {}, 60_000);
+`;
+
 const DYING_START = `import { record } from './journal.mjs';
 record('start-died');
 process.exit(1);
@@ -70,10 +80,32 @@ export const TAGGED_FEATURE = `Feature: Smoke
     Then the order for "SKU-2" is accepted
 `;
 
+/** A scenario still playing when the test interrupts its run. */
+export const WAITING_SCENARIO = waitingScenario(50_000);
+
+/** A scenario that ends well while the environment of its interrupted run comes down. */
+export const SOON_OVER_SCENARIO = waitingScenario(1_000);
+
+function waitingScenario(milliseconds: number): ProjectFiles {
+  return {
+  'features/waiting/waiting.feature': `Feature: Wait
+
+  Scenario: The run is interrupted
+    Given the scenario waits
+`,
+  'steps/waiting.steps.ts': `import { Given } from '@cucumber/cucumber';
+
+Given('the scenario waits', { timeout: 60_000 }, () => new Promise((resolve) => setTimeout(resolve, ${milliseconds})));
+`,
+  };
+}
+
 const ENVIRONMENT_SCRIPTS: ProjectFiles = {
   'env/journal.mjs': JOURNAL,
   'env/up.mjs': UP,
   'env/down.mjs': DOWN,
+  'env/slow-down.mjs': SLOW_DOWN,
+  'env/hanging-up.mjs': HANGING_UP,
   'env/failing-up.mjs': FAILING_UP,
   'env/server.mjs': SERVER,
   'env/dying-start.mjs': DYING_START,
@@ -132,6 +164,24 @@ export async function run(project: ScratchProject, args: readonly string[] = [],
   // A port nobody serves: --no-serve still hands the page to a server it finds, and the user's own one may be up.
   const port = await freePort();
   return semanticCucumber(project, ['run', '--no-serve', '--reports', 'reports', '--port', String(port), ...args], exported);
+}
+
+/** Plays the suite, and signals the command alone, as a CI job cancelled does, once the journal says it got that far: its scenarios playing, by default. */
+export async function interruptedRun(project: ScratchProject, signal: NodeJS.Signals, args: readonly string[] = [], once = 'scenarios'): Promise<ProcessOutcome> {
+  const port = await freePort();
+  return runProcess(process.execPath, [ENTRY_POINT, 'run', '--no-serve', '--reports', 'reports', '--port', String(port), ...args], {
+    cwd: project.root,
+    env: isolatedEnvironment(project),
+    timeoutMs: RUN_TIMEOUT_MS,
+    started: (child) => {
+      const watch = setInterval(() => {
+        if (!eventsOf(project).includes(once)) return;
+        clearInterval(watch);
+        child.kill(signal);
+      }, 50);
+      child.on('exit', () => clearInterval(watch));
+    },
+  });
 }
 
 // One file for both streams: the order between what goes to stdout and to stderr is the order they were written in.

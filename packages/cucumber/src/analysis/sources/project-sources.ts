@@ -63,3 +63,8 @@ function walk(root: string, keep: (name: string) => boolean): string[] {
   visit(root);
   return found;
 }
+
+/** The text of a file, nothing when there is no such file. */
+export function whenAFile(sources: ProjectSources): (file: string) => string | undefined {
+  return (file) => (sources.isFile(file) ? sources.read(file) : undefined);
+}

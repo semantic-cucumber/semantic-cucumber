@@ -1,4 +1,5 @@
 import type { Actor, Credentials } from './actor';
+import { identityOf } from './actor-identity';
 import { executionLog } from '../observation/execution-log';
 import { currentScenarioTraceId } from '../../model/scenario-trace';
 
@@ -59,7 +60,8 @@ class ActorAuthentication {
   async present(): Promise<Presented> {
     if (this.signedOut) return { credentials: {}, authenticated: false };
 
-    const credentials = mergeCredentials(this.actor.credentials(), await this.obtain());
+    const declared = refuseFormerStorage(this.actor, identityOf(this.actor).credentials());
+    const credentials = mergeCredentials(declared, await this.obtain());
     const authenticated = presentsSomething(credentials);
     if (this.declaredSignedIn && !authenticated) throw signedInWithoutCredentials(this.actor.name);
 
@@ -74,20 +76,26 @@ class ActorAuthentication {
   }
 
   private async connect(): Promise<Credentials> {
-    const authenticate = this.actor.authenticate?.bind(this.actor);
+    const authenticate = identityOf(this.actor).authenticate?.bind(this.actor);
     if (authenticate === undefined) return {};
 
     // A sign-in that returns credentials (a `/token` token) is enough; one made of gestures returns nothing, and what
     // counts is its effect on the browser.
     let returned: Credentials | undefined;
     const run = async (): Promise<void> => {
-      returned = (await authenticate()) as Credentials | undefined;
+      returned = refuseFormerStorage(this.actor, (await authenticate()) as Credentials | undefined);
     };
     const captured = capture === undefined ? (await run(), undefined) : await capture(run, this.actor.name);
     const credentials = mergeCredentials(captured ?? {}, returned ?? {});
     if (captured !== undefined && !presentsSomething(credentials)) throw signInLeftNothingVisible(this.actor.name);
     return credentials;
   }
+}
+
+// `storage` became `localStorage` and `sessionStorage`: kept, it was dropped, and the front opened without its token.
+function refuseFormerStorage<Given extends Credentials | undefined>(actor: Actor, credentials: Given): Given {
+  if (!credentials || !('storage' in credentials)) return credentials;
+  throw new Error(`Actor "${actor.name}" gives storage in its credentials, which the library no longer reads. Write localStorage or sessionStorage.`);
 }
 
 /** Marks `Actors.Anonymous`. A symbol, not `instanceof`: this module and `actor.ts` reference each other. */
@@ -128,13 +136,13 @@ export async function presentForRequest(actor: Actor): Promise<Presented> {
 export function mergeCredentials(base: Credentials, over: Credentials): Credentials {
   const headers = { ...(base.headers ?? {}), ...(over.headers ?? {}) };
   const cookies = { ...(base.cookies ?? {}), ...(over.cookies ?? {}) };
-  const storage = { ...(base.storage ?? {}), ...(over.storage ?? {}) };
+  const localStorage = { ...(base.localStorage ?? {}), ...(over.localStorage ?? {}) };
   const sessionStorage = { ...(base.sessionStorage ?? {}), ...(over.sessionStorage ?? {}) };
   const query = over.query ?? base.query;
   return {
     ...(Object.keys(headers).length > 0 ? { headers } : {}),
     ...(Object.keys(cookies).length > 0 ? { cookies } : {}),
-    ...(Object.keys(storage).length > 0 ? { storage } : {}),
+    ...(Object.keys(localStorage).length > 0 ? { localStorage } : {}),
     ...(Object.keys(sessionStorage).length > 0 ? { sessionStorage } : {}),
     ...(query !== undefined && query !== '' ? { query } : {}),
   };
@@ -144,7 +152,7 @@ function presentsSomething(credentials: Credentials): boolean {
   return (
     Object.keys(credentials.headers ?? {}).length > 0 ||
     Object.keys(credentials.cookies ?? {}).length > 0 ||
-    Object.keys(credentials.storage ?? {}).length > 0 ||
+    Object.keys(credentials.localStorage ?? {}).length > 0 ||
     Object.keys(credentials.sessionStorage ?? {}).length > 0 ||
     (credentials.query ?? '') !== ''
   );

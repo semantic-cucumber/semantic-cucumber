@@ -17,34 +17,46 @@ interface SourceFile {
 /** The text of a file of the project the analysis did not read; nothing when there is no such file. */
 export type UnreadModule = (file: string) => string | undefined;
 
+const ARROW = /^(?:async\s*)?(?:\([^)]*\)(?:\s*:[^=]+)?|[\p{L}_$][\p{L}\p{N}_$]*)\s*=>\s*/u;
+
 const BUILDERS = new Set(['front', 'back']);
 
 /**
- * The infra `initSemantics({ infra })` builds: `front({ … }).withApi(…)` gives `front`. An infra given by name is
+ * The infra `initSemantics({ infra })` builds: `front({ … }).withExternalApis(…)` gives `front`. An infra given by name is
  * followed to its constant, in the same file or a module of the project it imports.
  */
 export function readInfra(files: readonly SourceFile[], unreadModule: UnreadModule = () => undefined): InfraRead | undefined {
-  for (const { file, source } of files) {
+  return infrasOf(files, unreadModule)[0];
+}
+
+/** What every suite of the files is, when they agree: a root may hold a back and a front, each checked from its own folder. */
+export function shapeOfEverySuite(files: readonly SourceFile[], unreadModule: UnreadModule): InfraRead['shape'] {
+  const [shape, ...others] = new Set(infrasOf(files, unreadModule).map((infra) => infra.shape));
+  return others.length === 0 ? shape : undefined;
+}
+
+function infrasOf(files: readonly SourceFile[], unreadModule: UnreadModule): InfraRead[] {
+  return files.flatMap(({ file, source }) => {
     const content = blankComments(source);
     const call = /\binitSemantics\s*\(\s*\{/.exec(content);
-    if (call === null) continue;
+    if (call === null) return [];
     const options = balanced(content, call.index + call[0].length - 1);
     const value = options === undefined ? undefined : objectEntries(options).get('infra');
     const builder = value === undefined ? undefined : builderOf(value) ?? builderNamed(value, { file, source: content }, moduleReader(files, unreadModule));
-    return { initFile: file, ...(builder === undefined || !BUILDERS.has(builder) ? {} : { shape: builder as 'front' | 'back' }) };
-  }
-  return undefined;
+    return [{ initFile: file, ...(builder === undefined || !BUILDERS.has(builder) ? {} : { shape: builder as 'front' | 'back' }) }];
+  });
 }
 
 /**
- * The first call of a chain: `front` for `front({ … }).withApi(…)`. An infra built later, once its containers run, is a
- * function: its builder is the one its last `return` calls.
+ * The first call of a chain: `front` for `front({ … }).withExternalApis(…)`. An infra built later, once its containers run, is a
+ * function: its builder is the one it returns at once, or the one its last `return` calls.
  */
 function builderOf(expression: string): string | undefined {
   const trimmed = expression.trim();
-  const returned = /^(?:async\s*)?(?:\([^)]*\)|[\p{L}_$][\p{L}\p{N}_$]*)\s*=>|^(?:async\s+)?function\b/u.test(trimmed)
-    ? [...trimmed.matchAll(/\breturn\s+([^;]+)/gu)].at(-1)?.[1]
-    : trimmed;
+  const arrow = ARROW.exec(trimmed);
+  const body = arrow === null ? trimmed : trimmed.slice(arrow[0].length);
+  const isABlock = arrow === null ? /^(?:async\s+)?function\b/.test(trimmed) : body.startsWith('{');
+  const returned = isABlock ? [...body.matchAll(/\breturn\s+([^;]+)/gu)].at(-1)?.[1] : body;
   return returned === undefined ? undefined : /^([\p{L}_$][\p{L}\p{N}_$]*)\s*\(/u.exec(returned.trim())?.[1];
 }
 
@@ -68,7 +80,7 @@ function moduleReader(files: readonly SourceFile[], unreadModule: UnreadModule):
 }
 
 function constantIn(content: string, name: string): string | undefined {
-  const declared = new RegExp(String.raw`(?:const|let|var)\s+${name}\s*=\s*([^;]+)`, 'u').exec(content);
+  const declared = new RegExp(String.raw`(?:const|let|var)\s+${name}\s*(?::[^=;]+)?=\s*([^;]+)`, 'u').exec(content);
   return declared?.[1];
 }
 

@@ -1,9 +1,12 @@
+import { projectAtAnotherAddress } from '../../workspace/registry/identity/copied-identity';
+import { CONTROL_ROUTE } from './access/control-route';
+import type { Right } from './access/server-access';
 import fs from 'node:fs';
 import { CATALOGS, createTranslator, type Locale, type MessageKey, type Translate } from '../../i18n';
 import { arrangementChanges, writeArrangement } from '../../workspace/registry/applications/application-arrangement';
 import { DeclarationRefused } from '../../workspace/registry/declaration-writing';
-import { applicationMembersOf, foldersSetAside } from '../../workspace/registry/applications/application-members';
-import { choicesAmong, hashedProjectId, registeredLaunchOf, type KnownProject, type ProjectChoice } from '../../workspace/registry/applications/project-choices';
+import { applicationMembersOf, namedApartFrom, foldersSetAside } from '../../workspace/registry/applications/application-members';
+import { choiceAt, choicesAmong, registeredLaunchOf, type KnownProject, type ProjectChoice } from '../../workspace/registry/applications/project-choices';
 import { RunChannel, writtenSince, type Runner } from './runs/run-channel';
 import { jsonAnswer, withFields, type BodyFields, type ControlAnswer } from './control-answer';
 import type { ReportSettings } from '../../report/pages/run-report/document/render-report';
@@ -20,7 +23,8 @@ import { isLaunch, type ProjectLaunch } from '../../workspace/registry/project-l
 import { resolveIntegrationBase } from '../../configuration/project/integration-base';
 import { ProjectSite, projectViewOf, type ProjectView } from './project-site';
 import type { HistoryDirectory } from '../../workspace/history/history-directory';
-import { storeIdOf, type ProjectStore } from '../../workspace/history/project-store';
+import { type ProjectStore } from '../../workspace/history/project-store';
+import { projectIdOf, shownNameOf, storedProjectPath } from '../../workspace/registry/identity/project-identity';
 import { registeredRunFile } from '../../workspace/history/store-seeding';
 import { pointChanges, projectHistoryView, type HistoryPoint, type ProjectHistoryView } from '../../workspace/history/trends/project-history-view';
 import { toldChanges, type ToldChange } from '../../report/pages/shared/hub/what-changed-text';
@@ -34,9 +38,9 @@ import type { HubOwner } from '../../workspace/sharing/hub-state';
 import type { HubPanel } from '../../report/pages/shared/hub/hub-offer';
 import { gitWithoutPrompt, type Git } from '../../workspace/sharing/git-runner';
 import { homeTrendsOf } from '../../workspace/history/trends/home-trends';
-import { readFrozenModel, readGlance, type FrozenFiles } from '../../model/judgements/project/project-glance';
+import { lastRunIn, readFrozenModel, type FrozenFiles } from '../../model/judgements/project/project-glance';
 import { SERVED_APART_CACHE, servedApartAt } from '../../report/shell/served/served-apart';
-import { referenceDateOf, RunRepository, storedProjectPath, type RunAddress, type ShownRuns } from '../../workspace/history/run-repository';
+import { referenceDateOf, RunRepository, type RunAddress, type ShownRuns } from '../../workspace/history/run-repository';
 import { chosenReportOf, referenceReportOf } from '../../report/pages/run-report/document/reference-report';
 import { reportFrameOf } from '../../report/pages/shared/frame/report-frame';
 import { messagePage, noBranchRunPage } from './message-page';
@@ -52,8 +56,6 @@ export interface ServerIdentity {
   readonly pid: number;
   readonly projects: readonly string[];
 }
-
-export const CONTROL_ROUTE = '/__semantic-cucumber';
 
 export interface HubSurroundings {
   readonly version: string;
@@ -81,6 +83,8 @@ export interface HubSurroundings {
 
 /** What the server keeps in the registry: a project forgotten from the rail, put back if undone; a grouping refused. */
 export interface RegistryWrites {
+  /** A later version of the library wrote the registry: nothing is written there. */
+  readonly isNewer: () => boolean;
   readonly forget: (projectPath: string) => RegisteredProject | undefined;
   readonly remember: (project: RegisteredProject) => void;
   readonly refuseGrouping: (projectPaths: readonly string[]) => void;
@@ -206,17 +210,16 @@ export class ProjectHub {
     const runs = this.repositoryOf(project);
     const shown = runs.reference();
     const files = shown.complete ?? shown.partial?.files;
-    const glance = files === undefined ? undefined : readGlance(files);
     const history = this.history === undefined ? undefined : projectHistoryView(this.history, project, NO_REPOSITORY, new Date(this.now()), runs);
     return renderProjectHome({
       hasRun: files !== undefined,
       branchRuns: branchRunGlimpsesOf(runs, projectAddresses(choice.id).execution),
-      project: project.name,
+      project: choice.name,
       projectPath: project.path,
       locale: this.surroundings.locale(),
       projects: this.choices(project.path),
       addresses: projectAddresses(choice.id),
-      ...(glance !== undefined ? { glance } : {}),
+      ...lastRunIn(files),
       ...(history !== undefined ? { history } : {}),
     });
   }
@@ -227,8 +230,7 @@ export class ProjectHub {
     if (holes !== null) {
       const application = decodeURIComponent(holes[1] ?? '');
       const box = this.applicationBox(application);
-      const branches = box?.branchesApart();
-      return box === undefined ? undefined : JSON.stringify({ application, holes: box.holes(), ...(branches !== undefined ? { branches } : {}) });
+      return box === undefined ? undefined : JSON.stringify({ application, ...box.whatNoTestPlays() });
     }
     const model = /^\/applications\/([^/]+)\/model\/(\d+)$/.exec(route);
     if (model === null) return undefined;
@@ -251,11 +253,12 @@ export class ProjectHub {
    * A tab says it shows a page: answered with what tells it to reload — the server's pid, which
    * changes when another takes over, and the date of the project's last trace, which changes after a run.
    */
-  presence(page: string): { readonly pid: number; readonly stamp: number } {
+  presence(page: string, right?: Right): { readonly pid: number; readonly stamp: number } {
     // `/projects/<id>` without its slash names the project too.
     const target = this.target(/^\/projects\/[^/]+$/.test(page) ? `${page}/` : page);
     if (target === undefined || 'missing' in target) return { pid: process.pid, stamp: 0 };
-    this.tabs.set(target.choice.path, this.now());
+    // A tab that can only read does not show the project to its user: a command opens it another.
+    if (right !== undefined) this.tabs.set(target.choice.path, this.now());
     const launch = this.siteOf(target.choice.path)?.launch;
     return { pid: process.pid, stamp: modifiedAt(launch?.runFile ?? target.choice.report) };
   }
@@ -301,13 +304,13 @@ export class ProjectHub {
   }
 
   /** The commands' side of the server: who it is, and taking a project in. */
-  control(route: string, method: string): ((body: string) => ControlAnswer) | undefined {
-    if (route === CONTROL_ROUTE && method === 'GET') return () => jsonAnswer(this.identity());
+  control(route: string, method: string, right?: Right): ((body: string) => ControlAnswer) | undefined {
+    if (route === CONTROL_ROUTE && method === 'GET') return () => jsonAnswer(right === 'command' ? this.identity() : { ...this.identity(), projects: [] });
     if (route === `${CONTROL_ROUTE}/settings` && method === 'GET') return () => jsonAnswer(this.surroundings.settings());
     const apart = method === 'GET' ? servedApartAt(route) : undefined;
     if (apart !== undefined) return () => ({ status: 200, body: apart.body, contentType: apart.contentType, cacheControl: SERVED_APART_CACHE });
     if (route === `${CONTROL_ROUTE}/presence` && method === 'POST') {
-      return withFields(({ path: page }) => jsonAnswer(this.presence(typeof page === 'string' ? page : '/')));
+      return withFields(({ path: page }) => jsonAnswer(this.presence(typeof page === 'string' ? page : '/', right)));
     }
     const declaration = new RegExp(`^${CONTROL_ROUTE}/sequence-trace/([^/]+)$`).exec(route);
     if (declaration !== null && method === 'POST') return () => this.declareSequenceTrace(decodeURIComponent(declaration[1] ?? ''));
@@ -322,7 +325,7 @@ export class ProjectHub {
     const asked = new RegExp(`^${CONTROL_ROUTE}/tabs/([^/]+)$`).exec(route);
     if (asked !== null && method === 'GET') return () => jsonAnswer({ showing: this.showing(decodeURIComponent(asked[1] ?? '')) });
     if (route === `${CONTROL_ROUTE}/applications` && method === 'POST') return withFields((fields) => this.arrange(fields));
-    if (route === `${CONTROL_ROUTE}/applications/refused` && method === 'POST') return withFields((fields) => this.refuseGrouping(fields));
+    if (route === `${CONTROL_ROUTE}/applications/refused` && method === 'POST') return withFields((fields) => this.registryRefusal() ?? this.refuseGrouping(fields));
     if (route === `${CONTROL_ROUTE}/hub` && method === 'POST') return withFields((fields) => this.hubs.associate(fields));
     if (route === `${CONTROL_ROUTE}/hub/publish` && method === 'POST') return withFields((fields) => this.hubs.publish(fields));
     if (route === `${CONTROL_ROUTE}/hub/fetch` && method === 'POST') return withFields((fields) => this.hubs.fetch(fields));
@@ -330,8 +333,8 @@ export class ProjectHub {
     if (route === `${CONTROL_ROUTE}/hub/guide` && method === 'POST') return withFields((fields) => this.hubs.guide(fields));
     if (route === `${CONTROL_ROUTE}/hub/wire` && method === 'POST') return withFields((fields) => this.hubs.wire(fields));
     if (route === `${CONTROL_ROUTE}/hub/diagnose` && method === 'POST') return withFields((fields) => this.hubs.diagnose(fields));
-    if (route === `${CONTROL_ROUTE}/projects/forget` && method === 'POST') return withFields((fields) => this.forget(idIn(fields)));
-    if (route === `${CONTROL_ROUTE}/projects/remember` && method === 'POST') return withFields((fields) => this.remember(idIn(fields)));
+    if (route === `${CONTROL_ROUTE}/projects/forget` && method === 'POST') return withFields((fields) => this.registryRefusal() ?? this.forget(idIn(fields)));
+    if (route === `${CONTROL_ROUTE}/projects/remember` && method === 'POST') return withFields((fields) => this.registryRefusal() ?? this.remember(idIn(fields)));
     if (route === `${CONTROL_ROUTE}/projects` && method === 'POST') {
       return withFields((fields) => {
         if (!isLaunch(fields)) return { status: 400, body: 'not a launch' };
@@ -368,7 +371,7 @@ export class ProjectHub {
   private storedOnly(cloned: readonly KnownProject[]): KnownProject[] {
     const store = this.surroundings.store;
     if (store === undefined) return [];
-    const clonedIds = new Set(cloned.map((project) => storeIdOf(project.name)));
+    const clonedIds = new Set(cloned.filter((project) => projectAtAnotherAddress(store, project) === undefined).map((project) => projectIdOf(project)));
     return store.projects().flatMap((project) => {
       if (clonedIds.has(project.id)) return [];
       const latest = RunRepository.stored(project, store).kept();
@@ -377,7 +380,7 @@ export class ProjectHub {
     });
   }
 
-  /** The model and run file of a project's run of reference: its last complete one, else a partial one. */
+  /** The files of a project's run of reference: its last complete one, else a partial one. */
   private frozenFilesOf(project: KnownProject | undefined): FrozenFiles | undefined {
     const runs = project === undefined ? undefined : this.shownRunsOf(project);
     return runs?.complete ?? runs?.partial?.files;
@@ -397,8 +400,7 @@ export class ProjectHub {
    * reaches them, so that every page reads the same run, branch and stack.
    */
   private repositoryOf(project: KnownProject): RunRepository {
-    const owner = { name: project.name, path: project.path, ...(project.defaultStack !== undefined ? { defaultStack: project.defaultStack } : {}) };
-    return RunRepository.ofClone(owner, project.stored === true ? undefined : registeredRunFile(project), this.surroundings.store);
+    return RunRepository.ofClone(project, project.stored === true ? undefined : registeredRunFile(project), this.surroundings.store);
   }
 
   /** Every project the server knows, the confided ones first if the registry does not list them. */
@@ -439,7 +441,7 @@ export class ProjectHub {
       const state = states.find((candidate) => candidate.project === project);
       const trend = homeTrendsOf(state?.line ?? [], now)?.gauges.quality?.values;
       const read = this.branchReadOf(known.find((candidate) => candidate.path === project.path));
-      return { project, ...(state?.glance !== undefined ? { glance: state.glance } : {}), ...(move !== undefined ? { move } : {}), ...(trend !== undefined ? { trend } : {}), ...foldersSetAside(copies, project.path), ...read };
+      return { project, ...(state?.glance !== undefined ? { glance: state.glance } : {}), ...(state?.unread !== undefined ? { unread: state.unread } : {}), ...(move !== undefined ? { move } : {}), ...(trend !== undefined ? { trend } : {}), ...foldersSetAside(copies, project.path), ...read };
     });
     const lines = states.map((state) => ({ name: state.project.name, points: state.line, ...(state.glance !== undefined ? { lastRun: state.glance } : {}) }));
     const trends = applicationTrendsOf(lines, now);
@@ -506,13 +508,13 @@ export class ProjectHub {
       const runs = found === undefined ? undefined : this.shownRunsOf(found);
       const files = runs?.complete ?? runs?.partial?.files;
       const model = files === undefined ? undefined : readFrozenModel(files);
-      if (model === undefined) return { project };
+      if (model === undefined) return { project, ...lastRunIn(files) };
       const read = this.branchReadOf(found);
       const declaredRoutes = project.stored === true || servesItsRoutes(model) ? undefined : declaredRoutesOf(project.path);
       const partial = runs?.complete === undefined ? runs?.partial?.played : undefined;
       return { project, model: model as ReportModel, ...(declaredRoutes === undefined ? {} : { declaredRoutes }), ...(partial === undefined ? {} : { partial }), ...read };
     };
-    const outside = choices.filter((choice) => choice.application !== application);
+    const outside = namedApartFrom(members, choices.filter((choice) => choice.application !== application));
     return new ApplicationBoxSite(members.map(frozen), this.surroundings.locale(), outside.map(frozen));
   }
 
@@ -536,10 +538,12 @@ export class ProjectHub {
     const known = this.known();
     return choices.map((choice) => {
       const project = known.find((candidate) => candidate.path === choice.path);
-      const files = this.frozenFilesOf(project);
-      const glance = files === undefined ? undefined : readGlance(files);
-      return { project: choice, ...(glance !== undefined ? { glance } : {}), line: project === undefined ? [] : this.repositoryOf(project).curve() };
+      return { project: choice, ...lastRunIn(this.frozenFilesOf(project)), line: project === undefined ? [] : this.repositoryOf(project).curve() };
     });
+  }
+
+  private registryRefusal(): ControlAnswer | undefined {
+    return this.surroundings.registry?.isNewer() === true ? { status: 409, body: this.surroundings.translate('projects.registryNotRead') } : undefined;
   }
 
   /** Takes a project out of the registry, its folder untouched; the server stops serving it until a command confides it again. */
@@ -558,7 +562,7 @@ export class ProjectHub {
     if (this.surroundings.registry === undefined || entry === undefined) return { status: 404, body: 'nothing forgotten under this id' };
     this.surroundings.registry.remember(entry);
     this.forgotten.delete(id);
-    return jsonAnswer({ remembered: entry.name });
+    return jsonAnswer({ remembered: shownNameOf(entry) });
   }
 
   /** « They are distinct applications »: the projects of the hint, by their ids, kept as no grouping to offer. */
@@ -625,7 +629,7 @@ export class ProjectHub {
     const match = /^\/projects\/([^/]+)\/(.*)$/.exec(route);
     if (match === null) return undefined;
     const id = decodeURIComponent(match[1] ?? '');
-    const choice = choicesAmong(this.known(), undefined).find((candidate) => candidate.id === id || hashedProjectId(candidate) === id);
+    const choice = choiceAt(id, choicesAmong(this.known(), undefined));
     if (choice === undefined) return { missing: id };
     return { choice, ...projectViewOf(match[2] ?? '') };
   }

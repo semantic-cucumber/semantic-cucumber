@@ -1,4 +1,4 @@
-import type { SerializedLocator as Locator } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { By } from './locators';
 import type { Actionable, Selector } from './dom';
 
@@ -48,7 +48,7 @@ export function elementOf(handle: unknown): Selector | undefined {
 
 const LOCATOR_KINDS: readonly string[] = ['css', 'testId', 'role', 'label', 'text'];
 
-function isLocator(subject: unknown): subject is Locator {
+export function isLocator(subject: unknown): subject is Adapters.SerializedLocator {
   return typeof subject === 'object' && subject !== null && LOCATOR_KINDS.includes((subject as { kind?: unknown }).kind as string);
 }
 
@@ -66,7 +66,7 @@ export function elementGiven(subject: unknown): Selector | undefined {
  * The locator the driver is given for what a gesture acts on. An element is located by what it selects: passed on as
  * it is, its kind (`BUTTON`) would reach the driver as a locator kind it knows nothing of.
  */
-export function locatorOf(subject: Actionable): Locator {
+export function locatorOf(subject: Actionable): Adapters.SerializedLocator {
   const element = elementGiven(subject);
   if (element !== undefined) return typeof element.select === 'string' ? By.css(element.select) : element.select;
   if (isLocator(subject)) return subject;

@@ -1,16 +1,18 @@
-import { type HttpResponseHeaders, type OutgoingHttpRequest, type SendRequest } from '@semantic-cucumber/system';
-import { isJsonMediaType, isTextMediaType, jsonOrText, mediaTypeOf, withoutSecrets } from '@semantic-cucumber/system/internal';
+import type { HttpResponseHeaders } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import { isJsonMediaType, isTextMediaType, describedUnreadable, jsonOrText, mediaTypeOf } from '@semantic-cucumber/system/internal';
 
 export { mediaTypeOf };
 
 const SHOWN_START = 120;
 
 /** The transport the library builds from `back({ baseUrl })`: fetch, the body encoded and read by its type. */
-export function fetchTransport(baseUrl: string): SendRequest {
+export function fetchTransport(baseUrl: string): Adapters.SendRequest {
   return async (request) => {
     const { body, contentType } = encodedBody(request);
     const response = await fetch(`${baseUrl}${request.path}${request.query ?? ''}`, {
       method: request.method,
+      redirect: request.followRedirects === true ? 'follow' : 'manual',
       headers: { ...(contentType === undefined ? {} : { 'Content-Type': contentType }), ...request.headers },
       ...(body === undefined ? {} : { body }),
     });
@@ -19,7 +21,7 @@ export function fetchTransport(baseUrl: string): SendRequest {
 }
 
 /** A string is refused without its Content-Type: JSON serialized by hand would be encoded twice. */
-function encodedBody(request: OutgoingHttpRequest): { body?: BodyInit; contentType?: string } {
+function encodedBody(request: Adapters.OutgoingHttpRequest): { body?: BodyInit; contentType?: string } {
   const body = request.body;
   if (body === undefined) return {};
   if (isSentAsIs(body)) return { body };
@@ -45,7 +47,7 @@ function headersOf(headers: Headers): HttpResponseHeaders {
   return read;
 }
 
-async function bodyOf(request: OutgoingHttpRequest, response: Response): Promise<unknown> {
+async function bodyOf(request: Adapters.OutgoingHttpRequest, response: Response): Promise<unknown> {
   const bytes = new Uint8Array(await response.arrayBuffer());
   if (bytes.length === 0) return undefined;
   const type = mediaTypeOf(response.headers.get('content-type') ?? undefined);
@@ -55,11 +57,11 @@ async function bodyOf(request: OutgoingHttpRequest, response: Response): Promise
   return bytes;
 }
 
-function parsedJson(request: OutgoingHttpRequest, type: string, text: string): unknown {
+function parsedJson(request: Adapters.OutgoingHttpRequest, type: string, text: string): unknown {
   try {
     return JSON.parse(text) as unknown;
-  } catch {
-    throw notJson(request, type, text);
+  } catch (error) {
+    throw notJson(request, type, text, error);
   }
 }
 
@@ -71,7 +73,7 @@ function headerOf(headers: Readonly<Record<string, string>>, name: string): stri
   return Object.entries(headers).find(([candidate]) => candidate.toLowerCase() === name)?.[1];
 }
 
-function alreadySerializedBody(request: OutgoingHttpRequest): Error {
+function alreadySerializedBody(request: Adapters.OutgoingHttpRequest): Error {
   return new Error(
     `The body of ${request.method} ${request.path} is a string: pass the object itself, ` +
       'the default HTTP transport serializes it to JSON. For a text body, give the call its Content-Type: ' +
@@ -79,9 +81,7 @@ function alreadySerializedBody(request: OutgoingHttpRequest): Error {
   );
 }
 
-function notJson(request: OutgoingHttpRequest, type: string, received: string): Error {
-  const text = withoutSecrets(received);
-  const start = text.length > SHOWN_START ? `${text.slice(0, SHOWN_START)}…` : text;
-  return new Error(`${request.method} ${request.path} answered ${type}, but its body is not JSON: ${JSON.stringify(start)}.`);
+function notJson(request: Adapters.OutgoingHttpRequest, type: string, received: string, error: unknown): Error {
+  return new Error(`${request.method} ${request.path} answered ${type}, but its body is not JSON. ${describedUnreadable(received, SHOWN_START, error)}`);
 }
 

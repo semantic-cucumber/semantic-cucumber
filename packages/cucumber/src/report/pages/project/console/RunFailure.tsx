@@ -1,3 +1,4 @@
+import { openServerText } from '../../../shell/served/server-text';
 import type { RunViewAtLoad } from '../project-home-view';
 import { usePageContext } from '../../../shell/start/page-context';
 import { shownAt } from '../../../ui/text/shown';
@@ -80,6 +81,10 @@ function LogTail({ runView, failure }: { readonly runView: RunViewAtLoad; readon
             {...shownAt('runView.openLog')}
             hidden={failure === null ? undefined : failure.said.logHref === null}
             href={failure?.lastLogHref ?? undefined}
+            onClick={(event) => {
+              event.preventDefault();
+              if (failure?.lastLogHref) void openServerText(failure.lastLogHref);
+            }}
           >
             {translate(runView.openLog)}
             <span aria-hidden="true"> ↗</span>

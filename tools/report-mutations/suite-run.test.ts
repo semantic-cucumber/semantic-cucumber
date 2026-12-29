@@ -21,4 +21,17 @@ describe('the run of a suite', () => {
       'postgres,rabbit',
     ]);
   });
+
+  it('plays every scenario of the stack, those its tags leave out included, when the move to the stack is measured', () => {
+    expect(runArguments({ ...run, targets: [], stack: 'postgres,rabbit', allScenarios: true })).toEqual([
+      'semantic-cucumber',
+      'run',
+      '--reports',
+      '/tmp/r',
+      '--no-serve',
+      '--stack',
+      'postgres,rabbit',
+      '--all-scenarios',
+    ]);
+  });
 });

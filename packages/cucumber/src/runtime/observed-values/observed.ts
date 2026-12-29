@@ -4,6 +4,7 @@ import { isPartialRecord, matchesDeep } from '../fact-checks/deep-subset';
 import { describeProvenance, rootProvenance, selectedAmong, stepInto, weakened, weakestOf, type AttemptReading, type ProofNature, type Provenance } from './provenance';
 import { dataOf, readOnlyView } from './read-only-view';
 import { resultNatureOf, type ResultNature } from './result-natures';
+import { unreadableChoices } from '../front/elements/choice/choice-option';
 
 export interface Subject {
   readonly data: object;
@@ -15,6 +16,12 @@ export interface Subject {
 export type Vocabulary = (subject: Subject) => unknown;
 
 type ArrayMethod = (this: unknown, ...handed: unknown[]) => unknown[];
+
+// `undefined` would fail further on, saying nothing of why the choice could not be read.
+function refuseUnreadChoices(data: object, key: string | symbol): void {
+  const unreadable = unreadableChoices(data);
+  if ((key === 'chosen' || key === 'options') && !(key in data) && unreadable !== undefined) throw new Error(unreadable);
+}
 
 export function isShownByAView(data: unknown): data is object {
   return Array.isArray(data) || isPartialRecord(data);
@@ -46,6 +53,7 @@ class ObservedViews {
 
   private readOfObject(data: object, key: string | symbol, provenance: Provenance, view: object): unknown {
     if (key === 'should') return this.vocabulary({ data, view, provenance });
+    refuseUnreadChoices(data, key);
     return this.part(Reflect.get(data, key), stepInto(provenance, `.${String(key)}`));
   }
 

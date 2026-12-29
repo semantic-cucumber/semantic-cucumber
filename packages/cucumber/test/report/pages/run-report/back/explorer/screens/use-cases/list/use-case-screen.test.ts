@@ -71,7 +71,7 @@ const kept = (list: UseCaseList) => [list.found, list.domains.map((domain) => [d
 describe('the facet of the actors', () => {
   const facet = () => actorFacetOf(useCases, actorKinds);
 
-  it('groups the actors into people, systems and the unclassified, each with its use cases, then the use cases an event triggers', () => {
+  it('groups the actors into people, systems and the unclassified, each with its use cases, then the use cases a message triggers', () => {
     expect(facet()).toEqual({
       groups: [
         {
@@ -107,7 +107,7 @@ describe('the facet of the actors', () => {
     ).toEqual([
       { label: 'All', groups: { human: 'none', system: 'none', none: 'none' } },
       { label: { actor: 'customer' }, groups: { human: 'some', system: 'none', none: 'none' } },
-      { label: 'Triggered by an event', groups: { human: 'none', system: 'none', none: 'none' } },
+      { label: 'Triggered by a message', groups: { human: 'none', system: 'none', none: 'none' } },
       { label: '2 actors', groups: { human: 'some', system: 'none', none: 'none' } },
       { label: '3 actors', groups: { human: 'all', system: 'none', none: 'none' } },
     ]);
@@ -185,7 +185,7 @@ describe('the list of the use cases', () => {
     });
   });
 
-  it('keeps the use cases of the actors chosen, and those an event triggers when that is chosen', () => {
+  it('keeps the use cases of the actors chosen, and those a message triggers when that is chosen', () => {
     expect([
       kept(useCaseListOf(useCases, scenarios, { ...noFilter, actors: ['visitor'] }, null)),
       kept(useCaseListOf(useCases, scenarios, { ...noFilter, byEvent: true }, null)),
@@ -203,7 +203,7 @@ describe('the list of the use cases', () => {
     ]);
   });
 
-  it('keeps the use cases of a partner, of a domain, that send a mail or emit an event', () => {
+  it('keeps the use cases of a partner, of a domain, that send a mail or emit a message', () => {
     expect([
       kept(useCaseListOf(useCases, scenarios, { ...noFilter, api: 'payments:api' }, null)),
       kept(useCaseListOf(useCases, scenarios, { ...noFilter, domain: 'order' }, null)),
@@ -457,7 +457,7 @@ describe('the screen of the list of use cases', () => {
 });
   });
 
-  it('says one actor chosen by its name, the use cases an event triggers chosen alone, and a list left empty', () => {
+  it('says one actor chosen by its name, the use cases a message triggers chosen alone, and a list left empty', () => {
     const label = (filter: UseCaseFilter) => useCasesScreenOf(useCases, scenarios, filter, null, actorKinds, labels).actors.label;
     const empty = useCasesScreenOf(useCases, scenarios, { ...noFilter, text: 'nothing like it' }, null, actorKinds, labels);
     expect([label({ ...noFilter, actors: ['billing'] }), label({ ...noFilter, byEvent: true }), { count: empty.count, empty: empty.empty, groups: empty.groups }]).toEqual([

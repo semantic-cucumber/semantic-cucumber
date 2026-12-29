@@ -12,7 +12,9 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "explore.view.scenario": "Scénario",
   "explore.view.systems": "Systèmes",
   "explore.view.apis": "APIs",
-  "explore.view.events": "Events",
+  // night-review:start message-rename
+  "explore.view.events": "Messages",
+  // night-review:end
   "explore.view.incomplete": "Incomplets",
   "explore.view.failures": "Échecs",
   "explore.facet.actor": "… implique l'acteur",
@@ -21,7 +23,9 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "explore.facet.all": "Tous",
   "explore.facet.allFeminine": "Toutes",
   "explore.facet.sendsMail": "envoie un mail",
-  "explore.facet.emitsEvent": "émet un événement",
+  // night-review:start message-rename
+  "explore.facet.emitsEvent": "émet un message",
+  // night-review:end
   "explore.facet.freeText": "… texte libre",
   "explore.facet.actionName": "nom du use case…",
   "explore.systems.title": "Systèmes",
@@ -39,6 +43,7 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "systems.stat.scenarios": { one: "scénario", other: "scénarios" },
   "systems.stat.prepared": { one: "préparé", other: "préparés" },
   "systems.stat.verified": { one: "vérifié", other: "vérifiés" },
+  "systems.stat.down": { one: "en panne", other: "en panne" },
   "systems.failure.simulated": "panne simulée",
   "systems.failure.never": "panne jamais simulée",
   "systems.failure.neverMet": "panne posée, jamais rencontrée",
@@ -59,7 +64,9 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "systems.verifiedBy": { one: "vérifié par {count} scénario", other: "vérifié par {count} scénarios" },
   "systems.usedBy": { one: "{count} scénario", other: "{count} scénarios" },
   "systems.seeApis": "Voir dans APIs",
-  "systems.seeEvents": "Voir dans Events",
+  // night-review:start message-rename
+  "systems.seeEvents": "Voir dans Messages",
+  // night-review:end
   "explore.scenario.domain": "Domaine",
   "explore.scenario.action": "Use case",
   "explore.scenario.view": "Vue du scénario",
@@ -79,14 +86,18 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "scenario.head.flow": "entrées lues → effets écrits",
   "scenario.head.flowPotential": "entrées lues → sorties potentielles",
   "scenario.head.flowWithPotential": "entrées lues → effets écrits + sorties potentielles",
-  "scenario.head.potential": { one: "{count} écriture observée, qu'un autre handler de l'événement a pu faire", other: "{count} écritures observées, que d'autres handlers de l'événement ont pu faire" },
+  // night-review:start message-rename
+  "scenario.head.potential": { one: "{count} écriture observée, qu'un autre handler du message a pu faire", other: "{count} écritures observées, que d'autres handlers du message ont pu faire" },
+  // night-review:end
   "explore.semanticProblem": "Problème sémantique",
   "explore.apis.queries": "Entrées (lues)",
   "explore.apis.title": "APIs",
   "explore.apis.sub": "Les points d'accès des API externes sur lesquels les scénarios posent un mock :ce que le service y lit et ce qu'il y écrit, avec chaque réponse qu'un scénario leur donne.",
   "explore.apis.commands": "Sorties (écrites)",
-  "explore.events.title": "Événements reçus (Événement / Réaction)",
-  "explore.events.sub": "Les faits que le service consomme, par producteur — pour chaque événement, les scénarios qui le reçoivent, et combien prouvent qu'il est traité et qu'il tient quand une dépendance tombe. Un événement qu'aucun scénario ne reçoit est déclaré mais jamais exercé.",
+  // night-review:start message-rename
+  "explore.events.title": "Messages reçus (Message / Réaction)",
+  "explore.events.sub": "Les faits que le service consomme, par producteur — pour chaque message, les scénarios qui le reçoivent, et combien prouvent qu'il est traité et qu'il tient quand une dépendance tombe. Un message qu'aucun scénario ne reçoit est déclaré mais jamais exercé.",
+  // night-review:end
   "rights.view.actor": "Par acteur",
   "rights.view.table": "Tableau",
   "rights.title": "Droits",
@@ -110,10 +121,10 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "rights.legend.unmeasured": "effet non mesuré : rien ne permet de dire si la requête a touché ou exposé la ressource hors du périmètre de l'acteur (fuite potentielle) ou non (neutralisé)",
   "rights.legend.unmeasured.write": "Peut survenir sur une requête d'écriture si aucun changement n'a été observé, mais aucune phrase d'effet ne vérifie que la ressource est restée intacte. Si une phrase le vérifiait, la case passerait à « neutralisé ».",
   "rights.legend.unmeasured.read": "Peut survenir sur une requête de lecture si la bibliothèque n'a pas pu accéder au corps de la réponse, et n'a donc pas pu vérifier que celle-ci n'expose aucune donnée hors du périmètre de l'acteur.",
-  "holes.title": "Effets qu'aucun scénario ne vérifie",
+  "holes.title": "Effets observés mais non vérifiés",
   "holes.eyebrow": "Synthèse · trous",
   "holes.backHome": "Revenir à la synthèse",
-  "holes.sub": "Un effet produit par un use case, qu'aucun de ses scénarios ne vérifie par une phrase d'effet (par exemple .createdIn ou .updatedIn).<br> Seuls les scénarios que semantic-cucumber peut analyser sont pris en compte. Un effet vérifié par un scénario écarté apparaît donc ici comme un trou.<br> Un scénario est écarté dans deux cas :<br> – un de ses When ou de ses Then est classique, et semantic-cucumber ne sait pas ce que ce step vérifie.<br> – seuls ses Given sont classiques, mais un When ou un Then porte un .forLegacyScenarios, et c'est alors ce callback, non sémantique, que la bibliothèque exécute.<br> Dans ces deux cas, migrez les steps classiques du scénario pour qu'il soit pris en compte.<br> Trié par nombre d'effets.",
+  "holes.sub": "Un effet observé pendant un use case, qu'aucun de ses scénarios ne vérifie en entier avec des phrases d'effet (par exemple .createdIn ou .updatedIn).<br> Il peut n'être vérifié par aucune phrase, ou seulement pour une partie de ses lignes, de ses appels ou de ses messages.<br> Seuls les scénarios que semantic-cucumber peut analyser sont pris en compte. Un effet vérifié par un scénario écarté apparaît donc ici comme un trou.<br> Un scénario est écarté dans deux cas :<br> – un de ses When ou de ses Then est classique, et semantic-cucumber ne sait pas ce que ce step vérifie.<br> – seuls ses Given sont classiques, mais un When ou un Then porte un .forLegacyScenarios, et c'est alors ce callback, non sémantique, que la bibliothèque exécute.<br> Dans ces deux cas, migrez les steps classiques du scénario pour qu'il soit pris en compte.<br> Trié par nombre d'effets.",
   "apis.mockedIn": { one: "mocké dans {count} scénario", other: "mocké dans {count} scénarios" },
   "apis.checkedIn": { one: "vérifié dans {count} scénario", other: "vérifié dans {count} scénarios" },
   "apis.noScenario": "aucun scénario",
@@ -124,7 +135,9 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "apis.compare.uncaptured": "réponse non capturée",
   "apis.compare.servedFile": "fichier {name} · {type} · {size} octets",
   "box.severalActs.title": { one: "Ce scénario a {count} When", other: "Ce scénario a {count} When" },
-  "box.severalActs.why": "Une Box décrit un When : les entrées lues, les effets produits et la réponse du service. Pour la renseigner, la bibliothèque mesure ces informations pendant tout le scénario. Ce scénario comporte plusieurs When, et la bibliothèque ne peut pas toujours attribuer chaque effet à l'un d'eux. Par exemple, un événement déclenché par le premier When peut être consommé pendant le suivant. Il est donc exclu des statistiques de couverture. Néanmoins, il est exécuté normalement, et son résultat compte dans le verdict du run.",
+  // night-review:start message-rename
+  "box.severalActs.why": "Une Box décrit un When : les entrées lues, les effets produits et la réponse du service. Pour la renseigner, la bibliothèque mesure ces informations pendant tout le scénario. Ce scénario comporte plusieurs When, et la bibliothèque ne peut pas toujours attribuer chaque effet à l'un d'eux. Par exemple, un message déclenché par le premier When peut être consommé pendant le suivant. Il est donc exclu des statistiques de couverture. Néanmoins, il est exécuté normalement, et son résultat compte dans le verdict du run.",
+  // night-review:end
   "box.severalActs.actsHeading": "Ses When, dans l’ordre",
   "box.severalActs.see.sequence": "Voir sa séquence",
   "box.severalActs.see.replay": "Voir son rejeu",
@@ -136,13 +149,18 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "events.neverReceived": "jamais reçu",
   "events.noUseCase": "aucun use case déclaré",
   "events.topic": "topic {topic}",
-  "events.filter.text": "… événement, topic ou producteur",
-  "events.found": { one: "{count} événement", other: "{count} événements" },
-  "events.count": { one: "{count} événement", other: "{count} événements" },
-  "events.noMatch": "Aucun événement ne correspond.",
+  "events.busTopic": "bus {bus}, topic {topic}",
+  // night-review:start message-rename
+  "events.filter.text": "… message, topic ou producteur",
+  "events.found": { one: "{count} message", other: "{count} messages" },
+  "events.count": { one: "{count} message", other: "{count} messages" },
+  "events.noMatch": "Aucun message ne correspond.",
+  // night-review:end
   "events.noDomain": "Hors domaine",
   "events.noProducer": "Producteur non déclaré",
-  "events.dialog.eyebrow": "Événement · {producer}",
+  // night-review:start message-rename
+  "events.dialog.eyebrow": "Message · {producer}",
+  // night-review:end
   "events.dialog.scenario": "Scénario",
   "events.figure.scenarios": { one: "scénario le reçoit", other: "scénarios le reçoivent" },
   "events.figure.cases": "cas attendus couverts",
@@ -168,8 +186,10 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "action.table.scenarios": "Scén.",
   "action.observed": "observé",
   "action.authVariation": "variation d'authentification",
-  "action.casesNote": "Les cas attendus dépendent du déclenchement du use case (une requête HTTP, un événement ou un geste à l'écran) et de l'accès déclaré. Les cas qui ne peuvent pas se produire pour ce use case (comme une ressource introuvable pour une liste) sont marqués « sans objet » : ils restent affichés, mais ne comptent pas dans le score. « Non testé » signifie qu'aucun scénario ne vérifie ce cas. Lorsqu'un run est disponible, un cas écrit n'est couvert que si au moins un scénario qui le vérifie a réussi. Les autres cas observés, comme le refus de requête (400), sont présentés hors score : le code HTTP classe la réponse, mais ne dit pas la cause du refus.",
-  "action.case.withEvent": "{case} · par événement",
+  // night-review:start message-rename
+  "action.casesNote": "Les cas attendus dépendent du déclenchement du use case (une requête HTTP, un message ou un geste à l'écran) et de l'accès déclaré. Les cas qui ne peuvent pas se produire pour ce use case (comme une ressource introuvable pour une liste) sont marqués « sans objet » : ils restent affichés, mais ne comptent pas dans le score. « Non testé » signifie qu'aucun scénario ne vérifie ce cas. Lorsqu'un run est disponible, un cas écrit n'est couvert que si au moins un scénario qui le vérifie a réussi. Les autres cas observés, comme le refus de requête (400), sont présentés hors score : le code HTTP classe la réponse, mais ne dit pas la cause du refus.",
+  "action.case.withEvent": "{case} · par message",
+  // night-review:end
   "case.notApplicable": "sans objet",
   "case.observedNotOwed": "observé par un scénario, bien que son accès ne le réclame pas",
   "case.writtenNotOwed": "écrit par un scénario, bien que son accès ne le réclame pas",
@@ -186,7 +206,9 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "action.failureTested": "✓ panne testée",
   "action.failureNeverMet": "panne posée, jamais rencontrée",
   "action.failureUnverified": "panne posée, non vérifiée",
-  "action.failureSuggested": "appelé pendant l'événement, provenance non vérifiée · panne suggérée",
+  // night-review:start message-rename
+  "action.failureSuggested": "appelé pendant le traitement du message, provenance non vérifiée · panne suggérée",
+  // night-review:end
   "action.untestedLower": "non testé",
   "action.role.read": "lue",
   "action.role.written": "écrite",
@@ -207,7 +229,9 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "context.withinScope": "dans le périmètre de l'acteur",
   "context.beyondScope": "hors du périmètre de l'acteur",
   "context.leak": "fuite potentielle",
-  "context.leakHint.write": "Le scénario attend un 2xx sur une ressource hors du périmètre de l'acteur, et quelque chose a changé pendant le run. Ce changement peut être légitime, par exemple un événement qui annonce le refus : vérifiez-le avant de restreindre l'accès.",
+  // night-review:start message-rename
+  "context.leakHint.write": "Le scénario attend un 2xx sur une ressource hors du périmètre de l'acteur, et quelque chose a changé pendant le run. Ce changement peut être légitime, par exemple un message qui annonce le refus : vérifiez-le avant de restreindre l'accès.",
+  // night-review:end
   "context.leakHint.read": "Le scénario attend un 2xx sur une ressource hors du périmètre de l'acteur, et la réponse n'était pas vide. Si elle ne contient aucune donnée hors de son périmètre, déclarez ce qu'est une réponse vide avec emptyWhen, sur l'entrée http du use case.",
   "context.outOfScope": "hors périmètre",
   "context.accessLimitedTo": "accès limité à {phrase}",
@@ -219,7 +243,9 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "explore.segment.systems": "Systèmes",
   "explore.segment.unclassified": "Non classés",
   "explore.facet.actors": { one: "{count} acteur", other: "{count} acteurs" },
-  "explore.facet.triggeredByEvent": "Déclenché par un événement",
+  // night-review:start message-rename
+  "explore.facet.triggeredByEvent": "Déclenché par un message",
+  // night-review:end
   "explore.actionsFound": { one: "<b>{count}</b> use case", other: "<b>{count}</b> use cases" },
   "explore.noUseCaseScenarios": { one: "{count} scénario sans use case", other: "{count} scénarios sans use case" },
   "explore.noAction": "Aucun use case.",
@@ -240,14 +266,18 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "home.exp.routesDetail": " — {covered} sur {total}",
   "home.exp.complete": "<b>Scénarios sémantiques.</b> La bibliothèque peut analyser ces scénarios en entier. Tous leurs steps sont sémantiques et reconnus, et leur unique When joue un use case déclaré. Les effets observés peuvent ainsi être attribués à ce When. Les lacunes de leurs tests, comme un mock jamais appelé ou une panne jamais rencontrée, sont comptées dans la piste Combler les trous.",
   "home.exp.completeGo": { one: "Voir le scénario à migrer", other: "Voir les {count} scénarios à migrer" },
-  "home.exp.quality": "<b>Note sémantique.</b> Cette note mesure la part des informations du scénario que la bibliothèque peut analyser. Le barème est de 10 points : 3 pour un use case nommé, 2 pour un acteur reconnu, 2 pour un résultat vérifié, jusqu’à 2 selon la proportion de steps sémantiques et 1 pour des entrées ou des effets mesurés.<br>Pour un scénario déclenché par un événement, sans acteur ni résultat, la note est calculée sur les 6 points restants. Pour un scénario d’un front, où aucun statut n’est capté, elle est calculée sur 8 points. Un scénario d’un front qui ne joue aucun use case ne peut donc pas dépasser 5 points sur 8. Les notes sont converties en pourcentages, puis leur moyenne donne la note du projet.",
+  // night-review:start message-rename
+  "home.exp.quality": "<b>Note sémantique.</b> Cette note mesure la part des informations du scénario que la bibliothèque peut analyser. Le barème est de 10 points : 3 pour un use case nommé, 2 pour un acteur reconnu, 2 pour un résultat vérifié, jusqu’à 2 selon la proportion de steps sémantiques et 1 pour des entrées ou des effets mesurés.<br>Pour un scénario déclenché par un message, sans acteur ni résultat, la note est calculée sur les 6 points restants. Pour un scénario d’un front, où aucun statut n’est capté, elle est calculée sur 8 points. Un scénario d’un front qui ne joue aucun use case ne peut donc pas dépasser 5 points sur 8. Les notes sont converties en pourcentages, puis leur moyenne donne la note du projet.",
+  // night-review:end
   "home.exp.withoutModel": { one: " {count} scénario reste sans modèle sémantique.", other: " {count} scénarios restent sans modèle sémantique." },
   "home.stat.cases": "Couverture des cas",
   "home.stat.casesFraction": "{covered}/{total} cas",
   "home.stat.written": { one: "{count} écrit", other: "{count} écrits" },
   "home.stat.notPlayed": { one: "{count} non joué", other: "{count} non joués" },
   "home.stat.failed": { one: "{count} en échec", other: "{count} en échec" },
-  "home.exp.casesEvents": " Un use case déclenché par un événement attend le cas nominal et la panne d'une API externe ou d'un fournisseur de mail qu'il appelle après l'événement, quand un Then placé après l'événement vérifie ce système. Sinon, un autre handler du même événement a pu faire l'appel, et la panne n'est que suggérée.",
+  // night-review:start message-rename
+  "home.exp.casesEvents": " Un use case déclenché par un message attend le cas nominal et la panne d'une API externe ou d'un fournisseur de mail qu'il appelle après le message, quand un Then placé après le message vérifie ce système. Sinon, un autre handler du même message a pu faire l'appel, et la panne n'est que suggérée.",
+  // night-review:end
   "home.exp.casesProven": " Avec un run, seul un scénario passé compte.",
   "home.plane.readCases": "Le plan croise, pour le projet et chacun de ses domaines, cette profondeur avec la largeur, les routes couvertes.",
   "home.plane.readRoutes": "Le plan croise, pour le projet et chacun de ses domaines, cette largeur avec la profondeur, la couverture des cas.",
@@ -334,7 +364,11 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "home.branch": "branche {branch}",
   "home.stack": "sur {stack}",
   "failures.title": { one: "{count} scénario sur {total} fait échouer le run", other: "{count} scénarios sur {total} font échouer le run" },
-  "failures.lede": "Chacun avec le step qui l'a arrêté, et son message quand il a échoué.",
+  // night-review:start j12
+  "failures.lede": "Chacun avec le step ou le hook qui l'a arrêté, et son message quand il a échoué.",
+  "failures.hook.before": "Hook Before",
+  "failures.hook.after": "Hook After",
+  // night-review:end
   "failures.open": "Voir le scénario",
   "home.run.seeFailures": { one: "Voir le scénario en cause", other: "Voir les {count} scénarios en cause" },
   "home.filter": "{tags} · {played}/{declared}",
@@ -380,10 +414,11 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "cta.title": "Pistes d'amélioration",
   "cta.none": "✓ Rien de prioritaire : largeur, assertions et cas limites au vert.",
   "cta.noneWithoutRun": "Aucun run trouvé. Ce rapport s'appuie sur la seule analyse de vos scénarios, qui ne signale rien de prioritaire. Lancez votre suite avec <code>semantic-cucumber run</code> pour découvrir les éventuels trous de test.",
-  "testGap.holes": { one: "{count} effet qu'aucun scénario de son use case ne vérifie", other: "{count} effets qu'aucun scénario de leur use case ne vérifie" },
+  "testGap.holes": { one: "{count} effet observé mais non vérifié dans les scénarios exécutés", other: "{count} effets observés mais non vérifiés dans les scénarios exécutés" },
   "testGap.unmockedQuery": { one: "{count} scénario avec une query appelée sans mock", other: "{count} scénarios avec une query appelée sans mock" },
   "testGap.missedOutage": { one: "{count} scénario avec une panne jamais rencontrée", other: "{count} scénarios avec une panne jamais rencontrée" },
   "testGap.uncalledMock": { one: "{count} scénario avec un mock jamais appelé", other: "{count} scénarios avec un mock jamais appelé" },
+  "testGap.earlyEmptiness": { one: "{count} scénario avec un vide vrai dès le départ", other: "{count} scénarios avec un vide vrai dès le départ" },
   "cta.count": { one: "{count}", other: "{count}" },
   "cta.cases.verb": "Couvrir les cas attendus",
   "cta.cases.unit": { one: "cas attendu sans scénario", other: "cas attendus sans scénario" },
@@ -423,7 +458,9 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "incomplete.group.problems": { one: "{count} problème", other: "{count} problèmes" },
   "incomplete.group.density": "{percent} % des steps",
   "incomplete.explain.all": "Cliquez sur le badge indiquant la nature du problème pour voir comment le corriger.",
-  "incomplete.explain.noUseCase": "Ces scénarios ne jouent aucun use case déclaré. Leurs cas ne comptent pas dans la couverture, et leurs appels ne couvrent aucune route : une route n'est couverte que par un scénario qui joue le use case qui la déclare.\n→ Pour une requête HTTP, déclarez au besoin le use case avec UseCases.create, puis jouez-le avec un When sémantique. Pour un événement, ajoutez au scénario le tag @use-case:<nom> du use case qu'il teste.",
+  // night-review:start message-rename
+  "incomplete.explain.noUseCase": "Ces scénarios ne jouent aucun use case déclaré. Leurs cas ne comptent pas dans la couverture, et leurs appels ne couvrent aucune route : une route n'est couverte que par un scénario qui joue le use case qui la déclare.\n→ Pour une requête HTTP, déclarez au besoin le use case avec UseCases.create, puis jouez-le avec un When sémantique. Pour un message, ajoutez au scénario le tag @use-case:<nom> du use case qu'il teste.",
+  // night-review:end
   "incomplete.explain.classicGiven": "La bibliothèque ne peut pas analyser l’état préparé par ces Given Cucumber classiques. Ces entrées sont absentes de la Box. Le périmètre de l’acteur ou une panne de dépendance peuvent alors ne pas être identifiés, ce qui peut fausser le classement du cas testé.\n→ Réécrivez ces steps avec des Given sémantiques.",
   "incomplete.explain.classicThen": "La bibliothèque ne peut pas identifier les vérifications de ces Then Cucumber classiques. Elle ne peut donc pas classer le cas à partir de la réponse attendue ni présenter les effets concernés comme vérifiés.\n→ Réécrivez ces steps avec des Then sémantiques.",
   "incomplete.explain.undefinedStep": "Aucune définition de step ne reconnaît le texte de ces steps. Cucumber ne joue pas ces scénarios, et le rapport n'en mesure rien.\n→ Écrivez la définition qui manque, ou corrigez le texte pour qu'il corresponde à une définition existante.",
@@ -431,6 +468,7 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "incomplete.explain.missedOutage": "Le scénario simule une panne, mais le When ne l’a jamais rencontrée. Le service n’a pas appelé l’opération concernée, ou ne l’a appelée qu’avec d’autres paramètres que ceux de la panne. Cette panne ne compte donc pas comme testée.\n→ Vérifiez le parcours testé et les paramètres de la panne, pour qu’elle porte sur un appel que le service fait réellement.",
   "incomplete.explain.unmockedQuery": "Pendant le When, le service a appelé une query à laquelle aucun mock n'a répondu, et le serveur de mocks a renvoyé sa propre réponse. Le scénario s'est donc joué avec une réponse que personne n'a préparée.\n→ Préparez cet appel dans un Given si le use case en a besoin. Si un Given le prépare déjà, le filtre de son mock (whenParams, whenBody ou en-têtes) ne reconnaît pas l'appel, et la Box affiche l'appel reçu pour le comparer à ce filtre. Sinon, cet appel ne devrait pas avoir lieu.",
   "incomplete.explain.uncalledMock": "Ces scénarios posent un mock que le service n'a jamais appelé, de sa pose à la fin du scénario. La bibliothèque le compte comme un défaut et non comme une dépendance du use case.\n→ Quatre causes sont possibles. L'application n'a pas pris le chemin qui fait cet appel. Elle a gardé la réponse dans un cache que la suite ne vide pas. Elle fait l'appel après la fin du scénario. La route du mock n'est pas celle qu'elle appelle, ou le scénario n'a pas besoin de ce mock.",
+  "incomplete.explain.earlyEmptiness": "Ces scénarios vérifient à l'écran qu'il n'y a rien, et c'était vrai dès la première lecture. La page n'était peut-être pas encore dessinée.\n→ Lisez après un repère avec once.shown(élément), qui attend ce que le When fait apparaître. Sans repère, tenez le vide avec throughout(durée).",
   "incomplete.explain.severalActs": "Ces scénarios ont plusieurs When, dont les entrées, les effets et les codes se mélangent, donc le rapport ne peut pas les exploiter en l’état et ils n’entrent dans aucune statistique de couverture. Ils restent exécutés et comptent dans le verdict du run.\n→ Gardez un seul When et faites un Given de ce que les When précédents mettent en place.",
   "incomplete.example.show": "Voir un exemple",
   "incomplete.example.filter": "Filtrer sur ce type",
@@ -454,6 +492,8 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "incomplete.example.unmockedQuery.ok": "# orders.feature — le Given prépare la réponse du catalogue que le use case lit.\nScenario: A product the catalogue no longer sells cannot be ordered\n  Given the catalog no longer sells \"mug-old\"\n  When the customer orders 1 unit of \"mug-old\"\n  Then the customer receives 422",
   "incomplete.example.uncalledMock.bad": "# catalog.feature — le mock de l'inventaire est posé, et lire le catalogue ne l'appelle jamais.\nScenario: A customer reads the catalog\n  Given inventory can reserve the stock\n  When the customer reads the catalog\n  Then the customer receives 200",
   "incomplete.example.uncalledMock.ok": "# catalog.feature — seuls les appels nécessaires à ce use case sont mockés.\nScenario: A customer reads the catalog\n  When the customer reads the catalog\n  Then the customer receives 200",
+  "incomplete.example.earlyEmptiness.bad": "// Passe avant que la liste soit dessinée.\nThen.Fact('nothing is saved for later')\n  .shown(Cart.saved, within('5s'), (rows) => rows.should.beEmpty());",
+  "incomplete.example.earlyEmptiness.ok": "// Le total arrive avec la liste : on lit une fois qu'il est là.\nThen.Fact('nothing is saved for later')\n  .shown(Cart.saved, once.shown(Cart.total), (rows) => rows.should.beEmpty());",
   "incomplete.kind.noUseCase": "Sans use case",
   "incomplete.readAsState": "{detail}, que « {step} » lit seulement en l’état : écrivez-y .{verb}(…) pour vérifier l’écriture",
   "incomplete.readAsStateGuessed": "{detail}, que « {step} » lit peut-être en l’état. Si c’est le cas, écrivez-y .{verb}(…) pour vérifier l’écriture",
@@ -465,6 +505,7 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "incomplete.kind.unassertedEffect": "Effet non vérifié",
   "incomplete.kind.missedOutage": "Panne jamais rencontrée",
   "incomplete.kind.uncalledMock": "Mock jamais appelé",
+  "incomplete.kind.earlyEmptiness": "Vide vrai dès le départ",
   "incomplete.kind.unmockedQuery": "Query sans mock",
   "incomplete.kind.severalActs": "Plusieurs When",
   "cta.broken.go": "Voir les façons de faire",
@@ -507,7 +548,9 @@ export const reportBack: Catalog<keyof typeof reference> = {
   "home.matrix.useCase": "Use case",
   "home.matrix.unowedNotPlayed": "non joué",
   "home.matrix.unowedFailed": "échoué",
-  "home.matrix.useCaseByEvent": "Use case déclenché par un événement",
+  // night-review:start message-rename
+  "home.matrix.useCaseByEvent": "Use case déclenché par un message",
+  // night-review:end
   "home.domain.routes": "{covered} / {total}",
   "home.domain.associateTag": "Associer un tag…",
   "home.domain.tagWritten": "Écrit dans {file} : à commiter.",

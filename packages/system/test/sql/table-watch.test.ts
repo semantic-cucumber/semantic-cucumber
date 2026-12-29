@@ -20,7 +20,7 @@ function fingerprintingClient(fingerprints: Record<string, { n: number; h: numbe
 
 describe('the fingerprints of whole tables, the common ground of what watches a database', () => {
   it('fingerprints each table it is given, whole', async () => {
-    const driver = new SqlDriver(fingerprintingClient({ stock: { n: 2, h: 7 }, audit: { n: 0, h: 0 } }), mysqlDialect);
+    const driver = SqlDriver.of(fingerprintingClient({ stock: { n: 2, h: 7 }, audit: { n: 0, h: 0 } }), mysqlDialect);
 
     const fingerprints = await fingerprintTables(driver, ['stock', 'audit']);
 
@@ -32,7 +32,7 @@ describe('the fingerprints of whole tables, the common ground of what watches a 
 
   it('fingerprints nothing on an engine that cannot hash, rather than reading every row', async () => {
     const { fingerprint: _none, ...withoutFingerprint } = mysqlDialect;
-    const driver = new SqlDriver(fingerprintingClient({ stock: { n: 2, h: 7 } }), withoutFingerprint);
+    const driver = SqlDriver.of(fingerprintingClient({ stock: { n: 2, h: 7 } }), withoutFingerprint);
 
     expect((await fingerprintTables(driver, ['stock'])).size).toBe(0);
   });

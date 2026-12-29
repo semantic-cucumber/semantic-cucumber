@@ -1,13 +1,12 @@
 import type { ReportModel } from '../../packages/cucumber/src/model/judgements/project/model';
 import { scenariosWithOneActOf } from '../../packages/cucumber/src/model/judgements/project/migration/scenarios-of-one-act';
-import { useCaseHolesOf } from '../../packages/cucumber/src/model/judgements/project/migration/use-case-holes';
+import { runsOfScenario, useCaseHolesOf } from '../../packages/cucumber/src/model/judgements/project/migration/use-case-holes';
 import { holeScenariosScreenOf, type HolesScreen } from '../../packages/cucumber/src/report/pages/run-report/back/explorer/holes/use-case-holes';
-import { guidanceSheetOf } from '../../packages/cucumber/src/report/pages/run-report/shared/guidance/guidance-sheet';
 import { upgradedModelOf } from '../../packages/cucumber/src/report/pages/run-report/document/upgraded-model';
-import { runKeyOf } from '../../packages/cucumber/src/vocabulary/scenario-identity';
-import { reportScreensOf } from '../report-views/screens';
+import { drawnScreenOf } from '../report-views/screens';
 import { showsSystem, testGapsOfferedOn } from './expectations';
 import { unverifiedEffectsInCheck } from './printed-outputs';
+import { guidanceSheetItemsOf } from './ways-forward';
 
 /** A block of the holes screen: its use case and the effects it shows, as the reader sees them. */
 export interface UseCaseHolesShown {
@@ -17,9 +16,7 @@ export interface UseCaseHolesShown {
 
 /** The blocks of the holes screen, in the order it draws them, from what the page receives. */
 export function holesScreenShown(model: ReportModel): UseCaseHolesShown[] {
-  const screen = reportScreensOf(model, new Date(0)).holes as HolesScreen | { readonly thrown: string };
-  if ('thrown' in screen) throw new Error(`The holes screen could not be drawn: ${screen.thrown}`);
-  return screen.blocks.map((block) => {
+  return drawnScreenOf<HolesScreen>(model, 'holes')!.blocks.map((block) => {
     if (block.count !== block.gaps.length) throw new Error(`The block of "${block.action}" counts ${block.count} effects and shows ${block.gaps.length}.`);
     return { useCase: block.action, effects: block.gaps.map((gap) => gap.system) };
   });
@@ -38,7 +35,7 @@ export function showsEffect(shown: readonly string[], expected: string): boolean
 
 /** The use cases the sheet « Fill the holes » lists, each with the effects it names. */
 export function holesSheetShown(model: ReportModel): UseCaseHolesShown[] {
-  return guidanceSheetOf(upgradedModelOf(model), 'holes').items.map((item) => ({ useCase: textOf(item.label), effects: effectsNamedBy(item.detail) }));
+  return guidanceSheetItemsOf(model, 'holes').map((item) => ({ useCase: textOf(item.label), effects: effectsNamedBy(item.detail) }));
 }
 
 /** The scenarios the dialog « See the scenarios » of a use case marks as producing one of its holes. */
@@ -46,7 +43,7 @@ export function holeProducersShown(model: ReportModel, useCase: string): string[
   const upgraded = upgradedModelOf(model);
   const scenarios = scenariosWithOneActOf(upgraded);
   const holes = useCaseHolesOf(scenarios, upgraded.execution ?? null);
-  const dialog = holeScenariosScreenOf(useCase, holes, scenarios, (scenario) => upgraded.execution?.byScenario[runKeyOf(scenario)], {
+  const dialog = holeScenariosScreenOf(useCase, holes, scenarios, (scenario) => runsOfScenario(scenario, upgraded.execution ?? null), {
     typeSaid: (family) => family,
     statusOf: () => undefined,
     statusSaid: (status) => status,

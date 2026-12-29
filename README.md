@@ -60,7 +60,7 @@ Never tested with a dependency down
   Place an order   catalog (read), inventory (read and written)
 …
 ✔ 2 scenarios passed
-Your report: http://localhost:4242/projects/shop/
+Your report: http://localhost:4242/open?to=/projects/shop/#…
 ```
 
 The scenarios do not cover a forbidden request or a failure of the catalog. The library identifies these gaps from
@@ -104,7 +104,7 @@ import { inventory } from '../semantics/systems/inventory';
 import { shopDb } from '../semantics/systems/shop.db';
 
 Given.Fact('inventory can reserve the stock').applyIn(inventory.reserveStock, (reserveStock) =>
-  reserveStock.succeeds({ outcome: 'RESERVED' }),
+  reserveStock.succeedsWith(200, { outcome: 'RESERVED' }),
 );
 
 When.ActorPerforms('(the ){customer} orders {quantity:int} unit(s) of {sku:string}', ({ customer, quantity, sku }) =>
@@ -199,12 +199,17 @@ client versions tested with the library.
 
 ## Packages
 
+<!-- night-review:start j5 -->
+
 | Package | Role |
 |---|---|
 | [`@semantic-cucumber/cucumber`](packages/cucumber) | Steps, actors, use cases, command line and report |
 | [`@semantic-cucumber/system`](packages/system) | Back-end test infrastructure and observed systems |
 | [`@semantic-cucumber/playwright`](packages/playwright) | Browser support for front-end suites |
 | [`@semantic-cucumber/otel`](packages/otel) | Optional service instrumentation for sequence diagrams |
+| [`@semantic-cucumber/replay`](packages/replay) | Screen capture for a browser client of your own |
+
+<!-- night-review:end -->
 
 The [VS Code extension](https://marketplace.visualstudio.com/items?itemName=semantic-cucumber.semantic-cucumber-vscode)
 shows the systems used by each step and the use case exercised by each scenario without running the suite.
@@ -240,7 +245,7 @@ Before a release, with Docker started, `npm run test:release` plays everything. 
 | `npm run typecheck` | The types of every project, four at the same time | yes | yes |
 | `npm run test:unit` | The code, without a child process | yes | yes |
 | `npm run test:guards` | The screens of the report, on whole reports | yes | yes |
-| `npm run test:integration` | The built output, and Cucumber run in a child process: `*.integration.test.ts` | yes | yes |
+| `npm run test:integration` | The built output, and Cucumber run in a child process: `*.integration.test.ts`. Alone, it also starts a WireMock with Docker | without WireMock | yes |
 | `npm run test:paths` | Every answer given to the editor's assistant that writes step definitions: `*.paths.test.ts` | a sample | yes |
 | `npm run test:paths:gaps` | That no answers lead to the definitions the assistant is known not to write: `*.gaps.test.ts` | the closest answers | yes |
 | `npm run test:services` | The integration tests that need a real database, broker or mock server | no | yes |

@@ -1,0 +1,5 @@
+{
+  "name": "shop-mail",
+  "request": { "method": "POST", "urlPath": "/mailer/v1/messages" },
+  "response": { "status": 202, "headers": { "Content-Type": "application/json" }, "jsonBody": {} }
+}

@@ -1,3 +1,4 @@
+import { isActorsAct } from '../../../vocabulary/steps/convention';
 import path from 'node:path';
 import type { MessageKey, Translator } from '../../../i18n';
 import type { StepDeclaration } from '../../../analysis/declarations/step-declarations';
@@ -58,9 +59,9 @@ function stepHover(project: EditorProject, feature: HoveredFeature, step: Resolv
   const matches = step.played[0]?.matches ?? [];
   // The undefined step's warning is the diagnostic's, which VS Code already shows in this hover.
   if (matches.length === 0) return createDefinitionLink(feature.file, step, translate);
-  const receives = matches.some(({ declaration }) => declaration.operation === 'EventReceived');
+  const receives = matches.some(({ declaration }) => declaration.operation === 'MessageReceived');
   const triggered = receives ? triggeredBy(project, feature, step) : [];
-  const blocks = matches.map((match) => declarationHover(project, match, match.declaration.operation === 'EventReceived' ? triggered : [], translate, shows));
+  const blocks = matches.map((match) => declarationHover(project, match, match.declaration.operation === 'MessageReceived' ? triggered : [], translate, shows));
   const heading = matches.length > 1 ? [translate('editor.hover.ambiguous', { count: matches.length })] : [];
   return [...heading, ...blocks].join('\n\n---\n\n');
 }
@@ -95,8 +96,8 @@ function declarationHover(project: EditorProject, match: StepMatchFound, trigger
 function headingsOf(project: EditorProject, match: StepMatchFound, references: readonly TouchedReference[], triggered: readonly string[], translate: Translator): string[] {
   const { declaration } = match;
   if (declaration.operation === undefined) return [translate('editor.hover.plain')];
-  if (declaration.operation === 'ActorPerforms') return playedHeadings(project, match, translate);
-  if (declaration.operation === 'EventReceived' && triggered.length > 0) {
+  if (isActorsAct(declaration.operation)) return playedHeadings(project, match, translate);
+  if (declaration.operation === 'MessageReceived' && triggered.length > 0) {
     const event = markdownText(eventIdOf(project, declaration.receives));
     return triggered.flatMap((name) => [bold(translate('editor.hover.triggeredUseCase', { useCase: useCaseLink(project, name), event })), ...routesLine(project, name)]);
   }
@@ -146,7 +147,7 @@ const KIND_ICONS: Readonly<Record<string, string>> = {
   MessageBus: '📨',
   Mailbox: '✉️',
   PushChannel: '📡',
-  ExternalAPI: '🌐',
+  ExternalApi: '🌐',
   Browser: '🖥️',
 };
 

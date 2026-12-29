@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { WayCoverage, WayRuns } from '../../../../../src/model/judgements/project/coverage/way-coverage';
-import { stepLeftOutOfRun, unprovenCauseOf, unprovenWaysOf } from '../../../../../src/model/judgements/project/coverage/way-judgements';
+import { stepLeftOutOfRun, unprovenCauseOf, unprovenWaysOf, wayStateOf } from '../../../../../src/model/judgements/project/coverage/way-judgements';
 
 type Status = WayRuns['runs'][number]['status'];
 const runsOf = (statuses: readonly (string | undefined)[]): WayRuns['runs'] => statuses.map((status, index) => ({ scenario: `Open the cart ${index}`, scenarioKey: `open-${index}`, key: `open-${index}`, ...(status === undefined ? {} : { status: status as Status }) }));
@@ -46,5 +46,22 @@ describe('the ways of doing never played, after a run that left some steps out',
 
   it('still lists a way the run did not replay though it played a scenario of its step', () => {
     expect(unprovenWaysOf([step([undefined, 'passed'])], true).map((each) => each.way)).toEqual(['by the menu']);
+  });
+});
+
+describe('a way whose only run a refusal cut short', () => {
+  const cut: WayRuns = { way: 'by the menu', isDefault: false, runs: [{ scenario: 'Refused', scenarioKey: 'refused', key: 'refused', status: 'passed', cutShort: true }] };
+
+  it('is not proven, though its scenario passed', () => {
+    expect(wayStateOf(cut)).toBe('unproven');
+    expect(unprovenCauseOf(cut, false)).toBe('cutByRefusal');
+  });
+
+  it('is proven by another run that played its When to the end', () => {
+    expect(wayStateOf({ ...cut, runs: [...cut.runs, ...runsOf(['passed'])] })).toBe('proven');
+  });
+
+  it('stays broken when a run failed with it', () => {
+    expect(wayStateOf({ ...cut, runs: [{ ...cut.runs[0]!, status: 'failed' }] })).toBe('broken');
   });
 });

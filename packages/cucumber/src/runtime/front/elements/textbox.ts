@@ -1,5 +1,5 @@
-import { CONCEALED_VALUE, DISABLED_SOURCE, IS_PASSWORD_SOURCE } from '@semantic-cucumber/replay';
-import type { SerializedLocator as Locator } from '@semantic-cucumber/system';
+import { CONCEALED_VALUE, DISABLED_SOURCE, IS_PASSWORD_SOURCE } from '@semantic-cucumber/replay/internal';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { plainCss } from '../../../vocabulary/plain-css';
 
 /** An `aria-errormessage` or `aria-describedby` none of whose ids is in the page. */
@@ -21,7 +21,7 @@ export interface TextboxReading {
 }
 
 /** The CSS of the error a textbox declares: the reading runs in the page, where only CSS resolves. */
-export function declaredErrorCss(error: Locator | undefined): string | undefined {
+export function declaredErrorCss(error: Adapters.SerializedLocator | undefined): string | undefined {
   if (error === undefined) return undefined;
   const css = error.within === undefined ? plainCss(error) : undefined;
   if (css === undefined) {

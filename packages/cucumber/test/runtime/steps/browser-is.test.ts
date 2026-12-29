@@ -1,19 +1,20 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { Drivers, useDrivers, type BrowserClient, type BrowserConditions } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
+import { Drivers, useDrivers } from '@semantic-cucumber/system/internal';
 import { forgetDrivers } from '@semantic-cucumber/system/internal';
 import { OPERATIONS_BY_KEYWORD, type SemanticOperation } from '../../../src/vocabulary/steps/convention';
 import { withOperations } from '../../../src/runtime/steps/semantic-operations';
 import { stepHarness } from './play-step';
 
-function browserUnderConditions(): BrowserConditions[] {
-  const applied: BrowserConditions[] = [];
+function browserUnderConditions(): Adapters.BrowserConditions[] {
+  const applied: Adapters.BrowserConditions[] = [];
   const client = {
     async open() {},
     async navigate() {},
     async currentUrl() {
       return '/';
     },
-    async applyConditions(conditions: BrowserConditions) {
+    async applyConditions(conditions: Adapters.BrowserConditions) {
       applied.push(conditions);
     },
     async snapshot() {
@@ -26,7 +27,7 @@ function browserUnderConditions(): BrowserConditions[] {
     async fill() {},
     async select() {},
     async close() {},
-  } satisfies BrowserClient;
+  } satisfies Adapters.BrowserClient;
   useDrivers({ browser: Drivers.browser(client) });
   return applied;
 }
@@ -64,6 +65,18 @@ describe('Given.BrowserIs: the conditions a scenario plays the browser under', (
     await play('it is "09:12:00" on "2026-11-04"');
 
     expect(applied).toEqual([{ clock: '2026-11-04T09:12:00Z' }]);
+  });
+
+  it('computes the conditions on the world of the scenario', async () => {
+    const applied = browserUnderConditions();
+    const { ops, play } = operations();
+    ops.BrowserIs('the browser is as the suite sets it', function (this: { online: boolean }) {
+      return { online: this.online };
+    });
+
+    await play('the browser is as the suite sets it', undefined, { online: false });
+
+    expect(applied).toEqual([{ online: false }]);
   });
 
   it('refuses a phrase that says no condition, with the form to write', () => {

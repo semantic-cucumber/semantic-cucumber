@@ -1,6 +1,6 @@
 import { PAGE_ACCESSES, type PageAccess } from '../../vocabulary/outcome-kind';
 import { pageRouteMiswritten } from '../../vocabulary/route-pattern';
-import type { SerializedLocator } from '@semantic-cucumber/system';
+import type { Adapters } from '@semantic-cucumber/system/adapters';
 import { balanced, IDENT } from './actions';
 import { blankComments, blankEveryComment, callArguments, lineAt, objectEntries } from '../sources/source-text';
 import { readConstantValues } from '../sources/constant-values';
@@ -18,12 +18,12 @@ export interface PageRegion {
   /** The CSS selector, when the region is located by CSS or a test id — what the report can find on a capture. */
   readonly selector?: string;
   /** The region as a locator, when written with literals — what a gesture on it records (a dropdown, tabs, a menu). */
-  readonly serialized?: SerializedLocator;
+  readonly serialized?: Adapters.SerializedLocator;
   /** The role of the choices of a tab bar or a menu, as `actor.choose` clicks them: `tab: 'link'`, a tab or a menu entry by default. */
   readonly choiceRole?: string;
   /** A dialog's actions, looked up inside it: the element a click on means « confirm » or « dismiss ». A name is its button. */
-  readonly confirm?: SerializedLocator;
-  readonly dismiss?: SerializedLocator;
+  readonly confirm?: Adapters.SerializedLocator;
+  readonly dismiss?: Adapters.SerializedLocator;
   /** The dialog's actions as written, when the analysis cannot read them without running. */
   readonly unreadActions?: Readonly<Partial<Record<DialogAction, string>>>;
   /** How it is read, when its declaration says it; left out, a toaster is a journal and any other region a state. */
@@ -48,7 +48,7 @@ export interface PageTarget {
   readonly key: string;
   readonly locator: string;
   /** The same locator as data, when written with literals — what a run's gesture records it as. */
-  readonly serialized?: SerializedLocator;
+  readonly serialized?: Adapters.SerializedLocator;
   /** What the target is, when the declaration says it: `button`, `link`, or the role of `UI.by.role`. */
   readonly type?: string;
 }
@@ -245,7 +245,7 @@ function dialogActionsOf(call: string, read: ReadString): Pick<PageRegion, Dialo
   const options = objectBodyOf(argumentsOf(call)[1]);
   if (options === undefined) return {};
   const entries = objectEntries(options);
-  const actions: { -readonly [Action in DialogAction]?: SerializedLocator } = {};
+  const actions: { -readonly [Action in DialogAction]?: Adapters.SerializedLocator } = {};
   const unread: Partial<Record<DialogAction, string>> = {};
   for (const action of DIALOG_ACTIONS) {
     const expression = entries.get(action);
@@ -267,7 +267,7 @@ function objectBodyOf(argument: string | undefined): string | undefined {
 const FOUND_BY_LABEL: readonly string[] = ['dropdown', 'textbox', 'checkbox'];
 
 /** A factory's first argument as a locator: a name is the accessible name of the factory's role. */
-function regionLocator(factory: string, argument: string, read: ReadString): SerializedLocator | undefined {
+function regionLocator(factory: string, argument: string, read: ReadString): Adapters.SerializedLocator | undefined {
   if (FOUND_BY_LABEL.includes(factory) && !isFactoryCall(argument)) {
     const value = read(argument);
     return value === undefined ? undefined : { kind: 'label', value };
@@ -279,14 +279,14 @@ function regionLocator(factory: string, argument: string, read: ReadString): Ser
 const isFactoryCall = (written: string): boolean => writtenAsLocator(written) || writtenAsComponent(written);
 
 /** A locator as written, or a name: the accessible name of an element of that role. */
-function locatorNamedAs(argument: string, role: string | undefined, read: ReadString): SerializedLocator | undefined {
+function locatorNamedAs(argument: string, role: string | undefined, read: ReadString): Adapters.SerializedLocator | undefined {
   if (isFactoryCall(argument)) return readLocator(argument, read);
   const name = role === undefined ? undefined : read(argument);
   return name === undefined || role === undefined ? undefined : { kind: 'role', role, name };
 }
 
 /** The CSS that finds a locator on a capture, for the locators that say it plainly. */
-function cssOf(locator: SerializedLocator): string | undefined {
+function cssOf(locator: Adapters.SerializedLocator): string | undefined {
   return locator.within === undefined ? plainCss(locator) : undefined;
 }
 
@@ -337,7 +337,7 @@ function namedButtonsOf(block: string | undefined, prefix: string, read: ReadStr
 }
 
 // As the runtime looks it up: inside a row of its list, whatever `within` the action said.
-function inRowsOf(action: PageTarget, rows: SerializedLocator | undefined): PageTarget {
+function inRowsOf(action: PageTarget, rows: Adapters.SerializedLocator | undefined): PageTarget {
   return action.serialized === undefined || rows === undefined ? action : { ...action, serialized: { ...action.serialized, within: rows } };
 }
 
@@ -368,7 +368,7 @@ function targetEntriesOf(block: string | undefined, prefix: string, read: ReadSt
   return targets;
 }
 
-function typeOf(factory: string, serialized: SerializedLocator | undefined): string | undefined {
+function typeOf(factory: string, serialized: Adapters.SerializedLocator | undefined): string | undefined {
   const component = writtenAsComponent(factory) ? factoryNameOf(factory) : undefined;
   if (component === 'button' || component === 'link') return component;
   return serialized?.kind === 'role' ? serialized.role : undefined;

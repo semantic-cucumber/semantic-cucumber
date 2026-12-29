@@ -44,10 +44,15 @@ describe('buildModels — HttpStatus carries the outcome', () => {
     key: scenarioKey('f.feature', 1, 's'),
   };
 
-  // The meaning comes from the operation, not from a fragile `{outcome}`: the captured number is the status code.
   it('records the captured number as an outcome', () => {
     const [model] = buildModels([declaration], [occurrence], [], ['service']);
     expect(model?.outcomes).toContain('403');
+  });
+
+  it('is the only phrase to record one: another placeholder named outcome is plain data', () => {
+    const told: StepDeclaration = { ...declaration, pattern: 'the {actor} is told the stock is {outcome}', source: 'the {actor} is told the stock is {outcome}', operation: 'Result' };
+    const [model] = buildModels([told], [{ ...occurrence, text: 'the service is told the stock is RESERVED' }], [], ['service']);
+    expect(model?.outcomes).toEqual([]);
   });
 });
 
@@ -98,12 +103,12 @@ describe('buildModels — the identity of a scenario', () => {
   });
 });
 
-describe('buildModels — EventReceived carries the received event', () => {
+describe('buildModels — MessageReceived carries the received event', () => {
   const declaration: StepDeclaration = {
     pattern: 'a carrier is assigned',
     source: 'a carrier is assigned',
     role: 'action',
-    operation: 'EventReceived',
+    operation: 'MessageReceived',
     receives: 'carrierAssigned',
     file: 'steps.ts',
     line: 1,
@@ -144,7 +149,7 @@ describe('buildModels — a scenario of an event tests the use case its tag name
     pattern: 'inventory confirms an order:',
     source: 'inventory confirms an order:',
     role: 'action',
-    operation: 'EventReceived',
+    operation: 'MessageReceived',
     receives: 'orderConfirmed',
     file: 'steps.ts',
     line: 1,
@@ -1167,5 +1172,19 @@ describe('buildModels — the trigger a scenario plays', () => {
 
     expect(model?.actions).toEqual(['Read an order']);
     expect(model?.triggerChoices).toEqual([]);
+  });
+});
+
+describe('buildModels — where a scenario is written, and what its steps play', () => {
+  const declared = (pattern: StepDeclaration['pattern'], source: string): StepDeclaration => ({ pattern, source, role: 'outcome', file: 'steps.ts', line: 1, ...(pattern instanceof RegExp ? {} : { operation: 'HttpStatus' as const }) });
+  const played = (text: string): StepOccurrence => ({ text, role: 'outcome', feature: 'f.feature', scenario: 's', line: 4, scenarioLine: 3, key: scenarioKey('f.feature', 7, 's'), rule: 'A paid order is kept', exampleLine: 7 });
+
+  it('keeps the pattern each step plays, a regular expression as it is written, and none for a step nothing defines', () => {
+    const declarations = [declared('the {actor} receives {int}', 'the {actor} receives {int}'), declared(/^the order (\w+) is kept$/, '/^the order (\\w+) is kept$/')];
+
+    const [model] = buildModels(declarations, ['the service receives 403', 'the order o1 is kept', 'nobody defined this'].map(played), [], ['service']);
+
+    expect(model?.gherkin?.map((step) => step.pattern)).toEqual(['the {actor} receives {int}', '/^the order (\\w+) is kept$/', undefined]);
+    expect(model).toMatchObject({ rule: 'A paid order is kept', exampleLine: 7, line: 3 });
   });
 });

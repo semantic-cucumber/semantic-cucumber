@@ -9,6 +9,10 @@ const PAGE = `<!doctype html><html><head><meta charset="utf-8"><title>Photos ben
 </main>
 <script>
   fetch('/api/photos/7').then(async (response) => {
+    if (!response.ok) {
+      document.querySelector('[data-testid="photo-width"]').textContent = 'unavailable';
+      return;
+    }
     const photo = document.querySelector('[data-testid="photo"]');
     photo.addEventListener('load', () => {
       document.querySelector('[data-testid="photo-width"]').textContent = String(photo.naturalWidth);

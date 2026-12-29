@@ -4,6 +4,7 @@ import type { EditorProject } from '../../../workspace/editor-project';
 import type { WizardOption } from '../../../protocol';
 import type { AskedStep } from '../../wizard-walk';
 import { startingSuggestion, suggestionsOf, type Because } from './given-clues';
+import { insertableParts } from '../definition-systems';
 
 export type GivenIntentId =
   | 'entity'
@@ -130,9 +131,9 @@ function tagLabel(tag: string, translate: Translator): string {
 function isServed(need: Need, systems: readonly SystemSite[]): boolean {
   switch (need) {
     case 'externalApi':
-      return systems.some((system) => system.kind === 'ExternalAPI');
+      return systems.some((system) => system.kind === 'ExternalApi');
     case 'database':
-      return systems.some((system) => DATABASE_KINDS.has(system.kind) && (system.parts ?? []).length > 0);
+      return systems.some((system) => DATABASE_KINDS.has(system.kind) && insertableParts(system).length > 0);
     case 'system':
       return systems.length > 0;
     case 'nothing':

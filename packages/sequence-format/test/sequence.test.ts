@@ -18,7 +18,7 @@ describe('the line a service writes to the trace when it starts', () => {
 
   it('is no span, nor a line of another format version, nor a line cut short', () => {
     expect(sequenceStartOf(SPAN)).toBeUndefined();
-    expect(sequenceStartOf('{"formatVersion":2,"notStarted":"sdk-already-started"}')).toBeUndefined();
+    expect(sequenceStartOf('{"format":3,"notStarted":"sdk-already-started"}')).toBeUndefined();
     expect(sequenceStartOf('{"formatVersion":1,"notSta')).toBeUndefined();
   });
 });

@@ -7,6 +7,7 @@ import { withOperations } from '../../../src/runtime/steps/semantic-operations';
 import { executionLog } from '../../../src/runtime/observation/execution-log';
 import { beginScenarioTrace, endScenarioTrace } from '../../../src/model/scenario-trace';
 import { dataTable, stepHarness } from '../steps/play-step';
+import { builtByLibrary } from '../../built-by-library';
 
 class GuestCustomer extends Actor {}
 class Customer extends Actor {
@@ -15,7 +16,7 @@ class Customer extends Actor {
   }
 }
 
-const requests = { name: 'requests' };
+const requests = builtByLibrary({ name: 'requests' });
 const approve = UseCase.define({ description: 'Approve a request', exec: async (_actor: Actor, _input: { target?: string }) => 'approved' });
 
 function operations() {

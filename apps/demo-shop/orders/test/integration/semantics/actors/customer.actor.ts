@@ -22,11 +22,11 @@ export class Customer extends Actors.Human {
   }
 
   // A customer's orders are their own scope: an order placed by "Bob" is out of Alice's reach.
-  override scopes(): readonly string[] {
+  protected override scopes(): readonly string[] {
     return [this.name];
   }
 
-  credentials(): Credentials {
+  protected credentials(): Credentials {
     return { headers: { Authorization: `Bearer ${signToken({ kind: 'customer', sub: this.email }, AUTH_SECRET)}` } };
   }
 }

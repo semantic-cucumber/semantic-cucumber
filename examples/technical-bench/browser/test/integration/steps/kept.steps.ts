@@ -9,8 +9,8 @@ Given.Fact('the browser database keeps the note {text:string}').applyIn(benchDat
   database.stores.notes.write([{ id: 'n1', text }]),
 );
 
-When.ActorPerforms('{actor} opens the kept page', ({ actor }) => actor.open(KeptPage));
-When.ActorPerforms('{actor} keeps their work', async ({ actor }) => {
+When.ActorInteractsWithUI('{actor} opens the kept page', ({ actor }) => actor.open(KeptPage));
+When.ActorInteractsWithUI('{actor} keeps their work', async ({ actor }) => {
   await actor.open(KeptPage);
   await actor.click(KeptPage.keep);
 });

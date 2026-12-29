@@ -1,8 +1,4 @@
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { HistoryDirectory } from '../../../../src/workspace/history/history-directory';
 import { historyPanelOf, releasesOf } from '../../../../src/workspace/history/trends/history-panel';
 import type { GitRun } from '../../../../src/workspace/history/git-run';
 import { snapshot } from '../history-fixtures';
@@ -44,7 +40,7 @@ describe('the curve the History panel draws', () => {
   });
 
   it("takes a track's run measures from its last snapshot's source only: two machines' durations make no curve", () => {
-    const elsewhere = measured('2026-10-01T10:00:00Z', { source: { kind: 'local', name: 'other-laptop' } });
+    const elsewhere = measured('2026-10-01T10:00:00Z', { measuredBy: { kind: 'local', id: 'other-laptop' } });
     const panel = historyPanelOf([{ name: 'main', snapshots: [elsewhere, measured('2026-10-02T10:00:00Z')] }], 'main');
 
     expect(panel?.tracks[0]?.points[0]?.values.duration).toBeUndefined();
@@ -85,16 +81,5 @@ describe('the releases of a repository', () => {
 
   it('are none outside a repository', () => {
     expect(releasesOf(() => null)).toEqual([]);
-  });
-});
-
-describe('the tracks of a project', () => {
-  it('are named by their snapshots, a CI naming its own', () => {
-    const history = new HistoryDirectory(fs.mkdtempSync(path.join(os.tmpdir(), 'tracks-')));
-    history.record('shop', snapshot({}, { branch: 'feat/refund' }));
-    history.record('shop', snapshot({ track: 'preprod', source: { kind: 'ci', name: 'deploy' } }, { branch: 'main' }));
-
-    expect(history.tracks('shop')).toEqual(['feat/refund', 'preprod']);
-    expect(history.track('shop', 'preprod')).toHaveLength(1);
   });
 });

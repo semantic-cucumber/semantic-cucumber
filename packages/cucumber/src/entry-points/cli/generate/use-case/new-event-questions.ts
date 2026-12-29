@@ -28,15 +28,17 @@ export async function askNewEvent(project: UseCaseProject, translate: Translate<
   return { producer, topic, id, name, ...(factory === undefined ? {} : { factory }) };
 }
 
-/** `--new-event inventory:inventory:StockLow`: its constant taken from its name on the wire. */
+/** `--new-message inventory:inventory:StockLow`: its constant taken from its name on the wire. */
 export function givenNewEvent(given: string, project: UseCaseProject): NewEvent {
   const [producer = '', topic = '', id = '', ...rest] = given.split(':').map((part) => part.trim());
   if (rest.length > 0 || !PRODUCER.test(producer) || !WIRE_NAME.test(topic) || !WIRE_NAME.test(id)) {
-    throw new InvalidArgumentError('--new-event', given, ['<producer>:<topic>:<Event>']);
+    throw new InvalidArgumentError('--new-message', given, ['<producer>:<topic>:<Message>']);
   }
   const name = camelCase(id);
   const declared = eventAt(project, topic, id) ?? project.events.find((event) => event.name === name);
-  if (declared !== undefined) throw new InvalidArgumentError('--new-event', given, [`an event other than ${declared.name}, in ${shownPath(declared.file)}`]);
+  // night-review:start message-rename
+  if (declared !== undefined) throw new InvalidArgumentError('--new-message', given, [`a message other than ${declared.name}, in ${shownPath(declared.file)}`]);
+  // night-review:end
   return { producer, topic, id, name };
 }
 

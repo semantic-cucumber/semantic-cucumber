@@ -148,19 +148,19 @@ function gitlabStepOf(id: GuideStepId, guide: CiGuide): GuideStepView {
         say(catalogText('hub.guide.push.how', { results })),
         link(jobTokenSettings(guide.results), 'hub.guide.allowlist.link'),
         { kind: 'push', aria: catalogText('hub.guide.push.mock') },
-        say(catalogText('hub.guide.push.user', { results }), 'guide-note'),
+        say(catalogText(guide.pages ? 'hub.guide.push.user' : 'hub.guide.push.userAlone', { results }), 'guide-note'),
         ...otherwise,
       ],
       'tick',
     );
   }
-  if (id === 'wait') return waitStep(catalogText('hub.guide.wait.say', { results }));
+  if (id === 'wait') return waitStep(catalogText(guide.pages ? 'hub.guide.wait.say' : 'hub.guide.wait.sayAlone', { results }));
   const wired = wireable(guide);
   const done = wired.length > 0 && wired.every((repository) => repository.state.publishes && repository.state.reportsMissing.length === 0);
   return step(
     'pipeline',
     'hub.guide.pipeline.title',
-    catalogText('hub.guide.pipeline.why', { results }),
+    catalogText(guide.pages ? 'hub.guide.pipeline.why' : 'hub.guide.pipeline.whyAlone', { results }),
     guide.repositories.flatMap((repository) => gitlabPipelineOf(repository, guide)),
     done,
   );
@@ -170,14 +170,14 @@ function gitlabPipelineOf(repository: GuideRepository, guide: CiGuide): GuidePar
   if (repository.project === undefined) return [say(catalogText('hub.guide.pipeline.offGitlab', { repository: repository.name }), 'hub-warn')];
   const write = (said: GuidePart, button: MessageKey): GuidePart[] => [
     said,
-    { kind: 'code', text: resultsJob(guide.results) },
+    { kind: 'code', text: resultsJob(guide.results, guide.pages) },
     { kind: 'write', root: repository.root, label: catalogText(button, { file: PIPELINE_FILE }) },
   ];
   const trigger = repository.state.publishes
     ? [withFile('hub.guide.pipeline.publishes', repository, guide.forge, 'guide-ok')]
     : repository.state.outdated
       ? write(withFile('hub.guide.pipeline.outdated', repository, guide.forge, 'hub-warn'), 'hub.guide.pipeline.update')
-      : write(withFile('hub.guide.pipeline.add', repository, guide.forge, ''), 'hub.guide.pipeline.write');
+      : write(withFile(guide.pages ? 'hub.guide.pipeline.add' : 'hub.guide.pipeline.addAlone', repository, guide.forge, ''), 'hub.guide.pipeline.write');
   const artifacts = repository.state.reportsMissing.flatMap((folder): GuidePart[] => [
     say(catalogText('hub.guide.pipeline.artifacts', { folder })),
     { kind: 'code', text: reportsArtifacts(folder) },
@@ -216,7 +216,7 @@ function githubStepOf(id: GuideStepId, guide: CiGuide): GuideStepView {
       'tick',
     );
   }
-  if (id === 'wait') return waitStep(catalogText('hub.guide.github.wait.say', { results, file: RESULTS_WORKFLOW_FILE }));
+  if (id === 'wait') return waitStep(catalogText(guide.pages ? 'hub.guide.github.wait.say' : 'hub.guide.github.wait.sayAlone', { results, file: RESULTS_WORKFLOW_FILE }));
   const wired = wireable(guide);
   const done = wired.length > 0 && wired.every((repository) => repository.state.publishes && repository.state.reportsMissing.length === 0);
   return step(
@@ -261,6 +261,7 @@ export interface GitlabDiagramView {
   readonly forge: 'gitlab';
   readonly projects: readonly string[];
   readonly results: string;
+  readonly pages: boolean;
   readonly numbers: Readonly<Record<'pipeline' | 'allowlist' | 'push' | 'wait', number>>;
 }
 
@@ -269,6 +270,7 @@ export interface GithubDiagramView {
   readonly forge: 'github';
   readonly projects: readonly string[];
   readonly results: string;
+  readonly pages: boolean;
   readonly numbers: Readonly<Record<'pipeline' | 'token' | 'wait', number>>;
   readonly hubSecret: string;
 }
@@ -286,6 +288,7 @@ function gitlabDiagramViewOf(guide: CiGuide, projects: readonly string[]): Gitla
     forge: 'gitlab',
     projects,
     results: guide.results.path,
+    pages: guide.pages,
     numbers: {
       pipeline: stepNumber('pipeline', guide),
       allowlist: stepNumber('allowlist', guide),
@@ -300,6 +303,7 @@ function githubDiagramViewOf(guide: CiGuide, projects: readonly string[]): Githu
     forge: 'github',
     projects,
     results: guide.results.path,
+    pages: guide.pages,
     numbers: { pipeline: stepNumber('pipeline', guide), token: stepNumber('token', guide), wait: stepNumber('wait', guide) },
     hubSecret: HUB_TOKEN_VARIABLE,
   };
@@ -322,8 +326,10 @@ function guideTroubleViewOf(guide: CiGuide): GuideTroubleView | null {
   const jobs = (names: readonly string[]): TroubleJob[] => names.map((name) => ({ name, way: name === PAGES_JOB ? 'trigger' : 'other' }));
   const projects = guide.repositories
     .filter((repository) => repository.project !== undefined)
-    .map((repository) => ({ repository: repository.name, jobs: jobs([...new Set([...repository.state.jobs, RESULTS_JOB, PAGES_JOB])]) }));
-  return { groups: [...projects, { repository: guide.results.path, jobs: jobs(RESULTS_REPOSITORY_JOBS) }], messages: TRIGGER_FAILURES };
+    .map((repository) => ({ repository: repository.name, jobs: jobs([...new Set([...repository.state.jobs, RESULTS_JOB, ...(guide.pages ? [PAGES_JOB] : [])])]) }));
+  const results = guide.pages ? [{ repository: guide.results.path, jobs: jobs(RESULTS_REPOSITORY_JOBS) }] : [];
+  const triggers = projects.some((project) => project.jobs.some((job) => job.way === 'trigger'));
+  return { groups: [...projects, ...results], messages: triggers ? TRIGGER_FAILURES : [] };
 }
 
 /** The guide's page whole, but the repository's panel it shows above, which has its own view. */
@@ -341,7 +347,7 @@ export function ciGuideScreenViewOf(name: string, results: string, back: string,
   return {
     title: catalogText('hub.guide.title', { name }),
     back: { href: back, name },
-    intro: catalogText('hub.guide.intro', { results }),
+    intro: catalogText(guide?.pages === false ? 'hub.guide.introAlone' : 'hub.guide.intro', { results }),
     diagram: guide === undefined ? null : guideDiagramViewOf(guide),
     steps: guide === undefined ? null : guideStepsViewOf(guide),
     trouble: guide === undefined ? null : guideTroubleViewOf(guide),

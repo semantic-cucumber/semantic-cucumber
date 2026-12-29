@@ -566,20 +566,20 @@
    {
     "defect": false,
     "kind": "holes",
-    "n": 4,
+    "n": 6,
     "note": null,
     "others": [],
     "sentence": {
      "key": "guide.holes.sentence",
      "params": {
-      "count": 4
+      "count": 6
      }
     },
     "sheet": "holes",
     "unit": {
      "key": "guide.holes.unit",
      "params": {
-      "count": 4
+      "count": 6
      }
     },
     "verb": {

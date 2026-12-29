@@ -22,20 +22,35 @@ describe('resolveTransports', () => {
     expect(http).toEqual({ send, baseUrl: 'http://api' });
   });
 
-  it('maps publishEvent to an events { publish }, with no factory when the channel declares none', () => {
+  it('maps publishMessage to an events { publish }, with no factory when the channel declares none', () => {
     const publish: Publish = vi.fn();
-    const { events } = resolveTransports({ publishEvent: publish });
+    const { events } = resolveTransports({ publishMessage: publish });
     expect(events).toEqual({ publish, messageFactories: {} });
   });
 
   it('keeps the events channel and the factories the transport declares', () => {
     const publish: Publish = vi.fn();
     const relay = (eventName: string, payload: unknown) => ({ type: eventName, payload });
-    const { events } = resolveTransports({ publishEvent: publish, eventChannel: 'WebSocket', messageFactories: { relay } });
+    const { events } = resolveTransports({ publishMessage: publish, eventChannel: 'WebSocket', messageFactories: { relay } });
     expect(events).toEqual({ publish, channel: 'WebSocket', messageFactories: { relay } });
   });
 
   it('wires nothing without infra', () => {
     expect(resolveTransports(undefined)).toEqual({});
+  });
+});
+
+describe('resolveTransports, with buses the project named', () => {
+  const relay = (eventName: string, payload: unknown) => ({ type: eventName, payload });
+
+  it('keeps each named bus with its factories, a default bus or not', () => {
+    const publish: Publish = vi.fn();
+    const { events } = resolveTransports({ namedBuses: { audit: { publishMessage: publish, messageFactories: { relay } } } });
+
+    expect(events).toEqual({ messageFactories: {}, namedBuses: { audit: { publish, messageFactories: { relay } } } });
+  });
+
+  it('wires no events for a project that named no bus and has no default one', () => {
+    expect(resolveTransports({ namedBuses: {} })).toEqual({});
   });
 });

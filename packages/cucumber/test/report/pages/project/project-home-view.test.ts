@@ -220,6 +220,13 @@ describe("the glance of a project home", () => {
     });
   });
 
+  it("says why a run kept is not shown: a later version wrote it, or it is damaged", () => {
+    expect([true, false].map((newer) => view({ glance: undefined, unread: { newer } }).glance)).toEqual([
+      { kind: "none", said: expect.stringContaining("Update semantic-cucumber") },
+      { kind: "none", said: expect.stringContaining("Run the scenarios again") },
+    ]);
+  });
+
   it("offers no partial run without its address, says nothing of a run it cannot read, says when there was none, and has none without a project", () => {
     const noPartialAddress = view({
       partialRun: {

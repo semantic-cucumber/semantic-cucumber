@@ -32,6 +32,14 @@ describe('the folder that tells apart projects of one name', () => {
     expect([...folders.values()]).toEqual(['storefront', 'orders']);
   });
 
+  it('is the id of a project the store alone knows, which lies in no folder', () => {
+    const folders = distinguishingFolders([
+      { name: 'Orders', path: 'store:k3v9x2mq4tza' },
+      { name: 'Orders', path: at('/work/orders') },
+    ]);
+    expect([...folders]).toEqual([['store:k3v9x2mq4tza', 'k3v9x2mq4tza'], [at('/work/orders'), 'orders']]);
+  });
+
   it('gives none to a project whose name is its own', () => {
     const folders = distinguishingFolders([
       { name: 'orders', path: at('/work/demo-shop/orders') },

@@ -1,7 +1,8 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import type { FrozenFacts } from '../../../src/model/facts/run/frozen-model';
-import { reportModelOf } from '../../../src/model/facts/run/frozen-model';
+import { modelOfFacts } from '../../../src/model/facts/run/frozen-model';
+import { factsIn } from '../../../src/model/facts/run/persisted-model';
 import type { ScenarioRun, SilentEffect } from '../../../src/model/facts/run/execution';
 import { runFileOf, runsOf } from '../../../src/model/facts/run/run-file';
 import type { ReportModel } from '../../../src/model/judgements/project/model';
@@ -17,11 +18,11 @@ export interface BenchModel {
 }
 
 export function benchModelOf(name: string, facts: FrozenFacts): BenchModel {
-  return { name, facts, model: reportModelOf(facts) as ReportModel, runs: facts.run === undefined ? [] : runsOf(facts.run) };
+  return { name, facts, model: modelOfFacts(facts), runs: facts.run === undefined ? [] : runsOf(facts.run) };
 }
 
 export function frozenFactsNamed(file: string): FrozenFacts {
-  return JSON.parse(fs.readFileSync(path.join(MODELS_FOLDER, file), 'utf8')) as FrozenFacts;
+  return factsIn(JSON.parse(fs.readFileSync(path.join(MODELS_FOLDER, file), 'utf8')), file)!;
 }
 
 export function playedBenchModels(): BenchModel[] {

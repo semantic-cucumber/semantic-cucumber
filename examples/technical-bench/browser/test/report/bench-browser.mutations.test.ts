@@ -4,6 +4,9 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { reportMutations, type Shown } from '../../../../../tools/report-mutations/report-suite';
+import { frontWaysForwardShown, guidanceItemsShown } from '../../../../../tools/report-mutations/ways-forward';
+import { wayCoverage } from '../../../../../packages/cucumber/src/model/judgements/project/coverage/way-coverage';
+import { wayStateOf } from '../../../../../packages/cucumber/src/model/judgements/project/coverage/way-judgements';
 import { codeOfAccessOutcome, frontSynthesis } from '../../../../../packages/cucumber/src/model/judgements/project/front-facet';
 import { reportScreensOf } from '../../../../../tools/report-views/screens';
 import { CATALOGS, createTranslator } from '../../../../../packages/cucumber/src/i18n';
@@ -11,20 +14,52 @@ import { translatorOf } from '../../../../../packages/cucumber/src/report/shell/
 import { replayScreenFor, type ReplayScenario } from '../../../../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/scenario/replay/replay-reading';
 import { frontPagesGridOf, openedPageOf, pageElementsOf, pagesReadingOf } from '../../../../../packages/cucumber/src/report/pages/run-report/front/pages/front-pages-input';
 import type { ReplayPlayerScreen } from '../../../../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/scenario/replay/replay-screen-view';
+import { departuresFromTheReference } from '../../../../../tools/report-mutations/reference-screens';
 
 const bench = reportMutations('examples/technical-bench/browser');
 const stampRead = bench.scenario('The note of a page still loading is not an effect of the gesture');
 const stampUnread = bench.scenario('The note of a page still loading is told apart from what the gesture left unverified');
+const READ_ONCE_SETTLED = 'The first Then after an act that ends on an opening reads the page once it settled';
 // The bench plays without its replay: one run records it, for what the replay shows.
 const replayed = bench.edited('semantics/init.ts', [["  replay: process.env['REPLAY'] === 'true',\n", '  replay: true,\n']]);
+const ABSENCE_AFTER_THE_STAMP = 'What a gesture must not show is read once the page drew its answer';
+const WARNING_AFTER_THE_STAMP = 'A warning the gesture must not raise is read once the page drew its answer';
 const POSTCODE = 'A postcode refused is read with the message the page declares';
 // Every change whose scenarios do not cross, played in one run, since each run plays the whole bench. It records the
 // replay, for the inventory. The field of the postcode without the locator of its message: the page links none, and
 // the check has no message to read. The gestures and checks of the forms that must fail, swapped into scenarios that
-// pass as written. The wishlist opened, a list of the shape of the gallery of the board on a page of its own. And an
-// order cancelled in a list whose rows show « Cancel » or « Follow », both declared.
+// pass as written. The wishlist opened, a list of the shape of the gallery of the board on a page of its own. An
+// order cancelled in a list whose rows show « Cancel » or « Follow », both declared. And the note the late page shows
+// once its slow call answers, said absent: a Then that read the page as soon as it opened saw no note yet.
 const edited = bench.editedTogether([
+  {
+    file: 'steps/late.steps.ts',
+    replacements: [
+      ["Then.Fact('the page says it was seen').shown(LatePage.seen, within('5s'));", "Then.Fact('the page says it was seen').not.shown(LatePage.seen, immediately());"],
+      // The receipt is drawn with the stamp: read before the anchor came, its absence passed.
+      ["Then.Fact('the page tells no stamp error').not.shown(LatePage.stampError,", "Then.Fact('the page tells no stamp error').not.shown(LatePage.receipt,"],
+      // The button was there before the gesture: it says nothing of the page the gesture draws.
+      ["Then.Fact('the page warns of nothing once stamped').not.shown(LatePage.stampError, once.shown(LatePage.stamped));", "Then.Fact('the page warns of nothing once stamped').not.shown(LatePage.stampError, once.shown(LatePage.stamp));"],
+      ["import { once, Then, When, within }", "import { immediately, once, Then, When, within }"],
+      // A list the page never fills: its emptiness holds from the first read, which tells nothing of a page drawn.
+      [
+        "Then.Fact('the page says it is stamped').shown(LatePage.stamped, within('5s'), (shown) => shown.should.contain({ text: 'Stamped' }));",
+        "Then.Fact('the page says it is stamped').shown(LatePage.warnings, within('5s'), (rows) => rows.should.beEmpty());",
+      ],
+    ],
+  },
+  { file: 'semantics/pages/late.page.ts', replacements: [["    stamp: UI.components.button('Stamp the page'),\n", "    stamp: UI.components.button('Stamp the page'),\n    warnings: UI.components.list(UI.by.css('main li'), { description: 'The warnings' }),\n"]] },
   { file: 'semantics/init.ts', replacements: [["  replay: process.env['REPLAY'] === 'true',\n", '  replay: true,\n']] },
+  // A second way for the act of a scenario that only refuses: replayed there, it stops on the refusal.
+  {
+    file: 'steps/session.steps.ts',
+    replacements: [
+      [
+        "on the page she is on', async ({ actor }) => {\n  await actor.click(SessionPage.whoAmI);\n  await actor.click(SessionPage.adminTools);\n});",
+        "on the page she is on', 'by the two buttons', async ({ actor }) => {\n  await actor.click(SessionPage.whoAmI);\n  await actor.click(SessionPage.adminTools);\n}).via('by the admin button alone', async ({ actor }) => {\n  await actor.click(SessionPage.adminTools);\n});",
+      ],
+    ],
+  },
   { file: 'semantics/pages/postcode.page.ts', replacements: [["{ error: UI.by.testId('postcode-error'), description", '{ description']] },
   {
     file: 'features/forms/radios.feature',
@@ -58,6 +93,23 @@ const edited = bench.editedTogether([
   },
 ]);
 
+const NAMED_AND_REFUSED = 'A member refused the admin tools is still named by the page';
+// Its act no longer asks for the button refused: the notification declared beside it must not pass the button for it.
+const buttonNotAsked = bench.edited('features/session/refused-on-the-signed-in-page.feature', [
+  [
+    'When Ada opens the page of the session, asks who is signed in, then for the admin tools\n    Then the page still names the member',
+    'When Ada asks the page who is signed in\n    Then the page still names the member',
+  ],
+]);
+
+const NAME_READ = 'A refusal reads who the page still names';
+// The notification is shown, with another name than the one the refusal expects to read.
+const otherNameExpected = bench.edited('features/session/refused-on-the-signed-in-page.feature', [['the refusal leaves the page naming "Ada"', 'the refusal leaves the page naming "Grace"']]);
+
+const SAVE_REFUSED = 'A save refused is told by the toast that would tell a success';
+// The save goes through: a toast is shown all the same, which its mere presence would take for the refusal.
+const saveNotRefused = bench.edited('features/journal/reload.feature', [['When Ada saves her notes in a full notebook', 'When Ada saves her notes']]);
+
 const translate = createTranslator(CATALOGS.en, 'en');
 const say = translatorOf(translate as never, 'en');
 
@@ -76,6 +128,16 @@ const gesturesOfStep = (screen: ReplayPlayerScreen, text: string): readonly stri
 
 beforeAll(() => bench.play(), 15 * 60_000);
 afterAll(() => bench.cleanUp());
+
+describe('the screens of the suite as written', () => {
+  // A call made while the late page loads is told during the loading or after the opening depending on when the
+  // browser intercepts it against the end of goto: its scenario and its use case are left out until that holds still.
+  const loadingRace = (departure: string) => departure.includes('arrival/late-page.feature') || departure.includes('Stamp the page');
+
+  it('are those of the reference, read as a replay', () => {
+    expect(departuresFromTheReference('examples-technical-bench-browser', bench.asPlayed).filter((departure) => !loadingRace(departure))).toEqual([]);
+  });
+});
 
 // journal/reload.feature: « saves her notes on a slow page » opens the notes page with the query slow=1, which makes
 // the page show its button late (steps/notes.steps.ts).
@@ -403,6 +465,38 @@ describe('what the capture tells of a screen beside its actions', () => {
   });
 });
 
+// Derived from the sources alone by a neutral agent. /club and /letters are pages the service never serves on their own
+// route (service/scopes-app.ts:50), and no feature plays the steps of /forms/wishlist nor of /forms/orders. /archive,
+// the one reserved page, owes the 401 of a page and every project the 404; Nina, a human without credentials, reads the
+// archive (readTheArchive reserved to a signed-in caller), and no signed-in actor reaches /archive in any context.
+describe('the call to action of the front home', () => {
+  const cards = () => frontWaysForwardShown(replayed.report);
+
+  // The controls never enabled and the pages never asked signed out are left aside: their counts rest on the inventory the
+  // run records, which the sources alone do not give. No refusal contradicts an access: the one refused
+  // (session/refused-on-the-signed-in-page.feature) is a button of /app, not the page.
+  it('asks to visit the pages no scenario opened, to fix the scope found nowhere, to declare the access pages, and to settle the reserved archive', () => {
+    const derivable = cards().filter((card) => card.kind !== 'never-enabled' && card.kind !== 'anonymous-access');
+
+    expect(derivable).toEqual([
+      { kind: 'unvisited-pages', count: 4 },
+      { kind: 'scope-not-found', count: 1 },
+      { kind: 'access-pages', count: 2 },
+      { kind: 'anonymous-admitted', count: 1 },
+      { kind: 'reserved-rights', count: 1 },
+    ]);
+  });
+
+  it('names on their sheet the four pages no scenario opened', () => {
+    expect(guidanceItemsShown(replayed.report, 'unvisited-pages').map((item) => item.label)).toEqual(['Orders to cancel or follow', 'Products kept for later', 'The club', 'The letters']);
+  });
+
+  it('names on their sheets the use case a caller without credentials played, and the reserved page no signed-in actor reached', () => {
+    expect(guidanceItemsShown(replayed.report, 'anonymous-admitted').map((item) => item.label)).toEqual(['Read the archived notes']);
+    expect(guidanceItemsShown(replayed.report, 'reserved-rights').map((item) => item.label)).toEqual(['The archived notes']);
+  });
+});
+
 // scopes/scopes.feature, the lockers (service/scopes-app.ts): one numbered box at a time on the lockers, two boxes together
 // at the same place on the storage and on the depot, a screen no page declares. The lockers declare one button only.
 describe('the copies of a numbered name', () => {
@@ -576,13 +670,13 @@ describe('a refusal met by a gesture on a page reached', () => {
 // the two of session/refused-on-the-signed-in-page.feature, the one of each of dialogs/confirm-by-test-id.feature,
 // frame/shared-actions.feature, containers/declared-containers.feature, unnamed/unnamed-buttons.feature and
 // fields/unlinked-error.feature, the three of scopes/scopes.feature, the four of capture/capture.feature, and the
-// thirty-three of features/forms.
+// thirty-five of features/forms, and the two of arrival/late-page.feature that read an absence after a stamp.
 describe('the scenarios whose gestures the run did not record', () => {
   it('are said on the screen of the pages and over the pages crossed by each context, which rest on them as the home does', () => {
     interface Reserved { readonly reserve?: { readonly params: { readonly count: number } } | null }
     const screens = reportScreensOf(bench.report, new Date(0)) as { readonly 'front-pages': Reserved; readonly 'front-home': { readonly screen: { readonly rights: Reserved | null } } };
 
-    expect([screens['front-pages'].reserve?.params.count, screens['front-home'].screen.rights?.reserve?.params.count]).toEqual([63, 63]);
+    expect([screens['front-pages'].reserve?.params.count, screens['front-home'].screen.rights?.reserve?.params.count]).toEqual([73, 73]);
   });
 
   // The matrix of the rights crosses the actors with the use cases they played, recorded gestures or not.
@@ -645,7 +739,7 @@ describe('the sign-in of an actor in the replay', () => {
   });
 });
 
-// Read in service/late-app.ts: the page notes it was seen once GET /late/seen answers, 300 ms after the page is there,
+// Read in service/late-app.ts: the page notes it was seen once GET /late/seen answers, a second after the page is there,
 // and the use case only stamps it. The note is the page opening, whatever the moment its call answers.
 describe('what a page writes while it is still loading', () => {
   it('is not an effect the gesture left unverified, in a scenario that reads the storage of the tab', () => {
@@ -657,6 +751,30 @@ describe('what a page writes while it is still loading', () => {
     expect(stampUnread).toShowOtherReaction('storage:tab.seen');
     expect(stampUnread).not.toShowHole('storage:tab.seen');
     expect(stampUnread).toShowHole('storage:tab.stamp');
+  });
+});
+
+describe('a way of doing replayed where the act is refused', () => {
+  it('is not proven, though its variant passed: the refusal stopped it', () => {
+    const [step] = wayCoverage(edited.report.scenarios, edited.report.execution);
+
+    expect(step?.ways.map((way) => [way.runs.map((run) => run.status), wayStateOf(way)])).toEqual([
+      [['passed'], 'unproven'],
+      [['passed'], 'unproven'],
+    ]);
+  });
+});
+
+describe('an emptiness true from the first read', () => {
+  const problemsOf = (report: typeof edited.report) =>
+    (report.incompleteness?.scenarios ?? []).flatMap((scenario) => scenario.problems.filter((problem) => problem.kind === 'earlyEmptiness').map((problem) => problem.text));
+
+  it('passes its step and is listed among what the run found missing', () => {
+    expect(problemsOf(edited.report)).toEqual(['the page says it is stamped']);
+  });
+
+  it('is found nowhere in the suite as written', () => {
+    expect(problemsOf(replayed.report)).toEqual([]);
   });
 });
 
@@ -1078,5 +1196,61 @@ describe('the commands a list declares', () => {
         { name: 'Follow', declared: true, touched: false },
       ]),
     );
+  });
+});
+
+describe('an absence read right after the act opened a page', () => {
+  it('fails on the note, the page read once its slow call answered and its note showed', () => {
+    expect([runOf(edited.report, READ_ONCE_SETTLED).status, failureOf(edited.report, READ_ONCE_SETTLED)]).toEqual([
+      'failed',
+      "Then.Fact('the page says it was seen'): .not.shown expects the element to be hidden, but the driver sees it visible.",
+    ]);
+  });
+});
+
+// features/session/refused-on-the-signed-in-page.feature, steps/session.steps.ts.
+describe('an absence read once the gesture has drawn its answer', () => {
+  it('passes on what the page does not show', () => {
+    expect(bench.scenario(ABSENCE_AFTER_THE_STAMP)).toPass();
+    expect(bench.scenario(WARNING_AFTER_THE_STAMP)).toPass();
+  });
+
+  it('fails on what is drawn with the anchor, which a read at once would have missed', () => {
+    expect(failureOf(edited.report, ABSENCE_AFTER_THE_STAMP)).toBe("Then.Fact('the page tells no stamp error'): .not.shown expects the element to be hidden, but the driver sees it visible.");
+  });
+
+  it('fails on an anchor the gesture neither brought nor changed', () => {
+    expect(failureOf(edited.report, WARNING_AFTER_THE_STAMP)).toContain('neither appeared nor changed during this When');
+  });
+});
+
+describe('a refusal of a button said beside a notification declared before it', () => {
+  it('passes when the act stops on the button and the page still says who is signed in', () => {
+    expect(bench.scenario(NAMED_AND_REFUSED)).toPass();
+  });
+
+  it('fails when the act never asks for the button, the notification being no proof of it', () => {
+    expect(runOf(buttonNotAsked.report, NAMED_AND_REFUSED).status).toBe('failed');
+    expect(failureOf(buttonNotAsked.report, NAMED_AND_REFUSED)).toMatch(/never came/);
+  });
+
+  it('passes when the callback of a notification reads what the phrase names', () => {
+    expect(bench.scenario(NAME_READ)).toPass();
+  });
+
+  it('fails when the notification is shown with another text than the one its callback expects', () => {
+    expect(runOf(otherNameExpected.report, NAME_READ).status).toBe('failed');
+    expect(failureOf(otherNameExpected.report, NAME_READ)).toMatch(/Grace/);
+  });
+});
+
+describe('a business refusal told by a toaster that tells successes too', () => {
+  it('passes when the toast says what the phrase names', () => {
+    expect(bench.scenario(SAVE_REFUSED)).toPass();
+  });
+
+  it('fails when the save goes through, its success toast being no refusal', () => {
+    expect(runOf(saveNotRefused.report, SAVE_REFUSED).status).toBe('failed');
+    expect(failureOf(saveNotRefused.report, SAVE_REFUSED)).toMatch(/The notebook is full/);
   });
 });

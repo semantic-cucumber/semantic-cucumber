@@ -50,19 +50,20 @@ afterEach(removeProject);
 describe('the model a run of the library writes in a project kept in git', () => {
   beforeEach(keptInGit);
 
-  it('keeps the commit of the sources it read, clean when none had changes', () => {
+  it('keeps the commit of the sources it read, its branch and subject, not dirty when none had changes', () => {
     const run = libraryRun();
 
+    expect(JSON.parse(fs.readFileSync(path.join(projectFolder(), 'reports', `${PROJECT_NAME}.model.json`), 'utf8'))).toMatchObject({ suiteFolder: '', analysis: { models: expect.arrayContaining([expect.objectContaining({ feature: 'features/first.feature' })]) as unknown } });
     expect(run.status, `${String(run.stdout)}${String(run.stderr)}`).toBe(0);
-    expect(revisionKept()).toEqual({ commit: git('rev-parse', 'HEAD').trim(), clean: true });
+    expect(revisionKept()).toEqual({ commit: git('rev-parse', 'HEAD').trim(), branch: git('rev-parse', '--abbrev-ref', 'HEAD').trim(), subject: git('log', '-1', '--format=%s').trim(), dirty: false });
   }, 120_000);
 
-  it('says the sources were not clean when a feature had changes not committed', () => {
+  it('says the sources were dirty when a feature had changes not committed', () => {
     write('features/first.feature', 'Feature: First\n\n  Scenario: First is played again\n    Given nothing happens\n');
 
     libraryRun();
 
-    expect(revisionKept()).toEqual({ commit: git('rev-parse', 'HEAD').trim(), clean: false });
+    expect(revisionKept()).toMatchObject({ commit: git('rev-parse', 'HEAD').trim(), dirty: true });
   }, 120_000);
 });
 

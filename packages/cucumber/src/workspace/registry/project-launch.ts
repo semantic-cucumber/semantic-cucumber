@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { ReportsLayout } from '../../configuration/project/reports-layout';
 import { resolveIntegrationBase } from '../../configuration/project/integration-base';
-import { projectName } from './project-name';
+import { isInside, projectName } from './project-name';
 import { loadRunConfig } from '../../configuration/project/run-config';
 
 /** The options of a launch that say where a project's suite and reports are, as the command line gave them. */
@@ -55,9 +55,8 @@ export function launchOf(cwd: string, options: LaunchOptions, node: string = pro
   const reports = ReportsLayout.ofRun(cwd, options.reports, config.reports);
   const base = resolveIntegrationBase(path.resolve(cwd, options.rootGiven ? options.root : (config.root ?? options.root)));
   const flag = (name: string, value: string | undefined): string[] => (value === undefined ? [] : [name, value]);
-  const fromCwd = path.relative(cwd, base);
   // The folder the project is worked from; a suite reached by --root from elsewhere is its own.
-  const projectPath = !fromCwd.startsWith('..') && !path.isAbsolute(fromCwd) ? cwd : base;
+  const projectPath = isInside(cwd, base) ? cwd : base;
   return {
     path: projectPath,
     name: projectName(base, projectPath),

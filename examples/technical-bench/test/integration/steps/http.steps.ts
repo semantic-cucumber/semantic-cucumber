@@ -10,10 +10,12 @@ import {
   downloadInvoice,
   exportOrders,
   importCsv,
+  readLatestExport,
   readEchoWithHeader,
   readEchoWithQuery,
   readOpeningHours,
   readPreferences,
+  renewCatalogToken,
   uploadFile,
 } from '../semantics/domains/http/use-cases';
 import { catalog } from '../semantics/systems/catalog';
@@ -63,9 +65,13 @@ Then.Result('the service received from {actor} the header {name:string} set to {
 );
 
 // In the order the service set them: a comparison of the list as a field would not see two cookies swapped.
-Then.Result('{actor} is given the cookies {first:string} and {second:string}').of(readPreferences, (result, { first, second }) =>
-  result.headers.should.satisfy((headers) => assert.deepEqual(headers['set-cookie'], [first, second])),
+Then.Result('{actor} is given the cookies:').of(readPreferences, (result, { table }) =>
+  result.headers.should.satisfy((headers) => assert.deepEqual(headers['set-cookie'], table.hashes().map(({ cookie }) => cookie))),
 );
+
+When.ActorPerforms('{actor} asks for the latest export', ({ actor }) => actor.performs(readLatestExport));
+
+Then.Result('{actor} is sent to {location:string}').of(readLatestExport, (result, { location }) => result.should.match({ headers: { location } }));
 
 Then.Result('{actor} is given the text {text:string}').of(exportOrders, (result, { text }) => result.should.match({ body: withLineBreaks(text) }));
 
@@ -99,8 +105,8 @@ Then.Result('the service received from {actor} the field {name:string} set to {v
   result.body.fields.should.match({ [name]: value }),
 );
 
-function handsTheToken(getToken: typeof catalog.getToken, token: string): void {
-  getToken.succeeds({ access_token: token });
+function handsTheToken(getToken: typeof catalog.getToken, token: string): Promise<void> {
+  return getToken.succeedsWith(200, { access_token: token });
 }
 
 Given.Fact('the catalog hands the token {token:string}').applyIn(catalog.getToken, (getToken, { token }) => handsTheToken(getToken, token));
@@ -129,4 +135,16 @@ Then.Result('{actor} is given the carrier token {carrierToken:string}').of(askFo
 
 Then.Result('{actor} is given the tokens {catalogToken:string} and {paymentsToken:string}').of(askForTokens, (result, { catalogToken, paymentsToken }) =>
   result.body.should.equal({ catalog: catalogToken, payments: paymentsToken }),
+);
+
+Given.Fact('the catalog revokes tokens').applyIn(catalog.revokeToken, (revokeToken) => revokeToken.succeedsWith(200));
+
+Given.Fact('the catalog hands the token {token:string} once one is revoked').applyIn(catalog.getToken, (getToken, { token }) =>
+  getToken.after(catalog.revokeToken).succeedsWith(200, { access_token: token }),
+);
+
+When.ActorPerforms('{actor} renews the catalog token', ({ actor }) => actor.performs(renewCatalogToken));
+
+Then.Result('{actor} is given the token {before:string} then {after:string}').of(renewCatalogToken, (result, { before, after }) =>
+  result.body.should.equal({ before, after }),
 );

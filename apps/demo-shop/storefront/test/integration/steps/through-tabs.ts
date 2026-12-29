@@ -1,4 +1,4 @@
-import type { Actor } from '@semantic-cucumber/cucumber';
+import type { UIActor } from '@semantic-cucumber/cucumber';
 import { Layout } from '../semantics/pages/layout.page';
 
 // Reaching a page from inside the app: land on it, then choose its tab — the router handles the click,
@@ -6,7 +6,7 @@ import { Layout } from '../semantics/pages/layout.page';
 export const throughTab =
   (tab: string, actorPlaceholder: string) =>
   async (named: Readonly<Record<string, unknown>>): Promise<void> => {
-    const actor = named[actorPlaceholder] as Actor;
+    const actor = named[actorPlaceholder] as UIActor;
     await actor.navigate('/');
     await actor.choose(Layout.tabs, tab);
   };
@@ -15,7 +15,7 @@ export const throughTab =
 export const throughAccountMenu =
   (entry: string, actorPlaceholder: string) =>
   async (named: Readonly<Record<string, unknown>>): Promise<void> => {
-    const actor = named[actorPlaceholder] as Actor;
+    const actor = named[actorPlaceholder] as UIActor;
     await actor.navigate('/');
     await actor.choose(Layout.accountMenu, entry);
   };

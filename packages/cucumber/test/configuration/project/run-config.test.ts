@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { projectLocale, projectTranslator } from '../../../src/configuration/project/run-config';
+import { projectLocale, projectTranslator, usableRunConfig } from '../../../src/configuration/project/run-config';
 
 describe('projectLocale', () => {
   let project: string;
@@ -48,5 +48,23 @@ describe('projectTranslator', () => {
 
   it('writes in English when the project says nothing', () => {
     expect(projectTranslator(project, {})('effects.scope.reason.noAct')).toBe('A scenario without a When is not judged on its effects.');
+  });
+});
+
+describe('usableRunConfig', () => {
+  let project: string;
+  beforeEach(() => { project = fs.mkdtempSync(path.join(os.tmpdir(), 'run-config-')); });
+  afterEach(() => fs.rmSync(project, { recursive: true, force: true }));
+
+  it('keeps what can be used of a file being edited, and leaves out the rest', () => {
+    fs.writeFileSync(path.join(project, 'semantic-cucumber.json'), JSON.stringify({ root: 5, locale: 'fr', mocks: { mountPoints: { catalog: { at: '/catalog' }, partners: { at: 5 } } }, watchUndeclared: { ignore: [1, 'audit', 2] } }));
+
+    expect(usableRunConfig(project)).toEqual({ locale: 'fr', mocks: { mountPoints: { catalog: { at: '/catalog' }, partners: {} } }, watchUndeclared: { ignore: ['audit'] } });
+  });
+
+  it.each(['{ "root": ', 'null'])('is empty for a file that holds %s', (content) => {
+    fs.writeFileSync(path.join(project, 'semantic-cucumber.json'), content);
+
+    expect(usableRunConfig(project)).toEqual({});
   });
 });

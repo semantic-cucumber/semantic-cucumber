@@ -37,7 +37,7 @@ function definitionFiles(project: EditorProject, isRelated: (declaration: StepDe
     .sort((left, right) => right.related - left.related || right.definitions - left.definitions || left.file.localeCompare(right.file));
 }
 
-/** The definitions written with this operation, under this role: `When.EventReceived`. */
+/** The definitions written with this operation, under this role: `When.MessageReceived`. */
 export function withOperation(role: NarrativeRole, operation: string): (declaration: StepDeclaration) => boolean {
   return (declaration) => declaration.role === role && declaration.operation === operation;
 }

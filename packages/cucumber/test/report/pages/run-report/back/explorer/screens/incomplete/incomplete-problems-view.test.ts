@@ -42,7 +42,7 @@ const incompleteness = {
   total: 1,
   complete: 0,
   semantic: 0,
-  counts: { noUseCase: 0, classicGiven: 1, classicThen: 0, undefinedStep: 0, severalActs: 0, unassertedEffect: 0, uncalledMock: 1, missedOutage: 0, unmockedQuery: 0 },
+  counts: { noUseCase: 0, classicGiven: 1, classicThen: 0, undefinedStep: 0, severalActs: 0, unassertedEffect: 0, uncalledMock: 1, missedOutage: 0, unmockedQuery: 0, earlyEmptiness: 0 },
   scenarios: [
     {
       key: KEY,

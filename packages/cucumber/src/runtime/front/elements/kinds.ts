@@ -16,7 +16,7 @@ export enum Kind {
   ALERT = 'ALERT',
   /** A tooltip, present only while hovered or focused. */
   TOOLTIP = 'TOOLTIP',
-  /** A select field: read for its value, acted on by `choose`. */
+  /** A select field: read `{ label, chosen, options, enabled }`, acted on by `choose`. */
   DROPDOWN = 'DROPDOWN',
   /** A tab bar: read for its tabs, acted on by `choose`. */
   TABS = 'TABS',
@@ -32,7 +32,7 @@ export enum Kind {
   TEXTBOX = 'TEXTBOX',
   /** A checkbox or a switch: read `{ label, checked, enabled }`, acted on by `check` and `uncheck`. */
   CHECKBOX = 'CHECKBOX',
-  /** A group of radio buttons: read `{ name, chosen, options, enabled }`, acted on by `choose`. */
+  /** A group of radio buttons: read `{ label, chosen, options, enabled }`, acted on by `choose`. */
   RADIOGROUP = 'RADIOGROUP',
 }
 
@@ -60,6 +60,6 @@ export const KIND_ICON: Readonly<Record<Kind, string>> = {
 export const ACTION_KINDS: readonly Kind[] = [Kind.BUTTON, Kind.LINK];
 
 /** The kinds declared as one element, which a reading finds once on screen: several is a declaration to make precise. */
-export const SINGLE_ELEMENT_KINDS = [Kind.BUTTON, Kind.LINK, Kind.TEXTBOX, Kind.CHECKBOX, Kind.RADIOGROUP] as const satisfies readonly Kind[];
+export const SINGLE_ELEMENT_KINDS = [Kind.BUTTON, Kind.LINK, Kind.TEXTBOX, Kind.CHECKBOX, Kind.RADIOGROUP, Kind.DROPDOWN] as const satisfies readonly Kind[];
 
 export type SingleKind = (typeof SINGLE_ELEMENT_KINDS)[number];

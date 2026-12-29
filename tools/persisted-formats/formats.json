@@ -1,0 +1,1402 @@
+{
+  "run": {
+    "format": 3,
+    "released": 2,
+    "shape": {
+      "ActRecord": {
+        "actor": "string",
+        "authenticated": "boolean",
+        "invalid?": "string",
+        "throughSignIn?": "true"
+      },
+      "AnsweredAct": {
+        "useCase": "string",
+        "status?": "number",
+        "phase?": "StepPhase",
+        "request?": "number"
+      },
+      "CallTouch": {
+        "kind": "\"call\"",
+        "host?": "string",
+        "method": "string",
+        "path": "string",
+        "query?": "string",
+        "body?": "{}",
+        "response?": "{ readonly status: number; readonly body?: unknown; readonly file?: ServedFileFacts | undefined; }",
+        "count": "number",
+        "servedBy?": "{ readonly id: string; readonly name?: string | undefined; }",
+        "matched?": "boolean",
+        "reads?": "boolean",
+        "systemKey?": "string",
+        "part?": "string"
+      },
+      "CheckVerb": "\"changedIn\" | \"unchangedIn\" | \"holdsIn\" | \"createdIn\" | \"notCreatedIn\" | \"updatedIn\" | \"notUpdatedIn\" | \"removedFrom\" | \"notRemovedFrom\" | \"requested\" | \"notRequested\" | \"sent\" | \"notSent\" | \"shown\" | \"notShown\" | \"appears\" | \"notAppears\" | \"disappears\" | \"notDisappears\"",
+      "ContentFilter": {
+        "select": "string",
+        "text": "string"
+      },
+      "CountedRowsTouch": {
+        "kind": "\"rows\"",
+        "database": "string",
+        "table": "string",
+        "countChange": "number",
+        "systemKey?": "string",
+        "part?": "string"
+      },
+      "EarlyEmptiness": {
+        "line": "number",
+        "text": "string"
+      },
+      "EffectChange": "{ readonly kind: \"entries\"; readonly count: number; } | { readonly kind: \"countChange\"; readonly delta: number; } | { readonly kind: \"contentChanged\"; } | { readonly kind: \"keptNow\"; readonly count?: number | undefined; } | { readonly kind: \"noLongerKept\"; } | { readonly kind: \"state\"; readonly created: number; readonly updated: number; readonly removed: number; } | { readonly kind: \"moved\"; }",
+      "EffectsNotJudged": "\"noAct\" | \"eventReceived\" | \"notOneUseCase\" | \"formerStep\"",
+      "FailedHook": {
+        "kind": "\"before\" | \"after\"",
+        "message": "string"
+      },
+      "HeldCheck": {
+        "verb": "CheckVerb",
+        "targets": "readonly HeldTarget[]",
+        "absent?": "true"
+      },
+      "HeldOperation": {
+        "description": "string",
+        "kind": "\"query\" | \"command\"",
+        "route?": "{ readonly method: string; readonly path: string; }"
+      },
+      "HeldPhrase": {
+        "phrase": "string",
+        "operation": "\"ActorIs\" | \"ActorHasRoles\" | \"ActorHasAccessToScope\" | \"ResourceInScope\" | \"ActorProperty\" | \"ActorSignedIn\" | \"ActorSignedOut\" | \"ActorHasInvalidCredentials\" | \"BrowserIs\" | \"ActorPerforms\" | \"ActorInteractsWithUI\" | \"MessageReceived\" | \"Result\" | \"HttpStatus\" | \"State\" | \"Fact\"",
+        "facets": "readonly (readonly HeldTarget[])[]",
+        "checks": "readonly HeldCheck[]"
+      },
+      "HeldSystems": {
+        "views": "readonly HeldView[]",
+        "phrases": "readonly HeldPhrase[]"
+      },
+      "HeldTarget": {
+        "system": "string",
+        "slice?": "string",
+        "operation?": "string",
+        "subject?": "string"
+      },
+      "HeldView": {
+        "system": "string",
+        "family?": "string",
+        "backend?": "string",
+        "slices?": "Readonly<Record<string, string>>",
+        "topics?": "readonly string[]",
+        "messages?": "Readonly<Record<string, string>>",
+        "operations?": "Readonly<Record<string, HeldOperation>>"
+      },
+      "IoCategory": "\"http.out\" | \"http.in\" | \"db\" | \"messaging.publish\" | \"messaging.consume\" | \"other\"",
+      "Landmark": {
+        "step": "number",
+        "locator": "SerializedLocator",
+        "url": "string"
+      },
+      "MessageTouch": {
+        "kind": "\"message\"",
+        "topic": "string",
+        "partition": "number",
+        "key?": "string",
+        "headers?": "Readonly<Record<string, string>>",
+        "value": "unknown",
+        "encoding": "\"text\" | \"json\" | \"avro\" | \"bytes\" | \"deletion\"",
+        "systemKey?": "string"
+      },
+      "MockPath": {
+        "kind": "\"url\" | \"urlPath\" | \"urlPattern\" | \"urlPathPattern\" | \"urlPathTemplate\"",
+        "value": "string"
+      },
+      "MockResponse": {
+        "status": "number",
+        "headers?": "Readonly<Record<string, unknown>>",
+        "body?": "{}",
+        "bodyFile?": "string"
+      },
+      "MockTouch": {
+        "kind": "\"mock\"",
+        "change": "\"removed\" | \"posted\" | \"replaced\"",
+        "id": "string",
+        "name?": "string",
+        "method": "string",
+        "path?": "MockPath",
+        "request?": "Readonly<Record<string, unknown>>",
+        "response": "MockResponse",
+        "systemKey?": "string",
+        "part?": "string"
+      },
+      "NarrativeRole": "\"context\" | \"action\" | \"outcome\"",
+      "ObservedScenario": {
+        "steps": "readonly ObservedStep[]",
+        "unwatched?": "readonly string[]"
+      },
+      "ObservedStep": {
+        "line": "number",
+        "text": "string",
+        "phase": "StepPhase",
+        "fromBackground": "boolean",
+        "touched": "readonly Touch[]"
+      },
+      "OperationCalls": {
+        "operation": "string",
+        "count": "number"
+      },
+      "OutageMet": {
+        "system": "string",
+        "met": "readonly string[]",
+        "missed?": "readonly string[]",
+        "unknown?": "true"
+      },
+      "PersistedRun": {
+        "feature": "string",
+        "scenario": "string",
+        "line": "number",
+        "status": "ScenarioStatus",
+        "durationMs": "number",
+        "traceId?": "string",
+        "sequence?": "SequenceDiagram",
+        "landmarks?": "readonly Landmark[]",
+        "pageScopes?": "readonly RecordedPageScope[]",
+        "measuredUnchanged?": "readonly string[]",
+        "uncalledStubs?": "readonly string[]",
+        "outages?": "readonly OutageMet[]",
+        "undeclaredTables?": "readonly UndeclaredTable[]",
+        "undeclaredCalls?": "readonly UndeclaredCall[]",
+        "unverifiedCalls?": "Readonly<Record<UnverifiedKind, readonly UndeclaredCall[]>>",
+        "outboundCalls?": "readonly OperationCalls[]",
+        "earlyEmptiness?": "readonly EarlyEmptiness[]",
+        "observed?": "ObservedScenario",
+        "stubsOfTheActBefore?": "readonly string[]",
+        "effectsNotJudged?": "EffectsNotJudged",
+        "movedWhileNotMigrated?": "true",
+        "sutCalls?": "readonly { readonly method: string; readonly path: string; }[]",
+        "sutCallsUnrecorded?": "true",
+        "replay?": "readonly ReplayKeyframe[]",
+        "acts?": "readonly ActRecord[]",
+        "scopedActs?": "readonly ScopedAct[]",
+        "answeredActs?": "readonly AnsweredAct[]",
+        "notStarted?": "true",
+        "migration?": "{ readonly tags: string; readonly marked: boolean; }",
+        "notStrict?": "true",
+        "playedOutsideRun?": "true",
+        "steps?": "readonly StepOutcome[]",
+        "unobserved?": "readonly Unobserved[]",
+        "failedHooks?": "readonly FailedHook[]",
+        "refusal?": "{ readonly kind: \"unauthenticated\" | \"forbidden\"; readonly atOpening?: true | undefined; }",
+        "cutWaySteps?": "readonly string[]",
+        "silentEffects?": "readonly WithValues<SilentEffect>[]",
+        "otherReactions?": "readonly WithValues<SilentEffect>[]",
+        "observedEffects?": "readonly WithValues<ObservedEffect>[]",
+        "screenReads?": "readonly WithValues<ObservedEffect>[]",
+        "staticCalls?": "readonly WithValues<StaticCall>[]",
+        "unmockedQueries?": "readonly WithValues<UnmockedQuery>[]",
+        "effectsWhileNotMigrated?": "readonly WithValues<SilentEffect>[]",
+        "seededStates?": "readonly WithValues<SeededState>[]",
+        "consumedQueries?": "readonly WithValues<ConsumedQuery>[]",
+        "receivedEvents?": "readonly WithValues<ReceivedEvent>[]",
+        "played?": "PlayedRun",
+        "startedAt?": "string",
+        "endedAt?": "string",
+        "requests?": "readonly (Omit<CapturedExchange, \"request\" | \"response\"> & { readonly request?: unknown; readonly response?: unknown; })[]",
+        "sentMessages?": "readonly (Omit<SentMessage, \"payload\"> & { readonly payload?: unknown; })[]"
+      },
+      "PlayedRun": {
+        "stack?": "string",
+        "tags?": "string",
+        "declared?": "number",
+        "suite?": "SuitePlayed"
+      },
+      "Readonly<Record<UnverifiedKind, readonly UndeclaredCall[]>>": {
+        "authentication": "readonly UndeclaredCall[]",
+        "afterOpening": "readonly UndeclaredCall[]",
+        "duringLoading": "readonly UndeclaredCall[]"
+      },
+      "RecordedPageScope": "{ readonly route: string; readonly roots: readonly string[]; } | { readonly route: string; readonly wholeScreen: true; }",
+      "ReplayAssets": {
+        "byUrl": "Readonly<Record<string, string>>",
+        "contents": "Readonly<Record<string, { readonly contentType: string; readonly base64: string; }>>",
+        "missing": "readonly string[]"
+      },
+      "ReplayBox": {
+        "x": "number",
+        "y": "number",
+        "width": "number",
+        "height": "number"
+      },
+      "ReplayGesture": {
+        "verb": "ReplayVerb",
+        "value?": "string",
+        "target": "ReplayTarget",
+        "destination?": "ReplayTarget",
+        "targetLocator?": "SerializedLocator",
+        "destinationLocator?": "SerializedLocator",
+        "channel?": "string"
+      },
+      "ReplayHighlight": {
+        "matched": "boolean",
+        "nodeId?": "number",
+        "box?": "ReplayBox"
+      },
+      "ReplayInteractive": {
+        "role": "string",
+        "name": "string",
+        "container?": "string",
+        "structure": "string",
+        "choiceOf?": "string",
+        "chain?": "string",
+        "rows?": "readonly number[]",
+        "cells?": "readonly number[]",
+        "entry?": "true",
+        "disabled?": "true",
+        "testId?": "string",
+        "inside?": "readonly string[]",
+        "selectedBy?": "readonly string[]",
+        "scopes?": "Readonly<Record<string, number>>",
+        "overlay?": "ReplayOverlay",
+        "acted?": "true",
+        "nodeId?": "number",
+        "box?": "ReplayBox"
+      },
+      "ReplayKeyframe": {
+        "step": "number",
+        "role?": "NarrativeRole",
+        "failed?": "true",
+        "useCase?": "string",
+        "act?": "ActRecord",
+        "signingIn?": "string",
+        "moment": "\"outcome\" | \"gesture\"",
+        "gesture?": "ReplayGesture",
+        "url": "string",
+        "viewport": "{ readonly width: number; readonly height: number; }",
+        "scroll": "{ readonly x: number; readonly y: number; }",
+        "snapshot": "unknown",
+        "highlights?": "readonly ReplayHighlight[]",
+        "interactives?": "readonly ReplayInteractive[]",
+        "screen?": "ReplayScreenFacts"
+      },
+      "ReplayOverlay": {
+        "role": "string",
+        "name": "string",
+        "trigger?": "{ readonly role: string; readonly name: string; readonly testId?: string | undefined; }"
+      },
+      "ReplayScreenFacts": {
+        "scopeRoots?": "readonly string[]",
+        "cut?": "true",
+        "inShadow?": "number"
+      },
+      "ReplayTarget": {
+        "nodeId?": "number",
+        "box?": "ReplayBox"
+      },
+      "ReplayVerb": "\"click\" | \"fill\" | \"select\" | \"check\" | \"uncheck\" | \"hover\" | \"focus\" | \"clear\" | \"press\" | \"dragTo\" | \"navigate\" | \"receive\"",
+      "RowTouch": {
+        "kind": "\"row\"",
+        "database": "string",
+        "table": "string",
+        "change": "\"created\" | \"updated\" | \"removed\"",
+        "key?": "Readonly<Record<string, unknown>>",
+        "before?": "Readonly<Record<string, unknown>>",
+        "after?": "Readonly<Record<string, unknown>>",
+        "systemKey?": "string",
+        "part?": "string"
+      },
+      "RunFile": {
+        "format": "3",
+        "runs": "readonly PersistedRun[]",
+        "assets?": "ReplayAssets",
+        "replayNodes?": "Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+        "testRunHookFailed?": "true",
+        "heldSystems?": "HeldSystems",
+        "libraryVersion?": "string",
+        "startedAt?": "string",
+        "environment?": "{ readonly node: string; readonly cucumber: string; readonly os: string; readonly osVersion: string; }"
+      },
+      "ScenarioStatus": "\"undefined\" | \"passed\" | \"failed\" | \"pending\" | \"skipped\" | \"ambiguous\" | \"unknown\"",
+      "ScopedAct": {
+        "actor": "string",
+        "actorScopes": "readonly string[]",
+        "targets": "readonly TargetedResource[]",
+        "status?": "number",
+        "emptyResponse?": "boolean"
+      },
+      "SequenceDiagram": {
+        "traceId": "string",
+        "steps": "SequenceStep[]",
+        "lifelines": "string[]"
+      },
+      "SequenceSpanStatus": "\"unset\" | \"ok\" | \"error\"",
+      "SequenceStep": {
+        "spanId": "string",
+        "category": "IoCategory",
+        "name": "string",
+        "target?": "string",
+        "startUnixNano": "string",
+        "endUnixNano": "string",
+        "status": "SequenceSpanStatus",
+        "depth": "number",
+        "attributes": "Record<string, string | number | boolean>"
+      },
+      "SerializedLocator": "({ readonly kind: \"css\"; readonly value: string; } | { readonly kind: \"testId\"; readonly value: string; } | { readonly kind: \"role\"; readonly role: string; readonly name?: string | undefined; readonly exact?: boolean | undefined; } | { readonly kind: \"label\"; readonly value: string; readonly exact?: boolean | undefined; } | { readonly kind: \"text\"; readonly value: string; }) & { readonly within?: SerializedLocator | undefined; readonly has?: readonly ContentFilter[] | undefined; }",
+      "ServedFileFacts": {
+        "name": "string",
+        "contentType": "string",
+        "size": "number"
+      },
+      "StepOutcome": {
+        "text": "string",
+        "status": "ScenarioStatus",
+        "message?": "string"
+      },
+      "StepPhase": "\"given\" | \"when\" | \"then\"",
+      "SuitePlayed": "\"whole\" | \"narrowerStack\" | \"part\"",
+      "TargetedResource": {
+        "resource": "string",
+        "scopes": "readonly string[]"
+      },
+      "Touch": "RowTouch | CountedRowsTouch | UnlistedRowsTouch | MockTouch | CallTouch | MessageTouch",
+      "UndeclaredCall": {
+        "method": "string",
+        "path": "string",
+        "count": "number",
+        "expectedAt?": "readonly { readonly backend: string; readonly address: string; }[]"
+      },
+      "UndeclaredTable": {
+        "database": "string",
+        "table": "string",
+        "countChange?": "number"
+      },
+      "UnlistedRowsTouch": {
+        "kind": "\"unlisted\"",
+        "database": "string",
+        "table": "string",
+        "count": "number",
+        "systemKey?": "string",
+        "part?": "string"
+      },
+      "Unobserved": {
+        "reason": "\"channelRefused\" | \"busLate\" | \"busUnverified\" | \"viewBuiltLate\"",
+        "system": "string",
+        "cause?": "string",
+        "waitedMs?": "number"
+      },
+      "WithValues<ConsumedQuery>": {
+        "kind?": "\"query\" | \"command\"",
+        "system": "string",
+        "systemKey?": "string",
+        "systemName?": "string",
+        "change": "EffectChange",
+        "samples": "readonly unknown[]",
+        "contents?": "readonly unknown[]"
+      },
+      "WithValues<ObservedEffect>": {
+        "step?": "number",
+        "system": "string",
+        "systemKey?": "string",
+        "systemName?": "string",
+        "partsRead?": "readonly string[]",
+        "change": "EffectChange",
+        "capture?": "string",
+        "description?": "string",
+        "samples": "readonly unknown[]",
+        "contents?": "readonly unknown[]"
+      },
+      "WithValues<ReceivedEvent>": {
+        "id": "string",
+        "samples": "readonly unknown[]",
+        "contents?": "readonly unknown[]"
+      },
+      "WithValues<SeededState>": {
+        "system": "string",
+        "change": "EffectChange",
+        "samples": "readonly unknown[]",
+        "contents?": "readonly unknown[]"
+      },
+      "WithValues<SilentEffect>": {
+        "system": "string",
+        "systemKey?": "string",
+        "systemName?": "string",
+        "partsRead?": "readonly string[]",
+        "change": "EffectChange",
+        "capture?": "string",
+        "description?": "string",
+        "samples": "readonly unknown[]",
+        "contents?": "readonly unknown[]"
+      },
+      "WithValues<StaticCall>": {
+        "method": "string",
+        "path": "string",
+        "operation?": "string",
+        "count": "number",
+        "samples": "readonly unknown[]",
+        "contents?": "readonly unknown[]"
+      },
+      "WithValues<UnmockedQuery>": {
+        "method": "string",
+        "path": "string",
+        "operation": "string",
+        "count": "number",
+        "samples": "readonly unknown[]",
+        "contents?": "readonly unknown[]"
+      }
+    }
+  },
+  "model": {
+    "format": 3,
+    "released": 2,
+    "shape": {
+      "AccessProblem": {
+        "line": "number",
+        "expression?": "string",
+        "cause": "\"unknown\" | \"call\" | \"missing\" | \"unfollowed\" | \"mixed\""
+      },
+      "ActRecord": {
+        "actor": "string",
+        "authenticated": "boolean",
+        "invalid?": "string",
+        "throughSignIn?": "true"
+      },
+      "ActionDeclaration": {
+        "name": "string",
+        "description": "string",
+        "routes": "readonly HttpRoute[]",
+        "domain?": "string",
+        "access?": "HttpAccess",
+        "accessProblem?": "AccessProblem",
+        "message?": "string",
+        "triggers?": "readonly TriggerDeclaration[]",
+        "shapeProblem?": "ShapeProblem",
+        "ui?": "UiDeclaration"
+      },
+      "ActorKind": "\"system\" | \"human\" | \"anonymous\" | \"cron\" | \"consumer\" | \"webhook\" | \"service\"",
+      "ActorSetting": {
+        "actor": "string",
+        "roles": "readonly string[]",
+        "rolesExplicit": "boolean",
+        "access": "readonly string[]",
+        "facts": "readonly string[]",
+        "authentications": "readonly string[]"
+      },
+      "AnsweredAct": {
+        "useCase": "string",
+        "status?": "number",
+        "phase?": "StepPhase",
+        "request?": "number"
+      },
+      "ApiEndpoint": {
+        "key": "string",
+        "operation": "string",
+        "description": "string",
+        "kind": "OperationKind",
+        "method?": "string",
+        "path?": "string"
+      },
+      "ApiSystem": {
+        "system": "string",
+        "backend?": "string",
+        "view": "string",
+        "variable": "string",
+        "family": "string",
+        "endpoints": "readonly ApiEndpoint[]"
+      },
+      "ArticleHint": {
+        "phrase": "string",
+        "placeholder": "string"
+      },
+      "CallTouch": {
+        "kind": "\"call\"",
+        "host?": "string",
+        "method": "string",
+        "path": "string",
+        "query?": "string",
+        "body?": "{}",
+        "response?": "{ readonly status: number; readonly body?: unknown; readonly file?: ServedFileFacts | undefined; }",
+        "count": "number",
+        "servedBy?": "{ readonly id: string; readonly name?: string | undefined; }",
+        "matched?": "boolean",
+        "reads?": "boolean",
+        "systemKey?": "string",
+        "part?": "string"
+      },
+      "CheckVerb": "\"changedIn\" | \"unchangedIn\" | \"holdsIn\" | \"createdIn\" | \"notCreatedIn\" | \"updatedIn\" | \"notUpdatedIn\" | \"removedFrom\" | \"notRemovedFrom\" | \"requested\" | \"notRequested\" | \"sent\" | \"notSent\" | \"shown\" | \"notShown\" | \"appears\" | \"notAppears\" | \"disappears\" | \"notDisappears\"",
+      "ContentFilter": {
+        "select": "string",
+        "text": "string"
+      },
+      "CountedRowsTouch": {
+        "kind": "\"rows\"",
+        "database": "string",
+        "table": "string",
+        "countChange": "number",
+        "systemKey?": "string",
+        "part?": "string"
+      },
+      "Dependency": {
+        "name": "string",
+        "system": "string",
+        "failing": "boolean",
+        "description?": "string",
+        "family?": "string",
+        "key?": "string",
+        "kind?": "OperationKind",
+        "tables?": "readonly string[]",
+        "role?": "DependencyRole",
+        "outage?": "OutageState",
+        "unmocked?": "true"
+      },
+      "DependencyRole": "\"read\" | \"written\" | \"read-written\"",
+      "EarlyEmptiness": {
+        "line": "number",
+        "text": "string"
+      },
+      "EffectChange": "{ readonly kind: \"entries\"; readonly count: number; } | { readonly kind: \"countChange\"; readonly delta: number; } | { readonly kind: \"contentChanged\"; } | { readonly kind: \"keptNow\"; readonly count?: number | undefined; } | { readonly kind: \"noLongerKept\"; } | { readonly kind: \"state\"; readonly created: number; readonly updated: number; readonly removed: number; } | { readonly kind: \"moved\"; }",
+      "EffectsNotJudged": "\"noAct\" | \"eventReceived\" | \"notOneUseCase\" | \"formerStep\"",
+      "EventDeclaration": {
+        "name": "string",
+        "id": "string",
+        "topic": "string",
+        "bus?": "string",
+        "factory?": "string",
+        "line": "number",
+        "domain?": "string",
+        "producer?": "string"
+      },
+      "FailedHook": {
+        "kind": "\"before\" | \"after\"",
+        "message": "string"
+      },
+      "GherkinStep": {
+        "text": "string",
+        "line?": "number",
+        "role": "string | undefined",
+        "keyword?": "string",
+        "semantic": "boolean",
+        "operation?": "\"ActorIs\" | \"ActorHasRoles\" | \"ActorHasAccessToScope\" | \"ResourceInScope\" | \"ActorProperty\" | \"ActorSignedIn\" | \"ActorSignedOut\" | \"ActorHasInvalidCredentials\" | \"BrowserIs\" | \"ActorPerforms\" | \"ActorInteractsWithUI\" | \"MessageReceived\" | \"Result\" | \"HttpStatus\" | \"State\" | \"Fact\"",
+        "performs?": "string",
+        "expectsRefusal?": "true",
+        "businessRefusal?": "true",
+        "systems?": "readonly GherkinSystem[]",
+        "pattern?": "string",
+        "ways?": "StepWays",
+        "legacy?": "true"
+      },
+      "GherkinSystem": {
+        "key": "string",
+        "family?": "string",
+        "absent?": "boolean",
+        "mentioned?": "boolean",
+        "reading?": "\"change\" | \"state\"",
+        "reads?": "string",
+        "table?": "string"
+      },
+      "HeldCheck": {
+        "verb": "CheckVerb",
+        "targets": "readonly HeldTarget[]",
+        "absent?": "true"
+      },
+      "HeldOperation": {
+        "description": "string",
+        "kind": "\"query\" | \"command\"",
+        "route?": "{ readonly method: string; readonly path: string; }"
+      },
+      "HeldPhrase": {
+        "phrase": "string",
+        "operation": "\"ActorIs\" | \"ActorHasRoles\" | \"ActorHasAccessToScope\" | \"ResourceInScope\" | \"ActorProperty\" | \"ActorSignedIn\" | \"ActorSignedOut\" | \"ActorHasInvalidCredentials\" | \"BrowserIs\" | \"ActorPerforms\" | \"ActorInteractsWithUI\" | \"MessageReceived\" | \"Result\" | \"HttpStatus\" | \"State\" | \"Fact\"",
+        "facets": "readonly (readonly HeldTarget[])[]",
+        "checks": "readonly HeldCheck[]"
+      },
+      "HeldSystems": {
+        "views": "readonly HeldView[]",
+        "phrases": "readonly HeldPhrase[]"
+      },
+      "HeldTarget": {
+        "system": "string",
+        "slice?": "string",
+        "operation?": "string",
+        "subject?": "string"
+      },
+      "HeldView": {
+        "system": "string",
+        "family?": "string",
+        "backend?": "string",
+        "slices?": "Readonly<Record<string, string>>",
+        "topics?": "readonly string[]",
+        "messages?": "Readonly<Record<string, string>>",
+        "operations?": "Readonly<Record<string, HeldOperation>>"
+      },
+      "HttpAccess": "\"authenticated\" | \"restricted\" | \"public\" | \"login\"",
+      "HttpRoute": {
+        "method": "string",
+        "path": "string",
+        "tag?": "string"
+      },
+      "HttpRoutesInput": {
+        "routes": "readonly HttpRoute[]",
+        "exclude?": "readonly string[]",
+        "domainTags?": "Readonly<Record<string, readonly string[]>>"
+      },
+      "IoCategory": "\"http.out\" | \"http.in\" | \"db\" | \"messaging.publish\" | \"messaging.consume\" | \"other\"",
+      "Landmark": {
+        "step": "number",
+        "locator": "SerializedLocator",
+        "url": "string"
+      },
+      "MessageTouch": {
+        "kind": "\"message\"",
+        "topic": "string",
+        "partition": "number",
+        "key?": "string",
+        "headers?": "Readonly<Record<string, string>>",
+        "value": "unknown",
+        "encoding": "\"text\" | \"json\" | \"avro\" | \"bytes\" | \"deletion\"",
+        "systemKey?": "string"
+      },
+      "MockPath": {
+        "kind": "\"url\" | \"urlPath\" | \"urlPattern\" | \"urlPathPattern\" | \"urlPathTemplate\"",
+        "value": "string"
+      },
+      "MockResponse": {
+        "status": "number",
+        "headers?": "Readonly<Record<string, unknown>>",
+        "body?": "{}",
+        "bodyFile?": "string"
+      },
+      "MockTouch": {
+        "kind": "\"mock\"",
+        "change": "\"removed\" | \"posted\" | \"replaced\"",
+        "id": "string",
+        "name?": "string",
+        "method": "string",
+        "path?": "MockPath",
+        "request?": "Readonly<Record<string, unknown>>",
+        "response": "MockResponse",
+        "systemKey?": "string",
+        "part?": "string"
+      },
+      "NarrativeRole": "\"context\" | \"action\" | \"outcome\"",
+      "ObservedScenario": {
+        "steps": "readonly ObservedStep[]",
+        "unwatched?": "readonly string[]"
+      },
+      "ObservedStep": {
+        "line": "number",
+        "text": "string",
+        "phase": "StepPhase",
+        "fromBackground": "boolean",
+        "touched": "readonly Touch[]"
+      },
+      "OperationCalls": {
+        "operation": "string",
+        "count": "number"
+      },
+      "OperationKind": "\"query\" | \"command\"",
+      "OrphanDomain": {
+        "domain": "string",
+        "directory": "string"
+      },
+      "OutageMet": {
+        "system": "string",
+        "met": "readonly string[]",
+        "missed?": "readonly string[]",
+        "unknown?": "true"
+      },
+      "OutageState": "\"met\" | \"missed\" | \"unverified\"",
+      "OutboundEffect": {
+        "system": "string",
+        "label": "string",
+        "family": "string",
+        "icon": "string",
+        "operation?": "string"
+      },
+      "PageAccess": "\"authenticated\" | \"restricted\" | \"public\"",
+      "PageDeclaration": {
+        "variable": "string",
+        "kind": "\"page\" | \"layout\"",
+        "route?": "string",
+        "routeLine?": "number",
+        "description?": "string",
+        "role": "string",
+        "access?": "PageAccess",
+        "regions": "readonly PageRegion[]",
+        "targets": "readonly PageTarget[]"
+      },
+      "PageRegion": {
+        "key": "string",
+        "kind": "string",
+        "description?": "string",
+        "selector?": "string",
+        "serialized?": "SerializedLocator",
+        "choiceRole?": "string",
+        "confirm?": "SerializedLocator",
+        "dismiss?": "SerializedLocator",
+        "unreadActions?": "Readonly<Partial<Record<DialogAction, string>>>",
+        "read?": "\"state\" | \"journal\"",
+        "unread?": "string",
+        "locator?": "string"
+      },
+      "PageTarget": {
+        "key": "string",
+        "locator": "string",
+        "serialized?": "SerializedLocator",
+        "type?": "string"
+      },
+      "PersistedAnalysis": {
+        "featureFiles": "number",
+        "events": "readonly EventDeclaration[]",
+        "families": "readonly SystemFamily[]",
+        "actorKinds": "Readonly<Record<string, ActorKind>>",
+        "apis?": "readonly ApiSystem[]",
+        "pages?": "readonly PageDeclaration[]",
+        "orphanDomains": "readonly OrphanDomain[]",
+        "useCases": "readonly ActionDeclaration[]",
+        "models": "readonly PersistedScenario[]",
+        "unmatched": "readonly (Omit<UnmatchedStep, \"occurrence\"> & { readonly occurrence: Omit<StepOccurrence, \"key\"> & { readonly scenarioKey: string; }; })[]"
+      },
+      "PersistedModel": {
+        "format": "3",
+        "suiteFolder": "string",
+        "analysis": "PersistedAnalysis",
+        "libraryVersion": "string",
+        "project": "string",
+        "projectName?": "string",
+        "http?": "RouteReading",
+        "run?": "RunFile",
+        "revision?": "SourcesRevision"
+      },
+      "PersistedRun": {
+        "feature": "string",
+        "scenario": "string",
+        "line": "number",
+        "status": "ScenarioStatus",
+        "durationMs": "number",
+        "traceId?": "string",
+        "sequence?": "SequenceDiagram",
+        "landmarks?": "readonly Landmark[]",
+        "pageScopes?": "readonly RecordedPageScope[]",
+        "measuredUnchanged?": "readonly string[]",
+        "uncalledStubs?": "readonly string[]",
+        "outages?": "readonly OutageMet[]",
+        "undeclaredTables?": "readonly UndeclaredTable[]",
+        "undeclaredCalls?": "readonly UndeclaredCall[]",
+        "unverifiedCalls?": "Readonly<Record<UnverifiedKind, readonly UndeclaredCall[]>>",
+        "outboundCalls?": "readonly OperationCalls[]",
+        "earlyEmptiness?": "readonly EarlyEmptiness[]",
+        "observed?": "ObservedScenario",
+        "stubsOfTheActBefore?": "readonly string[]",
+        "effectsNotJudged?": "EffectsNotJudged",
+        "movedWhileNotMigrated?": "true",
+        "sutCalls?": "readonly { readonly method: string; readonly path: string; }[]",
+        "sutCallsUnrecorded?": "true",
+        "replay?": "readonly ReplayKeyframe[]",
+        "acts?": "readonly ActRecord[]",
+        "scopedActs?": "readonly ScopedAct[]",
+        "answeredActs?": "readonly AnsweredAct[]",
+        "notStarted?": "true",
+        "migration?": "{ readonly tags: string; readonly marked: boolean; }",
+        "notStrict?": "true",
+        "playedOutsideRun?": "true",
+        "steps?": "readonly StepOutcome[]",
+        "unobserved?": "readonly Unobserved[]",
+        "failedHooks?": "readonly FailedHook[]",
+        "refusal?": "{ readonly kind: \"unauthenticated\" | \"forbidden\"; readonly atOpening?: true | undefined; }",
+        "cutWaySteps?": "readonly string[]",
+        "silentEffects?": "readonly WithValues<SilentEffect>[]",
+        "otherReactions?": "readonly WithValues<SilentEffect>[]",
+        "observedEffects?": "readonly WithValues<ObservedEffect>[]",
+        "screenReads?": "readonly WithValues<ObservedEffect>[]",
+        "staticCalls?": "readonly WithValues<StaticCall>[]",
+        "unmockedQueries?": "readonly WithValues<UnmockedQuery>[]",
+        "effectsWhileNotMigrated?": "readonly WithValues<SilentEffect>[]",
+        "seededStates?": "readonly WithValues<SeededState>[]",
+        "consumedQueries?": "readonly WithValues<ConsumedQuery>[]",
+        "receivedEvents?": "readonly WithValues<ReceivedEvent>[]",
+        "played?": "PlayedRun",
+        "startedAt?": "string",
+        "endedAt?": "string",
+        "requests?": "readonly (Omit<CapturedExchange, \"request\" | \"response\"> & { readonly request?: unknown; readonly response?: unknown; })[]",
+        "sentMessages?": "readonly (Omit<SentMessage, \"payload\"> & { readonly payload?: unknown; })[]"
+      },
+      "PersistedScenario": {
+        "feature": "string",
+        "scenario": "string",
+        "line": "number",
+        "steps?": "number",
+        "events?": "readonly string[]",
+        "rule?": "string",
+        "exampleLine?": "number",
+        "actors": "readonly string[]",
+        "triggered?": "readonly string[]",
+        "useCaseRefusal?": "UseCaseTagRefusal",
+        "triggerRefusal?": "TriggerRefusal",
+        "outcomes": "readonly string[]",
+        "entities": "readonly string[]",
+        "actorSettings": "readonly ActorSetting[]",
+        "resourceScope": "readonly string[]",
+        "resourceScopeExplicit": "boolean",
+        "writes": "readonly OutboundEffect[]",
+        "stateChanges?": "readonly StateEffect[]",
+        "absences?": "readonly OutboundEffect[]",
+        "dependencies": "readonly Dependency[]",
+        "semanticSteps?": "number",
+        "gherkin?": "readonly GherkinStep[]",
+        "scenarioKey": "string",
+        "useCases": "readonly string[]",
+        "performances?": "readonly UseCaseIn<Performance>[]",
+        "triggerChoices?": "readonly UseCaseIn<TriggerChoice>[]"
+      },
+      "PlayedRun": {
+        "stack?": "string",
+        "tags?": "string",
+        "declared?": "number",
+        "suite?": "SuitePlayed"
+      },
+      "Readonly<Partial<Record<DialogAction, string>>>": {
+        "confirm?": "string",
+        "dismiss?": "string"
+      },
+      "Readonly<Record<UnverifiedKind, readonly UndeclaredCall[]>>": {
+        "authentication": "readonly UndeclaredCall[]",
+        "afterOpening": "readonly UndeclaredCall[]",
+        "duringLoading": "readonly UndeclaredCall[]"
+      },
+      "RecordedPageScope": "{ readonly route: string; readonly roots: readonly string[]; } | { readonly route: string; readonly wholeScreen: true; }",
+      "ReplayAssets": {
+        "byUrl": "Readonly<Record<string, string>>",
+        "contents": "Readonly<Record<string, { readonly contentType: string; readonly base64: string; }>>",
+        "missing": "readonly string[]"
+      },
+      "ReplayBox": {
+        "x": "number",
+        "y": "number",
+        "width": "number",
+        "height": "number"
+      },
+      "ReplayGesture": {
+        "verb": "ReplayVerb",
+        "value?": "string",
+        "target": "ReplayTarget",
+        "destination?": "ReplayTarget",
+        "targetLocator?": "SerializedLocator",
+        "destinationLocator?": "SerializedLocator",
+        "channel?": "string"
+      },
+      "ReplayHighlight": {
+        "matched": "boolean",
+        "nodeId?": "number",
+        "box?": "ReplayBox"
+      },
+      "ReplayInteractive": {
+        "role": "string",
+        "name": "string",
+        "container?": "string",
+        "structure": "string",
+        "choiceOf?": "string",
+        "chain?": "string",
+        "rows?": "readonly number[]",
+        "cells?": "readonly number[]",
+        "entry?": "true",
+        "disabled?": "true",
+        "testId?": "string",
+        "inside?": "readonly string[]",
+        "selectedBy?": "readonly string[]",
+        "scopes?": "Readonly<Record<string, number>>",
+        "overlay?": "ReplayOverlay",
+        "acted?": "true",
+        "nodeId?": "number",
+        "box?": "ReplayBox"
+      },
+      "ReplayKeyframe": {
+        "step": "number",
+        "role?": "NarrativeRole",
+        "failed?": "true",
+        "useCase?": "string",
+        "act?": "ActRecord",
+        "signingIn?": "string",
+        "moment": "\"outcome\" | \"gesture\"",
+        "gesture?": "ReplayGesture",
+        "url": "string",
+        "viewport": "{ readonly width: number; readonly height: number; }",
+        "scroll": "{ readonly x: number; readonly y: number; }",
+        "snapshot": "unknown",
+        "highlights?": "readonly ReplayHighlight[]",
+        "interactives?": "readonly ReplayInteractive[]",
+        "screen?": "ReplayScreenFacts"
+      },
+      "ReplayOverlay": {
+        "role": "string",
+        "name": "string",
+        "trigger?": "{ readonly role: string; readonly name: string; readonly testId?: string | undefined; }"
+      },
+      "ReplayScreenFacts": {
+        "scopeRoots?": "readonly string[]",
+        "cut?": "true",
+        "inShadow?": "number"
+      },
+      "ReplayTarget": {
+        "nodeId?": "number",
+        "box?": "ReplayBox"
+      },
+      "ReplayVerb": "\"click\" | \"fill\" | \"select\" | \"check\" | \"uncheck\" | \"hover\" | \"focus\" | \"clear\" | \"press\" | \"dragTo\" | \"navigate\" | \"receive\"",
+      "RouteReading": "HttpRoutesInput | { readonly unsought: true; }",
+      "RowTouch": {
+        "kind": "\"row\"",
+        "database": "string",
+        "table": "string",
+        "change": "\"created\" | \"updated\" | \"removed\"",
+        "key?": "Readonly<Record<string, unknown>>",
+        "before?": "Readonly<Record<string, unknown>>",
+        "after?": "Readonly<Record<string, unknown>>",
+        "systemKey?": "string",
+        "part?": "string"
+      },
+      "RunFile": {
+        "format": "3",
+        "runs": "readonly PersistedRun[]",
+        "assets?": "ReplayAssets",
+        "replayNodes?": "Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+        "testRunHookFailed?": "true",
+        "heldSystems?": "HeldSystems",
+        "libraryVersion?": "string",
+        "startedAt?": "string",
+        "environment?": "{ readonly node: string; readonly cucumber: string; readonly os: string; readonly osVersion: string; }"
+      },
+      "ScenarioStatus": "\"undefined\" | \"passed\" | \"failed\" | \"pending\" | \"skipped\" | \"ambiguous\" | \"unknown\"",
+      "ScopedAct": {
+        "actor": "string",
+        "actorScopes": "readonly string[]",
+        "targets": "readonly TargetedResource[]",
+        "status?": "number",
+        "emptyResponse?": "boolean"
+      },
+      "SequenceDiagram": {
+        "traceId": "string",
+        "steps": "SequenceStep[]",
+        "lifelines": "string[]"
+      },
+      "SequenceSpanStatus": "\"unset\" | \"ok\" | \"error\"",
+      "SequenceStep": {
+        "spanId": "string",
+        "category": "IoCategory",
+        "name": "string",
+        "target?": "string",
+        "startUnixNano": "string",
+        "endUnixNano": "string",
+        "status": "SequenceSpanStatus",
+        "depth": "number",
+        "attributes": "Record<string, string | number | boolean>"
+      },
+      "SerializedLocator": "({ readonly kind: \"css\"; readonly value: string; } | { readonly kind: \"testId\"; readonly value: string; } | { readonly kind: \"role\"; readonly role: string; readonly name?: string | undefined; readonly exact?: boolean | undefined; } | { readonly kind: \"label\"; readonly value: string; readonly exact?: boolean | undefined; } | { readonly kind: \"text\"; readonly value: string; }) & { readonly within?: SerializedLocator | undefined; readonly has?: readonly ContentFilter[] | undefined; }",
+      "ServedFileFacts": {
+        "name": "string",
+        "contentType": "string",
+        "size": "number"
+      },
+      "ShapeProblem": {
+        "line": "number",
+        "cause": "\"noEntry\" | \"routeIncomplete\""
+      },
+      "SourcesRevision": {
+        "commit": "string",
+        "branch": "string | null",
+        "subject?": "string",
+        "dirty": "boolean"
+      },
+      "StateEffect": {
+        "system": "string",
+        "label": "string",
+        "family": "string",
+        "icon": "string",
+        "key": "string"
+      },
+      "StepOutcome": {
+        "text": "string",
+        "status": "ScenarioStatus",
+        "message?": "string"
+      },
+      "StepPhase": "\"given\" | \"when\" | \"then\"",
+      "StepWays": {
+        "step": "string",
+        "ways": "readonly string[]"
+      },
+      "SuitePlayed": "\"whole\" | \"narrowerStack\" | \"part\"",
+      "SystemFamily": {
+        "variable": "string",
+        "system": "string",
+        "family": "string",
+        "label": "string",
+        "icon": "string",
+        "outbound": "boolean",
+        "slices?": "Readonly<Record<string, string>>",
+        "topics?": "readonly string[]",
+        "messages?": "Readonly<Record<string, string>>"
+      },
+      "TargetedResource": {
+        "resource": "string",
+        "scopes": "readonly string[]"
+      },
+      "Touch": "RowTouch | CountedRowsTouch | UnlistedRowsTouch | MockTouch | CallTouch | MessageTouch",
+      "TriggerDeclaration": {
+        "name": "string",
+        "routes": "readonly HttpRoute[]",
+        "access?": "HttpAccess",
+        "accessProblem?": "AccessProblem"
+      },
+      "TriggerRefusal": {
+        "line": "number",
+        "useCase": "string",
+        "written": "string",
+        "triggers": "readonly string[]"
+      },
+      "UiDeclaration": {
+        "access?": "HttpAccess",
+        "pages": "readonly string[]",
+        "starts": "readonly { readonly page: string; readonly access?: HttpAccess | undefined; }[]",
+        "line": "number",
+        "triggers?": "readonly string[]",
+        "startUnread?": "{ readonly line: number; }",
+        "performed?": "readonly string[]"
+      },
+      "UndeclaredCall": {
+        "method": "string",
+        "path": "string",
+        "count": "number",
+        "expectedAt?": "readonly { readonly backend: string; readonly address: string; }[]"
+      },
+      "UndeclaredTable": {
+        "database": "string",
+        "table": "string",
+        "countChange?": "number"
+      },
+      "UnlistedRowsTouch": {
+        "kind": "\"unlisted\"",
+        "database": "string",
+        "table": "string",
+        "count": "number",
+        "systemKey?": "string",
+        "part?": "string"
+      },
+      "Unobserved": {
+        "reason": "\"channelRefused\" | \"busLate\" | \"busUnverified\" | \"viewBuiltLate\"",
+        "system": "string",
+        "cause?": "string",
+        "waitedMs?": "number"
+      },
+      "UseCaseIn<Performance>": {
+        "actor": "string",
+        "useCase": "string"
+      },
+      "UseCaseIn<TriggerChoice>": {
+        "trigger": "string",
+        "way?": "string",
+        "useCase": "string"
+      },
+      "UseCaseTagReading": "{ readonly kind: \"none\"; } | { readonly kind: \"named\"; readonly name: string; readonly line: number; } | { readonly kind: \"conflict\"; readonly names: readonly string[]; readonly line: number; }",
+      "UseCaseTagRefusal": {
+        "cause": "UseCaseTagRefusalCause",
+        "line": "number",
+        "written": "readonly string[]",
+        "candidates": "readonly string[]"
+      },
+      "UseCaseTagRefusalCause": "\"ambiguous\" | \"unknown\" | \"missing\" | \"conflict\" | \"notTriggered\"",
+      "WithValues<ConsumedQuery>": {
+        "kind?": "\"query\" | \"command\"",
+        "system": "string",
+        "systemKey?": "string",
+        "systemName?": "string",
+        "change": "EffectChange",
+        "samples": "readonly unknown[]",
+        "contents?": "readonly unknown[]"
+      },
+      "WithValues<ObservedEffect>": {
+        "step?": "number",
+        "system": "string",
+        "systemKey?": "string",
+        "systemName?": "string",
+        "partsRead?": "readonly string[]",
+        "change": "EffectChange",
+        "capture?": "string",
+        "description?": "string",
+        "samples": "readonly unknown[]",
+        "contents?": "readonly unknown[]"
+      },
+      "WithValues<ReceivedEvent>": {
+        "id": "string",
+        "samples": "readonly unknown[]",
+        "contents?": "readonly unknown[]"
+      },
+      "WithValues<SeededState>": {
+        "system": "string",
+        "change": "EffectChange",
+        "samples": "readonly unknown[]",
+        "contents?": "readonly unknown[]"
+      },
+      "WithValues<SilentEffect>": {
+        "system": "string",
+        "systemKey?": "string",
+        "systemName?": "string",
+        "partsRead?": "readonly string[]",
+        "change": "EffectChange",
+        "capture?": "string",
+        "description?": "string",
+        "samples": "readonly unknown[]",
+        "contents?": "readonly unknown[]"
+      },
+      "WithValues<StaticCall>": {
+        "method": "string",
+        "path": "string",
+        "operation?": "string",
+        "count": "number",
+        "samples": "readonly unknown[]",
+        "contents?": "readonly unknown[]"
+      },
+      "WithValues<UnmockedQuery>": {
+        "method": "string",
+        "path": "string",
+        "operation": "string",
+        "count": "number",
+        "samples": "readonly unknown[]",
+        "contents?": "readonly unknown[]"
+      }
+    }
+  },
+  "historyLine": {
+    "format": 2,
+    "released": 1,
+    "shape": {
+      "DomainMeasures": {
+        "domain": "string",
+        "scenarios": "number",
+        "cases?": "Ratio",
+        "semanticPercent?": "number"
+      },
+      "Measurer": {
+        "kind": "\"local\" | \"ci\"",
+        "id": "string"
+      },
+      "PlayedSuite": {
+        "stack": "string",
+        "tags?": "string"
+      },
+      "ProjectSnapshot": {
+        "format": "2",
+        "at": "string",
+        "revision": "SnapshotRevision",
+        "played": "PlayedSuite",
+        "measuredBy": "Measurer",
+        "origin": "\"analysis\" | \"run\"",
+        "libraryVersion?": "string",
+        "measures": "SnapshotMeasures",
+        "domains": "readonly DomainMeasures[]",
+        "useCases": "readonly UseCaseCases[]",
+        "coveredRoutes?": "readonly string[]",
+        "attachedRoutes?": "readonly string[]",
+        "run?": "SnapshotRun"
+      },
+      "Ratio": {
+        "covered": "number",
+        "total": "number"
+      },
+      "SnapshotMeasures": {
+        "scenarios": "number",
+        "cases?": "Ratio",
+        "routes?": "Ratio",
+        "semanticPercent": "number",
+        "semantic?": "Ratio"
+      },
+      "SnapshotRevision": {
+        "commit": "string | null",
+        "branch": "string | null",
+        "subject?": "string",
+        "dirty": "boolean"
+      },
+      "SnapshotRun": {
+        "passed": "number",
+        "failed": "number",
+        "total": "number",
+        "durationMs": "number"
+      },
+      "UseCaseCases": {
+        "name": "string",
+        "domain": "string",
+        "expected": "readonly string[]",
+        "covered": "readonly string[]"
+      }
+    }
+  },
+  "storedProject": {
+    "format": 2,
+    "released": 1,
+    "shape": {
+      "StoredProject": {
+        "id": "string",
+        "name": "string",
+        "application?": "string",
+        "packageName?": "string",
+        "defaultStack?": "string",
+        "roots?": "readonly string[]",
+        "repository?": "string",
+        "formerAddresses?": "readonly string[]",
+        "pathInRepository?": "string",
+        "formerFolders?": "readonly string[]"
+      }
+    }
+  },
+  "lastRunDate": {
+    "format": 2,
+    "released": 1,
+    "shape": {
+      "RunOrigin": {
+        "at": "string",
+        "track": "string"
+      }
+    }
+  },
+  "sharedRepository": {
+    "format": 2,
+    "released": 1,
+    "shape": {
+      "HubFile": {
+        "kind": "\"project\" | \"application\"",
+        "name": "string",
+        "id?": "string",
+        "pages?": "PagesChoice"
+      },
+      "PagesChoice": "boolean | \"undecided\""
+    }
+  },
+  "registry": {
+    "format": 2,
+    "released": 1,
+    "shape": {
+      "ProjectEntry": {
+        "id": "string",
+        "name": "string",
+        "clones": "readonly RegisteredClone[]"
+      },
+      "ProjectLaunch": {
+        "path": "string",
+        "name": "string",
+        "root": "string",
+        "features?": "string",
+        "steps?": "string",
+        "runFile": "string",
+        "httpRoutes?": "string",
+        "httpExclude?": "string",
+        "runArguments": "readonly string[]",
+        "node": "string"
+      },
+      "RegisteredClone": {
+        "path": "string",
+        "name": "string",
+        "lastUsed": "string",
+        "lastRun?": "string",
+        "report?": "string",
+        "model?": "string",
+        "front?": "boolean",
+        "launch?": "ProjectLaunch",
+        "formerIds?": "readonly string[]",
+        "ownIds?": "readonly string[]"
+      },
+      "RegistryFile": {
+        "format": "number",
+        "projects": "readonly ProjectEntry[]",
+        "refusedGroupings?": "readonly (readonly string[])[]"
+      }
+    }
+  },
+  "sequenceTrace": {
+    "format": 2,
+    "released": 1,
+    "shape": {
+      "IoCategory": "\"http.out\" | \"http.in\" | \"db\" | \"messaging.publish\" | \"messaging.consume\" | \"other\"",
+      "SequenceSpanRecord": {
+        "traceId": "string",
+        "spanId": "string",
+        "parentSpanId?": "string",
+        "name": "string",
+        "category": "IoCategory",
+        "startUnixNano": "string",
+        "endUnixNano": "string",
+        "status": "SequenceSpanStatus",
+        "scope?": "string",
+        "target?": "string",
+        "attributes": "Record<string, string | number | boolean>"
+      },
+      "SequenceSpanStatus": "\"unset\" | \"ok\" | \"error\"",
+      "SequenceTraceLine": {
+        "format": "2",
+        "span": "SequenceSpanRecord"
+      }
+    }
+  },
+  "runTimings": {
+    "format": 1,
+    "released": null,
+    "shape": {
+      "Readonly<Partial<Record<RunPhase, readonly number[]>>>": {
+        "up?": "readonly number[]",
+        "scenarios?": "readonly number[]",
+        "down?": "readonly number[]"
+      },
+      "RunTimings": {
+        "format": "1",
+        "stacks": "Readonly<Record<string, Readonly<Partial<Record<RunPhase, readonly number[]>>>>>"
+      }
+    }
+  },
+  "holes": {
+    "format": 1,
+    "released": null,
+    "shape": {
+      "CallSample": {
+        "scenario": "string",
+        "url": "string",
+        "body?": "string",
+        "status?": "number",
+        "response?": "string",
+        "responseFile?": "ServedFileFacts"
+      },
+      "KeyedCalls<RouteCalls>": {
+        "samples?": "readonly CallSample[]",
+        "count": "number",
+        "scenarioKeys": "readonly string[]"
+      },
+      "KeyedCalls<RouteServedToServices>": {
+        "method": "string",
+        "path": "string",
+        "tag?": "string",
+        "scenarioKeys": "readonly string[]"
+      },
+      "PrintedHoles": {
+        "format": "1",
+        "holes": "readonly (UnreceivedEventHole | (Omit<UnplayedRouteHole, \"route\"> & { readonly route: PrintedRoute; }) | (Omit<UnmeasuredRouteHole, \"route\"> & { readonly route: PrintedRoute; }) | (Omit<UncalledRouteHole, \"route\"> & { readonly route: KeyedCalls<RouteServedToServices>; }))[]",
+        "application": "string",
+        "branches?": "readonly ServicesOnBranch[]",
+        "unread?": "readonly string[]"
+      },
+      "PrintedRoute": {
+        "method": "string",
+        "path": "string",
+        "system": "string",
+        "operations?": "readonly string[]",
+        "calls?": "KeyedCalls<RouteCalls>"
+      },
+      "ServedFileFacts": {
+        "name": "string",
+        "contentType": "string",
+        "size": "number"
+      },
+      "ServicesOnBranch": {
+        "branch": "string",
+        "services": "readonly string[]"
+      },
+      "UnmeasuredPlay": "{ readonly cause: \"unrecordedCalls\"; } | { readonly cause: \"partialRun\"; readonly played: number; readonly total: number; }",
+      "UnreceivedEventHole": {
+        "id": "string",
+        "kind": "\"unreceivedEvent\"",
+        "fromService": "string",
+        "eventId": "string"
+      }
+    }
+  }
+}

@@ -73,15 +73,43 @@ export function unmockedQueriesInCheck(check: string): Listing {
   return checkBlock(check, 'check.lastRun.unmocked', 'check.lastRun.unmocked.remedy');
 }
 
+// By scenario on a front or without the report, by use case otherwise: then only the scenarios set apart are named.
+const SCENARIOS_LEFT_UNCHECKED: readonly MessageKey[] = ['run.summary.unverifiedEffects', 'run.summary.checkedElsewhere', 'run.summary.severalUseCases'];
+
 /** Whether the run console names that scenario among those that left an effect unchecked: a name may hold the comma that separates them. */
 export function runConsoleNamesUnverifiedEffectsOf(runConsole: string, scenario: string): boolean {
-  const found = firstLineSaying(runConsole.split('\n'), 'run.summary.unverifiedEffects');
-  return found !== undefined && `, ${found.said['places'] ?? ''}, `.includes(`, ${scenario}, `);
+  const lines = runConsole.split('\n');
+  return SCENARIOS_LEFT_UNCHECKED.some((key) => {
+    const found = firstLineSaying(lines, key);
+    return found !== undefined && `, ${found.said['places'] ?? ''}, `.includes(`, ${scenario}, `);
+  });
 }
 
-/** The scenarios the run console says left an effect unchecked; it names no system, only the scenario. */
+/** The scenarios the run console names as leaving an effect unchecked; it names no system, only the scenario. */
 export function unverifiedEffectsInRunConsole(runConsole: string): Listing {
-  return placesListing(runConsole, 'run.summary.unverifiedEffects');
+  return mergedListings(SCENARIOS_LEFT_UNCHECKED.map((key) => placesListing(runConsole, key)));
+}
+
+/** The use cases the run console says hold effects observed and never checked, each with those effects; the first use cases only. */
+export function holesInRunConsole(runConsole: string): Listing {
+  const lines = runConsole.split('\n');
+  const title = firstLineSaying(lines, 'run.summary.unverifiedEffectsByUseCase');
+  if (title === undefined) return NOTHING;
+  const named = new Map<string, string[]>();
+  for (const line of lines.slice(title.index + 1)) {
+    if (lineSaying(line, 'run.summary.moreActions') !== undefined) return { named, cut: true };
+    const [action, detail] = line.trim().split(/\s{3,}/);
+    const row = detail === undefined ? undefined : lineSaying(detail, 'run.summary.unverifiedRow');
+    if (action === undefined || row === undefined) break;
+    named.set(action, (row['effects'] ?? '').split(', '));
+  }
+  return { named, cut: false };
+}
+
+function mergedListings(listings: readonly Listing[]): Listing {
+  const named = new Map<string, string[]>();
+  for (const listing of listings) for (const [scenario, names] of listing.named) named.set(scenario, [...(named.get(scenario) ?? []), ...names]);
+  return { named, cut: listings.some((listing) => listing.cut) };
 }
 
 /** The actions the run console says miss cases, each with the kinds it misses; the first actions only. */
@@ -128,9 +156,32 @@ export function uncalledStubsRemedyInCheck(check: string): string | undefined {
   return lines.slice(title.index + 1).find((line) => line.trim().startsWith('→'))?.trim();
 }
 
-/** The scenarios `check` says change something no Then checks, each with the systems it names. */
+/** The scenarios `check` says change something no Then checks, each with what it names: by use case, the scenarios under each effect. */
 export function unverifiedEffectsInCheck(check: string): Listing {
-  return checkBlock(check, 'check.lastRun.unverified', 'check.lastRun.unverified.remedy');
+  return mergedListings([
+    checkBlock(check, 'check.lastRun.unverified', 'check.lastRun.unverified.remedy'),
+    holesInCheck(check),
+    checkBlock(check, 'check.lastRun.checkedElsewhere', 'check.lastRun.unverified.remedy'),
+    checkBlock(check, 'check.lastRun.severalUseCases', 'check.lastRun.unverified.remedy'),
+  ]);
+}
+
+// Under each use case, an effect, then the scenarios that leave it one a line, deeper.
+function holesInCheck(check: string): Listing {
+  const lines = check.split('\n');
+  const found = firstLineSaying(lines, 'check.lastRun.unverifiedByUseCase');
+  if (found === undefined) return NOTHING;
+  const named = new Map<string, string[]>();
+  let cut = false;
+  let effect: string | undefined;
+  for (const line of lines.slice(found.index + 1)) {
+    if (lineSaying(line, 'check.lastRun.unverified.remedy') !== undefined || line.trim() === '') break;
+    if (lineSaying(line, 'analysis.others') !== undefined || lineSaying(line, 'run.summary.moreActions') !== undefined) cut = true;
+    else if (line.startsWith('        ') && effect !== undefined) named.set(line.trim(), [...(named.get(line.trim()) ?? []), effect]);
+    else if (line.startsWith('      ')) effect = line.trim();
+    else effect = undefined;
+  }
+  return { named, cut };
 }
 
 function checkBlock(check: string, title: MessageKey, remedy: MessageKey): Listing {

@@ -3,7 +3,10 @@ import type { Translate } from '../../i18n/translate';
 import { withWays } from '../../configuration/project/variant-names';
 import { effectsScopeOf, type EffectsScope, type ScopedRun } from '../../model/judgements/project/run/effects-scope';
 import { effectsScopeLines } from './effects-scope-lines';
-import { runGapsOf, type GapRun, type ScenarioGap } from '../../model/judgements/project/run/gaps-by-scenario';
+import { runGapsOf, type GapRun, type ScenarioGap } from '../../model/judgements/project/run/gaps/gaps-by-scenario';
+import { unverifiedEffectCount, type UnverifiedEffectsByUseCase } from '../../model/judgements/project/run/gaps/unverified-effects-by-use-case';
+import { holeEffectKeyOf } from '../../model/judgements/project/migration/use-case-holes';
+import { actionRows } from './action-rows';
 
 const NAMED_EXAMPLES = 3;
 
@@ -16,14 +19,17 @@ export interface Gap {
 /** A scenario's run as far as its observation is judged: its status, what it left unchecked, mocked and put down. */
 export type ObservedRun = GapRun;
 
-/** What the observation of a run found, scenario by scenario: said by the run's summary, and by the console without it. */
+/** What the observation of a run found: said by the run's summary, and by the console without it. */
 export interface ObservationGaps {
   readonly unverifiedEffects: Gap;
+  /** Said in place of the count by scenario when the run knows its use cases. */
+  readonly unverifiedByUseCase?: UnverifiedEffectsByUseCase;
   /** Of those, the scenarios whose write a Then reads as it stands: only a run with its analysis knows them. */
   readonly readAsState?: number;
   readonly uncalledStubs: Gap;
   readonly missedOutages: Gap;
   readonly unmockedQueries: Gap;
+  readonly earlyEmptiness: Gap;
 }
 
 export function observationGapsOf(runs: readonly ObservedRun[], defaultWayOf: (scenarioKey: string) => string): ObservationGaps {
@@ -33,6 +39,7 @@ export function observationGapsOf(runs: readonly ObservedRun[], defaultWayOf: (s
     uncalledStubs: gapOfScenarios(gaps.uncalledStubs),
     missedOutages: gapOfScenarios(gaps.missedOutages),
     unmockedQueries: gapOfScenarios(gaps.unmockedQueries),
+    earlyEmptiness: gapOfScenarios(gaps.earlyEmptiness),
   };
 }
 
@@ -42,18 +49,48 @@ function gapOfScenarios(scenarios: readonly ScenarioGap[]): Gap {
 
 /** The lines that say them, unindented, in the order the summary gives them. */
 export function observationGapLines(gaps: ObservationGaps, scope: EffectsScope, translate: Translate<MessageKey>): string[] {
+  const others: readonly (readonly [MessageKey, Gap])[] = [['run.summary.uncalledStubs', gaps.uncalledStubs], ['run.summary.missedOutages', gaps.missedOutages], ['run.summary.unmockedQueries', gaps.unmockedQueries], ['run.summary.earlyEmptiness', gaps.earlyEmptiness]];
+  const unverifiedLines = gaps.unverifiedByUseCase === undefined ? unverifiedByScenarioLines(gaps, scope, translate) : unverifiedByUseCaseLines(gaps.unverifiedByUseCase, gaps.readAsState ?? 0, scope, translate);
+  return [...unverifiedLines, ...gapLines(others, translate)];
+}
+
+function unverifiedByScenarioLines(gaps: ObservationGaps, scope: EffectsScope, translate: Translate<MessageKey>): string[] {
   const unverified = gaps.unverifiedEffects.count;
-  const scoped = effectsScopeLines(scope, unverified, translate);
+  const lines = unverified > 0 ? [translate('run.summary.unverifiedEffects', { count: unverified, places: placesOf(gaps.unverifiedEffects) })] : [];
   const readAsState = gaps.readAsState ?? 0;
   const advised = readAsState > 0 ? [translate('run.summary.unverifiedReadAsState', { count: readAsState })] : [];
-  // Said even without an unverified effect: no line would otherwise tell that some effects could not be judged.
-  const lines = unverified > 0 ? [translate('run.summary.unverifiedEffects', { count: unverified, places: placesOf(gaps.unverifiedEffects) }), ...[...scoped, ...advised].map((line) => `   ${line}`)] : scoped;
-  const others: readonly (readonly [MessageKey, Gap])[] = [['run.summary.uncalledStubs', gaps.uncalledStubs], ['run.summary.missedOutages', gaps.missedOutages], ['run.summary.unmockedQueries', gaps.unmockedQueries]];
-  return [...lines, ...gapLines(others, translate)];
+  return withScope(lines, advised, effectsScopeLines(scope, unverified > 0, translate));
+}
+
+function unverifiedByUseCaseLines(found: UnverifiedEffectsByUseCase, readAsState: number, scope: EffectsScope, translate: Translate<MessageKey>): string[] {
+  const effects = unverifiedEffectCount(found);
+  const apart: readonly (readonly [MessageKey, Gap])[] = [
+    ['run.summary.checkedElsewhere', gapOfScenarios(found.checkedElsewhere)],
+    ['run.summary.severalUseCases', gapOfScenarios(found.severalUseCases)],
+    ['run.summary.unverifiedEffects', gapOfScenarios(found.unsorted)],
+  ];
+  const lines = [...(effects > 0 ? useCaseHoleLines(found, effects, translate) : []), ...gapLines(apart, translate)];
+  const advised = readAsState > 0 ? [translate('run.summary.readAsStateInScenarios', { count: readAsState })] : [];
+  const scoped = effectsScopeLines(scope, lines.length > 0, translate);
+  if (lines.length === 0) return scoped;
+  // Under the first line: under the last row, they would read as said of its use case alone.
+  const [first, ...rest] = lines as [string, ...string[]];
+  return [first, ...[...scoped, ...advised].map((line) => `   ${line}`), ...rest];
+}
+
+// Said even without an unverified effect: no line would otherwise tell that some effects could not be judged.
+function withScope(lines: readonly string[], advised: readonly string[], scoped: readonly string[]): string[] {
+  return lines.length === 0 ? [...scoped] : [...lines, ...[...scoped, ...advised].map((line) => `   ${line}`)];
+}
+
+function useCaseHoleLines(found: UnverifiedEffectsByUseCase, effects: number, translate: Translate<MessageKey>): string[] {
+  const rows = found.holes.map((holes) => ({ action: holes.action, detail: translate('run.summary.unverifiedRow', { count: holes.gaps.length, effects: holes.gaps.map(holeEffectKeyOf).join(', ') }) }));
+  const head = translate('run.summary.unverifiedEffectsByUseCase', { count: effects, actions: translate('run.summary.useCasesConcerned', { count: found.holes.length }) });
+  return [head, ...actionRows(rows, translate).map((row) => `  ${row}`)];
 }
 
 export function hasObservationGaps(gaps: ObservationGaps): boolean {
-  return gaps.unverifiedEffects.count + gaps.uncalledStubs.count + gaps.missedOutages.count + gaps.unmockedQueries.count > 0;
+  return gaps.unverifiedEffects.count + gaps.uncalledStubs.count + gaps.missedOutages.count + gaps.unmockedQueries.count + gaps.earlyEmptiness.count > 0;
 }
 
 /** The same lines on their own, for the console of a run played without the report: empty when nothing was found. */

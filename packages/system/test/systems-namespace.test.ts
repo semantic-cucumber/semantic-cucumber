@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { Systems } from '../src/index';
 import { MailboxSystem } from '../src/mail/mailbox';
+import { BrowserDatabaseSystem } from '../src/browser/browser-database';
+import { BrowserStorageSystem } from '../src/browser/browser-storage';
 import { MessageBusSystem } from '../src/bus/message-bus';
 import { CacheSystem } from '../src/cache/cache';
 import { DocumentDatabaseSystem, SqlDatabaseSystem } from '../src/core/tables';
@@ -15,6 +17,8 @@ describe('Systems — discoverable namespace of system kinds', () => {
     expect(Systems.Cache).toBe(CacheSystem);
     expect(Systems.SqlDatabase).toBe(SqlDatabaseSystem);
     expect(Systems.DocumentDatabase).toBe(DocumentDatabaseSystem);
-    expect(Systems.ExternalAPI).toBe(ExternalApiSystem);
+    expect(Systems.BrowserStorage).toBe(BrowserStorageSystem);
+    expect(Systems.BrowserDatabase).toBe(BrowserDatabaseSystem);
+    expect(Systems.ExternalApi).toBe(ExternalApiSystem);
   });
 });

@@ -1,3 +1,7 @@
+import { writeFrozenModel } from '../../../src/model/facts/run/frozen-model';
+import { writeRunFile } from '../../../src/model/facts/run/run-file';
+import { persistedModelOf } from '../../../src/model/facts/run/persisted-model';
+import { runFileOf } from '../../../src/model/facts/run/run-file';
 import fs from 'node:fs';
 import type { FrameBanner } from '../../../src/report/pages/run-report/frame/frame-view';
 import os from 'node:os';
@@ -11,7 +15,8 @@ import { launchOf } from '../../../src/workspace/registry/project-launch';
 import { ProjectStore, storeIdOf } from '../../../src/workspace/history/project-store';
 import { check } from '../../../src/model/check';
 import { buildReportModel, type ReportModelOptions } from '../../../src/model/judgements/project/model';
-import { frozenFactsOf, modelFileName } from '../../../src/model/facts/run/frozen-model';
+import { frozenFactsOf } from '../../../src/model/facts/run/frozen-model';
+import { modelFileName } from '../../../src/configuration/project/reports-layout';
 import { gitRunner } from '../../../src/workspace/history/git-run';
 import { sourcesRevisionOf, suiteSourcesOf } from '../../../src/workspace/history/sources-revision';
 import { snapshot } from '../../workspace/history/history-fixtures';
@@ -28,6 +33,7 @@ import { renderFromModel } from '../../../src/report/pages/run-report/document/r
 import { dictionaryAddress, dictionaryAt } from '../../../src/report/shell/translation/dictionary';
 import { pageFactsIn } from '../../report/pages/run-report/document/page-facts-in';
 import { servedApartAt, serverPagesScriptAddress } from '../../../src/report/shell/served/served-apart';
+import { projectFolder } from './project-fixtures';
 
 /** What a project's home shows, read from the view it was drawn from. */
 function projectPageViewIn(page: string): ProjectPageView {
@@ -93,11 +99,7 @@ afterEach(() => {
 });
 
 function suite(folder: string): string {
-  const project = path.join(home, folder);
-  fs.mkdirSync(path.join(project, 'features'), { recursive: true });
-  fs.writeFileSync(path.join(project, 'package.json'), JSON.stringify({ name: folder }));
-  fs.writeFileSync(path.join(project, 'features', 'a.feature'), `Feature: ${folder}\n\n  Scenario: In ${folder}\n    Given a step\n`);
-  return project;
+  return projectFolder(home, folder);
 }
 
 function hub(run: (path: string) => Promise<boolean> = async (path) => (ran.push(path), true), store?: ProjectStore): ProjectHub {
@@ -171,7 +173,7 @@ describe('the one server', () => {
     const back = suite('back');
     fs.mkdirSync(path.join(back, 'reports'));
     fs.writeFileSync(path.join(back, 'reports', 'semantic-exec.json'), '[]');
-    fs.writeFileSync(path.join(back, 'reports', modelFileName('back')), JSON.stringify({ quality: { percent: 80 }, execution: { summary: { passed: 1, failed: 0, total: 1, durationMs: 10 } } }));
+    fs.writeFileSync(path.join(back, 'reports', modelFileName('back')), JSON.stringify({ quality: { percent: 80 }, execution: { summary: { passed: 1, failed: 0, total: 1, durationMs: 10, endedAt: Date.now() } } }));
     const store = new ProjectStore(path.join(home, 'store'));
     const history = store.history;
     const day = 24 * 60 * 60 * 1000;
@@ -185,6 +187,30 @@ describe('the one server', () => {
 
     expect(withHistory.render('/projects/back/home')).toMatch(/\+10 pts since [A-Z][a-z]+ \d+</);
     expect(without.render('/projects/back/home')).not.toContain('class="spark"');
+  });
+
+  it('keeps the address, the history and the last run of a project renamed, and shows its new name', () => {
+    const back = suite('back');
+    fs.mkdirSync(path.join(back, 'reports'));
+    fs.writeFileSync(path.join(back, 'reports', 'semantic-exec.json'), '[]');
+    fs.writeFileSync(path.join(back, 'reports', modelFileName('back')), JSON.stringify({ quality: { percent: 80 }, execution: { summary: { passed: 1, failed: 0, total: 1, durationMs: 10, endedAt: Date.now() } } }));
+    const store = new ProjectStore(path.join(home, 'store'));
+    const day = 24 * 60 * 60 * 1000;
+    for (const [daysAgo, semanticPercent] of [[5, 70], [1, 80]] as const) {
+      store.history.record('k3v9x2mq4tza', snapshot({ at: new Date(Date.now() - daysAgo * day).toISOString(), measures: { scenarios: 1, semanticPercent } }, { commit: `c${daysAgo}`, branch: 'main' }));
+    }
+    const server = hub(undefined, store);
+    const named = (name: string) => fs.writeFileSync(path.join(back, 'semantic-cucumber.json'), JSON.stringify({ project: { id: 'k3v9x2mq4tza', name } }));
+    named('Orders');
+    server.confide(launchOf(back, { root: '.', rootGiven: false }));
+    const address = '/projects/k3v9x2mq4tza/home';
+    expect(server.render(address)).toContain('>Orders</a></header>');
+
+    named('Commandes');
+
+    expect(server.render(address)).toContain('>Commandes</a></header>');
+    expect(server.render(address)).toMatch(/\+10 pts since [A-Z][a-z]+ \d+</);
+    expect(projectHomeViewIn(server.render(address) ?? '').glance?.kind).toBe('run');
   });
 
   it('tells what changed between two points of a track, in sentences', () => {
@@ -396,14 +422,31 @@ describe('the one server', () => {
     server.confide(launchOf(back, { root: '.', rootGiven: false }));
     server.confide(launchOf(suite('front'), { root: '.', rootGiven: false }));
 
-    expect(server.presence('/projects/back/analyse')).toEqual({ pid: process.pid, stamp: 0 });
+    expect(server.presence('/projects/back/analyse', 'page')).toEqual({ pid: process.pid, stamp: 0 });
     fs.mkdirSync(path.join(back, 'reports'));
     fs.writeFileSync(path.join(back, 'reports', 'semantic-exec.json'), '[]');
-    expect(server.presence('/projects/back').stamp).toBeGreaterThan(0);
+    expect(server.presence('/projects/back', 'page').stamp).toBeGreaterThan(0);
     expect(server.showing('back')).toBe(true);
     expect(server.showing('front')).toBe(false);
     now = 8000;
     expect(server.showing('back')).toBe(false);
+  });
+
+  it('counts as showing a project only a tab that may act on it: a command opens another', () => {
+    const server = hub();
+    server.confide(launchOf(suite('back'), { root: '.', rootGiven: false }));
+
+    server.presence('/projects/back/');
+    expect(server.showing('back')).toBe(false);
+    server.presence('/projects/back/', 'page');
+    expect(server.showing('back')).toBe(true);
+  });
+
+  it('names no project folder to a reader without the right of a command', () => {
+    const server = hub();
+    server.confide(launchOf(suite('back'), { root: '.', rootGiven: false }));
+
+    for (const right of [undefined, 'page'] as const) expect(JSON.parse(server.control('/__semantic-cucumber', 'GET', right)?.('').body ?? '{}')).toMatchObject({ projects: [] });
   });
 
   it('tells who it is, and takes a project a command confides', () => {
@@ -411,7 +454,7 @@ describe('the one server', () => {
     const back = suite('back');
 
     const answer = server.control('/__semantic-cucumber/projects', 'POST')?.(JSON.stringify(launchOf(back, { root: '.', rootGiven: false })));
-    const identity = JSON.parse(server.control('/__semantic-cucumber', 'GET')?.('').body ?? '{}');
+    const identity = JSON.parse(server.control('/__semantic-cucumber', 'GET', 'command')?.('').body ?? '{}');
 
     expect(JSON.parse(answer?.body ?? '{}')).toEqual({ id: 'back' });
     expect(identity).toMatchObject({ product: 'semantic-cucumber', version: '1.2.0', projects: [back] });
@@ -424,7 +467,7 @@ describe('the one server', () => {
     const { runArguments: _arguments, ...withoutArguments } = launchOf(back, { root: '.', rootGiven: false });
 
     const answer = server.control('/__semantic-cucumber/projects', 'POST')?.(JSON.stringify({ ...withoutArguments, runArguments: [1] }));
-    const identity = JSON.parse(server.control('/__semantic-cucumber', 'GET')?.('').body ?? '{}');
+    const identity = JSON.parse(server.control('/__semantic-cucumber', 'GET', 'command')?.('').body ?? '{}');
 
     expect(answer?.status).toBe(400);
     expect(identity.projects).toEqual([]);
@@ -514,6 +557,7 @@ describe("the grouping hint on a project's home", () => {
         registry: {
           forget: (projectPath) => registry.forget(projectPath),
           remember: (project) => registry.remember(project),
+          isNewer: () => registry.isNewer(),
           refuseGrouping: (projectPaths) => registry.refuseGrouping(projectPaths),
           refusedGroupings: () => registry.refusedGroupings(),
         },
@@ -530,6 +574,36 @@ describe("the grouping hint on a project's home", () => {
     expect(answer?.status ?? 200).toBe(200);
     expect(registry.refusedGroupings()).toEqual([[stock, mail]]);
     expect(server().render('/')).not.toContain('id="groupingHint"');
+  });
+});
+
+describe('a run kept that this version cannot read', () => {
+  const NEWER = 'A more recent version of semantic-cucumber wrote the last run kept here';
+
+  function projectWithANewerRun(): string {
+    const project = suite('orders');
+    fs.writeFileSync(path.join(project, 'semantic-cucumber.json'), JSON.stringify({ application: 'Acme' }));
+    fs.mkdirSync(path.join(project, 'reports'));
+    fs.writeFileSync(path.join(project, 'reports', 'semantic-exec.json'), '{"version":99,"runs":[]}');
+    fs.writeFileSync(path.join(project, 'reports', modelFileName('orders')), '{"format":99}');
+    registered = [{ path: project, name: 'orders', report: path.join(project, 'reports', 'semantic-report.html') }];
+    return project;
+  }
+
+  it('is told on its project, in place of its report, and on its application', () => {
+    const project = projectWithANewerRun();
+    const server = hub();
+    const id = server.confide(launchOf(project, { root: '.', rootGiven: false }));
+
+    expect(server.render(`/projects/${id}/home`)).toContain(NEWER);
+    expect(server.render(`/projects/${id}/execution`)).toContain(NEWER);
+    expect(server.render('/applications/Acme/')).toContain(NEWER);
+  });
+
+  it('names its service with the holes of the application, which lack what it plays', () => {
+    projectWithANewerRun();
+
+    expect(JSON.parse(hub().data('/applications/Acme/holes')!)).toMatchObject({ application: 'Acme', unread: ['orders'] });
   });
 });
 
@@ -571,6 +645,24 @@ describe("an application's home on the server", () => {
 
     expect(page).toMatch(/<g class="edge"[^>]* data-edge="0"[^>]*>.*?<text[^>]*>OrderConfirmed<\/text>/);
     expect(page).toMatch(/<g class="edge loose"[^>]* data-edge="1"[^>]*>.*?<text[^>]*>StockShortage<\/text>/);
+  });
+
+  it('serves its map beside a project whose configuration cannot be used', () => {
+    const project = (folder: string, configuration: object): string => {
+      const folderOf = suite(folder);
+      fs.writeFileSync(path.join(folderOf, 'semantic-cucumber.json'), JSON.stringify(configuration));
+      fs.mkdirSync(path.join(folderOf, 'reports'));
+      fs.writeFileSync(path.join(folderOf, 'reports', modelFileName(folder)), JSON.stringify({ project: folder, emittedEvents: [], events: [], scenarios: [] }));
+      return folderOf;
+    };
+    const stock = project('stock', { application: 'shop' });
+    const tool = project('tool', { env: { vars: { PORT: 3001 } } });
+    registered = [
+      { path: stock, name: 'stock', report: path.join(stock, 'reports', 'semantic-report.html') },
+      { path: tool, name: 'tool', report: path.join(tool, 'reports', 'semantic-report.html') },
+    ];
+
+    expect(applicationHomeViewIn(hub().render('/applications/shop/')).header.name).toBe('shop');
   });
 
   it("draws its gauges' curves from its services' histories summed", () => {
@@ -645,8 +737,7 @@ describe("an application's home on the server", () => {
       const files = path.join(home, 'runs', name);
       fs.mkdirSync(files, { recursive: true });
       fs.writeFileSync(path.join(files, 'model.json'), JSON.stringify({ project: name, ...model }));
-      fs.writeFileSync(path.join(files, 'run.json'), '[]');
-      store.keepLatest(name, branch, { model: path.join(files, 'model.json'), run: path.join(files, 'run.json'), at: new Date('2026-11-10T10:00:00.000Z') });
+      store.keepLatest(name, branch, { model: path.join(files, 'model.json'), at: new Date('2026-11-10T10:00:00.000Z') });
     };
     const shopOnTwoBranches = (): ProjectStore => {
       const store = new ProjectStore(path.join(home, 'store'));
@@ -680,7 +771,7 @@ describe("an application's home on the server", () => {
         const at = suite(folder);
         fs.writeFileSync(path.join(at, 'semantic-cucumber.json'), JSON.stringify({ application: 'shop' }));
         fs.mkdirSync(path.join(at, 'reports'));
-        fs.writeFileSync(path.join(at, 'reports', modelFileName(path.basename(folder))), JSON.stringify({ project: name, ...model }));
+        fs.writeFileSync(path.join(at, 'reports', modelFileName(path.basename(folder))), JSON.stringify({ project: name, ...(lastRun === undefined ? {} : { execution: { summary: { passed: 1, failed: 0, total: 1, durationMs: 10, endedAt: Date.parse(lastRun) } } }), ...model }));
         // The server dates a project by the run it shows, the model its folder froze.
         if (lastRun !== undefined) fs.utimesSync(path.join(at, 'reports', modelFileName(path.basename(folder))), new Date(lastRun), new Date(lastRun));
         registered.push({ path: at, name, report: path.join(at, 'reports', 'semantic-report.html'), ...(lastRun !== undefined ? { lastRun } : {}) });
@@ -768,14 +859,12 @@ describe("an application's home on the server", () => {
 });
 
 describe('the projects of the store without a clone on this machine', () => {
-  function stored(): ProjectStore {
+  function stored(id = 'customers', name = id): ProjectStore {
     const store = new ProjectStore(path.join(home, 'store'));
     const model = path.join(home, 'model.json');
-    const run = path.join(home, 'run.json');
     fs.writeFileSync(model, JSON.stringify(buildReportModel(check({ root: suite('customers-clone-elsewhere') }), { project: 'customers' })));
-    fs.writeFileSync(run, '{}');
-    store.describe({ id: 'customers', name: 'customers', application: 'Acme' });
-    store.keepLatest('customers', 'main', { model, run });
+    store.describe({ id, name, application: 'Acme' });
+    store.keepLatest(id, 'main', { model, at: new Date() });
     return store;
   }
 
@@ -787,6 +876,20 @@ describe('the projects of the store without a clone on this machine', () => {
 
     expect(page).toContain('data-application="Acme"');
     expect(page).toContain('href="/projects/customers/home"');
+  });
+
+  it('stay listed beside a project of another repository whose file was copied from them', () => {
+    const billing = suite('billing');
+    fs.writeFileSync(path.join(billing, 'semantic-cucumber.json'), JSON.stringify({ project: { id: 'customers', name: 'Billing' } }));
+    const git = (...args: string[]) => execFileSync('git', ['-C', billing, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args]);
+    git('init', '--quiet');
+    git('remote', 'add', 'origin', 'git@example.com:shop/billing.git');
+    git('commit', '--quiet', '--allow-empty', '-m', 'first');
+    registered = [{ path: billing, name: 'billing' }];
+    const store = stored();
+    store.describe({ id: 'customers', name: 'Customers', roots: ['r1'], repository: 'git@example.com:shop/customers.git' });
+
+    expect(railEntriesOf(hub(undefined, store).render('/')).map(({ name }) => name).sort()).toEqual(['Billing', 'Customers']);
   });
 
   it('have a home read from their last run, leading to their report, with nothing to run them with', () => {
@@ -847,6 +950,14 @@ describe('the projects of the store without a clone on this machine', () => {
 
     expect(railEntriesOf(page).filter((entry) => entry.name === 'customers')).toHaveLength(1);
   });
+
+  it('are not listed twice when this machine has a clone of a scoped project, the store knowing it by its id', () => {
+    registered = [{ path: suite('customers'), name: '@acme/customers' }];
+    // '@acme/customers': leading @ dropped, '/' becomes a dash.
+    const page = hub(undefined, stored('acme-customers', '@acme/customers')).render('/');
+
+    expect(railEntriesOf(page)).toHaveLength(1);
+  });
 });
 
 describe('forgetting a project', () => {
@@ -862,6 +973,7 @@ describe('forgetting a project', () => {
       registry: {
         forget: (projectPath) => registry.forget(projectPath),
         remember: (project) => registry.remember(project),
+        isNewer: () => registry.isNewer(),
         refuseGrouping: (projectPaths) => registry.refuseGrouping(projectPaths),
         refusedGroupings: () => registry.refusedGroupings(),
       },
@@ -893,6 +1005,28 @@ describe('forgetting a project', () => {
     expect(registry.list().map((project) => project.path)).toContain(copy);
   });
 
+  it('stops serving a project it was confided once it is forgotten', () => {
+    const { copy, server } = copies();
+    const servedProjects = () => JSON.parse(server.control('/__semantic-cucumber', 'GET', 'command')?.('').body ?? '{}').projects;
+    server.confide(launchOf(copy, { root: '.', rootGiven: false }));
+    expect(servedProjects()).toEqual([copy]);
+
+    expect(server.control('/__semantic-cucumber/projects/forget', 'POST')?.(JSON.stringify({ id: idOf(copy) })).status).toBe(200);
+
+    expect(servedProjects()).toEqual([]);
+  });
+
+  it('forgets nothing in a registry a later version wrote, and says to update', () => {
+    const { server } = copies();
+    const registryFile = path.join(home, 'projects.json');
+    fs.writeFileSync(registryFile, JSON.stringify({ format: 3, projects: [] }));
+
+    expect(server.control('/__semantic-cucumber/projects/forget', 'POST')?.(JSON.stringify({ id: 'orders' }))).toMatchObject({ status: 409, body: expect.stringContaining('Update semantic-cucumber') });
+    expect(server.control('/__semantic-cucumber/projects/remember', 'POST')?.(JSON.stringify({ id: 'orders' })).status).toBe(409);
+    expect(server.control('/__semantic-cucumber/applications/refused', 'POST')?.(JSON.stringify({ members: ['orders'] })).status).toBe(409);
+    expect(JSON.parse(fs.readFileSync(registryFile, 'utf8'))).toEqual({ format: 3, projects: [] });
+  });
+
   it('forgets nothing it does not know, and nothing where it may not write the registry', () => {
     const { server } = copies();
     expect(server.control('/__semantic-cucumber/projects/forget', 'POST')?.(JSON.stringify({ id: 'nowhere' })).status).toBe(404);
@@ -914,9 +1048,8 @@ describe('the run of a branch and a stack an address names', () => {
     const ran = (track: string, report: string, at: string) => {
       const kept = fs.mkdtempSync(path.join(home, 'kept-'));
       fs.writeFileSync(path.join(kept, 'model.json'), JSON.stringify(buildReportModel(check({ root: suite(report) }), { project: 'customers' })));
-      fs.writeFileSync(path.join(kept, 'run.json'), '{}');
-      store.history.record('customers', snapshot({ at, stack: 'mysql' }, { branch: track, commit: `c-${at}` }));
-      store.keepLatest('customers', track, { model: path.join(kept, 'model.json'), run: path.join(kept, 'run.json'), at: new Date(at) }, 'mysql');
+      store.history.record('customers', snapshot({ at, played: { stack: 'mysql' } }, { branch: track, commit: `c-${at}` }));
+      store.keepLatest('customers', track, { model: path.join(kept, 'model.json'), at: new Date(at) }, 'mysql');
     };
     ran('main', 'customers-on-main', '2026-11-04T10:00:00Z');
     ran('feat/x', 'customers-on-feature', '2026-11-05T10:00:00Z');
@@ -928,8 +1061,8 @@ describe('the run of a branch and a stack an address names', () => {
     const server = hub(undefined, twoBranches());
 
     expect(server.render('/projects/customers/execution/main/mysql')).toContain('In customers-on-main');
-    expect(server.render('/projects/customers/execution/feat-x/mysql')).toContain('In customers-on-feature');
-    expect(homeTitleIn(server.render('/projects/customers/execution/feat-x/mysql'))).toEqual(['branch feat/x']);
+    expect(server.render('/projects/customers/execution/feat-x~79b4cc55/mysql')).toContain('In customers-on-feature');
+    expect(homeTitleIn(server.render('/projects/customers/execution/feat-x~79b4cc55/mysql'))).toEqual(['branch feat/x']);
   });
 
   it('opens the report of that run for a project confided here, not the run its home shows', () => {
@@ -945,17 +1078,45 @@ describe('the run of a branch and a stack an address names', () => {
     expect(homeTitleIn(server.render('/projects/customers/execution/main/mysql'))).toEqual(['branch main']);
   });
 
+  // Each stack ends in its turn, the last one when the whole run does: its page is still its own.
+  it('opens the run of every stack and that of each, for a project whose clone played them all', () => {
+    const back = suite('back');
+    execFileSync('git', ['init', '-q', '-b', 'main', back]);
+    const ended = { mysql: Date.UTC(2026, 10, 4, 10), kafka: Date.UTC(2026, 10, 4, 10, 1) };
+    const runOn = (stack: keyof typeof ended) => ({ feature: 'features/a.feature', scenario: 'In back', line: 3, status: 'passed' as const, durationMs: 1, stack, suitePlayed: 'whole' as const, endedAt: ended[stack] });
+    const store = new ProjectStore(path.join(home, 'store'));
+    store.describe({ id: 'back', name: 'back' });
+    for (const stack of ['mysql', 'kafka'] as const) {
+      const { destination: model } = writeFrozenModel(fs.mkdtempSync(path.join(home, 'kept-')), 'back', check({ root: back }), [runOn(stack)]);
+      store.history.record('back', snapshot({ at: new Date(ended[stack]).toISOString(), played: { stack } }, { branch: 'main', commit: 'c1' }));
+      store.keepLatest('back', 'main', { model, at: new Date(ended[stack]) }, stack);
+    }
+    fs.mkdirSync(path.join(back, 'reports'));
+    writeRunFile(path.join(back, 'reports', 'semantic-exec.json'), [runOn('mysql'), runOn('kafka')]);
+    writeFrozenModel(path.join(back, 'reports'), 'back', check({ root: back }), [runOn('mysql'), runOn('kafka')]);
+    registered = [{ path: back, name: 'back', report: path.join(back, 'reports', 'semantic-report.html') }];
+    const server = hub(undefined, store);
+    server.confide(launchOf(back, { root: '.', rootGiven: false }));
+
+    const stacksOn = (address: string): unknown => (JSON.parse(/<script id="report" type="application\/json">([\s\S]*?)<\/script>/.exec(server.render(address))![1]!) as { execution: { stacks: unknown } }).execution.stacks;
+
+    expect(stacksOn('/projects/back/execution')).toEqual(['mysql', 'kafka']);
+    expect(stacksOn('/projects/back/execution/main/all')).toEqual(['mysql', 'kafka']);
+    expect(stacksOn('/projects/back/execution/main/mysql')).toEqual(['mysql']);
+    expect(stacksOn('/projects/back/execution/main/kafka')).toEqual(['kafka']);
+    expect(frameOf(server.render('/projects/back/execution')).partialRun).toBeNull();
+  });
+
   it('opens the run of a branch of a project that declares no stacks, by its branch alone', () => {
     registered = [{ path: suite('back'), name: 'back' }];
     const store = new ProjectStore(path.join(home, 'store'));
     store.describe({ id: 'customers', name: 'customers' });
     const kept = fs.mkdtempSync(path.join(home, 'kept-'));
     fs.writeFileSync(path.join(kept, 'model.json'), JSON.stringify(buildReportModel(check({ root: suite('customers-without-stacks') }), { project: 'customers' })));
-    fs.writeFileSync(path.join(kept, 'run.json'), '{}');
     store.history.record('customers', snapshot({ at: '2026-11-04T10:00:00Z' }, { branch: 'feat/x', commit: 'c1' }));
-    store.keepLatest('customers', 'feat/x', { model: path.join(kept, 'model.json'), run: path.join(kept, 'run.json') });
+    store.keepLatest('customers', 'feat/x', { model: path.join(kept, 'model.json'), at: new Date() });
 
-    expect(hub(undefined, store).render('/projects/customers/execution/feat-x')).toContain('In customers-without-stacks');
+    expect(hub(undefined, store).render('/projects/customers/execution/feat-x~79b4cc55')).toContain('In customers-without-stacks');
   });
 
   it("shows on a project's home a tile per branch, the branch checked out first, each leading to its report", () => {
@@ -972,7 +1133,7 @@ describe('the run of a branch and a stack an address names', () => {
 
     expect(home.reportTile).toBeNull();
     expect(home.runs?.stacks[0]?.leading.map((tile) => [tile.track, tile.current, tile.href])).toEqual([
-      ['feat/x', 'current branch', '/projects/customers/execution/feat-x/mysql'],
+      ['feat/x', 'current branch', '/projects/customers/execution/feat-x~79b4cc55/mysql'],
       ['main', null, '/projects/customers/execution/main/mysql'],
     ]);
   });
@@ -996,12 +1157,12 @@ describe('the run of a branch and a stack an address names', () => {
 });
 
 describe('a project whose last run played part of the suite', () => {
-  const EMPTY_RUN_FILE = JSON.stringify({ version: 2, runs: [] });
+  const EMPTY_RUN_FILE = JSON.stringify(runFileOf([] as never));
   const scenarioKeys = ['features/a.feature:3|In back', 'features/a.feature:9|Also in back'];
-  const modelOf = (played: number, semanticPercent: number) => ({
+  const modelOf = (played: number, semanticPercent: number, endedAt = Date.now()) => ({
     quality: { percent: semanticPercent, scenarios: 2 },
     scenarios: scenarioKeys.map((key) => ({ key })),
-    execution: { suitePlayed: played < scenarioKeys.length ? 'part' : 'whole', summary: { passed: played, failed: 0, total: played, durationMs: 10 }, byScenario: Object.fromEntries(scenarioKeys.slice(0, played).map((key) => [key, {}])) },
+    execution: { suitePlayed: played < scenarioKeys.length ? 'part' : 'whole', summary: { passed: played, failed: 0, total: played, durationMs: 10, endedAt }, byScenario: Object.fromEntries(scenarioKeys.slice(0, played).map((key) => [key, {}])) },
   });
 
   function playedPartly(): { store: ProjectStore; back: string } {
@@ -1013,7 +1174,7 @@ describe('a project whose last run played part of the suite', () => {
     fs.writeFileSync(path.join(kept, 'semantic-exec.json'), EMPTY_RUN_FILE);
     fs.writeFileSync(path.join(kept, modelFileName('back')), JSON.stringify(modelOf(2, 80)));
     const store = new ProjectStore(path.join(home, 'store'));
-    store.keepLatest(storeIdOf('back'), 'main', { model: path.join(kept, modelFileName('back')), run: path.join(kept, 'semantic-exec.json'), at: new Date(Date.now() - 60 * 60 * 1000) });
+    store.keepLatest(storeIdOf('back'), 'main', { model: path.join(kept, modelFileName('back')), at: new Date(Date.now() - 60 * 60 * 1000) });
     return { store, back };
   }
 
@@ -1035,7 +1196,7 @@ describe('a project whose last run played part of the suite', () => {
     const narrow = fs.mkdtempSync(path.join(home, 'narrow-'));
     fs.writeFileSync(path.join(narrow, 'semantic-exec.json'), EMPTY_RUN_FILE);
     fs.writeFileSync(path.join(narrow, modelFileName('back')), JSON.stringify(modelOf(2, 10)));
-    store.keepLatest(storeIdOf('back'), 'main', { model: path.join(narrow, modelFileName('back')), run: path.join(narrow, 'semantic-exec.json'), at: new Date(Date.now() - 30 * 60 * 1000) }, 'narrow');
+    store.keepLatest(storeIdOf('back'), 'main', { model: path.join(narrow, modelFileName('back')), at: new Date(Date.now() - 30 * 60 * 1000) }, 'narrow');
     const server = hub(undefined, store);
     server.confide(launchOf(back, { root: '.', rootGiven: false }));
 
@@ -1110,14 +1271,15 @@ describe('a project whose last run played part of the suite', () => {
     expect(page).toMatch(/class="node[^"]* partial"[^>]* data-service="back"/);
   });
 
-  it('without a store, reads the suite model a narrowed run kept as its last complete run, its report included', () => {
+  it('without a store, reads the suite model a narrowed run kept as its last complete run, its report included, and serves the narrowed run apart', () => {
     const back = suite('back');
+    fs.writeFileSync(path.join(back, 'features', 'b.feature'), 'Feature: back\n\n  Scenario: Also in back\n    Given a step\n');
     fs.mkdirSync(path.join(back, 'reports'));
     const analysed = buildReportModel(check({ root: back }), { project: 'back' });
     const played = Object.fromEntries(analysed.scenarios.map((scenario) => [scenario.key, {}]));
-    fs.writeFileSync(path.join(back, 'reports', modelFileName('back')), JSON.stringify({ ...analysed, quality: { ...analysed.quality, percent: 80 }, execution: { summary: { passed: 1, failed: 0, total: 1, durationMs: 10 }, byScenario: played } }));
+    fs.writeFileSync(path.join(back, 'reports', modelFileName('back')), JSON.stringify({ ...analysed, quality: { ...analysed.quality, percent: 80 }, execution: { summary: { passed: 1, failed: 0, total: 1, durationMs: 10, endedAt: Date.now() }, byScenario: played } }));
     const narrowedLater = new Date(Date.now() + 60_000);
-    fs.writeFileSync(path.join(back, 'reports', 'semantic-exec.json'), JSON.stringify({ version: 2, runs: [{ feature: 'features/a.feature', scenario: 'In back', line: 3, status: 'passed', durationMs: 1 }] }));
+    fs.writeFileSync(path.join(back, 'reports', 'semantic-exec.json'), JSON.stringify(runFileOf([{ feature: 'features/a.feature', scenario: 'In back', line: 3, status: 'passed', durationMs: 1, endedAt: narrowedLater.getTime() }] as never)));
     fs.utimesSync(path.join(back, 'reports', 'semantic-exec.json'), narrowedLater, narrowedLater);
     const server = hub();
     server.confide(launchOf(back, { root: '.', rootGiven: false }));
@@ -1126,6 +1288,8 @@ describe('a project whose last run played part of the suite', () => {
     const execution = server.render('/projects/back/execution');
     expect(execution).toContain('"percent":80');
     expect(frameOf(execution).partialRun).toBeNull();
+    // The suite holds a.feature and b.feature, one scenario each, and the narrowed run played a.feature alone.
+    expect(frameOf(server.render('/projects/back/partial')).partialRun).toMatchObject({ played: 1, total: 2, complete: '/projects/back/execution' });
   });
 
   it('tells, on the report of the partial run, what it stands for and where the complete one is', () => {
@@ -1144,17 +1308,17 @@ describe('a project whose last run played part of the suite', () => {
 describe('a project measured on several branches and stacks', () => {
   const day = 24 * 60 * 60 * 1000;
   const key = 'features/a.feature:3|In back';
-  const modelAt = (semanticPercent: number) => ({ quality: { percent: semanticPercent, scenarios: 1 }, scenarios: [{ key }], execution: { summary: { passed: 1, failed: 0, total: 1, durationMs: 10 }, byScenario: { [key]: {} } } });
+  const modelAt = (semanticPercent: number, at: Date) => ({ quality: { percent: semanticPercent, scenarios: 1 }, scenarios: [{ key }], execution: { summary: { passed: 1, failed: 0, total: 1, durationMs: 10, endedAt: at.getTime() }, byScenario: { [key]: {} } } });
 
   /** Each run: its point in the history and, the last of its branch and stack, its files kept in the store. */
   function measured(store: ProjectStore, runs: readonly (readonly [number, string, string, number])[]): void {
     for (const [daysAgo, branch, stack, semanticPercent] of runs) {
       const at = new Date(Date.now() - daysAgo * day);
-      store.history.record(storeIdOf('back'), snapshot({ at: at.toISOString(), stack, measures: { scenarios: 1, semanticPercent } }, { commit: `c${daysAgo}`, branch }));
+      store.history.record(storeIdOf('back'), snapshot({ at: at.toISOString(), played: { stack }, measures: { scenarios: 1, semanticPercent } }, { commit: `c${daysAgo}`, branch }));
       const kept = fs.mkdtempSync(path.join(home, 'kept-'));
-      fs.writeFileSync(path.join(kept, 'semantic-exec.json'), JSON.stringify({ version: 2, runs: [] }));
-      fs.writeFileSync(path.join(kept, modelFileName('back')), JSON.stringify(modelAt(semanticPercent)));
-      store.keepLatest(storeIdOf('back'), branch, { model: path.join(kept, modelFileName('back')), run: path.join(kept, 'semantic-exec.json'), at }, stack);
+      fs.writeFileSync(path.join(kept, 'semantic-exec.json'), JSON.stringify(runFileOf([] as never)));
+      fs.writeFileSync(path.join(kept, modelFileName('back')), JSON.stringify(modelAt(semanticPercent, at)));
+      store.keepLatest(storeIdOf('back'), branch, { model: path.join(kept, modelFileName('back')), at }, stack);
     }
   }
 
@@ -1167,9 +1331,9 @@ describe('a project measured on several branches and stacks', () => {
     git('commit', '-q', '--allow-empty', '-m', 'start');
     if (branch !== 'main') git('checkout', '-q', '-b', branch);
     fs.mkdirSync(path.join(back, 'reports'));
-    fs.writeFileSync(path.join(back, 'reports', 'semantic-exec.json'), JSON.stringify({ version: 2, runs: [] }));
-    fs.writeFileSync(path.join(back, 'reports', modelFileName('back')), JSON.stringify(modelAt(80)));
+    fs.writeFileSync(path.join(back, 'reports', 'semantic-exec.json'), JSON.stringify(runFileOf([] as never)));
     const ranAt = new Date(Date.now() - 2 * day);
+    fs.writeFileSync(path.join(back, 'reports', modelFileName('back')), JSON.stringify(modelAt(80, ranAt)));
     fs.utimesSync(path.join(back, 'reports', 'semantic-exec.json'), ranAt, ranAt);
     registered = [{ path: back, name: 'back', report: path.join(back, 'reports', 'semantic-report.html') }];
     return back;
@@ -1317,11 +1481,11 @@ describe('the report of a run, rendered from the model the run froze', () => {
 
   function ranOnce(): string {
     const back = suite('back');
-    fs.mkdirSync(path.join(back, 'reports'));
-    const runs = [RUN] as ReportModelOptions['runs'];
-    fs.writeFileSync(path.join(back, 'reports', 'semantic-exec.json'), JSON.stringify({ version: 2, runs }));
-    fs.writeFileSync(path.join(back, 'reports', modelFileName('back')), JSON.stringify(buildReportModel(check({ root: back }), { runs, project: 'back' })));
     const ranAt = later(-60);
+    fs.mkdirSync(path.join(back, 'reports'));
+    const runs = [{ ...RUN, endedAt: ranAt.getTime() }] as ReportModelOptions['runs'];
+    fs.writeFileSync(path.join(back, 'reports', 'semantic-exec.json'), JSON.stringify(runFileOf(runs as never)));
+    fs.writeFileSync(path.join(back, 'reports', modelFileName('back')), JSON.stringify(buildReportModel(check({ root: back }), { runs, project: 'back' })));
     for (const file of ['semantic-exec.json', modelFileName('back')]) fs.utimesSync(path.join(back, 'reports', file), ranAt, ranAt);
     for (const source of ['features/a.feature', 'features']) fs.utimesSync(path.join(back, source), later(-120), later(-120));
     return back;
@@ -1348,6 +1512,14 @@ describe('the report of a run, rendered from the model the run froze', () => {
     expect(Object.keys(model.execution.byScenario)).toEqual(['features/a.feature:3|In back']);
   });
 
+  it('bears the name the project has now, chosen since the run', () => {
+    const back = ranOnce();
+    const server = served(back);
+    fs.writeFileSync(path.join(back, 'semantic-cucumber.json'), JSON.stringify({ project: { id: 'back', name: 'Commandes' } }));
+
+    expect(embeddedModel(server.render('/projects/back/execution')).project).toBe('Commandes');
+  });
+
   it('says the sources changed since the run, and leads to the analysis that shows them', () => {
     const back = ranOnce();
     edited(back);
@@ -1372,9 +1544,9 @@ describe('the report of a run, rendered from the model the run froze', () => {
       git(back, 'add', '.');
       git(back, 'commit', '-qm', 'the suite');
       const model = path.join(back, 'reports', modelFileName('back'));
-      const facts = { ...frozenFactsOf('back', check({ root: back }), [RUN] as never), revision: sourcesRevisionOf(gitRunner(back), [back]) };
       const ranAt = fs.statSync(model).mtime;
-      fs.writeFileSync(model, JSON.stringify(facts));
+      const facts = { ...frozenFactsOf('back', check({ root: back }), [{ ...RUN, endedAt: ranAt.getTime() }] as never), revision: sourcesRevisionOf(gitRunner(back), [back]) };
+      fs.writeFileSync(model, JSON.stringify(persistedModelOf(facts)));
       fs.utimesSync(model, ranAt, ranAt);
       return back;
     }
@@ -1401,11 +1573,12 @@ describe('the report of a run, rendered from the model the run froze', () => {
       git(back, 'commit', '-qm', 'the suite');
       const launch = launchOf(back, { root: 'suite', rootGiven: true, steps: '../shared-steps' });
       fs.mkdirSync(path.join(back, 'reports'));
-      fs.writeFileSync(launch.runFile, JSON.stringify({ version: 2, runs: [RUN] }));
-      const facts = { ...frozenFactsOf('outside', check({ root: launch.root }), [RUN] as never), revision: sourcesRevisionOf(gitRunner(back), suiteSourcesOf({ root: launch.root, project: back })) };
-      const model = path.join(path.dirname(launch.runFile), modelFileName('outside'));
-      fs.writeFileSync(model, JSON.stringify(facts));
       const ranAt = later(-60);
+      const run = { ...RUN, endedAt: ranAt.getTime() };
+      fs.writeFileSync(launch.runFile, JSON.stringify(runFileOf([run] as never)));
+      const facts = { ...frozenFactsOf('outside', check({ root: launch.root }), [run] as never), revision: sourcesRevisionOf(gitRunner(back), suiteSourcesOf({ root: launch.root, project: back })) };
+      const model = path.join(path.dirname(launch.runFile), modelFileName('outside'));
+      fs.writeFileSync(model, JSON.stringify(persistedModelOf(facts)));
       for (const file of [launch.runFile, model]) fs.utimesSync(file, ranAt, ranAt);
       fs.writeFileSync(steps, "import { Given } from '@cucumber/cucumber';\nGiven('a step', () => {});\nGiven('another step', () => {});\n");
       const server = hub();

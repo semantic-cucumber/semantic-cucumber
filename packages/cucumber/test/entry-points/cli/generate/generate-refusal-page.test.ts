@@ -13,7 +13,7 @@ function capture() {
   return { console: { out: (line: string) => out.push(line), err: (line: string) => err.push(line) }, out, err };
 }
 
-const FRONT_INIT = INIT_SOURCE.replace("import { back } from '@semantic-cucumber/system';", "import { front } from '@semantic-cucumber/playwright';").replace(
+const FRONT_INIT = INIT_SOURCE.replace("import { back } from '@semantic-cucumber/system';", "import { front } from '@semantic-cucumber/system';").replace(
   "back({ baseUrl: 'http://localhost:3000' })",
   "front({ baseUrl: 'http://localhost:4200' })",
 );
@@ -35,7 +35,7 @@ describe('semantic-cucumber generate page, for a page a refusal lands on', () =>
     const root = projectWith({ 'semantics/init.ts': FRONT_INIT });
     const { console, err } = capture();
 
-    expect(await runGenerate(['page', 'denied', '--route', '/denied', '--scope', 'main', '--role', 'forbidden', '--access', 'public'], console, { translate, cwd: root })).toBe(1);
+    expect(await runGenerate(['page', 'denied', '--route', '/denied', '--scope', 'main', '--role', 'forbidden', '--access', 'public'], console, { translate, cwd: root })).toBe(2);
 
     expect(err.join('\n')).toContain('--role');
     expect(err.join('\n')).toContain('--access');
@@ -46,7 +46,7 @@ describe('semantic-cucumber generate page, for a page a refusal lands on', () =>
     const root = projectWith({ 'semantics/init.ts': FRONT_INIT });
     const { console, err } = capture();
 
-    expect(await runGenerate(['page', 'denied', '--route', '/denied', '--scope', 'main', '--role', 'teapot'], console, { translate, cwd: root })).toBe(1);
+    expect(await runGenerate(['page', 'denied', '--route', '/denied', '--scope', 'main', '--role', 'teapot'], console, { translate, cwd: root })).toBe(2);
 
     expect(err.join('\n')).toContain('unauthenticated, forbidden, not-found');
   });
@@ -65,7 +65,7 @@ describe('semantic-cucumber generate page, for a page a refusal lands on', () =>
     const root = projectWith({ 'semantics/init.ts': FRONT_INIT });
     const { console, err } = capture();
 
-    expect(await runGenerate(['page', 'denied', '--route', '/denied', '--scope', 'main'], console, { translate, cwd: root })).toBe(1);
+    expect(await runGenerate(['page', 'denied', '--route', '/denied', '--scope', 'main'], console, { translate, cwd: root })).toBe(2);
 
     expect(err.join('\n')).toContain('Give --access or --role.');
   });

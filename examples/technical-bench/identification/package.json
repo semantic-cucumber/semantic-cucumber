@@ -1,0 +1,7 @@
+{
+  "name": "@examples/technical-bench-identification",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "What the report names each system, on a small shop with a database, an external API and a mail provider: an infra of its own, so a project of its own."
+}

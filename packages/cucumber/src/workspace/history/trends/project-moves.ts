@@ -1,5 +1,5 @@
 import type { FailingStatus } from '../../../model/judgements/project/run/run-failure';
-import type { ProjectGlance } from '../../../model/judgements/project/project-glance';
+import type { ProjectGlance, UnreadModel } from '../../../model/judgements/project/project-glance';
 import { GAUGE_WINDOW_DAYS, homeTrendsOf, type GaugeKey, type HomeTrends } from './home-trends';
 import type { ProjectSnapshot } from './project-snapshot';
 
@@ -10,6 +10,8 @@ export type MovingGauge = (typeof MOVING_GAUGES)[number];
 export interface ProjectState<Project> {
   readonly project: Project;
   readonly glance?: ProjectGlance;
+  /** Set when its last run is kept and cannot be read. */
+  readonly unread?: UnreadModel;
   readonly line: readonly ProjectSnapshot[];
 }
 

@@ -20,6 +20,18 @@ export const RadiosPage = UI.page({
   },
 });
 
+/** Native lists, of several choices and of one. */
+export const ListsPage = UI.page({
+  route: '/forms/lists',
+  scope: UI.by.css('main'),
+  access: 'public',
+  description: 'Lists to choose from',
+  elements: {
+    toppings: UI.components.dropdown('Toppings', { multiple: true }),
+    delivery: UI.components.dropdown('Delivery'),
+  },
+});
+
 /** Buttons, a link and fields disabled, or not, by each rule HTML and ARIA give. */
 export const StatesPage = UI.page({
   route: '/forms/states',

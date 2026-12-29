@@ -115,6 +115,16 @@ describe('the cards of the ways of doing', () => {
     ]);
   });
 
+  it('says stopped by a refusal the way no run played through, without blaming the default one for a refusal wanted', () => {
+    const cut = { ...run('empties', 'passed'), cutShort: true as const };
+    const refused: WayCoverage[] = [{ step: 'the cart is emptied', ways: [{ way: 'by the button', isDefault: true, runs: [cut] }, { way: 'by the menu', isDefault: false, runs: [cut] }] }];
+
+    expect((inEnglish(wayCardsOf(refused, true, nameOf)) as { ways: { count: string; countFails: boolean }[] }[])[0]?.ways.map((way) => [way.count, way.countFails])).toEqual([
+      ['stopped by a refusal', false],
+      ['stopped by a refusal', true],
+    ]);
+  });
+
   it('counts, for a way, the scenarios the run played through it, not those of the suite the run left out', () => {
     const partlyPlayed: WayCoverage[] = [
       { step: 'the cart is emptied', ways: [{ way: 'by the button', isDefault: true, runs: [run('empties', 'passed'), run('empties twice'), run('empties later')] }, { way: 'by the menu', isDefault: false, runs: [run('empties', 'passed')] }] },

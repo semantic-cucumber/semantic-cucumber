@@ -195,6 +195,22 @@ describe('buildDomainCoverage — the routes of a domain are those of the tags a
     expect(cov.untestedInTestedDomains).toEqual([tagged('GET', '/v1/order/b', 'order')]);
   });
 
+  it('lists the domains least covered first, whatever the order they were declared in', () => {
+    const cov = domainCoverageOf(
+      [
+        { domain: 'order', routes: [route('GET', '/v1/order/a'), route('GET', '/v1/order/b')] },
+        { domain: 'refund', routes: [route('GET', '/v1/orders/refunds/x')] },
+      ],
+      tagsOf({ order: ['order'], refund: ['refund'] }),
+    );
+
+    // order has both of its 2 routes tested (100%), refund 1 of its 2 (50%).
+    expect(cov.perDomain.map(({ domain, percent }) => ({ domain, percent }))).toEqual([
+      { domain: 'refund', percent: 50 },
+      { domain: 'order', percent: 100 },
+    ]);
+  });
+
   it('counts once each route no domain claims, a tag two domains share leaving none of its routes outside', () => {
     const cov = domainCoverageOf([], tagsOf({ order: ['order'], billing: ['order'] }));
 

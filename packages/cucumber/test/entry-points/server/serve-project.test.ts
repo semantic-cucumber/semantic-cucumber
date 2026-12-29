@@ -1,17 +1,12 @@
 import fs from 'node:fs';
-import { createServer, type Server } from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { CATALOGS, createTranslator } from '../../../src/i18n';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { serveReport } from '../../../src/entry-points/server/serve';
-import { confideProject, locateServer } from '../../../src/entry-points/server/hub-client';
-import { ProjectHub } from '../../../src/entry-points/server/project-hub';
 import { launchOf } from '../../../src/workspace/registry/project-launch';
 import { serveProject, type ServeProjectDependencies } from '../../../src/entry-points/server/serve-project';
 
 let project: string;
-const servers: Server[] = [];
 
 beforeEach(() => {
   project = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'semantic-cucumber-greffe-')));
@@ -19,16 +14,13 @@ beforeEach(() => {
   fs.writeFileSync(path.join(project, 'package.json'), JSON.stringify({ name: 'front' }));
 });
 
-afterEach(async () => {
-  fs.rmSync(project, { recursive: true, force: true });
-  await Promise.all(servers.splice(0).map((server) => new Promise((resolve) => server.close(resolve))));
-});
+afterEach(() => fs.rmSync(project, { recursive: true, force: true }));
 
 function dependencies(
   browser: ServeProjectDependencies['browser'],
   announced: string[],
   notes: string[] = [],
-  { version = '1.2.0', registered = () => [] }: Partial<Pick<ServeProjectDependencies, 'version' | 'registered'>> = {},
+  { version = '1.2.0', registered = () => [], inATerminal = false }: Partial<Pick<ServeProjectDependencies, 'version' | 'registered' | 'inATerminal'>> = {},
 ): ServeProjectDependencies {
   return {
     browser,
@@ -43,25 +35,42 @@ function dependencies(
     announce: (url) => announced.push(url),
     note: (message) => notes.push(message),
     logFile: '/state/server.log',
+    openingFile: (port, page) => path.join(project, `opening-${port}${page.replaceAll('/', '-')}.html`),
+    inATerminal,
   };
 }
 
+interface MachineWorld {
+  readonly taken?: readonly number[];
+  readonly showing?: readonly string[];
+  /** Servers that refuse to stop. */
+  readonly staying?: readonly number[];
+  /** Servers too old to prove themselves, by port. */
+  readonly former?: Readonly<Record<number, string>>;
+  /** Servers of another account, by port. */
+  readonly foreign?: readonly number[];
+  readonly ticketless?: boolean;
+  readonly protocol?: number;
+}
+
 /** A machine with servers on some ports, others taken by other programs, the rest free. */
-function machine(servers: Record<number, string>, taken: number[] = [], showing: string[] = []) {
+function machine(servers: Record<number, string>, { taken = [], showing = [], staying = [], former = {}, foreign = [], ticketless = false, protocol = 1 }: MachineWorld = {}) {
   const events: string[] = [];
   const confided: Record<number, string[]> = {};
   const nodes: Record<string, string | undefined> = {};
   const running = { ...servers };
+  let tickets = 0;
   const browser = {
-    open: (url: string) => events.push(`open ${url}`),
+    open: (file: string) => events.push(`open ${addressOpenedBy(file)}`),
     serve: () => events.push('serve in process'),
-    locate: async (port: number) => (running[port] === undefined ? undefined : { product: 'semantic-cucumber' as const, version: running[port]!, pid: port, projects: [] }),
+    locate: async (port: number) => (running[port] === undefined ? undefined : { product: 'semantic-cucumber' as const, version: running[port]!, protocol, pid: port, projects: [] }),
     confide: async (port: number, launch: { name: string; node?: string }) => ((confided[port] ??= []).push(launch.name), (nodes[launch.name] = launch.node), launch.name),
     start: async (port: number) => {
       events.push(`start ${port}`);
       running[port] = 'mine';
     },
     stop: async (port: number) => {
+      if (staying.includes(port)) return undefined;
       events.push(`stop ${port}`);
       delete running[port];
       return [
@@ -69,10 +78,23 @@ function machine(servers: Record<number, string>, taken: number[] = [], showing:
         { path: '/elsewhere/unknown', name: 'unknown' } as never,
       ];
     },
-    free: async (port: number) => running[port] === undefined && !taken.includes(port),
+    free: async (port: number) => running[port] === undefined && former[port] === undefined && !foreign.includes(port) && !taken.includes(port),
+    unproven: async (port: number) => (foreign.includes(port) ? ({ kind: 'foreign' } as const) : former[port] === undefined ? undefined : ({ kind: 'former', version: former[port]! } as const)),
+    ticket: async () => {
+      if (ticketless) throw new Error('The server is busy');
+      return `ticket-${(tickets += 1)}`;
+    },
     showing: async (_port: number, id: string) => showing.includes(id),
   };
   return { browser, events, confided, nodes };
+}
+
+/** Where the browser goes from what it was told to open, its ticket left out. */
+function addressOpenedBy(file: string): string {
+  const address = process.platform === 'win32' ? file : (JSON.parse(/location\.replace\((".*?")\)/.exec(fs.readFileSync(file, 'utf8'))![1]!) as string);
+  const { origin, searchParams, hash } = new URL(address);
+  expect(hash).toMatch(/^#ticket-\d+$/);
+  return `${origin}${searchParams.get('to')}`;
 }
 
 describe('a launch on the one server', () => {
@@ -90,7 +112,7 @@ describe('a launch on the one server', () => {
   });
 
   it('opens no second tab when one shows the project already, which reloads by itself', async () => {
-    const { browser, events } = machine({ 4242: '1.2.0' }, [], ['front']);
+    const { browser, events } = machine({ 4242: '1.2.0' }, { showing: ['front'] });
 
     await serveProject(front(), 'home', true, dependencies(browser, []));
 
@@ -98,7 +120,7 @@ describe('a launch on the one server', () => {
   });
 
   it('opens a tab for its project when the tab open shows another one', async () => {
-    const { browser, events } = machine({ 4242: '1.2.0' }, [], ['back']);
+    const { browser, events } = machine({ 4242: '1.2.0' }, { showing: ['back'] });
 
     await serveProject(front(), 'home', true, dependencies(browser, []));
 
@@ -137,8 +159,72 @@ describe('a launch on the one server', () => {
     expect(notes[0]).toBe('The server already running is on version 2.0.0, which cannot serve version 1.2.0: this project gets its own server, on port 4243.');
   });
 
+  it('starts a server of its own beside one that speaks another protocol', async () => {
+    const { browser, events } = machine({ 4242: '1.2.0' }, { protocol: 2 });
+
+    await serveProject(front(), 'report', false, dependencies(browser, []));
+
+    expect(events).toEqual(['start 4243']);
+  });
+
+  it('starts beside an older server that refuses to stop, instead of waiting for its port', async () => {
+    const { browser, events } = machine({ 4242: '1.1.0' }, { staying: [4242] });
+
+    await serveProject(front(), 'report', false, dependencies(browser, []));
+
+    expect(events).toEqual(['start 4243']);
+  });
+
+  it('starts beside a server too old to prove itself, says so, and sends it nothing', async () => {
+    const { browser, events, confided } = machine({}, { former: { 4242: '0.1.1' } });
+    const notes: string[] = [];
+
+    await serveProject(front(), 'report', false, dependencies(browser, [], notes));
+
+    expect(events).toEqual(['start 4243']);
+    expect(confided).toEqual({ 4243: ['front'] });
+    expect(notes[0]).toContain('A server of version 0.1.1 is still running.');
+  });
+
+  it('starts beside the server of another account, without calling it old', async () => {
+    const { browser, events } = machine({}, { foreign: [4242] });
+    const notes: string[] = [];
+
+    await serveProject(front(), 'report', false, dependencies(browser, [], notes));
+
+    expect(events).toEqual(['start 4243']);
+    expect(notes[0]).toBe('A semantic-cucumber server that is not yours is already running. This project gets its own server, on port 4243.');
+  });
+
+  it('gives the bare address when the server gives no ticket: the project is served all the same', async () => {
+    const announced: string[] = [];
+
+    await serveProject(front(), 'home', false, dependencies(machine({ 4242: '1.2.0' }, { ticketless: true }).browser, announced, [], { inATerminal: true }));
+
+    expect(announced).toEqual(['http://localhost:4242/projects/front/home']);
+  });
+
+  it('gives in a terminal an address that opens a page with the right to act, and a bare one elsewhere', async () => {
+    const announced: string[] = [];
+
+    await serveProject(front(), 'home', false, dependencies(machine({ 4242: '1.2.0' }).browser, announced, [], { inATerminal: true }));
+    await serveProject(front(), 'home', false, dependencies(machine({ 4242: '1.2.0' }).browser, announced));
+
+    expect(announced).toEqual(['http://localhost:4242/open?to=/projects/front/home#ticket-1', 'http://localhost:4242/projects/front/home']);
+  });
+
+  it.skipIf(process.platform === 'win32')('opens the browser without the ticket in its command line, which every account of the machine can read', async () => {
+    const opened: string[] = [];
+    const { browser } = machine({ 4242: '1.2.0' });
+
+    await serveProject(front(), 'home', true, dependencies({ ...browser, open: (target: string) => void opened.push(target) }, []));
+
+    expect(opened).toEqual([path.join(project, 'opening-4242-projects-front-home.html')]);
+    expect(fs.statSync(opened[0]!).mode & 0o777).toBe(0o600);
+  });
+
   it('starts the server in the background when none runs, past a port another program holds', async () => {
-    const { browser, events } = machine({}, [4242]);
+    const { browser, events } = machine({}, { taken: [4242] });
     const notes: string[] = [];
 
     await serveProject(front(), 'report', false, dependencies(browser, [], notes));
@@ -159,36 +245,6 @@ describe('a launch on the one server', () => {
 
     expect(announced).toEqual(['http://localhost:4242/projects/front/']);
     expect(opened).toEqual([]);
-  });
-});
-
-describe('the dialogue with the server, over the network', () => {
-  it('finds the server on its port, and confides a project to it', async () => {
-    const hub = new ProjectHub({
-      version: '1.2.0',
-      registered: () => [],
-      settings: () => ({ file: '/conf/config.json', port: 0 }),
-      translate: createTranslator(CATALOGS.en, 'en'),
-      locale: () => 'en',
-      runnerOf: () => ({ run: async () => true }),
-    });
-    const url = await new Promise<string>((resolve) => {
-      servers.push(serveReport((route) => hub.render(route), resolve, { control: (route, method) => hub.control(route, method) }));
-    });
-    const port = Number(new URL(url).port);
-
-    expect(await locateServer(port)).toMatchObject({ product: 'semantic-cucumber', version: '1.2.0' });
-    expect(await confideProject(port, launchOf(project, { root: '.', rootGiven: false }))).toBe('front');
-    expect(hub.identity().projects).toEqual([project]);
-  });
-
-  it('takes another program on the port for no server', async () => {
-    const other = createServer((_request, response) => response.end('<html>not us</html>'));
-    servers.push(other);
-    await new Promise<void>((resolve) => other.listen(0, '127.0.0.1', resolve));
-    const address = other.address();
-
-    expect(await locateServer(typeof address === 'object' && address !== null ? address.port : 0)).toBeUndefined();
   });
 });
 

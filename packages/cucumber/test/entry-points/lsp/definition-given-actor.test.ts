@@ -42,7 +42,7 @@ const fileIn = (edit: unknown, root: string, relative: string) => filesOf(edit).
 
 const PRESENTING: FixtureFile = {
   path: 'steps/actor.steps.ts',
-  text: "import { Given, createActor } from '@semantic-cucumber/cucumber';\nGiven.Actor('{actorName} is a(n) {actorType}', ({ actorName, actorType }) => createActor(actorName, actorType));",
+  text: "import { Given, Actors } from '@semantic-cucumber/cucumber';\nGiven.Actor('{actorName} is a(n) {actorType}', ({ actorName, actorType }) => Actors.create(actorName, actorType));",
 };
 
 describe('presenting an actor', () => {
@@ -52,9 +52,9 @@ describe('presenting an actor', () => {
 
     expect(optionIds(given.walk([]).current)[0]).toBe('declareActor');
     expect(given.walk([['intent', 'declareActor']]).current).toMatchObject({ id: 'file' });
-    expect(given.walk([['intent', 'declareActor']]).preview?.code).toBe("Given.Actor(\n  '{actorName} is a(n) {actorType}',\n  ({ actorName, actorType }) => createActor(actorName, actorType),\n);");
+    expect(given.walk([['intent', 'declareActor']]).preview?.code).toBe("Given.Actor(\n  '{actorName} is a(n) {actorType}',\n  ({ actorName, actorType }) => Actors.create(actorName, actorType),\n);");
     expect(filesOf(walk.result?.edit).map((file) => file.uri)).toEqual([uriOf(path.join(root, 'steps/state.steps.ts'))]);
-    expect(fileIn(walk.result?.edit, root, 'steps/state.steps.ts')?.text).toContain("import { createActor, Given, Then } from '@semantic-cucumber/cucumber';");
+    expect(fileIn(walk.result?.edit, root, 'steps/state.steps.ts')?.text).toContain("import { Actors, Given, Then } from '@semantic-cucumber/cucumber';");
   });
 
   it('declares a type the project does not know yet: its nature asked, its class written among the actors, registered in initSemantics', () => {
@@ -93,6 +93,25 @@ describe('presenting an actor', () => {
 
   it('says how a presentation reads when the step is not one', () => {
     expect(wizardOn('Given', 'Carol joins the team').wizard.walk([['intent', 'declareActor']]).current).toMatchObject({ kind: 'blocked', question: 'A presentation reads: Carol is a merchandiser.' });
+  });
+
+  it('offers a front the natures of a person only, and imports the actors of the front wherever it writes them', () => {
+    const front = SOURCES.map((source) => ({ ...source, text: source.text.replace('initSemantics({ ', "initSemantics({ infra: front({ baseUrl: '' }), ").replace("Actors } from '@semantic-cucumber/cucumber'", "Actors } from '@semantic-cucumber/cucumber/front'") }));
+    const { root, wizard: given } = wizardOn('Given', 'Carol is a partner', { sources: front });
+    const human = given.walk([['intent', 'declareActor'], ['nature', 'Human'], ['file', 'steps/state.steps.ts']]).result?.edit;
+    const anonymous = given.walk([['intent', 'declareActor'], ['nature', 'Anonymous'], ['file', 'steps/state.steps.ts']]).result?.edit;
+    const fromTheFront = "import { Actors } from '@semantic-cucumber/cucumber/front';";
+
+    expect(optionIds(given.walk([['intent', 'declareActor']]).current)).toEqual(['Human', 'Anonymous']);
+    expect(fileIn(human, root, 'semantics/actors/partner.actor.ts')?.text).toContain(fromTheFront);
+    expect(fileIn(human, root, 'steps/state.steps.ts')?.text).toContain(fromTheFront);
+    expect(fileIn(anonymous, root, 'semantics/init.ts')?.text).toContain(fromTheFront);
+  });
+
+  it('says that a type is written as for a back when the infra does not tell what the suite is', () => {
+    const { wizard: given } = wizardOn('Given', 'Carol is a partner');
+
+    expect(given.walk([['intent', 'declareActor']]).current).toMatchObject({ id: 'nature', hint: expect.stringContaining("The infra of init.ts does not tell whether the suite is a front or a back. The type is written as for a back.") });
   });
 });
 
@@ -135,7 +154,7 @@ describe('giving an actor access to a scope', () => {
     expect(optionIds(where)).toEqual(['system', 'credentials', 'identity']);
     expect(target).toMatchObject({ id: 'accessTarget' });
     expect(optionIds(target)).toEqual(['customers.addAddress', 'liveOrders', 'orderDb.tables.order']);
-    expect(given.walk([['intent', 'scope'], ['scope', '1'], ['access', 'system'], ['accessTarget', 'customers.addAddress']]).preview?.code).toContain('({ customer, value }) => customers.addAddress.succeeds({}),');
+    expect(given.walk([['intent', 'scope'], ['scope', '1'], ['access', 'system'], ['accessTarget', 'customers.addAddress']]).preview?.code).toContain('({ customer, value }) => customers.addAddress.succeedsWith(200, {}),');
     expect(given.walk([['intent', 'scope'], ['scope', '1'], ['access', 'credentials']]).preview?.code).toContain('({ customer, value }) => {');
   });
 

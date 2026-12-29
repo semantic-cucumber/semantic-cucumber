@@ -54,7 +54,7 @@ function ServiceRow({ row, path }: { readonly row: ApplicationServiceLine; reado
           <span class="svc-m">
             <b {...shownAt(`${path}.meters.${meterIndex}.percent`)}>{translate({ key: 'percent.shown', params: { percent: meter.percent } })}</b>
             <span class="meter">
-              <span class={`meter-fill${meter.tier === 'plain' ? '' : ` t-${meter.tier}`}`} style={`width:${meter.percent}%`}></span>
+              <span class={`meter-fill t-${meter.tier}`} style={`width:${meter.percent}%`}></span>
             </span>
           </span>
         ),

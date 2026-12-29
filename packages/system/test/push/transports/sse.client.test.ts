@@ -3,7 +3,9 @@ import type { AddressInfo } from 'node:net';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { Drivers, back, type PushedMessage } from '../../../src';
+import { back } from '../../../src';
+import type { Adapters } from '../../../src/adapters';
+import { forgetDrivers } from '../../../src/internal';
 import { pushDriver } from '../../../src/internal';
 
 let server: Server;
@@ -28,12 +30,12 @@ beforeEach(async () => {
 afterEach(async () => {
   // A test that refuses the address leaves no driver to close.
   await Promise.resolve().then(() => pushDriver().close()).catch(() => undefined);
-  Drivers.forget();
+  forgetDrivers();
   server.closeAllConnections();
   await new Promise((resolve) => server.close(resolve));
 });
 
-function collected(): readonly PushedMessage[] {
+function collected(): readonly Adapters.PushedMessage[] {
   return pushDriver().collected();
 }
 

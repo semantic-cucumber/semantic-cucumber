@@ -73,7 +73,7 @@ export const DIAGNOSTIC_SOURCES = { steps: 'semantic-cucumber', lastRun: 'Semant
 export type StepDiagnosticCode = 'undefined' | 'miswrittenInstant' | 'ambiguous' | 'plain' | 'severalActs';
 
 /** What `check` finds in a file of step definitions or of pages, told at the line of its declaration. */
-export type DefinitionDiagnosticCode = 'refusalByRoute' | 'miswrittenPageRoute';
+export type DefinitionDiagnosticCode = 'refusalByRoute' | 'miswrittenPageRoute' | 'misplacedAct' | 'misplacedActorsImport';
 
 /** The commands a server names in its lenses, quick fixes and views; every client implements each once. */
 export interface ClientCommands {
@@ -248,9 +248,9 @@ export type BoxView =
       readonly inputs: readonly BoxPart[];
       readonly useCase: { readonly title: ViewText; readonly subtitle: string; readonly alsoPerforms: readonly ViewText[] };
       readonly outputs: readonly BoxPart[];
-      /** The statuses the act answered, on the arrow back to the actor: the ones the scenario expects when no run recorded one. */
+      /** The statuses on the arrow back to the actor: the one the act got, those expected without a run, none when the run recorded no response. */
       readonly outcomes: readonly string[];
-      /** Said beside the status when the act got another than the scenario expects: the arrow is then a failure. */
+      /** The statuses expected, said beside another one received, the arrow then a failure, or alone when none was recorded. */
       readonly expectedOutcome?: string;
       /** The words around the parts: the switch to the sequence, the titles of the sides, what a side says empty. */
       readonly labels: {

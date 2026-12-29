@@ -1,3 +1,4 @@
+import { serverReading } from '../../../../../../../shell/served/server-request';
 import { useLayoutEffect, useState } from 'preact/hooks';
 import { boxSceneScreenOf, type SceneScreen } from './box-scene-screen';
 import { boxStageOf, type BoxScenario } from './box-stage';
@@ -189,7 +190,7 @@ export function ZoomableService(props: {
       />
     );
   const open = () => {
-    fetch(`../model/${target.index === null ? 'undefined' : target.index}`)
+    serverReading(`../model/${target.index === null ? 'undefined' : target.index}`)
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status));
         return response.json() as Promise<

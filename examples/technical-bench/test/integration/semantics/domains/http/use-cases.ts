@@ -45,6 +45,15 @@ export const exportOrders = UseCases.create({
   },
 });
 
+export const readLatestExport = UseCases.create({
+  description: 'Ask for the latest export, answered by a redirect',
+  http: {
+    route: { method: 'GET', path: '/exports/latest.csv' },
+    access: 'authenticated',
+    exec: (http) => http.call(),
+  },
+});
+
 export const downloadInvoice = UseCases.create({
   description: 'Download an invoice as PDF',
   http: {
@@ -86,6 +95,15 @@ export const askForAllTokens = UseCases.create({
     route: { method: 'POST', path: '/tokens/all' },
     access: 'authenticated',
     exec: (http) => http.call<AllTokens>(),
+  },
+});
+
+export const renewCatalogToken = UseCases.create({
+  description: 'Renew the token of the catalog',
+  http: {
+    route: { method: 'POST', path: '/tokens/catalog/renewed' },
+    access: 'authenticated',
+    exec: (http) => http.call<{ before: string; after: string }>(),
   },
 });
 

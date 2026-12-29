@@ -54,3 +54,11 @@ describe('wayCoverage', () => {
     expect(wayCoverage([scenario('Sans façon', [{}])], null)).toEqual([]);
   });
 });
+
+describe('a run whose When a refusal cut short', () => {
+  it('says so on the way it played, for that step only', () => {
+    const execution = buildExecution([{ ...run('Créer'), cutWaySteps: ['the member opens the tasks board'] }, { ...run('Supprimer'), cutWaySteps: ['another step'] }]);
+
+    expect(wayCoverage([scenario('Créer'), scenario('Supprimer')], execution)[0]?.ways[0]?.runs.map((each) => each.cutShort)).toEqual([true, undefined]);
+  });
+});

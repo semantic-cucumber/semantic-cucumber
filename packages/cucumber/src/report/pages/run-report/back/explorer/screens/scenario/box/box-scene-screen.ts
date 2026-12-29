@@ -2,7 +2,7 @@ import { httpCodeToneOf, type HttpCodeTone, type ResponseTone } from '../../../.
 import { UNVERIFIED_KINDS, type UnverifiedKind, unverifiedRoutesCountOf } from '../../../../../../../../model/facts/run/observed-run';
 import type { ViewText, CatalogText } from '../../../../../../../../support/view-text';
 import { capitalizeFirst } from '../../../../../../../../support/text/capitalize-first';
-import type { AbsenceTile, BoxReturn, BoxStage, BoxTile, BoxTrigger, TileState } from './box-stage';
+import type { AbsenceTile, BoxReturn, BoxStage, BoxTile, BoxTrigger, TileHeading, TileState } from './box-stage';
 import type { HeadRun } from './scenario-head';
 import type { OutputCheck } from '../../../../../../../../model/judgements/project/outputs/output-check';
 import { ACTOR_KINDS_IN_ORDER } from '../../../../../../../ui/actor-kinds';
@@ -81,6 +81,8 @@ export interface SceneAbsenceShown {
   readonly kind: 'absence';
   readonly family: string;
   readonly system: string;
+  readonly title: string;
+  readonly sub: string | null;
   readonly check: OutputCheck;
   readonly label: ViewText;
   readonly state: CatalogText;
@@ -158,10 +160,9 @@ function sceneTriggerOf(trigger: BoxTrigger, actorKinds: Readonly<Record<string,
 const ABSENCE_STATES: Readonly<Record<OutputCheck, CatalogText>> = { verified: { key: 'box.absenceVerified' }, broken: { key: 'box.absenceBroken' }, unplayed: { key: 'box.absenceUnplayed' } };
 
 function sceneTileOf(tile: BoxTile | AbsenceTile, labels: SceneLabels): SceneTileShown | SceneAbsenceShown {
+  const { title, sub } = headingShownOf(tile.heading);
   if (tile.kind === 'absence')
-    return { kind: 'absence', family: tile.family, system: tile.system, check: tile.check, label: labels.effectLabelSaid(tile.label), state: ABSENCE_STATES[tile.check] };
-  const title = tile.heading.backend !== undefined ? capitalizeFirst(tile.heading.backend) : (tile.heading.title ?? '');
-  const sub = tile.heading.sub || null;
+    return { kind: 'absence', family: tile.family, system: tile.system, title, sub, check: tile.check, label: labels.effectLabelSaid(tile.label), state: ABSENCE_STATES[tile.check] };
   const label: ViewText = 'key' in tile.label ? tile.label : 'systemLabel' in tile.label ? labels.effectLabelSaid(tile.label.systemLabel) : tile.label.text;
   const read = labels.say(label);
   return {
@@ -178,6 +179,10 @@ function sceneTileOf(tile: BoxTile | AbsenceTile, labels: SceneLabels): SceneTil
     payloads: tile.payloads,
     payloadBadge: tile.payloads.length > 0 ? '◉ payload' : null,
   };
+}
+
+function headingShownOf(heading: TileHeading): { readonly title: string; readonly sub: string | null } {
+  return { title: heading.backend !== undefined ? capitalizeFirst(heading.backend) : (heading.title ?? ''), sub: heading.sub || null };
 }
 
 function sceneReturnOf(back: BoxReturn): SceneReturnShown {
@@ -275,6 +280,10 @@ function unmockedNoteOf(stage: BoxStage): CatalogText | null {
 
 function httpShownOf(stage: BoxStage): SceneScreen['http'] {
   const payloads = stage.answer === undefined ? {} : { payloads: stage.answer };
+  if (stage.unanswered !== undefined) {
+    const { expected } = stage.unanswered;
+    return { codes: [], label: { key: 'box.http.unanswered', params: { count: expected.length, expected: expected.join(', ') } }, ...payloads };
+  }
   if (stage.unexpected !== undefined) {
     const { expected, received } = stage.unexpected;
     return { codes: [{ code: received, tone: 'failed' }], label: { key: 'box.http.unexpected', params: { expected: expected.join(', '), received } }, ...payloads };

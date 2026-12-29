@@ -17,4 +17,4 @@ class BenchDb extends Systems.SqlDatabase.with({
   }
 }
 
-export const benchDb = new BenchDb();
+export const benchDb = BenchDb.create();

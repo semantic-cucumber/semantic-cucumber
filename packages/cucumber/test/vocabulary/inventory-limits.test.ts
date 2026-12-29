@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_NAME_LENGTH } from '@semantic-cucumber/replay';
+import { MAX_NAME_LENGTH } from '@semantic-cucumber/replay/internal';
 import { INVENTORY_NAME_LENGTH } from '../../src/vocabulary/inventory-limits';
 
 describe('the length of a name the report reasons on', () => {

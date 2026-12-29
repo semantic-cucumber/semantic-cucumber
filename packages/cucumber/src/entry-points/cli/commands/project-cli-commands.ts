@@ -3,7 +3,7 @@ import { onlyForm, type CliCommand, type CommandHelp } from '../dispatch/cli-com
 import { ANALYSED_PROJECT, DRY_RUN, REPORTS_READ, ROOT_OF_PROJECT, ROOT_OF_TESTS } from '../help/shared-options';
 import { collectDependencies, historyDependencies } from '../hub-dependencies';
 import { environmentCommandDependencies } from '../environment/kept-environment';
-import { interactivePrompter } from '../generate/generate-cli-commands';
+import { interactivePrompter } from '../generate/questions';
 import { runCollect } from './collect-command';
 import { ENV_SPECIFICATION, runEnvironmentCommand } from './env-command';
 import { runHistory } from './history-command';
@@ -18,7 +18,7 @@ const HISTORY_HELP: CommandHelp = {
   description: 'cli.help.history.description',
   sections: [
     { title: 'cli.help.section.backfill', options: [{ synopsis: '--since <days>', role: 'cli.help.history.since' }, ...ANALYSED_PROJECT] },
-    { title: 'cli.help.section.publish', options: [ROOT_OF_TESTS, REPORTS_READ] },
+    { title: 'cli.help.section.publish', options: [{ synopsis: '--pages', role: 'cli.help.history.pages' }, { synopsis: '--no-pages', role: 'cli.help.history.noPages' }, { synopsis: '--same-project <address>', role: 'cli.help.history.sameProject' }, ROOT_OF_TESTS, REPORTS_READ] },
     { title: 'cli.help.section.collect', options: [{ synopsis: '--into <repo>', role: 'cli.help.history.into' }] },
   ],
 };

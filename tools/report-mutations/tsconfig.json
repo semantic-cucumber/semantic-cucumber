@@ -7,5 +7,5 @@
     "allowImportingTsExtensions": true,
     "rootDir": "../.."
   },
-  "include": ["*.ts", "../../apps/demo-shop/*/test/report/**/*.ts", "../../examples/technical-bench/browser/test/report/**/*.ts", "../../examples/technical-bench/test/report/**/*.ts"]
+  "include": ["*.ts", "../../apps/demo-shop/*/test/report/**/*.ts", "../../examples/technical-bench/browser/test/report/**/*.ts", "../../examples/technical-bench/test/report/**/*.ts", "../../examples/technical-bench/identification/test/report/**/*.ts", "../../examples/technical-bench/declaration-forms/test/report/**/*.ts"]
 }

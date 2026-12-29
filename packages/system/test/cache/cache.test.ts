@@ -1,8 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { CacheSystem, Drivers, back, cacheDriver, keys, RedisDriver, StateObservable, useDrivers } from '../../src';
-import type { KeyEntry, KeySource } from '../../src';
+import { back, cacheKeys } from '../../src';
+import { CacheSystem } from '../../src/cache/cache';
+import { CacheDriver } from '../../src/cache/cache.driver';
+import { StateObservable, useDrivers } from '../../src/internal';
+import { cacheDriver, forgetDrivers } from '../../src/internal';
+import type { KeyEntry } from '../../src';
+import type { KeySource } from '../../src/cache/cache';
 
-afterEach(() => Drivers.forget());
+afterEach(() => forgetDrivers());
 
 /** A key source whose entries the test changes between mark and since. */
 function memorySource(entries: KeyEntry<unknown>[]) {
@@ -23,14 +28,14 @@ function memorySource(entries: KeyEntry<unknown>[]) {
 /** Injects the memory source as the default cache, as the infra would inject Redis. */
 function injected(entries: KeyEntry<unknown>[]) {
   const memory = memorySource(entries);
-  useDrivers({ cache: { default: memory.source as unknown as RedisDriver } });
+  useDrivers({ cache: { default: memory.source as unknown as CacheDriver } });
   return memory;
 }
 
 describe('a declared key pattern', () => {
   it('always offers created, updated and removed, the key being the identity', async () => {
     const memory = injected([{ key: 'cart:alice:mug', value: { quantity: '5' } }]);
-    const view = CacheSystem.create({ name: 'cart', keys: { lines: keys<{ quantity: string }>('cart:*') } });
+    const view = CacheSystem.create({ name: 'cart', keys: { lines: cacheKeys<{ quantity: string }>('cart:*') } });
     const mark = await view.keys.lines.updated.mark();
 
     memory.entries[0] = { key: 'cart:alice:mug', value: { quantity: '4' } };
@@ -42,7 +47,7 @@ describe('a declared key pattern', () => {
   });
 
   it('is named after the system and the declaration key, and so are its facets', () => {
-    const view = CacheSystem.create({ name: 'cart', keys: { lines: keys('cart:*') } });
+    const view = CacheSystem.create({ name: 'cart', keys: { lines: cacheKeys('cart:*') } });
 
     expect(view.keys.lines.name).toBe('cart.lines');
     expect(view.keys.lines.created.name).toBe('cart.lines.created');
@@ -55,7 +60,7 @@ describe('a declared key pattern', () => {
 
   it('returns the delta of the whole by facet', async () => {
     const memory = injected([]);
-    const view = CacheSystem.create({ name: 'cart', keys: { lines: keys('cart:*') } });
+    const view = CacheSystem.create({ name: 'cart', keys: { lines: cacheKeys('cart:*') } });
     const mark = await view.keys.lines.mark();
 
     memory.entries.push({ key: 'cart:alice:mug', value: 'x' });
@@ -72,36 +77,36 @@ describe('a declared key pattern', () => {
   it('does not read the source at declaration', () => {
     const memory = injected([]);
 
-    CacheSystem.create({ name: 'cart', keys: { lines: keys('cart:*') } });
+    CacheSystem.create({ name: 'cart', keys: { lines: cacheKeys('cart:*') } });
 
     expect(memory.asked).toEqual([]);
   });
 
   it('reads the cache instance it names', async () => {
     const memory = memorySource([]);
-    useDrivers({ cache: { sessions: memory.source as unknown as RedisDriver } });
+    useDrivers({ cache: { sessions: memory.source as unknown as CacheDriver } });
 
-    await CacheSystem.create({ name: 'cache:sessions', cache: 'sessions', keys: { all: keys('session:*') } }).keys.all.mark();
+    await CacheSystem.create({ name: 'cache:sessions', cache: 'sessions', keys: { all: cacheKeys('session:*') } }).keys.all.mark();
 
     expect(memory.asked).toEqual(['session:*']);
   });
 });
 
-class CartCache extends CacheSystem.with({ name: 'cart', keys: { lines: keys('cart:*') } }) {}
+class CartCache extends CacheSystem.with({ name: 'cart', keys: { lines: cacheKeys('cart:*') } }) {}
 
 describe('CacheSystem — a declared Redis cache', () => {
   it('builds without an injected driver: the driver is resolved only on use', () => {
-    expect(() => new CartCache()).not.toThrow();
+    expect(() => CartCache.create()).not.toThrow();
   });
 
   it('says how to wire Redis when a read arrives without a driver', async () => {
-    await expect((async () => new CartCache().keys.lines.mark())()).rejects.toThrow(
+    await expect((async () => CartCache.create().keys.lines.mark())()).rejects.toThrow(
       /No cache \(the default one\) in the infra, needed by the view "cart".*back\(\)\.withCache\(\{ url/,
     );
   });
 
   it('stays in the cache family', () => {
-    expect(new CartCache().family).toBe('cache');
+    expect(CartCache.create().family).toBe('cache');
   });
 
   it('may declare no key pattern, for a view that only resets its cache', () => {
@@ -111,7 +116,7 @@ describe('CacheSystem — a declared Redis cache', () => {
       }
     }
 
-    expect(new ServiceCache().name).toBe('cache:service');
+    expect(ServiceCache.create().name).toBe('cache:service');
   });
 });
 
@@ -119,6 +124,6 @@ describe('back().withCache', () => {
   it('registers the redis driver, which the system finds by family', () => {
     back().withCache({ url: 'redis://localhost:6379' }).activate();
 
-    expect(cacheDriver()).toBeInstanceOf(RedisDriver);
+    expect(cacheDriver()).toBeInstanceOf(CacheDriver);
   });
 });

@@ -7,12 +7,16 @@ const clean = {
   unreadValues: [],
   accessProblems: [],
   shapeProblems: [],
+  misplacedActs: [],
+  misplacedActorsImports: [],
+  publicIdentityMembers: [],
   duplicateEvents: [],
   unknownFactories: [],
   missingFactories: [],
   unnamedFactories: [],
   unreadEventAddresses: [],
   miswrittenPageRoutes: [],
+  sharedPhraseCollisions: [],
   useCaseTagProblems: [],
   triggerProblems: [],
   orphanDomains: [],
@@ -58,7 +62,7 @@ describe('what check refuses, strict or not', () => {
   });
 
   it('refuses an event the run could not shape: no factory declared, or none named among several', () => {
-    const event = { file: 'semantics/events/inventory.ts', line: 3, event: 'OrderConfirmed' };
+    const event = { file: 'semantics/messages/inventory.ts', line: 3, event: 'OrderConfirmed' };
 
     expect(refusedByCheck({ ...clean, missingFactories: [event] } as unknown as CheckResult)).toBe(true);
     expect(refusedByCheck({ ...clean, unnamedFactories: [{ ...event, declared: ['json', 'carrier'] }] } as unknown as CheckResult)).toBe(true);

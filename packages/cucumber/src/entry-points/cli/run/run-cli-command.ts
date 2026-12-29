@@ -1,3 +1,4 @@
+import { interactivePrompter } from '../generate/questions';
 import { onlyForm, type CliCommand, type CommandHelp } from '../dispatch/cli-command';
 import { HTTP_EXCLUDE, HTTP_ROUTES, OPEN, ROOT_OF_TESTS, SERVED_PORT } from '../help/shared-options';
 import { runIntegration } from './run-command';
@@ -47,5 +48,5 @@ export const RUN_COMMAND: CliCommand<RunOptions> = {
   forms: onlyForm('run', RUN_SPECIFICATION),
   help: RUN_HELP,
   parse: (line) => new RunOptions(line),
-  execute: (options, { console, translate, browser, settings, projects }) => runIntegration(options, console, translate, { browser, settings, projects }),
+  execute: (options, { console, translate, browser, settings, projects }) => runIntegration(options, console, translate, { browser, settings, projects, prompter: interactivePrompter() }),
 };

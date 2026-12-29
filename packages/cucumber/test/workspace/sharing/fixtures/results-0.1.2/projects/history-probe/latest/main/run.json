@@ -1,0 +1,1 @@
+{"version":2,"runs":[{"feature":"features/first.feature","scenario":"First is played","line":3,"status":"passed","durationMs":0.394666,"endedAt":1797777472464,"suitePlayed":"whole"},{"feature":"features/second.feature","scenario":"Second is played","line":3,"status":"passed","durationMs":0.031457,"endedAt":1797777472464,"suitePlayed":"whole"}]}

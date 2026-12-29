@@ -235,7 +235,7 @@ describe('the panel of each HTTP arrow', () => {
   });
 });
 
-describe('what leads to an event arrow', () => {
+describe('what leads to a message arrow', () => {
   it('keeps the paths of more than one step, by the arrow they lead to', () => {
     expect(textsInEnglish(causeDetailsOf(shop))).toEqual({
       'orders|OrderConfirmed|shipping': [
@@ -254,7 +254,7 @@ describe('the panel of an arrow from outside', () => {
       {
         title: 'warehouse → inventory',
         said: [
-          'inventory receives these events; no service of the application emits them in its tests.',
+          'inventory receives these messages; no service of the application emits them in its tests.',
           'Their emitter, as inventory declares it: warehouse; no service of the application bears that name.',
         ],
         eventIds: ['StockCounted', 'StockLost'],
@@ -262,7 +262,7 @@ describe('the panel of an arrow from outside', () => {
       {
         title: 'orders → shipping',
         said: [
-          'shipping receives these events; no service of the application emits them in its tests.',
+          'shipping receives these messages; no service of the application emits them in its tests.',
           'Their emitter, as shipping declares it: orders, a service of the application none of whose tests emits them.',
         ],
         eventIds: ['OrderRefunded'],
@@ -270,7 +270,7 @@ describe('the panel of an arrow from outside', () => {
       {
         title: '? → storefront',
         said: [
-          'storefront receives these events; no service of the application emits them in its tests.',
+          'storefront receives these messages; no service of the application emits them in its tests.',
           'storefront declares no emitter for them.',
           'storefront is a front: they reach it by push, never from a bus.',
         ],
@@ -308,7 +308,7 @@ const proofOf = (level: ArrowProof['level'], receivers: ArrowProof['receivers'],
   ...(missing === undefined ? {} : { missing }),
 });
 
-describe('the proof of an event arrow', () => {
+describe('the proof of a message arrow', () => {
   it('groups the scenarios of the receiver by use case, each with what it was fed and its differences', () => {
     const proof = proofOf('content', [
       {
@@ -337,8 +337,8 @@ describe('the proof of an event arrow', () => {
     expect(textsInEnglish(eventProofOf(proof))).toEqual({
       level: 'content',
       reliability: 'good',
-      method: 'event name and message content',
-      said: '2 scenarios of shipping out of 4 receive a message shaped like what orders publishes in its tests (same fields, same types): the event stands a good chance of being handled by the use cases of shipping that receive it. The two suites are still played apart.',
+      method: 'name and content of the messages',
+      said: '2 scenarios of shipping out of 4 receive a message shaped like what orders publishes in its tests (same fields, same types): the message stands a good chance of being handled by the use cases of shipping that receive it. The two suites are still played apart.',
       groups: [
         {
           useCase: 'prepare parcel',
@@ -399,29 +399,29 @@ describe('the proof of an event arrow', () => {
       {
         level: 'name',
         reliability: 'weak',
-        method: 'event name only',
-        said: "No scenario of shipping receives a message shaped like what orders publishes in its tests: the link rests on the event's name alone.",
+        method: 'message name only',
+        said: "No scenario of shipping receives a message shaped like what orders publishes in its tests: the link rests on the message's name alone.",
         groups: [],
       },
       {
         level: 'unjudged',
         reliability: 'unknown',
-        method: 'event name only',
-        said: "orders published no message of this event in its last run: nothing to compare, the link rests on the event's name alone.",
+        method: 'message name only',
+        said: "orders did not publish this message in its last run: nothing to compare, the link rests on the message's name alone.",
         groups: [],
       },
       {
         level: 'unjudged',
         reliability: 'unknown',
-        method: 'event name only',
-        said: "No scenario of shipping has a message recorded in its last run, perhaps older than its scenarios: nothing to compare, the link rests on the event's name alone.",
+        method: 'message name only',
+        said: "No scenario of shipping has a message recorded in its last run, perhaps older than its scenarios: nothing to compare, the link rests on the message's name alone.",
         groups: [],
       },
     ]);
   });
 });
 
-describe('an event arrow the run of its emitter attributes to no use case', () => {
+describe('a message arrow the run of its emitter attributes to no use case', () => {
   // None of its scenarios checks the event, which listing them all would hide.
   it('says in how many scenarios the emitter sends it unattributed to a use case, and that no scenario checks it', () => {
     const view = textsInEnglish(eventProofOf({ ...proofOf('name', []), unattributed: 12 })) as { readonly unattributed?: string };
@@ -434,7 +434,7 @@ describe('the holes of the map', () => {
   it('lists the holes by kind, each with its line and the arrow a click on it lights', () => {
     expect(textsInEnglish(holeListOf(shop))).toEqual([
       {
-        heading: 'Events emitted with no tested receiver · 1',
+        heading: 'Messages emitted with no tested receiver · 1',
         holes: [{ line: 'OrderArchived ← orders', kind: 'unreceivedEvent', nature: 'event', from: 'orders', event: 'OrderArchived' }],
       },
       {
@@ -469,9 +469,9 @@ describe('the key of the map', () => {
     const partnered: ApplicationExchanges = { ...shop, services: [...shop.services, { ...service('billing'), partner: { application: 'Finance' } }] };
 
     expect(textsInEnglish(mapLegendOf(partnered, [proofOf('name', [])]))).toEqual([
-      { mark: 'edge', text: 'an event published in the tests of a service, received in those of another', kind: 'event' },
+      { mark: 'edge', text: 'a message published in the tests of a service, received in those of another', kind: 'event' },
       { mark: 'loose', text: 'emitted, no receiver tested in the application', kind: 'event' },
-      { mark: 'incoming', text: 'event received without a tested emitter in the application', kind: 'event' },
+      { mark: 'incoming', text: 'message received without a tested emitter in the application', kind: 'event' },
       { mark: 'call', text: 'a route called in the tests of a service, served by another', kind: 'http' },
       { mark: 'suspect', text: 'carries only a generic route (health, status…): maybe a coincidence', kind: 'http' },
       { mark: 'outside', text: 'an HTTP call no service of the application serves: an external API', kind: 'http' },
@@ -481,7 +481,7 @@ describe('the key of the map', () => {
       { mark: 'unmeasuredCall', text: "a route of which nobody knows whether the called service's tests play it, for want of a measure in its last run", kind: 'http' },
       { mark: 'partner', text: "a project outside the application that exchanges with it, under its own application's name" },
       { mark: 'unmeasured', text: 'a service without a run: nothing to join yet' },
-      { mark: 'unproven', text: "link made by the event's name alone, since no scenario of the receiver receives a message shaped like those the emitter publishes" },
+      { mark: 'unproven', text: "link made by the message's name alone, since no scenario of the receiver receives a message shaped like those the emitter publishes" },
     ]);
   });
 
@@ -493,7 +493,7 @@ describe('the key of the map', () => {
     };
 
     expect(textsInEnglish(mapLegendOf(bare, [proofOf('content', [])]))).toEqual([
-      { mark: 'edge', text: 'an event published in the tests of a service, received in those of another', kind: 'event' },
+      { mark: 'edge', text: 'a message published in the tests of a service, received in those of another', kind: 'event' },
     ]);
   });
 });
@@ -635,7 +635,7 @@ describe('the elements of the map, by their ids', () => {
     });
   });
 
-  it('gives a shared event its trunk, and a busy arrow its routes and its line more', () => {
+  it('gives a shared message its trunk, and a busy arrow its routes and its line more', () => {
     const forked: ApplicationExchanges = {
       services: [service('orders'), service('shipping'), service('billing'), service('catalog')],
       edges: [
@@ -706,7 +706,7 @@ describe('the elements of the map, by their ids', () => {
 });
 
 describe('the elements of the map, read by their ids', () => {
-  // An event or a service named with a quote broke a selector built from its name; two arrows with the same ends read as one.
+  // A message or a service named with a quote broke a selector built from its name; two arrows with the same ends read as one.
   // The panel's own buttons keep their data-route: the script writes them, they are not the drawing.
   it('never reads the ends of an element off its drawing, only its id', () => {
     const gestures = MAP_SOURCES.map((file) => readFileSync(new URL(`../../../../../src/report/pages/application/map/${file}`, import.meta.url), 'utf8')).join('\n');

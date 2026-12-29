@@ -1,24 +1,28 @@
+import { asSuiteCode } from '../../../../support/failures/suite-code-failed';
+import { EXIT_CODE, type ExitCode } from '../../exit-code';
 import fs from 'node:fs';
 import path from 'node:path';
 import { plannedScenarioNames } from '../../../../configuration/project/run-filter';
-import { writeRunVariables } from '../../../../configuration/project/run-variables';
+import { writeReportFacts, writeRunVariables } from '../../../../configuration/project/run-variables';
 import type { ScenarioRun } from '../../../../model/facts/run/execution';
-import { fetchServedRoutes, servedRoutesNotice } from '../../../../model/facts/project/route-inventory';
+import { declaredRoutesSourceOf, fetchServedRoutes, servedRoutesNotice } from '../../../../model/facts/project/route-inventory';
 import { readRunFile, readTestRunHookFailed } from '../../../../model/facts/run/run-file';
 import { libraryPackageRoot } from '../../../../support/library-root';
 import { trimFailureMessage } from '../../../formatters/failure-trim';
 import { TestRunHooks } from '../../../formatters/test-run-hooks';
-import { announceRunEnd, migrationOutcome, prepareTypeScript, suiteAnalysis, withWayVariants } from '../run-configuration';
+import { cucumberProfilesOf } from '../run-loader';
+import { announceRunEnd, migrationOutcome, playedSourcesOf, prepareTypeScript, suiteAnalysis, withWayVariants } from '../run-configuration';
 
 type PlayedConfiguration = Awaited<ReturnType<typeof withWayVariants>>['configuration'];
 import type { RunContext } from './run-context';
 import type { PreparedRun } from './run-preparation';
 import type { RunSession } from './run-session';
+import { reportFactsOf, type ReportFactsSources } from './report-facts';
 import type { LoadedScenarios } from './scenario-loading';
 
 /** How a run ended: its exit code, and the scenarios it played when it got that far — what the verdict counts. */
 export interface PlayedRun {
-  readonly code: number;
+  readonly code: ExitCode;
   readonly runs?: readonly ScenarioRun[];
   /** Cucumber's own outcome, which a hook failing outside every scenario turns false with no scenario failed. */
   readonly succeeded?: boolean;
@@ -35,9 +39,22 @@ export async function playScenarios(prepared: PreparedRun, loaded: LoadedScenari
   const configuration = await configurationToPlay(prepared, loaded, session, context);
   // Read before the run replaces it: the last durations weigh this run's scenarios.
   const previousRuns = previousRunsOf(prepared.output.reports.runFile);
+  const lastWritten = writtenAt(prepared.output.reports.runFile);
   const planned = await plannedScenarioNames(prepared.cucumber.loadSources, configuration.sources);
-  const success = await session.playScenarios(planned, previousRuns, () => playUnlessAHookStopsIt(prepared, configuration, context.host.cwd));
-  return runOutcomeOf(prepared, loaded, { ...context, console: session.closingConsole }, success);
+  writeReportFacts(context.host.environment, reportFactsOf(reportFactsSourcesOf(prepared, context)));
+  const success = await session.playScenarios(planned, previousRuns, () => asSuiteCode(() => playUnlessAHookStopsIt(prepared, configuration, context.host.cwd)));
+  return runOutcomeOf(prepared, loaded, { ...context, console: session.closingConsole }, success, writtenAt(prepared.output.reports.runFile) !== lastWritten);
+}
+
+function reportFactsSourcesOf({ project, scope, output }: PreparedRun, { options, host }: RunContext): ReportFactsSources {
+  return {
+    scope,
+    output,
+    played: playedSourcesOf(path.resolve(project.base)),
+    profiled: (cucumberProfilesOf(options.profile) ?? []).length > 0,
+    routes: declaredRoutesSourceOf(host.cwd, options.routes.httpRoutes),
+    routesExclude: options.routes.httpExclude,
+  };
 }
 
 /** A BeforeAll that fails throws before Cucumber 12, and only reports itself from then on: the run stops the same. */
@@ -92,21 +109,28 @@ function markForTheSuite({ selection, runConfiguration }: LoadedScenarios, { opt
  * One command produces trace and model, so they cannot diverge: a model rebuilt from an old run showed static↔runtime
  * duplicates.
  */
-function runOutcomeOf(prepared: PreparedRun, loaded: LoadedScenarios, closing: RunContext, success: boolean): PlayedRun {
+function runOutcomeOf(prepared: PreparedRun, loaded: LoadedScenarios, closing: RunContext, success: boolean, written: boolean): PlayedRun {
+  const ownCode = success ? EXIT_CODE.succeeded : EXIT_CODE.projectAtFault;
+  // Nothing executed, as under a dry run: the files are the last run's, and would be read as this one's.
+  if (!written) return { code: ownCode, succeeded: success };
   const { options, console, translate } = closing;
   const { base } = prepared.project;
   const { reports, keepsSuiteModel, suiteModelHere } = prepared.output;
-  announceRunEnd({ base, reports, analysis: suiteAnalysis(base), keepsSuiteModel, suiteModelHere }, options, console, translate);
+  announceRunEnd({ base, reports, analysis: suiteAnalysis(base, path.resolve(reports.runFile)), keepsSuiteModel, suiteModelHere }, options, console, translate);
   const runFile = prepared.output.reports.runFile;
-  const code = loaded.selection.migration !== undefined ? migrationOutcome(runFile, console, translate) : success ? 0 : 1;
-  const written = fs.existsSync(runFile);
+  const code = loaded.selection.migration !== undefined ? migrationOutcome(runFile, console, translate) : ownCode;
   return {
     code,
     succeeded: success,
     page: prepared.output.reports.page,
     playedPart: prepared.scope.narrowed,
-    ...(written ? { runs: readRunFile(runFile), testRunHookFailed: readTestRunHookFailed(runFile) } : {}),
+    runs: readRunFile(runFile),
+    testRunHookFailed: readTestRunHookFailed(runFile),
   };
+}
+
+function writtenAt(file: string): number | undefined {
+  return fs.statSync(file, { throwIfNoEntry: false })?.mtimeMs;
 }
 
 /** The scenarios of the last run; none when there was none, or its file is unreadable — an estimate is not worth failing for. */

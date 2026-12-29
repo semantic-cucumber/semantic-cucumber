@@ -12,7 +12,7 @@ const FEATURE = 'Feature: Catalog\n\n  Scenario: Browse\n    Given the mug is on
 const STEPS = `import { Given } from '@semantic-cucumber/cucumber';
 
 function serveProduct(api, sku) {
-  api.readProduct.succeeds({ sku });
+  api.readProduct.succeedsWith(200, { sku });
 }
 
 Given.Fact('the mug is on sale', catalog, () => serveProduct(catalog, 'mug'));

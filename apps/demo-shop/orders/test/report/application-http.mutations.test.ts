@@ -71,7 +71,7 @@ describe('the map of an application whose service ran part of its suite', () => 
   });
 
   // Read in the code: orders publishes OrderCancelled when an order is cancelled, which place-order never does;
-  // shipping declares the event in semantics/events/orders.ts, the file named after its emitter.
+  // shipping declares the event in semantics/messages/orders.ts, the file named after its emitter.
   it('brings an event its run did not emit from the box of that service, not from a box outside the application', () => {
     const fromOutside = incomingArrows(page).map((arrow) => `${arrow.producer} → ${arrow.to}`);
     const senders = sourceBoxes(page).map((box) => box.label);

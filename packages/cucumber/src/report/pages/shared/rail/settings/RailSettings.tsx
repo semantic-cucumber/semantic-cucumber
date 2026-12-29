@@ -1,3 +1,4 @@
+import { postJson, serverReading } from '../../../../shell/served/server-request';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { localeFlag } from '../../../../ui/text/locale-flags';
 import { usePageContext } from '../../../../shell/start/page-context';
@@ -27,7 +28,7 @@ interface SettingsPanelShown {
 }
 
 function writeSetting(key: string, value: string): Promise<string | undefined> {
-  return fetch('/settings', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key, value }) }).then(
+  return postJson('/settings', { key, value }).then(
     (response) => (response.ok ? undefined : response.text().then((said) => said || String(response.status))),
     (error: unknown) => String(error),
   );
@@ -58,7 +59,7 @@ export function RailSettings({ view }: { readonly view: SettingsView }) {
   });
   // Read when opened: the server's settings, the port and the file, whichever page the panel sits on.
   const load = () => {
-    fetch(SETTINGS_ADDRESS)
+    serverReading(SETTINGS_ADDRESS)
       .then((response) => (response.ok ? (response.json() as Promise<ServerSettings>) : undefined))
       .then(
         (settings) => {

@@ -119,7 +119,12 @@ function OpenCard({ card, path, onPage }: { readonly card: FrontActionCardScreen
       </ul>
       {card.seenOnlyDisabled && (
         <div class="fh-act-apart">
-          <span {...shownAt(`${path}.seenOnlyDisabled.label`)}>{translate(card.seenOnlyDisabled.label)}</span>
+          <span
+            title={card.seenOnlyDisabled.hint && translate(card.seenOnlyDisabled.hint)}
+            {...(card.seenOnlyDisabled.hint ? { 'data-shown-title': `${path}.seenOnlyDisabled.hint` } : {})}
+            {...shownAt(`${path}.seenOnlyDisabled.label`)}
+            dangerouslySetInnerHTML={{ __html: translate(card.seenOnlyDisabled.label) }}
+          />
           <ul class="home-uncov-routes fh-act-l">
             {card.seenOnlyDisabled.actions.map((action, at) => (
               <li>

@@ -40,7 +40,7 @@ const postReview = Operation.command({
   match: { method: 'POST', path: '/products/:sku/reviews' },
 });
 
-export const catalog = Systems.ExternalAPI.create({
+export const catalog = Systems.ExternalApi.create({
   name: 'catalog',
   operations: { productsInCategory, productBySku, createProduct, repriceProduct, publishProduct, withdrawProduct, productReviews, postReview },
 });

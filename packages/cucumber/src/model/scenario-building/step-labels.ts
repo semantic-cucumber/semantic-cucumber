@@ -1,4 +1,4 @@
-import type { StepDeclaration } from '../../analysis/declarations/step-declarations';
+import type { ResolvedDeclaration } from './resolved-declaration';
 import type { StepPattern } from '../../vocabulary/steps/step-pattern';
 
 /**
@@ -18,7 +18,7 @@ export function derivedLabel(pattern: StepPattern): string {
  * shown, it labelled every branch of a setup — lists and opens included — with "a pending request {hash} on
  * order {order}"; the relation, in or out of scope, already says what counts.
  */
-export function shownScopeLabel(declaration: StepDeclaration): string | undefined {
+export function shownScopeLabel(declaration: ResolvedDeclaration): string | undefined {
   if (declaration.scopeLabel !== undefined) return declaration.scopeLabel;
   return declaration.operation === 'ResourceInScope' ? undefined : scopeLabelOf(declaration.pattern);
 }

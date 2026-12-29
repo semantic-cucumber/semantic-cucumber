@@ -3,7 +3,7 @@
  * so asking the delta again still measures from the same point.
  *
  * ```ts
- * Then.Fact('a live notification is delivered').changedIn(socket, within('20s'), (delivered) => …);
+ * Then.Fact('the parcel is labelled').changedIn(shipmentsDb.tables.shipments, within('20s'), (shipments) => shipments.updated.should.contain({ after: { status: 'labelled' } }));
  * ```
  *
  * The sentence is retried, never a slice waited for in its place: waiting for a row then asserting something else is a
@@ -15,7 +15,14 @@ export interface Within {
   readonly retryFor: number;
 }
 
-/** `within(20_000)`, `within('20s')`, `within('500ms')`. */
+/**
+ * Retries a check until it passes or the delay is over, for an effect that lands after the `When`. Written
+ * `within(20_000)`, `within('20s')` or `within('500ms')`.
+ *
+ * ```ts
+ * .createdIn(orders.tables.orders, within('5s'), (created) => created.should.haveCount(1))
+ * ```
+ */
 export function within(budget: number | `${number}s` | `${number}ms`): Within {
   return { retryFor: durationMs(budget) };
 }

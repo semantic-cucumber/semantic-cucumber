@@ -1,11 +1,13 @@
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { Plugin } from 'esbuild';
 import { defineConfig } from 'tsup';
 import { rrwebBundleEsbuildPlugin } from '../replay/build/rrweb-bundle-text';
 import { EMBEDDED_TYPESCRIPT, embedTypeScript } from './build/embedded-typescript';
+import { PUBLISHED_SCHEMA } from './src/configuration/project/schema/published-schema';
 import { reportClientBundleEsbuildPlugin } from './build/report-client-text';
 
 // Resolved from this file rather than from the working folder: the third-party notices test imports it from the root.
@@ -28,12 +30,22 @@ function digestOf(folders: readonly string[]): string {
   return hash.digest('hex').slice(0, 12);
 }
 
+/** The entry of the front loads the library beside it: bundled in, it would be a second copy, blind to the first. */
+const frontOnTheLibrary: Plugin = {
+  name: 'front-on-the-library',
+  setup(build) {
+    const library = build.initialOptions.format === 'cjs' ? './index.cjs' : './index.js';
+    build.onResolve({ filter: /^\.\.\/index$/ }, ({ importer }) => (path.basename(importer) === 'front.ts' ? { path: library, external: true } : undefined));
+  },
+};
+
 export default defineConfig({
   // One entry for the library: tsup bundles each entry on its own, so two entries sharing a module would hold two
   // copies of it, and two sets of singletons blind to each other. The formatters Cucumber loads by their subpath only
   // import pure analysis code, whose copy is harmless.
   entry: {
     index: 'src/index.ts',
+    front: 'src/entry-points/front.ts',
     'cli/main': 'src/entry-points/cli/main.ts',
     'report/execution-report': 'src/entry-points/formatters/execution-report.ts',
     'report/run-summary-formatter': 'src/entry-points/formatters/run-summary-formatter.ts',
@@ -43,15 +55,18 @@ export default defineConfig({
   format: ['esm', 'cjs'],
   // The report's stylesheets are real CSS files, inlined as text: the source stays readable, the `dist` a string.
   loader: { '.css': 'text' },
-  dts: true,
+  dts: { compilerOptions: { stripInternal: true } },
   clean: true,
+  onSuccess: async () => {
+    writeFileSync(path.join(PACKAGE_FOLDER, 'dist/schema.json'), `${JSON.stringify(PUBLISHED_SCHEMA, null, 2)}\n`);
+    embedTypeScript(PACKAGE_FOLDER);
+  },
   sourcemap: true,
   // `system` stays external and is imported at run time (combinators, drivers): a required peer, so
   // that only one instance of each system exists, the one Node resolves in the project.
   external: ['@cucumber/cucumber', '@semantic-cucumber/system'],
   // `@semantic-cucumber/replay` (a dev dependency, like sequence-format) is bundled with the rrweb text it embeds.
-  esbuildPlugins: [rrwebBundleEsbuildPlugin, reportClientBundleEsbuildPlugin],
-  onSuccess: async () => embedTypeScript(PACKAGE_FOLDER),
+  esbuildPlugins: [rrwebBundleEsbuildPlugin, reportClientBundleEsbuildPlugin, frontOnTheLibrary],
   // yaml's Node build is CommonJS and requires `process`, which the ESM bundle cannot do: its ESM build is bundled.
   esbuildOptions(options) {
     options.alias = { ...options.alias, yaml: path.join(path.dirname(createRequire(import.meta.url).resolve('yaml/package.json')), 'browser/index.js') };

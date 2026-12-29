@@ -1,11 +1,11 @@
-import { UseCases, Events, type Actor, type IncomingEvent } from '../../src/index';
+import { UseCases, Messages, type Actor, type MessageDelivery } from '../../src/index';
 
 /**
  * Compiled, never run: an action says how it is triggered.
  */
 UseCases.create({
   description: 'Read an order',
-  http: { route: { method: 'GET', path: '/orders/:id' }, access: 'authenticated', exec: (http) => http.call() },
+  http: { route: { method: 'GET', path: '/orders/:id' }, access: 'authenticated', exec: (http) => http.call({ params: { id: '1' } }) },
 });
 const placeOrder = UseCases.create({
   description: 'Place an order',
@@ -58,7 +58,7 @@ UseCases.create({ description: 'Read an order', http: { route: { method: 'GET', 
 // @ts-expect-error — httpAction is gone.
 UseCases.httpAction({ description: 'Read an order', route: 'GET /orders/:id', access: 'public', exec: () => 1 });
 
-const orderConfirmed = Events.message<{ orderId: string }>({ topic: 'inventory', event: 'OrderConfirmed', key: (payload) => payload.orderId });
+const orderConfirmed = Messages.create<{ orderId: string }>({ topic: 'inventory', name: 'OrderConfirmed', key: (payload) => payload.orderId });
 
 const notifyOrderConfirmed = UseCases.create({ description: 'Tell the customer their order is confirmed', message: orderConfirmed });
 UseCases.create({
@@ -67,20 +67,20 @@ UseCases.create({
   message: orderConfirmed,
 });
 
-declare const incoming: IncomingEvent;
+declare const incoming: MessageDelivery;
 // @ts-expect-error — the step delivers the event; the tag @use-case says which use case the scenario tests.
 void incoming.trigger(notifyOrderConfirmed, { orderId: 'o-1' });
 // @ts-expect-error — the payload is the event's.
 void incoming.deliver(orderConfirmed, { sku: 'A' });
 void incoming.deliver(orderConfirmed, { orderId: 'o-1' });
-void incoming.deliver({ event: 'OrderCancelled', topic: 'orders', key: 's-1' }, { orderId: 's-1' });
+void incoming.deliver({ name: 'OrderCancelled', topic: 'orders', key: 's-1' }, { orderId: 's-1' });
 
 declare const customer: Actor;
 // @ts-expect-error — only a message triggers it.
 void customer.performs(notifyOrderConfirmed);
 
 // @ts-expect-error — no more id nor send: the factory of the channel shapes the message.
-Events.message({ id: 'OrderConfirmed', topic: 'inventory', send: (type: string) => ({ type }) });
+Messages.create({ id: 'OrderConfirmed', topic: 'inventory', send: (type: string) => ({ type }) });
 
 // @ts-expect-error — the key reads the payload the event declares.
-Events.message<{ orderId: string }>({ topic: 'inventory', event: 'OrderConfirmed', key: (payload) => payload.sku });
+Messages.create<{ orderId: string }>({ topic: 'inventory', name: 'OrderConfirmed', key: (payload) => payload.sku });

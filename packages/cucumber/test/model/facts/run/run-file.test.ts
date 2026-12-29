@@ -3,7 +3,7 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { ScenarioRun } from '../../../../src/model/facts/run/execution';
-import { readRunAssets, readRunFile, readTestRunHookFailed, runsAsShared, writeRunFile } from '../../../../src/model/facts/run/run-file';
+import { readRunAssets, readRunFile, readRunHeldSystems, readTestRunHookFailed, runsAsShared, writeRunFile } from '../../../../src/model/facts/run/run-file';
 
 describe('run-file', () => {
   let dir: string;
@@ -26,6 +26,15 @@ describe('run-file', () => {
   it('reads back exactly what it wrote', () => {
     writeRunFile(target, runs);
     expect(readRunFile(target)).toEqual(runs);
+  });
+
+  it('reads back what the loaded steps held, and nothing for a run that does not say it', () => {
+    const heldSystems = { views: [{ system: 'db:orders', family: 'database' }], phrases: [] };
+    writeRunFile(target, runs, { heldSystems });
+    expect(readRunHeldSystems(target)).toEqual(heldSystems);
+
+    writeRunFile(target, runs);
+    expect(readRunHeldSystems(target)).toBeUndefined();
   });
 
   it('persists the shared assets of the journeys at the run level', () => {
@@ -101,34 +110,39 @@ describe('run-file', () => {
 
   it('writes a versioned file', () => {
     writeRunFile(target, runs);
-    expect(JSON.parse(fs.readFileSync(target, 'utf8')).version).toBe(2);
+    expect(JSON.parse(fs.readFileSync(target, 'utf8')).format).toBe(3);
   });
 
-  // Its replays tell no element's scope: read anyway, every page would look empty, and no number would say why.
-  it('refuses a file written before the scopes of the pages were recorded, saying to run again', () => {
-    fs.writeFileSync(target, JSON.stringify({ version: 1, runs: [{ feature: 'a', scenario: 's', line: 3, status: 'passed', durationMs: 1 }] }));
-    expect(() => readRunFile(target)).toThrow(
-      `The run file ${target} was written by an earlier version of semantic-cucumber (format 1, this one reads format 2). Run the scenarios again to write it anew.`,
-    );
+  // A published version wrote `version`: its file is refused by that number, never read as one without any.
+  it.each([
+    ['of a published version', { version: 2 }, 2],
+    ['of a later version', { format: 4 }, 4],
+  ])('refuses a file %s, whatever is read of it, and names both formats', (_origin, number, format) => {
+    fs.writeFileSync(target, JSON.stringify({ ...number, runs: [{ feature: 'a', scenario: 's', line: 3, status: 'passed', durationMs: 1 }] }));
+
+    const refused = expect.objectContaining({ file: target, format, known: 3 });
+    expect(() => readRunFile(target)).toThrow(refused);
+    expect(() => readRunAssets(target)).toThrow(refused);
+    expect(() => readTestRunHookFailed(target)).toThrow(refused);
   });
 
   it('refuses an unknown status rather than letting it through', () => {
     fs.writeFileSync(
       target,
-      JSON.stringify({ version: 2, runs: [{ feature: 'a', scenario: 's', line: 3, status: 'exploded', durationMs: 1 }] }),
+      JSON.stringify({ format: 3, runs: [{ feature: 'a', scenario: 's', line: 3, status: 'exploded', durationMs: 1 }] }),
     );
     expect(() => readRunFile(target)).toThrow(/Unreadable run file/);
   });
 
   it('refuses a file without a runs array', () => {
-    fs.writeFileSync(target, JSON.stringify({ version: 2 }));
+    fs.writeFileSync(target, JSON.stringify({ format: 3 }));
     expect(() => readRunFile(target)).toThrow(/Unreadable run file/);
   });
 
   it('refuses a run missing a field', () => {
     fs.writeFileSync(
       target,
-      JSON.stringify({ version: 2, runs: [{ feature: 'a', scenario: 's', line: 3, status: 'passed' }] }),
+      JSON.stringify({ format: 3, runs: [{ feature: 'a', scenario: 's', line: 3, status: 'passed' }] }),
     );
     expect(() => readRunFile(target)).toThrow(/Unreadable run file/);
   });

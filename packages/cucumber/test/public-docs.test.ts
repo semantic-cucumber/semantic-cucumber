@@ -11,7 +11,6 @@ const PUBLISHED_ENTRIES: Record<string, string> = {
   '@semantic-cucumber/cucumber': 'packages/cucumber/src/index.ts',
   '@semantic-cucumber/system': 'packages/system/src/index.ts',
   '@semantic-cucumber/playwright': 'packages/playwright/src/index.ts',
-  '@semantic-cucumber/otel': 'packages/otel/src/index.ts',
 };
 
 const INTERNAL_TERMS = /ia-guide|decisions\.md|docs\/evolutions|\/Users\//i;

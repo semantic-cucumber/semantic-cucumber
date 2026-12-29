@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { CATALOGS } from '../../../../src/i18n';
 import type { Choice, Prompter } from '../../../../src/entry-points/cli/generate/questions';
 import type { Exploration } from '../../../../src/entry-points/cli/generate/explorers/terminal-explorer';
 
@@ -25,9 +26,12 @@ export const INIT_SOURCE = [
   '',
 ].join('\n');
 
+export const FRONT_INIT_SOURCE = INIT_SOURCE.replace(/\bback\b/g, 'front');
+
 /** Answers given in advance, and the questions that were asked. */
 export function scriptedPrompter(
   answers: readonly (string | boolean | readonly string[])[],
+  { projectName }: { readonly projectName?: string } = {},
 ): Prompter & { readonly asked: string[]; readonly proposed: (string | undefined)[]; readonly browsed: Exploration[] } {
   const queue = [...answers];
   const browsed: Exploration[] = [];
@@ -47,6 +51,8 @@ export function scriptedPrompter(
     route: async (message: string) => next<string | undefined>(message),
     input: async (message: string, defaultValue?: string) => {
       proposed.push(defaultValue);
+      // Asked of every suite, and beside the point of most tests: the name proposed is taken.
+      if (message === CATALOGS.en['init.ask.name']) return projectName ?? defaultValue ?? '';
       return next<string>(message);
     },
     confirm: async (message: string) => next<boolean>(message),

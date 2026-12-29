@@ -12,3 +12,9 @@ export function gitRunner(root: string): GitRun {
     }
   };
 }
+
+/** The branch checked out; none on a detached HEAD or outside a repository. */
+export function branchOf(run: GitRun): string | null {
+  const branch = run(['rev-parse', '--abbrev-ref', 'HEAD'])?.trim() || null;
+  return branch === 'HEAD' ? null : branch;
+}

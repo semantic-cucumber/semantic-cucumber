@@ -7,12 +7,15 @@ import { glanceOf } from '../../../../../packages/cucumber/src/model/judgements/
 import { reportScreensOf } from '../../../../../tools/report-views/screens';
 import { reportMutations, type MutationHandle, type Shown } from '../../../../../tools/report-mutations/report-suite';
 import { staticModelOf } from '../../../../../tools/report-mutations/static-model';
+import { backWaysForwardShown, guidanceItemsShown } from '../../../../../tools/report-mutations/ways-forward';
 import type { ReportModel } from '../../../../../packages/cucumber/src/model/judgements/project/model';
 import { filterIncomplete, incompleteRows } from '../../../../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/incomplete/incomplete-reading';
 import { missingSources } from '../../../../../packages/cucumber/src/report/pages/run-report/back/home/guidance/missing-sources';
 import { boxInputsOf } from '../../../../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/scenario/box/box-inputs';
 import { operationMocksOf } from '../../../../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/apis/api-view';
 import { responseKey, servedExchangeOf } from '../../../../../packages/cucumber/src/report/pages/run-report/back/explorer/screens/apis/api-compare';
+import { departuresFromTheReference } from '../../../../../tools/report-mutations/reference-screens';
+import { homeGaugeShown } from '../../../../../tools/report-mutations/home-gauges';
 
 const orders = reportMutations('apps/demo-shop/orders', { stack: 'mysql,kafka' });
 const facts = orders.sweep.without.Then.Fact().mutants;
@@ -55,6 +58,12 @@ const twoTestGaps = orders.mutate('A product the catalogue no longer sells canno
 
 beforeAll(() => orders.play(), 20 * 60_000);
 afterAll(() => orders.cleanUp());
+
+describe('the screens of the suite as written', () => {
+  it('are those of the reference, read as a replay', () => {
+    expect(departuresFromTheReference('demo-shop-orders', orders.asPlayed)).toEqual([]);
+  });
+});
 
 describe('every fact the suite checks', () => {
   for (const mutant of facts.filter((mutant) => !onTheBus(mutant))) {
@@ -578,6 +587,49 @@ describe('the holes to fill, on the home', () => {
 
   it('name the gravest reason first, each counted in its own unit', () => {
     expect(twoTestGaps.inRuns()[0]!.mutant.model).toOfferToFillTheHoles([['unmockedQuery', 1], ['uncalledMock', 1]]);
+  });
+
+  it('name on the sheet of each reason the scenario that left it, and what it left', () => {
+    const { model, scenario } = twoTestGaps.inRuns()[0]!.mutant;
+
+    expect(guidanceItemsShown(model, 'unmockedQuery')).toEqual([{ label: scenario, detail: expect.stringContaining('readProduct') }]);
+    expect(guidanceItemsShown(model, 'uncalledMock')).toEqual([{ label: scenario, detail: expect.stringContaining('inventory') }]);
+  });
+});
+
+// The legacy route sends a quantity of 0, which place-order.ts:51 refuses on any route: the way is replayed
+// in the first scenario writing its phrase, place-order.feature:14, whose 201 it no longer gets.
+const legacyRouteRefused = orders.edited('semantics/domains/ordering/use-cases.ts', [['({ body: { sku, quantity } })', '({ body: { sku, quantity: 0 } })']]);
+
+describe('the call to action of the home', () => {
+  it('asks first to repair the way of doing that fails, and names on its sheet the way and the scenario it failed in', () => {
+    expect(backWaysForwardShown(legacyRouteRefused.report)[0]).toEqual({ kind: 'broken', count: 1 });
+    expect(guidanceItemsShown(legacyRouteRefused.report, 'broken')).toEqual([
+      { label: expect.stringContaining('“the legacy route”'), detail: expect.stringContaining('The stock is reserved, the order is confirmed') },
+    ]);
+  });
+
+  // Seven routes in openapi.json, GET /orders/{orderId} declared by no use case: six attached. POST /api/orders is called
+  // by the legacy route alone, replayed in place-order.feature:14 only, whose scenario fails: it is left uncovered, and
+  // not by a failure, the other scenarios of « Place an order » declaring it and passing.
+  it('writes under the gauge of the routes the six attached, one of them uncovered', () => {
+    expect(homeGaugeShown(legacyRouteRefused.report, 'routes')?.gap).toEqual([
+      { key: 'home.stat.routesAttached', params: { count: 6 } },
+      { key: 'home.stat.routesUncovered', params: { count: 1 } },
+    ]);
+  });
+
+  // The one expected case no scenario writes: the notFound of « Hide an order from the history », counted with the score
+  // of the suite as written (written 20 of the 21 expected). The one route no use case declares: GET /orders/{orderId}
+  // (openapi.json:132), the use cases declaring POST /orders, POST /api/orders, GET /orders and the cancel, hide and refund
+  // of /orders/:id (semantics/domains/ordering/use-cases.ts).
+  it('asks to write the expected case no scenario writes, then to attach the route no use case declares', () => {
+    expect(backWaysForwardShown(orders.report)).toEqual([
+      { kind: 'cases', count: 1 },
+      { kind: 'routes', count: 1 },
+    ]);
+    expect(guidanceItemsShown(orders.report, 'cases')).toEqual([{ label: 'Hide an order from the history', detail: 'resource not found' }]);
+    expect(guidanceItemsShown(orders.report, 'routes')).toEqual([{ label: 'GET /orders/{orderId}', detail: null }]);
   });
 });
 

@@ -459,7 +459,17 @@
    ],
    "contexts": null,
    "dependencies": null,
-   "effects": [],
+   "effects": [
+    {
+     "family": "cache",
+     "generic": false,
+     "label": "alerts.created",
+     "nature": {
+      "key": "family.cache"
+     },
+     "system": "cache:stock-alerts"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {
@@ -772,6 +782,15 @@
       "key": "family.mail"
      },
      "system": "mail:outbox"
+    },
+    {
+     "family": "cache",
+     "generic": false,
+     "label": "notified.created",
+     "nature": {
+      "key": "family.cache"
+     },
+     "system": "cache:notified"
     }
    ],
    "eyebrow": {
@@ -1039,7 +1058,17 @@
     ],
     "summary": null
    },
-   "effects": [],
+   "effects": [
+    {
+     "family": "cache",
+     "generic": false,
+     "label": "alerts.removed",
+     "nature": {
+      "key": "family.cache"
+     },
+     "system": "cache:stock-alerts"
+    }
+   ],
    "eyebrow": {
     "key": "action.dialog.eyebrow",
     "params": {
@@ -1540,6 +1569,15 @@
       "key": "family.mail"
      },
      "system": "mail:outbox"
+    },
+    {
+     "family": "cache",
+     "generic": false,
+     "label": "alerts.removed",
+     "nature": {
+      "key": "family.cache"
+     },
+     "system": "cache:stock-alerts"
     }
    ],
    "eyebrow": {

@@ -2,9 +2,10 @@ import type { System } from '../core/system';
 import type { JournalObservable } from '../core/journal';
 import { pushDriver } from '../drivers/driver-registry';
 import { SubjectObservable, type PushDriver } from './push.driver';
-import type { DeclaredView } from '../core/tables';
-import { declarationSeal, declareView, type DeclarationSeal } from '../core/view-declaration';
+import { creatableOnlyByDeclaration, declareView, type DeclarationSeal, type DeclaredView } from '../core/view-declaration';
 import type { ViewSettings } from '../core/declared-views';
+import { END_VIEW_SCENARIO, VIEW_REFUSAL, WATCH_VIEW } from '../core/view-lifecycle';
+import type { BUILT_BY_SEMANTIC_CUCUMBER } from '../core/built-by-library';
 
 /**
  * Like `MessageBusSystem`, not an observable itself: it exposes one per declared message. A pushed message is an output
@@ -20,25 +21,28 @@ export abstract class PushChannelSystem implements System {
 
   readonly family = 'push';
 
+  declare readonly [BUILT_BY_SEMANTIC_CUCUMBER]: true;
+
   protected constructor(seal: DeclarationSeal, declaration: PushChannelDeclaration<MessageDeclarations>) {
     declareView(this, seal, 'PushChannel', declaration);
   }
 
   /**
+   * @internal
    * Called by the library before each scenario's first step and its measure: after the suite's hooks, which may set up
    * what the server needs to accept the client. Idempotent: push systems share the scenario's connection.
    */
-  async watch(): Promise<void> {
+  async [WATCH_VIEW](): Promise<void> {
     await pushDriver().watch();
   }
 
-  /** Why the scenario's connection was refused, undefined when it opened: the library says it at the end of the run. */
-  refusal(): string | undefined {
+  /** @internal Why the scenario's connection was refused, undefined when it opened: the library says it at the end of the run. */
+  [VIEW_REFUSAL](): string | undefined {
     return pushDriver().refusal();
   }
 
-  /** Called by the library once the scenario's measures are read: the next scenario opens its own connection. */
-  async endScenario(): Promise<void> {
+  /** @internal Called by the library once the scenario's measures are read: the next scenario opens its own connection. */
+  async [END_VIEW_SCENARIO](): Promise<void> {
     await pushDriver().endScenario();
   }
 
@@ -47,20 +51,35 @@ export abstract class PushChannelSystem implements System {
     return pushDriver();
   }
 
+  /**
+   * The base class of a system with methods of your own, instantiated by `create()`.
+   *
+   * ```ts
+   * class Live extends Systems.PushChannel.with({ name: 'live', messages }) {}
+   * const live = Live.create();
+   * ```
+   */
   static with<T extends MessageDeclarations>(declaration: PushChannelDeclaration<T>): DeclaredView<PushChannelSystem, { readonly messages: MessageGroup<T> }> {
     class Declared extends PushChannelSystem {
       override readonly name = declaration.name;
       readonly messages = declareMessages(this.name, declaration.messages);
 
-      constructor() {
-        super(declarationSeal(), declaration);
+      constructor(seal: DeclarationSeal) {
+        super(seal, declaration);
       }
     }
-    return Declared;
+    return creatableOnlyByDeclaration(Declared);
   }
 
+  /**
+   * Declares a system in one call, when it needs no method of your own. Otherwise extend `with(…)`.
+   *
+   * ```ts
+   * const live = Systems.PushChannel.create({ name: 'live', messages });
+   * ```
+   */
   static create<T extends MessageDeclarations>(declaration: PushChannelDeclaration<T>): PushChannelSystem & { readonly messages: MessageGroup<T> } {
-    return new (PushChannelSystem.with(declaration))();
+    return PushChannelSystem.with(declaration).create();
   }
 }
 
@@ -82,14 +101,14 @@ export interface MessageDeclaration<E = unknown> {
  * typed as declared — the type is the project's word for what its own client sets beside the subject:
  *
  * ```ts
- * orderShipped: message<ShippedNews>('orderShipped'),
+ * orderShipped: pushMessage<ShippedNews>('orderShipped'),
  * ```
  *
  * `decode` takes the body apart when it is an envelope of the project's own.
  */
-export function message<P = unknown>(subject: string): MessageDeclaration<P>;
-export function message<E>(subject: string, decode: (body: unknown) => E): MessageDeclaration<E>;
-export function message<E>(subject: string, decode?: (body: unknown) => E): MessageDeclaration<E | unknown> {
+export function pushMessage<P = unknown>(subject: string): MessageDeclaration<P>;
+export function pushMessage<E>(subject: string, decode: (body: unknown) => E): MessageDeclaration<E>;
+export function pushMessage<E>(subject: string, decode?: (body: unknown) => E): MessageDeclaration<E | unknown> {
   return { subject, decode: decode ?? ((body) => body) };
 }
 

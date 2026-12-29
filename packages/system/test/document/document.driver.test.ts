@@ -8,7 +8,6 @@ function fakeClient(collections: Record<string, Row[]>) {
   const seen = {
     deletedFilters: [] as Record<string, unknown>[],
     findFilters: [] as Record<string, unknown>[],
-    pipelines: [] as (readonly Record<string, unknown>[])[],
   };
   let closed = false;
 
@@ -23,10 +22,6 @@ function fakeClient(collections: Record<string, Row[]>) {
       find(filter) {
         seen.findFilters.push(filter);
         return { async toArray() { return documents.filter((doc) => matches(doc, filter)); } };
-      },
-      aggregate(pipeline) {
-        seen.pipelines.push(pipeline);
-        return { async toArray() { return [{ _id: null, n: documents.length, h: 99 }]; } };
       },
       async insertMany(docs) {
         documents.push(...(docs as Row[]));
@@ -55,7 +50,7 @@ describe('DocumentDriver on Mongo', () => {
       product: [{ id: 'p1', owner: 'u1' }, { id: 'p2', owner: 'u2' }],
     });
 
-    const rows = await new DocumentDriver(client).rows('product', { owner: 'u1' });
+    const rows = await DocumentDriver.of(client).rows('product', { owner: 'u1' });
 
     expect(rows).toEqual([{ id: 'p1', owner: 'u1' }]);
     expect(seen.findFilters[0]).toEqual({ owner: 'u1' });
@@ -64,7 +59,7 @@ describe('DocumentDriver on Mongo', () => {
   it('reads a whole collection without a condition', async () => {
     const { client } = fakeClient({ product: [{ id: 'p1' }, { id: 'p2' }] });
 
-    const rows = await new DocumentDriver(client).rows('product');
+    const rows = await DocumentDriver.of(client).rows('product');
 
     expect(rows).toHaveLength(2);
   });
@@ -73,7 +68,7 @@ describe('DocumentDriver on Mongo', () => {
     const collections: Record<string, Row[]> = { product: [] };
     const { client } = fakeClient(collections);
 
-    await new DocumentDriver(client).insert('product', { id: 'p1', owner: 'u1' });
+    await DocumentDriver.of(client).insert('product', { id: 'p1', owner: 'u1' });
 
     expect(collections.product).toEqual([{ id: 'p1', owner: 'u1' }]);
   });
@@ -84,7 +79,7 @@ describe('DocumentDriver on Mongo', () => {
     };
     const { client, seen } = fakeClient(collections);
 
-    await new DocumentDriver(client).deleteAll('product', { owner: 'u1' });
+    await DocumentDriver.of(client).deleteAll('product', { owner: 'u1' });
 
     expect(seen.deletedFilters[0]).toEqual({ owner: 'u1' });
     expect(collections.product).toEqual([{ id: 'p2', owner: 'u2' }]);
@@ -94,7 +89,7 @@ describe('DocumentDriver on Mongo', () => {
     const collections: Record<string, Row[]> = { product: [{ id: 'p1' }, { id: 'p2' }] };
     const { client } = fakeClient(collections);
 
-    await new DocumentDriver(client).deleteAll('product');
+    await DocumentDriver.of(client).deleteAll('product');
 
     expect(collections.product).toEqual([]);
   });
@@ -102,7 +97,7 @@ describe('DocumentDriver on Mongo', () => {
   it('closes the client it was given', async () => {
     const { client, wasClosed } = fakeClient({});
 
-    await new DocumentDriver(client).close();
+    await DocumentDriver.of(client).close();
 
     expect(wasClosed()).toBe(true);
   });
@@ -112,7 +107,7 @@ describe('DocumentDriver on Mongo', () => {
     it('returns only the documents that appeared since the mark', async () => {
       const product: Row[] = [{ id: 'p1', owner: 'u1' }];
       const { client } = fakeClient({ product });
-      const slice = new DocumentDriver(client).table('product', { owner: 'u1' });
+      const slice = DocumentDriver.of(client).table('product', { owner: 'u1' });
 
       const mark = await slice.mark();
       product.push({ id: 'p2', owner: 'u1' });
@@ -126,14 +121,14 @@ describe('DocumentDriver on Mongo', () => {
     it('is named after its collection, for diagnostics', async () => {
       const { client } = fakeClient({ product: [] });
 
-      expect(new DocumentDriver(client).table('product').name).toBe('mongo:product');
+      expect(DocumentDriver.of(client).table('product').name).toBe('mongo:product');
     });
 
     // Without a key, an updated document counts as a removal and an addition; with it, as an update.
     it('follows the declared key to tell what the same document is', async () => {
       const product: Row[] = [{ id: 'p1', statut: 'listed' }];
       const { client } = fakeClient({ product });
-      const driver = new DocumentDriver(client);
+      const driver = DocumentDriver.of(client);
 
       const byContent = driver.table('product');
       const byKey = driver.table('product', {}, 'id');
@@ -155,7 +150,7 @@ describe('DocumentDriver on Mongo', () => {
 describe('DocumentDriver on nested documents', () => {
   it('inserts a nested document as it is, without a cast', async () => {
     const { client } = fakeClient({});
-    const driver = new DocumentDriver(client);
+    const driver = DocumentDriver.of(client);
 
     await driver.insert('products', { sku: 'p1', product: { warehouse_id: 'W-1', states: [{ name: 'listed' }] } });
 
@@ -165,22 +160,9 @@ describe('DocumentDriver on nested documents', () => {
   it('passes a path filter to the server as it is', async () => {
     const { client, seen } = fakeClient({ products: [] });
 
-    await new DocumentDriver(client).rows('products', { 'product.warehouse_id': 'W-1' });
+    await DocumentDriver.of(client).rows('products', { 'product.warehouse_id': 'W-1' });
 
     expect(seen.findFilters[0]).toEqual({ 'product.warehouse_id': 'W-1' });
-  });
-
-  it('fingerprints a collection by count and a sum of document hashes, computed by the server', async () => {
-    const { client, seen } = fakeClient({ products: [{ sku: 'p1' }, { sku: 'p2' }] });
-
-    const slice = new DocumentDriver(client).table('products', { warehouseId: 'W-1' });
-    const fingerprint = (slice as { fingerprint?: () => Promise<string> }).fingerprint;
-
-    expect(await fingerprint!()).toBe('2:99');
-    expect(seen.pipelines[0]).toEqual([
-      { $match: { warehouseId: 'W-1' } },
-      { $group: { _id: null, n: { $sum: 1 }, h: { $sum: { $toHashedIndexKey: '$$ROOT' } } } },
-    ]);
   });
 });
 
@@ -195,7 +177,7 @@ describe('DocumentDriver on an engine without fingerprint', () => {
       close: async () => undefined,
     };
 
-    const slice = new DocumentDriver(client).table('products');
+    const slice = DocumentDriver.of(client).table('products');
 
     expect(slice.fingerprint).toBeUndefined();
     expect(slice.name).toBe('memory:products');

@@ -12,9 +12,9 @@ import { isolatedEnvironment } from './semantic-cucumber';
 const FORMATTER_OPTIONS = JSON.stringify({ out: 'reports/semantic-report.html', run: 'reports/semantic-exec.json' });
 
 /** The project's own Cucumber command, with the library's formatter, as a team writes it in its script. */
-function ownCucumber(project: ScratchProject, more: readonly string[] = []): Promise<ProcessOutcome> {
+function ownCucumber(project: ScratchProject, more: readonly string[] = [], formatterOptions: string = FORMATTER_OPTIONS): Promise<ProcessOutcome> {
   const [command, args] = packageBin('@cucumber/cucumber', 'cucumber-js', [
-    'features', '--import', 'steps/**/*.ts', '--format', '@semantic-cucumber/cucumber/execution-report', '--format-options', FORMATTER_OPTIONS, ...more,
+    'features', '--import', 'steps/**/*.ts', '--format', '@semantic-cucumber/cucumber/execution-report', '--format-options', formatterOptions, ...more,
   ]);
   return runProcess(command, args, { cwd: project.root, env: { ...isolatedEnvironment(project), NODE_OPTIONS: '--import tsx', SEMANTIC_CUCUMBER_NO_REGISTRY: '' }, timeoutMs: SCENARIO_TIMEOUT_MS });
 }
@@ -30,6 +30,64 @@ function filesBelow(folder: string): Record<string, string> {
       .map((file) => [path.relative(folder, file), fs.readFileSync(file, 'utf8')]),
   );
 }
+
+describe('cucumber-js on a project whose configuration holds a misspelt key', () => {
+  it(
+    'says it once',
+    async () => {
+      const project = ScratchProject.create('own-misspelt', { ...cucumberSuite(), 'semantic-cucumber.json': JSON.stringify({ sequenceTrce: 'trace.ndjson' }) });
+      try {
+        const { exitCode, stderr } = await ownCucumber(project);
+
+        expect(exitCode).toBe(0);
+        expect(stderr.match(/sequenceTrce is not read/g)).toHaveLength(1);
+      } finally {
+        project.remove();
+      }
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+});
+
+describe('cucumber-js told by the formatter to keep no model', () => {
+  it(
+    'writes the page and the run file, and no model',
+    async () => {
+      const project = ScratchProject.create('own-no-model', cucumberSuite());
+      try {
+        const { exitCode, stderr } = await ownCucumber(project, [], JSON.stringify({ ...(JSON.parse(FORMATTER_OPTIONS) as object), model: false }));
+
+        expect(exitCode).toBe(0);
+        expect(stderr).not.toContain('is not read');
+        expect(Object.keys(filesBelow(path.join(project.root, 'reports'))).sort()).toEqual(['semantic-exec.json', 'semantic-report.html']);
+      } finally {
+        project.remove();
+      }
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+});
+
+describe("cucumber-js with report options the formatter does not read as written", () => {
+  it.each([
+    ['refuses one of the wrong type', { open: 'yes' }, 'open must be a boolean (true or false), and it is a string.'],
+    ['names the one a misspelt option meant', { ruot: 'test' }, 'ruot is not read. Did you mean root?'],
+  ])(
+    '%s',
+    async (_, options, said) => {
+      const project = ScratchProject.create('own-options', cucumberSuite());
+      try {
+        const { exitCode, stderr } = await ownCucumber(project, [], JSON.stringify({ out: 'reports/semantic-report.html', ...options }));
+
+        expect(stderr).toContain(said);
+        expect(exitCode === 0).toBe(!('open' in options));
+      } finally {
+        project.remove();
+      }
+    },
+    SCENARIO_TIMEOUT_MS,
+  );
+});
 
 describe("cucumber-js --dry-run, the library's formatter in its command", () => {
   let project: ScratchProject;

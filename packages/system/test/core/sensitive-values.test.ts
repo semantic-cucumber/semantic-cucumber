@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
+import { EXPECTED_RULE } from '../../src/core/expected-rule';
 import { REDACTED, declareSecretNames, isMaskedField, isSensitiveName, secretNameProblems, withoutSecrets } from '../../src/core/sensitive-values';
 
 const aToken = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjLTEifQ.c2lnbmF0dXJl';
@@ -29,6 +30,65 @@ describe('the field of an object', () => {
     expect(isMaskedField({ name: 'session', value: 'v' }, 'name', 'session')).toBe(false);
   });
 
+  it('is masked as the value of an entry of the browser storage, read as { key, value }', () => {
+    expect(withoutSecrets([{ key: 'access_token', value: 'opaque' }, { key: 'sid', value: 'opaque' }, { key: 'pref.theme', value: 'dark' }])).toEqual([
+      { key: 'access_token', value: REDACTED },
+      { key: 'sid', value: REDACTED },
+      { key: 'pref.theme', value: 'dark' },
+    ]);
+  });
+
+  // The rule promises a sensitive name is masked wherever it stands: a branch for one shape must not lose it in another.
+  it.each(['password', 'accessToken', 'clientSecret', 'X-Api-Key', 'JSESSIONID', 'PHPSESSID', 'ASP.NET_SessionId', 'laravel_session', '_csrf', 'pin'])('is masked under %s in every shape an object gives it', (name) => {
+    const shapes = (value: string) => [
+      { [name]: value },
+      { order: { [name]: value } },
+      { orders: [{ [name]: value }] },
+      { headers: { [name]: value } },
+      { storage: { [name]: value } },
+      { cookies: { [name]: value } },
+      { session: { cookies: { [name]: value } } },
+      { cookies: { name, value } },
+      { cookies: { first: { name, value } } },
+      { cookies: [{ name, value }] },
+      [{ name, value }],
+      [{ key: name, value }],
+    ];
+
+    expect(withoutSecrets(shapes('opaque-value'))).toEqual(shapes(REDACTED));
+  });
+
+  it('is masked among the cookies whatever the type of its value, an empty one kept', () => {
+    expect(withoutSecrets({ cookies: { pin: 1234, accessToken: ['opaque'], refreshToken: '', theme: 'dark' } })).toEqual({
+      cookies: { pin: REDACTED, accessToken: REDACTED, refreshToken: '', theme: 'dark' },
+    });
+  });
+
+  it('is masked among the cookies with all that a whole cookie says of it', () => {
+    expect(withoutSecrets({ cookies: { session: { value: 'opaque', path: '/' }, accessToken: { value: 'opaque' }, theme: { value: 'dark' } } })).toEqual({
+      cookies: { session: REDACTED, accessToken: REDACTED, theme: { value: 'dark' } },
+    });
+  });
+
+  it('is masked among the cookies an object gives by its own serialization', () => {
+    expect(withoutSecrets({ cookies: { toJSON: () => ({ accessToken: 'opaque', session: 'opaque' }) } })).toEqual({ cookies: { accessToken: REDACTED, session: REDACTED } });
+  });
+
+  it('is masked as a session cookie under the prefix a browser protects', () => {
+    expect(withoutSecrets({ cookies: { '__Host-session': 'opaque', '__Secure-PHPSESSID': 'opaque' } })).toEqual({ cookies: { '__Host-session': REDACTED, '__Secure-PHPSESSID': REDACTED } });
+  });
+
+  it('is kept among the cookies as a rule a Then expects, which carries no value', () => {
+    const rule = { [EXPECTED_RULE]: { written: 'ValueIs.present()', nature: 'a constraint of a Then', mockLimit: 'never by a constraint of ValueIs', verifiedInThen: 'it', carriesWrittenValues: false } };
+
+    expect(withoutSecrets({ cookies: { accessToken: rule } })).toEqual({ cookies: { accessToken: rule } });
+    expect(withoutSecrets({ cookies: rule })).toEqual({ cookies: rule });
+  });
+
+  it('is kept under a business name that ends as a session does', () => {
+    expect(withoutSecrets([{ name: 'yogaSession', value: 'Tuesday' }])).toEqual([{ name: 'yogaSession', value: 'Tuesday' }]);
+  });
+
   it('is masked as a session cookie among the cookies, and kept as a session elsewhere', () => {
     expect(withoutSecrets({ cookies: { session: 'opaque', theme: 'dark' }, session: 'S-42' })).toEqual({ cookies: { session: REDACTED, theme: 'dark' }, session: 'S-42' });
   });
@@ -46,6 +106,18 @@ describe('the field of an object', () => {
 });
 
 describe('a value as a run publishes it', () => {
+  it('keeps a rule a Then expects as it is, wherever it stands, even under a sensitive name, when it carries no value the author wrote', () => {
+    const rule = { [EXPECTED_RULE]: { written: 'ValueIs.present()', nature: 'a constraint of a Then', mockLimit: 'never by a constraint of ValueIs', verifiedInThen: 'it', carriesWrittenValues: false } };
+
+    expect(withoutSecrets({ order: { reference: rule, password: rule } }).order).toEqual({ reference: rule, password: rule });
+  });
+
+  it('masks a rule that carries values the author wrote under a sensitive name, as it masks those values', () => {
+    const rule = { [EXPECTED_RULE]: { written: 'ValueIs.oneOf("hunter2")', nature: 'a constraint of a Then', mockLimit: 'never by a constraint of ValueIs', verifiedInThen: 'it', carriesWrittenValues: true } };
+
+    expect(withoutSecrets({ login: rule, password: rule })).toEqual({ login: rule, password: REDACTED });
+  });
+
   it('masks a field under a sensitive name whatever its depth and its type, and keeps the others', () => {
     expect(withoutSecrets({ email: 'alice@demo-shop.test', password: 'correct horse', account: { password_hash: 'h', name: 'Alice', vault: { secret: 1234 } }, credentials: { user: 'alice' } })).toEqual({
       email: 'alice@demo-shop.test',
@@ -211,6 +283,14 @@ describe('the names a project declares', () => {
     expect(withoutSecrets([{ name: 'sid', value: 'v' }, { name: 'session', value: 'v' }])).toEqual([{ name: 'sid', value: 'v' }, { name: 'session', value: REDACTED }]);
   });
 
+  it('decide of a cookie by its whole name, prefix included', () => {
+    declareSecretNames({ mask: ['__Host-cart'], show: ['__Host-accessToken'] });
+    const cookies = { '__Host-cart': 'v', '__Host-accessToken': 'v' };
+
+    expect(withoutSecrets({ cookies })).toEqual({ cookies: { '__Host-cart': REDACTED, '__Host-accessToken': 'v' } });
+    expect(withoutSecrets(Object.entries(cookies).map(([name, value]) => ({ name, value })))).toEqual([{ name: '__Host-cart', value: REDACTED }, { name: '__Host-accessToken', value: 'v' }]);
+  });
+
   it('are forgotten when a project declares none', () => {
     declareSecretNames({ mask: ['exchangeCode'], show: ['searchToken'] });
     declareSecretNames({});
@@ -238,5 +318,91 @@ describe('the names of a project that cannot be used', () => {
 
   it('name what is both masked and shown, whatever its case and its dashes', () => {
     expect(secretNameProblems({ mask: ['search-token'], show: ['searchToken'] })).toEqual([{ kind: 'inBothLists', name: 'search-token' }]);
+  });
+});
+
+describe('the credentials of an address', () => {
+  it.each([
+    ['a token alone', 'https://ghp_x1@host/shop.git', `https://${REDACTED}@host/shop.git`],
+    ['a password that holds an @', 'https://agent:p@ss@host/orders', `https://${REDACTED}@host/orders`],
+    ['in a sentence', 'fetch of https://ghp_x1@host failed', `fetch of https://${REDACTED}@host failed`],
+    ['of a broker', 'amqp://agent:pass@broker:5672', `amqp://${REDACTED}@broker:5672`],
+    ['a password that holds an @, outside of the web', 'amqp://agent:p@ss@broker:5672', `amqp://${REDACTED}@broker:5672`],
+    ['of a cache, without a user', 'redis://:s3cr3t@cache:6379', `redis://${REDACTED}@cache:6379`],
+    ['of a channel', 'wss://ghp_x1@live.example/feed', `wss://${REDACTED}@live.example/feed`],
+    ['a password that holds a quote', "amqp://agent:p'w\"x>y@broker:5672", `amqp://${REDACTED}@broker:5672`],
+    ['a password that starts as a port', 'postgres://app:2024,Prod@db/orders', `postgres://${REDACTED}@db/orders`],
+    ['a password that starts as a port, before a host and its port', 'amqp://app:2024;Prod@broker:5672', `amqp://${REDACTED}@broker:5672`],
+    ['a token that holds a comma', 'https://to,ken@host/shop.git', `https://${REDACTED}@host/shop.git`],
+    ['in a list of brokers', 'amqp://agent:pass@broker:5672;mailto:bob@x.example', `amqp://${REDACTED}@broker:5672;mailto:bob@x.example`],
+    ['whatever the case of its scheme', 'HTTPS://ghp_x1@host/shop.git', `HTTPS://${REDACTED}@host/shop.git`],
+  ])('are masked, %s', (_which, written, published) => {
+    expect(withoutSecrets(written)).toBe(published);
+  });
+
+  it.each([['the user every host of repositories shares', 'ssh://git@host/shop.git'], ['an address of mail in a query', 'http://host/customers?mail=a@b.example'], ['an address of mail in a path', 'http://host/customers/a@b.example'], ['an address of mail in a query without a path', 'http://host?mail=a@b.example'], ['an address of mail beside an address with a port', 'https://shop.example:8443,bob@x.example'], ['an address of mail in a query after a port', 'http://localhost:4200?mail=a@b.example'], ['a rule after an address with a port, in a stylesheet', 'url(https://cdn.example:8443)}@media print{}'], ['a scope of packages', 'https://cdn.example/@shop/pay'], ['an address of mail beside an address, in a list', 'https://shop.example,alice@x.example'], ['an address of mail after an address, in a page', 'https://shop.example<br>help@shop.example'], ['a rule after an address, in a stylesheet', 'url(https://cdn.example)}@media print{}'], ['an address of mail after an address, between quotes', '"https://shop.example" "alice@x.example"']])('leaves shown %s', (_which, written) => {
+    expect(withoutSecrets(written)).toBe(written);
+  });
+});
+
+describe('a secret in an address a longer text holds', () => {
+  it.each([
+    ['a stylesheet', 'a{background:url("/a.png?token=t-1")}b{color:red}', `a{background:url("/a.png?token=${REDACTED}")}b{color:red}`],
+    ['a page', '<a href="/pay?api_key=k-1&total=12">Pay</a>', `<a href="/pay?api_key=${REDACTED}&total=12">Pay</a>`],
+    ['a stylesheet that quotes no address', 'a{background:url(/a.png?token=t-1)}b{color:red}', `a{background:url(/a.png?token=${REDACTED})}b{color:red}`],
+    ['a list of images', '/a.png?token=t-1, /b.png 2x', `/a.png?token=${REDACTED}, /b.png 2x`],
+  ])('is masked alone, the text of %s kept', (_where, written, published) => {
+    expect(withoutSecrets(written)).toBe(published);
+    expect(withoutSecrets(published)).toBe(published);
+  });
+
+  it.each([
+    ["GET /login?password=p'a)bc", `GET /login?password=${REDACTED}`],
+    ['GET /back?code=4/0Ab(cd)ef&state=1', `GET /back?code=${REDACTED}&state=1`],
+    ['opened "/login?password=p\'a)bc" twice', `opened "/login?password=${REDACTED}" twice`],
+    ["opened '/login?password=p'a)bc' twice", `opened '/login?password=${REDACTED}' twice`],
+    ['{\\"href\\":\\"/pay?token=t-1\\",\\"total\\":12}', `{\\"href\\":\\"/pay?token=${REDACTED}\\",\\"total\\":12}`],
+  ])('is masked whole when it holds a quote or a bracket, %s', (written, published) => {
+    expect(withoutSecrets(written)).toBe(published);
+  });
+
+  it('is looked for in a text of any length', () => {
+    expect(withoutSecrets(`/a?x=${'y'.repeat(12_000_000)}&token=t-1`).endsWith(`&token=${REDACTED}`)).toBe(true);
+  });
+
+  it('is masked whole in a form body, whatever characters its value holds', () => {
+    expect(withoutSecrets(`email=a&password=p'a,b)c`)).toBe(`email=a&password=${REDACTED}`);
+  });
+});
+
+describe('a secret written in XML or in a multipart body', () => {
+  const part = (name: string, value: string, extraHeader = '') => `--b\r\nContent-Disposition: form-data; name="${name}"\r\n${extraHeader}\r\n${value}\r\n`;
+
+  it('is masked as the content of an element named after it, its attributes and prefix kept', () => {
+    expect(withoutSecrets('<login><user>ada</user><password>hunter2</password></login>')).toBe(
+      '<login><user>ada</user><password><redacted></password></login>',
+    );
+    expect(withoutSecrets('<wsse:Password Type="text">hunter2</wsse:Password>')).toBe('<wsse:Password Type="text"><redacted></wsse:Password>');
+    expect(withoutSecrets('<apiKey><![CDATA[hu<nter2]]></apiKey>')).toBe('<apiKey><redacted></apiKey>');
+    expect(withoutSecrets('<password>\n  <![CDATA[hunter2]]>\n</password>')).toBe('<password><redacted></password>');
+    expect(withoutSecrets('<ns.a:password>hunter2</ns.a:password>')).toBe('<ns.a:password><redacted></ns.a:password>');
+  });
+
+  it('is masked as the value of a part named after it, the other parts kept', () => {
+    const sent = `${part('user', 'ada')}${part('password', 'hunter2')}${part('token', 'first\r\nsecond', 'Content-Type: text/plain\r\n')}--b--`;
+
+    expect(withoutSecrets(sent)).toBe(
+      `${part('user', 'ada')}${part('password', '<redacted>')}${part('token', '<redacted>', 'Content-Type: text/plain\r\n')}--b--`,
+    );
+  });
+
+  it('is masked in a part the body was cut in', () => {
+    expect(withoutSecrets('Content-Disposition: form-data; name="password"\r\n\r\nhunter2')).not.toContain('hunter2');
+  });
+
+  it('leaves an empty element and an empty part as they are', () => {
+    const sent = `<password></password>${part('password', '')}${part('user', 'ada')}--b--`;
+
+    expect(withoutSecrets(sent)).toBe(sent);
   });
 });

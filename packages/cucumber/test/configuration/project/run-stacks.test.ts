@@ -21,6 +21,10 @@ describe('choosing the stacks of a run', () => {
     });
   });
 
+  it.each(['constructor', 'toString'])('refuses the undeclared stack %s, a name every object carries', (name) => {
+    expect(() => resolveStack({ stacks: STACKS }, [name])).toThrow(`Unknown stack "${name}"`);
+  });
+
   it('plays the stacks the command line names, over the default', () => {
     expect(resolveStack({ stacks: STACKS, defaultStack: 'mysql' }, ['postgres'])?.vars['DATABASE_URL']).toBe(
       'postgres://shop:shop@localhost:5433/shop',

@@ -5,7 +5,11 @@ import { NO_STACK } from '../../../../configuration/project/run-timings';
 import { configurationFingerprint } from '../../environment/environment-identity';
 import { stopKeptEnvironment } from '../../environment/environment-keeper';
 import { planEnvironment, type EnvironmentPlan } from '../../environment/environment-reuse';
-import type { EnvironmentSessionFile } from '../../environment/environment-session';
+import type { MessageKey, Translate } from '../../../../i18n';
+import { shownPath } from '../../../../configuration/project/shown-path';
+import { ServiceUnavailable } from '../../../../support/failures/service-unavailable';
+import type { Console } from '../../console';
+import type { EnvironmentSession, EnvironmentSessionFile } from '../../environment/environment-session';
 import { answersHealth, codeStateOf, planLines } from '../../environment/kept-environment';
 import type { MountVariables } from '../mount-variables';
 import { isContinuousIntegration } from '../run-serving';
@@ -39,10 +43,18 @@ export async function environmentPlanOf(
     pid: host.pid,
     now: host.now,
     healthy: answersHealth,
-    stop: (session) => stopKeptEnvironment(session, environmentLog),
+    stop: (session) => stopForThisRun(session, environmentLog, console, translate),
   });
   for (const line of planLines(plan, translate)) console.out(line);
   return plan;
+}
+
+async function stopForThisRun(session: EnvironmentSession, log: string, console: Console, translate: Translate<MessageKey>): Promise<void> {
+  try {
+    if ((await stopKeptEnvironment(session, log)) === 'folderGone') console.err(translate('run.keptFolderGone', { project: session.project }));
+  } catch (error) {
+    throw new ServiceUnavailable(translate('run.keptEnvironmentStays', { project: session.project, reason: error instanceof Error ? error.message : String(error), log: shownPath(log) }));
+  }
 }
 
 export function environmentIdentityOf(

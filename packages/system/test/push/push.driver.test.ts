@@ -1,7 +1,7 @@
 import { subscribe, unsubscribe } from 'node:diagnostics_channel';
 import { afterEach, describe, expect, it } from 'vitest';
 import { PushDriver } from '../../src/push/push.driver';
-import { PushChannelSystem, message } from '../../src/push/push';
+import { PushChannelSystem, pushMessage } from '../../src/push/push';
 import { Drivers } from '../../src/drivers/drivers';
 import { useDrivers, forgetDrivers, pushDriver } from '../../src/drivers/driver-registry';
 import { Systems } from '../../src/index';
@@ -9,6 +9,7 @@ import type { PushClient, PushedMessage } from '../../src/push/push-client';
 import { SENT_TO_SERVICE_CHANNEL } from '../../src/core/sent-to-service';
 import { sentOf } from '../../src/core/journal';
 import { connectionRefused, isChannelNotObserved } from '../../src/push/channel-not-observed';
+import { END_VIEW_SCENARIO, WATCH_VIEW } from '../../src/core/view-lifecycle';
 
 function fakeClient() {
   let deliver: ((message: PushedMessage) => void) | null = null;
@@ -37,7 +38,7 @@ describe('PushDriver', () => {
   // A connection taken after the act would miss what it pushed, and two openings would double every message.
   it('opens the connection only once, even when called several times', async () => {
     const { client, opens } = fakeClient();
-    const driver = new PushDriver(client);
+    const driver = PushDriver.of(client);
 
     await driver.watch();
     await driver.watch();
@@ -48,7 +49,7 @@ describe('PushDriver', () => {
   describe('a subject as an observable slice', () => {
     it('returns only the messages that appeared since the mark', async () => {
       const { client, push } = fakeClient();
-      const driver = new PushDriver(client);
+      const driver = PushDriver.of(client);
       await driver.watch();
       push('orderStatusUpdated', { orderId: 'order-1' });
 
@@ -63,7 +64,7 @@ describe('PushDriver', () => {
 
     it('ignores what is pushed under another subject', async () => {
       const { client, push } = fakeClient();
-      const driver = new PushDriver(client);
+      const driver = PushDriver.of(client);
       await driver.watch();
 
       const subject = driver.subject('orderStatusUpdated');
@@ -77,7 +78,7 @@ describe('PushDriver', () => {
     // domain calls a notification.
     it('returns what the project decodes', async () => {
       const { client, push } = fakeClient();
-      const driver = new PushDriver(client);
+      const driver = PushDriver.of(client);
       await driver.watch();
 
       const subject = driver.subject(
@@ -93,13 +94,13 @@ describe('PushDriver', () => {
     it('is named after the subject, prefixed by the transport', () => {
       const { client } = fakeClient();
 
-      expect(new PushDriver(client).subject('productRemoved').name).toBe('ws:productRemoved');
+      expect(PushDriver.of(client).subject('productRemoved').name).toBe('ws:productRemoved');
     });
 
     // Emptying during an observation fails the delta rather than falsifying it.
     it('refuses to measure when the collector was emptied in between', async () => {
       const { client, push } = fakeClient();
-      const driver = new PushDriver(client);
+      const driver = PushDriver.of(client);
       await driver.watch();
       push('orderStatusUpdated', {});
 
@@ -113,7 +114,7 @@ describe('PushDriver', () => {
 
   it('collects everything received, all subjects together', async () => {
     const { client, push } = fakeClient();
-    const driver = new PushDriver(client);
+    const driver = PushDriver.of(client);
     await driver.watch();
 
     push('productCreated', { a: 1 });
@@ -125,7 +126,7 @@ describe('PushDriver', () => {
   it('closes the client it was given', async () => {
     const { client, wasClosed } = fakeClient();
 
-    await new PushDriver(client).close();
+    await PushDriver.of(client).close();
 
     expect(wasClosed()).toBe(true);
   });
@@ -140,7 +141,7 @@ describe('pushDriver (registry)', () => {
 
   it('returns the injected driver', () => {
     const { client } = fakeClient();
-    const driver = new PushDriver(client);
+    const driver = PushDriver.of(client);
     useDrivers({ push: driver });
 
     expect(pushDriver()).toBe(driver);
@@ -163,7 +164,7 @@ describe('Systems.PushChannel', () => {
     const { client, opens } = fakeClient();
     useDrivers({ push: Drivers.push(client) });
 
-    await Systems.PushChannel.create({ name: 'push:client', messages: {} }).watch();
+    await Systems.PushChannel.create({ name: 'push:client', messages: {} })[WATCH_VIEW]();
 
     expect(opens()).toBe(1);
   });
@@ -172,24 +173,24 @@ describe('Systems.PushChannel', () => {
   it('names its messages after itself and their subject as soon as it is built, before any driver', () => {
     forgetDrivers();
 
-    const push = Systems.PushChannel.create({ name: 'push:customer', messages: { granted: message('supportAccessGranted') } });
+    const push = Systems.PushChannel.create({ name: 'push:customer', messages: { granted: pushMessage('supportAccessGranted') } });
 
     expect(push.messages.granted.name).toBe('push:customer:supportAccessGranted');
   });
 
   it('keeps the behaviour a subclass of with adds', () => {
-    class CustomerPush extends Systems.PushChannel.with({ name: 'push:customer', messages: { granted: message('supportAccessGranted') } }) {
+    class CustomerPush extends Systems.PushChannel.with({ name: 'push:customer', messages: { granted: pushMessage('supportAccessGranted') } }) {
       grantedName(): string {
         return this.messages.granted.name;
       }
     }
 
-    expect(new CustomerPush().grantedName()).toBe('push:customer:supportAccessGranted');
+    expect(CustomerPush.create().grantedName()).toBe('push:customer:supportAccessGranted');
   });
 
   it('throws a clear sentence on the first mark when no driver is plugged in', async () => {
     forgetDrivers();
-    const push = Systems.PushChannel.create({ name: 'push:client', messages: { orderStatus: message<{ orderId: string }>('orderStatusUpdated') } });
+    const push = Systems.PushChannel.create({ name: 'push:client', messages: { orderStatus: pushMessage<{ orderId: string }>('orderStatusUpdated') } });
 
     await expect(push.messages.orderStatus.mark()).rejects.toThrow(/driver.*push/i);
   });
@@ -197,11 +198,11 @@ describe('Systems.PushChannel', () => {
   // Built at import, before initSemantics injects the driver: the journal reads it on use only.
   it('resolves the driver on use and returns only the payload of the messages of its subject', async () => {
     const { client, push } = fakeClient();
-    const view = Systems.PushChannel.create({ name: 'push:client', messages: { orderStatus: message<{ orderId: string }>('orderStatusUpdated') } });
+    const view = Systems.PushChannel.create({ name: 'push:client', messages: { orderStatus: pushMessage<{ orderId: string }>('orderStatusUpdated') } });
 
-    const driver = new PushDriver(client);
+    const driver = PushDriver.of(client);
     useDrivers({ push: driver });
-    await view.watch();
+    await view[WATCH_VIEW]();
 
     const mark = await view.messages.orderStatus.mark();
     push('orderStatusUpdated', { orderId: 'o1' });
@@ -216,9 +217,9 @@ describe('Systems.PushChannel', () => {
     useDrivers({ push: Drivers.push(client) });
     const view = Systems.PushChannel.create({
       name: 'push:client',
-      messages: { removed: message('productRemoved', (body) => (body as { data: { sku: string } }).data.sku) },
+      messages: { removed: pushMessage('productRemoved', (body) => (body as { data: { sku: string } }).data.sku) },
     });
-    await view.watch();
+    await view[WATCH_VIEW]();
 
     const mark = await view.messages.removed.mark();
     push('productRemoved', { data: { sku: 'p1' } });
@@ -231,9 +232,9 @@ describe('Systems.PushChannel', () => {
     useDrivers({ push: Drivers.push(client) });
     const view = Systems.PushChannel.create({
       name: 'push:client',
-      messages: { removed: message('productRemoved', (body) => (body as { data: { sku: string } }).data.sku) },
+      messages: { removed: pushMessage('productRemoved', (body) => (body as { data: { sku: string } }).data.sku) },
     });
-    await view.watch();
+    await view[WATCH_VIEW]();
 
     push('productRemoved', { data: { sku: 'p0' } });
     const mark = await view.messages.removed.mark();
@@ -265,7 +266,7 @@ describe('a push view that sends to the server', () => {
 
   it('hands the subject and the body to the client, on the connection the views share', async () => {
     const { client, sent, opens } = sendingClient();
-    const driver = new PushDriver(client);
+    const driver = PushDriver.of(client);
     await driver.watch();
 
     await driver.send('mute', { orderId: 'o-1' });
@@ -280,7 +281,7 @@ describe('a push view that sends to the server', () => {
     const listener = (message: unknown) => announced.push(message);
     subscribe(SENT_TO_SERVICE_CHANNEL, listener);
     try {
-      await new PushDriver(client).send('mute', { orderId: 'o-1' });
+      await PushDriver.of(client).send('mute', { orderId: 'o-1' });
     } finally {
       unsubscribe(SENT_TO_SERVICE_CHANNEL, listener);
     }
@@ -291,7 +292,7 @@ describe('a push view that sends to the server', () => {
   it('opens the connection first when nothing opened it yet', async () => {
     const { client, sent, opens } = sendingClient();
 
-    await new PushDriver(client).send('mute', { orderId: 'o-1' });
+    await PushDriver.of(client).send('mute', { orderId: 'o-1' });
 
     expect(opens()).toBe(1);
     expect(sent).toHaveLength(1);
@@ -306,7 +307,7 @@ describe('a push view that sends to the server', () => {
       }
     }
 
-    await new LiveChannel().mute('o-1');
+    await LiveChannel.create().mute('o-1');
 
     expect(sent).toEqual([{ subject: 'mute', body: { orderId: 'o-1' } }]);
   });
@@ -314,7 +315,7 @@ describe('a push view that sends to the server', () => {
   it('names the port to complete when the client only receives', async () => {
     const { client } = fakeClient();
 
-    await expect(new PushDriver(client).send('mute', { orderId: 'o-1' })).rejects.toThrow(
+    await expect(PushDriver.of(client).send('mute', { orderId: 'o-1' })).rejects.toThrow(
       'The push client cannot send "mute": give it a send(subject, body) method.',
     );
   });
@@ -324,7 +325,7 @@ describe('a connection that drops', () => {
   // Without it, every absence of a push would pass and every expected push would fail as "nothing received".
   it('fails every later read, naming the cut instead of reading an empty channel', async () => {
     const { client, drop } = fakeClient();
-    const driver = new PushDriver(client);
+    const driver = PushDriver.of(client);
     await driver.watch();
     const subject = driver.subject('orderShipped');
 
@@ -336,7 +337,7 @@ describe('a connection that drops', () => {
 
   it('keeps the first cause when the client reports the end twice', async () => {
     const { client, drop } = fakeClient();
-    const driver = new PushDriver(client);
+    const driver = PushDriver.of(client);
     await driver.watch();
 
     drop('The push channel ws://live closed (code 1006).');
@@ -347,7 +348,7 @@ describe('a connection that drops', () => {
 
   it('is not a connection the library closed itself', async () => {
     const { client } = fakeClient();
-    const driver = new PushDriver(client);
+    const driver = PushDriver.of(client);
     await driver.watch();
 
     await driver.close();
@@ -372,14 +373,14 @@ describe('a connection the server refuses', () => {
 
   // A scenario that never looks at the channel, a dependency's outage for one, must still be able to pass.
   it('lets the scenario go on, the watch resolving', async () => {
-    const driver = new PushDriver(refusingClient().client);
+    const driver = PushDriver.of(refusingClient().client);
 
     await expect(driver.watch()).resolves.toBeUndefined();
   });
 
   // A missing client package or a wrong transport is a setup to fix, not a server's answer: it fails as it did.
   it('still fails the watch on an error that is no refusal', async () => {
-    const driver = new PushDriver({
+    const driver = PushDriver.of({
       async open() {
         throw new Error('Install socket.io-client: npm i -D socket.io-client');
       },
@@ -391,7 +392,7 @@ describe('a connection the server refuses', () => {
   });
 
   it('marks a subject without reading the channel, for the act to begin', async () => {
-    const driver = new PushDriver(refusingClient().client);
+    const driver = PushDriver.of(refusingClient().client);
     await driver.watch();
 
     await expect(driver.subject('orderShipped').mark()).resolves.toEqual({ at: 0 });
@@ -399,7 +400,7 @@ describe('a connection the server refuses', () => {
 
   // An empty channel would make every absence pass: nobody listened.
   it('fails every read of a subject, naming the refusal and that nothing pushed can be checked', async () => {
-    const driver = new PushDriver(refusingClient().client);
+    const driver = PushDriver.of(refusingClient().client);
     await driver.watch();
     const subject = driver.subject('orderShipped');
     const mark = await subject.mark();
@@ -412,7 +413,7 @@ describe('a connection the server refuses', () => {
   });
 
   it('fails a read with an error the observation tells apart', async () => {
-    const driver = new PushDriver(refusingClient().client);
+    const driver = PushDriver.of(refusingClient().client);
     await driver.watch();
 
     const error = await driver.subject('orderShipped').since({ at: 0 }).catch((caught: unknown) => caught);
@@ -422,14 +423,14 @@ describe('a connection the server refuses', () => {
   });
 
   it('fails a send, naming the refusal', async () => {
-    const driver = new PushDriver(refusingClient().client);
+    const driver = PushDriver.of(refusingClient().client);
 
     await expect(driver.send('mute', {})).rejects.toThrow('refused the connection (401 Unauthorized)');
   });
 
   it('gives the refusal for the end of the run to announce, and forgets it with the scenario', async () => {
     const { client, opens } = refusingClient();
-    const driver = new PushDriver(client);
+    const driver = PushDriver.of(client);
     await driver.watch();
 
     expect(driver.refusal()).toBe('The push channel http://live refused the connection (401 Unauthorized).');
@@ -445,7 +446,7 @@ describe('a connection the server refuses', () => {
 describe('a connection per scenario', () => {
   it('opens a new connection for the next scenario, empty of what the last one received', async () => {
     const { client, push, opens, wasClosed } = fakeClient();
-    const driver = new PushDriver(client);
+    const driver = PushDriver.of(client);
     await driver.watch();
     push('orderShipped', { orderId: 'o-1' });
 
@@ -471,7 +472,7 @@ describe('a connection per scenario', () => {
       },
       async close() {},
     };
-    const driver = new PushDriver(client);
+    const driver = PushDriver.of(client);
     await driver.watch();
     await driver.endScenario();
     await driver.watch();
@@ -484,7 +485,7 @@ describe('a connection per scenario', () => {
 
   it('still says a connection cut during the scenario that follows', async () => {
     const { client, drop } = fakeClient();
-    const driver = new PushDriver(client);
+    const driver = PushDriver.of(client);
     await driver.watch();
     await driver.endScenario();
     await driver.watch();
@@ -497,7 +498,7 @@ describe('a connection per scenario', () => {
   it('closes nothing for a scenario that never opened it', async () => {
     const { client, opens, wasClosed } = fakeClient();
 
-    await new PushDriver(client).endScenario();
+    await PushDriver.of(client).endScenario();
 
     expect(opens()).toBe(0);
     expect(wasClosed()).toBe(false);
@@ -505,15 +506,15 @@ describe('a connection per scenario', () => {
 
   it('ends the scenario of the connection a push view reads, once for every view', async () => {
     const { client, opens } = fakeClient();
-    useDrivers({ push: new PushDriver(client) });
-    const live = Systems.PushChannel.create({ name: 'live', messages: { shipped: message<{ orderId: string }>('orderShipped') } });
-    const account = Systems.PushChannel.create({ name: 'account', messages: { muted: message<{ orderId: string }>('orderMuted') } });
+    useDrivers({ push: PushDriver.of(client) });
+    const live = Systems.PushChannel.create({ name: 'live', messages: { shipped: pushMessage<{ orderId: string }>('orderShipped') } });
+    const account = Systems.PushChannel.create({ name: 'account', messages: { muted: pushMessage<{ orderId: string }>('orderMuted') } });
 
-    await live.watch();
-    await account.watch();
-    await live.endScenario();
-    await account.endScenario();
-    await live.watch();
+    await live[WATCH_VIEW]();
+    await account[WATCH_VIEW]();
+    await live[END_VIEW_SCENARIO]();
+    await account[END_VIEW_SCENARIO]();
+    await live[WATCH_VIEW]();
 
     expect(opens()).toBe(2);
     forgetDrivers();

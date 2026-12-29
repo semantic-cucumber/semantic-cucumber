@@ -1,4 +1,5 @@
-import type { Instant, InstantExpectation } from '@semantic-cucumber/system';
+import type { DateConstraint, LengthConstraint, NoneOfConstraint, NumberConstraint, OneOfConstraint, PresenceConstraint } from '../../vocabulary/expected-values/value-is';
+import type { Instant, InstantExpectation } from '../../vocabulary/time/instant';
 import { assertionEvidence } from './assertion-evidence';
 import { assertContains } from './collection-checks';
 import type { ExpectedTable } from '../front/expected-element';
@@ -18,18 +19,26 @@ export type Subset<T> = [T] extends [never]
     ? Readonly<Record<string, unknown>>
     : FieldSubset<T>;
 
-// Below the top level, an untyped field accepts any expected value — it is not a record.
-type FieldSubset<T> = unknown extends T
-  ? unknown
-  : T extends readonly (infer Element)[]
-    ? readonly FieldSubset<Element>[]
-    : T extends Date
-      ? Date | InstantExpectation
-      : T extends object
-        ? { readonly [K in keyof T]?: FieldSubset<T[K]> }
-        : T extends string
-          ? string | RegExp | InstantExpectation
-          : Widened<T>;
+// Below the top level, an untyped field accepts any expected value — it is not a record. Any field may be expected
+// present, absent or null, a type of row often forgetting that a column is nullable; the other constraints of
+// `ValueIs` only where their type is read.
+type FieldSubset<T> = unknown extends T ? unknown : PresenceConstraint | TypedFieldSubset<T>;
+
+type TypedFieldSubset<T> = T extends readonly (infer Element)[]
+  ? readonly FieldSubset<Element>[] | LengthConstraint
+  : T extends Date
+    ? Date | InstantExpectation | DateConstraint
+    : T extends object
+      ? { readonly [K in keyof T]?: FieldSubset<T[K]> }
+      : T extends string
+        ? string | RegExp | InstantExpectation | DateConstraint | OneOfConstraint<string> | NoneOfConstraint<string>
+        : T extends number
+          ? number | NumberConstraint | OneOfConstraint<number> | NoneOfConstraint<number>
+          : T extends bigint
+            ? bigint | NumberConstraint
+            : T extends boolean
+              ? boolean | OneOfConstraint<boolean> | NoneOfConstraint<boolean>
+              : Widened<T>;
 
 // A leaf is widened to its primitive: the expected value usually comes from the phrase, a string
 // that cannot be known at compile time to be one of a column's literal values.

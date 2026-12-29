@@ -1,11 +1,11 @@
 import { inspect } from 'node:util';
+import { isValueConstraint, type DateConstraint, type NumberConstraint, type NoneOfConstraint, type OneOfConstraint, type PresenceConstraint } from '../../vocabulary/expected-values/value-is';
+import { Instant, InstantBound, isInstantExpectation, type InstantExpectation } from '../../vocabulary/time/instant';
 import { capitalizeFirst } from '../../support/text/capitalize-first';
 import { differingKeys, exactDifferences, formatValue } from '../front/closest-element';
 import { expectedListOf, type ExpectedElement } from '../front/expected-element';
 import { assertAllCarry, assertAtLeast, assertContains, assertCount, assertEmpty, assertExactly, assertExactlyInOrder } from '../fact-checks/collection-checks';
-import { Instant, InstantBound, type InstantExpectation } from '@semantic-cucumber/system';
-import { isInstantExpectation } from '@semantic-cucumber/system/internal';
-import { equalsDeep, fieldHoldingABound, fieldHoldingAnExpression, isKeyed, isPartialRecord, matchesDeep, sameValue } from '../fact-checks/deep-subset';
+import { equalsDeep, fieldHolding, isFieldless, isKeyed, isPartialRecord, matchesDeep, sameValue } from '../fact-checks/deep-subset';
 import { type Expected, type ExpectedTable, type Subset, type Whole, type Widened } from '../fact-checks/row-match';
 import { isShownByAView, observed, type Subject } from './observed';
 import { isWholeReading, rootProvenance, type AttemptReading, type Provenance } from './provenance';
@@ -14,30 +14,58 @@ import { check } from './verification';
 
 interface FreeCheck<Observed> {
   // Not `void` alone: a function that returns its verdict would then compile, and its false pass for a success.
+  /** Your own assertions. The function fails by throwing, and returns nothing. */
   satisfy(verify: (observed: Observed) => void | undefined): void;
 }
 
 export interface CollectionVocabulary<Element = unknown, Seen = Element> extends FreeCheck<readonly Seen[]> {
+  /**
+   * One element carries the expected fields, extra fields accepted. Given a list, each entry has its own element,
+   * in any order, and other elements are accepted.
+   */
   contain(expected: Expected<Element>): void;
+  /** As many elements as expected, one for each, in any order. Extra fields of an element are accepted. */
   containExactly(expected: readonly NoInfer<Subset<Element>>[] | ExpectedTable): void;
+  /** As `containExactly`, and in the same order. */
   containExactlyInOrder(expected: readonly NoInfer<Subset<Element>>[] | ExpectedTable): void;
+  /** Every element carries the expected fields, extra fields accepted. Fails on an empty list. */
   allMatch(expected: NoInfer<Subset<Element>>): void;
+  /** Exactly this number of elements. */
   haveCount(expected: number): void;
+  /** This number of elements or more. The number is at least 1. */
   haveAtLeast(minimum: number): void;
+  /** No element at all. */
   beEmpty(): void;
 }
 
 export interface ObjectVocabulary<Observed = unknown, Seen = Observed> extends FreeCheck<Seen> {
-  match(expected: NoInfer<Subset<Observed>>): void;
+  /** The object carries the expected fields, extra fields accepted. A list inside it is given whole, in any order. */
+  match(expected: NoInfer<Exclude<Subset<Observed>, PresenceConstraint>>): void;
+  /** Every field and no other, at every depth. The order of lists does not matter. To check some fields, use `match`. */
   equal(expected: NoInfer<Whole<Observed>>): void;
 }
 
-// A text is matched by an expression or an instant, a date by an instant; a value read without its type by either.
-type ExpressionOf<Value> = unknown extends Value ? RegExp | InstantExpectation : Value extends string ? RegExp | InstantExpectation : Value extends Date ? InstantExpectation : never;
+// A text is matched by an expression or an instant, a date by an instant, each by the constraints of its type; a value
+// read without its type by any.
+type ExpressionOf<Value> = unknown extends Value
+  ? RegExp | InstantExpectation | PresenceConstraint | NumberConstraint | DateConstraint | OneOfConstraint<string | number | boolean> | NoneOfConstraint<string | number | boolean>
+  : Value extends string
+    ? RegExp | InstantExpectation | PresenceConstraint | DateConstraint | OneOfConstraint<string> | NoneOfConstraint<string>
+    : Value extends Date
+      ? InstantExpectation | PresenceConstraint | DateConstraint
+      : Value extends number
+        ? PresenceConstraint | NumberConstraint | OneOfConstraint<number> | NoneOfConstraint<number>
+        : Value extends bigint
+          ? PresenceConstraint | NumberConstraint
+          : Value extends boolean
+            ? PresenceConstraint | OneOfConstraint<boolean> | NoneOfConstraint<boolean>
+            : PresenceConstraint;
 
 /** The checks of a value no view can show: a text, a number, a date, bytes, nothing. */
 export interface ValueVocabulary<Value = unknown> extends FreeCheck<Value> {
+  /** The whole value. An `Instant` is compared within one second, and `now` accepts any time since the start of the `When`. */
   equal(expected: NoInfer<Widened<Value>> | (Value extends string | Date ? Instant : never)): void;
+  /** The value matches an expression, an instant or a `ValueIs` constraint. */
   match(expression: ExpressionOf<Value>): void;
 }
 
@@ -110,6 +138,7 @@ function valueVocabulary(value: unknown, provenance: Provenance): ValueVocabular
 function assertSameValue(value: unknown, expected: unknown): void {
   if (expected instanceof RegExp && typeof value === 'string') throw new Error('The expected value is an expression, and equal compares whole values. Use match.');
   if (expected instanceof InstantBound) throw new Error('The expected value is a bound, and equal compares whole values. Use match.');
+  if (isValueConstraint(expected)) throw new Error('The expected value is a constraint, and equal compares whole values. Use match.');
   // A value written within a second of the instant is that instant: a column often keeps whole seconds only.
   if (expected instanceof Instant) {
     if (!matchesDeep(value, expected)) throw new Error(`Expected ${formatValue(expected)}, read ${formatValue(value)}.`);
@@ -121,6 +150,10 @@ function assertSameValue(value: unknown, expected: unknown): void {
 
 function assertMatchedBy(value: unknown, expected: unknown): void {
   if (isKeyed(value) && isPartialRecord(expected)) return void assertCarries(value, expected);
+  if (isValueConstraint(expected)) {
+    if (!matchesDeep(value, expected)) throw new Error(`Expected a value ${formatValue(expected)}, read ${formatValue(value)}.`);
+    return;
+  }
   if (isInstantExpectation(expected)) {
     if (!matchesDeep(value, expected)) throw new Error(`Expected a date ${formatValue(expected)}, read ${formatValue(value)}.`);
     return;
@@ -131,10 +164,10 @@ function assertMatchedBy(value: unknown, expected: unknown): void {
 
 function collectionVocabulary(elements: readonly unknown[], { view, provenance }: Subject): CollectionVocabulary {
   return refusingTheOtherNature(provenance, A_LIST, {
-    contain: (expected) => check(provenance, 'contain', () => assertContains(elements, verifyingSomething(expected)), 'kept'),
-    containExactly: (expected) => check(provenance, 'containExactly', () => assertExactly(elements, expectedList(expected)), elements),
-    containExactlyInOrder: (expected) => check(provenance, 'containExactlyInOrder', () => assertExactlyInOrder(elements, expectedList(expected)), elements),
-    allMatch: (expected) => check(provenance, 'allMatch', () => assertAllCarry(elements, expected), elements),
+    contain: (expected) => check(provenance, 'contain', () => assertContains(elements, refusingFieldless(verifyingSomething(expected))), 'kept'),
+    containExactly: (expected) => check(provenance, 'containExactly', () => assertExactly(elements, comparingList(expected)), elements),
+    containExactlyInOrder: (expected) => check(provenance, 'containExactlyInOrder', () => assertExactlyInOrder(elements, comparingList(expected)), elements),
+    allMatch: (expected) => check(provenance, 'allMatch', () => assertAllCarry(elements, refusingFieldless(expected)), elements),
     haveCount: (expected) => check(provenance, 'haveCount', () => ofASelection(provenance, assertCount(elements, expected, provenance.selection)), elements),
     haveAtLeast: (minimum) => check(provenance, 'haveAtLeast', () => ofASelection(provenance, assertAtLeast(elements, oneAtLeast(minimum), provenance.selection)), elements),
     beEmpty: () => check(provenance, 'beEmpty', () => assertEmpty(elements), elements),
@@ -166,19 +199,26 @@ function refusingTheOtherNature<Vocabulary extends object>(provenance: Provenanc
 
 function assertCarries(observed: object, expected: unknown): readonly unknown[] {
   const wanted = oneExpectedObject(expected);
+  refusingFieldless(wanted);
   if (!matchesDeep(observed, wanted)) throw new Error(`It differs on — ${differingKeys(observed, wanted).join('; ')}.`);
   return [observed];
 }
 
 function assertIs(observed: object, expected: unknown): readonly unknown[] {
   const wanted = oneExpectedObject(expected);
-  const expressionField = fieldHoldingAnExpression(wanted);
-  if (expressionField !== undefined) throw new Error(`The expected value gives an expression for ${expressionField}, and equal compares whole values. Use match.`);
-  const boundField = fieldHoldingABound(wanted);
-  if (boundField !== undefined) throw new Error(`The expected value gives a bound for ${boundField}, and equal compares whole values. Use match.`);
+  for (const [rule, isRule] of RULES_EQUAL_REFUSES) {
+    const field = fieldHolding(wanted, isRule);
+    if (field !== undefined) throw new Error(`The expected value gives ${rule} for ${field}, and equal compares whole values. Use match.`);
+  }
   if (!equalsDeep(observed, wanted)) throw new Error(`It differs on — ${exactDifferences(observed, wanted).join('; ')}.`);
   return [observed];
 }
+
+const RULES_EQUAL_REFUSES: readonly (readonly [string, (value: unknown) => boolean])[] = [
+  ['an expression', (value) => value instanceof RegExp],
+  ['a bound', (value) => value instanceof InstantBound],
+  ['a constraint', isValueConstraint],
+];
 
 function oneExpectedObject(expected: unknown): Readonly<Record<string, unknown>> {
   if (isPartialRecord(expected)) return expected;
@@ -192,6 +232,14 @@ function verifyingSomething(expected: unknown): unknown {
   return expected;
 }
 
+// A partial comparison reads the fields expected: with none, anything passes.
+function refusingFieldless(expected: unknown): unknown {
+  if ([expected].flat().some(isFieldless)) {
+    throw new Error('An expected object has no field, so it compares nothing. Give the fields to compare. To count elements, use haveCount. To verify that an object has no field, call equal on that object.');
+  }
+  return expected;
+}
+
 function oneAtLeast(minimum: number): number {
   if (minimum < 1) throw new Error(`At least ${minimum} element(s) is true of any collection, so nothing would be verified.`);
   return minimum;
@@ -200,6 +248,12 @@ function oneAtLeast(minimum: number): number {
 function expectedList(expected: unknown): readonly ExpectedElement[] {
   const list = expectedListOf(expected);
   if (list === undefined) throw new Error('The expected value is no list. Give an array or the DataTable of the step.');
+  return list;
+}
+
+function comparingList(expected: unknown): readonly ExpectedElement[] {
+  const list = expectedList(expected);
+  refusingFieldless(list.map((element) => element.value));
   return list;
 }
 
