@@ -158,7 +158,7 @@ describe('a Cucumber command among others', () => {
     expect(patchCucumberCommand('(cd back && cucumber-js --require steps/a.ts) && npm run clean', patch)).toBe(`(cd back && ${patchedOptions('steps/a.ts')}) && npm run clean`);
   });
 
-  it.each([`--name "a && b; c"`, `--name 'a | b'`, String.raw`--name a\;b`, '--name "$(cat name | head -1)"', '--name $(cat name | head -1)', '2>&1'])('keeps %s among its options', (option) => {
+  it.each([`--name "a && b; c"`, `--name 'a | b'`, String.raw`--name a\;b`, '--name "$(cat name | head -1)"', '--name $(cat name | head -1)', '--name `cat name | head -1`', String.raw`--name a\(b\)`, '2>&1'])('keeps %s among its options', (option) => {
     expect(patchCucumberCommand(`cucumber-js --require steps/a.ts ${option} && npm run clean`, patch)).toBe(`${patchedOptions(`steps/a.ts ${option}`)} && npm run clean`);
   });
 

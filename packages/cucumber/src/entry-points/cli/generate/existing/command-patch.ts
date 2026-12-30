@@ -74,17 +74,22 @@ function splitAtCucumber(command: string): CucumberCommandParts | undefined {
   return { launcher: command.slice(0, end), options: command.slice(end, optionsEnd), rest: command.slice(optionsEnd) };
 }
 
-/**
- * Where the shell stops giving arguments to the command: at `&&`, `||`, `;`, `|`, `&`, at the parenthesis that closes a
- * subshell or at a comment. Quoted or escaped, they are text; the `&` of `2>&1` belongs to a redirection.
- */
+const ESCAPED = String.raw`\\[\s\S]`;
+const QUOTED = String.raw`'[^']*'|"(?:\\[\s\S]|[^"\\])*"|\x60(?:\\[\s\S]|[^\x60\\])*\x60`;
+const REDIRECTION = '[<>]&|&>';
+const OPENING_PARENTHESIS = String.raw`(?<openingParenthesis>\()`;
+const CLOSING_PARENTHESIS = String.raw`(?<closingParenthesis>\s*\))`;
+const COMMAND_END_MARK = String.raw`(?<commandEndMark>\s*[;|&]|\s+#)`;
+const SHELL_SYNTAX = new RegExp([ESCAPED, QUOTED, REDIRECTION, OPENING_PARENTHESIS, CLOSING_PARENTHESIS, COMMAND_END_MARK].join('|'), 'g');
+
+/** Where the shell stops giving arguments to the command: at an end mark, or at the parenthesis that closes its subshell. */
 function endOfOptions(options: string): number {
-  const token = /\\[\s\S]|'[^']*'|"(?:\\[\s\S]|[^"\\])*"|\$?\(|[<>]&|&>|\s*(?:[;|&)]|\s#)/g;
-  let depth = 0;
-  for (const { 0: read, index } of options.matchAll(token)) {
-    if (read.endsWith('(')) depth += 1;
-    else if (/^\s*\)$/.test(read) && depth > 0) depth -= 1;
-    else if (depth === 0 && /^\s*(?:[;|&)]|\s#)$/.test(read)) return index;
+  let openParentheses = 0;
+  for (const { index, groups = {} } of options.matchAll(SHELL_SYNTAX)) {
+    const { openingParenthesis, closingParenthesis, commandEndMark } = groups;
+    if (openingParenthesis !== undefined) openParentheses += 1;
+    else if (closingParenthesis !== undefined && openParentheses > 0) openParentheses -= 1;
+    else if ((closingParenthesis ?? commandEndMark) !== undefined && openParentheses === 0) return index;
   }
   return options.length;
 }
