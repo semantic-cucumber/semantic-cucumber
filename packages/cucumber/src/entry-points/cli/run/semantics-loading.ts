@@ -2,9 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { MessageKey, Translate } from '../../../i18n';
 import { withSemanticsLoaded } from '../generate/existing/command-patch';
+import { splitAtCucumber } from '../generate/existing/cucumber-command-line';
 import { projectRootOf } from '../../../support/project-root';
 import { SEMANTICS_GLOB, SEMANTICS_GLOB_WITH_TESTS } from '../../../configuration/project/semantics-glob';
-import { CUCUMBER_RUNNER, projectCucumberCommands, type CucumberCommand } from '../generate/existing/suite-detection';
+import { projectCucumberCommands, type CucumberCommand } from '../generate/existing/suite-detection';
 
 /** A Cucumber command that loads `semantics/` wrongly, and what to change. */
 export interface UnloadedSemantics {
@@ -84,11 +85,10 @@ function readsCommandOrConfiguration(projectRoot: string, command: CucumberComma
   }
 }
 
-// Read after the runner: node's own `--import tsx` loads no steps.
-function loadsSteps(command: CucumberCommand): boolean {
-  const runner = CUCUMBER_RUNNER.exec(command.command);
-  const options = runner === null ? command.command : command.command.slice(runner.index + runner[0].length);
-  return /--(?:require|import)(?:\s|=)/.test(options) || command.configurationFile !== undefined;
+// Read among Cucumber's own options: node's `--import tsx`, before them, loads no steps, nor does the command that follows.
+function loadsSteps({ command, configurationFile }: CucumberCommand): boolean {
+  const options = splitAtCucumber(command)?.options ?? command;
+  return /--(?:require|import)(?:\s|=)/.test(options) || configurationFile !== undefined;
 }
 
 function loadsSemantics(projectRoot: string, command: CucumberCommand): boolean {

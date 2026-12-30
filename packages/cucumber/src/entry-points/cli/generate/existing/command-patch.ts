@@ -1,6 +1,6 @@
 import { REPORT_PAGE, RUN_FILE } from '../../../../configuration/project/reports-layout';
 import { REPORT_FORMATTER, type LoadFlag } from './cucumber-configuration';
-import { CUCUMBER_RUNNER } from './suite-detection';
+import { splitAtCucumber } from './cucumber-command-line';
 
 /** What a suite's own Cucumber command needs to run its semantic steps and write the report. */
 export interface CommandPatch {
@@ -55,43 +55,6 @@ export function withSemanticsLoaded(command: string, semanticsGlob: string, conf
   const parts = splitAtCucumber(command);
   if (parts === undefined) return command;
   return `${parts.launcher}${loadingSemantics(parts.options, { semanticsGlob, root: '', reports: '' }, configurationFlag, quoting)}${parts.rest}`;
-}
-
-interface CucumberCommandParts {
-  /** Up to the runner included: the environment, node and its `--import` that loads a module into Node, the runner. */
-  readonly launcher: string;
-  /** What Cucumber itself receives. */
-  readonly options: string;
-  /** From the space before what ends the command on (` && npm run clean`): another command, given nothing. */
-  readonly rest: string;
-}
-
-function splitAtCucumber(command: string): CucumberCommandParts | undefined {
-  const cucumber = CUCUMBER_RUNNER.exec(command);
-  if (cucumber === null) return undefined;
-  const end = cucumber.index + cucumber[0].length;
-  const optionsEnd = end + endOfOptions(command.slice(end));
-  return { launcher: command.slice(0, end), options: command.slice(end, optionsEnd), rest: command.slice(optionsEnd) };
-}
-
-const ESCAPED = String.raw`\\[\s\S]`;
-const QUOTED = String.raw`'[^']*'|"(?:\\[\s\S]|[^"\\])*"|\x60(?:\\[\s\S]|[^\x60\\])*\x60`;
-const REDIRECTION = '[<>]&|&>';
-const OPENING_PARENTHESIS = String.raw`(?<openingParenthesis>\()`;
-const CLOSING_PARENTHESIS = String.raw`(?<closingParenthesis>\s*\))`;
-const COMMAND_END_MARK = String.raw`(?<commandEndMark>\s*[;|&]|\s+#)`;
-const SHELL_SYNTAX = new RegExp([ESCAPED, QUOTED, REDIRECTION, OPENING_PARENTHESIS, CLOSING_PARENTHESIS, COMMAND_END_MARK].join('|'), 'g');
-
-/** Where the shell stops giving arguments to the command: at an end mark, or at the parenthesis that closes its subshell. */
-function endOfOptions(options: string): number {
-  let openParentheses = 0;
-  for (const { index, groups = {} } of options.matchAll(SHELL_SYNTAX)) {
-    const { openingParenthesis, closingParenthesis, commandEndMark } = groups;
-    if (openingParenthesis !== undefined) openParentheses += 1;
-    else if (closingParenthesis !== undefined && openParentheses > 0) openParentheses -= 1;
-    else if ((closingParenthesis ?? commandEndMark) !== undefined && openParentheses === 0) return index;
-  }
-  return options.length;
 }
 
 function loadingSemantics(options: string, patch: CommandPatch, configurationFlag: LoadFlag | undefined, quoting: ShellQuoting): string {
