@@ -125,8 +125,15 @@ function afterBlanks(text: string, from: number): number {
   }
 }
 
-// `=>` reads one way only, as an arrow: read as an equals sign and a close too, a long text would be tried in every way.
-const WITHIN_TYPE_ARGUMENTS = String.raw`=>|=(?!>)|[^<>=]`;
+// The apostrophe of a comment has no pair on its line: it is read alone.
+function quotedTextOrUnpairedQuote(quote: string): string {
+  const upToItsPair = String.raw`(?:\\.|[^${quote}\\\n])*${quote}`;
+  return `${quote}${upToItsPair}|${quote}(?!${upToItsPair})`;
+}
+
+const QUOTED = ["'", '"', '`'].map(quotedTextOrUnpairedQuote).join('|');
+// `=>` reads one way only, as an arrow, and a quote with its pair: read in several, a long text would be tried in every way.
+const WITHIN_TYPE_ARGUMENTS = String.raw`${QUOTED}|=>|=(?!>)|[^<>='"\x60]`;
 const nestedOnce = (inside: string): string => String.raw`(?:${WITHIN_TYPE_ARGUMENTS}|<${inside}>)*`;
 
 /**

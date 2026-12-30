@@ -71,6 +71,7 @@ const openSession = UseCases.create({
     ['its result alone', '<Order>'],
     ['its result and its input, over lines', '<\n  Order,\n  { sku: string; quantity?: number }\n>'],
     ['nested types and an arrow', '<Map<string, Array<Order>>, { onSold: () => void }>'],
+    ['a chevron in quotes', "<Order, { operator: '>' }>"],
   ])('reads a use case whose call types %s', (_, types) => {
     const source = `export const buy = UseCases.create${types}({
   description: 'Buy a product',
