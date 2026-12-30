@@ -2,13 +2,16 @@ import { CUCUMBER_RUNNER } from './suite-detection';
 
 /** A command line that runs Cucumber, cut where Cucumber's own arguments start and end. */
 interface CucumberCommandParts {
-  /** Up to the runner included: the environment, node and its `--import` that loads a module into Node, the runner. */
+  /** Up to the runner included, with the quote that closes its path: the environment, node and its `--import` that loads a module into Node, the runner. */
   readonly launcher: string;
   /** What Cucumber itself receives. */
   readonly options: string;
   /** From the space before what ends the command on (` && npm run clean`): another command, given nothing. */
   readonly rest: string;
 }
+
+// The quote that closes the runner's path would be read as one that opens a text.
+const RUNNER_AND_ITS_CLOSING_QUOTE = new RegExp(`(?:${CUCUMBER_RUNNER.source})["']?`);
 
 const ESCAPED = String.raw`\\[\s\S]`;
 const QUOTED = String.raw`'[^']*'|"(?:\\[\s\S]|[^"\\])*"|\x60(?:\\[\s\S]|[^\x60\\])*\x60`;
@@ -19,7 +22,7 @@ const COMMAND_END_MARK = String.raw`(?<commandEndMark>\s*[;|&]|\s+#)`;
 const SHELL_SYNTAX = new RegExp([ESCAPED, QUOTED, REDIRECTION, OPENING_PARENTHESIS, CLOSING_PARENTHESIS, COMMAND_END_MARK].join('|'), 'g');
 
 export function splitAtCucumber(command: string): CucumberCommandParts | undefined {
-  const cucumber = CUCUMBER_RUNNER.exec(command);
+  const cucumber = RUNNER_AND_ITS_CLOSING_QUOTE.exec(command);
   if (cucumber === null) return undefined;
   const end = cucumber.index + cucumber[0].length;
   const optionsEnd = end + endOfOptions(command.slice(end));
