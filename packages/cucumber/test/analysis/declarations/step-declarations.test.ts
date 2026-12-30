@@ -32,6 +32,32 @@ Then('it is gone', () => {});
     expect(found.map((d) => d.source)).toEqual(['an order exists', 'the user deletes it', 'it is gone']);
   });
 
+  it.each([
+    ['a name', 'Given<MyWorld>'],
+    ['several, over lines', 'Given<\n  MyWorld,\n  string\n>'],
+    ['nested ones and an arrow', 'Given<World<Map<string, () => void>>>'],
+    ['a chevron in single quotes', "Given<{ operator: '>' }>"],
+    ['a chevron in double quotes', 'Given<{ operator: "<" }>'],
+    ['a chevron after an escaped quote', "Given<'it\\'s >'>"],
+    ['a chevron in a template', 'Given<`>${string}`>'],
+    ['an apostrophe in a template', "Given<`l'${string}`>"],
+    ['an apostrophe in a comment', "Given<{\n  sku: string; // the customer's\n  operator: '>';\n}>"],
+  ])('reads a step written with type arguments: %s', (_, opening) => {
+    const found = readSteps(`${opening}('an order exists', function () {});\nThen('it is gone', () => {});\n`);
+
+    expect(found.map((d) => d.source)).toEqual(['an order exists', 'it is gone']);
+  });
+
+  it.each([
+    ['closed quotes', "'a' | ".repeat(20_000)],
+    ['an apostrophe on each line', "// the customer's\n".repeat(5_000)],
+  ])('gives up at once on type arguments never closed that hold %s', (_, inside) => {
+    const started = performance.now();
+
+    expect(readSteps(`Given<${inside}`)).toEqual([]);
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
+
   it('reads a Given.BrowserIs as a semantic set-up that observes no system, whether its conditions are written or computed', () => {
     const found = readSteps(`
 Given.BrowserIs('the browser is offline', { online: false });

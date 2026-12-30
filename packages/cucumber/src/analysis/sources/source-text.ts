@@ -125,6 +125,23 @@ function afterBlanks(text: string, from: number): number {
   }
 }
 
+// The apostrophe of a comment has no pair on its line: it is read alone.
+function quotedTextOrUnpairedQuote(quote: string): string {
+  const upToItsPair = String.raw`(?:\\.|[^${quote}\\\n])*${quote}`;
+  return `${quote}${upToItsPair}|${quote}(?!${upToItsPair})`;
+}
+
+const QUOTED = ["'", '"', '`'].map(quotedTextOrUnpairedQuote).join('|');
+// `=>` reads one way only, as an arrow, and a quote with its pair: read in several, a long text would be tried in every way.
+const WITHIN_TYPE_ARGUMENTS = String.raw`${QUOTED}|=>|=(?!>)|[^<>='"\x60]`;
+const nestedOnce = (inside: string): string => String.raw`(?:${WITHIN_TYPE_ARGUMENTS}|<${inside}>)*`;
+
+/**
+ * The type arguments a call may be written with, `Given<MyWorld>(…)` or `UseCases.create<{ sku: string }, Order>(…)`,
+ * for the pattern that looks for the call: none, or those it holds up to three levels deep. The `>` of an arrow closes none.
+ */
+export const TYPE_ARGUMENTS = String.raw`(?:\s*<${nestedOnce(nestedOnce(nestedOnce(`(?:${WITHIN_TYPE_ARGUMENTS})*`)))}>)?`;
+
 /** The 1-based line of an offset in a text. */
 export function lineAt(content: string, offset: number): number {
   let line = 1;

@@ -7,7 +7,7 @@ import { observedReadOf, type PhraseHead, readFacets, readObserved, ROUTE_FACADE
 import { withoutParamFilters, writesBodyAfterStatus } from './param-filters';
 import { leftToWriteIn, NOTIFICATION_CHAIN, RESULT_CHAIN, type LeftToWrite } from '../checks/left-to-write';
 import { diskSources, type ProjectSources } from '../sources/project-sources';
-import { blankComments, endOfCallChain, lineAt } from '../sources/source-text';
+import { blankComments, endOfCallChain, lineAt, TYPE_ARGUMENTS } from '../sources/source-text';
 import { readWrittenValues, type UnreadValue } from '../sources/written-values';
 import type { NarrativeRole } from '../../vocabulary/steps/narrative-role';
 import { isActorsAct, operationWrittenAs, type Keyword, type SemanticOperation } from '../../vocabulary/steps/convention';
@@ -137,7 +137,7 @@ const ROLE_OF: Record<string, NarrativeRole> = {
  * drops the analysis's coverage. A second segment is tolerated (`Then.UI.RouteIs(`), otherwise the whole
  * phrase was invisible; the meaning is read from the first segment (`matched[3]`), or from the facade it names.
  */
-const OPENING = /(^|[\s;{(])(Given|When|Then)(?:\.([A-Za-z]+))?(?:\.([A-Za-z]+))?\s*\(\s*/g;
+const OPENING = new RegExp(String.raw`(^|[\s;{(])(Given|When|Then)(?:\.([A-Za-z]+))?(?:\.([A-Za-z]+))?${TYPE_ARGUMENTS}\s*\(\s*`, 'g');
 
 const FACADE_OPERATIONS: Readonly<Record<string, SemanticOperation>> = { [ROUTE_FACADE]: 'Fact', 'UI.AccessDenied': 'Result', 'UI.BusinessRefusal': 'Fact' };
 

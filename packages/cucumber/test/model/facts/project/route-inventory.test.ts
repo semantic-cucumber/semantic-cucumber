@@ -1,11 +1,24 @@
-import * as fs from 'node:fs';
+import nodeFs, * as fs from 'node:fs';
 import * as http from 'node:http';
+import { syncBuiltinESMExports } from 'node:module';
 import type { AddressInfo } from 'node:net';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { CATALOGS, createTranslator } from '../../../../src/i18n';
 import { declaredRoutesOf, declaredRoutesSourceOf, fetchServedRoutes, httpRoutesFrom, routeSourceNotice, routesAreLookedFor, routesSourceOf, servedRoutesNotice } from '../../../../src/model/facts/project/route-inventory';
+
+function filesReadDuring(action: () => void): string[] {
+  const reading = vi.spyOn(nodeFs, 'readFileSync');
+  syncBuiltinESMExports();
+  try {
+    action();
+    return reading.mock.calls.map(([file]) => path.basename(String(file)));
+  } finally {
+    reading.mockRestore();
+    syncBuiltinESMExports();
+  }
+}
 
 describe('the route inventory', () => {
   it('has no route coverage when the service declares no routes file', () => {
@@ -30,6 +43,44 @@ describe('the route inventory', () => {
       { method: 'GET', path: '/orders' },
       { method: 'POST', path: '/orders/{id}/cancel' },
     ]);
+  });
+
+  it('reads the paths an OpenAPI document keeps in other files, each reference from the file that writes it', () => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'openapi-'));
+    const write = (name: string, lines: readonly string[]) => {
+      fs.mkdirSync(path.dirname(path.join(folder, name)), { recursive: true });
+      fs.writeFileSync(path.join(folder, name), lines.join('\n'));
+    };
+    write('openapi.yaml', ['openapi: 3.0.3', 'paths:', '  /orders:', '    $ref: ./paths/orders.yaml', '  /refunds:', "    $ref: 'paths/refunds.json#/all'", '  /gone:', '    $ref: ./paths/gone.yaml', '']);
+    write('paths/orders.yaml', ['$ref: ../shared/order-paths.yaml#/collection', '']);
+    write('shared/order-paths.yaml', ['collection:', '  get: {}', '']);
+    write('paths/refunds.json', [JSON.stringify({ all: { post: {} } })]);
+
+    expect(httpRoutesFrom(path.join(folder, 'openapi.yaml'))?.routes).toEqual([
+      { method: 'GET', path: '/orders' },
+      { method: 'POST', path: '/refunds' },
+    ]);
+  });
+
+  it('refuses a file an OpenAPI document refers to when it is not valid YAML, rather than lose its routes in silence', () => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'openapi-'));
+    const source = path.join(folder, 'openapi.yaml');
+    fs.writeFileSync(source, JSON.stringify({ openapi: '3.0.3', paths: { '/orders': { get: {} }, '/refunds': { $ref: './refunds.yaml' } } }));
+    fs.writeFileSync(path.join(folder, 'refunds.yaml'), 'get: [\n');
+
+    expect(() => httpRoutesFrom(source)).toThrow(`${path.join(folder, 'refunds.yaml')} is not valid YAML.`);
+  });
+
+  it('opens a file once, however many paths refer to it, one that is missing included', () => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'openapi-'));
+    const source = path.join(folder, 'openapi.yaml');
+    const paths = { '/orders': './all.yaml#/orders', '/refunds': './all.yaml#/refunds', '/gone': './gone.yaml#/a', '/lost': './gone.yaml#/b' };
+    fs.writeFileSync(source, JSON.stringify({ openapi: '3.0.3', paths: Object.fromEntries(Object.entries(paths).map(([route, $ref]) => [route, { $ref }])) }));
+    fs.writeFileSync(path.join(folder, 'all.yaml'), ['orders:', '  get: {}', 'refunds:', '  post: {}', ''].join('\n'));
+
+    const read = filesReadDuring(() => httpRoutesFrom(source));
+
+    expect(read.filter((file) => file !== 'openapi.yaml')).toEqual(['all.yaml', 'gone.yaml']);
   });
 
   it('reads an OpenAPI document by its content, whatever its file is called', () => {

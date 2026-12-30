@@ -24,6 +24,10 @@ describe('regexStepDefinitions', () => {
     ]);
   });
 
+  it('finds a step whose call is typed', () => {
+    expect(regexStepDefinitions('Given<MyWorld>(/^a basket$/, function () {});')[0]?.pattern).toBe('^a basket$');
+  });
+
   it('does not close the regex on a / inside a character class', () => {
     expect(regexStepDefinitions('When(/^go to ([^/]+)$/, () => {});')[0]?.pattern).toBe('^go to ([^/]+)$');
   });

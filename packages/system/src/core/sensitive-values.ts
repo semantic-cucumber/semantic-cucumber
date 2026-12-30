@@ -13,7 +13,8 @@ const ADDRESS_SECRET_NAMES = new Set(['code', 'sig', 'signature', 'xamzsignature
 const SESSION_COOKIES = new Set(['session', 'sessionid', 'sid']);
 const COOKIE_NAME_PREFIXES = /^__(?:host|secure)-/i;
 const JSON_WEB_TOKENS = /eyJ[\w-]{1,4096}\.eyJ[\w-]{1,8192}\.[\w-]{0,1024}/g;
-const BEARER_CREDENTIALS = /\bBearer\s+(?!<redacted>)[\w.~+/=-]{20,}/g;
+// The name of a scheme is case-insensitive: some clients send `bearer`.
+const BEARER_CREDENTIALS = /\b(Bearer)\s+(?!<redacted>)[\w.~+/=-]{20,}/gi;
 // In a form body or the query of an address only: a statement (`SET password_hash=?`) is no value to mask.
 // The comma before a space separates two images of a list.
 const NAMED_VALUES = /(^|[?&])([\w.%[\]-]+)=(?!<redacted>)([^&\s#]+?)(?=,?(?:[&\s#]|$))/g;
@@ -36,7 +37,7 @@ const WEB_CREDENTIALS = new RegExp(`\\b((?:https?|wss?):\\/\\/)(?!${HOST_THEN_AN
 const XML_ELEMENTS = /<((?:[\w.-]{1,64}:)?([\w.-]{1,64}))(\s[^<>]{0,1024})?>(\s{0,256}<!\[CDATA\[[\s\S]{0,8192}?\]\]>\s{0,256}|[^<]{1,8192})<\/\1>/g;
 // The value of a multipart field runs to the next boundary, or to the end of a body cut short.
 const MULTIPART_FIELDS = /(Content-Disposition:[^\r\n]{0,512}?;\s?name="([^"\r\n]{1,64})"[^\r\n]{0,512}(?:\r?\n[A-Za-z-]{1,64}:[^\r\n]{0,512}){0,8}\r?\n\r?\n)(?!\r?\n--)([\s\S]+?)(?=\r?\n--|$)/gi;
-const BASIC_CREDENTIALS = /\bBasic\s+([A-Za-z0-9+/]{8,4096}={0,2})(?![\w+/=])/g;
+const BASIC_CREDENTIALS = /\b(Basic)\s+([A-Za-z0-9+/]{8,4096}={0,2})(?![\w+/=])/gi;
 
 function normalized(name: string): string {
   return name.toLowerCase().replace(/[-_.\s]/g, '');
@@ -172,8 +173,8 @@ function textWithoutSecrets(text: string): string {
 }
 
 function withoutCredentials(text: string): string {
-  const withoutBearers = replacedWhereItMayStand(text, 'Bearer', BEARER_CREDENTIALS, () => `Bearer ${REDACTED}`);
-  const withoutBasics = replacedWhereItMayStand(withoutBearers, 'Basic', BASIC_CREDENTIALS, (written, encoded) => (isUserAndPassword(encoded) ? `Basic ${REDACTED}` : written));
+  const withoutBearers = text.replace(BEARER_CREDENTIALS, (_written, scheme: string) => `${scheme} ${REDACTED}`);
+  const withoutBasics = withoutBearers.replace(BASIC_CREDENTIALS, (written, scheme: string, encoded: string) => (isUserAndPassword(encoded) ? `${scheme} ${REDACTED}` : written));
   const withoutTokens = replacedWhereItMayStand(withoutBasics, '://', WEB_CREDENTIALS, (_written, scheme) => `${scheme}${REDACTED}@`);
   return replacedWhereItMayStand(withoutTokens, '://', ADDRESS_PASSWORDS, (_written, scheme) => `${scheme}${REDACTED}@`);
 }

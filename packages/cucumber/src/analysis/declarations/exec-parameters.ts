@@ -1,4 +1,4 @@
-import { blankComments } from '../sources/source-text';
+import { blankComments, TYPE_ARGUMENTS } from '../sources/source-text';
 import { balanced, IDENT, isTriggerTable, namedEntriesOf, objectField, parametersOfExec } from './actions';
 
 /**
@@ -22,7 +22,7 @@ export interface ExecParameters {
  */
 export function execParametersOf(source: string, useCase: string): ExecParameters | undefined {
   const content = blankComments(source);
-  const call = new RegExp(String.raw`(?:const|let|var)\s+${useCase}\s*=\s*UseCases\.create\s*\(\s*\{`, 'u').exec(content);
+  const call = new RegExp(String.raw`(?:const|let|var)\s+${useCase}\s*=\s*UseCases\.create${TYPE_ARGUMENTS}\s*\(\s*\{`, 'u').exec(content);
   const body = call === null ? undefined : balanced(content, call.index + call[0].length - 1);
   if (body === undefined) return undefined;
   const entry = objectField(body, 'ui') ?? objectField(body, 'http');

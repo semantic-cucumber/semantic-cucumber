@@ -6,7 +6,7 @@
 
 import { balanced, IDENT } from './actions';
 import { endOfLiteral, splitTopLevel } from '../sources/constant-values';
-import { blankComments, blankCommentTokens, blankTokens, lineAt, literalField } from '../sources/source-text';
+import { blankComments, blankCommentTokens, blankTokens, lineAt, literalField, TYPE_ARGUMENTS } from '../sources/source-text';
 
 export interface EventDeclaration {
   /** The constant that holds it, or the action whose `message` entry declares it: the link with the steps. */
@@ -198,7 +198,7 @@ function declaringName(content: string, at: number): string | undefined {
   const constant = new RegExp(String.raw`(?:const|let|var)\s+(${IDENT})\s*=\s*$`, 'u').exec(before);
   if (constant !== null) return constant[1];
   if (!/\bmessage\s*:\s*$/u.test(before)) return undefined;
-  const actions = [...before.matchAll(new RegExp(String.raw`(?:const|let|var)\s+(${IDENT})\s*=\s*UseCases\.create\s*\(`, 'gu'))];
+  const actions = [...before.matchAll(new RegExp(String.raw`(?:const|let|var)\s+(${IDENT})\s*=\s*UseCases\.create${TYPE_ARGUMENTS}\s*\(`, 'gu'))];
   return actions.at(-1)?.[1];
 }
 

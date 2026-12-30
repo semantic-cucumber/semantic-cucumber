@@ -20,6 +20,13 @@ describe('the definitions written in a steps file', () => {
     expect(ends).toEqual(['});', '});']);
   });
 
+  it('are found when their call is typed', () => {
+    const source = `Given<MyWorld>('a basket', function () {\n  filled();\n});\n`;
+
+    expect(topLevelDefinitions(source).map(({ keyword }) => keyword)).toEqual(['Given']);
+    expect(definitionStatementAt(source, 0)?.body).toBe('function () {\n  filled();\n}');
+  });
+
   it('keep their body as written when their regular expression holds a quote left unpaired', () => {
     const source = `Then(/^the customer says "hello$/, async () => {\n  greeted();\n});\n`;
 

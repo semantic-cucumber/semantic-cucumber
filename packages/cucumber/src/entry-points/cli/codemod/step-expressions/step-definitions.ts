@@ -1,3 +1,5 @@
+import { TYPE_ARGUMENTS } from '../../../../analysis/sources/source-text';
+
 /** A step definition whose phrase is a regular expression literal, where it sits in its source. */
 export interface RegexStepDefinition {
   /** The offsets of the literal, `/` to the last flag. */
@@ -8,7 +10,7 @@ export interface RegexStepDefinition {
   readonly flags: string;
 }
 
-const STEP_CALL = /\b(?:Given|When|Then|And|But|defineStep)\s*\(\s*\//g;
+const STEP_CALL = new RegExp(String.raw`\b(?:Given|When|Then|And|But|defineStep)${TYPE_ARGUMENTS}\s*\(\s*/`, 'g');
 
 /** The step definitions of a source written with a regular expression literal, in order. */
 export function regexStepDefinitions(source: string): RegexStepDefinition[] {

@@ -9,6 +9,7 @@ import { projectRootOf } from '../../../support/project-root';
 import type { HttpRoute } from '../../../analysis/declarations/actions';
 import { withOpenApiTags } from './domain-tags';
 import { readOpenApiRoutes, readTsoaRoutes } from '../../judgements/project/coverage/http-coverage';
+import type { LocatedDocument, ReferencedDocuments } from './openapi-references';
 import type { HttpRoutesInput } from '../../judgements/project/route-reading';
 
 /**
@@ -188,7 +189,35 @@ function readingOf(source: string): SourceReading | undefined {
   }
   const content = fs.readFileSync(source, 'utf8');
   const document = openApiDocumentIn(content, source);
-  return document === undefined ? { format: 'tsoa', routes: readTsoaRoutes(content) } : { format: 'OpenAPI', routes: readOpenApiRoutes(document) };
+  return document === undefined ? { format: 'tsoa', routes: readTsoaRoutes(content) } : { format: 'OpenAPI', routes: readOpenApiRoutes(document, undefined, filesReferencedFrom(source)) };
+}
+
+/** An OpenAPI document may keep its paths in files beside it, `$ref: ./paths/orders.yaml`. */
+function filesReferencedFrom(source: string): ReferencedDocuments {
+  // One file often holds many paths, each referred to on its own.
+  const opened = new Map<string, LocatedDocument | undefined>();
+  return {
+    location: path.resolve(source),
+    open: (reference, from) => {
+      if (/^(?:[a-z][a-z\d+.-]+:)?\/\//i.test(reference)) return undefined;
+      const location = path.resolve(path.dirname(from), reference);
+      if (!opened.has(location)) opened.set(location, documentAt(location));
+      return opened.get(location);
+    },
+  };
+}
+
+function documentAt(location: string): LocatedDocument | undefined {
+  const text = readableText(location);
+  return text === undefined ? undefined : { content: parsedYaml(text, location), location };
+}
+
+function readableText(file: string): string | undefined {
+  try {
+    return fs.readFileSync(file, 'utf8');
+  } catch {
+    return undefined;
+  }
 }
 
 function isServedRoutesFile(source: string): boolean {
@@ -198,7 +227,10 @@ function isServedRoutesFile(source: string): boolean {
 /** Recognised by its content: an application serves its document under any name, `api-docs` as often as `openapi.yaml`. */
 function openApiDocumentIn(content: string, source: string): unknown {
   if (content.trimStart().startsWith('{')) return parsedJson(content, source);
-  if (!/^(?:openapi|swagger)\s*:/m.test(content)) return undefined;
+  return /^(?:openapi|swagger)\s*:/m.test(content) ? parsedYaml(content, source) : undefined;
+}
+
+function parsedYaml(content: string, source: string): unknown {
   try {
     return parseYaml(content);
   } catch (error) {

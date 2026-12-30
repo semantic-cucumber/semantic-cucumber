@@ -1,4 +1,4 @@
-import { blankEveryComment, callArguments, endOfCallChain, endOfRegularExpression } from '../../analysis/sources/source-text';
+import { blankEveryComment, callArguments, endOfCallChain, endOfRegularExpression, TYPE_ARGUMENTS } from '../../analysis/sources/source-text';
 
 export type DefinitionKeyword = 'Given' | 'When' | 'Then';
 
@@ -9,10 +9,13 @@ export interface PlacedDefinition {
   readonly end: number;
 }
 
+const TOP_LEVEL_DEFINITION = new RegExp(String.raw`^(Given|When|Then)\b[\w.]*${TYPE_ARGUMENTS}\s*\(`, 'gm');
+const DEFINITION_AT_LINE_START = new RegExp(String.raw`^[ \t]*(?:Given|When|Then)\b[\w.]*${TYPE_ARGUMENTS}\s*\(`);
+
 /** The definitions written at the top level of a file, each from its leading comment to its last chained call. */
 export function topLevelDefinitions(source: string): PlacedDefinition[] {
   const code = blankEveryComment(source);
-  return [...code.matchAll(/^(Given|When|Then)\b[\w.]*\s*\(/gm)].flatMap((match) => {
+  return [...code.matchAll(TOP_LEVEL_DEFINITION)].flatMap((match) => {
     const end = endOfStatement(code, match.index + match[0].length - 1);
     if (end === undefined) return [];
     return [{ keyword: match[1] as DefinitionKeyword, start: leadingCommentStart(source, match.index), end: pastCommentsEndingTheLine(source, end) }];
@@ -31,7 +34,7 @@ function pastCommentsEndingTheLine(source: string, end: number): number {
 export function definitionStatementAt(source: string, line: number): { readonly start: number; readonly end: number; readonly body: string } | undefined {
   const start = source.split('\n').slice(0, line).reduce((offset, written) => offset + written.length + 1, 0);
   const code = blankEveryComment(source);
-  const opening = /^[ \t]*(?:Given|When|Then)\b[\w.]*\s*\(/.exec(code.slice(start));
+  const opening = DEFINITION_AT_LINE_START.exec(code.slice(start));
   if (opening === null) return undefined;
   const parenthesis = start + opening[0].length - 1;
   const end = endOfStatement(code, parenthesis);

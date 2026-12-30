@@ -91,6 +91,60 @@ describe('readOpenApiRoutes', () => {
     expect(routeOfCall({ method: 'GET', path: '/v1/orders/o-1' }, routes)?.path).toBe('/v1/orders/{id}');
   });
 
+  it('follows a path written as a reference, with what is written beside it', () => {
+    const spec = {
+      paths: {
+        '/orders': { $ref: '#/components/pathItems/Orders' },
+        '/v2/orders': { $ref: '#/paths/~1orders', delete: {} },
+        '/loop': { $ref: '#/paths/~1loop' },
+        '/nowhere': { $ref: '#/components/pathItems/Gone' },
+        '/elsewhere': { $ref: './elsewhere.yaml' },
+      },
+      components: { pathItems: { Orders: { get: { tags: ['order'] }, post: {} } } },
+    };
+
+    expect(readOpenApiRoutes(spec)).toEqual([
+      { method: 'GET', path: '/orders', tag: 'order' },
+      { method: 'POST', path: '/orders' },
+      { method: 'GET', path: '/v2/orders', tag: 'order' },
+      { method: 'POST', path: '/v2/orders' },
+      { method: 'DELETE', path: '/v2/orders' },
+    ]);
+  });
+
+  it('keeps what is written beside a reference that leads nowhere, or back to itself', () => {
+    const spec = { paths: { '/orders': { $ref: './gone.yaml', delete: {} }, '/refunds': { $ref: '#/paths/~1refunds', post: {} } } };
+
+    expect(readOpenApiRoutes(spec)).toEqual([
+      { method: 'DELETE', path: '/orders' },
+      { method: 'POST', path: '/refunds' },
+    ]);
+  });
+
+  it('prefers what is written beside a reference to what it leads to', () => {
+    const spec = {
+      paths: { '/orders': { $ref: '#/components/pathItems/Orders', get: { tags: ['beside'] } } },
+      components: { pathItems: { Orders: { get: { tags: ['referenced'] } } } },
+    };
+
+    expect(readOpenApiRoutes(spec)).toEqual([{ method: 'GET', path: '/orders', tag: 'beside' }]);
+  });
+
+  it('follows the reference that stands for all the paths', () => {
+    const spec = { paths: { $ref: '#/components/x-paths' }, components: { 'x-paths': { '/orders': { get: {} } } } };
+
+    expect(readOpenApiRoutes(spec)).toEqual([{ method: 'GET', path: '/orders' }]);
+  });
+
+  it.each([
+    ['#/paths/~1orders~1%7Bid%7D', '/orders/{id}'],
+    ['#/paths/~1~0drafts', '/~drafts'],
+  ])('reads the escaped characters of a reference: %s', (reference, path) => {
+    const spec = { paths: { [path]: { get: {} }, '/copy': { $ref: reference } } };
+
+    expect(readOpenApiRoutes(spec)).toContainEqual({ method: 'GET', path: '/copy' });
+  });
+
   it('prefixes with basePath in Swagger 2', () => {
     const spec = { basePath: '/v1', paths: { '/orders': { get: {} } } };
 

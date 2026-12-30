@@ -169,6 +169,15 @@ describe('a text', () => {
     expect(withoutSecrets('sent with Bearer service-credential-0001, then retried')).toBe(`sent with Bearer ${REDACTED}, then retried`);
   });
 
+  it.each(['bearer', 'BEARER', 'Bearer'])('loses a credential whose scheme is written %s, and keeps the scheme as written', (scheme) => {
+    expect(withoutSecrets(`${scheme} service-credential-0001`)).toBe(`${scheme} ${REDACTED}`);
+  });
+
+  it.each(['basic', 'BASIC'])('loses a credential whose scheme is written %s, but no word after it', (scheme) => {
+    expect(withoutSecrets(`${scheme} ${btoa('alice:correct horse')}`)).toBe(`${scheme} ${REDACTED}`);
+    expect(withoutSecrets(`${scheme} authentication`)).toBe(`${scheme} authentication`);
+  });
+
   it('loses the sensitive values of the query of an address', () => {
     expect(withoutSecrets('/reset-password?token=abc123&next=/account')).toBe(`/reset-password?token=${REDACTED}&next=/account`);
   });
