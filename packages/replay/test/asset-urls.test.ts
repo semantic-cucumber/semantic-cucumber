@@ -122,6 +122,18 @@ describe('mapAssetUrls', () => {
     expect(text).toContain('asset:tile.svg');
   });
 
+  it.each([
+    ['commas in an address', 'https://cdn.test/w_100,h_100/a.svg 1x, https://cdn.test/w_200,h_200/b.svg 2x', 'asset:a.svg 1x, asset:b.svg 2x'],
+    ['a data URL', 'data:image/png;base64,AAAA 1x, /a.svg 2x', 'data:image/png;base64,AAAA 1x, asset:a.svg 2x'],
+    ['no space after the comma', '/a.svg 100w,/b.svg 200w', 'asset:a.svg 100w, asset:b.svg 200w'],
+    ['no descriptor', '/a.svg, /b.svg', 'asset:a.svg, asset:b.svg'],
+    ['a line per candidate and a last comma', '\n  /a.svg 1x,\n  /b.svg 2x,\n', 'asset:a.svg 1x, asset:b.svg 2x'],
+    ['nothing', '', ''],
+  ])('reads a srcset with %s as the browser does', (_, srcset, expected) => {
+    const mapped = mapAssetUrls(documentOf(element('img', { srcset })), PAGE, stored) as { childNodes: { attributes: { srcset: string } }[] };
+    expect(mapped.childNodes[0]!.attributes.srcset).toBe(expected);
+  });
+
   it('rewrites every candidate of a srcset, keeping its descriptors', () => {
     const snapshot = documentOf(element('img', { srcset: '/a.svg 1x, /b.png 2x' }));
     const mapped = mapAssetUrls(snapshot, PAGE, stored) as { childNodes: { attributes: { srcset: string } }[] };

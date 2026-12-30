@@ -75,17 +75,17 @@ export interface MockBaseline {
   readonly files?: string;
 }
 
-function filesUnder(root?: string): { name: string; content: string }[] {
+function filesUnder(root?: string): { name: string; content: Buffer }[] {
   if (root === undefined) return [];
   // Loading replaces every mapping of the server: a folder written wrong would leave it without any, and say nothing.
   if (!fs.existsSync(root)) throw new Error(`The baseline of the mock server points at a folder that does not exist: ${root}`);
 
-  const collect = (dir: string): { name: string; content: string }[] =>
+  const collect = (dir: string): { name: string; content: Buffer }[] =>
     fs.readdirSync(dir).flatMap((entry) => {
       const absolute = path.join(dir, entry);
       return fs.statSync(absolute).isDirectory()
         ? collect(absolute)
-        : [{ name: path.relative(root, absolute).split(path.sep).join('/'), content: fs.readFileSync(absolute, 'utf8') }];
+        : [{ name: path.relative(root, absolute).split(path.sep).join('/'), content: fs.readFileSync(absolute) }];
     });
 
   return collect(root);
@@ -93,7 +93,7 @@ function filesUnder(root?: string): { name: string; content: string }[] {
 
 function readBaseline(baseline: MockBaseline): BaselineData {
   return {
-    mappings: filesUnder(baseline.mappings).map((file) => JSON.parse(file.content) as unknown),
+    mappings: filesUnder(baseline.mappings).map((file) => JSON.parse(file.content.toString('utf8')) as unknown),
     files: filesUnder(baseline.files),
   };
 }

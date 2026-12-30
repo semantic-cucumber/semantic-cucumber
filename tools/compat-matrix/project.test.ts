@@ -160,7 +160,7 @@ describe('an otel cell', () => {
 
   it('installs the instrumentation from its archive, with OpenTelemetry at its floor or anywhere in its range', () => {
     expect(devDependencies({ otel: 'lowest' })).toMatchObject({ '@semantic-cucumber/otel': 'file:/packs/otel.tgz', '@opentelemetry/api': '1.4.1', '@opentelemetry/core': '2.0.0' });
-    expect(devDependencies({ otel: 'highest' })['@opentelemetry/api']).toBe('>=1.4.1 <1.10.0');
+    expect(devDependencies({ otel: 'highest' })['@opentelemetry/api']).toBe('>=1.4.1 <1.11.0');
     expect(devDependencies({})['@semantic-cucumber/otel']).toBeUndefined();
   });
 
@@ -200,7 +200,7 @@ describe('a front cell', () => {
   const devDependencies = (values: Partial<Cell>): Record<string, string> => json(manifestFor(cell(values), packs).content)['devDependencies'] as Record<string, string>;
 
   it('installs the browser client from its archive, with Playwright at its floor or its newest', () => {
-    expect(devDependencies({ front: 'lowest' })).toMatchObject({ '@semantic-cucumber/playwright': 'file:/packs/playwright.tgz', '@playwright/test': '1.42.0' });
+    expect(devDependencies({ front: 'lowest' })).toMatchObject({ '@semantic-cucumber/playwright': 'file:/packs/playwright.tgz', '@playwright/test': '1.51.0' });
     expect(devDependencies({ front: 'highest' })['@playwright/test']).toBe('latest');
     expect(devDependencies({})['@semantic-cucumber/playwright']).toBeUndefined();
   });

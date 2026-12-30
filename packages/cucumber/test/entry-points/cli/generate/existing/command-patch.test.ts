@@ -137,3 +137,48 @@ describe('patchCucumberCommand, for an npm script', () => {
     ]);
   });
 });
+
+describe('a Cucumber command among others', () => {
+  const REPORT = ` --format @semantic-cucumber/cucumber/execution-report:reports/.semantic-report.stream --format-options '{"root":"test/integration","run":"reports/semantic-exec.json","out":"reports/semantic-report.html"}'`;
+  const QUOTED_PATH = 'node "node_modules/@cucumber/cucumber/bin/cucumber.js"';
+  const patchedOptions = (options: string) => `cucumber-js --require 'test/integration/semantics/**/*.ts' --require ${options}${REPORT}`;
+
+  it.each([
+    ' && npm run clean',
+    ' || exit 1',
+    '; npm run clean',
+    ' | tee run.log',
+    ' &',
+    ' # the whole suite',
+    ' && node report.js --exit --require other.js',
+  ])('gets the report, and not what follows it: %s', (rest) => {
+    expect(patchCucumberCommand(`cucumber-js --require steps/a.ts${rest}`, patch)).toBe(`${patchedOptions('steps/a.ts')}${rest}`);
+  });
+
+  it('gets the report inside its subshell', () => {
+    expect(patchCucumberCommand('(cd back && cucumber-js --require steps/a.ts) && npm run clean', patch)).toBe(`(cd back && ${patchedOptions('steps/a.ts')}) && npm run clean`);
+  });
+
+  it.each([`--name "a && b; c"`, `--name 'a | b'`, String.raw`--name a\;b`, '--name "$(cat name | head -1)"', '--name $(cat name | head -1)', '--name `cat name | head -1`', String.raw`--name a\(b\)`, '2>&1'])('keeps %s among its options', (option) => {
+    expect(patchCucumberCommand(`cucumber-js --require steps/a.ts ${option} && npm run clean`, patch)).toBe(`${patchedOptions(`steps/a.ts ${option}`)} && npm run clean`);
+  });
+
+  it('keeps a quoted && among its options when its own path is quoted', () => {
+    const options = '--require steps/a.ts --name "a && b"';
+
+    expect(patchCucumberCommand(`${QUOTED_PATH} ${options}`, patch)).toBe(`${QUOTED_PATH} --require 'test/integration/semantics/**/*.ts' ${options}${REPORT}`);
+  });
+
+  it('is given semantics/ after the closing quote of its path, when a configuration file names its steps', () => {
+    expect(patchCucumberCommand(`${QUOTED_PATH} --config cucumber.json`, patch, '--import')).toBe(`${QUOTED_PATH} --import 'test/integration/semantics/**/*.ts' --config cucumber.json${REPORT}`);
+  });
+
+  it('is not given the --require of the command after it for its own', () => {
+    expect(patchCucumberCommand('cucumber-js && mocha --require setup.js', patch)).toBe(`cucumber-js${REPORT} && mocha --require setup.js`);
+  });
+
+  it('is patched once', () => {
+    const once = patchCucumberCommand('cucumber-js --require steps/a.ts && npm run clean', patch);
+    expect(isPatched(once, patch)).toBe(true);
+  });
+});

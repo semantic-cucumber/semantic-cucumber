@@ -1,6 +1,6 @@
 import { REPORT_PAGE, RUN_FILE } from '../../../../configuration/project/reports-layout';
 import { REPORT_FORMATTER, type LoadFlag } from './cucumber-configuration';
-import { CUCUMBER_RUNNER } from './suite-detection';
+import { splitAtCucumber } from './cucumber-command-line';
 
 /** What a suite's own Cucumber command needs to run its semantic steps and write the report. */
 export interface CommandPatch {
@@ -47,28 +47,14 @@ export function patchCucumberCommand(command: string, patch: CommandPatch, confi
   if (parts === undefined) return command;
 
   const withSemantics = `${parts.launcher}${loadingSemantics(quotingGlobs(parts.options, quoting), patch, configurationFlag, quoting)}`;
-  return writingReport(withSemantics, patch, quoting);
+  return `${writingReport(withSemantics, patch, quoting)}${parts.rest}`;
 }
 
 /** The command with `semantics/` loaded before its steps, as `init --existing` writes it. */
 export function withSemanticsLoaded(command: string, semanticsGlob: string, configurationFlag?: LoadFlag, quoting: ShellQuoting = 'posix'): string {
   const parts = splitAtCucumber(command);
   if (parts === undefined) return command;
-  return `${parts.launcher}${loadingSemantics(parts.options, { semanticsGlob, root: '', reports: '' }, configurationFlag, quoting)}`;
-}
-
-interface CucumberCommandParts {
-  /** Up to the runner included: the environment, node and its `--import` that loads a module into Node, the runner. */
-  readonly launcher: string;
-  /** What Cucumber itself receives. */
-  readonly options: string;
-}
-
-function splitAtCucumber(command: string): CucumberCommandParts | undefined {
-  const cucumber = CUCUMBER_RUNNER.exec(command);
-  if (cucumber === null) return undefined;
-  const end = cucumber.index + cucumber[0].length;
-  return { launcher: command.slice(0, end), options: command.slice(end) };
+  return `${parts.launcher}${loadingSemantics(parts.options, { semanticsGlob, root: '', reports: '' }, configurationFlag, quoting)}${parts.rest}`;
 }
 
 function loadingSemantics(options: string, patch: CommandPatch, configurationFlag: LoadFlag | undefined, quoting: ShellQuoting): string {

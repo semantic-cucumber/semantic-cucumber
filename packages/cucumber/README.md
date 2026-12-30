@@ -268,8 +268,8 @@ modules and from CommonJS, at the lowest and the newest versions of what they ta
 
 | Package | Takes | Checked |
 |---|---|---|
-| `@semantic-cucumber/otel` | `@opentelemetry/api` 1.4.1 to 1.9, `@opentelemetry/core` 2 | a service `semantic-cucumber run` starts instrumented, writing to MySQL: each scenario has its sequence |
-| `@semantic-cucumber/playwright` | `@playwright/test` 1.42 and later | a page driven in Chromium: each scenario has its replay |
+| `@semantic-cucumber/otel` | `@opentelemetry/api` 1.4.1 to 1.10, `@opentelemetry/core` 2 and 3 | a service `semantic-cucumber run` starts instrumented, writing to MySQL: each scenario has its sequence |
+| `@semantic-cucumber/playwright` | `@playwright/test` 1.51 and later | a page driven in Chromium: each scenario has its replay |
 
 With pnpm, refuse the install script of `protobufjs`, which OpenTelemetry's exporters pull in (see otel's README).
 

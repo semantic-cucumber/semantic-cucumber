@@ -37,6 +37,20 @@ describe('commandsWithoutSemantics', () => {
     });
   });
 
+  it('keeps the command that follows in the command it advises', () => {
+    const root = project({ 'package.json': JSON.stringify({ scripts: { 'test:bdd': "cucumber-js --require 'steps/**/*.ts' && npm run clean" } }) });
+
+    expect(commandsWithoutSemantics(path.join(root, 'test/integration'))[0]?.remedy).toEqual({
+      command: "cucumber-js --require 'test/integration/semantics/**/!(*.test).ts' --require 'steps/**/*.ts' && npm run clean",
+    });
+  });
+
+  it('does not take the --require of the command that follows for one of Cucumber', () => {
+    const root = project({ 'package.json': JSON.stringify({ scripts: { 'test:bdd': 'cucumber-js && mocha --require setup.js' } }) });
+
+    expect(commandsWithoutSemantics(path.join(root, 'test/integration'))).toEqual([]);
+  });
+
   it('reads a shell script an npm script calls', () => {
     const root = project({ 'package.json': JSON.stringify({ scripts: { 'test:integration': './scripts/run.sh' } }), 'scripts/run.sh': `npx ${WITHOUT_SEMANTICS} --exit\n` });
 
