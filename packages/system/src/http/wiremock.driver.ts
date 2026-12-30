@@ -4,7 +4,7 @@ import { matchesJsonPath } from './body-match';
 import { bindingsOf, routePattern } from './route-template';
 import { rememberCache } from './caches';
 import { recordedRequest, type ExternalApiDriver, type RecordedRequest, type StubDefinition } from './external-api.driver';
-import type { WiremockAdminClient } from './wiremock-admin-client';
+import type { MockFileContent, WiremockAdminClient } from './wiremock-admin-client';
 import { factsOfServedFile, type ServedFileFacts } from './served-file';
 import { JournalObservable } from '../core/journal';
 
@@ -14,7 +14,7 @@ import { JournalObservable } from '../core/journal';
  */
 export interface BaselineData {
   readonly mappings: readonly unknown[];
-  readonly files: readonly { readonly name: string; readonly content: string | Uint8Array<ArrayBuffer> }[];
+  readonly files: readonly { readonly name: string; readonly content: MockFileContent }[];
 }
 
 /** Called when the baseline loads, not at import. */
